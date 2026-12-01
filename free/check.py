@@ -72,8 +72,8 @@ def check(folder):
     S = sentences(vt)
     n = len(S)
     nw = len(words(plain(vt)))
-    need(75 <= nw <= 90, f"script has {nw} words (75-90)")
-    need(12 <= n <= 16, f"script has {n} sentences (12-16)")
+    need(56 <= nw <= 68, f"script has {nw} words (56-68: the voice speaks ~128 words/min, so that is ~30 s)")
+    need(10 <= n <= 14, f"script has {n} sentences (10-14)")
     for i, s in enumerate(S):
         need(len(words(s)) <= 12, f"sentence {i} has {len(words(s))} words (12 max): {s!r}")
     need(len(TIME_JUMP.findall(plain(vt))) >= 2, "fewer than 2 time jumps (By hour three, / At noon, / That night, ...)")
@@ -184,6 +184,8 @@ def check(folder):
         from engine.director import Story
         st = Story(folder)
         nb = len(st.beats)
+        if not 26 <= st.vo_len <= 34:
+            bad.append(f"the voice is {st.vo_len:.1f} s (26-34): cut or add words, then remake it with free/voice.py --redo")
         if nb != n:
             bad.append(f"the voice has {nb} sentences but the script has {n}: check the punctuation")
         badge_times = st.badges

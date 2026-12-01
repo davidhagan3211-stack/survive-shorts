@@ -17,3 +17,6 @@ free/stories/*/words.json
 client_secret*.json
 # bot scratch files
 bot_out/
+# editor backups of keys.env (they hold the keys too)
+keys.env*
+!keys.example.env

@@ -295,10 +295,40 @@ def lifebuoy(d, c, t, p):
     return a
 
 
+def pole(d, c, t, p):
+    """A stick / fishing rod held in a hand, with an optional line and something dangling from it."""
+    x, y = p["x"], p["y"]
+    ang = math.radians(p.get("angle", 25))
+    ln = p.get("length", 300)
+    tip = (x + math.sin(ang) * ln, y - math.cos(ang) * ln)
+    line = p.get("line", 140)
+    sway = 14 * math.sin(t * 2.6)
+    end = (tip[0] + sway, tip[1] + line)
+    a = dict(tip=tip, end=end, box=(min(x, tip[0]) - 60, tip[1] - 40, max(x, tip[0]) + 60, max(y, end[1]) + 60))
+    if d is None:
+        return a
+    stick(d, c, [(x, y), tip], 12, (150, 100, 52), line=INK, lw=4)
+    if line > 0:
+        stick(d, c, [tip, end], 4, (60, 60, 60))
+        item = p.get("item", "shoe")
+        ex, ey = end
+        if item == "shoe":
+            oval(d, c, ex, ey + 14, 36, 19, WHITE)
+            stick(d, c, [(ex - 26, ey + 22), (ex + 26, ey + 22)], 5, (190, 190, 200))
+        elif item == "fish":
+            oval(d, c, ex, ey + 30, 22, 40, (255, 150, 60))
+            poly(d, c, [(ex, ey + 66), (ex - 20, ey + 92), (ex + 20, ey + 92)], (255, 150, 60))
+        elif item == "flag":
+            poly(d, c, [(ex, ey), (ex + 90, ey + 25), (ex, ey + 50)], (240, 70, 60))
+        elif item == "bucket":
+            poly(d, c, [(ex - 34, ey + 10), (ex + 34, ey + 10), (ex + 26, ey + 70), (ex - 26, ey + 70)], (120, 160, 210))
+    return a
+
+
 PROPS = dict(helicopter=helicopter, flame=flame, campfire=campfire, shoe_puddles=shoe_puddles, raft=raft,
              shark_fin=shark_fin, palm_tree=palm_tree, cactus=cactus, iceberg=iceberg, igloo=igloo, rocket=rocket,
              crate=crate, ladder=ladder, sign=sign, boulder=boulder, tree=tree, car=car, lamp_post=lamp_post,
-             satellite=satellite, lifebuoy=lifebuoy)
+             satellite=satellite, lifebuoy=lifebuoy, pole=pole)
 
 
 def rope(d, c, t, a, b, drop=1.0, sway=1.0):

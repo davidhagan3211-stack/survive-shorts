@@ -2,13 +2,15 @@
 
 One video = one folder `free/stories/<name>/` with `plan.json` (you write it) and `meta.json` (titles). The voice
 (`vo.mp3`, `words.json`) is made by `python free/voice.py free/stories/<name>` and is **never committed**.
-Full worked example: `free/stories/volcano_dave/plan.json`. Read it before writing a new plan.
+Full worked example: `free/stories/volcano_dave/plan.json`. Read it before writing a new plan (its script, 83 words,
+was written for a faster voice: today's limit is 56-68 words).
 
 ## The format (copy the house style)
 
-- 30 s, **75-90 spoken words** (the voice speaks ~180 words/min with its dramatic pauses).
+- 30 s, **56-68 spoken words** (this voice speaks ~128 words/min with its dramatic pauses; check.py rejects a
+  finished voice outside 26-34 s).
 - Line 1 names the hero and drops them in the danger: "Dave woke up... inside a volcano."
-- Short **past-tense** sentences, **12 words or fewer**, a new one every ~2 s. 12-16 sentences.
+- Short **past-tense** sentences, **12 words or fewer**, a new one every ~2.5 s. 10-14 sentences.
 - **At least 2 time jumps** ("By hour three,", "At noon,", "By sunset...", "Day two.", "That night,").
 - A clever survival move, a reversal, and a **punchline last line** (dry and funny: "His shoes did not.").
 - Story-safe: no gore, no real brands or people, nothing a kid could copy that would hurt them.
@@ -75,7 +77,11 @@ Track fields ease between keys; `"show": true/false` switches it. `"attach": "da
 (dx/dy offsets). Types and their fields (all have x, y, scale, facing):
 helicopter · flame (size 0..1+) · campfire (size) · shoe_puddles (gap, sink 0..1, bubble) · raft (w) · shark_fin ·
 palm_tree (h) · cactus (h) · iceberg (w) · igloo · rocket (thrust 0..1) · crate (size) · ladder (h) · sign (text) ·
-boulder (r) · tree (h) · car (color) · lamp_post (on) · satellite · lifebuoy.
+boulder (r) · tree (h) · car (color) · lamp_post (on) · satellite · lifebuoy ·
+pole (a stick / fishing rod held in a hand: `"attach": "mia.hand_r"`, fields angle -90..90 (0 = straight up,
+positive leans right), length, line (0 = no string), item: shoe | fish | flag | bucket | none; anchor `id.tip`).
+Anything a sentence names must be ON SCREEN in that beat: if no prop fits, show it with a pole item, a sign, a
+pop word or a burst, or change the sentence.
 Off-screen = x below -500 or above 1600. Things fly in by easing x between two keys.
 **Rope**: `{"id": "rope", "type": "rope", "from": "heli.hook", "to": "dave.belt_r", "track": [[b,o,{"drop": 0}],
 [b,o,{"drop": 1}]]}`. A rope NEVER goes to the head, top or neck (it would look like a hanging): belt or hand only,
@@ -101,7 +107,7 @@ Move the camera on most beats. Use `feet` / close for small important things (me
 
 ## Rules that `python free/check.py` enforces (fix every problem it prints)
 - title_text starts "WOULD YOU SURVIVE", 5-8 words, ends with "?".
-- 75-90 words, 12-16 sentences, each 12 words or fewer, the hero's name in sentence 1, >= 2 time jumps.
+- 56-68 words, 10-14 sentences, each 12 words or fewer, the hero's name in sentence 1, >= 2 time jumps.
 - Only known tags, biomes, props, actions, faces, kinds, anchors; beats exist; camera starts with the cover shot.
 - No rope to a head/top/neck. 2+ badges. 4+ pop words.
 - With the voice made: the hero's head stays on screen, out of the badge strip and away from the captions.
