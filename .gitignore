@@ -8,3 +8,8 @@ __pycache__/
 free/out/
 test-videos/
 voice-samples/
+# voice files are never committed: made in GitHub Actions from the ElevenLabs secrets
+*.mp3
+*.wav
+*.m4a
+free/stories/*/words.json

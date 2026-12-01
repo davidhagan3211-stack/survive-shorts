@@ -1,4 +1,5 @@
-# Free Python stickman engine test renders (free/engine, free/render.py), one runner, no paid APIs.
+# Free Python stickman engine test renders (free/engine, free/render.py), one runner. The voice is made here
+# from the ElevenLabs secrets (~255 credits for 30 s); voice files are never committed.
 # Run: gh workflow run free-test.yml [-f story=free/stories/volcano_dave]
 #   -> artifact "free-python": <story>.mp4, frame 0, contact sheet, background gallery, moves sheet
 name: free-test
@@ -25,6 +26,13 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q pillow
+      - name: Voice (ElevenLabs v3, from the secrets; voice files are never committed)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          [[ "$STORY" =~ ^free/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
+          python free/voice.py "$STORY"
       - name: Render the story
         run: |
           [[ "$STORY" =~ ^free/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
@@ -45,4 +53,4 @@ jobs:
             free/out/*_sheet.png
             free/out/gallery.png
             free/out/moves.png
-          retention-days: 14
+          retention-days: 3       # the video has the voice in it: kept briefly
