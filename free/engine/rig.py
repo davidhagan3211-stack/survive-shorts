@@ -57,8 +57,8 @@ def pose(name, t, f):
     if name == "climb":
         ph = 2 * math.pi * 1.4 * t
         k = math.sin(ph)
-        return P(lh=(-26, -150 - 48 * k), rh=(26, -150 + 48 * k), lf=(-22, 70 + 50 * max(0, k)),
-                 rf=(22, 70 + 50 * max(0, -k)))
+        return P(lh=(-118, -165 - 32 * k), rh=(118, -165 + 32 * k), lf=(-26, 60 + 70 * max(0, k)),   # hands reach up beside the head
+                 rf=(26, 60 + 70 * max(0, -k)), bob=-20 * abs(k))
     if name == "hop":                              # hot feet
         ph = 2 * math.pi * 2.6 * t
         k = math.sin(ph)
