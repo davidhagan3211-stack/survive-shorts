@@ -1,0 +1,921 @@
+{
+ "title_text": "WOULD YOU SURVIVE A WEEK WITH A SHARK?",
+ "voice_text": "[whispers] Mia woke up... alone on a raft, with a shark. [gasps] She had to survive one whole week. [nervously] The shark circled her raft all day. [panicking] By day two, her food was GONE! [hopeful] She tied a shoe to a long stick. [excited] She dangled it like fishing bait! [shouting] By day four, a storm hit! [panicking] Waves crashed over the raft. [tense, whispering] The shark grabbed the shoe... and pulled her along! [determined] By day six, it towed her everywhere. [excited] At sunset on day seven, land appeared! [triumphant] Mia survived. [deadpan] The shark wanted her other shoe.",
+ "biome": "ocean",
+ "actors": {
+  "mia": {
+   "look": {
+    "hoodie": "#ffcf1f",
+    "jacket": "#f2f2f5",
+    "pants": "#2fa86a",
+    "shoes": "#ffffff",
+    "backpack": "#99602f",
+    "hair": "spiky",
+    "hair_color": "#7a3b1e"
+   },
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 540,
+      "y": 0,
+      "facing": 0
+     }
+    ],
+    [
+     8,
+     0,
+     {
+      "x": 540
+     }
+    ],
+    [
+     8,
+     0.6,
+     {
+      "x": 600
+     }
+    ],
+    [
+     10,
+     0,
+     {
+      "x": 540
+     }
+    ],
+    [
+     11,
+     0.3,
+     {
+      "x": 540,
+      "y": 0
+     }
+    ],
+    [
+     11,
+     0.8,
+     {
+      "x": 540,
+      "y": -90
+     }
+    ],
+    [
+     11,
+     1.5,
+     {
+      "x": 540,
+      "y": 0
+     }
+    ]
+   ],
+   "act": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     1,
+     0,
+     "shock"
+    ],
+    [
+     2,
+     0,
+     "look"
+    ],
+    [
+     3,
+     0.2,
+     "panic"
+    ],
+    [
+     4,
+     0,
+     "crouch"
+    ],
+    [
+     4,
+     1.0,
+     "torch"
+    ],
+    [
+     5,
+     0,
+     "dip"
+    ],
+    [
+     5,
+     1.0,
+     "torch"
+    ],
+    [
+     6,
+     0,
+     "scared"
+    ],
+    [
+     7,
+     0,
+     "panic"
+    ],
+    [
+     8,
+     0,
+     "shock"
+    ],
+    [
+     9,
+     0,
+     "hop"
+    ],
+    [
+     10,
+     0.3,
+     "point"
+    ],
+    [
+     11,
+     0,
+     "cheer"
+    ],
+    [
+     12,
+     0,
+     "worried"
+    ]
+   ],
+   "face": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     1,
+     0,
+     "shocked"
+    ],
+    [
+     2,
+     0,
+     "worried"
+    ],
+    [
+     3,
+     0,
+     "panic"
+    ],
+    [
+     4,
+     0,
+     "hopeful"
+    ],
+    [
+     5,
+     0,
+     "determined"
+    ],
+    [
+     6,
+     0,
+     "scared"
+    ],
+    [
+     7,
+     0,
+     "panic"
+    ],
+    [
+     8,
+     0,
+     "shocked"
+    ],
+    [
+     9,
+     0,
+     "smug"
+    ],
+    [
+     10,
+     0,
+     "hopeful"
+    ],
+    [
+     11,
+     0,
+     "cheer"
+    ],
+    [
+     12,
+     0,
+     "deadpan"
+    ]
+   ],
+   "state": [
+    [
+     0,
+     0,
+     {
+      "feet": "shoes",
+      "jacket": true,
+      "backpack": "back"
+     }
+    ],
+    [
+     3,
+     1.0,
+     {
+      "backpack": "none"
+     }
+    ],
+    [
+     4,
+     1.0,
+     {
+      "feet": "bare"
+     }
+    ]
+   ]
+  }
+ },
+ "props": [
+  {
+   "id": "fin",
+   "type": "shark_fin",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 900,
+      "y": 1450,
+      "scale": 1.4,
+      "facing": -1
+     }
+    ],
+    [
+     1,
+     1.0,
+     {
+      "x": 900
+     }
+    ],
+    [
+     2,
+     1.5,
+     {
+      "x": 170,
+      "facing": 1
+     }
+    ],
+    [
+     3,
+     0,
+     {
+      "x": 170
+     }
+    ],
+    [
+     3,
+     1.5,
+     {
+      "x": 900,
+      "facing": -1
+     }
+    ],
+    [
+     5,
+     0,
+     {
+      "x": 900
+     }
+    ],
+    [
+     5,
+     1.5,
+     {
+      "x": 720
+     }
+    ],
+    [
+     6,
+     0,
+     {
+      "x": 720
+     }
+    ],
+    [
+     8,
+     0,
+     {
+      "x": 720,
+      "y": 1450
+     }
+    ],
+    [
+     8,
+     1.0,
+     {
+      "x": 820,
+      "facing": -1
+     }
+    ],
+    [
+     9,
+     0,
+     {
+      "x": 820
+     }
+    ],
+    [
+     10,
+     1.5,
+     {
+      "x": 900
+     }
+    ]
+   ]
+  },
+  {
+   "id": "bait",
+   "type": "crate",
+   "z": 1,
+   "attach": "mia.held_top",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "size": 0,
+      "show": false
+     }
+    ],
+    [
+     4,
+     1.0,
+     {
+      "show": true,
+      "size": 0.6
+     }
+    ],
+    [
+     8,
+     0.1,
+     {
+      "size": 0.6
+     }
+    ],
+    [
+     8,
+     0.4,
+     {
+      "show": false
+     }
+    ]
+   ]
+  },
+  {
+   "id": "land",
+   "type": "palm_tree",
+   "z": -1,
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 2100,
+      "y": 1440,
+      "h": 520
+     }
+    ],
+    [
+     9,
+     0,
+     {
+      "x": 2100
+     }
+    ],
+    [
+     10,
+     0,
+     {
+      "x": 1500
+     }
+    ],
+    [
+     11,
+     0,
+     {
+      "x": 900
+     }
+    ]
+   ]
+  }
+ ],
+ "camera": [
+  [
+   0,
+   0,
+   {
+    "shot": "cover",
+    "on": "mia"
+   }
+  ],
+  [
+   1,
+   0,
+   {
+    "shot": "close",
+    "on": "mia"
+   },
+   0.7
+  ],
+  [
+   2,
+   0,
+   {
+    "frame": [
+     "mia",
+     "fin"
+    ],
+    "pad": 110,
+    "min": 0.6
+   },
+   0.8
+  ],
+  [
+   3,
+   0,
+   {
+    "shot": "medium",
+    "on": "mia"
+   },
+   0.5
+  ],
+  [
+   4,
+   0,
+   {
+    "shot": "feet",
+    "on": "mia"
+   },
+   0.6
+  ],
+  [
+   5,
+   0,
+   {
+    "shot": "medium",
+    "on": "mia",
+    "dx": -60
+   },
+   0.6
+  ],
+  [
+   6,
+   0,
+   {
+    "shot": "wide",
+    "on": "mia"
+   },
+   0.5
+  ],
+  [
+   7,
+   0,
+   {
+    "shot": "close",
+    "on": "mia",
+    "dy": -30
+   },
+   0.4
+  ],
+  [
+   8,
+   0,
+   {
+    "frame": [
+     "mia",
+     "fin"
+    ],
+    "pad": 110,
+    "min": 0.6
+   },
+   0.5
+  ],
+  [
+   9,
+   0,
+   {
+    "shot": "wide",
+    "on": "mia"
+   },
+   0.7
+  ],
+  [
+   10,
+   0,
+   {
+    "frame": [
+     "mia",
+     "land"
+    ],
+    "pad": 110,
+    "min": 0.55
+   },
+   0.8
+  ],
+  [
+   11,
+   0,
+   {
+    "shot": "medium",
+    "on": "mia"
+   },
+   0.5
+  ],
+  [
+   12,
+   0,
+   {
+    "shot": "feet",
+    "on": "mia",
+    "dx": -60
+   },
+   0.6
+  ]
+ ],
+ "sky": [
+  [
+   0,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   5,
+   1.5,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   6,
+   0.5,
+   {
+    "tod": 2
+   }
+  ],
+  [
+   8,
+   1.5,
+   {
+    "tod": 2
+   }
+  ],
+  [
+   9,
+   1.0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   10,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   10,
+   1.5,
+   {
+    "tod": 1
+   }
+  ],
+  [
+   12,
+   0,
+   {
+    "tod": 1
+   }
+  ]
+ ],
+ "env": [
+  [
+   0,
+   0,
+   {
+    "raft": 1,
+    "swell": 1
+   }
+  ],
+  [
+   6,
+   0,
+   {
+    "swell": 3
+   }
+  ],
+  [
+   9,
+   0,
+   {
+    "swell": 1
+   }
+  ]
+ ],
+ "weather": [
+  [
+   0,
+   0,
+   "spray"
+  ],
+  [
+   6,
+   0,
+   "rain"
+  ],
+  [
+   9,
+   0,
+   "spray"
+  ]
+ ],
+ "badges": [
+  [
+   1,
+   0.1,
+   "ONE WEEK"
+  ],
+  [
+   3,
+   0.3,
+   "DAY 2"
+  ],
+  [
+   6,
+   0,
+   "DAY 4"
+  ],
+  [
+   9,
+   0,
+   "DAY 6"
+  ],
+  [
+   10,
+   0.3,
+   "DAY 7"
+  ]
+ ],
+ "fx": [
+  [
+   1,
+   0.1,
+   {
+    "type": "shake",
+    "power": 12,
+    "dur": 0.4
+   }
+  ],
+  [
+   1,
+   0.2,
+   {
+    "type": "pop",
+    "text": "HELP!",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -90,
+    "color": "#ffde00",
+    "size": 130,
+    "rot": -6,
+    "dur": 1.0
+   }
+  ],
+  [
+   2,
+   0,
+   {
+    "type": "emit",
+    "kind": "splash",
+    "on": "fin.top",
+    "until": [
+     2,
+     1.5
+    ],
+    "rate": 4
+   }
+  ],
+  [
+   3,
+   0.8,
+   {
+    "type": "pop",
+    "text": "GONE!",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -90,
+    "color": "#ff7a1a",
+    "size": 140,
+    "rot": -8,
+    "dur": 1.0
+   }
+  ],
+  [
+   3,
+   0.8,
+   {
+    "type": "shake",
+    "power": 16,
+    "dur": 0.4
+   }
+  ],
+  [
+   4,
+   1.0,
+   {
+    "type": "pop",
+    "text": "BAIT",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -90,
+    "color": "#7fe7ff",
+    "size": 110,
+    "rot": 5,
+    "dur": 1.0
+   }
+  ],
+  [
+   5,
+   0.5,
+   {
+    "type": "burst",
+    "kind": "splash",
+    "on": "fin.top",
+    "n": 16
+   }
+  ],
+  [
+   6,
+   0.3,
+   {
+    "type": "flash",
+    "dur": 0.2
+   }
+  ],
+  [
+   6,
+   0.4,
+   {
+    "type": "pop",
+    "text": "STORM!",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -90,
+    "color": "#a9bcff",
+    "size": 140,
+    "rot": -6,
+    "dur": 1.0
+   }
+  ],
+  [
+   6,
+   0.4,
+   {
+    "type": "shake",
+    "power": 18,
+    "dur": 2.0
+   }
+  ],
+  [
+   7,
+   0,
+   {
+    "type": "burst",
+    "kind": "splash",
+    "on": "mia.feet_c",
+    "n": 30
+   }
+  ],
+  [
+   7,
+   0.5,
+   {
+    "type": "pop",
+    "text": "SPLASH!",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -90,
+    "color": "#7fe7ff",
+    "size": 120,
+    "rot": 7,
+    "dur": 1.0
+   }
+  ],
+  [
+   8,
+   0.3,
+   {
+    "type": "burst",
+    "kind": "splash",
+    "on": "mia.hand_l",
+    "n": 24
+   }
+  ],
+  [
+   8,
+   0.4,
+   {
+    "type": "pop",
+    "text": "CHOMP!",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -90,
+    "color": "#ff4040",
+    "size": 140,
+    "rot": -8,
+    "dur": 1.0
+   }
+  ],
+  [
+   8,
+   0.4,
+   {
+    "type": "shake",
+    "power": 22,
+    "dur": 0.5
+   }
+  ],
+  [
+   9,
+   0.2,
+   {
+    "type": "pop",
+    "text": "WHEEE",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -90,
+    "color": "#ffde00",
+    "size": 110,
+    "rot": 6,
+    "dur": 1.0
+   }
+  ],
+  [
+   10,
+   0.3,
+   {
+    "type": "burst",
+    "kind": "stars",
+    "on": "land.top",
+    "n": 18
+   }
+  ],
+  [
+   11,
+   0.1,
+   {
+    "type": "burst",
+    "kind": "confetti",
+    "on": "mia.top",
+    "n": 40
+   }
+  ],
+  [
+   11,
+   0.1,
+   {
+    "type": "pop",
+    "text": "SURVIVED!",
+    "on": "mia.top",
+    "dx": 0,
+    "dy": -130,
+    "color": "#7dff6a",
+    "size": 130,
+    "rot": -6,
+    "dur": 1.2
+   }
+  ],
+  [
+   12,
+   0.6,
+   {
+    "type": "pop",
+    "text": "TIP?",
+    "on": "fin.top",
+    "dx": 0,
+    "dy": -80,
+    "color": "#ffffff",
+    "size": 120,
+    "rot": -4,
+    "dur": 1.0
+   }
+  ]
+ ]
+}
