@@ -57,7 +57,7 @@ class Fields:
 
 class Story:
     def __init__(self, folder):
-        self.dir = Path(folder)
+        self.dir = Path(folder).resolve()
         self.plan = json.loads((self.dir / "plan.json").read_text())
         self.words = json.loads((self.dir / "words.json").read_text())
         self.vo_len = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
