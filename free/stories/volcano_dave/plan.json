@@ -1,0 +1,1005 @@
+{
+ "title_text": "WOULD YOU SURVIVE 24H IN A VOLCANO?",
+ "voice_text": "[whispers] Dave woke up... inside a volcano. [gasps] He had twenty-four hours to get out. [nervously] He stood on a rock, in a lake of lava. [excited] By hour three, his shoes had MELTED! [panicking] He wrapped his feet in his jacket. [hopeful] At noon, a helicopter flew over! [shouting] It didn't see him! [tense, whispering] By sunset... the lava was rising. [determined] He lit his backpack in the lava. [excited] He waved it like a torch! [gasps] The helicopter turned around! [laughs] They pulled him up by his belt. [triumphant] Dave survived. [deadpan] His shoes did not.",
+ "biome": "volcano",
+ "actors": {
+  "dave": {
+   "look": {},
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 540,
+      "y": 0,
+      "facing": 0
+     }
+    ],
+    [
+     2,
+     0,
+     {
+      "x": 540
+     }
+    ],
+    [
+     2,
+     1.4,
+     {
+      "x": 630
+     }
+    ],
+    [
+     7,
+     0.1,
+     {
+      "x": 630
+     }
+    ],
+    [
+     7,
+     0.8,
+     {
+      "x": 470
+     }
+    ],
+    [
+     7,
+     1.6,
+     {
+      "x": 660
+     }
+    ],
+    [
+     7,
+     2.4,
+     {
+      "x": 570
+     }
+    ],
+    [
+     11,
+     0.9,
+     {
+      "y": 0
+     }
+    ],
+    [
+     11,
+     1.5,
+     {
+      "y": -70
+     }
+    ],
+    [
+     12,
+     0,
+     {
+      "y": -140
+     }
+    ],
+    [
+     13,
+     0.2,
+     {
+      "y": -880
+     }
+    ]
+   ],
+   "act": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     1,
+     0.1,
+     "shock"
+    ],
+    [
+     2,
+     0,
+     "walk"
+    ],
+    [
+     2,
+     1.4,
+     "look"
+    ],
+    [
+     3,
+     0.2,
+     "hop"
+    ],
+    [
+     4,
+     0,
+     "wrap"
+    ],
+    [
+     4,
+     1.0,
+     "relieved"
+    ],
+    [
+     5,
+     0.15,
+     "wave"
+    ],
+    [
+     6,
+     0,
+     "sad"
+    ],
+    [
+     7,
+     0.1,
+     "run"
+    ],
+    [
+     7,
+     2.4,
+     "worried"
+    ],
+    [
+     8,
+     0,
+     "dip"
+    ],
+    [
+     8,
+     1.1,
+     "torch"
+    ],
+    [
+     9,
+     0,
+     "torchwave"
+    ],
+    [
+     10,
+     0,
+     "cheer"
+    ],
+    [
+     11,
+     0,
+     "torch"
+    ],
+    [
+     11,
+     0.9,
+     "dangle"
+    ]
+   ],
+   "face": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     1,
+     0,
+     "shocked"
+    ],
+    [
+     2,
+     0,
+     "worried"
+    ],
+    [
+     3,
+     0,
+     "panic"
+    ],
+    [
+     4,
+     0.9,
+     "relieved"
+    ],
+    [
+     5,
+     0,
+     "hopeful"
+    ],
+    [
+     5,
+     0.6,
+     "cheer"
+    ],
+    [
+     6,
+     0,
+     "sad"
+    ],
+    [
+     7,
+     0,
+     "scared"
+    ],
+    [
+     8,
+     0,
+     "determined"
+    ],
+    [
+     9,
+     0,
+     "happy"
+    ],
+    [
+     10,
+     0,
+     "cheer"
+    ],
+    [
+     11,
+     0,
+     "shocked"
+    ],
+    [
+     11,
+     1.0,
+     "happy"
+    ],
+    [
+     12,
+     0,
+     "cheer"
+    ]
+   ],
+   "state": [
+    [
+     0,
+     0,
+     {
+      "feet": "shoes",
+      "melt": 0,
+      "jacket": true,
+      "backpack": "back",
+      "burnt": 0
+     }
+    ],
+    [
+     3,
+     0.5,
+     {
+      "melt": 0
+     }
+    ],
+    [
+     3,
+     1.9,
+     {
+      "melt": 1
+     }
+    ],
+    [
+     3,
+     1.95,
+     {
+      "feet": "bare"
+     }
+    ],
+    [
+     4,
+     0.7,
+     {
+      "jacket": false,
+      "feet": "wrapped"
+     }
+    ],
+    [
+     8,
+     0.35,
+     {
+      "backpack": "hand"
+     }
+    ],
+    [
+     8,
+     1.0,
+     {
+      "burnt": 0
+     }
+    ],
+    [
+     9,
+     1.5,
+     {
+      "burnt": 0.6
+     }
+    ]
+   ]
+  }
+ },
+ "props": [
+  {
+   "id": "puddles",
+   "type": "shoe_puddles",
+   "z": -1,
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 630,
+      "y": 1432,
+      "gap": 46,
+      "show": false,
+      "sink": 0,
+      "bubble": 0
+     }
+    ],
+    [
+     3,
+     1.9,
+     {
+      "show": true
+     }
+    ],
+    [
+     13,
+     0.5,
+     {
+      "sink": 0,
+      "bubble": 1
+     }
+    ],
+    [
+     13,
+     1.4,
+     {
+      "sink": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "heli",
+   "type": "helicopter",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": -650,
+      "y": 520,
+      "facing": 1,
+      "scale": 1.0
+     }
+    ],
+    [
+     5,
+     0.1,
+     {
+      "x": -650,
+      "y": 520
+     }
+    ],
+    [
+     6,
+     1.0,
+     {
+      "x": 1750,
+      "y": 460
+     }
+    ],
+    [
+     10,
+     0,
+     {
+      "x": 1750,
+      "y": 470,
+      "facing": -1
+     }
+    ],
+    [
+     11,
+     0,
+     {
+      "x": 840,
+      "y": 430
+     }
+    ],
+    [
+     11,
+     1.0,
+     {
+      "x": 840,
+      "y": 430
+     }
+    ],
+    [
+     13,
+     0.2,
+     {
+      "x": 840,
+      "y": -310
+     }
+    ]
+   ]
+  },
+  {
+   "id": "torch",
+   "type": "flame",
+   "attach": "dave.held_top",
+   "z": 1,
+   "track": [
+    [
+     0,
+     0,
+     {
+      "size": 0,
+      "show": false
+     }
+    ],
+    [
+     8,
+     0.9,
+     {
+      "show": true,
+      "size": 0
+     }
+    ],
+    [
+     8,
+     1.3,
+     {
+      "size": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rope",
+   "type": "rope",
+   "from": "heli.hook",
+   "to": "dave.belt_r",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "drop": 0,
+      "sway": 1
+     }
+    ],
+    [
+     11,
+     0.05,
+     {
+      "drop": 0
+     }
+    ],
+    [
+     11,
+     0.8,
+     {
+      "drop": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "camera": [
+  [
+   0,
+   0,
+   {
+    "shot": "cover",
+    "on": "dave"
+   }
+  ],
+  [
+   1,
+   0,
+   {
+    "shot": "close",
+    "on": "dave"
+   },
+   0.8
+  ],
+  [
+   2,
+   0,
+   {
+    "shot": "wide",
+    "on": "dave"
+   },
+   0.9
+  ],
+  [
+   3,
+   0,
+   {
+    "shot": "feet",
+    "on": "dave"
+   },
+   0.5
+  ],
+  [
+   3,
+   0.75,
+   {
+    "shot": "feet",
+    "on": "dave",
+    "zoom_k": 1.5,
+    "dy": 125
+   },
+   0.4
+  ],
+  [
+   4,
+   0.1,
+   {
+    "shot": "medium",
+    "on": "dave"
+   },
+   0.6
+  ],
+  [
+   5,
+   0,
+   {
+    "shot": "wide",
+    "on": "dave",
+    "dy": -170
+   },
+   0.7
+  ],
+  [
+   6,
+   0.3,
+   {
+    "shot": "close",
+    "on": "dave"
+   },
+   0.7
+  ],
+  [
+   7,
+   0,
+   {
+    "shot": "wide",
+    "on": "dave"
+   },
+   0.8
+  ],
+  [
+   8,
+   0,
+   {
+    "shot": "medium",
+    "on": "dave",
+    "dx": -60
+   },
+   0.6
+  ],
+  [
+   9,
+   0,
+   {
+    "shot": "medium",
+    "on": "dave"
+   },
+   0.5
+  ],
+  [
+   10,
+   0,
+   {
+    "frame": [
+     "dave",
+     "heli"
+    ],
+    "pad": 110,
+    "min": 0.66
+   },
+   0.8
+  ],
+  [
+   11,
+   0,
+   {
+    "frame": [
+     "dave",
+     "heli"
+    ],
+    "pad": 110,
+    "min": 0.66
+   },
+   0.5
+  ],
+  [
+   13,
+   0,
+   {
+    "x": 630,
+    "y": 1320,
+    "zoom": 1.7
+   },
+   0.35
+  ]
+ ],
+ "sky": [
+  [
+   0,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   7,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   7,
+   1.8,
+   {
+    "tod": 1
+   }
+  ],
+  [
+   13,
+   0,
+   {
+    "tod": 1
+   }
+  ],
+  [
+   13,
+   1.6,
+   {
+    "tod": 1.15
+   }
+  ]
+ ],
+ "env": [
+  [
+   0,
+   0,
+   {
+    "lava_rise": 0
+   }
+  ],
+  [
+   7,
+   0.3,
+   {
+    "lava_rise": 0
+   }
+  ],
+  [
+   8,
+   0,
+   {
+    "lava_rise": 1
+   }
+  ]
+ ],
+ "weather": [
+  [
+   0,
+   0,
+   "embers"
+  ]
+ ],
+ "badges": [
+  [
+   1,
+   0.1,
+   "24 HOURS LEFT"
+  ],
+  [
+   3,
+   0,
+   "HOUR 3"
+  ],
+  [
+   5,
+   0,
+   "NOON"
+  ],
+  [
+   7,
+   0,
+   "SUNSET"
+  ]
+ ],
+ "fx": [
+  [
+   1,
+   0.1,
+   {
+    "type": "shake",
+    "power": 10,
+    "dur": 0.4
+   }
+  ],
+  [
+   3,
+   0.4,
+   {
+    "type": "emit",
+    "kind": "sizzle",
+    "on": "dave.foot_l",
+    "until": [
+     3,
+     2.0
+    ],
+    "rate": 10
+   }
+  ],
+  [
+   3,
+   0.4,
+   {
+    "type": "emit",
+    "kind": "sizzle",
+    "on": "dave.foot_r",
+    "until": [
+     3,
+     2.0
+    ],
+    "rate": 10
+   }
+  ],
+  [
+   3,
+   0.6,
+   {
+    "type": "emit",
+    "kind": "smoke",
+    "on": "dave.feet_c",
+    "until": [
+     3,
+     1.8
+    ],
+    "rate": 3
+   }
+  ],
+  [
+   3,
+   1.3,
+   {
+    "type": "pop",
+    "text": "MELTED!",
+    "on": "dave.feet_c",
+    "dy": -300,
+    "color": "#ff7a1a",
+    "size": 150
+   }
+  ],
+  [
+   3,
+   1.3,
+   {
+    "type": "shake",
+    "power": 22,
+    "dur": 0.6
+   }
+  ],
+  [
+   4,
+   0.7,
+   {
+    "type": "burst",
+    "kind": "puff",
+    "on": "dave.feet_c",
+    "n": 12
+   }
+  ],
+  [
+   4,
+   1.0,
+   {
+    "type": "pop",
+    "text": "PHEW",
+    "on": "dave.top",
+    "dy": -70,
+    "color": "#7fe7ff",
+    "size": 110,
+    "rot": 6,
+    "dur": 0.9
+   }
+  ],
+  [
+   5,
+   0.6,
+   {
+    "type": "pop",
+    "text": "HEY!!",
+    "on": "dave.top",
+    "dy": -90,
+    "size": 120,
+    "dur": 1.0
+   }
+  ],
+  [
+   6,
+   0.2,
+   {
+    "type": "pop",
+    "text": "NOOO...",
+    "on": "dave.top",
+    "dy": -70,
+    "color": "#a9bcff",
+    "size": 110,
+    "rot": 5,
+    "dur": 1.2
+   }
+  ],
+  [
+   7,
+   0.3,
+   {
+    "type": "shake",
+    "power": 12,
+    "dur": 2.2
+   }
+  ],
+  [
+   7,
+   0.6,
+   {
+    "type": "burst",
+    "kind": "sparks",
+    "on": [
+     380,
+     1450
+    ],
+    "n": 22
+   }
+  ],
+  [
+   7,
+   1.4,
+   {
+    "type": "burst",
+    "kind": "sparks",
+    "on": [
+     720,
+     1450
+    ],
+    "n": 22
+   }
+  ],
+  [
+   8,
+   0.9,
+   {
+    "type": "burst",
+    "kind": "sparks",
+    "on": "dave.held_top",
+    "n": 30
+   }
+  ],
+  [
+   8,
+   0.9,
+   {
+    "type": "flash",
+    "dur": 0.2
+   }
+  ],
+  [
+   8,
+   1.0,
+   {
+    "type": "pop",
+    "text": "FWOOSH!",
+    "on": "dave.held_top",
+    "dy": -130,
+    "color": "#ffb000",
+    "size": 130
+   }
+  ],
+  [
+   9,
+   0,
+   {
+    "type": "emit",
+    "kind": "sparks",
+    "on": "torch.top",
+    "until": [
+     11,
+     0
+    ],
+    "rate": 5
+   }
+  ],
+  [
+   10,
+   0.3,
+   {
+    "type": "pop",
+    "text": "!!!",
+    "on": "dave.top",
+    "dy": -70,
+    "size": 150,
+    "rot": 0,
+    "dur": 0.9
+   }
+  ],
+  [
+   11,
+   0.8,
+   {
+    "type": "shake",
+    "power": 18,
+    "dur": 0.4
+   }
+  ],
+  [
+   11,
+   0.8,
+   {
+    "type": "pop",
+    "text": "YANK!",
+    "on": "dave.belt_r",
+    "dx": 120,
+    "size": 120,
+    "rot": 10,
+    "dur": 0.9
+   }
+  ],
+  [
+   12,
+   0.1,
+   {
+    "type": "burst",
+    "kind": "confetti",
+    "on": "dave.top",
+    "n": 40
+   }
+  ],
+  [
+   12,
+   0.1,
+   {
+    "type": "pop",
+    "text": "SURVIVED!",
+    "on": "dave.top",
+    "dy": -130,
+    "color": "#7dff6a",
+    "size": 130,
+    "dur": 1.2
+   }
+  ],
+  [
+   13,
+   0.5,
+   {
+    "type": "emit",
+    "kind": "smoke",
+    "on": "puddles.c",
+    "until": [
+     13,
+     1.6
+    ],
+    "rate": 5
+   }
+  ],
+  [
+   13,
+   0.8,
+   {
+    "type": "pop",
+    "text": "RIP SHOES",
+    "on": "puddles.c",
+    "dy": -230,
+    "color": "#ffffff",
+    "size": 110,
+    "rot": -4,
+    "dur": 1.0
+   }
+  ]
+ ]
+}

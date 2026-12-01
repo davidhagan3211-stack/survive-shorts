@@ -1,14 +1,21 @@
-# Option C test: renders the free Python stickman version of the Dave story (free/stickman.py) on one runner.
-# Run: gh workflow run free-test.yml   -> artifact "free-python" (free_python.mp4, frame 0, contact sheet)
+# Free Python stickman engine test renders (free/engine, free/render.py), one runner, no paid APIs.
+# Run: gh workflow run free-test.yml [-f story=free/stories/volcano_dave]
+#   -> artifact "free-python": <story>.mp4, frame 0, contact sheet, background gallery, moves sheet
 name: free-test
 on:
   workflow_dispatch:
+    inputs:
+      story:
+        description: "Story folder"
+        default: "free/stories/volcano_dave"
 permissions:
   contents: read
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
+    env:
+      STORY: ${{ inputs.story || 'free/stories/volcano_dave' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
@@ -18,13 +25,24 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q pillow
-      - name: Render
-        run: time python free/stickman.py
+      - name: Render the story
+        run: |
+          [[ "$STORY" =~ ^free/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
+          time python free/render.py "$STORY"
+          name=$(basename "$STORY")
+          ffmpeg -y -v error -i "free/out/$name.mp4" -frames:v 1 "free/out/${name}_frame0.png"
+          ffmpeg -y -v error -i "free/out/$name.mp4" -vf "fps=1/2,scale=216:-1,tile=8x2" -frames:v 1 "free/out/${name}_sheet.png"
+      - name: Background gallery + moves sheet
+        run: |
+          python free/render.py --gallery
+          python free/render.py --moves
       - uses: actions/upload-artifact@v4
         with:
           name: free-python
           path: |
-            free/out/free_python.mp4
-            free/out/free_frame0.png
-            free/out/free_sheet.png
+            free/out/*.mp4
+            free/out/*_frame0.png
+            free/out/*_sheet.png
+            free/out/gallery.png
+            free/out/moves.png
           retention-days: 14

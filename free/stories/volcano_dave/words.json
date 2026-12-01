@@ -1,0 +1,583 @@
+[
+{
+"w": "Dave",
+"s": 0.336,
+"e": 0.4,
+"end": false,
+"comma": false
+},
+{
+"w": "woke",
+"s": 0.464,
+"e": 0.72,
+"end": false,
+"comma": false
+},
+{
+"w": "up",
+"s": 0.8,
+"e": 1.44,
+"end": false,
+"comma": true
+},
+{
+"w": "inside",
+"s": 1.509,
+"e": 1.92,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 1.96,
+"e": 2.0,
+"end": false,
+"comma": false
+},
+{
+"w": "volcano",
+"s": 2.08,
+"e": 2.72,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 3.253,
+"e": 3.36,
+"end": false,
+"comma": false
+},
+{
+"w": "had",
+"s": 3.4,
+"e": 3.52,
+"end": false,
+"comma": false
+},
+{
+"w": "twenty-four",
+"s": 3.554,
+"e": 3.92,
+"end": false,
+"comma": false
+},
+{
+"w": "hours",
+"s": 3.973,
+"e": 4.24,
+"end": false,
+"comma": false
+},
+{
+"w": "to",
+"s": 4.267,
+"e": 4.32,
+"end": false,
+"comma": false
+},
+{
+"w": "get",
+"s": 4.34,
+"e": 4.4,
+"end": false,
+"comma": false
+},
+{
+"w": "out",
+"s": 4.48,
+"e": 4.8,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 5.269,
+"e": 5.28,
+"end": false,
+"comma": false
+},
+{
+"w": "stood",
+"s": 5.32,
+"e": 5.52,
+"end": false,
+"comma": false
+},
+{
+"w": "on",
+"s": 5.573,
+"e": 5.68,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 5.76,
+"e": 5.84,
+"end": false,
+"comma": false
+},
+{
+"w": "rock",
+"s": 5.872,
+"e": 6.24,
+"end": false,
+"comma": true
+},
+{
+"w": "in",
+"s": 6.267,
+"e": 6.32,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 6.36,
+"e": 6.4,
+"end": false,
+"comma": false
+},
+{
+"w": "lake",
+"s": 6.48,
+"e": 6.8,
+"end": false,
+"comma": false
+},
+{
+"w": "of",
+"s": 6.88,
+"e": 7.04,
+"end": false,
+"comma": false
+},
+{
+"w": "lava",
+"s": 7.12,
+"e": 7.52,
+"end": true,
+"comma": false
+},
+{
+"w": "By",
+"s": 7.903,
+"e": 7.921,
+"end": false,
+"comma": false
+},
+{
+"w": "hour",
+"s": 7.985,
+"e": 8.241,
+"end": false,
+"comma": false
+},
+{
+"w": "three",
+"s": 8.294,
+"e": 8.641,
+"end": false,
+"comma": true
+},
+{
+"w": "his",
+"s": 8.681,
+"e": 8.801,
+"end": false,
+"comma": false
+},
+{
+"w": "shoes",
+"s": 8.868,
+"e": 9.201,
+"end": false,
+"comma": false
+},
+{
+"w": "had",
+"s": 9.261,
+"e": 9.441,
+"end": false,
+"comma": false
+},
+{
+"w": "MELTED",
+"s": 9.561,
+"e": 10.161,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 10.468,
+"e": 10.481,
+"end": false,
+"comma": false
+},
+{
+"w": "wrapped",
+"s": 10.521,
+"e": 10.801,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 10.821,
+"e": 10.881,
+"end": false,
+"comma": false
+},
+{
+"w": "feet",
+"s": 10.929,
+"e": 11.121,
+"end": false,
+"comma": false
+},
+{
+"w": "in",
+"s": 11.148,
+"e": 11.201,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 11.241,
+"e": 11.361,
+"end": false,
+"comma": false
+},
+{
+"w": "jacket",
+"s": 11.418,
+"e": 11.921,
+"end": true,
+"comma": false
+},
+{
+"w": "At",
+"s": 12.148,
+"e": 12.161,
+"end": false,
+"comma": false
+},
+{
+"w": "noon",
+"s": 12.225,
+"e": 12.561,
+"end": false,
+"comma": true
+},
+{
+"w": "a",
+"s": 12.641,
+"e": 12.721,
+"end": false,
+"comma": false
+},
+{
+"w": "helicopter",
+"s": 12.772,
+"e": 13.281,
+"end": false,
+"comma": false
+},
+{
+"w": "flew",
+"s": 13.313,
+"e": 13.441,
+"end": false,
+"comma": false
+},
+{
+"w": "over",
+"s": 13.505,
+"e": 13.961,
+"end": true,
+"comma": false
+},
+{
+"w": "It",
+"s": 14.228,
+"e": 14.241,
+"end": false,
+"comma": false
+},
+{
+"w": "didn't",
+"s": 14.305,
+"e": 14.641,
+"end": false,
+"comma": false
+},
+{
+"w": "see",
+"s": 14.701,
+"e": 14.881,
+"end": false,
+"comma": false
+},
+{
+"w": "him",
+"s": 14.981,
+"e": 15.561,
+"end": true,
+"comma": false
+},
+{
+"w": "By",
+"s": 15.986,
+"e": 16.001,
+"end": false,
+"comma": false
+},
+{
+"w": "sunset",
+"s": 16.07,
+"e": 16.801,
+"end": false,
+"comma": true
+},
+{
+"w": "the",
+"s": 16.841,
+"e": 16.961,
+"end": false,
+"comma": false
+},
+{
+"w": "lava",
+"s": 17.041,
+"e": 17.361,
+"end": false,
+"comma": false
+},
+{
+"w": "was",
+"s": 17.461,
+"e": 17.761,
+"end": false,
+"comma": false
+},
+{
+"w": "rising",
+"s": 17.818,
+"e": 18.241,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 18.703,
+"e": 18.81,
+"end": false,
+"comma": false
+},
+{
+"w": "lit",
+"s": 18.85,
+"e": 18.97,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 19.01,
+"e": 19.13,
+"end": false,
+"comma": false
+},
+{
+"w": "backpack",
+"s": 19.183,
+"e": 19.61,
+"end": false,
+"comma": false
+},
+{
+"w": "in",
+"s": 19.69,
+"e": 19.85,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 19.89,
+"e": 20.01,
+"end": false,
+"comma": false
+},
+{
+"w": "lava",
+"s": 20.074,
+"e": 20.41,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 20.628,
+"e": 20.655,
+"end": false,
+"comma": false
+},
+{
+"w": "waved",
+"s": 20.695,
+"e": 20.895,
+"end": false,
+"comma": false
+},
+{
+"w": "it",
+"s": 20.948,
+"e": 21.055,
+"end": false,
+"comma": false
+},
+{
+"w": "like",
+"s": 21.071,
+"e": 21.135,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 21.175,
+"e": 21.215,
+"end": false,
+"comma": false
+},
+{
+"w": "torch",
+"s": 21.282,
+"e": 21.695,
+"end": true,
+"comma": false
+},
+{
+"w": "The",
+"s": 22.035,
+"e": 22.095,
+"end": false,
+"comma": false
+},
+{
+"w": "helicopter",
+"s": 22.139,
+"e": 22.575,
+"end": false,
+"comma": false
+},
+{
+"w": "turned",
+"s": 22.609,
+"e": 22.815,
+"end": false,
+"comma": false
+},
+{
+"w": "around",
+"s": 22.884,
+"e": 23.375,
+"end": true,
+"comma": false
+},
+{
+"w": "They",
+"s": 23.951,
+"e": 24.015,
+"end": false,
+"comma": false
+},
+{
+"w": "pulled",
+"s": 24.061,
+"e": 24.335,
+"end": false,
+"comma": false
+},
+{
+"w": "him",
+"s": 24.375,
+"e": 24.495,
+"end": false,
+"comma": false
+},
+{
+"w": "up",
+"s": 24.548,
+"e": 24.655,
+"end": false,
+"comma": false
+},
+{
+"w": "by",
+"s": 24.708,
+"e": 24.815,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 24.855,
+"e": 24.975,
+"end": false,
+"comma": false
+},
+{
+"w": "belt",
+"s": 25.055,
+"e": 25.455,
+"end": true,
+"comma": false
+},
+{
+"w": "Dave",
+"s": 25.832,
+"e": 26.024,
+"end": false,
+"comma": false
+},
+{
+"w": "survived",
+"s": 26.086,
+"e": 26.664,
+"end": true,
+"comma": false
+},
+{
+"w": "His",
+"s": 27.114,
+"e": 27.144,
+"end": false,
+"comma": false
+},
+{
+"w": "shoes",
+"s": 27.211,
+"e": 27.544,
+"end": false,
+"comma": false
+},
+{
+"w": "did",
+"s": 27.584,
+"e": 27.704,
+"end": false,
+"comma": false
+},
+{
+"w": "not",
+"s": 27.784,
+"e": 28.104,
+"end": true,
+"comma": false
+}
+]
