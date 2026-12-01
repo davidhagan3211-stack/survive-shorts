@@ -1,0 +1,10 @@
+# private keys: never commit
+keys.env
+# test + render output
+test/out/
+out/
+__pycache__/
+.venv/
+free/out/
+test-videos/
+voice-samples/

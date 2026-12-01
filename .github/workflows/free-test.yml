@@ -1,0 +1,30 @@
+# Option C test: renders the free Python stickman version of the Dave story (free/stickman.py) on one runner.
+# Run: gh workflow run free-test.yml   -> artifact "free-python" (free_python.mp4, frame 0, contact sheet)
+name: free-test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg + Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+      - name: Render
+        run: time python free/stickman.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: free-python
+          path: |
+            free/out/free_python.mp4
+            free/out/free_frame0.png
+            free/out/free_sheet.png
+          retention-days: 14
