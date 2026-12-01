@@ -15,3 +15,5 @@ voice-samples/
 free/stories/*/words.json
 # Google OAuth client file (bot/youtube_auth.py)
 client_secret*.json
+# bot scratch files
+bot_out/

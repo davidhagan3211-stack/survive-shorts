@@ -4,6 +4,7 @@
     python free/render.py free/stories/volcano_dave --frames 0,120,300    # PNGs only (cheap check)
     python free/render.py --gallery                                       # every world x day/sunset/night
     python free/render.py --moves                                         # walk / run / climb / ... sheet
+    python free/render.py free/stories/<name> --sheet    # frame 0 + one frame per beat, labelled (needs the voice)
 """
 import argparse
 import sys
@@ -54,6 +55,7 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--gallery", action="store_true")
     ap.add_argument("--moves", action="store_true")
+    ap.add_argument("--sheet", action="store_true")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     if a.gallery:
@@ -72,6 +74,29 @@ def main():
         sheet(tiles, 9, OUT / "moves.png", tw=200)
         return
     story = Path(a.story)
+    if a.sheet:
+        s = Story(story)
+        sents, cur = [], []
+        for w in s.words:
+            cur.append(w["w"])
+            if w["end"]:
+                sents.append(" ".join(cur))
+                cur = []
+        tiles = []
+        for b, t0 in enumerate([0.0] + s.beats):
+            if b == 0:
+                t, label = 0.0, "FRAME 0 (thumbnail)"
+            else:
+                bi = b - 1
+                t1 = s.beats[bi + 1] if bi + 1 < len(s.beats) else s.total
+                t, label = t0 + 0.75 * (t1 - t0), f"{bi}: " + (sents[bi] if bi < len(sents) else "")
+            im = s.frame(int(t * 30))
+            dr = ImageDraw.Draw(im)
+            dr.rectangle([0, 1780, W, H], fill=(0, 0, 0))
+            dr.text((W / 2, 1850), label[:46], font=font(44), fill=(255, 255, 255), anchor="mm")
+            tiles.append(im)
+        sheet(tiles, 5, OUT / f"{story.name}_beats.png", tw=300)
+        return
     if a.frames:
         s = Story(story)
         for n in a.frames.split(","):

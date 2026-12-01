@@ -1,0 +1,36 @@
+# biome | scenario (sparks: the idea maker mixes and improves them)
+volcano | stuck on a rock in a lava lake
+volcano | locked inside a volcano observatory as it erupts
+volcano | your hot-air balloon is drifting into an active crater
+volcano | the floor of a lava cave is slowly melting
+volcano | a volcano is about to erupt under your summer camp
+desert | lost in the desert with one bottle of water
+desert | your car broke down in the middle of a sandstorm
+desert | trapped in a pyramid when the door seals shut
+desert | stranded on a giant sand dune that keeps moving
+desert | a scorpion is in your only shoe
+ocean | adrift on a tiny raft with a shark circling
+ocean | your cruise ship left without you on a deserted island
+ocean | stuck on a lifebuoy in the middle of a storm
+ocean | a giant wave is heading for your beach hut
+ocean | your submarine window just cracked
+space | locked outside the space station
+space | your rocket ran out of fuel halfway to the Moon
+space | stranded on the Moon with a flat moon buggy tyre
+space | a meteor shower is heading for your satellite
+space | your oxygen tank has a tiny leak
+jungle | lost in the jungle after your plane landed in a tree
+jungle | a tiger fell asleep on your only exit
+jungle | stuck in quicksand with a vine just out of reach
+jungle | chased by angry monkeys who stole your map
+jungle | a giant snake is guarding the only river crossing
+arctic | stranded on a melting ice floe
+arctic | your igloo is collapsing during a blizzard
+arctic | a polar bear wants your sandwich
+arctic | your snowmobile fell through the ice
+arctic | locked out of your cabin at minus forty
+city | trapped on a skyscraper roof in a storm
+city | stuck in a broken lift for a whole weekend
+city | locked in a shopping mall overnight
+city | the power went out in the whole city for a week
+city | your umbrella turns into a parachute on a windy roof

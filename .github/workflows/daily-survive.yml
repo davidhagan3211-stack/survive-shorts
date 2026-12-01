@@ -1,0 +1,240 @@
+# The survive bot ("Never Solved"): at 09:00 and 16:00 UK time, 5 ideas on Telegram (its own bot, messages start
+# "🧭 NEVER SOLVED") -> your pick (or the top score after 60 min) -> Claude Code writes plan.json, makes the voice
+# in the cloud (ElevenLabs v3, never committed), checks and stages it -> free Python render (~2 min, one runner)
+# -> YouTube PUBLIC on Never Solved with the cover as the custom thumbnail -> used_ideas.txt -> link on Telegram.
+#
+# The schedule only runs when the repository variable SCHEDULE_ON is "true" (gh variable set SCHEDULE_ON -b true).
+# Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, CLAUDE_CODE_OAUTH_TOKEN, ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID,
+#          YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (Never Solved's own login)
+# Test by hand: gh workflow run daily-survive.yml [-f idea="Would you survive ..."] [-f upload=false]
+name: daily-survive
+run-name: survive (${{ github.event_name == 'schedule' && github.event.schedule || 'by hand' }})
+
+on:
+  schedule:
+    # GitHub's clock is UTC. 09:00/16:00 UK = 09/16 UTC in winter, 08/15 UTC in summer: all four start and the
+    # first step lets only the two that are 09:00 or 16:00 in London go on.
+    - cron: "0 8 * * *"
+    - cron: "0 9 * * *"
+    - cron: "0 15 * * *"
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+    inputs:
+      idea:
+        description: "Your own idea, e.g. Would you survive a week on a raft? (blank = 5 ideas on Telegram)"
+        default: ""
+      name:
+        description: "Folder name for your own idea (blank = made from the idea)"
+        default: ""
+      wait_minutes:
+        description: "Minutes to wait for your Telegram reply"
+        default: "60"
+      upload:
+        description: "Upload to YouTube (Never Solved, public)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: daily-survive
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+jobs:
+  pick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 280
+    outputs:
+      skip: ${{ steps.gate.outputs.go == 'false' && 'true' || steps.pick.outputs.skip }}
+      name: ${{ steps.pick.outputs.name }}
+    steps:
+      - name: Is the schedule on, and is it 09:00 or 16:00 in London?
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHED: ${{ github.event.schedule }}
+          ON: ${{ vars.SCHEDULE_ON }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; echo "slot=Test run" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$ON" != "true" ]; then echo "go=false" >> "$GITHUB_OUTPUT"; echo "schedule is off (SCHEDULE_ON)"; exit 0; fi
+          utc_h=$(echo "$SCHED" | awk '{print $2}')
+          lh=$(TZ=Europe/London date -d "$(date -u +%F) $(printf %02d "$utc_h"):00 UTC" +%H)
+          echo "cron $SCHED = ${lh}:00 in London"
+          case "$lh" in
+            09) echo "go=true" >> "$GITHUB_OUTPUT"; echo "slot=Morning (09:00)" >> "$GITHUB_OUTPUT" ;;
+            16) echo "go=true" >> "$GITHUB_OUTPUT"; echo "slot=Afternoon (16:00)" >> "$GITHUB_OUTPUT" ;;
+            *)  echo "go=false" >> "$GITHUB_OUTPUT"; echo "not this one (clock change twin)" ;;
+          esac
+
+      - uses: actions/checkout@v5
+        if: steps.gate.outputs.go == 'true'
+
+      - name: Install Claude Code
+        if: steps.gate.outputs.go == 'true'
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: 5 ideas -> Telegram -> your pick
+        id: pick
+        if: steps.gate.outputs.go == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          IDEA: ${{ inputs.idea }}
+          IDEA_NAME: ${{ inputs.name }}
+          WAIT: ${{ inputs.wait_minutes || '60' }}
+          SLOT: ${{ steps.gate.outputs.slot }}
+        run: python3 bot/pick.py --out bot_out/idea.json --wait-minutes "$WAIT" --slot "$SLOT" --idea "$IDEA" --name "$IDEA_NAME"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.pick.outputs.skip == 'false'
+        with:
+          name: bot-idea
+          path: bot_out/idea.json
+          retention-days: 7
+
+  make:
+    needs: pick
+    if: needs.pick.outputs.skip == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      NAME: ${{ needs.pick.outputs.name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: FFmpeg, Pillow, Claude Code
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q pillow
+          npm install -g @anthropic-ai/claude-code
+      - uses: actions/download-artifact@v4
+        with:
+          name: bot-idea
+          path: bot_out/
+
+      - name: Claude writes the plan, makes the voice, checks and stages it
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          [[ "$NAME" =~ ^[a-z0-9_]+$ ]] || { echo "::error::bad video name"; exit 1; }
+          python - <<'EOF'
+          import os, pathlib
+          idea = pathlib.Path("bot_out/idea.json").read_text()
+          t = pathlib.Path("bot/write_prompt.md").read_text()
+          pathlib.Path("bot_out/prompt.md").write_text(t.replace("{idea}", idea).replace("{name}", os.environ["NAME"]))
+          EOF
+          claude -p "$(cat bot_out/prompt.md)" --dangerously-skip-permissions --max-turns 300 \
+            --output-format text 2>&1 | tee bot_out/claude.log
+          tail -3 bot_out/claude.log | grep -q "DONE $NAME" || echo "::warning::Claude didn't say DONE (checking anyway)"
+
+      - name: Check it myself (must be 0 problems, voice made, never committed)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          D="free/stories/$NAME"
+          for f in plan.json meta.json; do test -f "$D/$f" || { echo "::error::$D/$f is missing"; exit 1; }; done
+          [ -f "$D/vo.mp3" ] && [ -f "$D/words.json" ] || python free/voice.py "$D"
+          python free/check.py "$D" | tee bot_out/check.txt
+          grep -q "^0 problem(s)" bot_out/check.txt || { echo "::error::the plan check found problems"; exit 1; }
+
+      - name: Render (one runner, ~2 min) + cover.jpg (frame 0) + beat sheet
+        run: |
+          D="free/stories/$NAME"
+          time python free/render.py "$D" --out "bot_out/video.mp4"
+          ffmpeg -y -v error -i bot_out/video.mp4 -frames:v 1 -q:v 2 bot_out/cover.jpg
+          python free/render.py "$D" --sheet && cp "free/out/${NAME}_beats.png" bot_out/beats.png
+          ffprobe -v error -show_entries format=duration -of csv=p=0 bot_out/video.mp4
+
+      - name: Commit the plan (never the voice)
+        run: |
+          D="free/stories/$NAME"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$D/plan.json" "$D/meta.json"
+          if git diff --cached --name-only | grep -qiE '\.(mp3|wav|m4a)$'; then echo "::error::a voice file was staged"; exit 1; fi
+          git commit -q -m "video: $NAME (survive bot)"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 10; done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ needs.pick.outputs.name }}
+          path: |
+            bot_out/video.mp4
+            bot_out/cover.jpg
+            bot_out/beats.png
+          retention-days: 3          # it has the voice in it: kept briefly
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bot-write-log
+          path: |
+            bot_out/claude.log
+            bot_out/check.txt
+          retention-days: 14
+
+  publish:
+    needs: [pick, make]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      NAME: ${{ needs.pick.outputs.name }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - run: git pull -q --rebase origin "${{ github.ref_name }}"
+      - uses: actions/download-artifact@v4
+        with:
+          name: video-${{ needs.pick.outputs.name }}
+          path: bot_out/
+      - uses: actions/download-artifact@v4
+        with:
+          name: bot-idea
+          path: bot_out/
+      - name: YouTube (public, Never Solved) + thumbnail + log + Telegram
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          UPLOAD: ${{ github.event_name == 'schedule' || inputs.upload }}
+        run: |
+          extra=""; [ "$UPLOAD" = "true" ] || extra="--no-upload"
+          python3 bot/publish.py --video bot_out/video.mp4 --cover bot_out/cover.jpg --idea bot_out/idea.json \
+            --meta "free/stories/$NAME/meta.json" $extra
+      - name: Save used_ideas.txt
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add used_ideas.txt
+          git diff --cached --quiet && exit 0
+          git commit -q -m "used ideas: $NAME"
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 10; done
+
+  tell-me-if-it-failed:
+    needs: [pick, make, publish]
+    if: failure()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          R: ${{ format('pick={0} make={1} publish={2}', needs.pick.result, needs.make.result, needs.publish.result) }}
+        run: |
+          python3 bot/tg.py send "⚠️ The survive video failed ($R). Details: $RUN"
