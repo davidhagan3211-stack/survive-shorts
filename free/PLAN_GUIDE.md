@@ -79,7 +79,8 @@ helicopter · flame (size 0..1+) · campfire (size) · shoe_puddles (gap, sink 0
 palm_tree (h) · cactus (h) · iceberg (w) · igloo · rocket (thrust 0..1) · crate (size) · ladder (h) · sign (text) ·
 boulder (r) · tree (h) · car (color) · lamp_post (on) · satellite · lifebuoy ·
 pole (a stick / fishing rod held in a hand: `"attach": "mia.hand_r"`, fields angle -90..90 (0 = straight up,
-positive leans right), length, line (0 = no string), item: shoe | fish | flag | bucket | none; anchor `id.tip`).
+positive leans right), length, line (0 = no string), item: shoe | fish | flag | bucket | none; anchor `id.tip`) ·
+pan (a frying pan held in a hand: `"attach": "rosa.hand_r"`, angle, scale, clang 0/1 = impact lines).
 Anything a sentence names must be ON SCREEN in that beat: if no prop fits, show it with a pole item, a sign, a
 pop word or a burst, or change the sentence.
 Off-screen = x below -500 or above 1600. Things fly in by easing x between two keys.

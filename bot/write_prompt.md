@@ -3,6 +3,9 @@
 You are running **unattended on a GitHub Actions runner** for the "Never Solved" survive bot. Nobody is watching:
 never ask a question, never wait for an answer. Decide sensibly and carry on. Use `python` (packages installed).
 Don't run git (the workflow commits for you) and don't render the full video (the next step does).
+**Only create or edit files inside `free/stories/{name}/`.** Never change the engine, the guide, the checker or
+anything else: those changes are thrown away before the video is checked and rendered. If nothing in the library
+can show something, use what exists (a pole item, a sign, a pop word, a burst) or change the sentence.
 
 ## The idea (chosen on Telegram)
 

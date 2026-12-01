@@ -140,6 +140,16 @@ jobs:
             --output-format text 2>&1 | tee bot_out/claude.log
           tail -3 bot_out/claude.log | grep -q "DONE $NAME" || echo "::warning::Claude didn't say DONE (checking anyway)"
 
+      - name: Undo any change outside the story folder (the engine only changes by review)
+        run: |
+          changed=$(git status --porcelain | awk '{print $2}' | grep -v "^free/stories/$NAME/" || true)
+          if [ -n "$changed" ]; then
+            echo "::warning::Claude changed files outside its folder (undone): $(echo $changed | tr '\n' ' ')"
+            git checkout -- $(git ls-files -m | grep -v "^free/stories/$NAME/") 2>/dev/null || true
+            git clean -fdq -e "free/stories/$NAME" -- free/engine bot .github 2>/dev/null || true
+          fi
+          git status --short
+
       - name: Check it myself (must be 0 problems, voice made, never committed)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -167,7 +177,8 @@ jobs:
           git add "$D/plan.json" "$D/meta.json"
           if git diff --cached --name-only | grep -qiE '\.(mp3|wav|m4a)$'; then echo "::error::a voice file was staged"; exit 1; fi
           git commit -q -m "video: $NAME (survive bot)"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 10; done
+          ok=0; for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && { ok=1; break; }; sleep 10; done
+          [ "$ok" = 1 ] || { echo "::error::could not push the plan"; exit 1; }
 
       - uses: actions/upload-artifact@v4
         with:
@@ -225,7 +236,8 @@ jobs:
           git add used_ideas.txt
           git diff --cached --quiet && exit 0
           git commit -q -m "used ideas: $NAME"
-          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 10; done
+          ok=0; for i in 1 2 3 4 5; do git pull -q --rebase --autostash && git push -q && { ok=1; break; }; sleep 10; done
+          [ "$ok" = 1 ] || { echo "::error::could not push used_ideas.txt"; exit 1; }
 
   tell-me-if-it-failed:
     needs: [pick, make, publish]

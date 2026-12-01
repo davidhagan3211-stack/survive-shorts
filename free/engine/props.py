@@ -325,10 +325,31 @@ def pole(d, c, t, p):
     return a
 
 
+def pan(d, c, t, p):
+    """A frying pan, usually held in a hand ("attach": "rosa.hand_r"); angle 0 = handle pointing down."""
+    x, y = p["x"], p["y"]
+    ang = math.radians(p.get("angle", 160))
+    ln = 110 * p.get("scale", 1.0)
+    cx, cy = x + math.sin(ang) * ln, y + math.cos(ang) * ln
+    r = 62 * p.get("scale", 1.0)
+    a = dict(top=(cx, cy - r), c=(cx, cy), box=(cx - r - 20, cy - r - 20, cx + r + 20, cy + r + 20))
+    if d is None:
+        return a
+    stick(d, c, [(x, y), (cx - math.sin(ang) * r * 0.8, cy - math.cos(ang) * r * 0.8)], 16, (60, 40, 30), line=INK, lw=4)
+    circ(d, c, cx, cy, r, (70, 72, 82))
+    circ(d, c, cx - r * 0.25, cy - r * 0.25, r * 0.35, (110, 112, 124), line=None)
+    if p.get("clang", 0) > 0:                        # impact lines when it is banged
+        for q in range(6):
+            aa = q * math.pi / 3 + t * 2
+            stick(d, c, [(cx + math.cos(aa) * (r + 14), cy + math.sin(aa) * (r + 14)),
+                         (cx + math.cos(aa) * (r + 40), cy + math.sin(aa) * (r + 40))], 7, (255, 222, 0))
+    return a
+
+
 PROPS = dict(helicopter=helicopter, flame=flame, campfire=campfire, shoe_puddles=shoe_puddles, raft=raft,
              shark_fin=shark_fin, palm_tree=palm_tree, cactus=cactus, iceberg=iceberg, igloo=igloo, rocket=rocket,
              crate=crate, ladder=ladder, sign=sign, boulder=boulder, tree=tree, car=car, lamp_post=lamp_post,
-             satellite=satellite, lifebuoy=lifebuoy, pole=pole)
+             satellite=satellite, lifebuoy=lifebuoy, pole=pole, pan=pan)
 
 
 def rope(d, c, t, a, b, drop=1.0, sway=1.0):
