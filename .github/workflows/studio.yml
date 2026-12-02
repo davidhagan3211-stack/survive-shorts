@@ -43,7 +43,15 @@ jobs:
           sudo apt-get install -y -qq xvfb libgl1 libglx-mesa0 libegl1 mesa-utils libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 ffmpeg >/dev/null
           if [ ! -x ~/blender/blender ]; then
             v=${BLENDER%.*}
-            curl -sL "https://download.blender.org/release/Blender$v/blender-$BLENDER-linux-x64.tar.xz" | tar -xJ -C ~
+            f="Blender$v/blender-$BLENDER-linux-x64.tar.xz"
+            for m in https://mirrors.ocf.berkeley.edu/blender/release https://ftp.nluug.nl/pub/graphics/blender/release \
+                     https://mirror.clarkson.edu/blender/release https://download.blender.org/release; do
+              for try in 1 2; do
+                curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/b.tar.xz "$m/$f" && xz -t /tmp/b.tar.xz && break 2
+                echo "mirror $m failed"; sleep $((RANDOM % 10 + 3))
+              done
+            done
+            tar -xJf /tmp/b.tar.xz -C ~ && rm /tmp/b.tar.xz
             mv ~/blender-$BLENDER-linux-x64 ~/blender
           fi
           ~/blender/blender --version | head -1
