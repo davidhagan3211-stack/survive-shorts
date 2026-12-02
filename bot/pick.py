@@ -56,7 +56,7 @@ def sparks(n, rng, used):
 PROMPT = """You are pitching ideas for "Never Solved", a YouTube Shorts channel of 30-second stickman animations:
 "Would you survive ...?" Each video follows ONE named stickman hero through a survival scenario: short past-tense
 narration, time jumps, a clever survival trick, a reversal and a dry punchline. Read free/PLAN_GUIDE.md (format and
-what the engine can draw) and free/stories/volcano_dave/plan.json (a finished example) first.
+what the engine can draw, and the "Story rules") and free/stories/sandstorm_omar/plan.json (the reference) first.
 
 Sparks (biome / scenario / time limit / twist). Most are weak on purpose: merge, twist or improve them:
 {sparks}
@@ -67,18 +67,22 @@ hero name):
 
 Make exactly 5 strong, different ideas, using at least 3 different biomes. Each one:
 - biome: one of {biomes}. Everything the story needs must be drawable with the engine's props and moves
-  (PLAN_GUIDE.md): no crowds, no detailed animals except a shark fin, nothing gory.
+  (PLAN_GUIDE.md): no crowds, no animals except a shark fin or a fox, nothing gory.
+- key_object: the ONE everyday object the whole story turns on (a ball of string, a frying pan, a phone): it is in
+  the title, it causes the problem AND the solution. It must be drawable (an existing prop, or easy to show).
+- The story must work with the sound off (every step visible) and every event must matter. If it has a storm,
+  the storm must be seen (dark sky, storm weather), not just said.
 - title_text: the cover, "WOULD YOU SURVIVE <SCENARIO>?" in 5-8 words, ALL CAPS, instantly visual.
 - hero: a short, friendly first name (not Dave).
 - first_line: sentence 1 of the script: names the hero and drops them in the danger, under 10 words.
 - trick: the clever (but harmless, not copyable-dangerous) survival move.
 - last_line: a dry, funny punchline.
-- score 0-20 honestly: hook is instantly visual (0-4), stakes (0-4), cleverness of the trick (0-4),
+- score 0-20 honestly: hook is instantly visual (0-4), stakes (0-4), cleverness of the trick + key object (0-4),
   visual variety the engine can show (0-4), punchline (0-4). Spread the scores.
 
 Answer with ONLY a JSON array, no other text:
 [{{"name": "short_snake_case_folder_name", "title_text": "WOULD YOU SURVIVE ...?", "biome": "ocean",
-   "hero": "Mia", "first_line": "...", "story": "2 sentences: how it escalates", "trick": "...",
+   "hero": "Mia", "first_line": "...", "story": "2 sentences: how it escalates", "key_object": "...", "trick": "...",
    "last_line": "...", "sparks": "the spark it came from", "score": 15, "why": "strongest and weakest point"}}, ...]
 """
 

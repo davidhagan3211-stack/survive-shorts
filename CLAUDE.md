@@ -19,3 +19,10 @@
 Format (the user's, from Mark Ai Guy's stickman Shorts): 30 s, the hero named in line 1, short past-tense sentences,
 time jumps, a clever trick, a punchline ending. Frame 0 = the thumbnail: huge "WOULD YOU SURVIVE ...?" text, the hero
 big, bright colours. Ropes go to the belt or a hand, never near the head.
+
+House rules (the user's, 2026-12-02, from `sandstorm_brief.txt`; in PLAN_GUIDE.md "Story rules", enforced by
+check.py, taught in bot/write_prompt.md): mute test, every event matters, constant movement, varied shots, one key
+object central to the plot, weather matches the story (storm = dark stormy sky, never sunny), all signs/text fully
+in frame, time badges count one clear direction. Reference plan: `free/stories/sandstorm_omar` ("long", 45-60 s).
+Engine changes: never change a plan's meaning silently; old published stories (sandstorm_string, ice_floe_phone)
+don't pass the new rules and don't need to.
