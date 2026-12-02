@@ -1,0 +1,731 @@
+{
+ "title_text": "WOULD YOU SURVIVE 1% BATTERY ON ICE?",
+ "voice_text": "[whispers] Finn woke up... on a melting ice floe. [gasps] His phone had one percent battery. [nervously] By hour six, the shore vanished. [hopeful] At noon, a ship passed by. [shouting] It didn't see him! [determined] Finn polished a slab of ice like glass. [tense, whispering] At dusk, he lit the phone screen. [excited] He bounced a flash off it! [gasps] The ship turned around! [relieved] They pulled him aboard. [triumphant] Finn survived. [deadpan] The phone died saying it was fine.",
+ "biome": "arctic",
+ "actors": {
+  "finn": {
+   "look": {
+    "hoodie": "#ff8a1a",
+    "pants": "#2c4fa8",
+    "hat": "cap",
+    "hat_color": "#e0313a"
+   },
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 540,
+      "y": 0,
+      "facing": 0
+     }
+    ],
+    [
+     2,
+     0,
+     {
+      "x": 540
+     }
+    ],
+    [
+     2,
+     1.2,
+     {
+      "x": 620
+     }
+    ],
+    [
+     4,
+     0,
+     {
+      "x": 520
+     }
+    ],
+    [
+     5,
+     0,
+     {
+      "x": 560
+     }
+    ],
+    [
+     9,
+     0,
+     {
+      "y": 0
+     }
+    ],
+    [
+     9,
+     1,
+     {
+      "y": -60
+     }
+    ]
+   ],
+   "act": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     1,
+     0,
+     "shock"
+    ],
+    [
+     2,
+     0,
+     "look"
+    ],
+    [
+     3,
+     0,
+     "wave"
+    ],
+    [
+     4,
+     0,
+     "panic"
+    ],
+    [
+     5,
+     0,
+     "crouch"
+    ],
+    [
+     6,
+     0,
+     "torch"
+    ],
+    [
+     7,
+     0,
+     "torchwave"
+    ],
+    [
+     8,
+     0,
+     "cheer"
+    ],
+    [
+     9,
+     0,
+     "relieved"
+    ],
+    [
+     10,
+     0,
+     "cheer"
+    ],
+    [
+     11,
+     0,
+     "idle"
+    ]
+   ],
+   "face": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     1,
+     0,
+     "shocked"
+    ],
+    [
+     2,
+     0,
+     "worried"
+    ],
+    [
+     3,
+     0,
+     "hopeful"
+    ],
+    [
+     4,
+     0,
+     "panic"
+    ],
+    [
+     5,
+     0,
+     "determined"
+    ],
+    [
+     6,
+     0,
+     "determined"
+    ],
+    [
+     7,
+     0,
+     "happy"
+    ],
+    [
+     8,
+     0,
+     "cheer"
+    ],
+    [
+     9,
+     0,
+     "relieved"
+    ],
+    [
+     10,
+     0,
+     "cheer"
+    ],
+    [
+     11,
+     0,
+     "deadpan"
+    ]
+   ],
+   "state": [
+    [
+     0,
+     0,
+     {
+      "feet": "shoes",
+      "jacket": true,
+      "backpack": "back"
+     }
+    ],
+    [
+     5,
+     0,
+     {
+      "backpack": "hand"
+     }
+    ]
+   ]
+  }
+ },
+ "props": [
+  {
+   "id": "floe",
+   "type": "iceberg",
+   "z": -1,
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 540,
+      "y": 1440,
+      "w": 1,
+      "scale": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ship",
+   "type": "raft",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 1000,
+      "y": 1250,
+      "w": 1.5,
+      "scale": 1.6,
+      "facing": 1,
+      "show": false
+     }
+    ],
+    [
+     3,
+     0,
+     {
+      "show": true,
+      "x": 1300
+     }
+    ],
+    [
+     3,
+     0.4,
+     {
+      "x": 800
+     }
+    ],
+    [
+     4,
+     0,
+     {
+      "x": 1500
+     }
+    ],
+    [
+     7,
+     0.5,
+     {
+      "x": 1500,
+      "facing": -1
+     }
+    ],
+    [
+     7,
+     1.6,
+     {
+      "x": 850
+     }
+    ]
+   ]
+  },
+  {
+   "id": "slab",
+   "type": "crate",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 900,
+      "y": 1440,
+      "size": 0.01,
+      "show": false
+     }
+    ],
+    [
+     4,
+     1.5,
+     {
+      "show": true,
+      "size": 1.0,
+      "x": 760
+     }
+    ],
+    [
+     5,
+     1.5,
+     {
+      "x": 760
+     }
+    ]
+   ]
+  },
+  {
+   "id": "sign",
+   "type": "sign",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 300,
+      "y": 1380,
+      "show": false,
+      "text": "1%"
+     }
+    ],
+    [
+     1,
+     0,
+     {
+      "show": true,
+      "text": "1%"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rope",
+   "type": "rope",
+   "from": [
+    800,
+    1150
+   ],
+   "to": "finn.belt_r",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "drop": 0
+     }
+    ],
+    [
+     8,
+     1,
+     {
+      "drop": 0
+     }
+    ],
+    [
+     9,
+     0.6,
+     {
+      "drop": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "camera": [
+  [
+   0,
+   0,
+   {
+    "shot": "cover",
+    "on": "finn"
+   }
+  ],
+  [
+   1,
+   0,
+   {
+    "shot": "close",
+    "on": "finn"
+   },
+   0.7
+  ],
+  [
+   2,
+   0,
+   {
+    "shot": "wide",
+    "on": "finn"
+   },
+   0.8
+  ],
+  [
+   3,
+   0,
+   {
+    "frame": [
+     "finn",
+     "ship"
+    ],
+    "pad": 110,
+    "min": 0.66
+   },
+   0.7
+  ],
+  [
+   4,
+   0,
+   {
+    "shot": "medium",
+    "on": "finn"
+   },
+   0.5
+  ],
+  [
+   5,
+   0,
+   {
+    "shot": "feet",
+    "on": "finn"
+   },
+   0.6
+  ],
+  [
+   6,
+   0,
+   {
+    "shot": "medium",
+    "on": "finn"
+   },
+   0.6
+  ],
+  [
+   7,
+   0,
+   {
+    "shot": "wide",
+    "on": "finn"
+   },
+   0.5
+  ],
+  [
+   8,
+   0,
+   {
+    "frame": [
+     "finn",
+     "ship"
+    ],
+    "pad": 110,
+    "min": 0.66
+   },
+   0.6
+  ],
+  [
+   9,
+   0,
+   {
+    "shot": "medium",
+    "on": "finn"
+   },
+   0.5
+  ],
+  [
+   10,
+   0,
+   {
+    "shot": "close",
+    "on": "finn"
+   },
+   0.5
+  ],
+  [
+   11,
+   0,
+   {
+    "shot": "full",
+    "on": "finn"
+   },
+   0.5
+  ]
+ ],
+ "sky": [
+  [
+   0,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   5,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   5,
+   1.8,
+   {
+    "tod": 1
+   }
+  ],
+  [
+   8,
+   0,
+   {
+    "tod": 1
+   }
+  ],
+  [
+   8,
+   1.5,
+   {
+    "tod": 2
+   }
+  ]
+ ],
+ "env": [
+  [
+   0,
+   0,
+   {
+    "floe": 1
+   }
+  ]
+ ],
+ "weather": [
+  [
+   0,
+   0,
+   "snow"
+  ]
+ ],
+ "badges": [
+  [
+   1,
+   0.1,
+   "1% BATTERY"
+  ],
+  [
+   2,
+   0,
+   "HOUR 6"
+  ],
+  [
+   3,
+   0,
+   "NOON"
+  ],
+  [
+   6,
+   0,
+   "DUSK"
+  ]
+ ],
+ "fx": [
+  [
+   1,
+   0.1,
+   {
+    "type": "shake",
+    "power": 10,
+    "dur": 0.4
+   }
+  ],
+  [
+   1,
+   0.3,
+   {
+    "type": "pop",
+    "text": "1%!",
+    "on": "finn.top",
+    "dy": -100,
+    "color": "#ff3b3b",
+    "size": 140,
+    "dur": 1.0
+   }
+  ],
+  [
+   2,
+   0.5,
+   {
+    "type": "pop",
+    "text": "GONE!",
+    "on": "finn.top",
+    "dy": -100,
+    "color": "#ffde00",
+    "size": 120,
+    "rot": -6,
+    "dur": 1.0
+   }
+  ],
+  [
+   3,
+   1.0,
+   {
+    "type": "pop",
+    "text": "HEY!",
+    "on": "finn.top",
+    "dy": -90,
+    "size": 120,
+    "dur": 0.9
+   }
+  ],
+  [
+   4,
+   0.4,
+   {
+    "type": "pop",
+    "text": "NOOO...",
+    "on": "finn.top",
+    "dy": -90,
+    "color": "#a9bcff",
+    "size": 110,
+    "rot": 5,
+    "dur": 1.1
+   }
+  ],
+  [
+   5,
+   0.8,
+   {
+    "type": "burst",
+    "kind": "puff",
+    "on": "finn.hand_r",
+    "n": 14
+   }
+  ],
+  [
+   6,
+   0.8,
+   {
+    "type": "flash",
+    "dur": 0.2
+   }
+  ],
+  [
+   6,
+   0.8,
+   {
+    "type": "pop",
+    "text": "FLASH!",
+    "on": "finn.top",
+    "dy": -110,
+    "color": "#7fe7ff",
+    "size": 130,
+    "dur": 0.9
+   }
+  ],
+  [
+   7,
+   0.2,
+   {
+    "type": "burst",
+    "kind": "stars",
+    "on": "finn.held_top",
+    "n": 24
+   }
+  ],
+  [
+   8,
+   0.2,
+   {
+    "type": "pop",
+    "text": "!!!",
+    "on": "finn.top",
+    "dy": -80,
+    "size": 150,
+    "dur": 0.9
+   }
+  ],
+  [
+   9,
+   0.6,
+   {
+    "type": "pop",
+    "text": "YANK!",
+    "on": "finn.belt_r",
+    "dx": 120,
+    "size": 120,
+    "rot": 10,
+    "dur": 0.9
+   }
+  ],
+  [
+   10,
+   0.1,
+   {
+    "type": "burst",
+    "kind": "confetti",
+    "on": "finn.top",
+    "n": 40
+   }
+  ],
+  [
+   10,
+   0.1,
+   {
+    "type": "pop",
+    "text": "SURVIVED!",
+    "on": "finn.top",
+    "dy": -130,
+    "color": "#7dff6a",
+    "size": 130,
+    "dur": 1.2
+   }
+  ],
+  [
+   11,
+   0.5,
+   {
+    "type": "pop",
+    "text": "0%",
+    "on": "finn.top",
+    "dy": -120,
+    "color": "#ffffff",
+    "size": 120,
+    "rot": -4,
+    "dur": 1.0
+   }
+  ]
+ ]
+}
