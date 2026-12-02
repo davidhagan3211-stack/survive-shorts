@@ -1,0 +1,731 @@
+{
+ "title_text": "WOULD YOU SURVIVE A SANDSTORM WITH STRING?",
+ "voice_text": "[gasps] Omar's car died inside a giant sandstorm. [determined] He tied a ball of string to the car. [nervously] Then he walked in circles. [hopeful] By hour three, the circles grew wider. [excited] He never got lost! [sighs] That night, he found nothing. [determined] He followed the string home. [shouting] On day two, it snagged on a cactus! [gasps] It led to a road. [triumphant] Omar survived. [deadpan] The sign said: Car Wash, two miles back.",
+ "biome": "desert",
+ "actors": {
+  "omar": {
+   "look": {
+    "hoodie": "#f2a516",
+    "pants": "#3a6fd0",
+    "hair": "spiky",
+    "hair_color": "#2a1c14"
+   },
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 560,
+      "y": 0,
+      "facing": 0
+     }
+    ],
+    [
+     2,
+     0,
+     {
+      "x": 560
+     }
+    ],
+    [
+     2,
+     1.5,
+     {
+      "x": 760
+     }
+    ],
+    [
+     3,
+     0,
+     {
+      "x": 760
+     }
+    ],
+    [
+     3,
+     1.8,
+     {
+      "x": 330
+     }
+    ],
+    [
+     4,
+     0.5,
+     {
+      "x": 330
+     }
+    ],
+    [
+     4,
+     1.5,
+     {
+      "x": 800
+     }
+    ],
+    [
+     5,
+     0,
+     {
+      "x": 800
+     }
+    ],
+    [
+     5,
+     1.5,
+     {
+      "x": 600
+     }
+    ],
+    [
+     6,
+     0,
+     {
+      "x": 600
+     }
+    ],
+    [
+     6,
+     1.6,
+     {
+      "x": 380
+     }
+    ],
+    [
+     7,
+     0,
+     {
+      "x": 380
+     }
+    ],
+    [
+     7,
+     1.8,
+     {
+      "x": 860
+     }
+    ],
+    [
+     8,
+     0,
+     {
+      "x": 860
+     }
+    ],
+    [
+     8,
+     0,
+     {
+      "x": 860
+     }
+    ],
+    [
+     8,
+     1.5,
+     {
+      "x": 560
+     }
+    ],
+    [
+     9,
+     0,
+     {
+      "x": 560
+     }
+    ],
+    [
+     10,
+     0,
+     {
+      "x": 560
+     }
+    ]
+   ],
+   "act": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     0,
+     1.2,
+     "shock"
+    ],
+    [
+     1,
+     0,
+     "idle"
+    ],
+    [
+     1,
+     1.0,
+     "wave"
+    ],
+    [
+     2,
+     0,
+     "walk"
+    ],
+    [
+     3,
+     0,
+     "walk"
+    ],
+    [
+     4,
+     0.3,
+     "cheer"
+    ],
+    [
+     5,
+     0,
+     "sad"
+    ],
+    [
+     6,
+     0,
+     "walk"
+    ],
+    [
+     7,
+     0,
+     "panic"
+    ],
+    [
+     7,
+     1.0,
+     "hop"
+    ],
+    [
+     8,
+     0,
+     "point"
+    ],
+    [
+     9,
+     0,
+     "cheer"
+    ],
+    [
+     10,
+     0,
+     "idle"
+    ]
+   ],
+   "face": [
+    [
+     0,
+     0,
+     "scared"
+    ],
+    [
+     0,
+     1.0,
+     "shocked"
+    ],
+    [
+     1,
+     0,
+     "determined"
+    ],
+    [
+     2,
+     0,
+     "worried"
+    ],
+    [
+     3,
+     0,
+     "hopeful"
+    ],
+    [
+     4,
+     0,
+     "happy"
+    ],
+    [
+     5,
+     0,
+     "sad"
+    ],
+    [
+     6,
+     0,
+     "determined"
+    ],
+    [
+     7,
+     0,
+     "panic"
+    ],
+    [
+     8,
+     0,
+     "relieved"
+    ],
+    [
+     9,
+     0,
+     "cheer"
+    ],
+    [
+     10,
+     0,
+     "deadpan"
+    ]
+   ],
+   "state": [
+    [
+     0,
+     0,
+     {
+      "feet": "shoes",
+      "jacket": true,
+      "backpack": "back"
+     }
+    ]
+   ]
+  }
+ },
+ "props": [
+  {
+   "id": "car",
+   "type": "car",
+   "z": -1,
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 250,
+      "y": 1432,
+      "scale": 1.0,
+      "color": "#e63946"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "cactus",
+   "type": "cactus",
+   "z": -1,
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 1900,
+      "y": 1432,
+      "h": 300
+     }
+    ],
+    [
+     6,
+     0,
+     {
+      "x": 1900
+     }
+    ],
+    [
+     6,
+     1.2,
+     {
+      "x": 1000
+     }
+    ]
+   ]
+  },
+  {
+   "id": "string",
+   "type": "rope",
+   "from": [
+    250,
+    1330
+   ],
+   "to": "omar.hand_r",
+   "track": [
+    [
+     0,
+     0,
+     {
+      "drop": 0,
+      "sway": 0.3
+     }
+    ],
+    [
+     1,
+     1.0,
+     {
+      "drop": 0,
+      "sway": 0.3
+     }
+    ],
+    [
+     1,
+     1.8,
+     {
+      "drop": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "sign",
+   "type": "sign",
+   "z": -1,
+   "track": [
+    [
+     0,
+     0,
+     {
+      "x": 1900,
+      "y": 1432,
+      "text": "CAR WASH 2 MILES"
+     }
+    ],
+    [
+     8,
+     0,
+     {
+      "x": 1900
+     }
+    ],
+    [
+     8,
+     1.0,
+     {
+      "x": 1000
+     }
+    ]
+   ]
+  }
+ ],
+ "camera": [
+  [
+   0,
+   0,
+   {
+    "shot": "cover",
+    "on": "omar"
+   }
+  ],
+  [
+   1,
+   0,
+   {
+    "shot": "wide",
+    "on": "omar"
+   },
+   0.8
+  ],
+  [
+   1,
+   1.0,
+   {
+    "shot": "medium",
+    "on": "omar",
+    "dx": -100
+   },
+   0.5
+  ],
+  [
+   2,
+   0,
+   {
+    "shot": "wide",
+    "on": "omar"
+   },
+   0.7
+  ],
+  [
+   3,
+   0,
+   {
+    "shot": "full",
+    "on": "omar"
+   },
+   0.8
+  ],
+  [
+   4,
+   0,
+   {
+    "shot": "wide",
+    "on": "omar"
+   },
+   0.6
+  ],
+  [
+   5,
+   0,
+   {
+    "shot": "close",
+    "on": "omar"
+   },
+   0.6
+  ],
+  [
+   6,
+   0,
+   {
+    "shot": "wide",
+    "on": "omar"
+   },
+   0.7
+  ],
+  [
+   7,
+   0,
+   {
+    "shot": "medium",
+    "on": "omar",
+    "dx": 80
+   },
+   0.5
+  ],
+  [
+   8,
+   0,
+   {
+    "frame": [
+     "omar",
+     "sign"
+    ],
+    "pad": 110,
+    "min": 0.66
+   },
+   0.7
+  ],
+  [
+   9,
+   0,
+   {
+    "shot": "medium",
+    "on": "omar"
+   },
+   0.5
+  ],
+  [
+   10,
+   0,
+   {
+    "frame": [
+     "omar",
+     "sign"
+    ],
+    "pad": 140,
+    "min": 0.6
+   },
+   0.5
+  ]
+ ],
+ "sky": [
+  [
+   0,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   4,
+   0,
+   {
+    "tod": 0
+   }
+  ],
+  [
+   5,
+   0.3,
+   {
+    "tod": 2
+   }
+  ],
+  [
+   6,
+   0,
+   {
+    "tod": 2
+   }
+  ],
+  [
+   7,
+   0,
+   {
+    "tod": 0
+   }
+  ]
+ ],
+ "env": [],
+ "weather": [
+  [
+   0,
+   0,
+   "dust"
+  ]
+ ],
+ "badges": [
+  [
+   3,
+   0,
+   "HOUR 3"
+  ],
+  [
+   5,
+   0,
+   "NIGHT"
+  ],
+  [
+   7,
+   0,
+   "DAY 2"
+  ]
+ ],
+ "fx": [
+  [
+   0,
+   0.3,
+   {
+    "type": "shake",
+    "power": 14,
+    "dur": 0.6
+   }
+  ],
+  [
+   0,
+   0.8,
+   {
+    "type": "pop",
+    "text": "HELP!",
+    "on": "omar.top",
+    "dy": -70,
+    "color": "#ffde00",
+    "size": 120,
+    "rot": -6,
+    "dur": 1.0
+   }
+  ],
+  [
+   0,
+   1.0,
+   {
+    "type": "burst",
+    "kind": "smoke",
+    "on": "car.top",
+    "n": 20
+   }
+  ],
+  [
+   1,
+   1.5,
+   {
+    "type": "pop",
+    "text": "KNOT!",
+    "on": "omar.top",
+    "dy": -80,
+    "color": "#7fe7ff",
+    "size": 110,
+    "rot": 5,
+    "dur": 0.9
+   }
+  ],
+  [
+   4,
+   0.4,
+   {
+    "type": "pop",
+    "text": "NOT LOST!",
+    "on": "omar.top",
+    "dy": -80,
+    "color": "#7dff6a",
+    "size": 110,
+    "rot": -4,
+    "dur": 1.0
+   }
+  ],
+  [
+   5,
+   0.6,
+   {
+    "type": "pop",
+    "text": "NOTHING...",
+    "on": "omar.top",
+    "dy": -70,
+    "color": "#a9bcff",
+    "size": 105,
+    "rot": 4,
+    "dur": 1.2
+   }
+  ],
+  [
+   7,
+   0.4,
+   {
+    "type": "pop",
+    "text": "SNAG!",
+    "on": "omar.top",
+    "dy": -80,
+    "color": "#ff7a1a",
+    "size": 130,
+    "rot": 8,
+    "dur": 0.9
+   }
+  ],
+  [
+   7,
+   0.4,
+   {
+    "type": "shake",
+    "power": 16,
+    "dur": 0.4
+   }
+  ],
+  [
+   8,
+   0.8,
+   {
+    "type": "burst",
+    "kind": "stars",
+    "on": "omar.top",
+    "n": 20
+   }
+  ],
+  [
+   9,
+   0.1,
+   {
+    "type": "burst",
+    "kind": "confetti",
+    "on": "omar.top",
+    "n": 40
+   }
+  ],
+  [
+   9,
+   0.1,
+   {
+    "type": "pop",
+    "text": "SURVIVED!",
+    "on": "omar.top",
+    "dy": -130,
+    "color": "#7dff6a",
+    "size": 130,
+    "dur": 1.2
+   }
+  ],
+  [
+   10,
+   0.6,
+   {
+    "type": "pop",
+    "text": "CAR WASH?!",
+    "on": "sign.top",
+    "dy": -30,
+    "color": "#ffffff",
+    "size": 110,
+    "rot": -4,
+    "dur": 1.2
+   }
+  ]
+ ]
+}
