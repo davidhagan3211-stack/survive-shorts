@@ -1,8 +1,19 @@
 """Check a story plan: python free/check.py free/stories/<name>
 
 Prints every problem (one per line) and "N problem(s)" last; exit code 1 if there are any. Rules: free/PLAN_GUIDE.md.
-Without the voice it checks the script and the plan. With the voice (vo.mp3 + words.json) it also checks the
-framing of every beat: the hero on screen, not under a time badge, not down in the captions.
+Without the voice it checks the script, the plan and the story rules on a stand-in timing (2.4 s per sentence).
+With the voice (vo.mp3 + words.json) it uses the real timing and also checks the framing of every beat: the hero on
+screen, not under a time badge, not down in the captions, signs fully inside the frame, the key object on screen.
+
+The house rules it enforces (see PLAN_GUIDE.md "Story rules"):
+  mute test        every sentence changes something on screen; a story_map says what each sentence is for
+  constant motion  the camera moves at least every 2 sentences, the hero is never idle for 3 in a row
+  varied shots     4+ different kinds of shot, never the same shot twice in a row
+  key object       key_object (prop ids) + key_word: in the title, said 3+ times, on screen most of the video
+  weather          a sentence about a storm = a stormy sky (never sunny) + storm weather; night/sunset/dawn words
+                   and badges match the sky
+  text in frame    every sign fully inside the frame whenever it is on screen
+  badges           points in time (HOUR 3, NOON, NIGHT, DAY 2), counting one way only, matching the script
 """
 import json
 import re
@@ -12,11 +23,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from engine import biomes, props as PR  # noqa: E402
 from engine.director import SHOTS  # noqa: E402
+from engine import fx as FXW  # noqa: E402
 from engine.fx import LIFE, WEATHER_N  # noqa: E402
 from engine.rig import FACES  # noqa: E402
 
 ACTS = {"idle", "walk", "run", "climb", "hop", "panic", "wave", "cheer", "torch", "torchwave", "dip", "dangle", "wrap",
-        "scared", "shock", "worried", "relieved", "sad", "point", "shiver", "crouch", "look", "float", "swim", "sit"}
+        "scared", "shock", "worried", "relieved", "sad", "point", "shiver", "crouch", "look", "float", "swim", "sit",
+        "thumbs", "tie", "pull", "cover", "crawl", "hug", "tired", "hugsit"}
 TAGS = {"whispers", "gasps", "nervously", "excited", "panicking", "hopeful", "shouting", "tense, whispering",
         "determined", "laughs", "triumphant", "deadpan", "sighs", "screams", "relieved", "suspenseful", "tense",
         "whispering", "nervous", "scared", "sad", "curious", "sarcastic", "dramatic", "shocked", "panicked"}
@@ -29,6 +42,46 @@ TIME_JUMP = re.compile(
     r"|that (night|evening|morning|afternoon)|next (morning|day|night)|day (one|two|three|four|five|six|seven|\d+)"
     r"|hour (one|two|three|four|five|six|\d+)|the next day|on day|after (an hour|a day|two|three|ten))\b", re.I)
 STATE = {"feet": {"shoes", "bare", "wrapped"}, "backpack": {"back", "hand", "none"}}
+LENGTHS = {   # words, sentences, voice seconds, pop words, badges
+    "short": dict(words=(56, 68), sents=(10, 14), secs=(26, 34), pops=4, badges=2),
+    "long": dict(words=(95, 130), sents=(16, 26), secs=(44, 62), pops=6, badges=3),
+}
+ROLES = {"setup", "problem", "reaction", "clue", "help", "turn", "twist", "payoff"}
+STORM_W = re.compile(r"\b(storms?|sandstorm|blizzard|hurricane|tornado|thunder\w*|lightning|monsoon|typhoon|gales?|rain\w*)\b", re.I)
+CALM_W = re.compile(r"\b(passed|ended|over|cleared|stopped|calm\w*|gone|weakened|died down|after)\b", re.I)
+NIGHT_W = re.compile(r"\b(night|midnight|dark|moon|stars)\b", re.I)
+DUSK_W = re.compile(r"\b(sunset|dusk)\b", re.I)
+DAY_W = re.compile(r"\b(noon|morning|sunrise|dawn|midday|sunny)\b", re.I)
+NUMW = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+                                   "fourteen fifteen sixteen seventeen eighteen nineteen twenty".split())}
+NUMW.update({"thirty": 30, "forty": 40, "fifty": 50, "hundred": 100})
+PHASE = {"DAWN": 6, "SUNRISE": 6, "MORNING": 8, "NOON": 12, "MIDDAY": 12, "AFTERNOON": 15, "SUNSET": 19, "DUSK": 19,
+         "EVENING": 20, "NIGHT": 22, "MIDNIGHT": 24}
+UNIT_H = {"MINUTE": 1 / 60, "HOUR": 1, "DAY": 24, "WEEK": 168}
+
+
+def num(word):
+    word = word.lower().strip(",.!?")
+    if word.isdigit():
+        return int(word)
+    parts = word.split("-")
+    if all(p in NUMW for p in parts):
+        return sum(NUMW[p] for p in parts)
+    return None
+
+
+def badge_time(text, prev):
+    """Badge -> hours since the start (start = day 1, 8 am), or None if it is not a point in time."""
+    t = text.upper().strip(" !.")
+    if t in PHASE:
+        day = int(max(prev, 0) // 24)
+        v = day * 24 + PHASE[t]
+        return v + 24 if v <= prev else v
+    m = re.fullmatch(r"(MINUTE|HOUR|DAY|WEEK) (\d+)", t)
+    if m:
+        n = int(m.group(2))
+        return 8 + n / 60 if m.group(1) == "MINUTE" else 8 + n if m.group(1) == "HOUR" else (n - 1) * UNIT_H[m.group(1)] + 8
+    return None
 
 
 def plain(voice_text):
@@ -72,8 +125,12 @@ def check(folder):
     S = sentences(vt)
     n = len(S)
     nw = len(words(plain(vt)))
-    need(56 <= nw <= 68, f"script has {nw} words (56-68: the voice speaks ~128 words/min, so that is ~30 s)")
-    need(10 <= n <= 14, f"script has {n} sentences (10-14)")
+    size = p.get("length", "short")
+    need(size in LENGTHS, f'length must be "short" (30 s, the bot) or "long" (45-60 s), got {size!r}')
+    LN = LENGTHS.get(size, LENGTHS["short"])
+    need(LN["words"][0] <= nw <= LN["words"][1], f"script has {nw} words ({LN['words'][0]}-{LN['words'][1]} for a "
+         f"{size} video: the voice speaks ~128 words/min)")
+    need(LN["sents"][0] <= n <= LN["sents"][1], f"script has {n} sentences ({LN['sents'][0]}-{LN['sents'][1]})")
     for i, s in enumerate(S):
         need(len(words(s)) <= 12, f"sentence {i} has {len(words(s))} words (12 max): {s!r}")
     need(len(TIME_JUMP.findall(plain(vt))) >= 2, "fewer than 2 time jumps (By hour three, / At noon, / That night, ...)")
@@ -96,8 +153,10 @@ def check(folder):
     prop_points = {}
     for pr in p.get("props", []):
         t = pr.get("type")
-        if t == "rope":
-            prop_points[pr.get("id")] = set()
+        if t in ("rope", "string"):
+            prop_points[pr.get("id")] = {"box", "mid", "end"}
+            for k in pr.get("track", []):
+                beat_ok(k, f"{t} {pr.get('id')}")
             continue
         need(t in PR.PROPS, f"prop {pr.get('id')!r}: unknown type {t!r}")
         if t in PR.PROPS:
@@ -120,11 +179,13 @@ def check(folder):
     for pr in p.get("props", []):
         if pr.get("attach"):
             anchor_ok(pr["attach"], f"prop {pr.get('id')} attach")
-        if pr.get("type") == "rope":
+        if pr.get("type") in ("rope", "string"):
             for end in ("from", "to"):
-                anchor_ok(pr.get(end), f"rope {end}")
+                anchor_ok(pr.get(end), f"{pr['type']} {end}")
                 need(str(pr.get(end, "")).partition(".")[2] not in NOT_ROPE,
-                     f"rope {end} {pr.get(end)!r}: never to a head/top/neck (looks like a hanging): use belt_r or a hand")
+                     f"{pr['type']} {end} {pr.get(end)!r}: never to a head/top/neck (looks like a hanging): use belt_r or a hand")
+            for v in pr.get("via", []):
+                anchor_ok(v, f"{pr['type']} via")
     for aid, a in actors.items():
         for k in a.get("track", []):
             beat_ok(k, f"{aid} track")
@@ -160,14 +221,14 @@ def check(folder):
     badges = p.get("badges", [])
     for k in badges:
         beat_ok(k, "badges")
-    need(len(badges) >= 2, "add 2+ time badges (badges: [[beat, 0, \"HOUR 3\"], ...])")
+    need(len(badges) >= LN["badges"], f"add {LN['badges']}+ time badges (badges: [[beat, 0, \"HOUR 3\"], ...])")
     pops = 0
     for k in p.get("fx", []):
         if not beat_ok(k, "fx"):
             continue
         e = k[2]
         tp = e.get("type")
-        need(tp in {"shake", "pop", "burst", "emit", "flash"}, f"fx: unknown type {tp!r}")
+        need(tp in {"shake", "pop", "burst", "emit", "flash", "card"}, f"fx: unknown type {tp!r}")
         if tp in ("pop", "burst", "emit"):
             anchor_ok(e.get("on"), f"fx {tp}")
         if tp in ("burst", "emit"):
@@ -177,15 +238,19 @@ def check(folder):
         if tp == "pop":
             pops += 1
             need(1 <= len(str(e.get("text", "")).split()) <= 3, f"pop text {e.get('text')!r}: 1-3 words")
-    need(pops >= 4, f"only {pops} pop words: add 4+ on the big moments")
+    need(pops >= LN["pops"], f"only {pops} pop words: add {LN['pops']}+ on the big moments")
+    if bad:
+        return bad
+    bad += story_rules(folder, p, S, n, hero, actors)
 
     # ---- framing (needs the voice) ----
     if not bad and (folder / "words.json").exists() and (folder / "vo.mp3").exists():
         from engine.director import Story
         st = Story(folder)
         nb = len(st.beats)
-        if not 26 <= st.vo_len <= 34:
-            bad.append(f"the voice is {st.vo_len:.1f} s (26-34): cut or add words, then remake it with free/voice.py --redo")
+        lo, hi = LN["secs"]
+        if not lo <= st.vo_len <= hi:
+            bad.append(f"the voice is {st.vo_len:.1f} s ({lo}-{hi}): cut or add words, then remake it with free/voice.py --redo")
         if nb != n:
             bad.append(f"the voice has {nb} sentences but the script has {n}: check the punctuation")
         badge_times = st.badges
@@ -210,6 +275,157 @@ def check(folder):
                     bad.append(f"beat {b}: {hero}'s head is under the time badge (move the camera: more 'dy' or zoom out)")
                 if not close_feet and hy - r > 1380:
                     bad.append(f"beat {b}: {hero}'s head is down in the captions (frame higher)")
+        bad += screen_rules(st, p, hero, min(nb, n))
+    return bad
+
+
+def story_rules(folder, p, S, n, hero, actors):
+    """The house rules that need times: on a stand-in timing if there is no voice yet (2.4 s a sentence)."""
+    bad = []
+
+    def need(cond, msg):
+        if not cond:
+            bad.append(msg)
+
+    # -- mute test: every sentence is for something, and changes something on screen
+    sm = p.get("story_map", [])
+    need(len(sm) == n and all(r in ROLES for r in sm),
+         f"story_map: one role per sentence ({n}), each one of {sorted(ROLES)} (every event must matter)")
+    if len(sm) == n:
+        need("problem" in sm and ("help" in sm or "turn" in sm) and sm[-1] in ("payoff", "twist"),
+             "story_map needs a problem, a help/turn and must end on a payoff or twist")
+    keyed = set()
+    for a in actors.values():
+        for f in ("track", "act", "face", "state"):
+            keyed |= {k[0] for k in a.get(f, [])}
+    for pr in p.get("props", []):
+        keyed |= {k[0] for k in pr.get("track", [])}
+    for f in ("camera", "fx", "sky", "env", "weather", "badges"):
+        keyed |= {k[0] for k in p.get(f, [])}
+    for b in range(n):
+        need(b in keyed, f"beat {b} changes nothing on screen (mute test: '{S[b]}' must be shown, not just said)")
+    # -- constant movement + varied shots
+    cam = p.get("camera", [])
+    cb = sorted({k[0] for k in cam})
+    for b in range(n - 2):
+        need(any(b <= x <= b + 2 for x in cb), f"beats {b}-{b + 2}: the camera never moves (move it every 1-2 beats)")
+    kinds = set()
+    for k in cam:
+        sp = k[2]
+        kinds.add("frame" if "frame" in sp else "point" if "zoom" in sp else sp.get("shot"))
+    need(len(kinds) >= 4, f"only {len(kinds)} kinds of shot ({sorted(map(str, kinds))}): mix 4+ (wide, close, feet, low, "
+         "frame, medium...)")
+    for a_, b_ in zip(cam, cam[1:]):
+        need(a_[2] != b_[2], f"camera {a_[:2]} and {b_[:2]}: the same shot twice in a row")
+    acts = actors.get(hero, {}).get("act", [])
+    run = 0
+    for b in range(n):
+        cur = [k[2] for k in acts if (k[0], k[1]) <= (b, 0.9)]
+        idle = (cur[-1] if cur else "idle") == "idle" and not any(k[0] == b for k in acts)
+        run = run + 1 if idle else 0
+        need(run < 3, f"beat {b}: {hero} has been idle for 3 sentences (give them an action)")
+    # -- key object
+    ko, kw = p.get("key_object") or [], (p.get("key_word") or "").lower()
+    ids = {pr.get("id") for pr in p.get("props", [])}
+    need(bool(ko) and all(i in ids for i in ko) and bool(kw),
+         'set "key_object": [prop ids] and "key_word" (the object the whole story turns on)')
+    if kw:
+        need(kw in p.get("title_text", "").lower(), f"key_word {kw!r} must be in the title")
+        said = sum(1 for x in S if kw in x.lower())
+        need(said >= (3 if p.get("length") == "long" else 2), f"key_word {kw!r} is said in only {said} sentence(s)")
+    # -- weather and time of day match the words
+    from engine.director import Story
+    st = Story(folder, fake=n)
+    for b in range(n):
+        t = (st.beats[b] + (st.beats[b + 1] if b + 1 < n else st.total)) / 2
+        sk = st.sky.at(t)
+        wx = st.weather.at(t)[0]
+        if STORM_W.search(S[b]) and not CALM_W.search(S[b]):
+            need(sk["storm"] >= 0.5, f"beat {b} talks about a storm but the sky is not stormy (sky storm {sk['storm']:.1f}): "
+                 "add [b, 0, {\"storm\": 0.8-1.2}] to sky; storms are never sunny")
+        if sk["storm"] >= 0.5:
+            need(wx in FXW.STORMY, f"beat {b}: stormy sky but weather is {wx!r} (use sandstorm / rain / snow / blizzard)")
+        if NIGHT_W.search(S[b]):
+            need(sk["tod"] >= 1.5, f"beat {b} says night/dark but the sky is not night (tod {sk['tod']:.1f}, want 2)")
+        if DUSK_W.search(S[b]):
+            need(0.6 <= sk["tod"] <= 1.6, f"beat {b} says sunset but tod is {sk['tod']:.1f} (want ~1)")
+        if DAY_W.search(S[b]) and not NIGHT_W.search(S[b]):
+            need(sk["tod"] <= 1.2, f"beat {b} says morning/noon/dawn but tod is {sk['tod']:.1f} (want 0-1)")
+    if STORM_W.search(p.get("title_text", "")):
+        st0 = st.sky.at(0.0)["storm"]
+        walls = [pr for pr in p.get("props", []) if pr.get("type") == "storm_wall"]
+        _, anchors, *_ = st.scene(0.0)
+        c = st.camera(0.0, anchors)
+        on0 = False
+        for pr in walls:
+            if pr["id"] in anchors:
+                x0, y0, x1, y1 = anchors[pr["id"]]["box"]
+                (a, bb), (cc, dd) = c.screen(x0, y0), c.screen(x1, y1)
+                on0 = on0 or (cc > 150 and a < 930)
+        need(st0 >= 0.5 or on0, "the title promises a storm: frame 0 (the thumbnail) must show it (sky storm >= 0.5 or a "
+             "storm_wall prop on screen)")
+    # -- time badges: points in time, one direction, matching the script and the sky
+    prev = 7.99
+    for b, o, text in p.get("badges", []):
+        tv = badge_time(text, prev)
+        if tv is None:
+            bad.append(f"badge {text!r}: use a point in time (HOUR 3, NOON, SUNSET, NIGHT, DAWN, DAY 2, WEEK 2), not a "
+                       "duration or countdown")
+            continue
+        need(tv > prev, f"badge {text!r} goes back in time: badges must count forwards (one clear direction)")
+        prev = tv
+        if b < n:
+            for m in re.finditer(r"\b(minute|hour|day|week)s? ([a-z0-9-]+)", S[b], re.I):
+                v = num(m.group(2))
+                if v is not None:
+                    need(text.upper() == f"{m.group(1).upper()} {v}",
+                         f"badge {text!r} at beat {b} must match the script ({m.group(0)!r} -> \"{m.group(1).upper()} {v}\")")
+        sk = st.sky.at(st.T([b, o]) + 0.6)
+        u = text.upper().strip(" !.")
+        if u in ("NIGHT", "MIDNIGHT"):
+            need(sk["tod"] >= 1.5, f"badge {text!r}: the sky must be night (tod 2) by then")
+        if u in ("SUNSET", "DUSK", "EVENING"):
+            need(0.6 <= sk["tod"] <= 1.7, f"badge {text!r}: the sky must be sunset (tod ~1)")
+        if u in ("NOON", "MORNING", "MIDDAY", "AFTERNOON"):
+            need(sk["tod"] <= 0.6, f"badge {text!r}: the sky must be day (tod 0)")
+    return bad
+
+
+def screen_rules(st, p, hero, nb):
+    """With the real timing: signs fully inside the frame, the key object on screen most of the time."""
+    bad = []
+    signs = [pr["id"] for pr in p.get("props", []) if pr.get("type") == "sign"]
+    ko = p.get("key_object") or []
+    seen = 0
+    flagged = set()
+    for b in range(nb):
+        t0 = st.beats[b]
+        t1 = st.beats[b + 1] if b + 1 < nb else st.total
+        hit = False
+        for u in (0.15, 0.5, 0.85):
+            t = t0 + u * (t1 - t0)
+            env, anchors, *_ = st.scene(t)
+            c = st.camera(t, anchors)
+            for sid in signs:
+                if sid in anchors and (b, sid) not in flagged:
+                    x0, y0, x1, y1 = anchors[sid]["box"]
+                    (a, bb), (cc, dd) = c.screen(x0, y0), c.screen(x1, y1)
+                    visible = cc > 0 and a < 1080 and dd > 0 and bb < 1920
+                    inside = a >= 0 and cc <= 1080 and bb >= 0 and dd <= 1920
+                    if visible and not inside:
+                        flagged.add((b, sid))
+                        bad.append(f"beat {b}: sign {sid!r} is cut off by the frame edge (move the camera or the sign: "
+                                   "all text must be fully inside the frame)")
+            for i in ko:
+                if i in anchors:
+                    x0, y0, x1, y1 = anchors[i]["box"]
+                    (a, bb), (cc, dd) = c.screen(x0, y0), c.screen(x1, y1)
+                    if cc > 40 and a < 1040 and dd > 40 and bb < 1880:
+                        hit = True
+        seen += hit
+    if ko and seen < 0.6 * nb:
+        bad.append(f"the key object ({', '.join(ko)}) is on screen in only {seen}/{nb} beats (want 60%+): it is the "
+                   "centre of the story, keep it in the picture")
     return bad
 
 

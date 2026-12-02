@@ -22,13 +22,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from . import biomes, fx, props, rig
-from .core import FPS, H, SS, W, Steps, Track, clamp, ease, lerp, noise
+from .core import FPS, GROUND, H, SS, W, Steps, Track, clamp, ease, lerp, noise
 
 SHOTS = {  # zoom, how far above the feet the frame centre sits
     "cover": (1.55, 560), "close": (1.5, 320), "medium": (1.15, 330), "full": (1.0, 350), "wide": (0.82, 400),
-    "feet": (1.32, 215),
+    "feet": (1.32, 215), "low": (0.74, 690),       # low = hero small at the bottom, the sky / a storm towering above
 }
 STEP_FIELDS = (str, bool, type(None))
+LINES = ("rope", "string")
+FLAGS = {"show", "eyes", "driver", "engine", "knot", "clang", "on", "sniff"}   # on/off fields: switch, never ease      # drawn between anchors: {"type": "string", "from": ..., "via": [...], "to": ...}
 
 
 class Fields:
@@ -43,7 +45,7 @@ class Fields:
             per.setdefault(k, []).insert(0, (-1.0, val))
         self.f = {}
         for k, ks in per.items():
-            if all(isinstance(v, (int, float)) and not isinstance(v, bool) for _, v in ks):
+            if k not in FLAGS and all(isinstance(v, (int, float)) and not isinstance(v, bool) for _, v in ks):
                 self.f[k] = Track([(t, {k: v}) for t, v in ks])
             else:
                 self.f[k] = Steps(ks)
@@ -56,26 +58,31 @@ class Fields:
 
 
 class Story:
-    def __init__(self, folder):
+    def __init__(self, folder, fake=None):
+        """fake = number of sentences: no voice needed, every beat 2.4 s (for checking a plan before the voice)."""
         self.dir = Path(folder).resolve()
         self.plan = json.loads((self.dir / "plan.json").read_text())
-        self.words = json.loads((self.dir / "words.json").read_text())
-        self.vo_len = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                                                     "-of", "csv=p=0", str(self.dir / "vo.mp3")]).decode())
+        if fake:
+            self.words, self.vo_len = [], fake * 2.4
+            self.beats = [i * 2.4 for i in range(fake)]
+        else:
+            self.words = json.loads((self.dir / "words.json").read_text())
+            self.vo_len = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                                         "-of", "csv=p=0", str(self.dir / "vo.mp3")]).decode())
+            starts, new = [], True
+            for w in self.words:
+                if new:
+                    starts.append(w["s"])
+                    new = False
+                if w["end"]:
+                    new = True
+            self.beats = [0.0] + [max(0.0, s - 0.12) for s in starts[1:]]
         self.total = self.vo_len + 0.7
         self.nframes = round(self.total * FPS)
-        starts, new = [], True
-        for w in self.words:
-            if new:
-                starts.append(w["s"])
-                new = False
-            if w["end"]:
-                new = True
-        self.beats = [0.0] + [max(0.0, s - 0.12) for s in starts[1:]]
         p = self.plan
         self.biome = p["biome"]
         self.env = Fields(self.keys(p.get("env", [])))
-        self.sky = Fields(self.keys(p.get("sky", [])), {"tod": 0.0})
+        self.sky = Fields(self.keys(p.get("sky", [])), {"tod": 0.0, "storm": 0.0, "wind_dir": 1.0})
         self.weather = Steps(self.keys(p.get("weather", [])), biomes.BIOMES[self.biome].get("weather"))
         self.badges = self.keys(p.get("badges", []))
         self.fx = self.keys(p.get("fx", []))
@@ -101,20 +108,32 @@ class Story:
     # ---- one frame -------------------------------------------------------------------------------------
     def scene(self, t):
         """Everything's position at time t (no drawing): anchors for the camera, ropes, effects."""
-        env = self.env.at(t)
+        env = dict(self.env.at(t))
+        sk = self.sky.at(t)
+        env["storm"] = sk["storm"]
+        wind = clamp(max(sk["storm"], env.get("wind", 0)))
+        wdir = 1 if sk["wind_dir"] >= 0 else -1
         B = biomes.BIOMES[self.biome]
         anchors, actors, plist = {}, [], []
+        dunes = []
         for pr in self.props:
-            if pr["type"] == "rope" or pr.get("attach"):
+            if pr["type"] in LINES or pr.get("attach"):
                 continue
             v = pr["fields"].at(t)
             if v.get("show", 1) < 0.5:
                 continue
+            if "x" in v:                                   # its speed: wheels turn, legs trot, cars bounce
+                v = dict(v, vx=(pr["fields"].at(t + 0.05).get("x", 0) - pr["fields"].at(t - 0.05).get("x", 0)) * 10)
+            v = dict(v, wind=wind, tod=sk["tod"])
             a = props.PROPS[pr["type"]](None, None, t, v)
             anchors[pr["id"]] = a
             plist.append((pr, v))
+            if pr["type"] == "dune":
+                dunes.append(v)
         for aid, a in self.actors.items():
             pos = a["track"].at(t)
+            if pos.get("show", 1) < 0.5:                  # hidden (inside a car, off in the storm...)
+                continue
             act, since, prev = a["act"].at(t)
             facing = pos["facing"]
             if act in ("walk", "run"):
@@ -123,8 +142,10 @@ class Story:
                     facing = 1 if vx > 0 else -1
             if act == "look":
                 facing = 0.9 * math.sin(t * 1.7)
-            gy = B["ground_y"](pos["x"], t, env) + pos["y"]
-            state = a["state"].at(t)
+            gy = B["ground_y"](pos["x"], t, env) + pos["y"] - sum(props.dune_h(v, pos["x"]) for v in dunes)
+            state = dict(a["state"].at(t))
+            state.setdefault("wind", wind)
+            state.setdefault("wind_dir", wdir)
             g = rig.layout(t, pos["x"], gy, act, prev, since, facing, state, a["seed"])
             anchors[aid] = g
             actors.append((aid, a, g, state))
@@ -136,19 +157,27 @@ class Story:
                 aid, pt = pr["attach"].split(".")
                 if aid not in anchors:
                     continue
-                v = dict(v, x=anchors[aid][pt][0] + v.get("dx", 0), y=anchors[aid][pt][1] + v.get("dy", 0))
+                v = dict(v, x=anchors[aid][pt][0] + v.get("dx", 0), y=anchors[aid][pt][1] + v.get("dy", 0),
+                         wind=wind, tod=sk["tod"])
                 anchors[pr["id"]] = props.PROPS[pr["type"]](None, None, t, v)
                 plist.append((pr, v))
         ropes = []
         for pr in self.props:
-            if pr["type"] == "rope":
+            if pr["type"] in LINES:
                 v = pr["fields"].at(t)
-                if v.get("drop", 0) <= 0.01:
+                if v.get("show", 1) < 0.5 or (pr["type"] == "rope" and v.get("drop", 0) <= 0.01):
                     continue
-                a = self.anchor(anchors, pr["from"])
-                b = self.anchor(anchors, pr["to"])
-                if a and b:
-                    ropes.append((a, b, v))
+                ends = [pr["from"]] + list(pr.get("via", [])) + [pr["to"]]
+                pts = [self.anchor(anchors, e) for e in ends]
+                if all(pts):
+                    if pr["type"] == "rope":
+                        a, b = pts[0], pts[-1]
+                        xs, ys = (a[0], b[0]), (a[1], b[1])
+                        anchors[pr["id"]] = dict(box=(min(xs) - 20, min(ys) - 20, max(xs) + 20, max(ys) + 20))
+                    else:
+                        v = dict(v, whip=max(v.get("whip", 0), 0.0))
+                        anchors[pr["id"]] = props.string_path(None, None, t, pts, v, GROUND + 30)
+                    ropes.append((pr["type"], pts, v))
         return env, anchors, actors, plist, ropes
 
     @staticmethod
@@ -217,8 +246,24 @@ class Story:
         for pr, v in plist:
             if pr.get("z", 1) >= 0:
                 props.PROPS[pr["type"]](d, cam, t, v)
-        for a, b, v in ropes:
-            props.rope(d, cam, t, a, b, v.get("drop", 1), v.get("sway", 1))
+        for kind, pts, v in ropes:
+            if kind == "rope":
+                props.rope(d, cam, t, pts[0], pts[-1], v.get("drop", 1), v.get("sway", 1))
+            else:
+                props.string_path(d, cam, t, pts, v, GROUND + 30)
+        if self.biome in ("desert", "arctic"):             # feet kick up sand / snow
+            for aid, a, g, state in actors:
+                act = a["act"].at(t)[0]
+                if act in ("walk", "run"):
+                    rate = 1.7 if act == "walk" else 2.8
+                    for n2, side in (("l", 0.0), ("r", 0.5)):
+                        u = (t * rate + side) % 1
+                        fx_, fy = g["foot_" + n2]
+                        cl = (246, 222, 170) if self.biome == "desert" else (250, 252, 255)
+                        for j in range(2):
+                            from .core import circ
+                            circ(d, cam, fx_ - g["facing"] * (30 + 60 * u) + j * 24, fy + 8 - 30 * u * (1 + j),
+                                 (8 + 18 * u) * (1 - 0.3 * j), cl, line=None)
         for n, (kt, e) in enumerate(self.fx):
             if e["type"] == "burst":
                 at = self.anchor(anchors, e["on"])
@@ -236,7 +281,8 @@ class Story:
         for kt, e in self.fx:
             if e["type"] == "flash" and 0 <= t - kt < e.get("dur", 0.25):
                 flash = max(flash, 1 - (t - kt) / e.get("dur", 0.25))
-        img = fx.light(img, tod, flash)
+        img = fx.light(img, tod, flash, storm=env.get("storm", 0),
+                       haze=biomes.BIOMES[self.biome].get("haze", (110, 116, 132)))
         for kt, e in self.fx:
             if e["type"] == "pop" and 0 <= t - kt < e.get("dur", 1.1):
                 at = self.anchor(anchors, e["on"]) if isinstance(e["on"], str) else tuple(e["on"])
@@ -247,6 +293,10 @@ class Story:
         for j, (kt, text) in enumerate(self.badges):
             nxt = self.badges[j + 1][0] if j + 1 < len(self.badges) else 1e9
             fx.badge(img, t - kt, text, min(2.6, nxt - kt))
+        for kt, e in self.fx:
+            if e["type"] == "card":
+                fx.card(img, t - kt, e["text"], e.get("dur", 2.0), e.get("color", "#ffde00"), e.get("y", 820),
+                        e.get("size", 150))
         fx.title(img, t, self.plan["title_text"])
         return img
 

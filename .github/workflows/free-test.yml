@@ -33,6 +33,10 @@ jobs:
         run: |
           [[ "$STORY" =~ ^free/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
           python free/voice.py "$STORY"
+      - name: Check the plan (house rules) + beat sheets
+        run: |
+          python free/check.py "$STORY" || echo "::warning::check.py found problems (see above)"
+          python free/render.py "$STORY" --sheet
       - name: Render the story
         run: |
           [[ "$STORY" =~ ^free/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
@@ -40,10 +44,11 @@ jobs:
           name=$(basename "$STORY")
           ffmpeg -y -v error -i "free/out/$name.mp4" -frames:v 1 "free/out/${name}_frame0.png"
           ffmpeg -y -v error -i "free/out/$name.mp4" -vf "fps=1/2,scale=216:-1,tile=8x2" -frames:v 1 "free/out/${name}_sheet.png"
-      - name: Background gallery + moves sheet
+      - name: Background gallery + moves sheet + props sheet
         run: |
           python free/render.py --gallery
           python free/render.py --moves
+          python free/render.py --props
       - uses: actions/upload-artifact@v4
         with:
           name: free-python
@@ -51,6 +56,9 @@ jobs:
             free/out/*.mp4
             free/out/*_frame0.png
             free/out/*_sheet.png
+            free/out/*_beats.png
+            free/out/*_mute.png
             free/out/gallery.png
             free/out/moves.png
+            free/out/props.png
           retention-days: 3       # the video has the voice in it: kept briefly

@@ -11,7 +11,9 @@ from PIL import Image, ImageDraw
 from .core import INK, SS, H, W, WHITE, back_out, circ, clamp, col, ease, font, hashf, mix, oval, poly, stick
 
 # ---- weather (screen space, 2x canvas) -------------------------------------------------------------------
-WEATHER_N = dict(embers=46, snow=90, rain=110, dust=50, leaves=16, spray=30, fireflies=26, ash=50)
+WEATHER_N = dict(embers=46, snow=90, rain=110, dust=50, leaves=16, spray=30, fireflies=26, ash=50, sandstorm=170,
+                 blizzard=170)
+STORMY = {"sandstorm", "blizzard", "rain", "snow", "dust", "ash"}     # weather that fits a storm sky
 
 
 def weather(d, t, kind, tod=0.0):
@@ -41,6 +43,16 @@ def weather(d, t, kind, tod=0.0):
             u = (t * (0.25 + 0.2 * b) + a) % 1
             x, y = (W * u) * SS, (H * (0.35 + 0.6 * c3) + 20 * math.sin(t * 3 + i)) * SS
             d.line([x, y, x + 50 * SS, y + 2 * SS], fill=(240, 214, 160), width=3 * SS)
+        elif kind in ("sandstorm", "blizzard"):          # dense, fast, sideways: you can barely see
+            u = (t * (0.9 + 0.8 * b) + a) % 1
+            x, y = (W * 1.3 * u - 150) * SS, (H * c3 + 40 * math.sin(t * 5 + i)) * SS
+            ln = (60 + 120 * b) * SS
+            cl = [(236, 186, 120), (214, 150, 86), (250, 214, 160)][i % 3] if kind == "sandstorm" else (240, 246, 255)
+            if i % 5 == 0:
+                r = (6 + 10 * c3) * SS
+                d.ellipse([x - r, y - r, x + r, y + r], fill=cl)
+            else:
+                d.line([x, y, x + ln, y + 8 * SS * math.sin(t * 7 + i)], fill=cl, width=int((3 + 4 * c3) * SS))
         elif kind == "leaves":
             u = (t * (0.07 + 0.05 * b) + a) % 1
             x = ((xr * W + 120 * math.sin(t * 1.4 + i)) % W) * SS
@@ -220,8 +232,10 @@ def _vignette():
     return m.resize((W, H), Image.BILINEAR)
 
 
-def light(img, tod, flash=0.0, flash_col=(255, 255, 255)):
-    """Time-of-day tint (warm sunset, dark blue night), soft vignette, white flash."""
+def light(img, tod, flash=0.0, flash_col=(255, 255, 255), storm=0.0, haze=(110, 116, 132)):
+    """Time-of-day tint (warm sunset, dark blue night), storm haze (low visibility), soft vignette, white flash."""
+    if storm > 0.01:
+        img = Image.blend(img, Image.new("RGB", img.size, haze), clamp(0.42 * storm, 0, 0.72))
     if tod > 0.05:
         warm = min(tod, 1) * (1 - max(0, tod - 1))
         night = max(0, tod - 1)
@@ -233,3 +247,17 @@ def light(img, tod, flash=0.0, flash_col=(255, 255, 255)):
     if flash > 0.01:
         img = Image.blend(img, Image.new("RGB", img.size, flash_col), clamp(flash) * 0.8)
     return img
+
+
+def card(img, since, text, dur=2.0, color="#ffde00", y=820, size=150):
+    """A big end / chapter card in the middle of the screen ("OMAR SURVIVED."): pops in, stays, fades."""
+    if not 0 <= since < dur:
+        return
+    k = back_out(since / 0.3)
+    fade = 1 - ease((since - dur + 0.3) / 0.3)
+    base = _text_img(text, int(size), col(color) + (255,), max(8, int(size / 8)))
+    sc = min(1.0, (W - 80) / base.width) * k
+    im = base.resize((max(1, int(base.width * sc)), max(1, int(base.height * sc))), Image.LANCZOS)
+    if fade < 1:
+        im.putalpha(im.getchannel("A").point(lambda v: int(v * fade)))
+    img.paste(im, (int((W - im.width) / 2), int(y - im.height / 2)), im)

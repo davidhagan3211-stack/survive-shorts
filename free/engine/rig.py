@@ -117,6 +117,31 @@ def pose(name, t, f):
         return P(la=(-30, 20), ra=(30, -20), lf=(-74, 0), rf=(74, 0), bob=118)
     if name == "crouch":
         return P(lh=(-58, 175), rh=(58, 175), lf=(-46, 0), rf=(46, 0), bob=68)
+    if name == "thumbs":                           # confident thumbs-up (right hand), little nod
+        return P(la=(-14, -6), ra=(70, 165), lf=(-30, 0), rf=(30, 0), bob=-3 * abs(math.sin(t * 4)))
+    if name == "tie":                              # crouched, both hands working on a knot in front
+        k = math.sin(t * 14)
+        return P(lh=(120 * s + 10 * k, 250), rh=(165 * s - 10 * k, 262), lf=(-50, 0), rf=(40, 0), bob=80, lean=30 * s)
+    if name == "pull":                             # leaning back, tugging something in front with both hands
+        k = math.sin(t * 11)
+        return P(lh=(150 * s + 12 * k, 70), rh=(175 * s + 12 * k, 82), lf=(-40 * s - 14, 0), rf=(40 * s, 0),
+                 lean=-20 * s, bob=12, jx=-4 * s * abs(k))
+    if name == "cover":                            # arm across the eyes, leaning into the wind
+        k = math.sin(t * 9)
+        return P(lh=(40 * s, -92), ra=(-40 * s, -70 * s), lf=(-38, 0), rf=(38, 0), lean=16 * s, bob=10,
+                 jx=3 * k)
+    if name == "crawl":                            # down on hands and knees, crawling forward
+        ph = 2 * math.pi * 1.4 * t
+        k = math.sin(ph)
+        return P(lh=(150 * s + 30 * k, 236), rh=(200 * s - 30 * k, 236), lf=(-110 * s + 20 * k, 0),
+                 rf=(-70 * s - 20 * k, 0), bob=172, lean=125 * s)
+    if name == "hug":                              # hugging something to the chest
+        return P(lh=(30, 80), rh=(-10, 86), lf=(-30, 0), rf=(30, 0), bob=6 + 3 * math.sin(t * 3))
+    if name == "tired":                            # bent over, hands on knees, panting
+        k = math.sin(t * 7)
+        return P(lh=(-30 + 40 * s, 230), rh=(40 + 40 * s, 230), lf=(-40, 0), rf=(40, 0), bob=50 + 6 * k, lean=40 * s)
+    if name == "hugsit":                           # sitting, knees up, arms around them (cold, lonely)
+        return P(lh=(40, 150), rh=(70, 150), lf=(60, 0), rf=(90, 0), bob=150 + 3 * math.sin(t * 2))
     if name == "look":                             # idle, looking around (the actor's facing swings)
         return P(lf=(-28, 0), rf=(28, 0), bob=2 * math.sin(t * 2))
     return P(bob=0)                                # idle
@@ -188,6 +213,8 @@ def layout(t, x, gy, act, prev_act, since, facing, state, seed=0.0):
     xs = [v[0] for v in g.values()]
     g["box"] = (min(xs) - 60, head[1] - R - 20, max(xs) + 60, max(g["foot_l"][1], g["foot_r"][1]) + 30)
     g["facing"] = facing
+    g["thumb"] = act == "thumbs" or (prev_act == "thumbs" and since < 0.15)
+    g["arm_front"] = "l" if act == "cover" else None          # this arm is drawn over the face
     return g
 
 
@@ -229,6 +256,14 @@ def draw(d, c, g, t, look, face_name, state, seed=0.0):
     # shorts, hood, hoodie, jacket, belt
     rrect(d, c, hip[0] - 60, hip[1] - 6, hip[0] + 60, hip[1] + 46, 12, pants)
     stick(d, c, [(hip[0], hip[1] + 20), (hip[0], hip[1] + 46)], 5, shade(pants, 0.6))
+    wind = state.get("wind", 0.0)
+    if wind > 0.05:                               # clothes stream downwind and flap
+        wd = state.get("wind_dir", 1)
+        for k, yy in enumerate((neck[1] + 40, hip[1] - 20)):
+            fl = 70 * wind * (1 + 0.35 * math.sin(t * 17 + k * 2))
+            poly(d, c, [(neck[0] + wd * 40, yy - 26), (neck[0] + wd * (60 + fl), yy - 10 + 14 * math.sin(t * 21 + k)),
+                        (neck[0] + wd * (50 + fl * 0.8), yy + 22), (neck[0] + wd * 40, yy + 26)],
+                 jacket_c if jacket else hoodie, w=6)
     oval(d, c, neck[0], neck[1] - 4, 90, 36, shade(hoodie, 0.8))
     breathe = 1 + 0.018 * math.sin(2 * math.pi * t / 3.2 + seed)
     tw = 68 * breathe
@@ -251,16 +286,23 @@ def draw(d, c, g, t, look, face_name, state, seed=0.0):
     for n in ("l", "r"):
         stick(d, c, [g["sh_" + n], g["el_" + n], g["hand_" + n]], 17)
         circ(d, c, *g["hand_" + n], 18, INK, line=None)
+    if g.get("thumb"):
+        hx, hy = g["hand_r"]
+        stick(d, c, [(hx, hy - 6), (hx + 4, hy - 42)], 14)
     if pack == "hand":                             # the bag held up in the left hand
         hx, hy = g["hand_l"]
         burnt = state.get("burnt", 0.0)
         rrect(d, c, hx - 38, hy - 88, hx + 38, hy + 6, 18, mix(pack_c, (70, 40, 26), burnt))
         rrect(d, c, hx - 28, hy - 88, hx + 28, hy - 60, 10, mix(shade(pack_c, 0.8), (50, 30, 20), burnt))
         circ(d, c, hx, hy, 18, INK, line=None)
-    draw_head(d, c, g, t, L, face_name, seed)
+    draw_head(d, c, g, t, L, face_name, seed, state.get("wind", 0.0) * state.get("wind_dir", 1))
+    if g.get("arm_front"):
+        n = g["arm_front"]
+        stick(d, c, [g["sh_" + n], g["el_" + n], g["hand_" + n]], 17)
+        circ(d, c, *g["hand_" + n], 18, INK, line=None)
 
 
-def draw_head(d, c, g, t, L, face_name, seed):
+def draw_head(d, c, g, t, L, face_name, seed, wind=0.0):
     hx, hy = g["head"]
     f = g["facing"]
     F = FACES.get(face_name, FACES["neutral"])
@@ -272,8 +314,9 @@ def draw_head(d, c, g, t, L, face_name, seed):
                     (hx + 30 * f + 100 * (1 if f >= 0 else -1), hy - 30), (hx + 30 * f - 70, hy - 30)], shade(hc, 0.8))
     elif L.get("hair") == "spiky":
         hc = col(L["hair_color"])
-        poly(d, c, [(hx - 90, hy - 40), (hx - 70, hy - 120), (hx - 30, hy - 95), (hx, hy - 135), (hx + 30, hy - 95),
-                    (hx + 70, hy - 122), (hx + 90, hy - 40), (hx, hy - 75)], hc)
+        wv = 34 * wind * (1 + 0.3 * math.sin(t * 19))           # hair blown by the wind
+        poly(d, c, [(hx - 90, hy - 40), (hx - 70 + wv, hy - 120), (hx - 30, hy - 95), (hx + wv, hy - 135), (hx + 30, hy - 95),
+                    (hx + 70 + wv, hy - 122), (hx + 90, hy - 40), (hx, hy - 75)], hc)
     for k in (-1, 1):                             # blush
         circ(d, c, hx + k * 60 + 14 * f, hy + 28, 16, (255, 192, 196), line=None)
     lx, ly = 14 * f, 0

@@ -128,17 +128,23 @@ def palm_tree(d, c, t, p):
 
 
 def cactus(d, c, t, p):
+    """Sways in the wind (the storm). Anchor `mid` = the trunk halfway up (a string can snag there)."""
     x, y, h = p["x"], p["y"], p.get("h", 300)
-    a = dict(top=(x, y - h), box=(x - 110, y - h - 30, x + 110, y + 10))
+    lean = (6 + 22 * p.get("wind", 0)) * math.sin(t * (1.3 + 5 * p.get("wind", 0)) + x * 0.01) * (h / 300)
+    a = dict(top=(x + lean, y - h), mid=(x + lean * 0.45, y - h * 0.45), box=(x - 110, y - h - 30, x + 110, y + 10))
     if d is None:
         return a
     g = (66, 164, 84)
-    rrect(d, c, x - 34, y - h, x + 34, y + 6, 34, g)
+    L = lambda yy: x + lean * (y - yy) / h  # noqa: E731     (higher = leans more)
+    poly(d, c, [(x - 34, y + 6), (x + 34, y + 6), (L(y - h + 30) + 34, y - h + 30), (L(y - h) + 20, y - h),
+                (L(y - h) - 20, y - h), (L(y - h + 30) - 34, y - h + 30)], g)
     for k, hh in ((-1, 0.55), (1, 0.7)):
-        rrect(d, c, x + k * 34, y - h * hh, x + k * 90, y - h * hh + 36, 18, g)
-        rrect(d, c, x + k * 58, y - h * hh - 100, x + k * 92, y - h * hh + 36, 18, g)
+        yy = y - h * hh
+        rrect(d, c, L(yy) + k * 34, yy, L(yy) + k * 90, yy + 36, 18, g)
+        rrect(d, c, L(yy - 100) + k * 58, yy - 100, L(yy - 100) + k * 92, yy + 36, 18, g)
     for i in range(4):
-        stick(d, c, [(x - 10 + i * 7, y - h + 40 + i * 50), (x - 4 + i * 7, y - h + 52 + i * 50)], 4, shade(g, 0.7))
+        yy = y - h + 40 + i * 50
+        stick(d, c, [(L(yy) - 10 + i * 7, yy), (L(yy) - 4 + i * 7, yy + 12)], 4, shade(g, 0.7))
     return a
 
 
@@ -205,15 +211,41 @@ def ladder(d, c, t, p):
     return a
 
 
+def _fit_lines(text, width, size):
+    """Split text into 1-2 lines and shrink the font until every line fits `width` (world units)."""
+    from PIL import Image, ImageDraw
+    m = ImageDraw.Draw(Image.new("L", (1, 1)))
+    words = text.split()
+    options = [[text]] + [[" ".join(words[:i]), " ".join(words[i:])] for i in range(1, len(words))]
+    best = None
+    for lines in options:
+        sz = size
+        while sz > 18 and max(m.textlength(ln, font=font(sz)) for ln in lines) > width:
+            sz -= 2
+        if len(lines) == 2:
+            sz = min(sz, size * 0.8)
+        if best is None or sz > best[1] + 4:
+            best = (lines, sz)
+    return best
+
+
 def sign(d, c, t, p):
+    """A roadside sign; the text always fits inside the board (1-2 lines, the font shrinks). w = board width."""
     x, y, text = p["x"], p["y"], str(p.get("text", "DANGER"))
-    a = dict(top=(x, y - 330), box=(x - 190, y - 340, x + 190, y))
+    s, _ = _s(p)
+    w = p.get("w", 400) * s
+    lines, sz = _fit_lines(text, w - 44 * s, 64 * s)
+    bh = (60 + 70 * len(lines)) * s if len(lines) == 2 else 130 * s
+    top = y - 220 * s - bh
+    a = dict(top=(x, top), box=(x - w / 2 - 12, top - 12, x + w / 2 + 12, y))
     if d is None:
         return a
-    stick(d, c, [(x, y), (x, y - 220)], 18, (150, 100, 50), line=INK, lw=5)
-    rrect(d, c, x - 180, y - 330, x + 180, y - 200, 16, (255, 222, 60))
-    fx, fy = c.p(x, y - 265)
-    d.text((fx, fy), text, font=font(c.l(48)), fill=INK, anchor="mm")
+    stick(d, c, [(x, y), (x, y - 230 * s)], 18 * s, (150, 100, 50), line=INK, lw=5)
+    rrect(d, c, x - w / 2, top, x + w / 2, y - 220 * s, 16, col(p.get("color", "#ffde3c")))
+    for i, ln in enumerate(lines):
+        ly = top + bh / 2 + (i - (len(lines) - 1) / 2) * sz * 1.05
+        fx_, fy = c.p(x, ly)
+        d.text((fx_, fy), ln, font=font(c.l(sz)), fill=INK, anchor="mm")
     return a
 
 
@@ -240,18 +272,48 @@ def tree(d, c, t, p):
 
 
 def car(d, c, t, p):
+    """A small car facing `facing` (1 = nose to the right). Wheels turn with its x movement, the body bounces while
+    it drives (vx), `driver` 1 shows a head in the window (driver_hair colour, spiky hair), `dust` 0..1 dirt,
+    `engine` 1 = exhaust puffs. Anchors: back (rear bumper, tie a string here), front, door, top."""
     x, y = p["x"], p["y"]
     s, f = _s(p)
-    a = dict(top=(x, y - 190 * s), box=(x - 230 * s, y - 200 * s, x + 230 * s, y + 10))
+    moving = min(1.0, abs(p.get("vx", 0)) / 200)
+    by = y - (5 * math.sin(t * 19) + 3 * math.sin(t * 31)) * moving * s           # suspension bounce
+    X = lambda dx: x + f * dx * s  # noqa: E731
+    a = dict(top=(x, by - 190 * s), back=(X(-222), by - 70 * s), front=(X(222), by - 70 * s), door=(X(10), by - 100 * s),
+             box=(x - 240 * s, by - 210 * s, x + 240 * s, y + 10))
     if d is None:
         return a
     body = col(p.get("color", "#2f8fe0"))
-    poly(d, c, [(x - 220 * s, y - 50 * s), (x - 210 * s, y - 120 * s), (x - 100 * s, y - 130 * s),
-                (x - 60 * s, y - 190 * s), (x + 90 * s, y - 190 * s), (x + 140 * s, y - 125 * s),
-                (x + 220 * s, y - 110 * s), (x + 220 * s, y - 50 * s)], body)
-    poly(d, c, [(x - 40 * s, y - 175 * s), (x + 80 * s, y - 175 * s), (x + 115 * s, y - 128 * s),
-                (x - 70 * s, y - 128 * s)], (170, 226, 255), w=7)
-    spin = t * 8
+    if p.get("engine", 0):                                                        # exhaust puffs at the back
+        for k in range(3):
+            u = (t * 1.8 + k / 3) % 1
+            circ(d, c, X(-235 - 90 * u), by - 46 * s - 30 * u * s, (10 + 26 * u) * s, mix((150, 150, 156), (225, 225, 230), u), w=4)
+    poly(d, c, [(X(-220), by - 50 * s), (X(-210), by - 120 * s), (X(-100), by - 130 * s),
+                (X(-60), by - 190 * s), (X(90), by - 190 * s), (X(140), by - 125 * s),
+                (X(220), by - 110 * s), (X(220), by - 50 * s)], body)
+    poly(d, c, [(X(-40), by - 175 * s), (X(80), by - 175 * s), (X(115), by - 128 * s),
+                (X(-70), by - 128 * s)], (170, 226, 255), w=7)
+    if p.get("driver", 0):                                                        # someone at the wheel
+        hx, hy = X(30), by - 150 * s
+        d.rectangle(c.box(X(-36), by - 172 * s, X(108), by - 131 * s), fill=(170, 226, 255))
+        circ(d, c, hx, hy, 34 * s, WHITE, w=6)
+        hc = col(p.get("driver_hair", "#2a1c14"))
+        poly(d, c, [(hx - 30 * s, hy - 12 * s), (hx - 22 * s, hy - 44 * s), (hx - 8 * s, hy - 32 * s), (hx, hy - 48 * s),
+                    (hx + 10 * s, hy - 32 * s), (hx + 24 * s, hy - 44 * s), (hx + 30 * s, hy - 12 * s)], hc, w=4)
+        for k in (-1, 1):
+            circ(d, c, hx + (k * 12 + 8 * f) * s, hy, 5 * s, INK, line=None)
+        rrect(d, c, X(-56), by - 135 * s, X(118), by - 124 * s, 3, (170, 226, 255), line=None)
+    stick(d, c, [(X(-20), by - 118 * s), (X(-20), by - 60 * s)], 5 * s, shade(body, 0.7))      # door line
+    stick(d, c, [(X(10), by - 98 * s), (X(40), by - 98 * s)], 7 * s, shade(body, 0.6))         # handle
+    circ(d, c, X(205), by - 92 * s, 14 * s, (255, 240, 170), w=5)                              # headlight
+    rrect(d, c, X(-232) if f > 0 else X(-214), by - 66 * s, X(-214) if f > 0 else X(-232), by - 50 * s, 3, (90, 90, 100), w=4)
+    dust = p.get("dust", 0)
+    if dust > 0.02:                                                               # dirt splats
+        for i in range(int(4 + 14 * dust)):
+            px, py = X(-200 + 400 * hashf(i, 61)), by - 60 * s - 60 * s * hashf(i, 62)
+            oval(d, c, px, py, (10 + 14 * hashf(i, 63)) * s, 7 * s, mix(body, (190, 150, 100), 0.85), line=None)
+    spin = -f * p["x"] / (46 * s)                                                # wheels roll with the distance
     for k in (-1, 1):
         circ(d, c, x + k * 130 * s, y - 40 * s, 46 * s, (40, 40, 48))
         circ(d, c, x + k * 130 * s, y - 40 * s, 18 * s, (200, 200, 210), w=5)
@@ -346,10 +408,250 @@ def pan(d, c, t, p):
     return a
 
 
+def yarn(d, c, t, p):
+    """A ball of string / wool. y = its CENTRE. It turns as it moves (rolling), plus `spin` extra turns.
+    In a hand: "attach": "omar.hand_r", "dy": 10. Rolling on the ground: y = ground - r."""
+    x, y, r = p["x"], p["y"], p.get("r", 40) * p.get("scale", 1.0)
+    a = dict(c=(x, y), top=(x, y - r), box=(x - r - 14, y - r - 14, x + r + 14, y + r + 14))
+    if d is None:
+        return a
+    cl = col(p.get("color", "#1f8fff"))
+    ang = p["x"] / max(8, r) + p.get("spin", 0) * 2 * math.pi
+    circ(d, c, x, y, r, cl, w=8)
+    for k in range(4):                                         # wound strands, turning with the ball
+        q = ang + k * math.pi / 4
+        rx, ry = r * 0.82, r * (0.25 + 0.2 * k)
+        pts = [(x + math.cos(q) * rx * math.cos(u) - math.sin(q) * ry * math.sin(u),
+                y + math.sin(q) * rx * math.cos(u) + math.cos(q) * ry * math.sin(u)) for u in [i * 0.35 for i in range(10)]]
+        stick(d, c, pts, 4, shade(cl, 0.65))
+    circ(d, c, x - r * 0.3, y - r * 0.35, r * 0.18, mix(cl, WHITE, 0.6), line=None)
+    return a
+
+
+def tangle(d, c, t, p):
+    """Loops of string knotted around a point (a snag on a cactus, legs caught): attach it to the point."""
+    x, y, sz = p["x"], p["y"], p.get("size", 1.0)
+    a = dict(c=(x, y), box=(x - 70 * sz, y - 50 * sz, x + 70 * sz, y + 50 * sz))
+    if d is None or sz < 0.05:
+        return a
+    cl = col(p.get("color", "#1f8fff"))
+    for k in range(4):
+        q = k * 0.8 + 0.25 * math.sin(t * 9 + k) * p.get("wiggle", 1)
+        rx, ry = (52 - 6 * k) * sz, (16 + 6 * k) * sz
+        pts = [(x + rx * math.cos(u) * math.cos(q) - ry * math.sin(u) * math.sin(q),
+                y + rx * math.cos(u) * math.sin(q) + ry * math.sin(u) * math.cos(q)) for u in [i * 0.4 for i in range(17)]]
+        stick(d, c, pts, 9, cl, line=INK, lw=3)
+    return a
+
+
+def fox(d, c, t, p):
+    """A desert fox. y = the ground. Legs trot when it moves (vx), `sniff` 1 = nose down, `eyes` 1 = only two
+    glowing eyes in the dark (it hides), `scale`, `facing`. Anchors: mouth (it can carry things), head, top."""
+    x, y = p["x"], p["y"]
+    s, f = _s(p)
+    vx = p.get("vx", 0)
+    sniff = p.get("sniff", 0) * (0.6 + 0.4 * math.sin(t * 9))
+    head = (x + f * 120 * s, y - 150 * s + 50 * sniff * s)
+    mouth = (head[0] + f * 62 * s, head[1] + 22 * s)
+    a = dict(head=head, mouth=mouth, top=(head[0], head[1] - 90 * s), box=(x - 200 * s, y - 260 * s, x + 220 * s, y + 10))
+    if d is None:
+        return a
+    if p.get("eyes", 0) > 0.5:                                 # just glowing eyes in the dark
+        blink = (t % 2.6) < 0.12
+        for k in (-1, 1):
+            ex = head[0] + k * 30 * s
+            if blink:
+                stick(d, c, [(ex - 12 * s, head[1]), (ex + 12 * s, head[1])], 6, (255, 236, 90))
+            else:
+                oval(d, c, ex, head[1], 30 * s, 22 * s, mix((255, 236, 90), (40, 40, 60), 0.75), line=None)  # glow
+                oval(d, c, ex, head[1], 20 * s, 15 * s, (255, 236, 90), line=None)
+                circ(d, c, ex + 3 * f * s, head[1], 6 * s, INK, line=None)
+        return a
+    orange, light = col(p.get("color", "#f08a2c")), (255, 244, 226)
+    ph = p["x"] / (38 * s) if abs(vx) > 20 else 0.0           # trot with the distance moved
+    for k, dx in enumerate((-70, -40, 50, 80)):                # legs (back pair darker)
+        sw = 30 * s * math.sin(ph + k * math.pi / 2 + (math.pi if k % 2 else 0))
+        stick(d, c, [(x + f * dx * s, y - 70 * s), (x + f * dx * s + sw, y - 4 * s)], 12 * s,
+              shade(orange, 0.7) if k in (0, 2) else orange, line=INK, lw=4)
+    tail_w = 8 * math.sin(t * 5)
+    poly(d, c, [(x - f * 80 * s, y - 100 * s), (x - f * 170 * s, y - 130 * s - tail_w * s), (x - f * 215 * s, y - 80 * s + tail_w * s),
+                (x - f * 160 * s, y - 70 * s)], orange, w=6)
+    poly(d, c, [(x - f * 190 * s, y - 108 * s - tail_w * s), (x - f * 215 * s, y - 80 * s + tail_w * s),
+                (x - f * 175 * s, y - 80 * s)], light, w=5)
+    oval(d, c, x, y - 100 * s, 105 * s, 45 * s, orange, w=8)
+    oval(d, c, x + f * 60 * s, y - 88 * s, 34 * s, 24 * s, light, line=None)
+    hx, hy = head
+    for k in (-1, 1):                                          # big ears
+        ex = hx + k * 26 * s
+        poly(d, c, [(ex - 22 * s, hy - 30 * s), (ex + k * 8 * s, hy - 95 * s), (ex + 22 * s, hy - 30 * s)], orange, w=6)
+        poly(d, c, [(ex - 10 * s, hy - 36 * s), (ex + k * 6 * s, hy - 76 * s), (ex + 10 * s, hy - 36 * s)], (255, 190, 190), line=None)
+    circ(d, c, hx, hy, 44 * s, orange, w=7)
+    poly(d, c, [(hx + f * 20 * s, hy - 6 * s), (hx + f * 74 * s, hy + 16 * s), (hx + f * 20 * s, hy + 30 * s)], light, w=6)
+    circ(d, c, hx + f * 72 * s, hy + 15 * s, 8 * s, INK, line=None)
+    for k in (-1, 1):
+        circ(d, c, hx + f * 8 * s + k * 16 * s, hy - 6 * s, 6 * s, INK, line=None)
+    return a
+
+
+def footprints(d, c, t, p):
+    """Prints in the sand. shape "line" (from x to x1) or "circle" (round x, rx wide, ry deep: a loop on the
+    ground). n prints; reveal 0..1 = how many are made yet (in walking order); fade 0..1 = sand covers them
+    (the oldest go first); kind shoe | paw."""
+    x, y, n = p["x"], p["y"], int(p.get("n", 12))
+    shape = p.get("shape", "line")
+    rx, ry = p.get("rx", 330), p.get("ry", 70)
+    pts = []
+    for i in range(n):
+        u = i / max(1, n - 1)
+        if shape == "circle":
+            q = 2 * math.pi * i / n + p.get("start", 0)
+            pts.append((x + rx * math.cos(q), y + 30 + ry * math.sin(q) + (6 if i % 2 else -6)))
+        else:
+            pts.append((x + (p.get("x1", x + 800) - x) * u, y + 26 + (10 if i % 2 else -6)))
+    xs = [q[0] for q in pts] or [x]
+    a = dict(c=(x, y), box=(min(xs) - 40, y - 20, max(xs) + 40, y + 40 + (ry if shape == "circle" else 0)))
+    if d is None:
+        return a
+    shown = int(round(p.get("reveal", 1) * n))
+    fade = p.get("fade", 0)
+    base = col(p.get("color", "#b98a56"))
+    sand = col(p.get("sand", "#f6d08a"))
+    for i, (px, py) in enumerate(pts[:shown]):
+        k = 1 - min(1.0, max(0.0, fade * 1.6 - (i / max(1, n)) * 0.6))       # oldest first
+        if k < 0.04:
+            continue
+        cl = mix(sand, base, k)
+        if p.get("kind", "shoe") == "paw":
+            oval(d, c, px, py, 12 * k + 3, 7 * k + 2, cl, line=None)
+            for j in (-1, 0, 1):
+                circ(d, c, px + j * 10, py - 10, 4 * k + 1, cl, line=None)
+        else:
+            sz = p.get("size", 1.0)
+            oval(d, c, px, py, (26 * k + 4) * sz, (9 * k + 2) * sz, cl, line=None)
+    return a
+
+
+def dune(d, c, t, p):
+    """A sand hill actors can walk over (the director lifts anyone standing on it). w wide, h high, y = ground."""
+    x, y, w, h = p["x"], p["y"], p.get("w", 900), p.get("h", 260)
+    a = dict(top=(x, y - h), box=(x - w / 2, y - h - 20, x + w / 2, y + 10))
+    if d is None:
+        return a
+    tod = p.get("tod", 0)
+    day, dusk, night = (248, 206, 128), (240, 170, 104), (112, 92, 118)
+    cl = mix(day, dusk, min(tod, 1)) if tod <= 1 else mix(dusk, night, tod - 1)
+    pts = [(x + w / 2 * u, y - dune_h(p, x + w / 2 * u)) for u in [i / 24 - 1 for i in range(49)]]
+    poly(d, c, pts + [(x + w / 2, y + 60), (x - w / 2, y + 60)], cl, line=None)
+    stick(d, c, pts, 8)
+    poly(d, c, [(x + w / 2 * u, y - dune_h(p, x + w / 2 * u)) for u in [i / 24 for i in range(25)]]
+         + [(x + w / 2, y + 40), (x, y + 40)], shade(cl, 0.9), line=None)          # shady side
+    for i in range(3):                                                             # wind ripples
+        xx = x - w * 0.3 + i * w * 0.18
+        arc(d, c, xx, y - dune_h(p, xx) + 40, 60, 10, 200, 340, shade(cl, 0.82), 5)
+    return a
+
+
+def dune_h(p, xx):
+    """Height of a dune above the ground at world x (0 off the dune)."""
+    w, h = p.get("w", 900), p.get("h", 260)
+    u = (xx - p["x"]) / (w / 2)
+    return h * (0.5 + 0.5 * math.cos(math.pi * u)) if abs(u) < 1 else 0.0
+
+
+def road(d, c, t, p):
+    """A desert road along the ground from x to x1 (cars drive on it: put the car's y at the road's y)."""
+    x, x1, y = p["x"], p.get("x1", p["x"] + 3000), p["y"]
+    a = dict(c=((x + x1) / 2, y), box=(x, y - 20, x1, y + 80))
+    if d is None:
+        return a
+    poly(d, c, [(x, y - 14), (x1, y - 14), (x1, y + 66), (x, y + 66)], (84, 84, 96), line=None)
+    stick(d, c, [(x, y - 14), (x1, y - 14)], 6, (60, 60, 70))
+    for xx in range(int(x) + 40, int(x1) - 60, 220):
+        rrect(d, c, xx, y + 22, xx + 110, y + 32, 4, (255, 222, 90), line=None)
+    return a
+
+
+def storm_wall(d, c, t, p):
+    """A towering wall of storm (sand by default) rolling in. x = its front edge, it fills everything behind it
+    (direction `facing`: 1 = it moves right, so it is on the left of x). h tall. color."""
+    x, y, h = p["x"], p["y"], p.get("h", 1300)
+    _, f = _s(p)
+    a = dict(top=(x - f * 200, y - h), front=(x, y - h * 0.4), box=(x - f * 900 if f > 0 else x, y - h - 60,
+                                                                     x if f > 0 else x + 900, y + 20))
+    if d is None:
+        return a
+    cl = col(p.get("color", "#c77a36"))
+    dark = shade(cl, 0.62)
+    far = x - f * 4000
+    poly(d, c, [(far, y + 40), (far, y - h), (x - f * 260, y - h), (x, y - h * 0.5), (x + f * 40, y + 40)], dark, line=None)
+    for i in range(26):                                          # billowing puffs along the top and the front
+        u = i / 25
+        bx = x - f * (40 + 2400 * u * u) + 30 * math.sin(t * 1.7 + i)
+        by = y - h * (0.18 + 0.82 * min(1, u * 3.2)) + 40 * math.sin(t * 1.3 + i * 2)
+        r = (170 + 130 * hashf(i, 71)) * (1 + 0.06 * math.sin(t * 2.2 + i))
+        circ(d, c, bx, by, r, mix(dark, cl, 0.4 + 0.6 * hashf(i, 72)), line=None)
+    for i in range(10):                                          # lighter curls on the front edge
+        u = i / 9
+        q = t * 1.6 + i
+        circ(d, c, x - f * 30 + 26 * math.sin(q), y - h * 0.08 - h * 0.75 * u, 90 + 40 * hashf(i, 73),
+             mix(cl, (250, 214, 160), 0.45), line=None)
+    for i in range(7):                                           # sand streaks shooting out in front
+        u = (t * 0.9 + i / 7) % 1
+        sy = y - 40 - 260 * hashf(i, 74)
+        stick(d, c, [(x + f * 120 * u, sy), (x + f * (120 * u + 140), sy + 6)], 10, mix(cl, (250, 214, 160), 0.6))
+    return a
+
+
+def string_path(d, c, t, pts, v, ground):
+    """Draw a string through world points (from, via..., to). Sags (slack) but never below the ground, whips in
+    the wind (whip 0..1), shows only the first `drop` of its length, `cut` 0..1 = snapped there (the hand end
+    dangles), knot drawn at the start. Returns its anchors (box, mid, end)."""
+    slack, whip = v.get("slack", 1.0), v.get("whip", 0.0)
+    line = []
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+        ln = math.hypot(bx - ax, by - ay)
+        mid = ((ax + bx) / 2, (ay + by) / 2 + slack * 0.18 * ln)
+        seg = bezier((ax, ay), mid, (bx, by), max(6, int(ln / 30)))
+        line += seg if not line else seg[1:]
+    total, acc, L = 0.0, [0.0], line[:]
+    for p0, p1 in zip(L, L[1:]):
+        total += math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        acc.append(total)
+    out = []
+    for (px, py), s in zip(L, acc):
+        env_ = math.sin(math.pi * s / max(1, total))
+        py += whip * 90 * env_ * math.sin(s / 70 - t * 16) + whip * 30 * env_ * math.sin(s / 23 + t * 9)
+        out.append((px, min(py, ground)))
+    keep = v.get("drop", 1.0)
+    cut = v.get("cut", 0.0)
+    show = [q for q, s in zip(out, acc) if s <= total * keep] or out[:1]
+    tail = []
+    if 0 < cut < 1:
+        show = [q for q, s in zip(out, acc) if s <= total * cut] or out[:1]
+        ex, ey = pts[-1]
+        tail = [(ex + 10 * math.sin(t * 7 + k), ey + k * 22) for k in range(5)]
+    xs = [q[0] for q in out]
+    ys = [q[1] for q in out]
+    a = dict(box=(min(xs) - 20, min(ys) - 20, max(xs) + 20, max(ys) + 20), mid=out[len(out) // 2], end=out[-1])
+    if d is None:
+        return a
+    cl = col(v.get("color", "#1f8fff"))
+    if len(show) > 1:
+        stick(d, c, show, 9, cl, line=INK, lw=3)
+    if tail:
+        stick(d, c, tail, 9, cl, line=INK, lw=3)
+    if v.get("knot", 1):
+        kx, ky = pts[0]
+        for k in (-1, 1):
+            arc(d, c, kx + k * 12, ky, 14, 10, 0, 360, cl, 7)
+    return a
+
+
 PROPS = dict(helicopter=helicopter, flame=flame, campfire=campfire, shoe_puddles=shoe_puddles, raft=raft,
              shark_fin=shark_fin, palm_tree=palm_tree, cactus=cactus, iceberg=iceberg, igloo=igloo, rocket=rocket,
              crate=crate, ladder=ladder, sign=sign, boulder=boulder, tree=tree, car=car, lamp_post=lamp_post,
-             satellite=satellite, lifebuoy=lifebuoy, pole=pole, pan=pan)
+             satellite=satellite, lifebuoy=lifebuoy, pole=pole, pan=pan, yarn=yarn, tangle=tangle, fox=fox,
+             footprints=footprints, dune=dune, road=road, storm_wall=storm_wall)
 
 
 def rope(d, c, t, a, b, drop=1.0, sway=1.0):

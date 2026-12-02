@@ -17,8 +17,16 @@ def tri(pals, tod):
     return mix(pals[1], pals[2], tod - 1)
 
 
-def sky(d, cam, t, b, tod, space=False):
+STORM_SKY = ((58, 62, 78), (118, 124, 140))          # grey storm sky (each biome can set its own "storm")
+
+
+def sky(d, cam, t, b, tod, space=False, storm=0.0):
     top, bot = (tri([p[0] for p in b["sky"]], tod), tri([p[1] for p in b["sky"]], tod))
+    if storm > 0.01 and not space:                           # a storm darkens the sky (never sunny in a storm)
+        st = b.get("storm", STORM_SKY)
+        dark = 1 - 0.55 * max(0, tod - 1)
+        top = mix(top, tuple(int(v * dark) for v in st[0]), min(1, storm))
+        bot = mix(bot, tuple(int(v * dark) for v in st[1]), min(1, storm))
     gradient(d, top, bot)
     night = max(0.0, tod - 1) if not space else 1.0
     if night > 0.05:                                         # stars
@@ -28,21 +36,23 @@ def sky(d, cam, t, b, tod, space=False):
             r = (1.5 + 2.5 * hashf(i, 4)) * SS * tw
             d.ellipse([sx - r, sy - r, sx + r, sy + r], fill=mix(top, WHITE, night * tw))
     far = cam.layer(0.08)
-    if not space and tod < 1.7:                              # sun: high by day, big and low at sunset
+    if not space and tod < 1.7 and storm < 0.35:             # sun: high by day, big and low at sunset; hidden by storms
         sy = 520 + 330 * min(tod, 1) + 300 * max(0, tod - 1)
-        sr = 90 + 40 * min(tod, 1)
+        sr = (90 + 40 * min(tod, 1)) * (1 - storm / 0.35)
         circ(d, far, 780, sy, sr * 1.5, mix(bot, (255, 240, 180), 0.35), line=None)
         circ(d, far, 780, sy, sr, mix((255, 246, 200), (255, 214, 120), min(tod, 1)), line=None)
-    if night > 0.3 and not space:                            # moon
+    if night > 0.3 and not space and storm < 0.5:            # moon
         circ(d, far, 300, 420, 70, mix(top, (246, 244, 226), night), line=None)
         circ(d, far, 330, 400, 60, mix(top, top, 1), line=None)
 
 
-def clouds(d, cam, t, tod, y=500, n=4, col0=(255, 255, 255)):
+def clouds(d, cam, t, tod, y=500, n=4, col0=(255, 255, 255), storm=0.0):
     c = cam.layer(0.15)
     colr = mix(col0, (255, 190, 170), min(tod, 1)) if tod <= 1 else mix((255, 190, 170), (70, 70, 110), tod - 1)
+    colr = mix(colr, (90, 70, 66), min(1, storm))
+    n += int(4 * min(1, storm))
     for i in range(n):
-        x = (hashf(i, 9) * 1600 - 260 + t * (8 + 6 * hashf(i, 8))) % 1700 - 300
+        x = (hashf(i, 9) * 1600 - 260 + t * (8 + 6 * hashf(i, 8) + 90 * storm)) % 1700 - 300
         yy = y + 140 * hashf(i, 7)
         for k, (dx, dy, r) in enumerate(((-60, 10, 50), (0, -20, 70), (70, 8, 55), (20, 24, 60))):
             circ(d, c, x + dx, yy + dy, r, colr, line=None)
@@ -125,10 +135,24 @@ def v_front(d, cam, t, tod, env):
 
 
 # ---- desert ----------------------------------------------------------------------------------------------
+def birds(d, cam, t, tod, n=3, y=640):
+    """Small birds flapping across the far sky (calm weather only)."""
+    c = cam.layer(0.2)
+    for i in range(n):
+        x = (hashf(i, 15) * 1700 + t * (60 + 30 * hashf(i, 16))) % 2200 - 500
+        yy = y + 160 * hashf(i, 17) + 14 * math.sin(t * 1.3 + i)
+        k = 14 * math.sin(t * 9 + i * 2)
+        stick(d, c, [(x - 26, yy - k), (x, yy + 6), (x + 26, yy - k)], 6, (60, 50, 60) if tod < 1.5 else (30, 30, 50))
+
+
 def d_far(d, cam, t, tod, env):
-    clouds(d, cam, t, tod, 420, 3)
+    storm = env.get("storm", 0)
+    clouds(d, cam, t, tod, 420, 3, storm=storm)
+    if storm < 0.3 and tod < 1.5:
+        birds(d, cam, t, tod)
     c = cam.layer(0.25)
-    for x, w, h in ((-200, 380, 260), (380, 300, 200), (900, 420, 300)):
+    for x, w, h in ((-1400, 420, 240), (-800, 360, 280), (-200, 380, 260), (380, 300, 200), (900, 420, 300),
+                    (1500, 380, 230), (2100, 440, 290), (2700, 340, 210)):
         poly(d, c, [(x - w / 2 - 60, 1150), (x - w / 2, 1150 - h), (x + w / 2, 1150 - h), (x + w / 2 + 60, 1150)],
              tri([(206, 120, 86), (196, 92, 76), (70, 50, 80)], tod), None)
         stick(d, c, [(x - w / 2, 1150 - h + 30), (x + w / 2, 1150 - h + 30)], 8, tri([(180, 100, 72), (170, 76, 64), (56, 40, 70)], tod))
@@ -138,28 +162,31 @@ def d_mid(d, cam, t, tod, env):
     c = cam.layer(0.6)
     for k, (base, amp, cl) in enumerate(((1180, 70, [(236, 186, 112), (226, 150, 96), (90, 70, 96)]),
                                          (1260, 50, [(244, 200, 124), (236, 166, 104), (104, 82, 108)]))):
-        pts = [(x, base - amp * math.sin(x / 260 + k * 2)) for x in range(-800, 2000, 40)]
-        poly(d, c, pts + [(2000, 2600), (-800, 2600)], tri(cl, tod), None)
+        pts = [(x, base - amp * math.sin(x / 260 + k * 2)) for x in range(-2400, 4400, 40)]
+        poly(d, c, pts + [(4400, 2600), (-2400, 2600)], tri(cl, tod), None)
 
 
 def d_ground(d, cam, t, tod, env):
-    pts = [(x, 1400 + 20 * math.sin(x / 300)) for x in range(-1200, 2400, 40)]
-    poly(d, cam, pts + [(2400, 3400), (-1200, 3400)], tri([(250, 212, 136), (246, 180, 112), (118, 96, 120)], tod), None)
-    for i in range(30):
-        x, y = hashf(i, 31) * 2600 - 800, 1460 + hashf(i, 32) * 600
+    pts = [(x, 1400 + 20 * math.sin(x / 300)) for x in range(-3000, 6000, 40)]
+    poly(d, cam, pts + [(6000, 3400), (-3000, 3400)], tri([(250, 212, 136), (246, 180, 112), (118, 96, 120)], tod), None)
+    for i in range(90):                                      # ripples (sand moving in the wind)
+        x, y = hashf(i, 31) * 8000 - 2600 + 40 * env.get("storm", 0) * t, 1460 + hashf(i, 32) * 600
         arc(d, cam, x, y, 70, 12, 200, 340, tri([(226, 182, 110), (220, 150, 94), (96, 78, 104)], tod), 6)
-    for i in range(6):
-        boulder_x = hashf(i, 33) * 2000 - 400
-        oval(d, cam, boulder_x, 1500 + 200 * hashf(i, 34), 26, 14, (180, 130, 90), w=6)
+    for i in range(24):                                      # pebbles and small rocks
+        boulder_x = hashf(i, 33) * 8000 - 2600
+        r = 14 + 18 * hashf(i, 35)
+        oval(d, cam, boulder_x, 1470 + 200 * hashf(i, 34), r, r * 0.55, tri([(180, 130, 90), (170, 110, 80), (70, 60, 80)], tod), w=6)
 
 
 def d_front(d, cam, t, tod, env):
     c = cam.layer(1.35)
-    for side in (-1, 1):
-        x = 540 + side * 640
-        rrect(d, c, x - 30, 1420, x + 30, 2000, 30, (60, 150, 80))
-        rrect(d, c, x + side * 30, 1560, x + side * 90, 1600, 18, (60, 150, 80))
-        rrect(d, c, x + side * 58, 1470, x + side * 92, 1600, 18, (60, 150, 80))
+    g = tri([(60, 150, 80), (60, 130, 70), (30, 60, 56)], tod)
+    for i, x0 in enumerate(range(-3640, 6000, 1900)):        # low foreground cacti now and then (they pass by,
+        side = 1 if i % 2 else -1                             # short so they never hide the hero)
+        x = x0 + 300 * hashf(i, 37)
+        rrect(d, c, x - 30, 1660, x + 30, 2000, 30, g)
+        rrect(d, c, x + side * 30, 1760, x + side * 90, 1800, 18, g)
+        rrect(d, c, x + side * 58, 1690, x + side * 92, 1800, 18, g)
 
 
 # ---- ocean -----------------------------------------------------------------------------------------------
@@ -168,7 +195,7 @@ def o_ground_y(x, t, env):
 
 
 def o_far(d, cam, t, tod, env):
-    clouds(d, cam, t, tod, 450, 4)
+    clouds(d, cam, t, tod, 450, 4, storm=env.get("storm", 0))
     c = cam.layer(0.25)
     poly(d, c, [(-800, 1150), (1900, 1150), (1900, 2200), (-800, 2200)], tri([(60, 140, 200), (90, 110, 170), (20, 34, 70)], tod), None)
     d.chord(c.box(760, 1080, 1060, 1220), 180, 360, fill=tri([(80, 150, 90), (90, 110, 80), (30, 40, 50)], tod),
@@ -347,7 +374,7 @@ def _windows(d, c, x0, y0, x1, y1, tod, seed, lit_col=(255, 220, 120)):
 
 
 def c_far(d, cam, t, tod, env):
-    clouds(d, cam, t, tod, 380, 3)
+    clouds(d, cam, t, tod, 380, 3, storm=env.get("storm", 0))
     c = cam.layer(0.25)
     cl = tri([(130, 150, 190), (150, 110, 140), (36, 40, 70)], tod)
     for i in range(10):
@@ -392,6 +419,7 @@ BIOMES = {
     "volcano": dict(sky=[((78, 50, 128), (240, 126, 80)), ((120, 46, 110), (255, 170, 90)), ((18, 14, 40), (96, 30, 50))],
                     far=v_far, mid=v_mid, ground=v_ground, front=v_front, ground_y=flat(), weather="embers"),
     "desert": dict(sky=[((90, 170, 240), (250, 230, 170)), ((140, 70, 140), (255, 160, 90)), ((14, 20, 50), (60, 50, 90))],
+                   storm=((110, 56, 26), (206, 116, 48)), haze=(196, 120, 52),
                    far=d_far, mid=d_mid, ground=d_ground, front=d_front, ground_y=flat(), weather="dust"),
     "ocean": dict(sky=[((80, 170, 240), (200, 236, 255)), ((110, 80, 160), (255, 170, 120)), ((10, 16, 44), (40, 50, 96))],
                   far=o_far, mid=o_mid, ground=o_ground, front=o_front, ground_y=o_ground_y, weather="spray"),
@@ -408,7 +436,7 @@ BIOMES = {
 
 def draw_back(d, cam, t, name, tod, env):
     b = BIOMES[name]
-    sky(d, cam, t, b, tod, space=b.get("space", False))
+    sky(d, cam, t, b, tod, space=b.get("space", False), storm=env.get("storm", 0))
     b["far"](d, cam, t, tod, env)
     b["mid"](d, cam, t, tod, env)
     b["ground"](d, cam, t, tod, env)
