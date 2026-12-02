@@ -647,11 +647,160 @@ def string_path(d, c, t, pts, v, ground):
     return a
 
 
+def light_beam(d, c, x, y, ang, length, spread, colr=(255, 246, 190), strength=1.0):
+    """A see-through cone of light from (x, y) at angle ang (radians, 0 = straight up, + = right). Needs an RGBA
+    draw (the director draws in RGBA mode); layered cones = soft edge, bright core."""
+    if strength <= 0.02:
+        return
+    for k, a in ((1.0, 50), (0.66, 70), (0.36, 95)):
+        half = spread * k
+        ln = length * (0.75 + 0.25 * k)
+        pts = [(x, y)] + [(x + math.sin(ang + half * u) * ln, y - math.cos(ang + half * u) * ln) for u in (-1, -0.5, 0, 0.5, 1)]
+        d.polygon([c.p(*q) for q in pts], fill=tuple(colr) + (int(a * strength),))
+    r = 34
+    d.ellipse(c.box(x - r, y - r, x + r, y + r), fill=tuple(colr) + (int(140 * strength),))
+
+
+def flashlight(d, c, t, p):
+    """A handheld flashlight. In a hand: "attach": "nina.hand_r" (x, y = the grip). angle in degrees (0 = pointing
+    up, 90 = right, -90 = left), on true = a beam of light (beam = its length), blink "threes" = flashes in groups of
+    three (an SOS-style signal), "fast" = strobes. Standing in the snow: angle 0, y = the ground. Anchors: lens, tip."""
+    x, y = p["x"], p["y"]
+    s = p.get("scale", 1.0)
+    ang = math.radians(p.get("angle", 70))
+    ux, uy = math.sin(ang), -math.cos(ang)
+    ln = 120 * s
+    lens = (x + ux * ln * 0.75, y + uy * ln * 0.75)
+    tail = (x - ux * ln * 0.25, y - uy * ln * 0.25)
+    a = dict(lens=lens, tip=lens, box=(min(x, lens[0]) - 60, min(y, lens[1]) - 60, max(x, lens[0]) + 60, max(y, lens[1]) + 60))
+    if d is None:
+        return a
+    on = 1.0 if p.get("on", True) else 0.0
+    blink = p.get("blink")
+    if on and blink == "threes":                      # . . .  pause  . . .
+        u = t % 2.4
+        on = 1.0 if u < 1.5 and (u % 0.5) < 0.3 else 0.0
+    elif on and blink == "fast":
+        on = 1.0 if (t * 6) % 1 < 0.55 else 0.0
+    if on:
+        light_beam(d, c, lens[0], lens[1], ang, p.get("beam", 900) * s, 0.28, strength=on)
+    body = col(p.get("color", "#e8452c"))
+    stick(d, c, [tail, (x + ux * ln * 0.45, y + uy * ln * 0.45)], 30 * s, body, line=INK, lw=6)     # handle
+    hx, hy = x + ux * ln * 0.6, y + uy * ln * 0.6
+    nx, ny = -uy, ux                                                                               # sideways
+    head = [(hx + nx * 22 * s, hy + ny * 22 * s), (lens[0] + nx * 34 * s, lens[1] + ny * 34 * s),
+            (lens[0] - nx * 34 * s, lens[1] - ny * 34 * s), (hx - nx * 22 * s, hy - ny * 22 * s)]
+    poly(d, c, head, shade(body, 0.8), w=6)
+    stick(d, c, [(lens[0] + nx * 30 * s, lens[1] + ny * 30 * s), (lens[0] - nx * 30 * s, lens[1] - ny * 30 * s)], 12 * s,
+          (255, 250, 200) if on else (190, 200, 210), line=INK, lw=4)
+    stick(d, c, [(x + ux * 6, y + uy * 6), (x + ux * 30 * s, y + uy * 30 * s)], 8 * s, (40, 40, 48))   # grip ring
+    return a
+
+
+def tent(d, c, t, p):
+    """A camping tent (A-frame) with an open door flap and guy ropes; it flaps in the wind. snow 0..1 = buried
+    under a soft drift (1 = only the top peeks out). w wide, color. Anchors: top, door."""
+    x, y = p["x"], p["y"]
+    s, f = _s(p)
+    w, h = p.get("w", 420) * s, p.get("h", 280) * s
+    wind = p.get("wind", 0)
+    flap = (6 + 22 * wind) * math.sin(t * (3 + 9 * wind))
+    a = dict(top=(x, y - h), door=(x + f * w * 0.12, y - h * 0.3), box=(x - w / 2 - 60, y - h - 30, x + w / 2 + 60, y + 10))
+    if d is None:
+        return a
+    cl = col(p.get("color", "#ff7a1a"))
+    for k in (-1, 1):                                                             # guy ropes + pegs
+        stick(d, c, [(x + k * w * 0.18, y - h * 0.82), (x + k * (w / 2 + 50), y)], 4, (80, 70, 60))
+        stick(d, c, [(x + k * (w / 2 + 50), y + 4), (x + k * (w / 2 + 50), y - 16)], 7, (80, 70, 60))
+    poly(d, c, [(x - w / 2, y), (x, y - h), (x + w / 2, y)], cl, w=9)
+    poly(d, c, [(x, y - h), (x + w / 2, y), (x + w * 0.18, y)], shade(cl, 0.82), line=None)   # shady side
+    stick(d, c, [(x - w / 2, y), (x, y - h), (x + w / 2, y)], 9)
+    poly(d, c, [(x + f * 4, y - h * 0.55), (x + f * w * 0.16, y), (x - f * w * 0.12, y)], (40, 36, 50), w=6)  # doorway
+    poly(d, c, [(x + f * 4, y - h * 0.55), (x + f * (w * 0.22 + flap), y - 6), (x + f * w * 0.16, y)], shade(cl, 1.25), w=6)
+    stick(d, c, [(x, y - h), (x, y - h - 30 * s)], 7 * s, (90, 80, 70))
+    poly(d, c, [(x, y - h - 30 * s), (x + 50 * s + flap, y - h - 20 * s), (x, y - h - 10 * s)], (255, 222, 60), w=4)
+    snow = p.get("snow", 0)
+    if snow > 0.02:                                                               # a soft drift piling over it
+        top = y - h * min(1.0, snow) * 0.92
+        pts = [(x + (w / 2 + 120) * u, top + (y - top) * (u ** 2) + 12 * math.sin(u * 3 + 1)) for u in [i / 12 - 1 for i in range(25)]]
+        poly(d, c, pts + [(x + w / 2 + 120, y + 30), (x - w / 2 - 120, y + 30)], (246, 250, 255), line=None)
+        stick(d, c, pts, 7, (190, 210, 235))
+    return a
+
+
+def snowplow(d, c, t, p):
+    """A big snowplow truck: cab, angled blade in front, flashing amber light, headlights (lights true = two bright
+    beams), wheels turning as it moves (vx), snow spraying off the blade while it drives, driver true = a head in
+    the window (driver_hair, hat cap). facing 1 = blade to the right. Anchors: top, cab, blade, lights, door."""
+    x, y = p["x"], p["y"]
+    s, f = _s(p)
+    X = lambda dx: x + f * dx * s  # noqa: E731
+    moving = min(1.0, abs(p.get("vx", 0)) / 150)
+    by = y - (4 * math.sin(t * 17) + 2 * math.sin(t * 29)) * moving * s
+    a = dict(top=(X(40), by - 420 * s), cab=(X(60), by - 300 * s), blade=(X(330), by - 90 * s),
+             lights=(X(250), by - 200 * s), door=(X(60), by - 220 * s),
+             box=(x - 420 * s, by - 440 * s, x + 420 * s, y + 10))
+    if d is None:
+        return a
+    body = col(p.get("color", "#ffb000"))
+    if p.get("lights", True):                                                    # two headlight beams ahead
+        for dy in (0, 26):
+            light_beam(d, c, X(252), by - 196 * s + dy * s, math.radians(90 * f + 4 * f), 1100 * s, 0.13,
+                       strength=0.9)
+    poly(d, c, [(X(-380), by - 70 * s), (X(-380), by - 210 * s), (X(200), by - 210 * s), (X(200), by - 70 * s)],
+         body, w=9)                                                              # chassis / box
+    poly(d, c, [(X(-80), by - 210 * s), (X(-70), by - 390 * s), (X(170), by - 390 * s), (X(250), by - 260 * s),
+                (X(250), by - 160 * s), (X(200), by - 160 * s), (X(200), by - 210 * s)], body, w=9)   # cab
+    poly(d, c, [(X(-40), by - 370 * s), (X(150), by - 370 * s), (X(215), by - 268 * s), (X(-40), by - 268 * s)],
+         (170, 226, 255), w=7)                                                   # window
+    if p.get("driver", True):
+        hx, hy = X(70), by - 312 * s
+        circ(d, c, hx, hy, 38 * s, WHITE, w=6)
+        if p.get("hat", "cap") == "cap":
+            d.chord(c.box(hx - 36 * s, hy - 44 * s, hx + 36 * s, hy + 10 * s), 180, 360, fill=(220, 50, 50), outline=INK,
+                    width=c.w(5))
+        for k in (-1, 1):
+            circ(d, c, hx + (k * 13 + 9 * f) * s, hy + 2 * s, 5 * s, INK, line=None)
+        rrect(d, c, X(-40) if f > 0 else X(215), by - 280 * s, X(215) if f > 0 else X(-40), by - 268 * s, 2,
+              (170, 226, 255), line=None)
+    for xx in (-300, -180, -60):                                                 # stripes on the box
+        stick(d, c, [(X(xx), by - 190 * s), (X(xx + 60), by - 90 * s)], 16 * s, (30, 30, 36))
+    beacon = (math.sin(t * 9) > 0)                                               # flashing amber light
+    rrect(d, c, X(10), by - 420 * s, X(90), by - 390 * s, 8, (255, 160, 0) if beacon else (150, 90, 20), w=5)
+    if beacon:
+        for q in range(5):
+            aa = -math.pi / 2 + (q - 2) * 0.45
+            stick(d, c, [(X(50) + math.cos(aa) * 50 * s, by - 405 * s + math.sin(aa) * 50 * s),
+                         (X(50) + math.cos(aa) * 90 * s, by - 405 * s + math.sin(aa) * 90 * s)], 7 * s, (255, 190, 40))
+    circ(d, c, X(250), by - 200 * s, 20 * s, (255, 250, 210), w=5)                # headlights
+    circ(d, c, X(250), by - 172 * s, 14 * s, (255, 250, 210), w=5)
+    stick(d, c, [(X(200), by - 110 * s), (X(290), by - 120 * s)], 18 * s, (60, 60, 70))   # blade arm
+    poly(d, c, [(X(290), by - 200 * s), (X(380), by - 160 * s), (X(400), by + 4 * s), (X(300), by + 4 * s),
+                (X(280), by - 60 * s)], (255, 120, 20), w=9)                     # the blade
+    for k in range(3):
+        stick(d, c, [(X(300 + k * 26), by - 170 * s + k * 14 * s), (X(316 + k * 26), by - 4 * s)], 6 * s, (220, 90, 10))
+    if moving > 0.05:                                                            # snow flying off the blade
+        for i in range(10):
+            u = (t * 2.2 + i / 10) % 1
+            sx = X(400 + 260 * u + 30 * hashf(i, 81))
+            sy = by - 40 * s - 260 * s * math.sin(u * math.pi) * (0.5 + 0.5 * hashf(i, 82))
+            circ(d, c, sx, sy, (10 + 14 * hashf(i, 83)) * s * (1 - u * 0.5), WHITE, line=(190, 210, 235), w=3)
+    spin = -f * p["x"] / (58 * s)
+    for xx in (-280, -120, 140):                                                 # wheels
+        cx, cy = X(xx), y - 58 * s
+        circ(d, c, cx, cy, 62 * s, (36, 36, 44))
+        circ(d, c, cx, cy, 24 * s, (190, 190, 200), w=5)
+        stick(d, c, [(cx + 40 * s * math.cos(spin), cy + 40 * s * math.sin(spin)),
+                     (cx - 40 * s * math.cos(spin), cy - 40 * s * math.sin(spin))], 8 * s, (90, 90, 100))
+    return a
+
+
 PROPS = dict(helicopter=helicopter, flame=flame, campfire=campfire, shoe_puddles=shoe_puddles, raft=raft,
              shark_fin=shark_fin, palm_tree=palm_tree, cactus=cactus, iceberg=iceberg, igloo=igloo, rocket=rocket,
              crate=crate, ladder=ladder, sign=sign, boulder=boulder, tree=tree, car=car, lamp_post=lamp_post,
              satellite=satellite, lifebuoy=lifebuoy, pole=pole, pan=pan, yarn=yarn, tangle=tangle, fox=fox,
-             footprints=footprints, dune=dune, road=road, storm_wall=storm_wall)
+             footprints=footprints, dune=dune, road=road, storm_wall=storm_wall, flashlight=flashlight, tent=tent,
+             snowplow=snowplow)
 
 
 def rope(d, c, t, a, b, drop=1.0, sway=1.0):

@@ -14,6 +14,10 @@ The house rules it enforces (see PLAN_GUIDE.md "Story rules"):
                    and badges match the sky
   text in frame    every sign fully inside the frame whenever it is on screen
   badges           points in time (HOUR 3, NOON, NIGHT, DAY 2), counting one way only, matching the script
+  named objects    every object the script names is drawn as THAT object (no stand-ins) and is on screen when said
+  captions         2-4 word chunks that read on their own: never one word, never ending on "the", "of"...
+  hero size        the hero fills 1/3+ of the frame height most of the time; small (wide) shots only briefly
+  ending           the last sentence ends on movement (a reaction, an action, a zoom), never a long still shot
 """
 import json
 import re
@@ -58,6 +62,26 @@ NUMW.update({"thirty": 30, "forty": 40, "fifty": 50, "hundred": 100})
 PHASE = {"DAWN": 6, "SUNRISE": 6, "MORNING": 8, "NOON": 12, "MIDDAY": 12, "AFTERNOON": 15, "SUNSET": 19, "DUSK": 19,
          "EVENING": 20, "NIGHT": 22, "MIDNIGHT": 24}
 UNIT_H = {"MINUTE": 1 / 60, "HOUR": 1, "DAY": 24, "WEEK": 168}
+# Objects a script may name -> the prop types that ARE that object (no stand-ins: a car is never a snowplow).
+OBJECTS = {
+    "flashlights?": {"flashlight"}, "tents?": {"tent"}, "snow ?plows?|snow ?ploughs?|plows?|ploughs?": {"snowplow"},
+    "cars?": {"car"}, "helicopters?|choppers?": {"helicopter"}, "rafts?": {"raft"}, "sharks?": {"shark_fin"},
+    "palm trees?|palms?": {"palm_tree"}, "cactus|cacti|cactuses": {"cactus"}, "icebergs?": {"iceberg"},
+    "igloos?": {"igloo"}, "rockets?": {"rocket"}, "crates?|boxes": {"crate"}, "ladders?": {"ladder"},
+    "signs?|signposts?": {"sign"}, "boulders?": {"boulder"}, "trees?": {"tree", "palm_tree"},
+    "lamp ?posts?|street ?lights?": {"lamp_post"}, "satellites?": {"satellite"}, "lifebuoys?|life rings?": {"lifebuoy"},
+    "fishing rods?|rods?|poles?|sticks?": {"pole"}, "frying pans?|pans?": {"pan"},
+    "string|yarn": {"yarn", "string", "tangle"}, "ropes?": {"rope", "string"}, "fox|foxes": {"fox"},
+    "footprints?|tracks": {"footprints"}, "dunes?": {"dune"}, "roads?": {"road"},
+    "campfires?|bonfires?": {"campfire"}, "fires?|flames?": {"campfire", "flame"},
+    "wall of sand|sand wall": {"storm_wall"},
+}
+# Things scripts like to name that the engine can't draw yet: build the prop first (props.py) or change the line.
+NO_PROP = ("phones?|smartphones?|knife|knives|boats?|ships?|trucks?|lorry|lorries|planes?|airplanes?|jets?|bears?|"
+           "wolf|wolves|dogs?|cats?|horses?|snakes?|spiders?|maps?|compass(es)?|radios?|mirrors?|bottles?|blankets?|"
+           "umbrellas?|kites?|drones?|bikes?|bicycles?|trains?|buses|tractors?|sleds?|sledges?|skis?|axes?|hammers?|"
+           "lighters?|matches|whistles?|cameras?|laptops?|torch(es)?|buckets?|shovels?|candles?|lanterns?|"
+           "binoculars|parachutes?|balloons?|kayaks?|canoes?|surfboards?|jetpacks?")
 
 
 def num(word):
@@ -242,6 +266,7 @@ def check(folder):
     if bad:
         return bad
     bad += story_rules(folder, p, S, n, hero, actors)
+    bad += object_rules(folder, p, S, n)
 
     # ---- framing (needs the voice) ----
     if not bad and (folder / "words.json").exists() and (folder / "vo.mp3").exists():
@@ -276,6 +301,7 @@ def check(folder):
                 if not close_feet and hy - r > 1380:
                     bad.append(f"beat {b}: {hero}'s head is down in the captions (frame higher)")
         bad += screen_rules(st, p, hero, min(nb, n))
+        bad += voice_rules(st, p, S, hero, min(nb, n))
     return bad
 
 
@@ -349,6 +375,10 @@ def story_rules(folder, p, S, n, hero, actors):
             need(sk["tod"] >= 1.5, f"beat {b} says night/dark but the sky is not night (tod {sk['tod']:.1f}, want 2)")
         if DUSK_W.search(S[b]):
             need(0.6 <= sk["tod"] <= 1.6, f"beat {b} says sunset but tod is {sk['tod']:.1f} (want ~1)")
+        near = " ".join(S[max(0, b - 1):b + 2])
+        if 0.45 < sk["tod"] < 1.55 and not re.search(r"\b(sunset|dusk|evening|dawn|sunrise|night|morning)\b", near, re.I):
+            need(False, f"beat {b}: the sky is half-way to sunset (tod {sk['tod']:.1f}: a pink/muddy tint) but the "
+                 "script doesn't say sunset/dawn here: put the tod change right on the time-jump sentence")
         if DAY_W.search(S[b]) and not NIGHT_W.search(S[b]):
             need(sk["tod"] <= 1.2, f"beat {b} says morning/noon/dawn but tod is {sk['tod']:.1f} (want 0-1)")
     if STORM_W.search(p.get("title_text", "")):
@@ -388,6 +418,124 @@ def story_rules(folder, p, S, n, hero, actors):
             need(0.6 <= sk["tod"] <= 1.7, f"badge {text!r}: the sky must be sunset (tod ~1)")
         if u in ("NOON", "MORNING", "MIDDAY", "AFTERNOON"):
             need(sk["tod"] <= 0.6, f"badge {text!r}: the sky must be day (tod 0)")
+    return bad
+
+
+def named_objects(text):
+    """[(word, accepted prop types)] for every object named in the text, and [words] the engine can't draw."""
+    found, missing = [], []
+    for pat, types in OBJECTS.items():
+        for m in re.finditer(r"\b(" + pat + r")\b", text, re.I):
+            found.append((m.group(1).lower(), types))
+    for m in re.finditer(r"\b(" + NO_PROP + r")\b", text, re.I):
+        missing.append(m.group(1).lower())
+    return found, missing
+
+
+def object_rules(folder, p, S, n):
+    """No stand-ins: every object the title or a sentence names exists as that kind of prop and is shown in that
+    beat (the title's objects in frame 0)."""
+    from engine.director import Story
+    bad = []
+    st = Story(folder, fake=n)
+    props_ = p.get("props", [])
+    for b, text in [(-1, p.get("title_text", ""))] + list(enumerate(S)):
+        found, missing = named_objects(text)
+        where = "the title" if b < 0 else f"sentence {b}"
+        for w in missing:
+            bad.append(f"{where} names a {w!r} but the engine can't draw one: build the prop first (free/engine/props.py)"
+                       " or change the sentence (no stand-ins)")
+        for w, types in found:
+            mine = [pr for pr in props_ if pr.get("type") in types]
+            if not mine:
+                swapped = [pr["id"] for pr in props_ if w.rstrip("s") in pr.get("id", "").lower()]
+                bad.append(f"{where} names a {w!r} but no prop of type {sorted(types)} is in the plan"
+                           + (f" ({swapped} is a stand-in: not allowed)" if swapped else ""))
+                continue
+            if b < 0:
+                ts = [0.0]
+            else:
+                t0 = st.beats[b]
+                t1 = st.beats[b + 1] if b + 1 < n else st.total
+                ts = [t0 + u * (t1 - t0) for u in (0.1, 0.4, 0.7, 0.95)]
+            shown = False
+            for t in ts:
+                _, anchors, *_ = st.scene(t)
+                shown = shown or any(pr["id"] in anchors for pr in mine)
+            if not shown:
+                bad.append(f"{where} names a {w!r}: show a {sorted(types)[0]} prop in that beat ({'frame 0' if b < 0 else 'show it'})")
+    return bad
+
+
+def voice_rules(st, p, S, hero, nb):
+    """With the real timing: captions, the hero's size, the ending, and named objects actually on screen."""
+    from engine.director import caption_chunks, WEAK
+    bad = []
+    for g in caption_chunks(st.words):
+        txt = " ".join(w["w"] for w in g)
+        if len(g) < 2 or len(g) > 4:
+            bad.append(f"caption {txt!r}: {len(g)} word(s) (2-4): reword the sentence so it splits into phrases")
+        elif g[-1]["w"].lower() in WEAK and not g[-1]["end"]:
+            bad.append(f"caption {txt!r} ends on {g[-1]['w']!r}: reword so each caption reads on its own")
+    # hero size: standing height on screen = 630 world units * zoom; 1/3 of the frame = 640 px
+    small_run, worst, big, seen = 0.0, 0.0, 0, 0
+    t, step = 1.6, 0.2
+    while t < st.total - 0.1:
+        _, anchors, *_ = st.scene(t)
+        if hero in anchors:
+            c = st.camera(t, anchors)
+            seen += 1
+            if 630 * c.z >= 620:
+                big += 1
+                small_run = 0.0
+            else:
+                small_run += step
+                worst = max(worst, small_run)
+        else:
+            small_run = 0.0
+        t += step
+    if seen and big < 0.7 * seen:
+        bad.append(f"{hero} fills 1/3 of the frame height in only {100 * big // seen}% of the video (want 70%+): use "
+                   "close / medium / full / cover shots, frame shots with min 1.0, wide or low only for a moment")
+    if worst > 2.05:
+        bad.append(f"a wide shot keeps {hero} small for {worst:.1f} s (2 s max): cut back in closer sooner")
+    # the ending moves: something starts in the last sentence after it begins, and keeps going to the end
+    last = nb - 1
+    t_last = st.beats[last]
+    acts = p["actors"].get(hero, {})
+    react = [k for f in ("act", "face", "track") for k in acts.get(f, []) if k[0] == last and k[1] >= 0.2]
+    react += [k for pr in p.get("props", []) for k in pr.get("track", []) if k[0] == last and k[1] >= 0.2]
+    cams = [k for k in p.get("camera", []) if k[0] == last]
+    if not react or not cams:
+        bad.append(f"the ending (sentence {last}) needs a reaction or action after it starts (an act/face/prop key "
+                   "with offset 0.2+) AND a camera move: never end on a still shot")
+    else:
+        end_change = max(st.T(k) + (k[3] if len(k) > 3 else 0.6) for k in cams)
+        end_change = max(end_change, max(st.T(k) for k in react))
+        if end_change < st.total - 2.2:
+            bad.append(f"the picture stops changing {st.total - end_change:.1f} s before the end: put the last reaction /"
+                       " camera move later in the final sentence")
+    # named objects visible on screen when they are said
+    for b in range(nb):
+        found, _ = named_objects(S[b])
+        if not found or re.search(r"\b(no|gone|missing|vanished|lost|without|disappeared|nowhere)\b", S[b], re.I):
+            continue                                       # "his car was gone": it is meant to be absent
+        t0 = st.beats[b]
+        t1 = st.beats[b + 1] if b + 1 < nb else st.total
+        for w, types in found:
+            ids = [pr["id"] for pr in p.get("props", []) if pr.get("type") in types]
+            on = False
+            for u in (0.2, 0.5, 0.8):
+                t = t0 + u * (t1 - t0)
+                _, anchors, *_ = st.scene(t)
+                c = st.camera(t, anchors)
+                for i in ids:
+                    if i in anchors:
+                        x0, y0, x1, y1 = anchors[i]["box"]
+                        (a, bb), (cc, dd) = c.screen(x0, y0), c.screen(x1, y1)
+                        on = on or (cc > 60 and a < 1020 and dd > 60 and bb < 1860)
+            if not on:
+                bad.append(f"beat {b} says {w!r} but no {sorted(types)[0]} is on screen then (frame it)")
     return bad
 
 

@@ -17,7 +17,7 @@ def tri(pals, tod):
     return mix(pals[1], pals[2], tod - 1)
 
 
-STORM_SKY = ((58, 62, 78), (118, 124, 140))          # grey storm sky (each biome can set its own "storm")
+STORM_SKY = ((44, 62, 108), (120, 152, 200))          # clean slate-blue storm sky (each biome can set its own)
 
 
 def sky(d, cam, t, b, tod, space=False, storm=0.0):
@@ -322,7 +322,7 @@ def a_far(d, cam, t, tod, env):
     c = cam.layer(0.25)
     if tod > 1.2:                                            # aurora at night
         for k in range(3):
-            pts = [(x, 420 + k * 50 + 60 * math.sin(x / 200 + t * 0.6 + k)) for x in range(-400, 1600, 40)]
+            pts = [(x, 420 + k * 50 + 60 * math.sin(x / 200 + t * 0.6 + k)) for x in range(-1600, 3600, 40)]
             stick(d, c, pts, 30, mix((40, 60, 90), (90, 240, 170), (tod - 1.2) * 0.9))
     for x, h in ((0, 420), (420, 520), (880, 380)):
         poly(d, c, [(x - 340, 1150), (x, 1150 - h), (x + 340, 1150)], tri([(236, 244, 255), (250, 214, 210), (80, 90, 130)], tod), None)
@@ -331,20 +331,20 @@ def a_far(d, cam, t, tod, env):
 
 def a_mid(d, cam, t, tod, env):
     c = cam.layer(0.6)
-    poly(d, c, [(-900, 1240), (2100, 1240), (2100, 2600), (-900, 2600)], tri([(40, 90, 150), (70, 80, 130), (14, 24, 50)], tod), None)
+    poly(d, c, [(-2400, 1240), (4400, 1240), (4400, 2600), (-2400, 2600)], tri([(40, 90, 150), (70, 80, 130), (14, 24, 50)], tod), None)
     for x, w in ((-100, 300), (1100, 360)):
         poly(d, c, [(x - w / 2, 1250), (x - w / 4, 1050), (x + w / 6, 1000), (x + w / 2, 1250)], tri([(230, 244, 255), (250, 220, 220), (90, 100, 140)], tod))
 
 
 def a_ground(d, cam, t, tod, env):
     water = tri([(30, 80, 140), (60, 70, 120), (10, 20, 44)], tod)
-    poly(d, cam, [(-1200, 1360), (2400, 1360), (2400, 3400), (-1200, 3400)], water, None)
+    poly(d, cam, [(-3000, 1360), (6000, 1360), (6000, 3400), (-3000, 3400)], water, None)
     if env.get("floe", 1):
         gy = a_ground_y(540, t, env)
         poly(d, cam, [(280, gy), (800, gy), (840, gy + 70), (240, gy + 70)], tri([(170, 210, 240), (200, 180, 200), (70, 90, 130)], tod))
         oval(d, cam, 540, gy, 262, 40, tri([(246, 250, 255), (255, 236, 236), (130, 150, 190)], tod))
     else:
-        poly(d, cam, [(-1200, 1390), (2400, 1390), (2400, 3400), (-1200, 3400)], tri([(240, 248, 255), (255, 232, 232), (120, 140, 180)], tod), None)
+        poly(d, cam, [(-3000, 1390), (6000, 1390), (6000, 3400), (-3000, 3400)], tri([(240, 248, 255), (255, 232, 232), (120, 140, 180)], tod), None)
 
 
 def a_ground_y(x, t, env):
@@ -357,10 +357,14 @@ def a_front(d, cam, t, tod, env):
         cl = tri([(30, 86, 146), (60, 74, 124), (10, 22, 48)], tod)
         poly(d, cam, pts + [(2400, 3400), (-1200, 3400)], cl, None)
         stick(d, cam, pts, 7, mix(cl, WHITE, 0.4))
-    c = cam.layer(1.35)
-    for side in (-1, 1):
-        d.chord(c.box(540 + side * 700 - 300, 1650, 540 + side * 700 + 300, 2250), 180, 360, fill=(244, 250, 255),
-                outline=INK, width=c.w(10))
+    else:                                                    # soft rolling snowdrifts lying on the ground
+        c = cam.layer(1.2)
+        snow = tri([(246, 250, 255), (255, 238, 240), (150, 170, 210)], tod)
+        edge = tri([(196, 218, 242), (226, 196, 210), (110, 130, 175)], tod)
+        pts = [(x, 1610 - 46 * (0.5 + 0.5 * math.sin(x / 230)) - 24 * (0.5 + 0.5 * math.sin(x / 97 + 1.3)))
+               for x in range(-3000, 6000, 30)]
+        poly(d, c, pts + [(6000, 3400), (-3000, 3400)], snow, None)
+        stick(d, c, pts, 7, edge)
 
 
 # ---- city ------------------------------------------------------------------------------------------------
@@ -419,7 +423,7 @@ BIOMES = {
     "volcano": dict(sky=[((78, 50, 128), (240, 126, 80)), ((120, 46, 110), (255, 170, 90)), ((18, 14, 40), (96, 30, 50))],
                     far=v_far, mid=v_mid, ground=v_ground, front=v_front, ground_y=flat(), weather="embers"),
     "desert": dict(sky=[((90, 170, 240), (250, 230, 170)), ((140, 70, 140), (255, 160, 90)), ((14, 20, 50), (60, 50, 90))],
-                   storm=((110, 56, 26), (206, 116, 48)), haze=(196, 120, 52),
+                   storm=((120, 58, 24), (222, 128, 50)), haze=(232, 150, 70),
                    far=d_far, mid=d_mid, ground=d_ground, front=d_front, ground_y=flat(), weather="dust"),
     "ocean": dict(sky=[((80, 170, 240), (200, 236, 255)), ((110, 80, 160), (255, 170, 120)), ((10, 16, 44), (40, 50, 96))],
                   far=o_far, mid=o_mid, ground=o_ground, front=o_front, ground_y=o_ground_y, weather="spray"),
@@ -428,6 +432,7 @@ BIOMES = {
     "jungle": dict(sky=[((120, 200, 230), (210, 240, 210)), ((150, 90, 140), (255, 180, 120)), ((10, 24, 34), (30, 50, 60))],
                    far=j_far, mid=j_mid, ground=j_ground, front=j_front, ground_y=flat(), weather="leaves"),
     "arctic": dict(sky=[((140, 200, 245), (230, 244, 255)), ((150, 110, 170), (255, 190, 170)), ((8, 14, 40), (30, 44, 90))],
+                   storm=((70, 112, 176), (196, 220, 246)), haze=(226, 238, 255),
                    far=a_far, mid=a_mid, ground=a_ground, front=a_front, ground_y=a_ground_y, weather="snow"),
     "city": dict(sky=[((110, 180, 240), (220, 236, 255)), ((130, 80, 150), (255, 160, 110)), ((10, 12, 34), (40, 34, 70))],
                  far=c_far, mid=c_mid, ground=c_ground, front=c_front, ground_y=flat(), weather=None),

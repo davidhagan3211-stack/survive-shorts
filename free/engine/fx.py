@@ -228,21 +228,32 @@ def _vignette():
     for y in range(m.height):
         for x in range(m.width):
             dx, dy = (x / m.width - 0.5) * 1.4, (y / m.height - 0.5) * 1.1
-            px[x, y] = int(255 * clamp((dx * dx + dy * dy - 0.18) * 1.1, 0, 1) * 0.55)
+            px[x, y] = int(255 * clamp((dx * dx + dy * dy - 0.22) * 1.1, 0, 1) * 0.38)
     return m.resize((W, H), Image.BILINEAR)
 
 
-def light(img, tod, flash=0.0, flash_col=(255, 255, 255), storm=0.0, haze=(110, 116, 132)):
-    """Time-of-day tint (warm sunset, dark blue night), storm haze (low visibility), soft vignette, white flash."""
+def tint(img, tod, storm=0.0, haze=(150, 170, 205), k=1.0):
+    """Time of day + storm haze. The director applies it fully (k=1) to the BACKGROUND only, before the characters
+    and objects are drawn, and lightly (k~0.25) to the finished frame: the world goes dark / stormy, the hero and
+    the key objects stay bright and clean (no muddy grey or pink over everything)."""
     if storm > 0.01:
-        img = Image.blend(img, Image.new("RGB", img.size, haze), clamp(0.42 * storm, 0, 0.72))
+        img = Image.blend(img, Image.new("RGB", img.size, haze), clamp(0.38 * storm * k, 0, 0.6))
     if tod > 0.05:
         warm = min(tod, 1) * (1 - max(0, tod - 1))
         night = max(0, tod - 1)
         if warm > 0.01:
-            img = Image.blend(img, Image.new("RGB", img.size, (255, 140, 60)), 0.10 * warm)
+            img = Image.blend(img, Image.new("RGB", img.size, (255, 150, 70)), 0.10 * warm * k)
         if night > 0.01:
-            img = Image.blend(img, Image.new("RGB", img.size, (20, 30, 90)), 0.32 * night)
+            img = Image.blend(img, Image.new("RGB", img.size, (16, 26, 84)), 0.34 * night * k)
+    return img
+
+
+def light(img, tod, flash=0.0, flash_col=(255, 255, 255), storm=0.0, haze=(150, 170, 205)):
+    """The finished frame: a light touch of the time-of-day / storm tint, clean colour, soft vignette, flash."""
+    from PIL import ImageEnhance
+    img = tint(img, tod, storm, haze, k=0.25)
+    img = ImageEnhance.Color(img).enhance(1.12)
+    img = ImageEnhance.Contrast(img).enhance(1.05)
     img.paste((10, 8, 20), (0, 0, W, H), _vignette())
     if flash > 0.01:
         img = Image.blend(img, Image.new("RGB", img.size, flash_col), clamp(flash) * 0.8)

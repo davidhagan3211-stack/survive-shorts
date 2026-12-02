@@ -25,7 +25,7 @@ from . import biomes, fx, props, rig
 from .core import FPS, GROUND, H, SS, W, Steps, Track, clamp, ease, lerp, noise
 
 SHOTS = {  # zoom, how far above the feet the frame centre sits
-    "cover": (1.55, 560), "close": (1.5, 320), "medium": (1.15, 330), "full": (1.0, 350), "wide": (0.82, 400),
+    "cover": (1.55, 560), "close": (1.5, 320), "medium": (1.2, 330), "full": (1.06, 350), "wide": (0.82, 400),
     "feet": (1.32, 215), "low": (0.74, 690),       # low = hero small at the bottom, the sky / a storm towering above
 }
 STEP_FIELDS = (str, bool, type(None))
@@ -220,6 +220,8 @@ class Story:
             prev = self.shot(ks[k - 1][1], anchors)
             cur = lerp(prev, cur, ease((t - ks[k][0]) / max(0.05, ks[k][2])))
         cx, cy, z = cur
+        end = clamp((t - (self.total - 2.2)) / 2.2)       # the last 2 s always push in a little: never a still end
+        z *= 1 + 0.09 * ease(end)
         cx += 7 * noise(t * 0.35, 1)                       # a little handheld drift
         cy += 6 * noise(t * 0.3, 2)
         z *= 1 + 0.012 * noise(t * 0.25, 3)
@@ -236,8 +238,11 @@ class Story:
         tod = self.sky.at(t)["tod"]
         cam = self.camera(t, anchors)
         img = Image.new("RGB", (W * SS, H * SS))
-        d = ImageDraw.Draw(img)
+        d = ImageDraw.Draw(img, "RGBA")
         biomes.draw_back(d, cam, t, self.biome, tod, env)
+        haze = biomes.BIOMES[self.biome].get("haze", (150, 170, 205))
+        img = fx.tint(img, tod, env.get("storm", 0), haze)          # the world darkens; what follows stays clean
+        d = ImageDraw.Draw(img, "RGBA")
         for pr, v in plist:
             if pr.get("z", 1) < 0:
                 props.PROPS[pr["type"]](d, cam, t, v)
@@ -282,7 +287,7 @@ class Story:
             if e["type"] == "flash" and 0 <= t - kt < e.get("dur", 0.25):
                 flash = max(flash, 1 - (t - kt) / e.get("dur", 0.25))
         img = fx.light(img, tod, flash, storm=env.get("storm", 0),
-                       haze=biomes.BIOMES[self.biome].get("haze", (110, 116, 132)))
+                       haze=haze)
         for kt, e in self.fx:
             if e["type"] == "pop" and 0 <= t - kt < e.get("dur", 1.1):
                 at = self.anchor(anchors, e["on"]) if isinstance(e["on"], str) else tuple(e["on"])
@@ -307,17 +312,63 @@ def rig_cam(cx, cy, z):
 
 
 # ---- captions + video ------------------------------------------------------------------------------------
+WEAK = {"a", "an", "the", "of", "to", "in", "on", "at", "for", "with", "and", "or", "but", "his", "her", "its",
+        "their", "my", "your", "our", "into", "onto", "from", "by", "as", "was", "were", "is", "had", "has", "could",
+        "would", "not", "no", "very", "so", "than", "that", "this", "these", "those", "only", "just", "every", "one"}
+
+
+NO_START = {"of", "him", "her", "them", "it", "me", "us", "s", "off", "up", "out", "down", "away", "back"}
+GOOD_START = {"at", "in", "on", "to", "with", "and", "but", "along", "over", "into", "behind", "under", "through",
+              "across", "from", "as", "when", "then", "until", "after", "before", "while", "because", "so"}
+
+
+def caption_chunks(words):
+    """Words -> caption chunks of 2-4 words that read as phrases: split at sentence ends and commas / "...",
+    never a lone word, never ending on a little word ("the", "a", "of", "his"...). Dynamic programming over all
+    splits; a one-word sentence joins its neighbour."""
+    n = len(words)
+    if n < 2:
+        return [words] if words else []
+
+    def cost(i, j):                                   # chunk = words[i:j]
+        k = j - i
+        if not 2 <= k <= 4:
+            return 1e9
+        c = {2: 1.0, 3: 0.0, 4: 0.7}[k]
+        for m in range(i, j - 1):                     # a break inside the chunk
+            if words[m]["end"]:
+                c += 9
+            elif words[m].get("comma"):
+                c += 3.5
+        last = words[j - 1]
+        if last["w"].lower() in WEAK and not last["end"]:
+            c += 6
+        if j < n and not (last["end"] or last.get("comma")):
+            nxt = words[j]["w"].lower()
+            if nxt in NO_START:
+                c += 5
+            elif nxt in GOOD_START:
+                c -= 1.5
+        return c
+
+    best = [0.0] + [1e18] * n
+    prev = [0] * (n + 1)
+    for j in range(2, n + 1):
+        for i in range(max(0, j - 4), j - 1):
+            v = best[i] + cost(i, j)
+            if v < best[j]:
+                best[j], prev[j] = v, i
+    out, j = [], n
+    while j > 0:
+        out.append(words[prev[j]:j])
+        j = prev[j]
+    return out[::-1]
+
+
 def captions(words, path, hide_until=1.6):
     def ts(s):
         return f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
-    groups, cur = [], []
-    for w in words:
-        cur.append(w)
-        if len(cur) == 2 or w["end"] or w.get("comma"):
-            groups.append(cur)
-            cur = []
-    if cur:
-        groups.append(cur)
+    groups = caption_chunks(words)
     ev = []
     for i, g in enumerate(groups):
         s = g[0]["s"]

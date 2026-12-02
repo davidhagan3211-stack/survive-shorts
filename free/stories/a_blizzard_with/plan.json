@@ -5,9 +5,7 @@
  "biome": "arctic",
  "key_object": [
   "fl_hand",
-  "fl_snow",
-  "beam_h",
-  "beam_s"
+  "fl_snow"
  ],
  "key_word": "flashlight",
  "story_map": [
@@ -43,16 +41,8 @@
      {
       "x": 540,
       "y": 0,
-      "facing": 0,
+      "facing": 1,
       "show": true
-     }
-    ],
-    [
-     1,
-     0,
-     {
-      "x": 540,
-      "facing": 1
      }
     ],
     [
@@ -64,9 +54,10 @@
     ],
     [
      2,
-     1.4,
+     1.0,
      {
-      "x": 600
+      "x": 600,
+      "facing": -1
      }
     ],
     [
@@ -81,7 +72,7 @@
      1.2,
      {
       "x": 540,
-      "facing": -1
+      "facing": 1
      }
     ],
     [
@@ -93,18 +84,11 @@
      }
     ],
     [
-     5,
-     0,
-     {
-      "x": 540
-     }
-    ],
-    [
      6,
      0,
      {
       "x": 540,
-      "facing": 1
+      "facing": -1
      }
     ],
     [
@@ -116,9 +100,9 @@
     ],
     [
      7,
-     1.0,
+     1.2,
      {
-      "x": 470,
+      "x": 650,
       "facing": -1
      }
     ],
@@ -126,14 +110,22 @@
      8,
      0,
      {
-      "x": 470
+      "x": 650,
+      "facing": -1
      }
     ],
     [
      9,
      0,
      {
-      "x": 470,
+      "x": 650
+     }
+    ],
+    [
+     9,
+     0.9,
+     {
+      "x": 720,
       "facing": 1
      }
     ],
@@ -141,21 +133,22 @@
      10,
      0,
      {
-      "x": 470
-     }
-    ],
-    [
-     10,
-     1.0,
-     {
-      "x": 560
+      "x": 720,
+      "facing": -1
      }
     ],
     [
      11,
      0,
      {
-      "x": 560,
+      "x": 720,
+      "facing": -1
+     }
+    ],
+    [
+     11,
+     1.4,
+     {
       "facing": 1
      }
     ]
@@ -172,9 +165,19 @@
      "look"
     ],
     [
+     1,
+     0.7,
+     "point"
+    ],
+    [
      2,
      0,
      "shiver"
+    ],
+    [
+     2,
+     1.0,
+     "shock"
     ],
     [
      3,
@@ -187,9 +190,14 @@
      "crouch"
     ],
     [
+     4,
+     1.1,
+     "idle"
+    ],
+    [
      5,
      0,
-     "torchwave"
+     "wave"
     ],
     [
      6,
@@ -209,6 +217,11 @@
     [
      9,
      0,
+     "walk"
+    ],
+    [
+     9,
+     0.9,
      "relieved"
     ],
     [
@@ -220,6 +233,16 @@
      11,
      0,
      "point"
+    ],
+    [
+     11,
+     1.0,
+     "look"
+    ],
+    [
+     11,
+     1.6,
+     "thumbs"
     ]
    ],
    "face": [
@@ -234,9 +257,19 @@
      "worried"
     ],
     [
+     1,
+     0.7,
+     "determined"
+    ],
+    [
      2,
      0,
      "cold"
+    ],
+    [
+     2,
+     1.0,
+     "shocked"
     ],
     [
      3,
@@ -281,6 +314,11 @@
     [
      11,
      0,
+     "neutral"
+    ],
+    [
+     11,
+     1.0,
      "deadpan"
     ]
    ],
@@ -300,101 +338,109 @@
  "props": [
   {
    "id": "tent",
-   "type": "igloo",
+   "type": "tent",
    "z": -1,
    "track": [
     [
      0,
      0,
      {
-      "x": 300,
+      "x": 230,
       "y": 1432,
-      "scale": 0.9,
-      "show": true
+      "color": "#ff7a1a",
+      "snow": 0.1,
+      "facing": 1
      }
     ],
     [
      2,
-     0,
+     0.2,
      {
-      "show": true
+      "snow": 0.1
+     }
+    ],
+    [
+     2,
+     1.6,
+     {
+      "snow": 1.0
      }
     ]
    ]
   },
   {
    "id": "plow",
-   "type": "car",
+   "type": "snowplow",
    "z": -1,
    "track": [
     [
      0,
      0,
      {
-      "x": -900,
+      "x": -1500,
       "y": 1432,
-      "color": "#ffc400",
       "facing": 1,
-      "driver": 0,
-      "engine": 0
+      "lights": true,
+      "driver": true,
+      "show": false,
+      "scale": 0.85
      }
     ],
     [
      6,
      0,
      {
-      "x": -900,
-      "driver": 1,
-      "engine": 1
+      "x": -1150,
+      "show": true
      }
     ],
     [
      6,
-     0.5,
+     1.6,
      {
-      "x": -300
+      "x": -820
      }
     ],
     [
      7,
      0,
      {
-      "x": -300
+      "x": -820
      }
     ],
     [
      7,
      1.6,
      {
-      "x": 200
+      "x": -90
      }
     ],
     [
-     8,
-     1.0,
-     {
-      "x": 330
-     }
-    ],
-    [
-     10,
+     9,
      0,
      {
-      "x": 330
+      "lights": false
      }
     ],
     [
      11,
-     0,
+     0.6,
      {
-      "x": 330
+      "x": -90
+     }
+    ],
+    [
+     11,
+     3.0,
+     {
+      "x": 1500
      }
     ]
    ]
   },
   {
    "id": "fl_hand",
-   "type": "pole",
+   "type": "flashlight",
    "attach": "nina.hand_r",
    "z": 1,
    "track": [
@@ -402,118 +448,78 @@
      0,
      0,
      {
-      "angle": 80,
-      "length": 70,
-      "line": 0,
+      "angle": 70,
+      "on": true,
+      "beam": 800,
       "show": true
      }
     ],
     [
-     4,
+     1,
+     0.7,
+     {
+      "angle": 95
+     }
+    ],
+    [
+     3,
      0,
+     {
+      "angle": 60
+     }
+    ],
+    [
+     4,
+     0.9,
      {
       "show": false
      }
     ],
     [
      9,
-     0,
+     0.8,
      {
-      "show": true
+      "show": true,
+      "angle": 80,
+      "on": false
      }
     ]
    ]
   },
   {
    "id": "fl_snow",
-   "type": "pole",
+   "type": "flashlight",
    "z": 1,
    "track": [
     [
      0,
      0,
      {
-      "x": 700,
-      "y": 1432,
+      "x": 760,
+      "y": 1412,
       "angle": 0,
-      "length": 90,
-      "line": 0,
+      "on": true,
+      "beam": 1500,
       "show": false
      }
     ],
     [
      4,
-     0,
+     0.9,
      {
       "show": true
      }
     ],
     [
-     8,
+     5,
      0,
      {
-      "show": false
-     }
-    ]
-   ]
-  },
-  {
-   "id": "beam_h",
-   "type": "flame",
-   "attach": "nina.hand_r",
-   "z": 1,
-   "track": [
-    [
-     0,
-     0,
-     {
-      "size": 0.45,
-      "dx": 70,
-      "dy": -8,
-      "show": true
-     }
-    ],
-    [
-     4,
-     0,
-     {
-      "show": false
+      "blink": "threes"
      }
     ],
     [
      9,
-     0,
-     {
-      "show": true
-     }
-    ]
-   ]
-  },
-  {
-   "id": "beam_s",
-   "type": "flame",
-   "z": 1,
-   "track": [
-    [
-     0,
-     0,
-     {
-      "x": 700,
-      "y": 1330,
-      "size": 0.6,
-      "show": false
-     }
-    ],
-    [
-     4,
-     0,
-     {
-      "show": true
-     }
-    ],
-    [
-     8,
-     0,
+     0.8,
      {
       "show": false
      }
@@ -531,12 +537,25 @@
    }
   ],
   [
+   0,
+   1.6,
+   {
+    "frame": [
+     "nina",
+     "tent"
+    ],
+    "pad": 80,
+    "min": 1.0
+   },
+   0.5
+  ],
+  [
    1,
    0,
    {
     "shot": "close",
     "on": "nina",
-    "dx": 120
+    "dx": 150
    },
    0.5
   ],
@@ -544,20 +563,34 @@
    2,
    0,
    {
-    "shot": "wide",
-    "on": "nina",
-    "dx": 0
+    "frame": [
+     "nina",
+     "tent"
+    ],
+    "pad": 70,
+    "min": 1.0
    },
-   0.7
+   0.5
   ],
   [
    3,
    0,
    {
-    "shot": "low",
-    "on": "nina"
+    "shot": "close",
+    "on": "nina",
+    "dx": 60
    },
-   0.5
+   0.4
+  ],
+  [
+   3,
+   1.0,
+   {
+    "shot": "medium",
+    "on": "nina",
+    "dx": -40
+   },
+   0.6
   ],
   [
    4,
@@ -565,7 +598,7 @@
    {
     "shot": "feet",
     "on": "nina",
-    "dx": 60
+    "dx": 140
    },
    0.5
   ],
@@ -575,25 +608,62 @@
    {
     "shot": "medium",
     "on": "nina",
-    "dx": 150
+    "dx": 150,
+    "dy": -80
    },
    0.5
+  ],
+  [
+   5,
+   1.0,
+   {
+    "shot": "low",
+    "on": "nina",
+    "dx": 150
+   },
+   0.6
   ],
   [
    6,
    0,
    {
-    "frame": [
-     "nina",
-     "plow"
-    ],
-    "pad": 120,
-    "min": 0.5
+    "shot": "medium",
+    "on": "nina",
+    "dx": -220
+   },
+   0.4
+  ],
+  [
+   7,
+   0,
+   {
+    "x": 330,
+    "y": 1130,
+    "zoom": 1.04
    },
    0.6
   ],
   [
-   7,
+   8,
+   0,
+   {
+    "shot": "full",
+    "on": "nina",
+    "dx": -330
+   },
+   0.4
+  ],
+  [
+   9,
+   0,
+   {
+    "shot": "medium",
+    "on": "nina"
+   },
+   0.6
+  ],
+  [
+   10,
    0,
    {
     "shot": "close",
@@ -602,50 +672,24 @@
    0.4
   ],
   [
-   8,
-   0,
-   {
-    "shot": "low",
-    "on": "nina",
-    "dx": 120
-   },
-   0.5
-  ],
-  [
-   9,
-   0,
-   {
-    "frame": [
-     "nina",
-     "plow"
-    ],
-    "pad": 110,
-    "min": 0.55
-   },
-   0.6
-  ],
-  [
-   10,
-   0,
-   {
-    "shot": "wide",
-    "on": "nina",
-    "dx": 100
-   },
-   0.6
-  ],
-  [
    11,
    0,
    {
-    "frame": [
-     "nina",
-     "plow"
-    ],
-    "pad": 100,
-    "min": 0.55
+    "shot": "full",
+    "on": "nina",
+    "dx": -200
    },
-   0.5
+   0.4
+  ],
+  [
+   11,
+   1.4,
+   {
+    "shot": "close",
+    "on": "nina",
+    "dx": 40
+   },
+   1.0
   ]
  ],
  "sky": [
@@ -658,14 +702,35 @@
    }
   ],
   [
-   5,
+   3,
    0,
+   {
+    "storm": 1.25
+   }
+  ],
+  [
+   4,
+   0.5,
    {
     "storm": 1.1
    }
   ],
   [
+   5,
+   1.6,
+   {
+    "tod": 0
+   }
+  ],
+  [
    6,
+   0.3,
+   {
+    "tod": 2
+   }
+  ],
+  [
+   9,
    0,
    {
     "tod": 2,
@@ -674,17 +739,17 @@
   ],
   [
    9,
-   0,
+   1.2,
    {
-    "storm": 1.1
+    "tod": 0.3,
+    "storm": 0
    }
   ],
   [
-   9,
-   1.0,
+   10,
+   0.4,
    {
-    "tod": 0,
-    "storm": 0.0
+    "tod": 0
    }
   ]
  ],
@@ -752,12 +817,12 @@
   ],
   [
    2,
-   0.6,
+   1.0,
    {
     "type": "pop",
     "text": "BURIED!",
-    "on": "nina.top",
-    "dy": -110,
+    "on": "tent.top",
+    "dy": -80,
     "color": "#ffffff",
     "size": 120,
     "rot": -6
@@ -765,7 +830,7 @@
   ],
   [
    3,
-   0.5,
+   0.4,
    {
     "type": "pop",
     "text": "WHITEOUT!",
@@ -778,22 +843,22 @@
   ],
   [
    4,
-   0.6,
+   0.9,
    {
     "type": "burst",
     "kind": "puff",
-    "on": "nina.feet_c",
+    "on": "fl_snow.box",
     "n": 14
    }
   ],
   [
    5,
-   0.5,
+   0.3,
    {
     "type": "pop",
     "text": "FLASH!",
-    "on": "nina.top",
-    "dy": -110,
+    "on": "fl_snow.lens",
+    "dy": -160,
     "color": "#ffde00",
     "size": 130,
     "rot": -5
@@ -801,17 +866,17 @@
   ],
   [
    5,
-   0.5,
+   0.3,
    {
     "type": "burst",
     "kind": "stars",
-    "on": "nina.hand_r",
+    "on": "fl_snow.lens",
     "n": 16
    }
   ],
   [
    6,
-   0.4,
+   0.5,
    {
     "type": "pop",
     "text": "LIGHTS!",
@@ -828,7 +893,7 @@
    {
     "type": "shake",
     "power": 16,
-    "dur": 1.0
+    "dur": 1.4
    }
   ],
   [
@@ -846,14 +911,14 @@
   ],
   [
    8,
-   0.4,
+   0.3,
    {
     "type": "pop",
-    "text": "PLOW!",
+    "text": "SNOWPLOW!",
     "on": "plow.top",
-    "dy": -60,
+    "dy": -40,
     "color": "#7dff6a",
-    "size": 130,
+    "size": 120,
     "rot": -5
    }
   ],
@@ -875,6 +940,31 @@
     "text": "NINA SURVIVED.",
     "dur": 1.8,
     "y": 470
+   }
+  ],
+  [
+   11,
+   1.0,
+   {
+    "type": "pop",
+    "text": "DIRECTIONS?!",
+    "on": "nina.top",
+    "dy": -100,
+    "color": "#ffffff",
+    "size": 110,
+    "rot": 4,
+    "dur": 1.4
+   }
+  ],
+  [
+   11,
+   1.2,
+   {
+    "type": "emit",
+    "kind": "puff",
+    "on": "plow.blade",
+    "dur": 1.6,
+    "rate": 6
    }
   ]
  ]

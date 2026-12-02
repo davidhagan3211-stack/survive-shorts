@@ -25,9 +25,11 @@ OUT = Path(__file__).resolve().parent / "out"
 def still(biome, tod, act="idle", face="happy", t=1.0, cam=(540, 1080, 0.9), facing=0.0, label=None):
     c = Cam(*cam)
     img = Image.new("RGB", (W * SS, H * SS))
-    d = ImageDraw.Draw(img)
+    d = ImageDraw.Draw(img, "RGBA")
     env = {}
     biomes.draw_back(d, c, t, biome, tod, env)
+    img = fx.tint(img, tod)
+    d = ImageDraw.Draw(img, "RGBA")
     gy = biomes.BIOMES[biome]["ground_y"](540, t, env) - (160 if act in ("climb", "float", "dangle") else 0)
     g = rig.layout(t, 540, gy, act, None, 1.0, facing, {})
     rig.draw(d, c, g, t, {}, face, {})
@@ -86,7 +88,7 @@ def main():
         for name, fn in props.PROPS.items():
             c = Cam(540, 1150, 0.8)
             img = Image.new("RGB", (W * SS, H * SS))
-            d = ImageDraw.Draw(img)
+            d = ImageDraw.Draw(img, "RGBA")
             biomes.draw_back(d, c, 1.0, "desert", 0, {})
             v = {"x": 540, "y": 1432, **P.get(name, {})}
             if name in ("yarn", "tangle", "pan", "lifebuoy", "satellite", "helicopter"):
