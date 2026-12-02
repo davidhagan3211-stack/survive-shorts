@@ -68,8 +68,9 @@ hero name):
 Make exactly 5 strong, different ideas, using at least 3 different biomes. Each one:
 - biome: one of {biomes}. Everything the story needs must be drawable with the engine's props and moves
   (PLAN_GUIDE.md): no crowds, no animals except a shark fin or a fox, nothing gory.
-- key_object: the ONE everyday object the whole story turns on (a ball of string, a frying pan, a phone): it is in
-  the title, it causes the problem AND the solution. It must be drawable (an existing prop, or easy to show).
+- key_object: the ONE everyday object the whole story turns on (a ball of string, a frying pan, a flashlight): it is
+  in the title, it causes the problem AND the solution. Every object in the idea must be a prop the engine already
+  has (PLAN_GUIDE.md props list): no stand-ins, so never pitch a phone, boat, truck, dog, map, knife...
 - The story must work with the sound off (every step visible) and every event must matter. If it has a storm,
   the storm must be seen (dark sky, storm weather), not just said.
 - title_text: the cover, "WOULD YOU SURVIVE <SCENARIO>?" in 5-8 words, ALL CAPS, instantly visual.

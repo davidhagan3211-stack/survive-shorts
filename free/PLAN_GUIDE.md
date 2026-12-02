@@ -28,6 +28,18 @@ props, a "long" 56 s story) and `free/stories/volcano_dave/plan.json` (an older 
 8. **Time badges count one way.** Points in time only (HOUR 3, NOON, SUNSET, NIGHT, MIDNIGHT, DAWN, DAY 2, WEEK 2),
    always moving forwards, matching the words ("By day twenty" -> "DAY 20", never "30 DAYS"), and the sky matches
    them (NIGHT = dark sky).
+9. **No stand-in props.** Every object the title or a sentence names is drawn as THAT object (a flashlight is a
+   `flashlight`, never a stick with a flame; a snowplow is a `snowplow`, never a car) and is on screen while that
+   sentence is spoken (the title's objects in frame 0). If the library has no such prop, the script must not name
+   it: pick another object or another word. check.py knows which words need which prop and fails stand-ins.
+10. **Captions** are made automatically in 2-4 word phrases. Write sentences that split into phrases: check.py
+   fails a one-word caption or one that ends on "the / a / of / his...".
+11. **The hero is big.** They fill 1/3+ of the frame height (zoom 1+: cover, close, medium, full, feet; frame shots
+   with "min": 1.0) for 70%+ of the video. Wide and low shots last 2 s at most.
+12. **A moving ending.** In the last sentence: a reaction or action after it starts (act/face/prop key with offset
+   0.3+) AND a camera move (e.g. a push in to a close-up). The last 2 s also push in a little automatically.
+13. **Clean colours.** No half-sunset sky (tod 0.5-1.5) unless the words say sunset/dawn: change tod right on the
+   time-jump sentence. Night and storms darken the background only; the hero and objects stay bright.
 
 ## The format (copy the house style)
 
@@ -126,6 +138,10 @@ mouth: attach things to it) · footprints (shape "line" x..x1 or "circle" round 
 = made so far, fade 0..1 = sand covers them, kind shoe|paw) · dune (w, h: actors walk over it) ·
 road (x..x1 along the ground: put cars on it) · storm_wall (a towering wall of sand/storm: x = its front edge,
 facing = the way it rolls, h, color; move x to bring it in).
+flashlight (handheld: `"attach": "nina.hand_r"`, angle 0 = up / 90 = right, on true = a light beam, beam length,
+blink "threes" | "fast"; stuck in the snow: angle 0, y = ground; anchor lens) · tent (A-frame, door, guy ropes,
+flaps in wind; snow 0..1 = buried under a drift; color) · snowplow (truck + blade + flashing beacon; lights true =
+headlight beams, driver true; facing, scale; drives with snow spraying off the blade; anchors cab, blade, lights).
 **On/off fields** (show, eyes, driver, engine, sniff, knot, clang, on) switch at their key; numbers ease.
 **Swapping**: a prop can't change what it is attached to, so use copies and switch `show` (ball_hand in the hand,
 ball_free rolling, ball_fox in the fox's mouth: see sandstorm_omar).

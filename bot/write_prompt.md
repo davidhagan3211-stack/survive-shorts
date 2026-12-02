@@ -28,7 +28,9 @@ Folder: **`free/stories/{name}/`** (use exactly this name).
    Follow the 8 story rules: it must work **muted** (every sentence shown, not just said), every event matters,
    constant movement, 4+ kinds of shot, one key object at the centre of the story (in the title, the problem and
    the solution), weather that matches the words (a storm = a dark stormy sky, never sunny), every sign fully in
-   the frame, time badges that count forwards and match the script.
+   the frame, time badges that count forwards and match the script, **no stand-in props** (name only objects the
+   library can draw, and show each one when it is said), the hero big (1/3 of the frame height most of the time,
+   wide shots 2 s max), and a moving last beat (a reaction + a camera push, never a still).
    If the idea's hero name is already in `used_ideas.txt`, pick a new one.
 3. `python free/check.py free/stories/{name}`: fix every problem (it checks the script and plan first).
 4. `python free/voice.py free/stories/{name}`: makes the voice (ElevenLabs, costs credits). Make it ONCE. Only
@@ -46,6 +48,8 @@ Folder: **`free/stories/{name}/`** (use exactly this name).
    - nothing important is tiny, off screen, hidden behind a pop word or under the captions strip at the bottom
    - no rope near a head or neck; nothing that looks violent or sad in a bad way
    - the sky and weather match the words (storm = dark and stormy, night = dark), signs fully on screen
+   - every object a sentence names is really that object (not a lookalike) and is in that frame
+   - colours are bright and clean (no muddy pink/grey sky); the hero is big in most frames
    - the key object is visible and doing something in most frames
    Fix the plan and re-check (steps 5-6) until it looks right. Two or three rounds is normal.
 7. Write `free/stories/{name}/meta.json` (format in PLAN_GUIDE.md). Title: "Would You Survive ...? <emoji>".
