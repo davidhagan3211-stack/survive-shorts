@@ -1,0 +1,93 @@
+# The "studio" engine: Blender 4.5 LTS on the runner (no GPU: EEVEE via Xvfb + Mesa llvmpipe, or Cycles on the CPU).
+# Run: gh workflow run studio.yml -f script=studio/demo.py -f frames=1-150 -f parts=6
+#   frames: "1-150" or "1,40,90" (stills); parts: how many runners split the frames
+name: studio
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: "Blender script", default: "studio/demo.py"}
+      frames: {description: "Frames: 1-150 or 1,40,90", default: "1,60,120"}
+      parts: {description: "Runners to split the frames over", default: "1"}
+      args: {description: "Extra args for the script", default: ""}
+permissions:
+  contents: read
+env:
+  BLENDER: "4.5.17"
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - id: p
+        run: |
+          n=${{ inputs.parts }}; [[ "$n" =~ ^[0-9]+$ ]] && (( n >= 1 && n <= 20 )) || n=1
+          echo "parts=$(python3 -c "import json;print(json.dumps(list(range($n))))")" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER }}
+      - name: Blender + Xvfb + Mesa
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libgl1 libglx-mesa0 libegl1 mesa-utils libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 ffmpeg >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            v=${BLENDER%.*}
+            curl -sL "https://download.blender.org/release/Blender$v/blender-$BLENDER-linux-x64.tar.xz" | tar -xJ -C ~
+            mv ~/blender-$BLENDER-linux-x64 ~/blender
+          fi
+          ~/blender/blender --version | head -1
+      - name: Render
+        env:
+          FRAMES: ${{ inputs.frames }}
+          SCRIPT: ${{ inputs.script }}
+          ARGS: ${{ inputs.args }}
+        run: |
+          [[ "$SCRIPT" =~ ^studio/[a-z0-9_/]+\.py$ ]] || { echo "::error::bad script"; exit 1; }
+          [[ "$FRAMES" =~ ^[0-9,-]+$ ]] || { echo "::error::bad frames"; exit 1; }
+          mkdir -p out
+          export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
+          time xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" ~/blender/blender -b --factory-startup \
+            -P "$SCRIPT" -- --frames "$FRAMES" --part ${{ matrix.part }} --parts ${{ strategy.job-total }} --out out $ARGS 2>&1 | tail -80
+          ls out | head -50
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: out/
+          retention-days: 3
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: parts
+          merge-multiple: true
+      - name: Video (if there are enough frames) + contact sheet
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          ls parts | head; n=$(ls parts/*.png 2>/dev/null | wc -l); echo "$n frames"
+          mkdir -p final
+          cp parts/*.txt final/ 2>/dev/null || true
+          if [ "$n" -ge 24 ]; then
+            ffmpeg -y -v error -framerate 30 -pattern_type glob -i 'parts/f_*.png' -c:v libx264 -crf 17 -pix_fmt yuv420p final/demo.mp4
+            ffmpeg -y -v error -i final/demo.mp4 -vf "fps=2,scale=270:-1,tile=5x2" -frames:v 1 final/sheet.png
+          else
+            cp parts/*.png final/
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-result
+          path: final/
+          retention-days: 5
