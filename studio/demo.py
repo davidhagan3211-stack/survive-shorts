@@ -36,10 +36,9 @@ ground = Wd.terrain(C_SET)
 tent, tentwind = Wd.tent(C_SET)
 Wd.forest(C_SET)
 plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
-Wd.sky(sc, density=0.045)
+Wd.sky(sc, density=0.06)
 focus = bpy.data.objects.new("snowfocus", None); C_SET.objects.link(focus)
-Wd.snowfall(C_SET, "snow_far", 9000 if FAST else 60000, (16, 16, 6), 0.011, focus, seed=1)
-Wd.snowfall(C_SET, "snow_near", 600 if FAST else 2500, (2.6, 2.6, 2.0), 0.008, focus, seed=4, emit=0.35)
+Wd.snowfall(C_SET, "snow_far", 6000 if FAST else 32000, (14, 14, 6), 0.0055, focus, seed=1, emit=0.4)
 drift, drift_off = Wd.spindrift(C_SET)
 nina = Nina(C_CHR)
 
@@ -61,7 +60,7 @@ moon = light("moon", "SUN", 1.6, hexc("#9db8ff"), rot=(math.radians(58), 0, math
 fill = light("camfill", "AREA", 30, hexc("#b8ccff"), size=2.5)
 
 # ------------------------------------------------------------------ staging
-TH1 = math.radians(-58)                                      # shot 1: facing screen-left
+TH1 = math.radians(-14)                                      # shot 1: three-quarter toward camera, looking screen-left
 TH2 = math.atan2(-Wd.PLOW_DIR.x, Wd.PLOW_DIR.y)              # shots 2-3: facing the plow
 def fwd_of(th):
     return Vector((math.sin(th), -math.cos(th), 0))
@@ -106,7 +105,7 @@ RW1 = Track([(1, (-0.33, -0.40, 1.02)), (30, (-0.31, -0.42, 1.00)), (37, (-0.31,
              (45, (-0.10, -0.47, 1.29), "b"), (58, (-0.10, -0.46, 1.27)), (63, (-0.11, -0.45, 1.24)),
              (64, (-0.11, -0.45, 1.20), "l"), (66, (-0.13, -0.44, 1.22)), (71, (-0.46, -0.22, 1.10), "o"),
              (72, (-0.47, -0.21, 1.10))])
-PHI1 = Track([(1, 0.25), (30, -0.38), (32, -0.42), (36, -0.36)])
+PHI1 = Track([(1, 0.55), (30, 1.05), (32, 1.10), (36, 1.04)])
 LW1 = Track([(1, (0.06, -0.24, 0.98)), (57, (0.06, -0.24, 0.99)), (62, (0.02, -0.40, 1.58), "o"),
              (64, (0.02, -0.40, 1.58))])
 LW1_after = Track([(66, (0.0, -0.42, 1.30)), (70, (0.12, -0.30, 1.60), "o"), (72, (0.12, -0.30, 1.61))])
@@ -120,8 +119,8 @@ RW2 = Track([(73, (-0.27, -0.42, 1.10)), (92, (-0.25, -0.44, 1.08)), (104, (-0.2
 PHI2 = Track([(73, 0.55), (91, -0.12), (95, 0.04, "b"), (108, 0.02)])
 SP2 = Track([(73, (0.10, 0.0, 0.0)), (92, (0.10, 0.0, 0.0)), (104, (0.24, 0.0, 0.0)), (108, (0.25, 0, 0))])
 
-RW3 = Track([(109, (-0.31, -0.22, 0.86)), (119, (-0.31, -0.22, 0.86)), (124, (-0.26, -0.14, 0.80)), (131, (-0.21, -0.07, 1.86), "b")])
-LW3 = Track([(109, (0.29, -0.09, 0.78)), (119, (0.29, -0.09, 0.78)), (124, (0.25, -0.12, 0.80)), (131, (0.25, -0.06, 1.84), "b")])
+RW3 = Track([(109, (-0.31, -0.22, 0.86)), (119, (-0.31, -0.22, 0.86)), (124, (-0.26, -0.14, 0.80)), (131, (-0.40, -0.12, 1.78), "b")])
+LW3 = Track([(109, (0.29, -0.09, 0.78)), (119, (0.29, -0.09, 0.78)), (124, (0.25, -0.12, 0.80)), (131, (0.40, -0.12, 1.78), "b")])
 SP3 = Track([(109, (-0.06, 0, 0)), (119, (-0.06, 0, 0)), (124, (0.14, 0, 0)), (130, (-0.14, 0, 0), "b")])
 PEL3 = Track([(109, 0.0), (119, 0.0), (124, -0.08), (129, 0.025, "b"), (134, 0.0)])
 
@@ -370,12 +369,12 @@ for f in range(1, 151):
     plow.keyframe_insert("location", frame=f); plow.keyframe_insert("rotation_euler", frame=f)
     on = smooth((f - 86) / 14)
     for h in headlights:
-        h.data.energy = 9000 * on
+        h.data.energy = 25000 * on
         h.data.keyframe_insert("energy", frame=f)
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 60 * on
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     bon = smooth((f - 90) / 6)
-    beacon.data.energy = 7000 * bon
+    beacon.data.energy = 16000 * bon
     beacon.data.keyframe_insert("energy", frame=f)
     beacon.rotation_euler = (math.radians(-80), 0, f / 30 * 2 * math.pi * 1.1)
     beacon.keyframe_insert("rotation_euler", frame=f)
@@ -407,12 +406,12 @@ def hand_noise(f, amp=0.006, seed=0):
 def ground_z(x, y):
     return Wd.height(x, y)
 
-c1, c2, c3 = cam("cam1", 30), cam("cam2", 38), cam("cam3", 30)
+c1, c2, c3 = cam("cam1", 32), cam("cam2", 35), cam("cam3", 30)
 head_of = {f: torch_track[f - 1][1] for f in range(1, 151)}
 for f in range(1, 73):
     t = smoother((f - 1) / 71)
-    pos = Vector((2.55, -4.25, 0)).lerp(Vector((1.85, -3.05, 0)), t)
-    pos.z = ground_z(pos.x, pos.y) + 0.55 + 0.3 * t
+    pos = Vector((1.78, -3.0, 0)).lerp(Vector((1.25, -2.12, 0)), t)
+    pos.z = ground_z(pos.x, pos.y) + 0.85 + 0.15 * t
     tgt = Vector((0.15, 0.0, 1.0)).lerp(Vector((-0.08, 0.0, 1.24)), smooth((f - 30) / 20))
     shake = Vector((0, 0, 0))
     if f >= 64:
@@ -424,10 +423,10 @@ for f in range(1, 73):
 F2 = fwd_of(TH2); R2 = right_of(TH2)
 for f in range(73, 109):
     t = smoother((f - 73) / 35)
-    back = 1.30 - 0.38 * t
-    pos = -F2 * back + R2 * 0.42 + Vector((0, 0, 1.56 - 0.06 * t))
-    tgt = F2 * 25 + Vector((0, 0, 1.05))
-    fd = lerp(1.35, 30.0, smooth((f - 92) / 9))
+    back = 2.15 - 0.5 * t
+    pos = -F2 * back + R2 * 0.55 + Vector((0, 0, 1.74 - 0.08 * t))
+    tgt = F2 * 25 + Vector((0, 0, 1.15))
+    fd = lerp(back + 0.1, 30.0, smooth((f - 92) / 9))
     look(c2, f, pos + hand_noise(f, 0.008, 3), tgt, focus_d=fd, fstop=2.2, roll=-0.015)
 for f in range(109, 151):
     t = smoother((f - 109) / 41)

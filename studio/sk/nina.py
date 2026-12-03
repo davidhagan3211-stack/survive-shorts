@@ -577,7 +577,7 @@ class Nina:
         ld = bpy.data.lights.new("torch_spot", "SPOT")
         ld.energy = 0
         ld.color = (1.0, 0.9, 0.72)
-        ld.spot_size = math.radians(30)
+        ld.spot_size = math.radians(26)
         ld.spot_blend = 0.45
         ld.shadow_soft_size = 0.012
         sp = bpy.data.objects.new("torch_spot", ld)
@@ -745,7 +745,7 @@ class Nina:
         self.mouth.keyframe_insert('["teeth"]', frame=f)
 
     def key_torch(self, on, f, flare=1.0):
-        self.spot.data.energy = 260 * on * flare
+        self.spot.data.energy = 1100 * on * flare
         self.spot.data.keyframe_insert("energy", frame=f)
         self.glow.data.energy = 6 * on * flare
         self.glow.data.keyframe_insert("energy", frame=f)

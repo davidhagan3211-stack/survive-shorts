@@ -84,8 +84,12 @@ def height(x, y):
     tl = tent_local(p)
     h += 0.42 * math.exp(-((tl.x - 0.95) ** 2) / 0.10 - (tl.y ** 2) / 1.2)
     h += 0.18 * math.exp(-((tl.x - 1.6) ** 2) / 0.5 - ((tl.y + 0.3) ** 2) / 2.0)
-    # soft foreground drift for the opening shot
-    h += 0.33 * math.exp(-((x - 1.75) ** 2 + (y + 3.35) ** 2) / 0.9)
+    # the road the snowplow comes along: a flat corridor out to the horizon
+    along = x * PLOW_DIR.x + y * PLOW_DIR.y
+    across = abs(-x * PLOW_DIR.y + y * PLOW_DIR.x)
+    if along > 3:
+        road = smooth((5.0 - across) / 2.5) * smooth((along - 3) / 4)
+        h = h * (1 - road) + 0.05 * noise.noise(Vector((x / 4, y / 4, 9.0))) * road
     # footprints from the tent to Nina, half filled by blowing snow
     for (sp, syaw, dep) in STEPS:
         dl = Matrix.Rotation(-syaw, 3, "Z") @ (p - sp)
@@ -295,15 +299,26 @@ def forest(coll):
         p = Vector((math.cos(a) * r, math.sin(a) * r, 0))
         # keep the line of sight to the snowplow clear, and nothing on top of the tent or cameras
         dirn = p.normalized()
-        if dirn.dot(PLOW_DIR) > math.cos(math.radians(9)) and r < 50:
+        if dirn.dot(PLOW_DIR) > math.cos(math.radians(14)):
             continue
         if (p - TENT).length < 4 or (p - Vector((2.2, -4.6, 0))).length < 3:
             continue
         p.z = height(p.x, p.y)
         pine(f"pine{n}", p, rnd.uniform(3.2, 6.5) * (1 + r / 80), coll, mat, rnd)
         n += 1
+    pole_m = principled("pole", hexc("#ff4d1a"), 0.4, emit=hexc("#ff4d1a"), emit_s=0.6)
+    refl = principled("reflector", (1, 1, 1), 0.2, emit=(1, 0.9, 0.7), emit_s=2.0)
+    side = Vector((-PLOW_DIR.y, PLOW_DIR.x, 0))
+    for i in range(12):
+        for sgn in (-1, 1):
+            p = PLOW_DIR * (6 + 5.5 * i) + side * sgn * 4.2
+            p.z = height(p.x, p.y) - 0.1
+            v, f, _ = loft([(p, 0.03), (p + Vector((0, 0, 1.5)), 0.03)], seg=8)
+            mesh_obj(f"pole{i}{sgn}", v, f, pole_m, coll=coll)
+            v, f = uv_sphere(0.035, 8, 6, p + Vector((0, 0, 1.35)))
+            mesh_obj(f"refl{i}{sgn}", v, f, refl, coll=coll)
     rock = snowcap_mix(principled("rock", hexc("#4a4f5c"), 0.7), 0.2)
-    for i, (x, y, s) in enumerate(((-1.6, 2.3, 0.45), (2.9, 0.4, 0.3), (-2.6, -1.4, 0.35), (3.6, -2.2, 0.55), (-4.5, 4.2, 0.7), (0.9, 4.6, 0.5))):
+    for i, (x, y, s) in enumerate(((-1.6, 2.3, 0.45), (2.9, 0.4, 0.3), (1.45, -1.25, 0.22), (3.6, -2.2, 0.55), (-4.5, 4.2, 0.7), (0.9, 4.6, 0.5))):
         v, f = uv_sphere(1, 16, 10)
         v = [Vector((p.x * s * 1.3, p.y * s, p.z * s * 0.7)) * (1 + 0.25 * noise.noise(p * 1.7 + Vector((i, i, i)))) for p in v]
         z = height(x, y)
@@ -418,8 +433,17 @@ def snowfall(coll, name, count, half, size, focus, seed=0, emit=0.25):
     mat = principled(name + "_m", (0.95, 0.97, 1.0), 0.5, emit=(0.85, 0.9, 1.0), emit_s=emit)
     sm = N.new("GeometryNodeSetMaterial"); sm.inputs["Material"].default_value = mat
     L.new(ico.outputs["Mesh"], sm.inputs["Geometry"])
+    # keep a clear bubble round the camera (no giant blurry flakes on the lens)
+    pos = N.new("GeometryNodeInputPosition")
+    dist = N.new("ShaderNodeVectorMath"); dist.operation = "DISTANCE"
+    L.new(pos.outputs[0], dist.inputs[0]); L.new(fo.outputs["Location"], dist.inputs[1])
+    cmp = N.new("FunctionNodeCompare"); cmp.data_type = "FLOAT"; cmp.operation = "LESS_THAN"
+    cmp.inputs[1].default_value = 1.1
+    L.new(dist.outputs["Value"], cmp.inputs[0])
+    dl = N.new("GeometryNodeDeleteGeometry"); dl.domain = "POINT"
+    L.new(pts.outputs["Points"], dl.inputs["Geometry"]); L.new(cmp.outputs[0], dl.inputs["Selection"])
     inst = N.new("GeometryNodeInstanceOnPoints")
-    L.new(pts.outputs["Points"], inst.inputs["Points"]); L.new(sm.outputs[0], inst.inputs["Instance"])
+    L.new(dl.outputs[0], inst.inputs["Points"]); L.new(sm.outputs[0], inst.inputs["Instance"])
     al = N.new("FunctionNodeAlignRotationToVector"); al.axis = "Z"
     al.inputs["Vector"].default_value = WIND
     L.new(al.outputs[0], inst.inputs["Rotation"])
@@ -429,7 +453,7 @@ def snowfall(coll, name, count, half, size, focus, seed=0, emit=0.25):
     sx = N.new("ShaderNodeCombineXYZ")
     L.new(rr.outputs[1], sx.inputs[0]); L.new(rr.outputs[1], sx.inputs[1])
     ln = N.new("ShaderNodeMath"); ln.operation = "MULTIPLY_ADD"; ln.inputs[1].default_value = 1.0
-    ln.inputs[2].default_value = WIND.length / 60.0
+    ln.inputs[2].default_value = 0.03
     L.new(rr.outputs[1], ln.inputs[0]); L.new(ln.outputs[0], sx.inputs[2])
     L.new(sx.outputs[0], inst.inputs["Scale"])
     L.new(inst.outputs[0], o.inputs[0])
@@ -490,7 +514,7 @@ def sky(sc, density=0.05):
     vol = n.new("ShaderNodeVolumePrincipled")
     vol.inputs["Color"].default_value = (*hexc("#b9ccf0"), 1)
     vol.inputs["Density"].default_value = density
-    vol.inputs["Anisotropy"].default_value = 0.45
+    vol.inputs["Anisotropy"].default_value = 0.6
     vol.name = "fog"
     l.new(vol.outputs[0], n["World Output"].inputs["Volume"])
     return w
