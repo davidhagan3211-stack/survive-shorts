@@ -67,5 +67,32 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
      framing). Must show **0 FAIL**; every WARN is looked at in the animatic. Numbers complement eyes, never replace
      them. Then low-res stills, then the full render. Deliver the animatic with every render.
   7. Grow the library incrementally, story by story: implement what the current story needs first.
+- **Scalable production standards (user, 2026-12-03, permanent; work starts after the 5-s demo is approved):**
+  1. Story direction: every story gets the beats that suit it (hook, motivation, conflict, escalation, physical
+     action, surprise, reactions, suspense, comedy where it fits, payoff). No single fixed formula: pacing and
+     structure follow the story.
+  2. Movements: a story is never limited to the current library. For each needed movement, first try a
+     combination of existing ones (macro); only if that cannot read correctly, build a new movement. Every
+     successful new movement/macro is validated and saved to the library + catalogue: each production must
+     leave the studio more capable.
+  3. Multiple characters (appearance, clothing, proportions as parameters of the v1 rig and materials):
+     interactions, conversations, eye contact, passing objects, group reactions, background characters,
+     chasing/following, coordinated actions. Keep the approved look.
+  4. Environments and props are built **only when an actual story needs them**, in the v1 style, saved to
+     reusable libraries; every prop supports its physical interactions and is listed in a prop catalogue.
+  5. Every shot adds information; no character stands still under narration; readable with the sound off;
+     clarity beats fast cutting.
+  6. Camera chosen by narrative purpose (close = emotion, wide = scale, track = movement, low = danger, reveal =
+     discovery). Key characters/objects must stay visible for **every frame** of a shot (validated per frame).
+  7. Previews must be fast (low-res/low-sample/Eevee/incremental/cached frames), but the approved final
+     quality never drops. Failed or partial renders resume without restarting the whole production.
+  8. QC before final render: continuity, balance, ground contact, object attachment, framing, expressions,
+     story coherence, physical interactions, lighting consistency, shot timing, audio sync, plus a visual
+     review of real rendered frames and playback.
+  9. Goal: one command from a story idea -> concept, narration, storyboard, characters/sets, actions, animatic,
+     low-res preview, SFX, captions, full MP4, contact sheet, Telegram delivery. Built incrementally.
+  10. Never expose Telegram or other secrets in logs or source control. Never purchase anything without asking.
+  11. Order: 5-s demo approved -> 33-s blizzard story -> a completely different story (different set, different
+      actions) to prove the engine is reusable.
 - 5-s approval demo first; the full 33-s blizzard story (`free/stories/a_blizzard_with`, its existing voice take)
   only after the user approves the demo's movement and storytelling.
