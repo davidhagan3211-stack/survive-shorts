@@ -15,12 +15,15 @@ what was decided, what was tried and failed, and what comes next. A fresh sessio
     during hugs.
   - The animatic was checked beat by beat.
 - **Committed and pushed:** commit `95ee787` on `main`, plus tag **`character-max-v1`**.
-- **Low-res cloud preview launched:** GitHub Actions run **47157841518**:
+- **Low-res cloud preview v2:** GitHub Actions run **47170588730**:
   - `studio.yml`, frames 1-985, 20 parts, `--res 0.34 --samples 10 --fast`.
-  - When it finishes, the `assemble` job uploads the artifact `studio-result` (video.mp4, clean.mp4, sheet.png,
-    storyboard.png).
-  - Check it with `~/.local/bin/gh run view 47157841518`.
-  - If parts failed, rerun with `-f recover=47157841518` (renders only the missing frames).
+  - It is a re-run after fixing the shots found in preview v1 (run 47157841518, see section 6).
+  - When it finishes, download the artifact `studio-result` (video.mp4, clean.mp4, sheet.png, storyboard.png).
+  - Check it with `~/.local/bin/gh run view 47170588730`.
+  - If some parts failed, rerun with `-f recover=47170588730`.
+  - If the assemble job fails, download `frames-*` and run `studio/director/assemble.py` locally. It works; it
+    takes about 10 min on the Chromebook.
+  - Before sending anything, look at real frames, one per beat.
 - **Narration:** the timing currently comes from the OLD take `free/stories/a_blizzard_with/` (vo.mp3 +
   words.json, 31.24 s, 12 sentences).
   - Those files are git-ignored and exist **only on this Chromebook**.
@@ -30,7 +33,7 @@ what was decided, what was tried and failed, and what comes next. A fresh sessio
 
 ## 2. NEXT STEPS (in order)
 
-1. When run 47157841518 completes:
+1. When run 47170588730 completes:
    - download it: `gh run download 47157841518 -n studio-result -D <dir>`;
    - look at the sheet and storyboard (real frames, not just numbers);
    - copy the video, storyboard and animatic into `test-videos/` (git-ignored), e.g.
