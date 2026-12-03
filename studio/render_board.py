@@ -520,8 +520,18 @@ def _world_at(o, f):
     return o.matrix_basis.copy()
 
 
+def _solid(o):          # only real set pieces: skip FX/keyed helpers whose current scale is 0 (render mode)
+    if o.type != "MESH" or not len(o.data.polygons) or any(k in o.name for k in _SKIP):
+        return False
+    try:
+        _world_at(o, 1).inverted()
+        return True
+    except ValueError:
+        return False
+
+
 _occl = [(o, BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices], [tuple(q.vertices) for q in o.data.polygons]))
-         for o in C_SET.all_objects if o.type == "MESH" and len(o.data.polygons) and not any(k in o.name for k in _SKIP)]
+         for o in C_SET.all_objects if _solid(o)]
 _static = {o.name: _world_at(o, 1).inverted() for o, _ in _occl}
 _moving = {o.name for o, _ in _occl if o.name == "tent_drift" or (o.parent is not None and (o.parent == plow or o.parent.parent == plow))}
 

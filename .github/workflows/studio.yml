@@ -82,6 +82,7 @@ jobs:
           fi
           mkdir -p out
           export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
+          set -o pipefail   # a crashed Blender fails the job (tail used to hide it)
           time xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" ~/blender/blender -b --factory-startup \
             -P "$SCRIPT" -- --frames "$FRAMES" --part ${{ matrix.part }} --parts ${{ strategy.job-total }} --out out $ARGS 2>&1 | tail -80
           ls out | head -50
