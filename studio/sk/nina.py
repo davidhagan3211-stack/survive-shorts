@@ -64,8 +64,35 @@ COL = dict(skin=hexc("#f5c2a0"), jacket=hexc("#e8402e"), pants=hexc("#1d2a4d"), 
            hair=hexc("#4a2615"), brow=hexc("#3a1d10"), torch=hexc("#ffd21a"))
 
 
+# ---------------------------------------------------------------- character styles (additive: {} = v1 Nina, identical)
+# Same skeleton for every style: all motions, IK targets and the torch grip stay valid. A style only changes mesh
+# volumes, face shapes, hair/hat/clothes and colours.
+STYLES = {
+    "nina": {},
+    "max": {   # male-presenting version (user request 2026-12-03)
+        "col": dict(jacket=hexc("#f0761c"), pants=hexc("#283041"), boot=hexc("#4a2c18"), mitt=hexc("#3b4a5e"),
+                    beanie=hexc("#2c4766"), scarf=hexc("#2c4766"), hair=hexc("#2e1b10"), brow=hexc("#24140b"),
+                    fur=hexc("#e9dcc6")),
+        "blush": 0.35,                     # cold cheeks, but less "cute"
+        "torso": 1.07, "torso_y": 1.06,    # thicker torso
+        "shoulder": 0.030,                 # extra jacket width at the shoulder line
+        "arm": 1.16, "leg": 1.13, "hand": 1.17, "boot": 1.13,
+        "jaw": 0.8,                       # squarer lower face (0 = round)
+        "chin": 0.012,                     # chin pushed slightly forward/down
+        "eye": (0.94, 0.97, 0.80),         # eye size scale (x, depth, height): less tall = less cute
+        "brow": dict(len=1.15, thick=1.6, arch=0.4, drop=-0.006),
+        "mouth_w": 1.12,
+        "nose": (0.044, (1.0, 0.95, 0.9)),
+        "lid": 5.0,                        # upper lids sit a little lower: calmer, confident look
+        "hair": "short", "hat": "watchcap", "scarf": "gaiter",
+    },
+}
+
+
 # ---------------------------------------------------------------- materials
-def _mats():
+def _mats(style=None):
+    style = style or {}
+    COL_ = dict(COL, **style.get("col", {}))
     M = {}
     m = principled("skin", COL["skin"], 0.45, sss=0.25, sss_r=(1.0, 0.35, 0.2), sss_s=0.04)
     n, l = nodes(m)
@@ -89,7 +116,7 @@ def _mats():
             mx = n.new("ShaderNodeMath"); mx.operation = "MAXIMUM"
             l.new(acc.outputs[0], mx.inputs[0]); l.new(mr.outputs[0], mx.inputs[1])
             acc = mx
-    sm = n.new("ShaderNodeMath"); sm.operation = "MULTIPLY"; sm.inputs[1].default_value = 0.75
+    sm = n.new("ShaderNodeMath"); sm.operation = "MULTIPLY"; sm.inputs[1].default_value = style.get("blush", 0.75)
     l.new(acc.outputs[0], sm.inputs[0])
     l.new(sm.outputs[0], mix.inputs[0])
     l.new(mix.outputs[2], n["Principled BSDF"].inputs["Base Color"])
@@ -113,8 +140,8 @@ def _mats():
         l.new(b2.outputs["Normal"], n["Principled BSDF"].inputs["Normal"])
         return m
 
-    M["jacket"] = quilted("jacket", COL["jacket"], 1.0)
-    M["pants"] = principled("pants", COL["pants"], 0.7, sheen=0.3)
+    M["jacket"] = quilted("jacket", COL_["jacket"], 1.0)
+    M["pants"] = principled("pants", COL_["pants"], 0.7, sheen=0.3)
 
     def knit(name, col, scale=60):
         m = principled(name, col, 0.85, sheen=0.3, sheen_tint=(1, 1, 1))
@@ -133,14 +160,14 @@ def _mats():
         l.new(bump.outputs["Normal"], n["Principled BSDF"].inputs["Normal"])
         return m
 
-    M["beanie"] = knit("beanie", COL["beanie"], 70)
-    M["mitt"] = knit("mitt", COL["mitt"], 90)
-    M["scarf"] = knit("scarf", COL["scarf"], 55)
-    M["fur"] = knit("fur", COL["fur"], 200)
-    M["boot"] = principled("boot", COL["boot"], 0.55, coat=0.3)
+    M["beanie"] = knit("beanie", COL_["beanie"], 70 if not style else 110)
+    M["mitt"] = knit("mitt", COL_["mitt"], 90)
+    M["scarf"] = knit("scarf", COL_["scarf"], 55)
+    M["fur"] = knit("fur", COL_["fur"], 200)
+    M["boot"] = principled("boot", COL_["boot"], 0.55, coat=0.3)
     M["sole"] = principled("sole", hexc("#2a1a12"), 0.8)
-    M["hair"] = principled("hair", COL["hair"], 0.35, coat=0.4, sheen=0.3)
-    M["brow"] = principled("brow", COL["brow"], 0.6)
+    M["hair"] = principled("hair", COL_["hair"], 0.35, coat=0.4, sheen=0.3)
+    M["brow"] = principled("brow", COL_["brow"], 0.6)
     M["eye"] = principled("eyewhite", (0.92, 0.93, 0.95), 0.18, coat=0.6, emit=(1, 1, 1), emit_s=0.04)
     M["pupil"] = principled("pupil", hexc("#1c120d"), 0.08, coat=1.0)
     M["glint"] = principled("glint", (1, 1, 1), 0.2, emit=(1, 1, 1), emit_s=6.0)
@@ -241,9 +268,10 @@ def _tube(name, arm, pts, radii, bones, mat, seg=20, per=6, bump=None, ref=Vecto
 
 # ---------------------------------------------------------------- build
 class Nina:
-    def __init__(self, coll):
+    def __init__(self, coll, style=None):
         self.coll = coll
-        self.M = _mats()
+        self.S = STYLES.get(style, {}) if isinstance(style, str) or style is None else style
+        self.M = _mats(self.S)
         self._armature()
         self._body()
         self._head()
@@ -288,6 +316,11 @@ class Nina:
                     rx, ry = a0 + (a1 - a0) * t, b0 + (b1 - b0) * t
                     break
             q = 1 + 0.045 * math.sin(math.pi * (z - 0.70) / 0.09) ** 2 * (1 if 0.68 < z < 1.13 else 0)
+            S_ = self.S
+            if S_:
+                rx *= S_.get("torso", 1.0)
+                ry *= S_.get("torso_y", 1.0)
+                rx += S_.get("shoulder", 0.0) * math.exp(-((z - 1.12) / 0.06) ** 2)   # broad shoulder line
             path.append((Vector((0, 0, z)), rx * q, ry * q))
             if z < 0.88:
                 w = {"pelvis": 1}
@@ -312,28 +345,37 @@ class Nina:
         for s, x in (("R", -1), ("L", 1)):
             # sleeves (quilted)
             pts = [(0.10 * x, 0, 1.12), (0.18 * x, 0, 1.13), (0.245 * x, 0, 0.89), (0.285 * x, 0, 0.67)]
-            _tube(f"sleeve.{s}", arm, pts, [0.075, 0.085, 0.072, 0.064],
+            ka = self.S.get("arm", 1.0)
+            _tube(f"sleeve.{s}", arm, pts, [r * ka for r in (0.075, 0.085, 0.072, 0.064)],
                   [f"clav.{s}", f"upper.{s}", f"fore.{s}"], M["jacket"], per=7, bump=0.05)
-            v, f = uv_sphere(1, 20, 8, (0.287 * x, 0, 0.665), (0.066, 0.066, 0.03))
+            v, f = uv_sphere(1, 20, 8, (0.287 * x, 0, 0.665), (0.066 * ka, 0.066 * ka, 0.03))
             _rigid(mesh_obj(f"cuff.{s}", v, f, M["fur"]), arm, f"fore.{s}")
             # legs
             pts = [(0.09 * x, 0, 0.90), (0.095 * x, 0, 0.80), (0.10 * x, 0, 0.44), (0.10 * x, 0, 0.12)]
-            _tube(f"leg.{s}", arm, pts, [0.10, 0.095, 0.075, 0.064], [f"thigh.{s}", f"thigh.{s}", f"shin.{s}"],
+            kl = self.S.get("leg", 1.0)
+            _tube(f"leg.{s}", arm, pts, [r * kl for r in (0.10, 0.095, 0.075, 0.064)], [f"thigh.{s}", f"thigh.{s}", f"shin.{s}"],
                   M["pants"], per=6)
             # boots: shaft on the shin, foot on the foot, fur cuff
-            v, f, _ = loft([((0.10 * x, 0.01, 0.06), 0.074), ((0.10 * x, 0.005, 0.25), 0.072)], seg=20)
-            _rigid(mesh_obj(f"bootshaft.{s}", v, f, M["boot"]), arm, f"shin.{s}")
-            add_subsurf(bpy.data.objects[f"bootshaft.{s}"], 1, 2)
+            kb = self.S.get("boot", 1.0)
+            v, f, _ = loft([((0.10 * x, 0.01, 0.06), 0.074 * kb), ((0.10 * x, 0.005, 0.25), 0.072 * kb)], seg=20)
+            ob = mesh_obj(f"bootshaft.{s}", v, f, M["boot"])
+            _rigid(ob, arm, f"shin.{s}")
+            add_subsurf(ob, 1, 2)
+            bs = lambda vs: [Vector((0.10 * x + (p.x - 0.10 * x) * kb, -0.03 + (p.y + 0.03) * kb, p.z * (1 + (kb - 1) * 0.6))) for p in vs]
             v, f, _ = loft([((0.10 * x, 0.06, 0.06), 0.06, 0.07), ((0.10 * x, -0.02, 0.065), 0.075, 0.074),
                             ((0.10 * x, -0.12, 0.055), 0.07, 0.06), ((0.10 * x, -0.165, 0.05), 0.05, 0.045)],
                            seg=20, ref=Vector((0, 0, 1)))
             v = [Vector((p.x, p.y, max(p.z, 0.004))) for p in v]
+            if kb != 1.0:
+                v = bs(v)
             ob = mesh_obj(f"boot.{s}", v, f, M["boot"])
             add_subsurf(ob, 1, 2)
             _rigid(ob, arm, f"foot.{s}")
-            v, f = uv_sphere(1, 20, 8, (0.10 * x, 0.005, 0.255), (0.085, 0.085, 0.035))
+            v, f = uv_sphere(1, 20, 8, (0.10 * x, 0.005, 0.255), (0.085 * kb, 0.085 * kb, 0.035))
             _rigid(mesh_obj(f"bootfur.{s}", v, f, M["fur"]), arm, f"shin.{s}")
             v, f = uv_sphere(1, 20, 8, (0.10 * x, -0.04, 0.012), (0.08, 0.135, 0.014))
+            if kb != 1.0:
+                v = bs(v)
             _rigid(mesh_obj(f"sole.{s}", v, f, M["sole"]), arm, f"foot.{s}")
             # mittens (right: fist round the torch; left: open mitten)
             if s == "R":
@@ -342,6 +384,10 @@ class Nina:
             else:
                 v, f = uv_sphere(1, 24, 12, (0.292, -0.005, 0.60), (0.034, 0.058, 0.072))
                 parts = [(v, f), uv_sphere(1, 16, 8, (0.278, -0.055, 0.635), (0.022, 0.026, 0.03))]
+            kh = self.S.get("hand", 1.0)
+            if kh != 1.0:
+                hc = Vector((-0.29, -0.01, 0.61)) if s == "R" else Vector((0.292, -0.005, 0.60))
+                parts = [([hc + (p - hc) * kh for p in v], f) for v, f in parts]
             for i, (v, f) in enumerate(parts):
                 ob = mesh_obj(f"mitt.{s}{i}", v, f, M["mitt"])
                 _rigid(ob, arm, f"hand.{s}")
@@ -358,10 +404,12 @@ class Nina:
                 a, b = i * 12 + j, i * 12 + (j + 1) % 12
                 c, d = ((i + 1) % 48) * 12 + (j + 1) % 12, ((i + 1) % 48) * 12 + j
                 f.append((a, b, c, d))
+        if self.S.get("scarf") == "gaiter":     # neck gaiter: taller, snug, rolled top
+            v = [Vector((p.x * 0.98, p.y * 0.98, 1.20 + (p.z - 1.20) * 1.25)) for p in v]
         ob = mesh_obj("scarf", v, f, M["scarf"])
         add_subsurf(ob, 1, 2)
         _skin(ob, arm, [{"spine": 0.5, "neck": 0.5}] * len(v))
-        for k, pts in SCARF.items():
+        for k, pts in (SCARF.items() if self.S.get("scarf") != "gaiter" else []):
             bones = [f"scarf{k}{i}" for i in range(len(pts) - 1)]
             vv, ff, ww = [], [], []
             per = 5
@@ -395,10 +443,17 @@ class Nina:
         v, f = uv_sphere(HR, 48, 32, HC)
         # slightly fuller cheeks and chin
         v = [p + Vector((0, 0, 0)) if p.z > HC.z else Vector((p.x * 1.03, p.y * 1.02, p.z)) for p in v]
+        jaw = self.S.get("jaw", 0.0)
+        if jaw:
+            v = [self._square_jaw(p, jaw) for p in v]
         ob = mesh_obj("head", v, f, M["skin"])
         add_subsurf(ob, 1, 2)
         _rigid(ob, arm, "head")
-        v, f = uv_sphere(0.036, 16, 10, HC + Vector((0, -1, -0.12)).normalized() * (HR + 0.012), (1.0, 0.9, 0.85))
+        nr, nsc = self.S.get("nose", (0.036, (1.0, 0.9, 0.85)))
+        npos = HC + Vector((0, -1, -0.12)).normalized() * (HR + 0.012)
+        if self.S.get("jaw"):
+            npos = self._square_jaw(npos, self.S["jaw"])
+        v, f = uv_sphere(nr, 16, 10, npos, nsc)
         _rigid(mesh_obj("nose", v, f, M["skin"]), arm, "head")
         # beanie: tilted shell + folded band + pom-pom (spring)
         tilt = Matrix.Rotation(math.radians(-14), 4, "X")
@@ -425,13 +480,20 @@ class Nina:
         ob = mesh_obj("beanieband", v, f, M["beanie"])
         add_subsurf(ob, 1, 2)
         _rigid(ob, arm, "head")
-        v, f = uv_sphere(0.072, 24, 14, (0, 0.03, 1.835))
-        ob = mesh_obj("pompom", v, f, M["fur"])
-        tex = bpy.data.textures.new("fluff", "CLOUDS"); tex.noise_scale = 0.02
-        d = ob.modifiers.new("fluff", "DISPLACE"); d.texture = tex; d.strength = 0.022; d.mid_level = 0.5
-        add_subsurf(ob, 1, 2)
-        ob.modifiers.move(ob.modifiers.find("subd"), 0)
-        _rigid(ob, arm, "pom")
+        if self.S.get("hat") != "watchcap":
+            v, f = uv_sphere(0.072, 24, 14, (0, 0.03, 1.835))
+            ob = mesh_obj("pompom", v, f, M["fur"])
+            tex = bpy.data.textures.new("fluff", "CLOUDS"); tex.noise_scale = 0.02
+            d = ob.modifiers.new("fluff", "DISPLACE"); d.texture = tex; d.strength = 0.022; d.mid_level = 0.5
+            add_subsurf(ob, 1, 2)
+            ob.modifiers.move(ob.modifiers.find("subd"), 0)
+            _rigid(ob, arm, "pom")
+        else:                                    # watch cap: short folded top seam instead of a pom-pom
+            v, f = uv_sphere(1, 20, 8, HC + tilt @ Vector((0, 0, HR + 0.02)), (0.05, 0.035, 0.018))
+            _rigid(mesh_obj("capknot", v, f, M["beanie"]), arm, "head")
+        if self.S.get("hair") == "short":
+            self._short_hair()
+            return
         # hair: bangs + side locks + ponytail chain
         for i, (dx, dz, s) in enumerate(((-0.30, 0.36, 1.0), (-0.08, 0.40, 1.1), (0.16, 0.38, 1.0), (0.33, 0.33, 0.9))):
             d = Vector((dx, -1, dz)).normalized()
@@ -444,6 +506,41 @@ class Nina:
         _tube("ponytail", arm, pts, [0.045, 0.06, 0.05, 0.016], CHAINS["pony"], M["hair"], seg=16, per=6)
         v, f = uv_sphere(0.032, 16, 8, REST["pony0"] + Vector((0, 0.01, 0.005)))
         _rigid(mesh_obj("hairtie", v, f, M["scarf"]), arm, "pony0")
+
+    def _square_jaw(self, p, k):
+        """Squarer lower face: below the eye line the cross-section goes toward a rounded square, the jaw corners
+        widen a little and the chin flattens and comes forward."""
+        d = p - HC
+        if d.z > -0.02:
+            return p
+        t = min(1.0, (-0.02 - d.z) / (HR * 0.75)) * k
+        r = math.hypot(d.x, d.y)
+        if r > 1e-6:
+            ca, sa = d.x / r, d.y / r
+            n = 2 + 3.0 * t
+            sq = (abs(ca) ** n + abs(sa) ** n) ** (-1.0 / n)
+            r2 = r * (1 + (sq - 1) * 0.8)
+            r2 *= 1 + 0.10 * t * abs(ca) ** 1.5          # jaw corners: wider lower face, straighter sides
+            d = Vector((ca * r2, sa * r2, d.z))
+        c = self.S.get("chin", 0.0)
+        if d.z < -HR * 0.6:
+            w = min(1.0, (-HR * 0.6 - d.z) / (HR * 0.4))
+            d.z = d.z * (1 - 0.10 * w * k)            # flatter chin bottom
+            d.y -= c * w * max(0.0, -d.y / HR)        # chin forward (front only)
+        return HC + d
+
+    def _short_hair(self):
+        """Short men's cut under the watch cap: fringe tufts at the brow, sideburns, a short back."""
+        arm, M = self.arm, self.M
+        for i, (dx, dz, sc) in enumerate(((-0.24, 0.40, 0.9), (0.02, 0.43, 1.0), (0.26, 0.40, 0.85))):
+            d = Vector((dx, -1, dz)).normalized()
+            v, f = uv_sphere(1, 16, 10, HC + d * (HR - 0.006), (0.07 * sc, 0.024, 0.035))
+            _rigid(mesh_obj(f"tuft{i}", v, f, M["hair"]), arm, "head")
+        for x in (-1, 1):                       # sideburns
+            v, f = uv_sphere(1, 16, 10, HC + Vector((0.95 * x, 0.02, -0.02)) * HR, (0.022, 0.05, 0.085))
+            _rigid(mesh_obj(f"sideburn{x}", v, f, M["hair"]), arm, "head")
+        v, f = uv_sphere(1, 24, 12, HC + Vector((0, 0.55, 0.05)) * HR, (0.21, 0.16, 0.12))   # short back
+        _rigid(mesh_obj("hairback", v, f, M["hair"]), arm, "head")
 
     def _face(self):
         arm, M = self.arm, self.M
@@ -461,7 +558,8 @@ class Nina:
             emp = bpy.data.objects.new(f"eye.{s}", None)
             self.coll.objects.link(emp)
             q = Vector((0, -1, 0)).rotation_difference(d)
-            emp.matrix_world = Matrix.Translation(c) @ q.to_matrix().to_4x4() @ Matrix.Diagonal((0.064, 0.058, 0.082, 1))
+            ex, ey, ez = self.S.get("eye", (1.0, 1.0, 1.0))
+            emp.matrix_world = Matrix.Translation(c) @ q.to_matrix().to_4x4() @ Matrix.Diagonal((0.064 * ex, 0.058 * ey, 0.082 * ez, 1))
             self.eye[s] = emp
             parts = {}
             for name, (v, f, mat) in {"white": (unit_v, unit_f, M["eye"]), "lidU": (hemi_v, hemi_f, M["lid"]),
@@ -491,9 +589,15 @@ class Nina:
             # brow: curved capsule lying on the head surface
             bd = BROWS[s]
             pts = []
+            bs_ = self.S.get("brow", {})
+            bl, bt, ba = bs_.get("len", 1.0), bs_.get("thick", 1.0), bs_.get("arch", 1.0)
             for i in range(9):
                 u = (i / 8 - 0.5)
-                pts.append((Vector((u * 0.11, 0, 0.018 * math.cos(u * math.pi) - 0.01)), 0.006 + 0.011 * math.sin((i / 8) * math.pi) ** 0.6))
+                if bs_:   # straighter, heavier, thicker toward the inner end
+                    th = (0.008 + 0.010 * math.sin((i / 8) * math.pi) ** 0.4) * bt * (1.0 + 0.25 * (0.5 - u * (1 if s == "L" else -1)) - 0.125)
+                else:
+                    th = 0.006 + 0.011 * math.sin((i / 8) * math.pi) ** 0.6
+                pts.append((Vector((u * 0.11 * bl, 0, (0.018 * math.cos(u * math.pi) - 0.01) * ba + bs_.get("drop", 0.0))), th))
             v, f, _ = loft(pts, seg=10, ref=Vector((0, 1, 0)))
             ob = mesh_obj(f"brow.{s}", [Vector((p.x, p.y * 0.5, p.z)) for p in v], f, M["brow"])
             _rigid(ob, arm, "head")
@@ -517,10 +621,14 @@ class Nina:
                 vv = j / (NV - 1)
                 for i in range(NU):
                     u = -1 + 2 * i / (NU - 1)
-                    x = u * w / 2
+                    x = u * w * self.S.get("mouth_w", 1.0) / 2
                     y = up(u) + (lo(u) - up(u)) * vv + dy
                     q = MOUTH_D + tx * (x / HR) + ty * (y / HR)
-                    out.append(HC + q.normalized() * (HR + 0.0035))
+                    pt = HC + q.normalized() * (HR + 0.0035)
+                    if self.S.get("jaw"):
+                        pt = self._square_jaw(pt, self.S["jaw"])     # follow the reshaped face surface
+                        pt = HC + (pt - HC) * 1.014                     # clear the subdivided skin
+                    out.append(pt)
             return out
         sq = lambda u: math.sqrt(max(0.0, 1 - u * u))
         S = {
@@ -717,7 +825,7 @@ class Nina:
         """F: lidU/lidD (deg, per side or both), gaze (x,z), pupil size, brow raise/tilt per side, mouth weights, teeth."""
         for s in ("R", "L"):
             u, d = self.lid[s]
-            u.rotation_euler = (math.radians(F["lidU"][s]), 0, 0)
+            u.rotation_euler = (math.radians(F["lidU"][s] + self.S.get("lid", 0.0)), 0, 0)
             d.rotation_euler = (math.radians(-F["lidD"][s]), 0, 0)
             u.keyframe_insert("rotation_euler", frame=f)
             d.keyframe_insert("rotation_euler", frame=f)

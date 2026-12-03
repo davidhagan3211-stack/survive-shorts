@@ -11,11 +11,14 @@ argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 out = argv[argv.index("--out") + 1] if "--out" in argv else "/tmp"
 res = float(argv[argv.index("--res") + 1]) if "--res" in argv else 0.5
 pose = argv[argv.index("--pose") + 1] if "--pose" in argv else "rest"
+style = argv[argv.index("--style") + 1] if "--style" in argv else None
+views = [int(x) for x in argv[argv.index("--views") + 1].split(",")] if "--views" in argv else None
+samples = int(argv[argv.index("--samples") + 1]) if "--samples" in argv else 24
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 coll = bpy.data.collections.new("nina"); sc.collection.children.link(coll)
-n = Nina(coll)
+n = Nina(coll, style)
 P, F = base_pose(), base_face()
 if pose == "act":
     P["spine"] = (0.15, 0.1, 0.2)
@@ -43,13 +46,15 @@ for name, typ, loc, e, size in (("key", "AREA", (-2.5, -3, 3.2), 500, 2.0), ("ri
     o.rotation_euler = (Vector((0, 0, 1.1)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam
 cam.data.lens = 50
-sc.render.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = True
+sc.render.engine = "CYCLES"; sc.cycles.samples = samples; sc.cycles.use_denoising = True
 sc.render.resolution_x, sc.render.resolution_y = int(1080 * res), int(1920 * res)
 sc.view_settings.view_transform = "AgX"
-for i, (ang, dist, h, look) in enumerate(((0, 4.2, 1.0, 1.0), (-35, 4.2, 1.1, 1.0), (90, 4.2, 1.0, 1.0), (180, 4.2, 1.1, 1.0), (-20, 1.5, 1.5, 1.48))):
+for i, (ang, dist, h, look) in enumerate(((0, 4.2, 1.0, 1.0), (-35, 4.2, 1.1, 1.0), (90, 4.2, 1.0, 1.0), (180, 4.2, 1.1, 1.0), (-20, 1.5, 1.5, 1.48), (0, 1.3, 1.5, 1.48))):
+    if views is not None and i not in views:
+        continue
     a = math.radians(ang)
     cam.location = (math.sin(a) * dist, -math.cos(a) * dist, h)
     cam.rotation_euler = (Vector((0, 0, look)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-    sc.render.filepath = os.path.join(out, f"model_{pose}_{i}.png")
+    sc.render.filepath = os.path.join(out, f"model_{style or 'nina'}_{pose}_{i}.png")
     bpy.ops.render.render(write_still=True)
 print("DONE")

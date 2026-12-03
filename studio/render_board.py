@@ -105,8 +105,8 @@ def plow_pos(f):
 targets = {k: Vector(v) for k, v in MARKS.items()}
 targets["plow"] = lambda f: plow_pos(f) + Vector((0, 0, 1.3))
 targets["plow_lights"] = lambda f: plow_pos(f) - Wd.PLOW_DIR * 1.9 + Vector((0, 0, 1.25))
-nina = Nina(C_CHR)
 cast = board["cast"]["nina"]
+nina = Nina(C_CHR, cast.get("style"))          # style: None/"nina" = v1 Nina, "max" = male version (same rig)
 if not cast.get("torch", True):
     for o in C_CHR.objects:
         if o.name.startswith("torch"):

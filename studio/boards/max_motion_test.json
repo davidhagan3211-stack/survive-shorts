@@ -1,0 +1,379 @@
+{
+ "name": "max_motion_test",
+ "title": "MAX: male character motion test (existing library moves)",
+ "duration": 7.0,
+ "set": "blizzard",
+ "storm": 0.8,
+ "cast": {
+  "nina": {
+   "at": [
+    -0.77,
+    1.17
+   ],
+   "face": 33.4,
+   "torch": true,
+   "style": "max"
+  }
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    1.5
+   ],
+   "role": "hook",
+   "shows": "Max trudges through the storm, torch beam sweeping ahead",
+   "reveals": "the new character, walking + holding the torch",
+   "shot": {
+    "t": [
+     0.0,
+     1.5
+    ],
+    "type": "track",
+    "az": -62,
+    "dist": 2.6,
+    "height": 0.95,
+    "lens": 30,
+    "aim_dz": 0.05
+   },
+   "do": [
+    [
+     "nina",
+     "trudge",
+     0.0,
+     1.4,
+     {
+      "to": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "aim",
+     0.0,
+     1.5,
+     {
+      "phi": 5,
+      "sweep": 22,
+      "rate": 0.7,
+      "tilt": -0.18
+     }
+    ],
+    [
+     "nina",
+     "face",
+     0.0,
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    1.5,
+    2.6
+   ],
+   "role": "problem",
+   "shows": "he trips, lurches forward, arms windmilling, and catches himself",
+   "reveals": "stumble + recover, surprise -> relief",
+   "shot": {
+    "t": [
+     1.5,
+     2.6
+    ],
+    "type": "full",
+    "az": -95,
+    "dist": 3.0,
+    "height": 0.6,
+    "lens": 28,
+    "follow": 0.5
+   },
+   "do": [
+    [
+     "nina",
+     "stumble",
+     1.5,
+     2.3,
+     {
+      "by": 0.6
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     1.5,
+     2.1,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     1.5,
+     null,
+     {
+      "face": "surprised"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     2.15,
+     null,
+     {
+      "face": "relief"
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    2.6,
+    3.5
+   ],
+   "role": "suspense",
+   "shows": "a noise behind him: he jolts and looks over his shoulder, scared",
+   "reveals": "look over the shoulder, fear",
+   "shot": {
+    "t": [
+     2.6,
+     3.5
+    ],
+    "type": "close",
+    "az": 25,
+    "dist": 1.4,
+    "height": 1.3,
+    "lens": 38,
+    "on": "nina.head",
+    "move": "push",
+    "amount": 0.1
+   },
+   "do": [
+    [
+     "nina",
+     "jolt",
+     2.62,
+     3.1,
+     {}
+    ],
+    [
+     "nina",
+     "look",
+     2.66,
+     null,
+     {
+      "rel": 140
+     }
+    ],
+    [
+     "nina",
+     "face",
+     2.66,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    3.5,
+    4.6
+   ],
+   "role": "reaction",
+   "shows": "he backs away, loses his footing and lands on his backside - snow bursts",
+   "reveals": "falling, physical weight of the new body",
+   "shot": {
+    "t": [
+     3.5,
+     4.6
+    ],
+    "type": "low",
+    "az": -92,
+    "dist": 2.6,
+    "height": 0.45,
+    "lens": 28,
+    "follow": 0.35,
+    "aim_dz": -0.1,
+    "shake_on": [
+     "impact"
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     3.5,
+     null,
+     {
+      "at": null
+     }
+    ],
+    [
+     "nina",
+     "back",
+     3.5,
+     4.0,
+     {
+      "by": 0.55,
+      "stumble": true
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     3.55,
+     4.4,
+     {}
+    ],
+    [
+     "nina",
+     "fall_back",
+     4.0,
+     4.6,
+     {
+      "impact": 0.6
+     }
+    ],
+    [
+     "nina",
+     "face",
+     3.55,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    4.6,
+    5.9
+   ],
+   "role": "turn",
+   "shows": "sitting in the snow, dazed; relief; he gets up",
+   "reveals": "sitting + getting up",
+   "shot": {
+    "t": [
+     4.6,
+     5.9
+    ],
+    "type": "medium",
+    "az": 30,
+    "dist": 2.3,
+    "height": 0.8,
+    "lens": 32,
+    "aim_dz": -0.15,
+    "follow": 0.4
+   },
+   "do": [
+    [
+     "nina",
+     "dazed",
+     4.6,
+     5.0,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     4.62,
+     null,
+     {
+      "face": "dazed"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     5.0,
+     null,
+     {
+      "face": "relief"
+     }
+    ],
+    [
+     "nina",
+     "rise",
+     5.05,
+     5.9,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     5.5,
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    5.9,
+    7.0
+   ],
+   "role": "payoff",
+   "shows": "back on his feet he waves the torch overhead and hops for joy, grinning",
+   "reveals": "waving, joy",
+   "shot": {
+    "t": [
+     5.9,
+     7.0
+    ],
+    "type": "medium",
+    "az": -25,
+    "dist": 2.0,
+    "height": 0.9,
+    "lens": 32,
+    "on": "nina.head",
+    "aim_dz": -0.25,
+    "move": "push",
+    "amount": 0.15
+   },
+   "do": [
+    [
+     "nina",
+     "wave",
+     5.92,
+     7.0,
+     {
+      "arms": "both",
+      "period": 12
+     }
+    ],
+    [
+     "nina",
+     "face",
+     5.92,
+     null,
+     {
+      "face": "joy"
+     }
+    ],
+    [
+     "nina",
+     "jump",
+     6.2,
+     6.75,
+     {
+      "height": 0.16
+     }
+    ]
+   ],
+   "sfx": [
+    {
+     "t": 5.95,
+     "s": "joy"
+    }
+   ]
+  }
+ ]
+}

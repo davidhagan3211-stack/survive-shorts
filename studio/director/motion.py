@@ -306,15 +306,15 @@ class Legs:
             u = clamp((f - f0) / max(1, f1 - f0))
             s = self._pack(st, mode="rise" if u < 1 else "stand")
             if sat:
-                kf = smoother(clamp(u / 0.45))
+                kf = smoother(clamp(u / 0.6))      # feet keep pulling in while the hips already lift
                 feet = {k: feet0[k].lerp(Vector((tgt[k].x, tgt[k].y, self.gz(tgt[k]) - 0.04)), kf) for k in feet0}
-                up_ = 0.08 * math.sin(math.pi * clamp(u / 0.45))
+                up_ = 0.08 * math.sin(math.pi * clamp(u / 0.6))
                 for k in feet:
                     feet[k].z += up_
                 s["lift"] = {k: 0.5 for k in feet} if up_ > 0.004 else {}
                 td0 = 1.0 if st.get("mode") == "fours" else 0.0
                 s["toe_down"] = td0 * (1 - smoother(clamp(u / 0.4))) if td0 else None
-                ku = ease_out(clamp((u - 0.3) / 0.7))
+                ku = ease_out(clamp((u - 0.2) / 0.8))
                 root = root0.lerp(newroot, smoother(clamp((u - 0.25) / 0.5)))
                 # pelvis offset is relative to root, keep the world pelvis continuous
                 pw0 = root0 + Matrix.Rotation(st["yaw"], 3, "Z") @ pel0
