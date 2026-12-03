@@ -34,6 +34,10 @@ this Chromebook only builds scenes, never renders). The user approved the **v1 v
 `look-v1-approved`, render `test-videos/studio_demo_v1.mp4`): Nina's rig and design (`studio/sk/nina.py`), her
 materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Punchy grade, bloom.
 
+- **Character styles** (`STYLES` in `sk/nina.py`, board `"cast": {"nina": {"style": "max"}}`): every character
+  shares the one v1 rig/skeleton, so all library motions fit; a style changes only volumes, face shapes, hair,
+  hat, clothes and colours. `nina` = approved v1 (default, unchanged), `max` = male version (user request
+  2026-12-03). Model sheets: `studio/turnaround.py` + `director/model_sheets.py`.
 - **Do not redesign** characters, materials, the general art style or the engine. No cosmetic passes unless a
   thing is unreadable on a phone. The experimental `exp/toon-hybrid` branch is archived: never merge it.
 - New characters, props and sets must match v1 (same material recipes in `sk/util.py`, same palette rules).
