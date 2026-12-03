@@ -61,7 +61,7 @@ fill = light("camfill", "AREA", 30, hexc("#b8ccff"), size=2.5)
 
 # ------------------------------------------------------------------ staging
 TH1 = math.radians(-14)                                      # shot 1: three-quarter toward camera, looking screen-left
-TH2 = math.atan2(-Wd.PLOW_DIR.x, Wd.PLOW_DIR.y)              # shots 2-3: facing the plow
+TH2 = math.atan2(Wd.PLOW_DIR.x, -Wd.PLOW_DIR.y)              # shots 2-3: facing the plow
 def fwd_of(th):
     return Vector((math.sin(th), -math.cos(th), 0))
 def right_of(th):
@@ -106,8 +106,8 @@ RW1 = Track([(1, (-0.33, -0.40, 1.02)), (30, (-0.31, -0.42, 1.00)), (37, (-0.31,
              (64, (-0.21, -0.33, 1.17), "l"), (66, (-0.22, -0.33, 1.19)), (71, (-0.46, -0.22, 1.10), "o"),
              (72, (-0.47, -0.21, 1.10))])
 PHI1 = Track([(1, 0.55), (30, 1.05), (32, 1.10), (36, 1.04)])
-LW1 = Track([(1, (0.06, -0.24, 0.98)), (57, (0.06, -0.24, 0.99)), (62, (0.10, -0.42, 1.66), "o"),
-             (64, (0.10, -0.42, 1.66))])
+LW1 = Track([(1, (0.06, -0.24, 0.98)), (57, (0.06, -0.24, 0.99)), (62, (0.20, -0.36, 1.80), "o"),
+             (64, (0.20, -0.36, 1.80))])
 LW1_after = Track([(66, (0.0, -0.42, 1.30)), (70, (0.12, -0.30, 1.60), "o"), (72, (0.12, -0.30, 1.61))])
 SP1 = Track([(1, (0.17, 0.07, 0.0)), (36, (0.17, 0.06, 0.0)), (45, (0.10, 0.02, -0.06), "b"), (58, (0.12, 0.0, -0.08)),
              (63, (0.10, 0.06, 0.12)), (64, (0.14, 0.0, -0.05), "l"), (66, (0.13, 0.0, -0.03)), (70, (-0.10, -0.06, 0.20), "o"),
@@ -316,17 +316,28 @@ for f in range(1, 151):
     torch_track.append((f, ph + Rh @ (HC + MOUTH_D * HR - REST["head"]), ex["th"]))
 
 # ------------------------------------------------------------------ props that react
-puff_m = principled("puff", (0.95, 0.97, 1.0), 0.6, emit=(0.9, 0.95, 1.0), emit_s=0.3)
-nd, lk = puff_m.node_tree.nodes, puff_m.node_tree.links
+# breath: a soft volume whose density follows the object's alpha (fades as it drifts)
+breath_m = bpy.data.materials.new("breath"); breath_m.use_nodes = True
+nd, lk = breath_m.node_tree.nodes, breath_m.node_tree.links
+nd.remove(nd["Principled BSDF"])
+vol = nd.new("ShaderNodeVolumePrincipled"); vol.inputs["Color"].default_value = (0.95, 0.97, 1.0, 1)
 oi = nd.new("ShaderNodeObjectInfo")
-mul = nd.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 0.55
-lk.new(oi.outputs["Alpha"], mul.inputs[0]); lk.new(mul.outputs[0], nd["Principled BSDF"].inputs["Alpha"])
-puff_m.blend_method = "BLEND" if hasattr(puff_m, "blend_method") else None
+tc = nd.new("ShaderNodeTexCoord"); nz = nd.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0
+lk.new(tc.outputs["Object"], nz.inputs["Vector"])
+gr = nd.new("ShaderNodeVectorMath"); gr.operation = "LENGTH"; lk.new(tc.outputs["Object"], gr.inputs[0])
+fall = nd.new("ShaderNodeMapRange"); fall.inputs["From Min"].default_value = 1.0; fall.inputs["From Max"].default_value = 0.2
+lk.new(gr.outputs["Value"], fall.inputs["Value"])
+m1 = nd.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; lk.new(fall.outputs[0], m1.inputs[0]); lk.new(nz.outputs["Fac"], m1.inputs[1])
+m2 = nd.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; lk.new(m1.outputs[0], m2.inputs[0]); lk.new(oi.outputs["Alpha"], m2.inputs[1])
+m3 = nd.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; m3.inputs[1].default_value = 30.0
+lk.new(m2.outputs[0], m3.inputs[0]); lk.new(m3.outputs[0], vol.inputs["Density"])
+lk.new(vol.outputs[0], nd["Material Output"].inputs["Volume"])
+puff_m = principled("puff", (0.95, 0.97, 1.0), 0.6, emit=(0.9, 0.95, 1.0), emit_s=0.3)
 rnd = random.Random(3)
-def puff(name, f0, at, vel, life, r0, r1):
+def puff(name, f0, at, vel, life, r0, r1, mat=None):
     v, fc = uv_sphere(1, 16, 10)
     v = [p * (1 + 0.25 * n1(p.x * 3 + p.y * 2, p.z * 4)) for p in v]
-    ob = mesh_obj(name, v, fc, puff_m, coll=C_SET)
+    ob = mesh_obj(name, v, fc, mat or puff_m, coll=C_SET)
     ob.cycles.use_motion_blur = True
     for f in range(max(1, f0 - 1), min(150, f0 + life) + 1):
         t = (f - f0) / life
@@ -342,7 +353,7 @@ def puff(name, f0, at, vel, life, r0, r1):
 # breath clouds (cold air) every ~1.1 s, blown by the wind
 for f0 in (8, 41, 78, 100, 112):
     _, mpos, th = torch_track[f0 - 1]
-    puff(f"breath{f0}", f0, mpos + fwd_of(th) * 0.06 + Vector((0, 0, -0.02)), Wd.WIND * 0.25 + fwd_of(th) * 0.4, 26, 0.025, 0.12)
+    puff(f"breath{f0}", f0, mpos + fwd_of(th) * 0.06 + Vector((0, 0, -0.02)), Wd.WIND * 0.25 + fwd_of(th) * 0.4, 26, 0.03, 0.09, breath_m)
 # snow knocked off the torch by the smack
 for i in range(22):
     d = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.2, 1.2))).normalized()

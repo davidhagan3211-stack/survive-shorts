@@ -77,6 +77,7 @@ jobs:
     needs: render
     runs-on: ubuntu-24.04
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
           pattern: frames-*
@@ -89,7 +90,10 @@ jobs:
           mkdir -p final
           cp parts/*.txt final/ 2>/dev/null || true
           if [ "$n" -ge 24 ]; then
-            ffmpeg -y -v error -framerate 30 -pattern_type glob -i 'parts/f_*.png' -c:v libx264 -crf 17 -pix_fmt yuv420p final/demo.mp4
+            pip install -q numpy
+            python3 studio/sfx.py sfx.wav
+            ffmpeg -y -v error -framerate 30 -pattern_type glob -i 'parts/f_*.png' -i sfx.wav -c:v libx264 -crf 16 -preset slow \
+              -pix_fmt yuv420p -c:a aac -b:a 192k -shortest final/demo.mp4
             ffmpeg -y -v error -i final/demo.mp4 -vf "fps=2,scale=270:-1,tile=5x2" -frames:v 1 final/sheet.png
           else
             cp parts/*.png final/
