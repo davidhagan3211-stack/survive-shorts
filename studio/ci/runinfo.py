@@ -49,7 +49,7 @@ def metrics(out, parts_dir=None, refilled=0, prod=None):
     if R and done:
         a = min(t(j["started_at"]) for j in R)
         wall = (max(done) - a).total_seconds() / 60
-    rend = [j for j in J if j["name"].startswith("render")]
+    rend = [j for j in J if j["name"].startswith("render") and j.get("conclusion") != "skipped"]
     failed = [j["name"] for j in rend if j.get("conclusion") not in ("success", "skipped", None)]
     per = []
     if parts_dir:
@@ -72,6 +72,9 @@ def metrics(out, parts_dir=None, refilled=0, prod=None):
         m["qc"] = dict(overall=q["overall"], verdicts=q["verdicts"], categories=q["categories"])
     if prod and Path(prod, "production.json").exists():
         m.update({k: v for k, v in json.loads(Path(prod, "production.json").read_text()).items() if k not in m})
+    for k, e in (("label", "LABEL"), ("board", "BOARD")):    # failed before the plan was written: use the inputs
+        if not m.get(k) and os.environ.get(e):
+            m[k] = os.environ[e]
     json.dump(m, open(out, "w"), indent=1)
     print(json.dumps({k: m[k] for k in ("parts", "failed_parts", "render_wall_min", "runner_minutes", "refilled_frames")}))
 

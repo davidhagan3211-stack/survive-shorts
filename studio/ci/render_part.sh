@@ -7,14 +7,15 @@
 # Writes OUTDIR/_part_<PART>.json (frames, attempts, seconds, missing) for the metrics. Exit 1 if frames still missing.
 set -u
 SPEC=$1; PART=$2; PARTS=$3; OUT=$4; ARGS=$5; SIM_RETRY=${SIM_RETRY:-}; SIM_LOST=${SIM_LOST:-}
-BL=~/blender/blender
+BL=${BLENDER_BIN:-$HOME/blender/blender}
+XV="xvfb-run -a -s"; command -v xvfb-run >/dev/null || XV=""   # local smoke tests run without Xvfb
 mkdir -p "$OUT"
 MINE=$(python3 studio/ci/frames.py part "$SPEC" "$PART" "$PARTS")
 if [ -z "$MINE" ]; then echo "part $PART: nothing to render"; echo '{"frames":0}' > "$OUT/_part_$PART.json"; exit 0; fi
 T0=$(date +%s)
 run() {   # $1 = frame spec, $2 = minutes allowed
   set -o pipefail
-  timeout "${2}m" xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" "$BL" -b --factory-startup --python-exit-code 1 \
+  timeout "${2}m" ${XV:+$XV "-screen 0 1920x1080x24 +extension GLX"} "$BL" -b --factory-startup --python-exit-code 1 \
     -P studio/render_board.py -- --frames "$1" --part 0 --parts 1 --out "$OUT" $ARGS 2>&1 \
     | grep -E "FRAME|ALL DONE|Error|Traceback|File \"|line [0-9]|VALIDATION|Killed" | tail -40
   return ${PIPESTATUS[0]}

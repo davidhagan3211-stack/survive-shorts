@@ -108,7 +108,7 @@ jobs:
                     open("plan.json", "w"), indent=1)
           PY
           {
-            echo "todo=$TODO"; echo "all=$ALL"; echo "nparts=$K"; echo "args=$Q $ARGS"; echo "stage=$STAGE"; echo "ref=$SHA"
+            echo "todo=$TODO"; echo "all=$ALL"; echo "nparts=$K"; echo "args=--board $BOARD $Q $ARGS"; echo "stage=$STAGE"; echo "ref=$SHA"
             echo "parts=$(python3 -c "import json;print(json.dumps(list(range($K))))")"
             echo "sim_retry=$SR"; echo "sim_lost=$SL"
           } >> "$GITHUB_OUTPUT"
@@ -265,7 +265,7 @@ jobs:
       - name: Assemble MP4 (sound, captions, storyboard)
         run: |
           python3 studio/director/assemble.py frames prod
-          rm -f prod/sfx.wav prod/captions.ass
+          rm -rf prod/sfx.wav prod/captions.ass prod/animatic.mp4.frames
           python3 - <<'PY'
           import json
           p = json.load(open("plan.json"))
