@@ -1,0 +1,378 @@
+{
+ "name": "flashlight_v2",
+ "title": "THE FLASHLIGHT (5-s movement + storytelling demo)",
+ "duration": 5.0,
+ "set": "blizzard",
+ "storm": 1.0,
+ "cast": {
+  "nina": {
+   "at": [
+    -0.77,
+    1.17
+   ],
+   "face": 33.4,
+   "torch": true
+  }
+ },
+ "plow": [
+  [
+   0,
+   26,
+   0
+  ],
+  [
+   3.7,
+   25,
+   0
+  ],
+  [
+   4.05,
+   24,
+   1
+  ],
+  [
+   5.0,
+   21,
+   1
+  ]
+ ],
+ "beats": [
+  {
+   "t": [
+    0.0,
+    1.25
+   ],
+   "role": "hook",
+   "shows": "Nina trudges knee-deep into the storm, torch beam sweeping ahead; it flickers and dies mid-stride",
+   "reveals": "who, where (blizzard, night), the key object (torch) and the problem (it dies)",
+   "shot": {
+    "t": [
+     0.0,
+     1.25
+    ],
+    "type": "track",
+    "az": -62,
+    "dist": 2.5,
+    "height": 0.95,
+    "lens": 30,
+    "aim_dz": 0.05
+   },
+   "do": [
+    [
+     "nina",
+     "trudge",
+     0.0,
+     1.2,
+     {
+      "to": [
+       0.0,
+       0.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "aim",
+     0.0,
+     0.95,
+     {
+      "phi": 5,
+      "sweep": 22,
+      "rate": 0.7,
+      "tilt": -0.18
+     }
+    ],
+    [
+     "nina",
+     "face",
+     0.0,
+     null,
+     {
+      "face": "strain"
+     }
+    ],
+    [
+     "nina",
+     "torch",
+     0.93,
+     null,
+     {
+      "state": "die"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     1.0,
+     null,
+     {
+      "face": "surprised"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     1.0,
+     null,
+     {
+      "at": "nina.torch"
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    1.25,
+    2.6
+   ],
+   "role": "problem",
+   "shows": "close-up: she shakes the dead torch, peers into the lens, winds up and smacks it - it blazes into her eyes",
+   "reveals": "her frustration and the comic cause of the next disaster",
+   "shot": {
+    "t": [
+     1.25,
+     2.6
+    ],
+    "type": "close",
+    "az": 30,
+    "dist": 1.3,
+    "lens": 38,
+    "on": "head_torch_mid",
+    "aim_dz": 0.02,
+    "move": "push",
+    "amount": 0.12
+   },
+   "do": [
+    [
+     "nina",
+     "shake",
+     1.25,
+     1.85,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     1.3,
+     null,
+     {
+      "face": "annoyed"
+     }
+    ],
+    [
+     "nina",
+     "peer",
+     1.85,
+     2.15,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     1.88,
+     null,
+     {
+      "face": "curious"
+     }
+    ],
+    [
+     "nina",
+     "smack",
+     2.12,
+     2.5,
+     {
+      "hit": 0.55,
+      "fixes": true
+     }
+    ],
+    [
+     "nina",
+     "face",
+     2.32,
+     null,
+     {
+      "face": "wince",
+      "blend": 2
+     }
+    ],
+    [
+     "nina",
+     "look",
+     2.32,
+     null,
+     {
+      "at": null
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    2.6,
+    3.75
+   ],
+   "role": "reaction",
+   "shows": "wide low: blinded, she staggers backwards, arms windmilling, and lands on her backside in the drift - snow explodes",
+   "reveals": "physical consequence: the flash knocked her off her feet",
+   "shot": {
+    "t": [
+     2.6,
+     3.75
+    ],
+    "type": "low",
+    "az": -92,
+    "dist": 2.5,
+    "height": 0.45,
+    "lens": 28,
+    "follow": 0.35,
+    "aim_dz": -0.1,
+    "shake_on": [
+     "impact"
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "recoil",
+     2.45,
+     2.75,
+     {}
+    ],
+    [
+     "nina",
+     "back",
+     2.62,
+     3.25,
+     {
+      "to": [
+       -0.25,
+       0.38
+      ],
+      "stumble": true
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     2.75,
+     3.6,
+     {}
+    ],
+    [
+     "nina",
+     "fall_back",
+     3.25,
+     3.85,
+     {
+      "impact": 0.6
+     }
+    ],
+    [
+     "nina",
+     "face",
+     2.8,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ]
+  },
+  {
+   "t": [
+    3.75,
+    5.0
+   ],
+   "role": "twist",
+   "shows": "she sits dazed - two huge lights blaze on behind her and throw her shadow across the snow; she whips round, then thrusts the torch up and waves it",
+   "reveals": "rescue: a snowplow's lights (the payoff of all the flashing)",
+   "shot": {
+    "t": [
+     3.75,
+     5.0
+    ],
+    "type": "low",
+    "az": 6,
+    "dist": 2.7,
+    "height": 0.42,
+    "lens": 35,
+    "on": "nina.head",
+    "aim_dz": 0.05,
+    "move": "push",
+    "amount": 0.18,
+    "follow": 0.2,
+    "rack": "plow_lights",
+    "rack_at": 0.35
+   },
+   "sfx": [
+    {
+     "t": 3.78,
+     "s": "sting"
+    }
+   ],
+   "do": [
+    [
+     "nina",
+     "dazed",
+     3.85,
+     4.15,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     3.86,
+     null,
+     {
+      "face": "dazed"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     4.08,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     4.12,
+     null,
+     {
+      "at": "plow_lights",
+      "side": "L"
+     }
+    ],
+    [
+     "nina",
+     "hold_up",
+     4.45,
+     4.62,
+     {}
+    ],
+    [
+     "nina",
+     "wave",
+     4.6,
+     5.0,
+     {
+      "arms": "both",
+      "period": 11
+     }
+    ],
+    [
+     "nina",
+     "face",
+     4.5,
+     null,
+     {
+      "face": "joy"
+     }
+    ]
+   ]
+  }
+ ]
+}

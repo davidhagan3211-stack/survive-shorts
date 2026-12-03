@@ -658,6 +658,8 @@ class Nina:
             ankle = Vector(ft["pos"]) + Vector((0, 0, 0.10))
             fyaw = Matrix.Rotation(ft.get("yaw", P["yaw"]), 3, "Z")
             pole = fyaw @ Vector((0.15 * x, -1, 0))
+            if "knee" in ft:                      # optional world knee direction (sitting, kneeling)
+                pole = Vector(ft["knee"])
             a = (TAIL[f"thigh.{s}"] - REST[f"thigh.{s}"]).length
             b = (TAIL[f"shin.{s}"] - REST[f"shin.{s}"]).length
             knee, ankle = two_bone_ik(a, b, hip, ankle, hip + pole)

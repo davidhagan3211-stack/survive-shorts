@@ -26,3 +26,30 @@ object central to the plot, weather matches the story (storm = dark stormy sky, 
 in frame, time badges count one clear direction. Reference plan: `free/stories/sandstorm_omar` ("long", 45-60 s).
 Engine changes: never change a plan's meaning silently; old published stories (sandstorm_string, ice_floe_phone)
 don't pass the new rules and don't need to.
+
+## Studio (3D) engine: the approved look is LOCKED (user decision, 2026-12-03)
+
+`studio/` = Blender 4.5 + Cycles, rendered on GitHub Actions (`.github/workflows/studio.yml`, up to 20 runners;
+this Chromebook only builds scenes, never renders). The user approved the **v1 visual style** (git tag
+`look-v1-approved`, render `test-videos/studio_demo_v1.mp4`): Nina's rig and design (`studio/sk/nina.py`), her
+materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Punchy grade, bloom.
+
+- **Do not redesign** characters, materials, the general art style or the engine. No cosmetic passes unless a
+  thing is unreadable on a phone. The experimental `exp/toon-hybrid` branch is archived: never merge it.
+- New characters, props and sets must match v1 (same material recipes in `sk/util.py`, same palette rules).
+- Engine files (`sk/nina.py`, `sk/world.py`, `sk/util.py`, `sk/pose.py`) change only by **additions** (new
+  parameters with defaults that keep v1 identical). `studio/demo.py` stays as the v1 reference.
+- **All effort goes into animation, storytelling, cinematography, pacing and retention.** The rules:
+  1. Characters act physically: they touch, carry, drop, plant, hit, fall on, push off things. No static
+     standing while something is described, no aimless idle loops, no repeated pose, no broken limb angles.
+  2. Every narration sentence has a visible action that tells it; the video works with the sound off.
+     Cause -> effect -> reaction; discoveries, suspense, comic timing.
+  3. Every cut or camera move reveals new information or punches an action (wide, close, insert, OTS, POV,
+     tracking, low hero, reveal, rack focus). Never the same composition twice in a row.
+  4. Retention: an action in the first second, something new at least every ~2 s, escalation, a surprise,
+     expressive reactions, a satisfying payoff.
+- Production goes through the **director** (`studio/director/`, guide: `studio/BOARD_GUIDE.md`): idea/script ->
+  storyboard `studio/boards/<name>.json` -> `check_board.py` -> cloud render -> captions + sound -> 1080x1920 MP4,
+  30 fps. New stories are new boards, never new engine code; a missing action/prop/set is added to the library.
+- 5-s approval demo first; the full 33-s blizzard story (`free/stories/a_blizzard_with`, its existing voice take)
+  only after the user approves the demo's movement and storytelling.

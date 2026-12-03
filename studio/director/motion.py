@@ -1,0 +1,971 @@
+"""The action library: turns a character's storyboard actions into a pose (P) + face (F) for every frame.
+
+Layers, evaluated frame by frame in order (stateful, so springs, lags and blinks carry across frames):
+  legs  - one locomotion/stance action at a time (walk, trudge, run, back, turn, crouch, fall_back, sit, get_up,
+          jump, stand). Feet are planted on the real terrain; the pelvis drops automatically so legs never
+          hyper-extend. Produces footstep / impact events for sound + snow fx.
+  body  - upper-body actions (arms, spine, head) blended by weight; each holds its end pose until the next one
+          on the same channels takes over, so there is never a snap back to a default.
+  look  - head + eyes turn toward a target with a natural lag (eyes lead, head follows, a blink on big turns).
+  face  - expression presets with transitions + automatic blinks.
+Character space: the character faces -Y, +X is her LEFT, Z up. Hands are in chest rest space (see sk/pose.py).
+"""
+import math
+from mathutils import Vector, Matrix
+from sk.util import smooth, smoother, ease_out, ease_in, back_out, clamp, lerp, n1, fbm
+from sk.pose import base_pose, base_face
+from sk.nina import REST, GRIP_TOP_REST, LENS_REST, HC, HR, MOUTH_D
+
+FPS = 30
+LEG = 0.70                 # thigh + shin
+HIP_Z = 0.80               # pelvis rest height above the root
+ANKLE_Z = 0.10
+
+
+def fwd_of(th):
+    return Vector((math.sin(th), -math.cos(th), 0))
+
+
+def right_of(th):
+    return Vector((-math.cos(th), -math.sin(th), 0))
+
+
+def yaw_to(d):
+    return math.atan2(d.x, -d.y)
+
+
+def wrap(a):
+    return (a + math.pi) % (2 * math.pi) - math.pi
+
+
+def V(x):
+    return Vector(x) if not isinstance(x, Vector) else x.copy()
+
+
+# ====================================================================================== legs
+STYLES = {   # stride (m), lift (m), sink into snow (m), lean fwd (rad), bob (m), swing share of a step
+    "walk":   dict(stride=0.55, lift=0.10, sink=0.03, lean=0.05, bob=0.025, swing=0.85, arms=0.10),
+    "trudge": dict(stride=0.42, lift=0.24, sink=0.08, lean=0.22, bob=0.035, swing=0.80, arms=0.07),
+    "run":    dict(stride=0.95, lift=0.22, sink=0.04, lean=0.25, bob=0.05, swing=0.95, arms=0.18),
+    "sneak":  dict(stride=0.38, lift=0.12, sink=0.04, lean=0.18, bob=0.015, swing=0.80, arms=0.03),
+    "back":   dict(stride=0.36, lift=0.14, sink=0.05, lean=-0.18, bob=0.04, swing=0.80, arms=0.0),
+}
+
+
+class Legs:
+    """Precomputes root / feet / pelvis for every frame from the character's leg actions."""
+
+    def __init__(self, start, yaw, acts, nframes, ground, events, name):
+        self.ground, self.events, self.name = ground, events, name
+        self.N = nframes
+        self.frames = {}
+        root = Vector((start[0], start[1], 0))
+        R = right_of(yaw)
+        feet = {"R": root + R * 0.11, "L": root - R * 0.11}
+        st = dict(root=root, yaw=yaw, feet=feet, fyaw={"R": yaw - 0.15, "L": yaw + 0.15}, mode="stand",
+                  pel=Vector((0, 0, 0)), prot=(0.0, 0.0, 0.0), lean=0.0, twist=0.0, swing=0.0, knee={}, lift={})
+        acts = sorted(acts, key=lambda a: a["f0"])
+        self.plants = []         # (frame, pos, yaw, side, depth) footprints
+        f = 1
+        for a in acts:
+            while f < a["f0"]:
+                self.frames[f] = self._stand(st, f)
+                f += 1
+            fn = getattr(self, "_" + a["act"])
+            out = fn(st, a)
+            for k, v in out.items():
+                if k <= self.N:
+                    self.frames[k] = v
+            f = max(f, a["f1"] + 1)
+            st = dict(self.frames[min(a["f1"], self.N)]) if a["f1"] <= self.N else st
+            st["feet"] = {k: v.copy() for k, v in st["feet"].items()}
+        while f <= self.N:
+            self.frames[f] = self._stand(st, f)
+            f += 1
+
+    # -- helpers
+    def gz(self, p):
+        return self.ground(p.x, p.y)
+
+    def _pack(self, st, **kw):
+        s = dict(st)
+        s.update(kw)
+        s["feet"] = {k: v.copy() for k, v in s["feet"].items()}
+        s["fyaw"] = dict(s["fyaw"])
+        s["knee"] = dict(s.get("knee", {}))
+        s["lift"] = dict(s.get("lift", {}))
+        return s
+
+    def _reach_limit(self, root, yaw, pel, feet, prot=(0, 0, 0)):
+        """Highest pelvis_off.z that keeps both legs within reach (no hyper-extension)."""
+        Ry = Matrix.Rotation(yaw, 3, "Z")
+        lim = 0.0
+        for s, x in (("R", -1), ("L", 1)):
+            hip_xy = root + Ry @ Vector((0.095 * x + pel.x, pel.y, 0))
+            ank = feet[s] + Vector((0, 0, ANKLE_Z))
+            hz = (hip_xy - ank)
+            hz.z = 0
+            reach = (LEG * 0.975) ** 2 - hz.length_squared
+            top = ank.z + math.sqrt(max(0.01, reach))        # max hip z
+            lim = min(lim, top - (root.z + HIP_Z))
+        return lim
+
+    def _stand(self, st, f):
+        s = self._pack(st)
+        if st.get("mode") in ("sit", "crouch", "kneel"):
+            return s
+        s["mode"] = "stand"
+        s["swing"] = 0.0
+        s["lift"] = {}
+        # weight shift + settle
+        sh = 0.012 * math.sin(f / 17.0)
+        pel = Vector((sh, 0.0, -0.035 + 0.006 * math.sin(f / 11.0)))
+        pel.z = min(pel.z, self._reach_limit(s["root"], s["yaw"], pel, s["feet"]) - 0.005)
+        s["pel"] = pel
+        s["prot"] = (0.02, 0.02 * math.sin(f / 17.0), 0.0)
+        s["lean"] = st.get("lean", 0.0) * 0.0 + 0.03
+        s["twist"] = 0.0
+        return s
+
+    # -- locomotion: walk / trudge / run / sneak / back (stagger backwards)
+    def _walk(self, st, a, style=None):
+        p = a["p"]
+        sty = dict(STYLES[style or a["act"]])
+        sty.update({k: p[k] for k in sty if k in p})
+        f0, f1 = a["f0"], a["f1"]
+        dur = max(2, f1 - f0)
+        S = st["root"].copy()
+        T = Vector((*p["to"], 0)) if "to" in p else S + fwd_of(st["yaw"]) * p.get("by", 1.0) * (-1 if a["act"] == "back" else 1)
+        T.z = 0
+        S.z = 0
+        dvec = T - S
+        dist = dvec.length
+        d = dvec.normalized() if dist > 1e-4 else fwd_of(st["yaw"])
+        backwards = a["act"] == "back"
+        y0 = st["yaw"]
+        if "face" in p:
+            y1 = math.radians(p["face"]) if not isinstance(p["face"], str) else y0
+        elif backwards:
+            y1 = yaw_to(-d)
+        else:
+            y1 = yaw_to(d) if dist > 1e-4 else y0
+        y1 = y0 + wrap(y1 - y0)
+        n = max(1, round(dist / sty["stride"])) if dist > 1e-4 else 1
+        R1 = right_of(y1)
+        # which foot moves first: the one further behind along d
+        along = {k: (v - S).dot(d) for k, v in st["feet"].items()}
+        first = "R" if along["R"] <= along["L"] else "L"
+        order = [first if i % 2 == 0 else ("L" if first == "R" else "R") for i in range(n + 1)]
+        moves = []
+        for i, side in enumerate(order):
+            s_al = dist * min(1.0, (i + 1) / n)
+            lat = -0.11 if side == "R" else 0.11      # R foot on her right (-X in char space -> right_of)
+            tgt = S + d * s_al + R1 * (-lat)
+            if a["act"] == "back" and p.get("stumble") and i == len(order) - 1:
+                tgt += d * 0.12                        # the last step goes too far: off balance
+            moves.append((side, tgt))
+        # timing: irregular for stagger/stumble
+        weights = [1.0] * len(moves)
+        if p.get("stumble"):
+            weights = [0.8 + 0.5 * ((i * 37) % 7) / 7 for i in range(len(moves))]
+        tot = sum(weights)
+        bounds, acc = [], 0.0
+        for w in weights:
+            bounds.append((f0 + dur * acc / tot, f0 + dur * (acc + w) / tot))
+            acc += w
+        out = {}
+        feet0 = {k: v.copy() for k, v in st["feet"].items()}
+        cur = {k: v.copy() for k, v in feet0.items()}
+        start_of = {}
+        fy0 = dict(st["fyaw"])
+        for f in range(f0, f1 + 1):
+            feet = {}
+            lift = {}
+            fyaw = {}
+            swing_side, u_sw = None, 0.0
+            for i, (side, tgt) in enumerate(moves):
+                a0, a1 = bounds[i]
+                sw_end = a0 + (a1 - a0) * sty["swing"]
+                if a0 <= f < sw_end or (f == f1 and i == len(moves) - 1 and f < a1 + 1 and False):
+                    if (i, side) not in start_of:
+                        start_of[(i, side)] = cur[side].copy()
+                    u = clamp((f - a0) / max(1e-3, sw_end - a0))
+                    swing_side, u_sw = side, u
+                elif f >= sw_end and i not in [m for m in start_of if isinstance(m, int)]:
+                    pass
+            # place each foot: planted at its latest finished target, or swinging
+            for side in ("R", "L"):
+                pos = feet0[side]
+                yv = fy0[side]
+                for i, (sd, tgt) in enumerate(moves):
+                    if sd != side:
+                        continue
+                    a0, a1 = bounds[i]
+                    sw_end = a0 + (a1 - a0) * sty["swing"]
+                    toe = -0.15 if side == "R" else 0.15
+                    if f >= sw_end:
+                        pos, yv = tgt, y1 + toe
+                    elif f >= a0:
+                        u = clamp((f - a0) / max(1e-3, sw_end - a0))
+                        k = smoother(u)
+                        h = sty["lift"] * (math.sin(math.pi * min(1.0, u * 1.15)) ** 0.8 if u < 0.87 else math.sin(math.pi * u))
+                        q = pos.lerp(tgt, k)
+                        g = self.gz(q) - sty["sink"] * (1 - math.sin(math.pi * u))
+                        feet[side] = Vector((q.x, q.y, g + h))
+                        lift[side] = u
+                        fyaw[side] = lerp(yv, y1 + toe, k)
+                        break
+                if side not in feet:
+                    feet[side] = Vector((pos.x, pos.y, self.gz(pos) - sty["sink"]))
+                    fyaw[side] = yv
+            for i, (side, tgt) in enumerate(moves):     # events: plant (step) and lift-off (kick)
+                a0, a1 = bounds[i]
+                sw_end = a0 + (a1 - a0) * sty["swing"]
+                if int(round(sw_end)) == f:
+                    gp = Vector((tgt.x, tgt.y, self.gz(tgt)))
+                    self.events.append(dict(f=f, type="step", who=self.name, pos=tuple(gp), style=a["act"], side=side))
+                    self.plants.append((f, gp, y1, side, sty["sink"] + 0.03))
+                if int(round(a0)) == f and a["act"] in ("trudge", "run", "back"):
+                    p0 = feet0[side] if i < 2 else moves[i - 2][1]
+                    self.events.append(dict(f=f, type="kick", who=self.name, pos=tuple(Vector((p0.x, p0.y, self.gz(p0)))), style=a["act"]))
+            # root between the feet (weighted to the stance foot), smooth yaw turn
+            mid = (feet["R"] + feet["L"]) * 0.5
+            mid.z = 0
+            u_all = clamp((f - f0) / dur)
+            yaw = lerp(y0, y1, smoother(clamp(u_all / 0.45)))
+            root = Vector((mid.x, mid.y, 0))
+            root.z = (self.gz(feet["R"]) + self.gz(feet["L"])) * 0.5 - sty["sink"]
+            swing = 0.0
+            if swing_side:
+                swing = (1 if swing_side == "L" else -1) * math.sin(math.pi * (u_sw - 0.5))   # +: L leg forward
+            bob = sty["bob"] * (1 - math.sin(math.pi * u_sw)) if swing_side else sty["bob"]
+            stance = 0.0 if not swing_side else (1 if swing_side == "R" else -1)        # stance on L -> +X
+            pel = Vector((0.022 * stance * math.sin(math.pi * u_sw), 0.0, -0.03 - bob))
+            if backwards:
+                pel.y += 0.02
+            st2 = self._pack(st, root=root, yaw=yaw, feet=feet, fyaw=fyaw, lift=lift, mode=a["act"])
+            pel.z = min(pel.z, self._reach_limit(root, yaw, pel, feet) - 0.004)
+            twist = 0.10 * swing * (sty["stride"] / 0.5)
+            st2.update(pel=pel, prot=(sty["lean"] * 0.4, 0.04 * stance, -twist * 0.6), lean=sty["lean"], twist=twist,
+                       swing=swing * sty["arms"] / 0.1, knee={})
+            out[f] = st2
+        return out
+
+    _trudge = _walk
+    _run = _walk
+    _sneak = _walk
+    _back = _walk
+
+    def _turn(self, st, a):
+        p = dict(a["p"])
+        th = math.radians(p["face"]) if "face" in p else yaw_to(Vector((*p["toward"], 0)) - st["root"])
+        a2 = dict(a)
+        a2["p"] = dict(p, face=math.degrees(th), to=tuple(st["root"].xy), stride=0.3, lift=0.07, sink=STYLES["walk"]["sink"])
+        a2["act"] = "walk"
+        out = self._walk(st, a2)
+        return out
+
+    # -- stances
+    def _crouch(self, st, a):
+        """Squat down (to reach the ground / hide). p: depth (m, default 0.38)."""
+        p = a["p"]
+        depth = p.get("depth", 0.38)
+        out = {}
+        f0, f1 = a["f0"], a["f1"]
+        down = p.get("down", 8)
+        for f in range(f0, f1 + 1):
+            k = smoother(clamp((f - f0) / down))
+            pel = Vector((0, 0.10 * k, -0.035 - depth * k))
+            s = self._pack(st, mode="crouch", pel=pel, prot=(0.25 * k, 0, 0), lean=0.45 * k, twist=0.0, swing=0.0)
+            fw = fwd_of(st["yaw"])
+            s["knee"] = {"R": fw + Vector((0, 0, 0.15)) - right_of(st["yaw"]) * 0.25,
+                         "L": fw + Vector((0, 0, 0.15)) + right_of(st["yaw"]) * 0.25}
+            out[f] = s
+        return out
+
+    def _rise(self, st, a):
+        """Stand up from crouch/kneel/sit (sit: hands push off: give the body action push_up)."""
+        out = {}
+        f0, f1 = a["f0"], a["f1"]
+        pel0, pr0, lean0 = st["pel"].copy(), st["prot"], st.get("lean", 0.0)
+        feet0 = {k: v.copy() for k, v in st["feet"].items()}
+        root0 = st["root"].copy()
+        fw = fwd_of(st["yaw"])
+        sat = st.get("mode") == "sit"
+        R = right_of(st["yaw"])
+        # from sitting: feet pull in under the body first, root moves to where the pelvis is
+        newroot = root0 + Matrix.Rotation(st["yaw"], 3, "Z") @ Vector((0, pel0.y, 0)) if sat else root0
+        newroot.z = self.gz(newroot) - 0.04
+        tgt = {"R": newroot + R * 0.12 - fw * 0.05, "L": newroot - R * 0.12 + fw * 0.08}
+        for f in range(f0, f1 + 1):
+            u = clamp((f - f0) / max(1, f1 - f0))
+            s = self._pack(st, mode="stand")
+            if sat:
+                kf = smoother(clamp(u / 0.45))
+                feet = {k: feet0[k].lerp(Vector((tgt[k].x, tgt[k].y, self.gz(tgt[k]) - 0.04)), kf) for k in feet0}
+                for k in feet:
+                    feet[k].z += 0.08 * math.sin(math.pi * clamp(u / 0.45))
+                ku = ease_out(clamp((u - 0.3) / 0.7))
+                root = root0.lerp(newroot, smoother(clamp((u - 0.25) / 0.5)))
+                # pelvis offset is relative to root, keep the world pelvis continuous
+                pw0 = root0 + Matrix.Rotation(st["yaw"], 3, "Z") @ pel0
+                pel_w = pw0.lerp(root + Vector((0, 0, -0.035)), ku)
+                pel = Matrix.Rotation(-st["yaw"], 3, "Z") @ (pel_w - root)
+                pel.x = 0
+                s.update(root=root, feet=feet, pel=pel, prot=(lerp(pr0[0], 0.25, math.sin(math.pi * u)) * (1 - u) + 0.02 * u, 0, 0),
+                         lean=lerp(lean0, 0.5, math.sin(math.pi * u)) * (1 - u * 0.9))
+                s["knee"] = {"R": fw + Vector((0, 0, 0.6 * (1 - u))) - R * 0.2, "L": fw + Vector((0, 0, 0.6 * (1 - u))) + R * 0.2}
+            else:
+                k = smoother(u)
+                pel = pel0.lerp(Vector((0, 0, -0.035)), k)
+                s.update(pel=pel, prot=tuple(lerp(x, 0.02, k) for x in pr0), lean=lerp(lean0, 0.03, k))
+                s["knee"] = dict(st.get("knee", {})) if u < 0.9 else {}
+            out[f] = s
+        return out
+
+    def _fall_back(self, st, a):
+        """Lose balance and land on the backside in the snow. Impact at ~55% (event 'impact'); one leg kicks up."""
+        p = a["p"]
+        f0, f1 = a["f0"], a["f1"]
+        fi = f0 + round((f1 - f0) * p.get("impact", 0.55))
+        th = st["yaw"]
+        fw, R = fwd_of(th), right_of(th)
+        root = st["root"].copy()
+        back = p.get("back", 0.32)
+        seat_z = 0.14
+        g = self.gz(root - fw * back)
+        pel_end = Vector((0, back, (g + seat_z - 0.04) - (root.z + HIP_Z)))
+        feet0 = {k: v.copy() for k, v in st["feet"].items()}
+        ftgt = {"R": root + fw * 0.30 + R * 0.17, "L": root + fw * 0.24 - R * 0.15}
+        out = {}
+        pel0 = st["pel"].copy()
+        self.events.append(dict(f=f0, type="whoosh", who=self.name, pos=tuple(root)))
+        self.events.append(dict(f=fi, type="impact", who=self.name, pos=tuple(root - fw * back), strength=p.get("strength", 1.0)))
+        for f in range(f0, f1 + 1):
+            if f <= fi:
+                u = (f - f0) / max(1, fi - f0)
+                k = ease_in(u) * 0.85 + 0.15 * u              # gravity: slow start, fast landing
+                pel = pel0.lerp(pel_end, k)
+                prx = lerp(0.02, -0.45, smooth(u))
+                lean = lerp(0.03, -0.35, smooth(u))
+                kick = math.sin(math.pi * clamp(u * 1.1)) * 0.0
+            else:
+                u = (f - fi) / max(1, f1 - fi)
+                bounce = 0.035 * math.exp(-u * 4) * abs(math.sin(u * 9))
+                pel = pel_end + Vector((0, 0, bounce))
+                prx = lerp(-0.45, -0.12, ease_out(u))
+                lean = lerp(-0.35, 0.18, ease_out(u))          # slumps forward, dazed
+            uk = clamp((f - f0) / max(1, f1 - f0))
+            feet = {}
+            for s in ("R", "L"):
+                ku = smoother(clamp((f - f0) / max(1, (fi - f0) * 1.1)))
+                q = feet0[s].lerp(ftgt[s], ku)
+                q.z = self.gz(q) - 0.04
+                if s == "R":            # the comedy kick: right boot flies up and drops back down
+                    q.z += 0.42 * math.sin(math.pi * clamp((f - f0) / max(1, (fi - f0) * 1.5)))
+                feet[s] = q
+            st2 = self._pack(st, mode="sit", feet=feet, pel=pel, prot=(prx, 0.0, 0.0), lean=lean, twist=0.0, swing=0.0)
+            st2["knee"] = {"R": fw + Vector((0, 0, 1.1)) - R * 0.25, "L": fw + Vector((0, 0, 1.1)) + R * 0.25}
+            st2["fyaw"] = {"R": th - 0.3, "L": th + 0.3}
+            out[f] = st2
+        return out
+
+    def _sit(self, st, a):
+        """Sit down on the ground (controlled)."""
+        a2 = dict(a)
+        a2["p"] = dict(a["p"], impact=0.8, strength=0.3, back=0.25)
+        return self._fall_back(st, a2)
+
+    def _jump(self, st, a):
+        """Jump on the spot (joy / startle). p: height (m)."""
+        p = a["p"]
+        f0, f1 = a["f0"], a["f1"]
+        hgt = p.get("height", 0.25)
+        n = p.get("times", 1)
+        out = {}
+        feet0 = {k: v.copy() for k, v in st["feet"].items()}
+        for f in range(f0, f1 + 1):
+            u = clamp((f - f0) / max(1, f1 - f0)) * n
+            i, v = int(min(u, n - 1e-6)), u - int(min(u, n - 1e-6))
+            # crouch 0-0.25, air 0.25-0.8, land 0.8-1
+            if v < 0.25:
+                z, crouch = 0.0, smooth(v / 0.25)
+            elif v < 0.8:
+                w = (v - 0.25) / 0.55
+                z, crouch = hgt * 4 * w * (1 - w), (1 - smooth(w / 0.3)) * 0.4
+            else:
+                z, crouch = 0.0, math.sin(math.pi * (v - 0.8) / 0.2)
+            if v >= 0.8 and int(round((f - f0) * 1.0)) == int(round((i + 0.8) / n * (f1 - f0))):
+                self.events.append(dict(f=f, type="step", who=self.name, pos=tuple(st["root"]), style="land"))
+            feet = {k: q + Vector((0, 0, z)) for k, q in feet0.items()}
+            pel = Vector((0, 0.03 * crouch, -0.035 - 0.16 * crouch + z))
+            s = self._pack(st, mode="stand", feet=feet, pel=pel, prot=(0.1 * crouch, 0, 0), lean=0.2 * crouch - 0.05 * (z > 0))
+            out[f] = s
+        return out
+
+    def _stand_still(self, st, a):
+        return {f: self._stand(st, f) for f in range(a["f0"], a["f1"] + 1)}
+
+    _stand_act = _stand_still
+
+
+LEG_ACTS = {"walk", "trudge", "run", "sneak", "back", "turn", "crouch", "rise", "fall_back", "sit", "jump"}
+
+
+# ====================================================================================== body actions
+def beam_dir(phi, tilt):
+    """Chest-space direction: phi turns toward her right (+), tilt up (+)."""
+    return Vector((-math.sin(phi), -math.cos(phi), tilt)).normalized()
+
+
+# default arms: R holds the torch out in front (beam ahead, slightly down); L free
+def default_arms(ctx):
+    sw = ctx["swing"]
+    holding = ctx["holding"]
+    if holding:
+        R = {"wrist": V((-0.30, -0.30 - 0.05 * sw, 0.90)), "fwd": beam_dir(0.15, -0.22), "pole": V((-0.7, 0.4, -0.5))}
+    else:
+        R = {"wrist": V((-0.27, -0.03 - 0.12 * sw, 0.72 + 0.02 * abs(sw))), "fwd": V((0, -1, 0)), "pole": V((-0.5, 0.7, -0.2))}
+    L = {"wrist": V((0.27, -0.03 + 0.12 * sw, 0.72 + 0.02 * abs(sw))), "fwd": V((0, -1, 0)), "pole": V((0.5, 0.7, -0.2))}
+    return {"hand.R": R, "hand.L": L}
+
+
+def _u(f, a):
+    return clamp((f - a["f0"]) / max(1, a["f1"] - a["f0"]))
+
+
+def act_aim(f, a, ctx):
+    """Point the held torch: p: phi (deg, + = her right), tilt, sweep (deg amplitude), rate (Hz)."""
+    p = a["p"]
+    t = (f - a["f0"]) / FPS
+    phi = math.radians(p.get("phi", 0) + p.get("sweep", 0) * math.sin(2 * math.pi * p.get("rate", 0.6) * t))
+    tilt = p.get("tilt", -0.15)
+    reach = p.get("reach", 0.42)
+    w = V((-0.24 - 0.12 * math.sin(phi), -reach * math.cos(phi) * 0.9, 1.00 + 0.25 * tilt))
+    return {"hand.R": {"wrist": w, "fwd": beam_dir(phi, tilt), "pole": V((-0.7, 0.4, -0.5))},
+            "spine": (0.0, 0.0, -0.25 * phi), "_hold": True}
+
+
+def act_hug(f, a, ctx):
+    """Free (left) arm hugs the body against the cold, shoulders up."""
+    return {"hand.L": {"wrist": V((0.06, -0.24, 0.98 + 0.006 * math.sin(f * 2.3))), "fwd": V((-1, -0.2, 0.2)), "pole": V((0.7, 0.3, -0.5))},
+            "shrug.L": 0.12, "shrug.R": 0.08}
+
+
+def act_brace(f, a, ctx):
+    """Forearm up in front of the face against the wind/glare (left arm)."""
+    return {"hand.L": {"wrist": V((-0.02, -0.38, 1.40)), "fwd": V((0, 1, 0)), "fingers": V((-1, 0, 0.3)), "pole": V((0.9, 0.1, -0.2))},
+            "head": (0.12, 0, 0.18), "spine": (0.1, 0, 0.1), "shrug.L": 0.12}
+
+
+def act_shake(f, a, ctx):
+    """Shake the held torch hard (it rattles). Right arm, ~3.5 shakes/s with dying amplitude at the end."""
+    u = _u(f, a)
+    t = f - a["f0"]
+    ph = 2 * math.pi * t / a["p"].get("period", 3.6)
+    amp = smooth(u / 0.15) * (1 - smooth((u - 0.8) / 0.2))
+    w = V((-0.22, -0.36, 1.18)) + V((0.05 * math.sin(ph), 0.0, 0.08 * math.cos(ph))) * amp
+    fw = (beam_dir(0.35, 0.1) + V((0.35 * math.sin(ph + 1.0), 0, 0.3 * math.cos(ph + 1.0))) * amp).normalized()
+    return {"hand.R": {"wrist": w, "fwd": fw, "pole": V((-0.7, 0.4, -0.5))},
+            "spine": (0.08, 0.0, -0.05 + 0.03 * math.sin(ph) * amp), "neck": (0.1, 0, -0.1), "head": (0.06, 0.0, -0.08),
+            "shrug.R": 0.1 * amp, "_ev": [("rattle", a["f0"] + 2)]}
+
+
+def act_peer(f, a, ctx):
+    """Bring the torch up and peer straight into the lens (lens toward her face)."""
+    w = V((-0.20, -0.33, 1.25)) + V((0, 0, 0.004 * math.sin(f * 1.7)))
+    return {"hand.R": {"wrist": w, "fwd": V((0.12, 1.0, 0.10)).normalized(), "pole": V((-0.7, 0.4, -0.5))},
+            "spine": (0.12, 0.0, -0.02), "neck": (0.09, 0.06, -0.04), "head": (0.10, 0.07, -0.03)}
+
+
+def act_smack(f, a, ctx):
+    """Left palm smacks the top of the held torch. Wind-up, hit at p.hit (0..1, default 0.6), recoil.
+    Event 'smack' at the contact frame (+ 'flare' if p.fixes)."""
+    u = _u(f, a)
+    hit = a["p"].get("hit", 0.6)
+    fh = a["f0"] + round((a["f1"] - a["f0"]) * hit)
+    # right arm keeps the torch near the face (as in peer), dips on impact
+    w = V((-0.21, -0.33, 1.21))
+    if f >= fh:
+        w += V((0, 0, -0.06 * math.exp(-(f - fh) / 1.3) * math.cos((f - fh) * 1.6)))
+    out = {"hand.R": {"wrist": w, "fwd": V((0.12, 1.0, 0.10)).normalized(), "pole": V((-0.7, 0.4, -0.5))},
+           "spine": (0.12, 0.0, 0.0), "neck": (0.09, 0.06, -0.05), "head": (0.09, 0.06, -0.05)}
+    if f < fh - 3:     # wind-up high and wide
+        k = smooth((f - a["f0"]) / max(1, fh - 3 - a["f0"]))
+        out["hand.L"] = {"wrist": V((0.06, -0.24, 0.98)).lerp(V((0.33, -0.16, 1.56)), k), "fwd": V((-1, 0, 0)),
+                         "fingers": V((0, -1, 0.3)), "pole": V((0.8, 0.2, -0.3))}
+        out["shrug.L"] = 0.2 * k
+    elif f <= fh + 1:  # strike: snaps onto the torch top (world target)
+        out["hand.L"] = {"world_fn": "torch_top", "pole": V((0.8, 0.2, -0.3))}
+    else:              # bounce off
+        k = ease_out((f - fh - 1) / 5)
+        out["hand.L"] = {"wrist": V((0.15, -0.36, 1.30)).lerp(V((0.12, -0.30, 1.0)), k), "fwd": V((-1, 0, 0)),
+                         "fingers": V((0, -1, 0.1)), "pole": V((0.8, 0.2, -0.3))}
+    ev = [("smack", fh)]
+    if a["p"].get("fixes"):
+        ev.append(("flare", fh))
+    out["_ev"] = ev
+    return out
+
+
+def act_recoil(f, a, ctx):
+    """Jerk the head and torso back from something (a flash, a scare); free hand flies up to shield the eyes."""
+    u = _u(f, a)
+    k = ease_out(clamp(u / 0.25))
+    j = math.exp(-(f - a["f0"]) / 3.0) * math.sin((f - a["f0"]) * 1.2) * 0.05
+    torch_away = a["p"].get("torch_away", True)
+    out = {"spine": (-0.12 * k, 0.04 * k, 0.08 * k), "neck": (-0.25 * k + j, -0.1 * k, 0.15 * k), "head": (-0.18 * k, -0.12 * k, 0.12 * k),
+           "hand.L": {"wrist": V((0.0, -0.42, 1.30)).lerp(V((0.12, -0.30, 1.60)), k), "fwd": V((0, 1, 0)), "fingers": V((-1, 0, -0.15)),
+                      "pole": V((0.8, 0.2, -0.3))}, "shrug.L": 0.15 * k, "shrug.R": 0.1 * k}
+    if torch_away:
+        out["hand.R"] = {"wrist": V((-0.46, -0.21, 1.10)), "fwd": V((-1.0, -0.15, 0.25)).normalized(), "pole": V((-0.7, 0.4, -0.5))}
+    return out
+
+
+def act_flail(f, a, ctx):
+    """Arms windmill for balance (stagger, slip, fall)."""
+    t = (f - a["f0"]) / FPS
+    s1, s2 = math.sin(2 * math.pi * 1.8 * t), math.sin(2 * math.pi * 1.8 * t + 2.2)
+    held = ctx["holding"]
+    out = {"hand.L": {"wrist": V((0.45 + 0.08 * s1, -0.10 + 0.18 * s2, 1.20 + 0.25 * s1)), "fwd": V((0, -1, 0.5)).normalized(),
+                      "fingers": V((0.6, 0, 1)).normalized(), "pole": V((0.6, 0.6, -0.3))},
+           "hand.R": {"wrist": V((-0.45 - 0.08 * s2, -0.12 + 0.18 * s1, 1.25 + 0.25 * s2)),
+                      "fwd": beam_dir(0.8 + 0.5 * s2, 0.3 + 0.5 * s1) if held else V((0, -1, 0.5)).normalized(), "pole": V((-0.6, 0.6, -0.3))},
+           "shrug.L": 0.2, "shrug.R": 0.2, "head": (-0.1 * s1, 0.08 * s2, 0.05 * s1)}
+    if not held:
+        out["hand.R"]["fingers"] = V((-0.6, 0, 1)).normalized()
+    return out
+
+
+def act_wave(f, a, ctx):
+    """Wave overhead to be seen. p.arms: 'R' | 'L' | 'both' (default both). The torch beam waves across the sky."""
+    p = a["p"]
+    arms = p.get("arms", "both")
+    t = f - a["f0"]
+    per = p.get("period", 15)
+    up = smooth(t / 6)
+    w = math.sin(2 * math.pi * t / per) * smooth(t / 4)
+    wl = math.sin(2 * math.pi * (t - 2.5) / per) * smooth(t / 4)
+    out = {"spine": (-0.05 * up, -0.06 * w, 0.05 * w), "shrug.R": 0.18 * up, "shrug.L": 0.18 * up, "head": (-0.08 * up, 0.07 * wl, 0)}
+    if arms in ("R", "both"):
+        rw = V((-0.31, -0.22, 0.86)).lerp(V((-0.40, -0.12, 1.80)), up) + V((0.13 * w, 0, -0.02 * abs(w))) * up
+        out["hand.R"] = {"wrist": rw, "fwd": V((0.55 * wl, -0.45, 1.0)).normalized(), "pole": V((-0.8, 0.3, -0.4))}
+    if arms in ("L", "both"):
+        lw = V((0.29, -0.09, 0.78)).lerp(V((0.40, -0.12, 1.78)), up) + V((0.13 * w, 0, -0.02 * abs(w))) * up
+        out["hand.L"] = {"wrist": lw, "fwd": V((-1, 0, 0)), "fingers": V((0.35 * wl, -0.1, 1.0)).normalized(), "pole": V((0.8, 0.3, -0.4))}
+    return out
+
+
+def act_point(f, a, ctx):
+    """Point at a world target with the free (left) arm. p.at: [x,y,z] or a named target."""
+    d = ctx["chest_dir"](a["p"]["at"])
+    k = back_out(_u(f, a) / 0.3) if _u(f, a) < 0.3 else 1.0
+    w = V((0.18, 0, 1.12)) + d * 0.55 * min(1.0, k)
+    return {"hand.L": {"wrist": w, "fwd": V((-1, 0, 0)), "fingers": d, "pole": V((0.8, 0.2, -0.6))}, "shrug.L": 0.1}
+
+
+def act_reach(f, a, ctx):
+    """Reach a hand to a world point (pick up, touch, press). p.hand R|L, p.at target, p.event (name at contact)."""
+    p = a["p"]
+    hand = "hand." + p.get("hand", "L")
+    k = smoother(clamp(_u(f, a) / p.get("arrive", 0.6)))
+    tgt = ctx["target"](p["at"])
+    return {hand: {"world_target": tgt, "k": k, "pole": V((0.8 if hand == "hand.L" else -0.8, 0.2, -0.5))},
+            "_ev": [(p.get("event", "touch"), a["f0"] + round((a["f1"] - a["f0"]) * p.get("arrive", 0.6)))]}
+
+
+def act_push_up(f, a, ctx):
+    """Both palms on the ground beside the hips to push up from sitting."""
+    side = ctx["right"]
+    base = ctx["pelvis_w"]
+    k = smoother(clamp(_u(f, a) / 0.35))
+    out = {}
+    for h, sgn in (("hand.R", 1), ("hand.L", -1)):
+        g = base + side * 0.30 * sgn - ctx["fwd"] * 0.05
+        g.z = ctx["ground"](g.x, g.y) + 0.06
+        out[h] = {"world_target": g, "k": k, "palm_down": True, "pole": V((-0.6 * sgn, 0.8, 0.2))}
+    out["spine"] = (0.35 * k, 0, 0)
+    return out
+
+
+def act_plant(f, a, ctx):
+    """Plant the held torch upright in the snow at p.at (crouch first). Event 'plant' -> torch becomes a prop."""
+    p = a["p"]
+    u = _u(f, a)
+    tgt = ctx["target"](p["at"])
+    k = smoother(clamp(u / 0.55))
+    push = 0.06 * smooth(clamp((u - 0.55) / 0.25))
+    g = tgt + V((0, 0, 0.20 - push))
+    return {"hand.R": {"world_target": g, "k": k, "world_fwd": V((0, 0, 1)), "pole": V((-0.7, 0.4, -0.6))},
+            "_ev": [("plant", a["f0"] + round((a["f1"] - a["f0"]) * 0.8))]}
+
+
+def act_flash(f, a, ctx):
+    """Thumb-click the torch in a pattern (p.pattern 'sos3' = 3 flashes, repeat p.times). Arm raised toward p.phi."""
+    p = a["p"]
+    t = f - a["f0"]
+    phi = math.radians(p.get("phi", 0))
+    bump = 0.01 * math.sin(t * 1.4)
+    return {"hand.R": {"wrist": V((-0.30, -0.42, 1.30 + bump)), "fwd": beam_dir(phi, 0.25), "pole": V((-0.7, 0.4, -0.5))},
+            "spine": (-0.02, 0, -0.2 * phi)}
+
+
+def act_shrug(f, a, ctx):
+    u = _u(f, a)
+    k = math.sin(math.pi * clamp(u / 0.8)) if u < 0.8 else 0.0
+    return {"shrug.R": 0.35 * k, "shrug.L": 0.35 * k, "head": (0, 0.12 * k, 0),
+            "hand.L": {"wrist": V((0.36, -0.30, 0.95 + 0.08 * k)), "fwd": V((0, -1, 0)), "fingers": V((0.4, -0.3, 0.6)).normalized(), "pole": V((0.6, 0.5, -0.4))}}
+
+
+def act_dazed(f, a, ctx):
+    """Head wobbles in slow circles (after a fall / a hit)."""
+    t = (f - a["f0"]) / FPS
+    k = 1 - smooth(_u(f, a) / 1.0) * 0.6
+    return {"head": (0.06 * math.sin(2 * math.pi * 0.9 * t) * k, 0.08 * math.cos(2 * math.pi * 0.9 * t) * k, 0.05 * math.sin(2 * math.pi * 0.45 * t)),
+            "neck": (0.04 * math.cos(2 * math.pi * 0.9 * t) * k, 0, 0)}
+
+
+def act_hold_up(f, a, ctx):
+    """Thrust the held torch high overhead (signal, triumph)."""
+    k = back_out(clamp(_u(f, a) / 0.3))
+    return {"hand.R": {"wrist": V((-0.27, -0.25, 0.95)).lerp(V((-0.33, -0.15, 1.82)), k), "fwd": V((0, -0.6, 1)).normalized(), "pole": V((-0.8, 0.3, -0.4))},
+            "shrug.R": 0.2 * k, "spine": (-0.06 * k, 0.05 * k, 0)}
+
+
+BODY_ACTS = {"aim": act_aim, "hug": act_hug, "brace": act_brace, "shake": act_shake, "peer": act_peer, "smack": act_smack,
+             "recoil": act_recoil, "flail": act_flail, "wave": act_wave, "point": act_point, "reach": act_reach,
+             "push_up": act_push_up, "plant": act_plant, "flash": act_flash, "shrug": act_shrug, "dazed": act_dazed,
+             "hold_up": act_hold_up}
+
+
+# ====================================================================================== faces
+FACES = {
+    "neutral": {},
+    "cold": dict(brow=(-0.006, 14), lidU=-30, lidD=-45, mouth={"grit": 0.6}, teeth=0.5, chatter=True),
+    "strain": dict(brow=(-0.009, 18), lidU=-25, lidD=-40, mouth={"grit": 0.9}, teeth=0.55),
+    "determined": dict(brow=(-0.008, 18), lidU=-35, lidD=-45, mouth={"grit": 0.3, "frown": 0.2}, teeth=0.2),
+    "surprised": dict(brow=(0.03, -12), lidU=-75, lidD=-65, mouth={"o": 0.5}, pupil=1.1, pop=True),
+    "shock": dict(brow=(0.035, -14), lidU=-85, lidD=-78, mouth={"o": 0.85}, pupil=0.72, pop=True),
+    "scared": dict(brow=(0.025, -18), lidU=-80, lidD=-70, mouth={"frown": 0.6, "o": 0.3}, pupil=0.75),
+    "annoyed": dict(brow=(-0.01, 20), lidU=-22, lidD=-35, mouth={"grit": 1.0}, teeth=0.55),
+    "curious": dict(brow={"R": (0.0, 8), "L": (0.03, -8)}, lidU=-45, lidD=-55, mouth={"o": 0.15}, pupil=1.15),
+    "wince": dict(brow=(-0.012, 24), lidU=92, lidD=25, mouth={"wince": 1.0}, teeth=0.5),
+    "dazed": dict(brow=(0.01, -4), lidU=-5, lidD=-50, mouth={"o": 0.25}, pupil=0.8, wobble=True),
+    "joy": dict(brow=(0.028, -6), lidU=-55, lidD=-15, mouth={"grin": 1.0}, teeth=0.36, pupil=1.05, pop=True),
+    "relief": dict(brow=(0.015, -10), lidU=-20, lidD=-30, mouth={"grin": 0.6}, teeth=0.2),
+    "deadpan": dict(brow=(0.0, 0.0), lidU=0, lidD=-50, mouth={"frown": 0.15}),
+    "smug": dict(brow={"R": (-0.004, 10), "L": (0.02, -6)}, lidU=-25, lidD=-40, mouth={"grin": 0.5}, teeth=0.1),
+}
+
+
+def face_of(name, f):
+    d = FACES[name]
+    F = base_face()
+    br = d.get("brow")
+    if br is not None:
+        F["brow"] = {"R": br["R"], "L": br["L"]} if isinstance(br, dict) else {"R": br, "L": br}
+    if "lidU" in d:
+        F["lidU"] = {"R": d["lidU"], "L": d["lidU"]}
+    if "lidD" in d:
+        F["lidD"] = {"R": d["lidD"], "L": d["lidD"]}
+    F["mouth"] = dict(d.get("mouth", {}))
+    if d.get("chatter"):
+        F["mouth"]["grit"] = F["mouth"].get("grit", 0) + 0.25 * math.sin(f * 2.6)
+    F["teeth"] = d.get("teeth", 0.0)
+    F["pupil"] = d.get("pupil", 1.0)
+    if d.get("wobble"):
+        F["gaze"] = (0.08 * math.sin(f / 4.0), 0.05 * math.cos(f / 4.0))
+    return F
+
+
+def blend_face(A, B, w):
+    out = base_face()
+    for k in ("lidU", "lidD"):
+        out[k] = {s: lerp(A[k][s], B[k][s], w) for s in "RL"}
+    out["brow"] = {s: (lerp(A["brow"][s][0], B["brow"][s][0], w), lerp(A["brow"][s][1], B["brow"][s][1], w)) for s in "RL"}
+    keys = set(A["mouth"]) | set(B["mouth"])
+    out["mouth"] = {k: lerp(A["mouth"].get(k, 0), B["mouth"].get(k, 0), w) for k in keys}
+    out["teeth"] = lerp(A["teeth"], B["teeth"], w)
+    out["pupil"] = lerp(A["pupil"], B["pupil"], w)
+    out["gaze"] = (lerp(A["gaze"][0], B["gaze"][0], w), lerp(A["gaze"][1], B["gaze"][1], w))
+    return out
+
+
+# ====================================================================================== blending
+def blend_val(a, b, w):
+    if isinstance(a, dict) or isinstance(b, dict):
+        return blend_hand(a, b, w)
+    if isinstance(a, (tuple, list, Vector)):
+        return tuple(lerp(x, y, w) for x, y in zip(a, b))
+    return lerp(a, b, w)
+
+
+def blend_hand(a, b, w):
+    out = {}
+    for k in ("wrist", "fwd", "pole"):
+        out[k] = V(a[k]).lerp(V(b[k]), w)
+    out["fwd"].normalize()
+    fa, fb = a.get("fingers"), b.get("fingers")
+    if fa is not None and fb is not None:
+        out["fingers"] = V(fa).lerp(V(fb), w).normalized()
+    elif (fb if w > 0.5 else fa) is not None:
+        out["fingers"] = V(fb if w > 0.5 else fa)
+    return out
+
+
+class Spring:
+    """Second-order follow (natural lag + slight overshoot). f: Hz, z: damping, r: response."""
+
+    def __init__(self, f=2.5, z=0.75, r=0.0):
+        self.k1 = z / (math.pi * f)
+        self.k2 = 1 / ((2 * math.pi * f) ** 2)
+        self.k3 = r * z / (2 * math.pi * f)
+        self.y = None
+
+    def __call__(self, x, dt=1 / FPS):
+        x = Vector(x)
+        if self.y is None:
+            self.y, self.yd, self.xp = x.copy(), Vector((0, 0, 0)), x.copy()
+        xd = (x - self.xp) / dt
+        self.xp = x.copy()
+        k2 = max(self.k2, dt * dt / 2 + dt * self.k1 / 2, dt * self.k1)
+        self.y = self.y + self.yd * dt
+        self.yd = self.yd + (x + xd * self.k3 - self.y - self.yd * self.k1) * dt / k2
+        return self.y.copy()
+
+
+# ====================================================================================== performer
+class Performer:
+    """One character's whole performance. acts: storyboard actions already converted to frames
+    ({act, f0, f1, p, layer}). Call frame(f) for f = 1..N in order."""
+
+    def __init__(self, name, rig, start, yaw, acts, nframes, ground, targets, events, holding=True, seed=0):
+        self.name, self.rig, self.N = name, rig, nframes
+        self.ground, self.targets, self.events = ground, targets, events
+        self.holding = holding
+        legs = [a for a in acts if a["act"] in LEG_ACTS]
+        for a in legs:
+            if a["act"] == "stand":
+                a["act"] = "stand_still"
+        self.legs = Legs(start, yaw, legs, nframes, ground, events, name)
+        self.body = sorted([a for a in acts if a["act"] in BODY_ACTS], key=lambda a: a["f0"])
+        self.looks = sorted([a for a in acts if a["act"] == "look"], key=lambda a: a["f0"])
+        self.faces = sorted([a for a in acts if a["act"] == "face"], key=lambda a: a["f0"])
+        self.torch_keys = sorted([a for a in acts if a["act"] == "torch"], key=lambda a: a["f0"])
+        self.blinks = [a["f0"] for a in acts if a["act"] == "blink"]
+        # each body action holds until the next action sharing a channel begins
+        for i, a in enumerate(self.body):
+            a["chan"] = self._channels(a)
+        for i, a in enumerate(self.body):
+            nxt = [b for b in self.body[i + 1:] if b["chan"] & a["chan"] and b["f0"] >= a["f0"]]
+            a["release"] = nxt[0]["f0"] if nxt else None
+            a["bin"] = a["p"].get("blend", 5)
+        self.look_spring = Spring(2.2, 0.7, 0.4)
+        self.eye_spring = Spring(6.0, 0.9, 0.0)
+        self.prev_out = None
+        self.prev_head_dir = None
+        self.fired = set()
+        self.rng_seed = seed
+        self.auto_blinks = self._auto_blinks()
+
+    def _channels(self, a):
+        probe = BODY_ACTS[a["act"]](a["f0"] + 1, a, self._probe_ctx())
+        return {k for k in probe if not k.startswith("_")}
+
+    def _probe_ctx(self):
+        g = Vector((0, 0, 0))
+        return {"swing": 0.0, "holding": self.holding, "chest_dir": lambda t: Vector((0, -1, 0)), "target": lambda t: g,
+                "right": Vector((-1, 0, 0)), "fwd": Vector((0, -1, 0)), "pelvis_w": g, "ground": self.ground}
+
+    def _auto_blinks(self):
+        out, f = [], 14 + self.rng_seed % 7
+        while f < self.N:
+            out.append(f)
+            f += 62 + int(37 * abs(math.sin(f * 12.9898 + self.rng_seed)))
+        return out
+
+    def target(self, t, f):
+        if isinstance(t, str):
+            v = self.targets[t]
+            return V(v(f)) if callable(v) else V(v)
+        return V(t) if len(t) == 3 else Vector((t[0], t[1], self.ground(t[0], t[1])))
+
+    def weight(self, a, f):
+        if f < a["f0"]:
+            return 0.0
+        w = smooth((f - a["f0"] + 1) / max(1, a["bin"]))
+        rel = a["release"]
+        if a["p"].get("hold", True) is False:
+            rel = a["f1"] if rel is None else min(rel, a["f1"])
+        if rel is not None and f >= rel:
+            nb = 5
+            w *= 1 - smooth((f - rel + 1) / nb)
+        return w
+
+    def torch_level(self, f):
+        """Torch light: keys {state: on|off|die|flare|flash, f0}. Flicker patterns are frame exact."""
+        lvl = 1.0 if self.holding else 0.0
+        for k in self.torch_keys:
+            if f < k["f0"]:
+                break
+            s, d = k["p"]["state"], f - k["f0"]
+            if s == "on":
+                lvl = 1.0
+            elif s == "off":
+                lvl = 0.0
+            elif s == "die":
+                pat = [1.0, 0.12, 0.85, 0.0, 0.55, 0.05, 0.25]
+                lvl = pat[d] if d < len(pat) else 0.0
+            elif s == "flare":
+                lvl = 1.0 + 0.6 * math.exp(-d / 2.5)
+            elif s == "flash":
+                n = k["p"].get("count", 3)
+                per = k["p"].get("period", 8)
+                gap = k["p"].get("gap", 14)
+                cyc = n * per + gap
+                c = d % cyc
+                reps = k["p"].get("times", 1)
+                if d >= cyc * reps:
+                    lvl = k["p"].get("end", 1.0)
+                else:
+                    lvl = 1.3 if (c < n * per and c % per < per * 0.55) else 0.0
+        return lvl
+
+    def frame(self, f):
+        L = self.legs.frames[f]
+        P = base_pose(L["root"], L["yaw"])
+        P["pelvis_off"] = L["pel"].copy()
+        P["pelvis_rot"] = L["prot"]
+        for s in ("R", "L"):
+            ft = {"pos": L["feet"][s].copy(), "yaw": L["fyaw"][s]}
+            if s in L.get("knee", {}):
+                ft["knee"] = L["knee"][s]
+            if s in L.get("lift", {}):
+                u = L["lift"][s]
+                ft["pitch"] = 0.55 * math.sin(2 * math.pi * u) * (1 if L["mode"] != "back" else -1)
+            P[f"foot.{s}"] = ft
+        lean, twist = L.get("lean", 0.0), L.get("twist", 0.0)
+        breath = 0.012 * math.sin(2 * math.pi * f / 105)
+        P["spine"] = (lean + breath, 0.0, -twist * 0.5)
+        P["neck"] = (-0.4 * lean, 0, twist * 0.3)
+        P["head"] = (-0.3 * lean + breath * 0.5, 0, twist * 0.2)
+        yawM = Matrix.Rotation(L["yaw"], 3, "Z")
+        fw, rt = fwd_of(L["yaw"]), right_of(L["yaw"])
+        pel_w = L["root"] + yawM @ (REST["pelvis"] + L["pel"])
+        prev = self.prev_out
+
+        def chest_dir(t):
+            if prev is None:
+                return Vector((0, -1, 0))
+            Rs, ps = prev["spine"]
+            return (Rs.transposed() @ (self.target(t, f) - (ps + Rs @ Vector((0, 0, 0.2))))).normalized()
+        ctx = {"swing": L.get("swing", 0.0), "holding": self.holding, "chest_dir": chest_dir,
+               "target": lambda t: self.target(t, f), "right": rt, "fwd": fw, "pelvis_w": pel_w, "ground": self.ground}
+        arms = default_arms(ctx)
+        P["hand.R"], P["hand.L"] = arms["hand.R"], arms["hand.L"]
+        world_hands = {}
+        face_over = None
+        for a in self.body:
+            w = self.weight(a, f)
+            if w <= 0:
+                continue
+            fe = min(f, a["f1"])
+            part = BODY_ACTS[a["act"]](fe if a["release"] is None or f <= a["f1"] else fe, a, ctx)
+            for ev in part.get("_ev", []):
+                key = (a["act"], a["f0"], ev[0], ev[1])
+                if key not in self.fired:
+                    self.fired.add(key)
+                    self.events.append(dict(f=ev[1], type=ev[0], who=self.name))
+            for k, v in part.items():
+                if k.startswith("_"):
+                    continue
+                if k.startswith("hand.") and ("world_fn" in v or "world_target" in v):
+                    world_hands[k] = (v, w)
+                    continue
+                if k in ("spine", "neck", "head"):
+                    base = P[k]
+                    P[k] = tuple(base[i] + (v[i] - 0.0) * w for i in range(3)) if k != "spine" else \
+                        (lerp(base[0], v[0] + lean * 0.5, w), lerp(base[1], v[1], w), lerp(base[2], v[2], w))
+                elif k.startswith("hand."):
+                    P[k] = blend_hand(P[k], v, w)
+                    world_hands.pop(k, None)
+                else:
+                    P[k] = lerp(P.get(k, 0.0), v, w)
+        # look-at (stateful lag); looks hold until the next look; 'at': null releases
+        look = None
+        for a in self.looks:
+            if a["f0"] <= f:
+                look = a
+        wlook = 0.0
+        if look is not None and look["p"].get("at") is not None and prev is not None:
+            Rs, ps = prev["spine"]
+            head_p = prev["head"][1] + prev["head"][0] @ Vector((0, 0, 0.24))
+            d = Rs.transposed() @ (self.target(look["p"]["at"], f) - head_p)
+            yaw = math.atan2(d.x, -d.y)
+            side = look["p"].get("side")            # target behind her: turn over this shoulder (L = her left)
+            if side and abs(yaw) > 2.2:
+                yaw = abs(yaw) if side == "L" else -abs(yaw)
+            yaw = clamp(yaw, -1.9, 1.9)
+            pitch = clamp(-math.atan2(d.z, math.hypot(d.x, d.y)), -0.7, 0.6)
+            wlook = smooth((f - look["f0"] + 1) / 3) * look["p"].get("amount", 1.0)
+            goal = Vector((yaw, pitch, 0)) * wlook
+        else:
+            goal = Vector((0, 0, 0))
+        hs = self.look_spring(goal)
+        es = self.eye_spring(goal)
+        P["spine"] = (P["spine"][0], P["spine"][1], P["spine"][2] + 0.22 * hs.x)
+        P["neck"] = (P["neck"][0] + 0.45 * hs.y, P["neck"][1], P["neck"][2] + 0.38 * hs.x)
+        P["head"] = (P["head"][0] + 0.55 * hs.y, P["head"][1] - 0.05 * hs.x, P["head"][2] + 0.40 * hs.x)
+        eye = (es - hs)
+        turn_speed = abs(es.x - hs.x)
+        # solve once for world-space hand targets
+        if world_hands:
+            out = self.rig.solve(dict(P, chains={}))
+            Rs, ps = out["spine"]
+            inv = Rs.transposed()
+            to_chest = lambda w: inv @ (w - ps) + REST["spine"]
+            for k, (v, w) in world_hands.items():
+                if v.get("world_fn") == "torch_top":
+                    Rh, ph = out["hand.R"]
+                    top = ph + Rh @ (GRIP_TOP_REST - REST["hand.R"])
+                    fing = (fw + Vector((0, 0, -0.15))).normalized()
+                    tgt = {"wrist": to_chest(top + Vector((0, 0, 0.045)) - fing * 0.065), "fwd": inv @ rt,
+                           "fingers": inv @ fing, "pole": V(v["pole"])}
+                    self._contact = top
+                else:
+                    wt = V(v["world_target"])
+                    tgt = {"wrist": to_chest(wt), "fwd": inv @ V(v.get("world_fwd", fw)), "pole": V(v["pole"])}
+                    if v.get("palm_down"):
+                        tgt["fingers"] = inv @ (fw * 0.3 + Vector((0, 0, -1))).normalized()
+                    kk = v.get("k", 1.0)
+                    tgt = blend_hand(P[k], tgt, kk)
+                P[k] = blend_hand(P[k], tgt, w)
+        # face
+        F = base_face()
+        cur = None
+        for i, a in enumerate(self.faces):
+            if a["f0"] > f:
+                break
+            nm = a["p"]["face"]
+            tgt = face_of(nm, f)
+            if cur is None:
+                F = tgt
+            else:
+                k = clamp((f - a["f0"]) / a["p"].get("blend", 4))
+                k = back_out(k, 2.5) if FACES[nm].get("pop") else smoother(k)
+                F = blend_face(cur, tgt, min(1.15, k))
+            cur = F
+        gx = clamp(eye.x * 0.55, -0.35, 0.35) + F["gaze"][0]
+        gz = clamp(-eye.y * 0.5, -0.25, 0.25) + F["gaze"][1]
+        F["gaze"] = (gx, gz)
+        blink_at = [b for b in self.auto_blinks + self.blinks if b <= f < b + 5]
+        if turn_speed > 0.25 and (self.prev_head_dir is None or self.prev_head_dir < 0.25):
+            self.blinks.append(f)
+        self.prev_head_dir = turn_speed
+        if blink_at:
+            t = (f - blink_at[0]) / 5
+            b = smooth(t / 0.35) if t < 0.35 else 1 - smooth((t - 0.35) / 0.65)
+            for s in "RL":
+                if F["lidU"][s] < 60:
+                    F["lidU"][s] = lerp(F["lidU"][s], 90, b)
+        return P, F, self.torch_level(f), L
