@@ -81,7 +81,8 @@ for f in frames:
     sc, cam = scene()
     coll = bpy.data.collections.new("chr"); sc.collection.children.link(coll)
     n = Nina(coll, style)
-    P = base_pose()
+    ang, dist, h, look = VIEWS[view]
+    P = base_pose(yaw=math.radians(-ang))   # the character turns, the camera stays in front of the backdrop
     if view == "face":
         P["head"] = (0.0, 0.0, -0.12)
     out = n.solve(P)
@@ -89,8 +90,7 @@ for f in frames:
     n.key_face(face_of(face, 1), 1)
     n.key_torch(0.0, 1)
     sc.frame_set(1)
-    ang, dist, h, look = VIEWS[view]
-    a = math.radians(ang)
+    a = 0.0
     cam.data.lens = 50 if view != "face" else 60
     cam.location = (math.sin(a) * dist, -math.cos(a) * dist, h)
     cam.rotation_euler = (Vector((0, 0, look)) - cam.location).to_track_quat("-Z", "Y").to_euler()
