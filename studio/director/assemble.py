@@ -18,7 +18,8 @@ board = json.load(open(src / "board.json"))
 subprocess.run([sys.executable, str(ROOT / "studio/director/sound.py"), str(src / "events.json"), str(src / "board.json"),
                 str(out / "sfx.wav")], check=True)
 pics = ["-framerate", "30", "-pattern_type", "glob", "-i", str(src / "f_*.png")]
-enc = ["-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest"]
+enc = ["-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",   # low-res previews can be odd-sized; full res is unchanged
+       "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest"]
 subprocess.run(["ffmpeg", "-y", "-v", "error", *pics, "-i", str(out / "sfx.wav"), *enc, str(out / "clean.mp4")], check=True)
 words = board.get("words")
 if words:

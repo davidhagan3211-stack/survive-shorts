@@ -200,6 +200,13 @@ Known open items (not blocking):
   the foot. Split it into steps of ≤75°.
 - **Reach:** don't place a hand target out of reach, e.g. the plant point. The validator reports "misses its
   target by N cm". Move the target or the character, or add lean.
+- **Camera inside the set:** the first low-res preview (run 47157841518) put the camera inside the buried
+  tent drift in two shots (f577-626 and f820-865), hiding Max completely. The projected-framing check could not
+  see that. `render_board.py` now ray-tests camera -> head/chest (torch for insert/pov) against the set meshes,
+  with animated drift/plow, and checks the camera stays above the snow. Fix such shots by mirroring `az` away
+  from the tent.
+- **Odd-sized preview frames:** `--res 0.34` gives 367 px wide frames. The assembler now rounds to even
+  dimensions (libx264 needs it). That is why the assembly of run 47157841518 failed.
 - **OTS shots:** an over-the-shoulder camera aimed at a distant object puts the head off frame or shows only the
   back of the head. Use a low shot from behind with a `rack` to the object, or pick an `az` that sees the face.
   The insert/pov shot types are exempt from the head check, but their key object must stay in frame.

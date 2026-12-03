@@ -389,7 +389,7 @@ for f in range(1, N + 1):
     plow.rotation_euler = (0, 0, math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2)
     plow.keyframe_insert("location", frame=f); plow.keyframe_insert("rotation_euler", frame=f)
     for h in headlights:
-        h.data.energy = 25000 * on
+        h.data.energy = 25000 * board.get("headlight", 1.0) * on   # board "headlight": glare control (default = v1)
         h.data.keyframe_insert("energy", frame=f)
     glass = bpy.data.materials["plow_glass"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     glass.default_value = 1.5 * on; glass.keyframe_insert("default_value", frame=f)
@@ -500,6 +500,59 @@ for f in range(1, N + 1):
     if f in CAM:
         VAL.framing(f, shot_of.get(f, "?"), proj(anchors[f]["nina.head"], CAM[f]),
                     proj(anchors[f]["nina.torch"], CAM[f]) if cast.get("torch", True) else None)
+# line of sight (validator): nothing solid between the camera and the subject, and the camera above the snow.
+# Catches cameras inside the tent / snow drift / plow / trees, which the projected-framing check cannot see.
+from mathutils.bvhtree import BVHTree
+_SKIP = ("ground", "spindrift", "rope", "stake", "refl", "pole", "groundsheet", "sleepingbag", "lantern")
+_plow_yaw = math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2
+
+
+def _world_at(o, f):
+    if o == plow:
+        return Matrix.Translation(plow_pos(f)) @ Matrix.Rotation(_plow_yaw, 4, "Z")
+    if o.name == "tent_drift" and ENV.get("bury_tent"):
+        _b0, _b1 = ENV["bury_tent"]
+        k = smooth(clamp(((f - 1) / FPS - _b0) / max(0.1, _b1 - _b0)))
+        return (Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4()
+                @ Matrix.Diagonal((0.75 + 0.25 * k, 0.75 + 0.25 * k, max(0.001, k), 1)))
+    if o.parent is not None:
+        return _world_at(o.parent, f) @ o.matrix_parent_inverse @ o.matrix_basis
+    return o.matrix_basis.copy()
+
+
+_occl = [(o, BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices], [tuple(q.vertices) for q in o.data.polygons]))
+         for o in C_SET.all_objects if o.type == "MESH" and len(o.data.polygons) and not any(k in o.name for k in _SKIP)]
+_static = {o.name: _world_at(o, 1).inverted() for o, _ in _occl}
+_moving = {o.name for o, _ in _occl if o.name == "tent_drift" or (o.parent is not None and (o.parent == plow or o.parent.parent == plow))}
+
+
+def _blocked(f, a, b):
+    for o, bvh in _occl:
+        Mi = _world_at(o, f).inverted() if o.name in _moving else _static[o.name]
+        la, lb = Mi @ a, Mi @ b
+        d = lb - la
+        if d.length < 1e-6:
+            continue
+        hit = bvh.ray_cast(la, d.normalized(), d.length * 0.97)
+        if hit[0] is not None:
+            return o.name
+    return None
+
+
+for f in range(1, N + 1):
+    if f not in CAM:
+        continue
+    pos = CAM[f][0]
+    if pos.z < Wd.height(pos.x, pos.y) + 0.05:
+        VAL.add("FAIL", f, "framing", "camera under the snow")
+    st = shot_of.get(f, "?")
+    keys = ["nina.torch"] if st in ("insert", "pov") else ["nina.head", "nina.chest"]
+    hid = [(k, _blocked(f, pos, anchors[f][k])) for k in keys]
+    hid = [(k, o) for k, o in hid if o]
+    if hid and len(hid) == len(keys):
+        VAL.add("FAIL", f, "framing", f"{hid[0][0]} hidden behind '{hid[0][1]}' in a {st} shot")
+    elif hid:
+        VAL.add("WARN", f, "framing", f"{hid[0][0]} partly hidden behind '{hid[0][1]}' in a {st} shot")
 FAILS = VAL.report(os.path.join(OUT, "validation.json"))
 
 # ================================================================= outputs for sound/captions + animatic

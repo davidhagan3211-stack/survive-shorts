@@ -101,6 +101,7 @@
    ]
   ]
  },
+ "headlight": 0.45,
  "duration": 32.82,
  "beats": [
   {
@@ -189,6 +190,7 @@
     "move": "push",
     "amount": 0.1,
     "handheld": 0.6,
+    "dist": 1.3,
     "t": [
      2.416,
      4.16
@@ -683,7 +685,7 @@
    "reveals": "he's going to meet it",
    "shot": {
     "type": "full",
-    "az": -50,
+    "az": 50,
     "dist": 3.0,
     "height": 0.9,
     "lens": 30,
@@ -957,7 +959,7 @@
    "reveals": "he survived",
    "shot": {
     "type": "low",
-    "az": -25,
+    "az": 35,
     "dist": 2.5,
     "height": 0.35,
     "lens": 26,
