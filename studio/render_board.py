@@ -581,6 +581,8 @@ _JN = ("head", "hand.R", "hand.L", "pelvis", "fore.R", "fore.L")
 _WN = int(1.5 * FPS)
 _frozen = set()
 for f0 in range(1, N - _WN + 1, 3):
+    if not all(n in TRACK.get(g, {}) for g in (f0, f0 + _WN - 1) for n in _JN):
+        continue                     # bones are tracked in the animatic/validation pass only
     ref = [TRACK[f0][n][1] for n in _JN]
     mv = max((TRACK[g][n][1] - r).length for g in range(f0, f0 + _WN) for n, r in zip(_JN, ref))
     if mv < 0.03:
