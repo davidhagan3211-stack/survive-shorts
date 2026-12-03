@@ -16,6 +16,11 @@ from sk import world as Wd
 from director.motion import Performer, fwd_of, right_of, FPS
 from director.camera import plan_shot
 from director.validate import Validator, LIMB
+from director.motion import LEG_ACTS, BODY_ACTS
+from director.catalogue import CATALOGUE
+_code = set(LEG_ACTS) | set(BODY_ACTS) | {"stand"}
+_cat = {k for k, v in CATALOGUE.items() if v["layer"] in ("legs", "body")}
+assert _code == _cat, f"motion.py and catalogue.py disagree: code-only {_code - _cat}, catalogue-only {_cat - _code}"
 
 A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def arg(k, d):

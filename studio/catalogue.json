@@ -1,0 +1,812 @@
+{
+ "version": 1,
+ "actions": {
+  "walk": {
+   "layer": "legs",
+   "desc": "Walk with planted feet, heel-toe pitch, pelvis bob/sway/twist, counter-swinging arms.",
+   "params": {
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    },
+    "by": {
+     "type": "m",
+     "default": 1.0,
+     "desc": "distance along the current facing"
+    },
+    "face": {
+     "type": "deg",
+     "default": null,
+     "desc": "keep/turn to this facing while moving (0 = toward -Y, 90 = toward +X)"
+    },
+    "stride": {
+     "type": "m",
+     "default": 0.55,
+     "desc": "step length"
+    }
+   },
+   "stages": {
+    "anticipation": "turns toward the path over the first step",
+    "action": "alternating planted steps",
+    "reaction": "closing step brings the feet together, weight settles"
+   },
+   "events": [
+    "step"
+   ],
+   "status": "built"
+  },
+  "trudge": {
+   "layer": "legs",
+   "desc": "Deep-snow walk: high lifted steps, strong forward lean, feet sink 8 cm, snow kicks.",
+   "params": {
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    },
+    "by": {
+     "type": "m",
+     "default": 1.0,
+     "desc": "distance along the current facing"
+    },
+    "face": {
+     "type": "deg",
+     "default": null,
+     "desc": "keep/turn to this facing while moving (0 = toward -Y, 90 = toward +X)"
+    }
+   },
+   "events": [
+    "step",
+    "kick"
+   ],
+   "stages": {
+    "anticipation": "leans into the wind",
+    "action": "high steps pulled out of the snow",
+    "reaction": "settles into the snow"
+   },
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "run": {
+   "layer": "legs",
+   "desc": "Run: long fast strides, lean, big arm swing.",
+   "params": {
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    },
+    "by": {
+     "type": "m",
+     "default": 1.0,
+     "desc": "distance along the current facing"
+    },
+    "face": {
+     "type": "deg",
+     "default": null,
+     "desc": "keep/turn to this facing while moving (0 = toward -Y, 90 = toward +X)"
+    }
+   },
+   "stages": {
+    "anticipation": "lean forward",
+    "action": "strides",
+    "reaction": "closing step"
+   },
+   "events": [
+    "step",
+    "kick"
+   ],
+   "status": "built"
+  },
+  "sneak": {
+   "layer": "legs",
+   "desc": "Careful low steps.",
+   "params": {
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    },
+    "by": {
+     "type": "m",
+     "default": 1.0,
+     "desc": "distance along the current facing"
+    },
+    "face": {
+     "type": "deg",
+     "default": null,
+     "desc": "keep/turn to this facing while moving (0 = toward -Y, 90 = toward +X)"
+    }
+   },
+   "stages": {
+    "anticipation": "crouches slightly",
+    "action": "small careful steps",
+    "reaction": "freezes"
+   },
+   "events": [
+    "step"
+   ],
+   "status": "built"
+  },
+  "back": {
+   "layer": "legs",
+   "desc": "Step/stagger backwards keeping the facing.",
+   "params": {
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    },
+    "by": {
+     "type": "m",
+     "default": 1.0,
+     "desc": "distance along the current facing"
+    },
+    "stumble": {
+     "type": "bool",
+     "default": false,
+     "desc": "irregular, overshooting steps (off balance)"
+    }
+   },
+   "stages": {
+    "anticipation": "torso tips back first",
+    "action": "backward steps",
+    "reaction": "last step overshoots when stumbling"
+   },
+   "events": [
+    "step",
+    "kick"
+   ],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "turn": {
+   "layer": "legs",
+   "desc": "Step round on the spot.",
+   "params": {
+    "face": {
+     "type": "deg",
+     "default": null,
+     "desc": "keep/turn to this facing while moving (0 = toward -Y, 90 = toward +X)"
+    },
+    "toward": {
+     "type": "xy",
+     "default": null,
+     "desc": "turn to face this point"
+    }
+   },
+   "stages": {
+    "anticipation": "head/eyes turn first (use look)",
+    "action": "two re-planting steps",
+    "reaction": "settle"
+   },
+   "events": [
+    "step"
+   ],
+   "status": "built"
+  },
+  "crouch": {
+   "layer": "legs",
+   "desc": "Squat down, knees forward, hips back.",
+   "params": {
+    "depth": {
+     "type": "m",
+     "default": 0.38,
+     "desc": "how far the hips drop"
+    },
+    "down": {
+     "type": "frames",
+     "default": 8,
+     "desc": "time to get down"
+    }
+   },
+   "stages": {
+    "anticipation": "glance down",
+    "action": "hips drop back and down",
+    "reaction": "hold low"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "rise": {
+   "layer": "legs",
+   "desc": "Stand up from crouch/kneel/sit (from sitting the feet pull in first; pair with push_up).",
+   "params": {},
+   "stages": {
+    "anticipation": "feet pull in, lean forward",
+    "action": "push up over the feet",
+    "reaction": "straighten"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "fall_back": {
+   "layer": "legs",
+   "desc": "Lose balance backwards and land on the backside; one boot kicks up. Camera kick + snow burst + thud on impact.",
+   "params": {
+    "impact": {
+     "type": "0..1",
+     "default": 0.55,
+     "desc": "when in the action the seat hits"
+    },
+    "back": {
+     "type": "m",
+     "default": 0.32,
+     "desc": "how far behind the feet she lands"
+    },
+    "strength": {
+     "type": "0..2",
+     "default": 1.0,
+     "desc": "impact size"
+    }
+   },
+   "stages": {
+    "anticipation": "pair with back(stumble)+flail: the failed recovery",
+    "action": "accelerating fall, boot kicks up",
+    "reaction": "bounce, slump forward (pair with dazed)"
+   },
+   "events": [
+    "whoosh",
+    "impact"
+   ],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "sit": {
+   "layer": "legs",
+   "desc": "Sit down on the ground under control.",
+   "params": {},
+   "stages": {
+    "anticipation": "glance down",
+    "action": "lowers onto the seat",
+    "reaction": "settles"
+   },
+   "events": [
+    "impact"
+   ],
+   "status": "built"
+  },
+  "jump": {
+   "layer": "legs",
+   "desc": "Jump on the spot (joy, startle).",
+   "params": {
+    "height": {
+     "type": "m",
+     "default": 0.25,
+     "desc": "jump height"
+    },
+    "times": {
+     "type": "int",
+     "default": 1,
+     "desc": "number of jumps"
+    }
+   },
+   "stages": {
+    "anticipation": "crouch",
+    "action": "launch + air",
+    "reaction": "land with a knee bend"
+   },
+   "events": [
+    "step"
+   ],
+   "status": "built"
+  },
+  "stand": {
+   "layer": "legs",
+   "desc": "Hold the stance with weight shifts (use sparingly: never static).",
+   "params": {},
+   "stages": {},
+   "events": [],
+   "status": "built"
+  },
+  "aim": {
+   "layer": "body",
+   "desc": "Point the held torch; optional sweep.",
+   "params": {
+    "phi": {
+     "type": "deg",
+     "default": 0,
+     "desc": "+ = her right"
+    },
+    "tilt": {
+     "type": "rad",
+     "default": -0.15,
+     "desc": "+ = up"
+    },
+    "sweep": {
+     "type": "deg",
+     "default": 0,
+     "desc": "sweep amplitude"
+    },
+    "rate": {
+     "type": "Hz",
+     "default": 0.6,
+     "desc": "sweep speed"
+    },
+    "reach": {
+     "type": "m",
+     "default": 0.42,
+     "desc": "arm extension"
+    },
+    "blend": {
+     "type": "frames",
+     "default": null,
+     "desc": "blend-in frames (defaults per action)"
+    }
+   },
+   "stages": {
+    "anticipation": "-",
+    "action": "beam searches",
+    "reaction": "-"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "shake": {
+   "layer": "body",
+   "desc": "Shake the held object hard (rattle).",
+   "params": {
+    "period": {
+     "type": "frames",
+     "default": 3.6,
+     "desc": "shake period"
+    },
+    "blend": {
+     "type": "frames",
+     "default": null,
+     "desc": "blend-in frames (defaults per action)"
+    }
+   },
+   "stages": {
+    "anticipation": "raises it",
+    "action": "violent shakes",
+    "reaction": "shakes die down"
+   },
+   "events": [
+    "rattle"
+   ],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "peer": {
+   "layer": "body",
+   "desc": "Turn the torch round and peer into the lens.",
+   "params": {
+    "blend": {
+     "type": "frames",
+     "default": null,
+     "desc": "blend-in frames (defaults per action)"
+    }
+   },
+   "stages": {
+    "anticipation": "-",
+    "action": "brings the lens to her eye",
+    "reaction": "holds, studying it"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "smack": {
+   "layer": "body",
+   "desc": "Free palm smacks the top of the held torch (exact contact).",
+   "params": {
+    "hit": {
+     "type": "0..1",
+     "default": 0.65,
+     "desc": "contact time within the action"
+    },
+    "fixes": {
+     "type": "bool",
+     "default": false,
+     "desc": "the torch flares back on"
+    },
+    "blend": {
+     "type": "frames",
+     "default": null,
+     "desc": "blend-in frames (defaults per action)"
+    }
+   },
+   "stages": {
+    "anticipation": "wind-up high and wide",
+    "action": "swing onto the torch top (contact frame exact)",
+    "reaction": "palm bounces off, settles"
+   },
+   "events": [
+    "smack",
+    "flare"
+   ],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "recoil": {
+   "layer": "body",
+   "desc": "Jerk head and torso back from a flash/scare; free hand shields the eyes.",
+   "params": {
+    "torch_away": {
+     "type": "bool",
+     "default": true,
+     "desc": "held torch flung aside"
+    },
+    "blend": {
+     "type": "frames",
+     "default": null,
+     "desc": "blend-in frames (defaults per action)"
+    }
+   },
+   "stages": {
+    "anticipation": "-",
+    "action": "head snaps back",
+    "reaction": "hand shields eyes"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "flail": {
+   "layer": "body",
+   "desc": "Arms windmill for balance.",
+   "params": {
+    "blend": {
+     "type": "frames",
+     "default": null,
+     "desc": "blend-in frames (defaults per action)"
+    }
+   },
+   "stages": {
+    "anticipation": "-",
+    "action": "windmilling",
+    "reaction": "-"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "dazed": {
+   "layer": "body",
+   "desc": "Head wobbles in slow circles (after a fall/hit).",
+   "params": {},
+   "stages": {
+    "action": "wobble that calms"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "hold_up": {
+   "layer": "body",
+   "desc": "Thrust the held object high overhead.",
+   "params": {},
+   "stages": {
+    "anticipation": "-",
+    "action": "fast thrust with overshoot",
+    "reaction": "holds high"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "wave": {
+   "layer": "body",
+   "desc": "Wave overhead to be seen.",
+   "params": {
+    "arms": {
+     "type": "R|L|both",
+     "default": "both",
+     "desc": "which arms"
+    },
+    "period": {
+     "type": "frames",
+     "default": 15,
+     "desc": "wave period"
+    }
+   },
+   "stages": {
+    "anticipation": "arms rise",
+    "action": "waving with a body bounce",
+    "reaction": "-"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "hug": {
+   "layer": "body",
+   "desc": "Free arm hugs the body against the cold.",
+   "params": {},
+   "stages": {
+    "action": "hugging, shivering"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "brace": {
+   "layer": "body",
+   "desc": "Forearm in front of the face against wind/glare.",
+   "params": {},
+   "stages": {
+    "action": "shielding"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "point": {
+   "layer": "body",
+   "desc": "Point at a target with the free arm.",
+   "params": {
+    "at": {
+     "type": "target",
+     "default": null,
+     "desc": "a mark ('tent', 'plow', 'nina.torch'...), a prop id, or [x, y] / [x, y, z]"
+    }
+   },
+   "stages": {
+    "anticipation": "-",
+    "action": "arm shoots out with overshoot"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "reach": {
+   "layer": "body",
+   "desc": "Reach a hand to a world point (touch/press).",
+   "params": {
+    "hand": {
+     "type": "R|L",
+     "default": "L",
+     "desc": "which hand"
+    },
+    "at": {
+     "type": "target",
+     "default": null,
+     "desc": "a mark ('tent', 'plow', 'nina.torch'...), a prop id, or [x, y] / [x, y, z]"
+    },
+    "arrive": {
+     "type": "0..1",
+     "default": 0.6,
+     "desc": "arrival time"
+    },
+    "event": {
+     "type": "str",
+     "default": "touch",
+     "desc": "event name at contact"
+    }
+   },
+   "stages": {
+    "action": "hand travels to the target",
+    "reaction": "contact event"
+   },
+   "events": [
+    "touch"
+   ],
+   "status": "built"
+  },
+  "push_up": {
+   "layer": "body",
+   "desc": "Both palms on the ground beside the hips (to get up from sitting).",
+   "params": {},
+   "stages": {
+    "action": "palms plant on the snow"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "plant": {
+   "layer": "body",
+   "desc": "Plant the held torch upright in the snow at a point.",
+   "params": {
+    "at": {
+     "type": "target",
+     "default": null,
+     "desc": "a mark ('tent', 'plow', 'nina.torch'...), a prop id, or [x, y] / [x, y, z]"
+    }
+   },
+   "stages": {
+    "action": "push it into the snow"
+   },
+   "events": [
+    "plant"
+   ],
+   "status": "built"
+  },
+  "flash": {
+   "layer": "body",
+   "desc": "Raise the torch to signal (pair with torch state flash).",
+   "params": {
+    "phi": {
+     "type": "deg",
+     "default": 0,
+     "desc": "direction"
+    }
+   },
+   "stages": {
+    "action": "arm raised, thumb clicks"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "shrug": {
+   "layer": "body",
+   "desc": "Shrug.",
+   "params": {},
+   "stages": {
+    "action": "shoulders up, palm out",
+    "reaction": "drop"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "look": {
+   "layer": "meta",
+   "desc": "Eyes lead, head and chest follow with lag + a blink on big turns. Holds until the next look.",
+   "params": {
+    "at": {
+     "type": "target",
+     "default": null,
+     "desc": "a mark ('tent', 'plow', 'nina.torch'...), a prop id, or [x, y] / [x, y, z]"
+    },
+    "side": {
+     "type": "L|R",
+     "default": null,
+     "desc": "for targets behind her: over which shoulder"
+    },
+    "amount": {
+     "type": "0..1",
+     "default": 1.0,
+     "desc": "how much she turns"
+    }
+   },
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "face": {
+   "layer": "meta",
+   "desc": "Expression (blends; shock/surprise/joy pop with overshoot).",
+   "params": {
+    "face": {
+     "type": "enum",
+     "default": "neutral",
+     "desc": "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug"
+    },
+    "blend": {
+     "type": "frames",
+     "default": 4,
+     "desc": "transition"
+    }
+   },
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "torch": {
+   "layer": "meta",
+   "desc": "Torch light state.",
+   "params": {
+    "state": {
+     "type": "enum",
+     "default": "on",
+     "desc": "on off die flare flash"
+    },
+    "count": {
+     "type": "int",
+     "default": 3,
+     "desc": "flash: flashes per burst"
+    },
+    "period": {
+     "type": "frames",
+     "default": 8,
+     "desc": "flash period"
+    },
+    "gap": {
+     "type": "frames",
+     "default": 14,
+     "desc": "pause between bursts"
+    },
+    "times": {
+     "type": "int",
+     "default": 1,
+     "desc": "bursts"
+    }
+   },
+   "status": "validated",
+   "boards": [
+    "flashlight_v2"
+   ]
+  },
+  "blink": {
+   "layer": "meta",
+   "desc": "An extra blink (automatic blinks always run).",
+   "params": {},
+   "status": "built"
+  }
+ },
+ "shots": {
+  "wide": "establish space; never a static opening",
+  "full": "whole body action",
+  "medium": "waist up: gesture + face",
+  "close": "face (emotion); camera at/below eye level",
+  "xclose": "eyes/mouth",
+  "insert": "the key object",
+  "low": "hero / threat / big physical action",
+  "high": "isolation, overview",
+  "ots": "what she sees, with her in frame",
+  "pov": "her eyes",
+  "track": "follows travel",
+  "fixed": "locked-off position"
+ },
+ "shot_params": [
+  "on",
+  "az",
+  "dist",
+  "height",
+  "lens",
+  "aim_dz",
+  "look",
+  "move",
+  "amount",
+  "rack",
+  "rack_at",
+  "follow",
+  "handheld",
+  "shake_on",
+  "fstop",
+  "focus",
+  "side",
+  "pos",
+  "roll",
+  "dx",
+  "fill",
+  "whoosh",
+  "t",
+  "type"
+ ],
+ "moves": [
+  "none",
+  "push",
+  "pull",
+  "orbit",
+  "crane_up",
+  "crane_down",
+  "zoom"
+ ],
+ "sfx": [
+  "sting",
+  "joy",
+  "horn",
+  "whoosh",
+  "impact",
+  "smack",
+  "rattle",
+  "flare",
+  "step"
+ ]
+}

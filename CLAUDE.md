@@ -51,5 +51,21 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
 - Production goes through the **director** (`studio/director/`, guide: `studio/BOARD_GUIDE.md`): idea/script ->
   storyboard `studio/boards/<name>.json` -> `check_board.py` -> cloud render -> captions + sound -> 1080x1920 MP4,
   30 fps. New stories are new boards, never new engine code; a missing action/prop/set is added to the library.
+- **Character performance standards (user, 2026-12-03, permanent):**
+  1. Every movement comes from the reusable library (`studio/director/motion.py`), listed with parameters, acting
+     stages and validation status in the catalogue (`studio/director/catalogue.py` -> `studio/catalogue.json`).
+     Stories sequence and tune library movements; they never contain one-off animation code. A missing movement is
+     added to the library, validated, then marked `validated` in the catalogue.
+  2. Every important action has **anticipation -> action -> reaction** (e.g. a fall: loses balance, tries to recover,
+     falls, contact, reacts to the impact). No skipped in-between movement.
+  3. Transitions blend (positions linear, hand orientation by slerp with continuity), with anticipation,
+     follow-through (hand springs), weight transfer, planted feet, wrist/knee limits and turn-speed limits.
+  4. Hands, feet and eyes hit their targets; contacts are frame exact; objects react (props, snow, light, sound).
+  5. Each story event is a coordinated performance: body + face + eyes + object + camera + sound on the same frame.
+  6. **Validate before any expensive render:** `./studio/preview.sh <board> <dir>` = animatic + numerical
+     validator (`director/validate.py`: joints, ground contact, foot sliding, balance, contacts, pose pops,
+     framing). Must show **0 FAIL**; every WARN is looked at in the animatic. Numbers complement eyes, never replace
+     them. Then low-res stills, then the full render. Deliver the animatic with every render.
+  7. Grow the library incrementally, story by story: implement what the current story needs first.
 - 5-s approval demo first; the full 33-s blizzard story (`free/stories/a_blizzard_with`, its existing voice take)
   only after the user approves the demo's movement and storytelling.

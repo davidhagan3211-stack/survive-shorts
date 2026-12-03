@@ -2,15 +2,15 @@
 
 python studio/director/check_board.py studio/boards/<name>.json      -> exit 1 on any FAIL; WARN lines are advice
 """
-import json, sys
+import json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from catalogue import CATALOGUE, SHOTS as SHOT_DOC, SHOT_PARAMS, MOVES
 
-LEG = {"walk", "trudge", "run", "sneak", "back", "turn", "crouch", "rise", "fall_back", "sit", "jump", "stand"}
-BODY = {"aim", "hug", "brace", "shake", "peer", "smack", "recoil", "flail", "wave", "point", "reach", "push_up", "plant",
-        "flash", "shrug", "dazed", "hold_up"}
-META = {"look", "face", "torch", "blink"}
-FACES = {"neutral", "cold", "strain", "determined", "surprised", "shock", "scared", "annoyed", "curious", "wince", "dazed",
-         "joy", "relief", "deadpan", "smug"}
-SHOTS = {"wide", "full", "medium", "close", "xclose", "insert", "low", "high", "ots", "pov", "track", "fixed"}
+LEG = {k for k, v in CATALOGUE.items() if v["layer"] == "legs"}
+BODY = {k for k, v in CATALOGUE.items() if v["layer"] == "body"}
+META = {k for k, v in CATALOGUE.items() if v["layer"] == "meta"}
+FACES = set(CATALOGUE["face"]["params"]["face"]["desc"].split())
+SHOTS = set(SHOT_DOC)
 ROLES = {"hook", "setup", "problem", "reaction", "clue", "help", "turn", "twist", "payoff", "suspense", "discovery"}
 STATIC_MAX = 1.0        # s without any body/leg action starting or running
 SHOT_MAX = 3.0
@@ -44,6 +44,12 @@ def check(b):
             p = d[4] if len(d) > 4 else {}
             if act not in LEG | BODY | META:
                 F(f"beat {i}: unknown action '{act}'")
+            if act in CATALOGUE:
+                for k in p:
+                    if k not in CATALOGUE[act]["params"] and k not in ("blend", "hold"):
+                        F(f"beat {i}: {act} has no parameter '{k}' (catalogue: {sorted(CATALOGUE[act]['params'])})")
+                if CATALOGUE[act]["status"] != "validated":
+                    W(f"beat {i}: '{act}' is not validated yet: check it closely in the animatic")
             if act == "face" and p.get("face") not in FACES:
                 F(f"beat {i}: unknown face '{p.get('face')}'")
             if act in LEG | BODY and (t1 is None or t1 <= t0):
@@ -53,6 +59,11 @@ def check(b):
         for sh in ([s] if isinstance(s, dict) else (s or [])):
             if sh.get("type") not in SHOTS:
                 F(f"beat {i}: unknown shot type {sh.get('type')}")
+            for k in sh:
+                if k not in SHOT_PARAMS:
+                    F(f"beat {i}: shot has no parameter '{k}'")
+            if sh.get("move", "none") not in MOVES:
+                F(f"beat {i}: unknown camera move {sh.get('move')}")
             shots.append(sh)
     shots.sort(key=lambda s: s["t"][0])
     phys = sorted([a for a in acts if a[0] in LEG | BODY and a[0] != "stand"], key=lambda a: a[1])
