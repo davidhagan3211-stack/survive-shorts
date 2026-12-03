@@ -156,6 +156,7 @@ chains = {"pony": Chain(3, None, stiff=0.06, damp=0.92, drag=0.35, grav=0.8),
           "pom": Chain(1, None, stiff=0.35, damp=0.85, drag=0.15, grav=0.4)}
 cuts = sorted({fr(s["t"][0]) for b in board["beats"] for s in ([b["shot"]] if isinstance(b.get("shot"), dict) else b.get("shot", []))})
 anchors = {}            # frame -> {name: Vector}
+BEAM = {}               # frame -> (lens pos, beam dir)
 VAL = Validator(Wd.height)
 PROPLOG = {}
 face_log = {}
@@ -205,6 +206,7 @@ for f in range(1, N + 1):
     Rr, pr = out["hand.R"]
     lens_w = pr + Rr @ (LENS_REST - REST["hand.R"])
     prev_holder["lens"] = lens_w
+    BEAM[f] = (lens_w.copy(), (Rr @ Vector((0, -1, 0))).normalized())   # flashlight beam (validator: glare)
     anchors[f] = {"nina.head": ph + Rh @ (HC - REST["head"]), "nina.chest": out["spine"][1] + out["spine"][0] @ Vector((0, 0, 0.12)),
                   "nina.root": L["root"].copy() + Vector((0, 0, 0.0)), "nina.pelvis": out["pelvis"][1].copy(), "nina.torch": lens_w,
                   "mouth": ph + Rh @ (HC + MOUTH_D * HR - REST["head"]), "plow": targets["plow"](f), "plow_lights": targets["plow_lights"](f),
@@ -563,6 +565,19 @@ for f in range(1, N + 1):
         VAL.add("FAIL", f, "framing", f"{hid[0][0]} hidden behind '{hid[0][1]}' in a {st} shot")
     elif hid:
         VAL.add("WARN", f, "framing", f"{hid[0][0]} partly hidden behind '{hid[0][1]}' in a {st} shot")
+# glare (validator): a lit flashlight beam pointing into the lens floods the frame white through the fog
+for f in range(1, N + 1):
+    if f not in CAM or f not in BEAM or face_log[f][1] < 0.3:
+        continue
+    lp, bd = BEAM[f]
+    to_cam = CAM[f][0] - lp
+    if to_cam.length < 1e-6:
+        continue
+    ang = math.degrees(bd.angle(to_cam.normalized()))
+    if ang < 22:
+        VAL.add("FAIL", f, "framing", f"flashlight beam points into the lens ({ang:.0f} deg): white-out glare", ang)
+    elif ang < 38:
+        VAL.add("WARN", f, "framing", f"flashlight beam close to the lens ({ang:.0f} deg)", ang)
 FAILS = VAL.report(os.path.join(OUT, "validation.json"))
 
 # ================================================================= outputs for sound/captions + animatic
