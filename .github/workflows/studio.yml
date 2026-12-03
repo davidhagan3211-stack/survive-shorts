@@ -9,8 +9,10 @@ on:
       frames: {description: "Frames: 1-150 or 1,40,90", default: "1,60,120"}
       parts: {description: "Runners to split the frames over", default: "1"}
       args: {description: "Extra args for the script", default: ""}
+      recover: {description: "Run id: only render the frames that run is missing", default: ""}
 permissions:
   contents: read
+  actions: read
 env:
   BLENDER: "4.5.17"
 jobs:
@@ -26,7 +28,7 @@ jobs:
   render:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
@@ -60,15 +62,31 @@ jobs:
           FRAMES: ${{ inputs.frames }}
           SCRIPT: ${{ inputs.script }}
           ARGS: ${{ inputs.args }}
+          RECOVER_RUN: ${{ inputs.recover }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$SCRIPT" =~ ^studio/[a-z0-9_/]+\.py$ ]] || { echo "::error::bad script"; exit 1; }
           [[ "$FRAMES" =~ ^[0-9,-]+$ ]] || { echo "::error::bad frames"; exit 1; }
+          # frame recovery: with RECOVER_RUN set, only render frames that run did not produce
+          if [ -n "$RECOVER_RUN" ]; then
+            gh run download "$RECOVER_RUN" -n studio-frames -D have -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+            gh run download "$RECOVER_RUN" -p 'frames-*' -D have -R "$GITHUB_REPOSITORY" 2>/dev/null || true
+            FRAMES=$(python3 -c "
+          import os,sys
+          spec=sys.argv[1]; out=[]
+          for p in spec.split(','):
+              a,_,b=p.partition('-'); out+=range(int(a),int(b or a)+1)
+          have={int(f[2:6]) for r,_,fs in os.walk('have') for f in fs if f.startswith('f_')}
+          print(','.join(str(f) for f in out if f not in have))" "$FRAMES")
+            echo "recovering frames: $FRAMES"
+          fi
           mkdir -p out
           export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
           time xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX" ~/blender/blender -b --factory-startup \
             -P "$SCRIPT" -- --frames "$FRAMES" --part ${{ matrix.part }} --parts ${{ strategy.job-total }} --out out $ARGS 2>&1 | tail -80
           ls out | head -50
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: frames-${{ matrix.part }}
           path: out/
@@ -83,6 +101,11 @@ jobs:
           pattern: frames-*
           path: parts
           merge-multiple: true
+      - name: Frames from the recovered run
+        if: inputs.recover != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "${{ inputs.recover }}" -p 'frames-*' -D old -R "$GITHUB_REPOSITORY" && find old -name 'f_*.png' -exec cp -n {} parts/ \;
       - name: Video (if there are enough frames) + contact sheet
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
