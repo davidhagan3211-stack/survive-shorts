@@ -106,8 +106,8 @@ RW1 = Track([(1, (-0.33, -0.40, 1.02)), (30, (-0.31, -0.42, 1.00)), (37, (-0.31,
              (64, (-0.21, -0.33, 1.17), "l"), (66, (-0.22, -0.33, 1.19)), (71, (-0.46, -0.22, 1.10), "o"),
              (72, (-0.47, -0.21, 1.10))])
 PHI1 = Track([(1, 0.55), (30, 1.05), (32, 1.10), (36, 1.04)])
-LW1 = Track([(1, (0.06, -0.24, 0.98)), (57, (0.06, -0.24, 0.99)), (62, (0.20, -0.36, 1.80), "o"),
-             (64, (0.20, -0.36, 1.80))])
+LW1 = Track([(1, (0.06, -0.24, 0.98)), (57, (0.06, -0.24, 0.99)), (62, (0.33, -0.16, 1.56), "o"),
+             (64, (0.33, -0.16, 1.56))])
 LW1_after = Track([(66, (0.0, -0.42, 1.30)), (70, (0.12, -0.30, 1.60), "o"), (72, (0.12, -0.30, 1.61))])
 SP1 = Track([(1, (0.17, 0.07, 0.0)), (36, (0.17, 0.06, 0.0)), (45, (0.10, 0.02, -0.06), "b"), (58, (0.12, 0.0, -0.08)),
              (63, (0.10, 0.06, 0.12)), (64, (0.14, 0.0, -0.05), "l"), (66, (0.13, 0.0, -0.03)), (70, (-0.10, -0.06, 0.20), "o"),
@@ -343,7 +343,7 @@ def puff(name, f0, at, vel, life, r0, r1, mat=None):
         t = (f - f0) / life
         a = 0.0 if f < f0 else (1 - t) ** 1.5 * smooth(t / 0.15)
         ob.location = Vector(at) + vel * max(0, f - f0) / 30 + Vector((0, 0, 0.2 * t * t))
-        s = r0 + (r1 - r0) * ease_out(t)
+        s = (r0 + (r1 - r0) * ease_out(t)) * (0.0 if f < f0 or f >= f0 + life else 1.0)
         ob.scale = (s, s, s)
         ob.color = (1, 1, 1, a)
         ob.keyframe_insert("location", frame=f); ob.keyframe_insert("scale", frame=f); ob.keyframe_insert("color", frame=f)
@@ -382,6 +382,9 @@ for f in range(1, 151):
     for h in headlights:
         h.data.energy = 25000 * on
         h.data.keyframe_insert("energy", frame=f)
+    glass = bpy.data.materials["plow_glass"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    glass.default_value = 1.5 * on
+    glass.keyframe_insert("default_value", frame=f)
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 60 * on
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     bon = smooth((f - 90) / 6)
@@ -443,7 +446,7 @@ for f in range(109, 151):
     t = smoother((f - 109) / 41)
     ang = math.radians(38 + 6 * t)
     d = Vector((F2.x * math.cos(ang) - F2.y * math.sin(ang), F2.x * math.sin(ang) + F2.y * math.cos(ang), 0))
-    dist = 2.55 - 0.85 * t
+    dist = 2.6 - 0.5 * t
     pos = d * dist + Vector((0, 0, 0.72 + 0.12 * t))
     pos.z += ground_z(pos.x, pos.y) * 0.5
     tgt = Vector((0, 0, 1.28 + 0.12 * smooth((f - 124) / 8)))
