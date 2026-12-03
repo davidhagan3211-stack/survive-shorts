@@ -135,7 +135,7 @@
     3.5
    ],
    "role": "suspense",
-   "shows": "a noise behind him: he jolts and looks over his shoulder, scared",
+   "shows": "a noise behind him: he jolts and whips round over his shoulder - toward us - scared",
    "reveals": "look over the shoulder, fear",
    "shot": {
     "t": [
@@ -143,10 +143,10 @@
      3.5
     ],
     "type": "close",
-    "az": 25,
-    "dist": 1.4,
+    "az": 135,
+    "dist": 1.6,
     "height": 1.3,
-    "lens": 38,
+    "lens": 36,
     "on": "nina.head",
     "move": "push",
     "amount": 0.1
