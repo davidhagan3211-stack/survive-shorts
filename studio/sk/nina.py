@@ -67,26 +67,49 @@ COL = dict(skin=hexc("#f5c2a0"), jacket=hexc("#e8402e"), pants=hexc("#1d2a4d"), 
 # ---------------------------------------------------------------- character styles (additive: {} = v1 Nina, identical)
 # Same skeleton for every style: all motions, IK targets and the torch grip stay valid. A style only changes mesh
 # volumes, face shapes, hair/hat/clothes and colours.
-STYLES = {
-    "nina": {},
-    "max": {   # male-presenting version (user request 2026-12-03)
+# WARDROBE: an outfit = clothing colours + garment choices; it never touches the identity (face, body, hair, skin).
+# New outfits are added only when a story needs one; each must pass the motion test boards without clipping.
+OUTFITS = {
+    "max_winter": {   # LOCKED with Max v1 (approved 2026-12-03): orange puffer, navy watch cap + neck gaiter
         "col": dict(jacket=hexc("#f0761c"), pants=hexc("#283041"), boot=hexc("#4a2c18"), mitt=hexc("#3b4a5e"),
-                    beanie=hexc("#2c4766"), scarf=hexc("#2c4766"), hair=hexc("#2e1b10"), brow=hexc("#24140b"),
-                    fur=hexc("#e9dcc6")),
+                    beanie=hexc("#2c4766"), scarf=hexc("#2c4766"), fur=hexc("#e9dcc6")),
+        "hat": "watchcap", "scarf": "gaiter",
+    },
+}
+
+# IDENTITY: who the character is. LOCKED once approved (git tag character-max-v1): never redesign these values.
+STYLES = {
+    "nina": {},       # approved v1 (secondary character): the defaults everywhere, identical to look-v1-approved
+    "max": {          # PRIMARY recurring character (approved 2026-12-03)
+        "col": dict(hair=hexc("#2e1b10"), brow=hexc("#24140b")),
         "blush": 0.35,                     # cold cheeks, but less "cute"
         "torso": 1.07, "torso_y": 1.06,    # thicker torso
-        "shoulder": 0.030,                 # extra jacket width at the shoulder line
+        "shoulder": 0.030,                 # extra width at the shoulder line
         "arm": 1.16, "leg": 1.13, "hand": 1.17, "boot": 1.13,
-        "jaw": 0.8,                       # squarer lower face (0 = round)
+        "jaw": 0.8,                        # squarer lower face (0 = round)
         "chin": 0.012,                     # chin pushed slightly forward/down
         "eye": (0.94, 0.97, 0.80),         # eye size scale (x, depth, height): less tall = less cute
         "brow": dict(len=1.15, thick=1.6, arch=0.4, drop=-0.006),
         "mouth_w": 1.12,
         "nose": (0.044, (1.0, 0.95, 0.9)),
         "lid": 5.0,                        # upper lids sit a little lower: calmer, confident look
-        "hair": "short", "hat": "watchcap", "scarf": "gaiter",
+        "hair": "short",
+        "outfit": "max_winter",
     },
 }
+
+
+def resolve_style(style, outfit=None):
+    """identity + outfit -> one flat style dict (outfit colours/garments layered over the identity)."""
+    S = STYLES.get(style, {}) if isinstance(style, str) or style is None else style
+    o = outfit or S.get("outfit")
+    if not o:
+        return S
+    O = OUTFITS[o]
+    R = dict(S)
+    R.update({k: v for k, v in O.items() if k != "col"})
+    R["col"] = dict(S.get("col", {}), **O.get("col", {}))
+    return R
 
 
 # ---------------------------------------------------------------- materials
@@ -268,9 +291,9 @@ def _tube(name, arm, pts, radii, bones, mat, seg=20, per=6, bump=None, ref=Vecto
 
 # ---------------------------------------------------------------- build
 class Nina:
-    def __init__(self, coll, style=None):
+    def __init__(self, coll, style=None, outfit=None):
         self.coll = coll
-        self.S = STYLES.get(style, {}) if isinstance(style, str) or style is None else style
+        self.S = resolve_style(style, outfit)
         self.M = _mats(self.S)
         self._armature()
         self._body()
@@ -860,5 +883,5 @@ class Nina:
         self.glow.data.energy = 6 * on * flare
         self.glow.data.keyframe_insert("energy", frame=f)
         b = self.lens.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-        b.default_value = 30 * on * flare
+        b.default_value = getattr(self, "lens_glow", 30) * on * flare   # render_board lowers it (less glare)
         b.keyframe_insert("default_value", frame=f)

@@ -113,6 +113,10 @@ class Validator:
             self.add("FAIL", f, "framing", "head behind the camera")
             return
         x, y, _ = proj_head
+        if shot_type in ("insert", "pov"):           # the object is the subject: it must stay in frame instead
+            if proj_key is not None and (abs(proj_key[0]) > 0.5 or abs(proj_key[1]) > 0.9):
+                self.add("FAIL", f, "framing", f"key object off frame in a {shot_type} shot")
+            return
         if abs(x) > 0.5 or abs(y) > 0.88:
             self.add("FAIL", f, "framing", f"head off frame ({x:+.2f}, {y:+.2f}) in a {shot_type} shot")
         elif abs(x) > 0.42 or abs(y) > 0.8:

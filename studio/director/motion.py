@@ -21,7 +21,8 @@ WRIST_MAX = math.radians(75)
 HAND_TURN, HAND_TURN_FAST = 18.0, 55.0          # deg per frame
 FAST_ACTS = {"smack", "recoil", "flail", "throw", "catch", "fall_back", "jump", "hold_up", "shake", "jolt", "catch_fall"}
 GROUND_CONTACT = {"catch_fall", "push_up"}
-BLEND_IN = {"fists_up": 7, "peer": 9, "aim": 6, "wave": 6, "hold_up": 3, "smack": 4, "recoil": 2, "flail": 4, "point": 4}   # frames
+BLEND_OUT = {"brace": 16, "wave": 14, "hold_up": 12}   # hand release frames for poses far from the arms' rest (default 10)
+BLEND_IN = {"fists_up": 7, "hug": 11, "brace": 6, "point": 7, "peer": 9, "aim": 6, "wave": 6, "hold_up": 3, "smack": 4, "recoil": 2, "flail": 4}   # frames
 LEG = 0.70                 # thigh + shin
 HIP_Z = 0.80               # pelvis rest height above the root
 ANKLE_Z = 0.10
@@ -264,10 +265,21 @@ class Legs:
     def _turn(self, st, a):
         p = dict(a["p"])
         th = math.radians(p["face"]) if "face" in p else yaw_to(Vector((*p["toward"], 0)) - st["root"])
-        a2 = dict(a)
-        a2["p"] = dict(p, face=math.degrees(th), to=tuple(st["root"].xy), stride=0.3, lift=0.07, sink=STYLES["walk"]["sink"])
-        a2["act"] = "walk"
-        out = self._walk(st, a2)
+        delta = wrap(th - st["yaw"])
+        n = max(1, math.ceil(abs(delta) / math.radians(75)))   # big turns = several re-planting steps, never a pivot
+        out = {}
+        cur = st
+        f0, f1 = a["f0"], a["f1"]
+        for i in range(n):
+            g0 = f0 + round((f1 - f0) * i / n)
+            g1 = f0 + round((f1 - f0) * (i + 1) / n)
+            a2 = dict(a, f0=g0, f1=g1, act="walk")
+            a2["p"] = dict(p, face=math.degrees(st["yaw"] + delta * (i + 1) / n), to=tuple(cur["root"].xy), stride=0.3,
+                           lift=0.07, sink=STYLES["walk"]["sink"])
+            a2["p"].pop("toward", None)
+            seg = self._walk(cur, a2)
+            out.update(seg)
+            cur = dict(seg[max(seg)])
         return out
 
     # -- stances
@@ -509,7 +521,8 @@ class Legs:
             kl = smoother(clamp(u / 0.45))
             kr = smoother(clamp((u - 0.25) / 0.6))
             ql = feet0["L"].lerp(tl, kl)
-            ql.z = self.gz(ql) - 0.03 + 0.09 * math.sin(math.pi * kl)
+            upl = 0.09 * math.sin(math.pi * kl)
+            ql.z = self.gz(ql) - 0.03 + upl
             qr = feet0["R"].lerp(tr, kr)
             qr.z = self.gz(qr) - 0.01
             pel = pel0.lerp(pel_end, smoother(clamp((u - 0.15) / 0.85)))
@@ -517,6 +530,8 @@ class Legs:
             s2["knee"] = {"R": fw * 0.4 + Vector((0, 0, -1)) - R * 0.1, "L": fw + Vector((0, 0, 0.4)) + R * 0.1}
             s2["fyaw"] = {"R": th - 0.05, "L": th + 0.1}
             s2["toe_down"] = {"R": kr}
+            if upl > 0.004:
+                s2["lift"] = {"L": 0.5}                 # the stepping foot is in the air (not floating)
             if f == f0 + down:
                 self.events.append(dict(f=f, type="step", who=self.name, pos=tuple(qr), style="land"))
             out[f] = s2
@@ -685,7 +700,7 @@ def act_point(f, a, ctx):
     """Point at a world target with the free (left) arm. p.at: [x,y,z] or a named target."""
     d = ctx["chest_dir"](a["p"]["at"])
     k = back_out(_u(f, a) / 0.3) if _u(f, a) < 0.3 else 1.0
-    w = V((0.18, 0, 1.12)) + d * 0.55 * min(1.0, k)
+    w = V((0.18, 0, 1.12)) + d * 0.46 * min(1.0, k)      # full but reachable extension
     return {"hand.L": {"wrist": w, "fwd": V((-1, 0, 0)), "fingers": d, "pole": V((0.8, 0.2, -0.6))}, "shrug.L": 0.1}
 
 
@@ -721,7 +736,9 @@ def act_plant(f, a, ctx):
     k = smoother(clamp(u / 0.55))
     push = 0.06 * smooth(clamp((u - 0.55) / 0.25))
     g = tgt + V((0, 0, 0.20 - push))
+    lean = 0.5 * smoother(clamp(u / 0.45))          # bends over the spot: the snow is out of reach otherwise
     return {"hand.R": {"world_target": g, "k": k, "world_fwd": V((0, 0, 1)), "pole": V((-0.7, 0.4, -0.6))},
+            "spine": (lean, 0.0, 0.0), "neck": (-0.25 * lean, 0, 0), "shrug.R": 0.1 * lean,
             "_ev": [("plant", a["f0"] + round((a["f1"] - a["f0"]) * 0.8))]}
 
 
@@ -929,11 +946,16 @@ FACES = {
     "neutral": {},
     "cold": dict(brow=(-0.006, 14), lidU=-30, lidD=-45, mouth={"grit": 0.6}, teeth=0.5, chatter=True),
     "strain": dict(brow=(-0.009, 18), lidU=-25, lidD=-40, mouth={"grit": 0.9}, teeth=0.55),
-    "determined": dict(brow=(-0.008, 18), lidU=-35, lidD=-45, mouth={"grit": 0.3, "frown": 0.2}, teeth=0.2),
-    "surprised": dict(brow=(0.03, -12), lidU=-75, lidD=-65, mouth={"o": 0.5}, pupil=1.1, pop=True),
-    "shock": dict(brow=(0.035, -14), lidU=-85, lidD=-78, mouth={"o": 0.85}, pupil=0.72, pop=True),
-    "scared": dict(brow=(0.025, -18), lidU=-80, lidD=-70, mouth={"frown": 0.6, "o": 0.3}, pupil=0.75),
-    "annoyed": dict(brow=(-0.01, 20), lidU=-22, lidD=-35, mouth={"grit": 1.0}, teeth=0.55),
+    # determined = level, low brows, eyes OPEN and focused, set mouth, chin down (forward intent)
+    "determined": dict(brow=(-0.007, 11), lidU=-42, lidD=-48, mouth={"grit": 0.2, "frown": 0.12}, teeth=0.05, head=(0.06, 0, 0)),
+    # surprised = brows high and FLAT, round open mouth, big pupils, head pulls back (open, not threatened)
+    "surprised": dict(brow=(0.034, -3), lidU=-78, lidD=-66, mouth={"o": 0.62}, pupil=1.18, pop=True, head=(-0.07, 0, 0)),
+    "shock": dict(brow=(0.038, -8), lidU=-88, lidD=-80, mouth={"o": 0.9}, pupil=0.7, pop=True, head=(-0.1, 0, 0)),
+    # scared = inner brows up and drawn together, mouth stretched wide (teeth), tiny pupils, trembling, head ducks
+    "scared": dict(brow=(0.022, -24), lidU=-80, lidD=-68, mouth={"frown": 0.55, "grit": 0.4}, teeth=0.3, pupil=0.62,
+                   tremble=0.5, head=(0.06, 0, 0)),
+    # annoyed = steep angry brows, NARROW eyes, tight mouth, head cocked (not forward)
+    "annoyed": dict(brow=(-0.012, 25), lidU=-18, lidD=-32, mouth={"grit": 0.55, "frown": 0.45}, teeth=0.2, head=(0.0, 0.07, 0.04)),
     "curious": dict(brow={"R": (0.0, 8), "L": (0.03, -8)}, lidU=-45, lidD=-55, mouth={"o": 0.15}, pupil=1.15),
     "wince": dict(brow=(-0.012, 24), lidU=92, lidD=25, mouth={"wince": 1.0}, teeth=0.5),
     "dazed": dict(brow=(0.01, -4), lidU=-5, lidD=-50, mouth={"o": 0.25}, pupil=0.8, wobble=True),
@@ -941,6 +963,29 @@ FACES = {
     "relief": dict(brow=(0.015, -10), lidU=-20, lidD=-30, mouth={"grin": 0.6}, teeth=0.2),
     "deadpan": dict(brow=(0.0, 0.0), lidU=0, lidD=-50, mouth={"frown": 0.15}),
     "smug": dict(brow={"R": (-0.004, 10), "L": (0.02, -6)}, lidU=-25, lidD=-40, mouth={"grin": 0.5}, teeth=0.1),
+    # ---- Max's expanded acting range (2026-12-03). gaze = (x: + her left, z: + up); head = (pitch down, roll, yaw)
+    "confused": dict(brow={"R": (0.026, -10), "L": (-0.004, 12)}, lidU={"R": -55, "L": -40}, lidD=-50,
+                     mouth={"frown": 0.25, "o": 0.12}, gaze=(0.12, 0.10), head=(0.0, 0.14, 0.0)),
+    "suspicious": dict(brow={"R": (-0.010, 18), "L": (-0.002, 10)}, lidU={"R": -14, "L": -26}, lidD={"R": -24, "L": -34},
+                       mouth={"frown": 0.3, "grit": 0.12}, gaze=(0.28, 0.0), head=(0.05, 0.0, -0.12)),
+    "embarrassed": dict(brow=(0.012, -15), lidU=-24, lidD=-40, mouth={"grin": 0.35, "frown": 0.25}, teeth=0.15,
+                        gaze=(-0.12, -0.22), head=(0.13, 0.07, 0.05)),
+    "disgust": dict(brow={"R": (-0.012, 22), "L": (0.0, 9)}, lidU=-20, lidD={"R": -22, "L": -32},
+                    mouth={"frown": 0.7, "wince": 0.45}, teeth=0.2, head=(-0.08, 0.0, 0.1)),
+    "panic": dict(brow=(0.042, -22), lidU=-92, lidD=-82, mouth={"o": 0.6, "frown": 0.5, "grit": 0.25}, teeth=0.3, pupil=0.55,
+                  tremble=1.0, pop=True, head=(-0.06, 0, 0)),
+    "exhausted": dict(brow=(0.006, -9), lidU=-6, lidD=-56, mouth={"o": 0.35}, pupil=0.9, pant=True, head=(0.14, 0.04, 0)),
+    "pain": dict(brow=(-0.011, 26), lidU=62, lidD=12, mouth={"grit": 0.8, "wince": 0.45}, teeth=0.6, tremble=0.4,
+                 head=(0.06, 0.06, 0)),
+    "sarcastic": dict(brow={"R": (-0.006, 10), "L": (0.036, -6)}, lidU=-18, lidD=-36, mouth={"grin": 0.28, "frown": 0.12},
+                      gaze=(0.0, 0.04), head=(-0.05, -0.09, 0.0)),
+    "concentrating": dict(brow=(-0.006, 15), lidU=-28, lidD=-40, mouth={"grit": 0.18, "frown": 0.18}, teeth=0.05,
+                          gaze=(0.0, -0.10), head=(0.08, 0.0, 0.0)),
+    "mischievous": dict(brow={"R": (-0.004, 13), "L": (0.018, -8)}, lidU=-28, lidD=-30, mouth={"grin": 0.75}, teeth=0.32,
+                        gaze=(0.2, 0.0), head=(0.06, 0.09, 0.0)),
+    "disappointed": dict(brow=(0.010, -16), lidU=-14, lidD=-46, mouth={"frown": 0.85}, gaze=(0.0, -0.16), head=(0.12, 0.0, 0.0)),
+    "nervous_laugh": dict(brow=(0.02, -17), lidU=-40, lidD=-30, mouth={"grin": 0.8, "frown": 0.22}, teeth=0.42, tremble=0.35,
+                          gaze=(0.18, -0.04), head=(0.0, 0.06, 0.06)),
 }
 
 
@@ -950,11 +995,20 @@ def face_of(name, f):
     br = d.get("brow")
     if br is not None:
         F["brow"] = {"R": br["R"], "L": br["L"]} if isinstance(br, dict) else {"R": br, "L": br}
-    if "lidU" in d:
-        F["lidU"] = {"R": d["lidU"], "L": d["lidU"]}
-    if "lidD" in d:
-        F["lidD"] = {"R": d["lidD"], "L": d["lidD"]}
+    for k in ("lidU", "lidD"):
+        if k in d:
+            F[k] = dict(d[k]) if isinstance(d[k], dict) else {"R": d[k], "L": d[k]}
     F["mouth"] = dict(d.get("mouth", {}))
+    if "gaze" in d:
+        F["gaze"] = tuple(d["gaze"])
+    tr = d.get("tremble", 0.0)
+    if tr:                                     # fine, fast tremble of brows + lids (fear, panic, pain)
+        j = tr * (math.sin(f * 2.9) + 0.6 * math.sin(f * 5.3 + 1.0))
+        F["brow"] = {s: (F["brow"][s][0] + 0.0012 * j, F["brow"][s][1] + 1.2 * j) for s in "RL"}
+        F["lidU"] = {s: F["lidU"][s] - 2.0 * abs(j) for s in "RL"}
+    if d.get("pant"):                          # out of breath: the mouth pumps
+        F["mouth"]["o"] = F["mouth"].get("o", 0) + 0.18 * math.sin(f * 0.9)
+    F["head"] = tuple(d.get("head", (0.0, 0.0, 0.0)))
     if d.get("chatter"):
         F["mouth"]["grit"] = F["mouth"].get("grit", 0) + 0.25 * math.sin(f * 2.6)
     F["teeth"] = d.get("teeth", 0.0)
@@ -974,6 +1028,8 @@ def blend_face(A, B, w):
     out["teeth"] = lerp(A["teeth"], B["teeth"], w)
     out["pupil"] = lerp(A["pupil"], B["pupil"], w)
     out["gaze"] = (lerp(A["gaze"][0], B["gaze"][0], w), lerp(A["gaze"][1], B["gaze"][1], w))
+    ha, hb = A.get("head", (0, 0, 0)), B.get("head", (0, 0, 0))
+    out["head"] = tuple(lerp(x, y, w) for x, y in zip(ha, hb))
     return out
 
 
@@ -1112,15 +1168,25 @@ class Performer:
                     continue
                 lat.normalize()
                 best = None
-                for i in range(1, 73):
-                    for sgn in (1, -1):
-                        th = sgn * math.radians(2.5 * i)
-                        Rc = Matrix.Rotation(th, 3, lat)
+                sol = {}
+                for sgn in (1, -1):                    # smallest fitting turn in each direction
+                    for i in range(1, 73):
+                        Rc = Matrix.Rotation(sgn * math.radians(2.5 * i), 3, lat)
                         if (Rc @ fg).angle(fore) <= WRIST_MAX + 1e-3:
-                            best = Rc
+                            sol[sgn] = (i, Rc)
                             break
-                    if best is not None:
-                        break
+                if sol:
+                    # hysteresis: keep last frame's direction unless the other is clearly smaller (no 150-deg flips
+                    # when the fingers point nearly back up the arm and both directions are about equal)
+                    prev = getattr(self, "_clamp_sgn", {}).get(s)
+                    pick = min(sol, key=lambda k: sol[k][0])
+                    if prev in sol and sol[prev][0] <= sol[pick][0] + 16:
+                        pick = prev
+                    best = sol[pick][1]
+                    if sol[pick][0] * 2.5 > 14 and getattr(self, "prev_out", None) is not None:
+                        # a big correction is spread over frames: briefly over-bent beats a visible flip
+                        best = Matrix.Rotation(pick * math.radians(14), 3, lat)
+                    self._clamp_sgn = dict(getattr(self, "_clamp_sgn", {}), **{s: pick})
                 if best is not None:
                     h["fingers"] = best @ fg
                     h["fwd"] = best @ fw
@@ -1155,7 +1221,7 @@ class Performer:
         if a["p"].get("hold", True) is False:
             rel = a["f1"] if rel is None else min(rel, a["f1"])
         if rel is not None and f >= rel:
-            nb = 5
+            nb = BLEND_OUT.get(a["act"], 10) if hand else 5
             w *= 1 - smooth((f - rel + 1) / nb)
         return w
 
@@ -1230,7 +1296,7 @@ class Performer:
         base_hands = {"hand.R": P["hand.R"], "hand.L": P["hand.L"]}
         for a in self.body:
             w = self.weight(a, f)
-            if w <= 0:
+            if w <= 0 and self.weight(a, f, hand=True) <= 0:    # hands fade out longer than the body
                 continue
             fe = min(f, a["f1"])
             part = BODY_ACTS[a["act"]](fe if a["release"] is None or f <= a["f1"] else fe, a, ctx)
@@ -1356,6 +1422,19 @@ class Performer:
             hd["fwd"] = self.hand_q[h] @ Vector((0, -1, 0))
             hd["fingers"] = self.hand_q[h] @ Vector((0, 0, -1))
         self._clamp_wrists(P)
+        for h in self.hand_springs:                 # remember what was actually shown (clamped): corrections stay small
+            if not P[h].get("world") and h in self.hand_q and "fingers" in P[h]:
+                q = hand_quat(P[h])
+                if q.dot(self.hand_q[h]) < 0:
+                    q.negate()
+                self.hand_q[h] = q
+        _dbg = os.environ.get("STUDIO_DEBUG_HAND")          # e.g. "L:70-85": print a hand's final targets
+        if _dbg:
+            _s, _r = _dbg.split(":"); _a, _b = map(int, _r.split("-"))
+            if _a <= f <= _b:
+                _h = P["hand." + _s]
+                print("DBG", f, {k: (tuple(round(x, 3) for x in v) if hasattr(v, "__len__") else v) for k, v in _h.items()
+                                 if k in ("wrist", "fwd", "fingers", "pole", "world")})
         # face
         F = base_face()
         cur = None
@@ -1367,13 +1446,21 @@ class Performer:
             if cur is None:
                 F = tgt
             else:
-                k = clamp((f - a["f0"]) / a["p"].get("blend", 4))
+                k = clamp((f - a["f0"]) / a["p"].get("blend", 4 if FACES[nm].get("pop") else 7))
                 k = back_out(k, 2.5) if FACES[nm].get("pop") else smoother(k)
                 F = blend_face(cur, tgt, min(1.15, k))
             cur = F
-        gx = clamp(eye.x * 0.55, -0.35, 0.35) + F["gaze"][0]
-        gz = clamp(-eye.y * 0.5, -0.25, 0.25) + F["gaze"][1]
+        # micro-saccades: the eyes hop to a new tiny offset every ~0.5-1.2 s (alive, never frozen)
+        sk = int((f + 7 * self.rng_seed) / 23)
+        tgt_s = (0.035 * math.sin(sk * 12.9898 + self.rng_seed), 0.022 * math.sin(sk * 78.233 + 1.3))
+        ps = getattr(self, "_sacc", tgt_s)
+        self._sacc = (lerp(ps[0], tgt_s[0], 0.6), lerp(ps[1], tgt_s[1], 0.6))
+        gx = clamp(eye.x * 0.55, -0.35, 0.35) + F["gaze"][0] + self._sacc[0]
+        gz = clamp(-eye.y * 0.5, -0.25, 0.25) + F["gaze"][1] + self._sacc[1]
         F["gaze"] = (gx, gz)
+        hd = F.get("head", (0.0, 0.0, 0.0))         # the head acts with the face (tilt, duck, pull back)
+        if any(hd):
+            P["head"] = tuple(a + b for a, b in zip(P["head"], hd))
         blink_at = [b for b in self.auto_blinks + self.blinks if b <= f < b + 5]
         if turn_speed > 0.25 and (self.prev_head_dir is None or self.prev_head_dir < 0.25):
             self.blinks.append(f)

@@ -57,6 +57,10 @@ ground = Wd.terrain(C_SET)
 tent, tentwind = Wd.tent(C_SET)
 Wd.forest(C_SET)
 plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
+_pf = bpy.data.lights.new("plow_fill", "AREA"); _pf.energy = 0; _pf.size = 3.0; _pf.color = (1.0, 0.85, 0.65)
+plow_fill = bpy.data.objects.new("plow_fill", _pf); C_SET.objects.link(plow_fill); plow_fill.parent = plow
+plow_fill.location = (0, -4.2, 3.6)                       # roof work lights: washes the cab, blade and body from the front
+plow_fill.rotation_euler = (Vector((0, 0, 1.4)) - Vector((0, -4.2, 3.6))).to_track_quat("-Z", "Y").to_euler()
 Wd.sky(sc, density=0.05 * board.get("fog", 1.0))
 focus = bpy.data.objects.new("snowfocus", None); C_SET.objects.link(focus)
 if not NOSNOW and not ANIMATIC:
@@ -106,7 +110,8 @@ targets = {k: Vector(v) for k, v in MARKS.items()}
 targets["plow"] = lambda f: plow_pos(f) + Vector((0, 0, 1.3))
 targets["plow_lights"] = lambda f: plow_pos(f) - Wd.PLOW_DIR * 1.9 + Vector((0, 0, 1.25))
 cast = board["cast"]["nina"]
-nina = Nina(C_CHR, cast.get("style"))          # style: None/"nina" = v1 Nina, "max" = male version (same rig)
+nina = Nina(C_CHR, cast.get("style"), cast.get("outfit"))
+nina.lens_glow = board.get("lens_glow", 14)           # user 2026-12-03: less flashlight glare (beam light unchanged)
 if not cast.get("torch", True):
     for o in C_CHR.objects:
         if o.name.startswith("torch"):
@@ -297,15 +302,15 @@ for (f, pos, yaw, side, dep) in perf.legs.plants:
 for e in events:
     p = Vector(e.get("pos", (0, 0, 0)))
     if e["type"] == "kick":
-        burst(f"kick{e['f']}_", e["f"], p + Vector((0, 0, 0.05)), 5, (0.4, 1.0), (0.008, 0.03), up=1.2, life=(8, 14))
+        burst(f"kick{e['f']}_", e["f"], p + Vector((0, 0, 0.05)), 5, (0.4, 1.0), (0.006, 0.022), up=1.2, life=(8, 14))
     elif e["type"] == "step" and e.get("style") in ("trudge", "back", "run", "land"):
         burst(f"step{e['f']}_", e["f"], p + Vector((0, 0, 0.03)), 4, (0.2, 0.6), (0.01, 0.035), up=0.5, life=(8, 14))
     elif e["type"] == "impact":
-        burst(f"imp{e['f']}_", e["f"], p + Vector((0, 0, 0.1)), 34, (0.8, 2.6), (0.015, 0.07), up=1.4, life=(12, 26))
+        burst(f"imp{e['f']}_", e["f"], p + Vector((0, 0, 0.1)), 26, (0.6, 2.0), (0.007, 0.032), up=1.3, life=(10, 22))
         if breath_m is not None:
             puff(f"impcloud{e['f']}", e["f"], p + Vector((0, 0, 0.15)), Wd.WIND * 0.08, 30, 0.12, 0.55, breath_m)
     elif e["type"] == "thud":
-        burst(f"thud{e['f']}_{e['prop']}", e["f"], p, 14, (0.4, 1.4), (0.01, 0.04), up=1.0, life=(8, 16))
+        burst(f"thud{e['f']}_{e['prop']}", e["f"], p, 12, (0.4, 1.2), (0.006, 0.024), up=1.0, life=(8, 16))
     elif e["type"] == "smack":
         c = anchors[e["f"]]["contact"] or anchors[e["f"]]["nina.torch"]
         burst(f"smack{e['f']}_", e["f"], c, 20, (0.6, 1.6), (0.006, 0.018), up=1.2, life=(9, 16))
@@ -326,6 +331,51 @@ for f in (1, N):
     drift_off.inputs[0].keyframe_insert("default_value", frame=f)
     drift_off.inputs[1].keyframe_insert("default_value", frame=f)
 
+# ================================================================= environment timeline (board "env"; reusable)
+#   "fog":  [[t, mult], ...]   world fog density x mult (whiteout = 3-5)
+#   "dawn": [[t, 0..1], ...]   night sky -> dawn sky, moonlight -> warm low sun
+#   "bury_tent": [t0, t1]      a snow drift grows over the tent
+ENV = board.get("env", {})
+def env_at(keys, t, default):
+    if not keys:
+        return default
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if t0 <= t <= t1:
+            return lerp(v0, v1, smooth((t - t0) / max(1e-6, t1 - t0)))
+    return keys[-1][1]
+if ENV and not ANIMATIC:
+    wn = sc.world.node_tree.nodes
+    fog = wn["fog"]
+    ramp = [n_ for n_ in wn if n_.type == "VALTORGB"][0]
+    night = [tuple(e.color) for e in ramp.color_ramp.elements]
+    dawn_cols = [(*hexc("#f6a77c"), 1), (*hexc("#6f8fc4"), 1)]          # warm horizon, pale blue zenith
+    moon_c0, moon_e0 = tuple(moon.data.color), moon.data.energy
+    d0 = fog.inputs["Density"].default_value
+    for f in range(1, N + 1, 2):
+        t = (f - 1) / FPS
+        fog.inputs["Density"].default_value = d0 * env_at(ENV.get("fog"), t, 1.0)
+        fog.inputs["Density"].keyframe_insert("default_value", frame=f)
+        dw = env_at(ENV.get("dawn"), t, 0.0)
+        for e, c0, c1 in zip(ramp.color_ramp.elements, night, dawn_cols):
+            e.color = tuple(lerp(x, y, dw) for x, y in zip(c0, c1))
+            e.keyframe_insert("color", frame=f)
+        moon.data.color = tuple(lerp(x, y, dw) for x, y in zip(moon_c0, (1.0, 0.78, 0.58)))
+        moon.data.energy = moon_e0 * (1 + 1.6 * dw)
+        moon.data.keyframe_insert("color", frame=f); moon.data.keyframe_insert("energy", frame=f)
+if ENV.get("bury_tent"):
+    bt0, bt1 = ENV["bury_tent"]
+    v_, f_ = uv_sphere(1, 40, 20, (0, 0, 0), zmin=0.0)
+    v_ = [Vector((p_.x * 1.55, p_.y * 1.35, p_.z * 1.25)) * (1 + 0.08 * n1(p_.x * 3 + p_.z, p_.y * 3)) for p_ in v_]
+    mound = mesh_obj("tent_drift", v_, f_, Wd.snow_mat("drift_snow"), coll=C_SET)
+    mound.location = Wd.TENT + Vector((0, 0, Wd.height(Wd.TENT.x, Wd.TENT.y) - 0.05))
+    mound.rotation_euler = (0, 0, Wd.TENT_YAW)
+    for f in range(1, N + 1):
+        k = smooth(clamp(((f - 1) / FPS - bt0) / max(0.1, bt1 - bt0)))
+        mound.scale = (0.75 + 0.25 * k, 0.75 + 0.25 * k, max(0.001, k))
+        mound.keyframe_insert("scale", frame=f)
+
 plow_on_logged = False
 for f in range(1, N + 1):
     pos = plow_pos(f)
@@ -343,7 +393,8 @@ for f in range(1, N + 1):
         h.data.keyframe_insert("energy", frame=f)
     glass = bpy.data.materials["plow_glass"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     glass.default_value = 1.5 * on; glass.keyframe_insert("default_value", frame=f)
-    lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 60 * on
+    lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 28 * on
+    plow_fill.data.energy = 900 * board.get("plow_fill", 1.0) * on; plow_fill.data.keyframe_insert("energy", frame=f)
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     bon = smooth((on - 0.3) / 0.4)
     beacon.data.energy = 16000 * bon; beacon.data.keyframe_insert("energy", frame=f)
@@ -519,12 +570,12 @@ for nn in list(tree.nodes):
     tree.nodes.remove(nn)
 rl = tree.nodes.new("CompositorNodeRLayers")
 gl = tree.nodes.new("CompositorNodeGlare")
-for k, v in (("glare_type", "FOG_GLOW"), ("quality", "HIGH"), ("threshold", 1.2), ("size", 8), ("mix", -0.55)):
+for k, v in (("glare_type", "FOG_GLOW"), ("quality", "HIGH"), ("threshold", 1.6), ("size", 7), ("mix", -0.72)):
     try:
         setattr(gl, k, v)
     except Exception:
         pass
-for k, v in (("Threshold", 1.2), ("Strength", 0.45), ("Size", 0.6)):
+for k, v in (("Threshold", 1.6), ("Strength", 0.28), ("Size", 0.5)):
     if k in gl.inputs:
         gl.inputs[k].default_value = v
 ld = tree.nodes.new("CompositorNodeLensdist")

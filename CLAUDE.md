@@ -34,6 +34,26 @@ this Chromebook only builds scenes, never renders). The user approved the **v1 v
 `look-v1-approved`, render `test-videos/studio_demo_v1.mp4`): Nina's rig and design (`studio/sk/nina.py`), her
 materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Punchy grade, bloom.
 
+- **MAX IS LOCKED (user, 2026-12-03): the primary recurring character.** Identity = `STYLES["max"]` in
+  `sk/nina.py` (git tag `character-max-v1`): face structure, eyes, brows, hair, body proportions, skin, personality
+  (confident, expressive, a little sarcastic), animation style. Never redesign or "improve" these values. Nina =
+  secondary character, also locked (`look-v1-approved`).
+  - Wardrobe: outfits live in `OUTFITS` (sk/nina.py), separate from identity; board cast `"outfit": "<name>"`.
+    Only add an outfit when a story needs it; every outfit must pass the motion test board
+    (`boards/max_motion_test.json`) with no clipping. Current: `max_winter` (default).
+  - Facial acting: presets in `director/motion.py` FACES (27, incl. confused, suspicious, embarrassed, disgust,
+    panic, exhausted, pain, sarcastic, concentrating, mischievous, disappointed, nervous_laugh). Faces blend
+    (7 frames default, pops for shock/surprise/joy/panic), drive the head (tilt/duck/pull back), tremble when
+    afraid, with micro-saccades + automatic blinks. Fear = inner brows up, stretched mouth, tiny pupils, trembling;
+    surprise = flat high brows, round "o", big pupils. Determined = level low brows, open focused eyes; annoyed =
+    steep brows, narrow eyes.
+- **Production (user, 2026-12-03): make publishable videos, not tech demos.** Per story: write
+  `studio/stories/<name>/spec.json` (beats timed to narration sentences, "S3+0.4"; plus an "acting" block: what
+  he wants, the problem, physical response, what changes, emotional arc, the surprise, the ending), compile with
+  `director/compose.py spec words.json boards/<name>.json`, `check_board.py`, `preview.sh` (0 FAIL + look at the
+  animatic), then a **low-res cloud preview** (`--res 0.34 --samples 10 --fast`) for the user's approval, then
+  the full render (1080x1920, 30 fps). Environment changes via board `"env"` (fog, dawn, bury_tent). No purchases
+  without approval.
 - **Character styles** (`STYLES` in `sk/nina.py`, board `"cast": {"nina": {"style": "max"}}`): every character
   shares the one v1 rig/skeleton, so all library motions fit; a style changes only volumes, face shapes, hair,
   hat, clothes and colours. `nina` = approved v1 (default, unchanged), `max` = male version (user request

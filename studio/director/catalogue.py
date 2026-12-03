@@ -126,7 +126,7 @@ CATALOGUE = {
                         "rel": P("deg", None, "look at an angle relative to her facing instead of a target (+ = her left)"), "up": P("0..1", 0.0, "with rel: look up")},
              "status": "validated", "boards": ["flashlight_v2"]},
     "face": {"layer": "meta", "desc": "Expression (blends; shock/surprise/joy pop with overshoot).",
-             "params": {"face": P("enum", "neutral", "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug"),
+             "params": {"face": P("enum", "neutral", "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug confused suspicious embarrassed disgust panic exhausted pain sarcastic concentrating mischievous disappointed nervous_laugh"),
                         "blend": P("frames", 4, "transition")}, "status": "validated", "boards": ["flashlight_v2"]},
     "torch": {"layer": "meta", "desc": "Torch light state.", "params": {"state": P("enum", "on", "on off die flare flash"), "count": P("int", 3, "flash: flashes per burst"),
               "period": P("frames", 8, "flash period"), "gap": P("frames", 14, "pause between bursts"), "times": P("int", 1, "bursts")}, "status": "validated", "boards": ["flashlight_v2"]},

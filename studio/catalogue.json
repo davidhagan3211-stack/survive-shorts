@@ -1008,7 +1008,7 @@
     "face": {
      "type": "enum",
      "default": "neutral",
-     "desc": "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug"
+     "desc": "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug confused suspicious embarrassed disgust panic exhausted pain sarcastic concentrating mischievous disappointed nervous_laugh"
     },
     "blend": {
      "type": "frames",
