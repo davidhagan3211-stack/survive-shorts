@@ -216,8 +216,18 @@ for e in ev:
         joy(s)
     elif ty == "horn":
         horn(s)
-    elif ty in ("plant", "touch"):
+    elif ty in ("plant", "touch", "grab"):
         crunch(s, 0.8)
+    elif ty == "throw":
+        whoosh(s - int(0.08 * SR), 0.3, 0.55)
+    elif ty == "release":
+        click(s, 0.2)
+    elif ty == "thud":
+        impact(s, 0.45 * e.get("strength", 1.0))
+    elif ty == "scrape":
+        if e["f"] % 3 == 0:
+            n = int(0.12 * SR)
+            add(lowpass(noise(n), 900) * env(n, 0.01, 0.05) * 2, s, 0.25, 0.0)
     elif ty == "cut" and e.get("move") == "whip":
         whoosh(s - int(0.15 * SR), 0.3, 0.4)
 

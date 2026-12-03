@@ -18,6 +18,8 @@ from director.camera import plan_shot
 from director.validate import Validator, LIMB
 from director.motion import LEG_ACTS, BODY_ACTS
 from director.catalogue import CATALOGUE
+from director.macros import MACROS, expand
+from director import props as PR
 _code = set(LEG_ACTS) | set(BODY_ACTS) | {"stand"}
 _cat = {k for k, v in CATALOGUE.items() if v["layer"] in ("legs", "body")}
 assert _code == _cat, f"motion.py and catalogue.py disagree: code-only {_code - _cat}, catalogue-only {_cat - _code}"
@@ -110,10 +112,20 @@ if not cast.get("torch", True):
         if o.name.startswith("torch"):
             o.hide_render = True
 acts = []
+sfx_extra = []
 for beat in board["beats"]:
+    todo = []
     for d in beat.get("do", []):
+        if d[1] in MACROS:
+            todo += expand(d[0], d[1], d[2], d[3], d[4] if len(d) > 4 else {})
+        else:
+            todo.append(d)
+    for d in todo:
         who, act, t0, t1 = d[0], d[1], d[2], d[3]
         p = d[4] if len(d) > 4 else {}
+        if act == "sfx":
+            sfx_extra.append({"t": t0, "s": p["s"]})
+            continue
         a = {"act": act, "f0": fr(t0), "f1": fr(t1 if t1 is not None else t0), "p": dict(p)}
         if act == "face":
             a["p"].setdefault("face", p.get("face"))
@@ -121,6 +133,13 @@ for beat in board["beats"]:
         if act == "smack" and p.get("fixes"):
             fh = a["f0"] + round((a["f1"] - a["f0"]) * p.get("hit", 0.6))
             acts.append({"act": "torch", "f0": fh, "f1": fh, "p": {"state": "flare"}})
+PROPS = {}
+for pid, spec in board.get("props", {}).items():
+    obj = None if ANIMATIC else PR.build(pid, spec, C_SET)
+    PROPS[pid] = PR.Prop(pid, spec, Wd.height, obj)
+    targets[f"prop:{pid}"] = (lambda pr: lambda f: pr.pos.copy())(PROPS[pid])
+    targets[f"prop:{pid}:grip"] = (lambda pr: lambda f: pr.grip_point())(PROPS[pid])
+    targets[f"prop_half:{pid}"] = (lambda pr: lambda: max(pr.half.x, pr.half.y))(PROPS[pid])
 perf = Performer("nina", nina, cast["at"], math.radians(cast.get("face", 0)), acts, N, Wd.height, targets, events,
                  holding=cast.get("torch", True), seed=3)
 prev_holder = {}
@@ -133,6 +152,7 @@ chains = {"pony": Chain(3, None, stiff=0.06, damp=0.92, drag=0.35, grav=0.8),
 cuts = sorted({fr(s["t"][0]) for b in board["beats"] for s in ([b["shot"]] if isinstance(b.get("shot"), dict) else b.get("shot", []))})
 anchors = {}            # frame -> {name: Vector}
 VAL = Validator(Wd.height)
+PROPLOG = {}
 face_log = {}
 TRACK = {}
 for f in range(1, N + 1):
@@ -152,6 +172,16 @@ for f in range(1, N + 1):
     P["chains"] = pts
     out = nina.solve(P)
     perf.prev_out = out
+    if PROPS:
+        hands = {h: Matrix.Translation(out[h][1]) @ out[h][0].to_4x4() for h in ("hand.R", "hand.L")}
+        evs = [e for e in events if e["f"] == f and "prop" in e]
+        for e in evs:
+            if e["type"] == "grab":          # contact check: the palm reaches the grip
+                VAL.contact(f, f"grab {e['prop']}", out[e["hand"]][1] - Vector((0, 0, 0.075)), PROPS[e["prop"]].grip_point(), tol=0.05)
+        for pr in PROPS.values():
+            pr.step(f, evs, hands, out["pelvis"][1], events)
+            if not ANIMATIC:
+                pr.key(f)
     # ---- numerical validation of this frame
     bones = nina.arm.data.bones
     tails = {n: out[n][1] + out[n][0] @ (Vector(bones[n].tail_local) - Vector(bones[n].head_local)) for n in LIMB}
@@ -186,6 +216,7 @@ for f in range(1, N + 1):
         TRACK[f]["nose"] = (hcw, hcw + Rh @ Vector((0, -0.32, 0)))
     TRACK[f]["_pz"] = out["pelvis"][1].z - Wd.height(out["pelvis"][1].x, out["pelvis"][1].y)
     TRACK[f]["_yaw"] = L["yaw"]
+    PROPLOG[f] = {k: pr.pos.copy() for k, pr in PROPS.items()}
     TRACK[f]["_torch"] = torch
 print(f"PERFORMANCE BAKED in {time.time() - T0:.1f}s, {len(events)} events")
 
@@ -273,6 +304,8 @@ for e in events:
         burst(f"imp{e['f']}_", e["f"], p + Vector((0, 0, 0.1)), 34, (0.8, 2.6), (0.015, 0.07), up=1.4, life=(12, 26))
         if breath_m is not None:
             puff(f"impcloud{e['f']}", e["f"], p + Vector((0, 0, 0.15)), Wd.WIND * 0.08, 30, 0.12, 0.55, breath_m)
+    elif e["type"] == "thud":
+        burst(f"thud{e['f']}_{e['prop']}", e["f"], p, 14, (0.4, 1.4), (0.01, 0.04), up=1.0, life=(8, 16))
     elif e["type"] == "smack":
         c = anchors[e["f"]]["contact"] or anchors[e["f"]]["nina.torch"]
         burst(f"smack{e['f']}_", e["f"], c, 20, (0.6, 1.6), (0.006, 0.018), up=1.2, life=(9, 16))
@@ -365,6 +398,8 @@ for i, sh in enumerate(shots):
 for b in board["beats"]:
     for sf in b.get("sfx", []):
         events.append(dict(f=fr(sf["t"]), type=sf["s"], gain=sf.get("gain", 1.0)))
+for sf in sfx_extra:
+    events.append(dict(f=fr(sf["t"]), type=sf["s"]))
 
 if not ANIMATIC:
     for c, f0, f1, sh in cams:
@@ -412,7 +447,8 @@ for c, f0, f1, sh in cams:
         shot_of[f] = sh["type"]
 for f in range(1, N + 1):
     if f in CAM:
-        VAL.framing(f, shot_of.get(f, "?"), proj(anchors[f]["nina.head"], CAM[f]), proj(anchors[f]["nina.torch"], CAM[f]))
+        VAL.framing(f, shot_of.get(f, "?"), proj(anchors[f]["nina.head"], CAM[f]),
+                    proj(anchors[f]["nina.torch"], CAM[f]) if cast.get("torch", True) else None)
 FAILS = VAL.report(os.path.join(OUT, "validation.json"))
 
 # ================================================================= outputs for sound/captions + animatic
@@ -435,6 +471,7 @@ if ANIMATIC:
         an.append({"f": f, "bones": bones, "head": proj(anchors[f]["nina.head"], c), "torch": proj(anchors[f]["nina.torch"], c),
                    "lvl": TRACK[f]["_torch"], "pz": round(TRACK[f]["_pz"], 3), "plow": proj(anchors[f]["plow_lights"], c), "plow_on": plow_at((f - 1) / FPS)[1],
                    "grid": grid, "tent": proj(Wd.TENT + Vector((0, 0, 0.6)), c),
+                   "props": {k: proj(v, c) for k, v in PROPLOG.get(f, {}).items()},
                    "face": {k: face_log[f][0][k] for k in ("lidU", "brow", "mouth")}})
     json.dump({"frames": an, "events": [{k: (list(v) if isinstance(v, (tuple, Vector)) else v) for k, v in e.items()} for e in events],
                "board": board}, open(os.path.join(OUT, "animatic.json"), "w"))

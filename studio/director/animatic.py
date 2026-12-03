@@ -54,6 +54,11 @@ for fr in frames:
         r = 6 + 10 * fr["plow_on"]
         for dx in (-r, r):
             dr.ellipse([q[0] + dx - r / 2, q[1] - r / 2, q[0] + dx + r / 2, q[1] + r / 2], fill=(255, 250, 210))
+    for pid, q in fr.get("props", {}).items():
+        q = px(q)
+        if q:
+            dr.rectangle([q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7], fill=(200, 130, 60))
+            dr.text((q[0] + 9, q[1] - 7), pid, fill=(230, 170, 100), font=font)
     for name, (h, tl) in fr["bones"].items():
         a, b = px(h), px(tl)
         if a and b:

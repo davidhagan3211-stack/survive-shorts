@@ -34,7 +34,10 @@
    "events": [
     "step"
    ],
-   "status": "built"
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
   },
   "trudge": {
    "layer": "legs",
@@ -211,7 +214,10 @@
     "reaction": "hold low"
    },
    "events": [],
-   "status": "built"
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
   },
   "rise": {
    "layer": "legs",
@@ -223,7 +229,10 @@
     "reaction": "straighten"
    },
    "events": [],
-   "status": "built"
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
   },
   "fall_back": {
    "layer": "legs",
@@ -292,6 +301,92 @@
     "anticipation": "crouch",
     "action": "launch + air",
     "reaction": "land with a knee bend"
+   },
+   "events": [
+    "step"
+   ],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "stumble": {
+   "layer": "legs",
+   "desc": "Trip, lurch forward off balance, two quick catch steps, recover.",
+   "params": {
+    "by": {
+     "type": "m",
+     "default": 1.0,
+     "desc": "distance along the current facing"
+    },
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    }
+   },
+   "stages": {
+    "anticipation": "lead foot snags",
+    "action": "torso pitches, fast catch steps",
+    "reaction": "straightens (pair: flail, surprised -> relief)"
+   },
+   "events": [
+    "whoosh",
+    "step"
+   ],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "fall_forward": {
+   "layer": "legs",
+   "desc": "Fall forward onto hands and knees (pair with catch_fall; or use the trip_fall macro).",
+   "params": {
+    "impact": {
+     "type": "0..1",
+     "default": 0.55,
+     "desc": "knee contact time"
+    },
+    "forward": {
+     "type": "m",
+     "default": 0.35,
+     "desc": "how far she pitches"
+    },
+    "strength": {
+     "type": "0..2",
+     "default": 0.8,
+     "desc": "impact size"
+    }
+   },
+   "stages": {
+    "anticipation": "pitches past balance",
+    "action": "drops, hands shoot out",
+    "reaction": "impact, holds on all fours"
+   },
+   "events": [
+    "whoosh",
+    "impact"
+   ],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "kneel": {
+   "layer": "legs",
+   "desc": "Down onto the right knee, left foot forward (ground work: plant, dig, pick up).",
+   "params": {
+    "down": {
+     "type": "frames",
+     "default": 12,
+     "desc": "time to get down"
+    }
+   },
+   "stages": {
+    "anticipation": "left foot steps forward",
+    "action": "lowers onto the knee",
+    "reaction": "settles, leans in"
    },
    "events": [
     "step"
@@ -662,6 +757,215 @@
    "events": [],
    "status": "built"
   },
+  "grab": {
+   "layer": "body",
+   "desc": "Reach for a prop and take it (palm-down contact, the prop attaches to the hand).",
+   "params": {
+    "prop": {
+     "type": "id",
+     "default": null,
+     "desc": "prop id"
+    },
+    "hand": {
+     "type": "R|L",
+     "default": "R",
+     "desc": "which hand"
+    },
+    "arrive": {
+     "type": "0..1",
+     "default": 0.6,
+     "desc": "contact time"
+    }
+   },
+   "stages": {
+    "anticipation": "eyes on it, hand travels",
+    "action": "contact (event grab)",
+    "reaction": "lifts it to carry"
+   },
+   "events": [
+    "grab"
+   ],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "drop": {
+   "layer": "body",
+   "desc": "Let go of a held prop: it falls, bounces, settles.",
+   "params": {
+    "prop": {
+     "type": "id",
+     "default": null,
+     "desc": "prop id"
+    },
+    "hand": {
+     "type": "R|L",
+     "default": "R",
+     "desc": "which hand"
+    }
+   },
+   "stages": {
+    "action": "fingers open (event release)",
+    "reaction": "hand flicks up"
+   },
+   "events": [
+    "release",
+    "thud"
+   ],
+   "status": "built"
+  },
+  "throw": {
+   "layer": "body",
+   "desc": "Throw a held prop at a target (aimed ballistic flight, bounces, settles).",
+   "params": {
+    "prop": {
+     "type": "id",
+     "default": null,
+     "desc": "prop id"
+    },
+    "at": {
+     "type": "target",
+     "default": null,
+     "desc": "a mark ('tent', 'plow', 'nina.torch'...), a prop id, or [x, y] / [x, y, z]"
+    },
+    "hand": {
+     "type": "R|L",
+     "default": "R",
+     "desc": "which hand"
+    },
+    "release": {
+     "type": "0..1",
+     "default": 0.62,
+     "desc": "release time"
+    },
+    "speed": {
+     "type": "m/s",
+     "default": 7.0,
+     "desc": "throw speed"
+    }
+   },
+   "stages": {
+    "anticipation": "weight back, arm cocks behind the head, torso twists away",
+    "action": "whip forward, release on the frame",
+    "reaction": "follow-through across the body"
+   },
+   "events": [
+    "throw",
+    "thud"
+   ],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "push_hands": {
+   "layer": "body",
+   "desc": "Palms on a prop's near side; it slides with her (use the push/pull macros).",
+   "params": {
+    "prop": {
+     "type": "id",
+     "default": null,
+     "desc": "prop id"
+    }
+   },
+   "stages": {
+    "anticipation": "hands plant",
+    "action": "leans in, it slides",
+    "reaction": "-"
+   },
+   "events": [
+    "push_start",
+    "push_end",
+    "scrape"
+   ],
+   "status": "built"
+  },
+  "catch_fall": {
+   "layer": "body",
+   "desc": "Hands shoot forward, palms flat on the snow (breaking a forward fall).",
+   "params": {},
+   "stages": {
+    "action": "arms shoot out",
+    "reaction": "palms take the weight"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "fists_up": {
+   "layer": "body",
+   "desc": "Celebrate: fists punch up with a dip first, then pumps.",
+   "params": {},
+   "stages": {
+    "anticipation": "dip",
+    "action": "punch up with overshoot",
+    "reaction": "pumps"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "clutch": {
+   "layer": "body",
+   "desc": "Pain: hand clutches the hurt place, body hunches, rocks.",
+   "params": {
+    "part": {
+     "type": "head|belly|arm|knee",
+     "default": "belly",
+     "desc": "where it hurts"
+    }
+   },
+   "stages": {
+    "anticipation": "-",
+    "action": "grabs it",
+    "reaction": "hunches and rocks"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "cower": {
+   "layer": "body",
+   "desc": "Fear: hunch, forearms over the head, shivering.",
+   "params": {},
+   "stages": {
+    "action": "hunches and covers"
+   },
+   "events": [],
+   "status": "built"
+  },
+  "scratch_head": {
+   "layer": "body",
+   "desc": "Confusion: head tilt, hand scratches the side of the head.",
+   "params": {},
+   "stages": {
+    "action": "tilt + scratch"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "jolt": {
+   "layer": "body",
+   "desc": "Surprise/startle: shoulders and open hands jump up, torso pulls back.",
+   "params": {},
+   "stages": {
+    "anticipation": "-",
+    "action": "jump of the shoulders",
+    "reaction": "settles but stays tense"
+   },
+   "events": [],
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
   "look": {
    "layer": "meta",
    "desc": "Eyes lead, head and chest follow with lag + a blink on big turns. Holds until the next look.",
@@ -680,6 +984,16 @@
      "type": "0..1",
      "default": 1.0,
      "desc": "how much she turns"
+    },
+    "rel": {
+     "type": "deg",
+     "default": null,
+     "desc": "look at an angle relative to her facing instead of a target (+ = her left)"
+    },
+    "up": {
+     "type": "0..1",
+     "default": 0.0,
+     "desc": "with rel: look up"
     }
    },
    "status": "validated",
@@ -749,6 +1063,115 @@
    "status": "built"
   }
  },
+ "macros": {
+  "pick_up": {
+   "params": {
+    "prop": {
+     "type": "id",
+     "default": null,
+     "desc": "prop id"
+    },
+    "hand": {
+     "type": "R|L",
+     "default": "R",
+     "desc": "hand"
+    },
+    "depth": {
+     "type": "m",
+     "default": 0.42,
+     "desc": "crouch depth"
+    }
+   },
+   "expands": "look at it -> crouch -> grab (contact) -> rise -> look away",
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "look_around": {
+   "params": {
+    "angle": {
+     "type": "deg",
+     "default": 70,
+     "desc": "scan angle each side"
+    },
+    "face": {
+     "type": "enum",
+     "default": "scared",
+     "desc": "expression while searching"
+    }
+   },
+   "expands": "eyes lead a scan left, right, back to centre",
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "celebrate": {
+   "params": {
+    "times": {
+     "type": "int",
+     "default": 2,
+     "desc": "jumps"
+    },
+    "height": {
+     "type": "m",
+     "default": 0.22,
+     "desc": "jump height"
+    }
+   },
+   "expands": "joy face + jumps + fists up + joy sting",
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  },
+  "push": {
+   "params": {
+    "prop": {
+     "type": "id",
+     "default": null,
+     "desc": "prop id"
+    },
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    },
+    "face": {
+     "type": "deg",
+     "default": null,
+     "desc": "keep/turn to this facing while moving (0 = toward -Y, 90 = toward +X)"
+    }
+   },
+   "expands": "palms on it, strain face, leaning slow walk; it slides",
+   "status": "built"
+  },
+  "pull": {
+   "params": {
+    "prop": {
+     "type": "id",
+     "default": null,
+     "desc": "prop id"
+    },
+    "to": {
+     "type": "xy",
+     "default": null,
+     "desc": "world target [x, y] (or use 'by')"
+    }
+   },
+   "expands": "grip, strain, walk backwards; it slides",
+   "status": "built"
+  },
+  "trip_fall": {
+   "params": {},
+   "expands": "surprised -> flail -> fall forward onto hands (catch_fall) -> wince -> dazed",
+   "status": "validated",
+   "boards": [
+    "library_reel_1"
+   ]
+  }
+ },
  "shots": {
   "wide": "establish space; never a static opening",
   "full": "whole body action",
@@ -807,6 +1230,7 @@
   "smack",
   "rattle",
   "flare",
-  "step"
+  "step",
+  "thud"
  ]
 }

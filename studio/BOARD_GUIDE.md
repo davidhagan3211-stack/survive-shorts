@@ -63,6 +63,21 @@ deadpan smug; `blend` frames), `torch` (`state`: on off die flare flash; flash: 
 Automatic: eye-lead + head-lag on looks, blinks (and a blink on big head turns), breathing, breath clouds,
 weight shifts, scarf/ponytail/pom-pom springs in the wind.
 
+## Library catalogue, macros and props
+
+The full list of movements, with parameters, acting stages (anticipation -> action -> reaction) and validation
+status, is `studio/catalogue.json` (source: `director/catalogue.py`; regenerate with `python3
+studio/director/catalogue.py`). `check_board.py` fails unknown actions/parameters and warns on movements not yet
+`validated`. Reference boards: `flashlight_v2` (5-s demo), `library_reel_1` (objects, balance, reactions).
+
+**Macros** (story events -> coordinated performance; use like actions): `pick_up {prop, hand}`, `look_around
+{angle, face}`, `celebrate {times, height}`, `push {prop, to}`, `pull {prop, to}`, `trip_fall {}`.
+
+**Props**: `"props": {"box": {"kind": "box", "at": [x, y], "yaw": 20}}`, kinds box, crate, rock, ball, log. Target
+them as `prop:<id>`. `grab` attaches the prop to the hand (contact validated), `drop`/`throw` release it into
+physics (gravity, bounces, `thud` sound + snow puff), `push_hands` slides it with her. `sfx` pseudo-action:
+`["nina", "sfx", t, null, {"s": "joy"}]`.
+
 ## Shots
 `type`: wide, full, medium, close, xclose, insert (on a prop), low (hero/threat), high, ots (over the shoulder,
 `look` = what she sees), pov, track (follows her travel), fixed (`pos`). Keys: `on` (subject anchor;

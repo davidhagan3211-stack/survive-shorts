@@ -14,7 +14,8 @@ from mathutils import Vector
 
 LIMB = ("upper.R", "fore.R", "hand.R", "upper.L", "fore.L", "hand.L", "thigh.R", "shin.R", "foot.R", "thigh.L", "shin.L",
         "foot.L", "spine", "neck", "head", "pelvis")
-FAST = {"smack", "recoil", "flail", "fall_back", "wave", "shake", "jump", "throw", "catch", "stumble", "fall_forward", "hold_up"}
+from director.motion import FAST_ACTS
+FAST = set(FAST_ACTS) | {"fall_back", "fall_forward", "stumble", "jump", "wave", "rise", "kneel"}
 
 
 def angle(a, b):
@@ -79,7 +80,7 @@ class Validator:
                     self.add("FAIL", f, "ground", f"foot.{s} floats {100 * (p.z - g):.1f} cm above the snow", p.z - g)
                 if p.z < g - 0.14:
                     self.add("WARN", f, "ground", f"foot.{s} buried {100 * (g - p.z):.1f} cm", g - p.z)
-                if self.prev and not self.prev["swing"].get(s) and mode in ("stand", "walk", "trudge", "run", "sneak", "back", "crouch"):
+                if self.prev and not self.prev["swing"].get(s) and mode in ("stand", "walk", "trudge", "run", "sneak", "back", "crouch", "stumble"):
                     q = self.prev["feet"][s]
                     slide = math.hypot(p.x - q.x, p.y - q.y)
                     if slide > 0.006:

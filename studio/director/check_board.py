@@ -4,7 +4,7 @@ python studio/director/check_board.py studio/boards/<name>.json      -> exit 1 o
 """
 import json, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from catalogue import CATALOGUE, SHOTS as SHOT_DOC, SHOT_PARAMS, MOVES
+from catalogue import CATALOGUE, MACROS, SHOTS as SHOT_DOC, SHOT_PARAMS, MOVES
 
 LEG = {k for k, v in CATALOGUE.items() if v["layer"] == "legs"}
 BODY = {k for k, v in CATALOGUE.items() if v["layer"] == "body"}
@@ -42,6 +42,15 @@ def check(b):
         for d in bt.get("do", []):
             who, act, t0, t1 = d[:4]
             p = d[4] if len(d) > 4 else {}
+            if act in MACROS:
+                for k in p:
+                    if k not in MACROS[act]["params"]:
+                        F(f"beat {i}: macro {act} has no parameter '{k}'")
+                # a macro is physical: count it as body action over its span
+                acts.append(("macro:" + act, t0, t1 if t1 is not None else t0 + 1.0, p, i))
+                continue
+            if act == "sfx":
+                continue
             if act not in LEG | BODY | META:
                 F(f"beat {i}: unknown action '{act}'")
             if act in CATALOGUE:
@@ -66,7 +75,7 @@ def check(b):
                 F(f"beat {i}: unknown camera move {sh.get('move')}")
             shots.append(sh)
     shots.sort(key=lambda s: s["t"][0])
-    phys = sorted([a for a in acts if a[0] in LEG | BODY and a[0] != "stand"], key=lambda a: a[1])
+    phys = sorted([a for a in acts if (a[0] in LEG | BODY or a[0].startswith("macro:")) and a[0] != "stand"], key=lambda a: a[1])
     # 1. hook: something physical happens immediately
     if not phys or phys[0][1] > 0.3:
         F("hook: no physical action in the first 0.3 s")
@@ -93,7 +102,7 @@ def check(b):
     for s in sent:
         a0, a1 = s[0]["s"] - 0.4, s[-1]["e"] + 0.2
         txt = " ".join(w["w"] for w in s)
-        if not any(a0 <= a[1] <= a1 or (a[1] <= a0 and a[2] >= a1 and a[0] in BODY) for a in phys):
+        if not any(a0 <= a[1] <= a1 or (a[1] <= a0 and a[2] >= a1 and (a[0] in BODY or a[0].startswith("macro:"))) for a in phys):
             F(f"mute test: no visible action starts during \"{txt}\"")
     # 4. cinematography: varied, purposeful, short shots
     for i, sh in enumerate(shots):

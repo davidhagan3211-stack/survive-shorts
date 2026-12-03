@@ -19,8 +19,9 @@ from sk.nina import REST, GRIP_TOP_REST, LENS_REST, HC, HR, MOUTH_D
 FPS = 30
 WRIST_MAX = math.radians(75)
 HAND_TURN, HAND_TURN_FAST = 18.0, 55.0          # deg per frame
-FAST_ACTS = {"smack", "recoil", "flail", "throw", "catch", "fall_back", "jump", "hold_up", "shake"}
-BLEND_IN = {"peer": 9, "aim": 6, "wave": 6, "hold_up": 3, "smack": 4, "recoil": 2, "flail": 4, "point": 4}   # frames
+FAST_ACTS = {"smack", "recoil", "flail", "throw", "catch", "fall_back", "jump", "hold_up", "shake", "jolt", "catch_fall"}
+GROUND_CONTACT = {"catch_fall", "push_up"}
+BLEND_IN = {"fists_up": 7, "peer": 9, "aim": 6, "wave": 6, "hold_up": 3, "smack": 4, "recoil": 2, "flail": 4, "point": 4}   # frames
 LEG = 0.70                 # thigh + shin
 HIP_Z = 0.80               # pelvis rest height above the root
 ANKLE_Z = 0.10
@@ -116,7 +117,7 @@ class Legs:
 
     def _stand(self, st, f):
         s = self._pack(st)
-        if st.get("mode") in ("sit", "crouch", "kneel"):
+        if st.get("mode") in ("sit", "crouch", "kneel", "fours"):
             return s
         s["mode"] = "stand"
         s["swing"] = 0.0
@@ -295,7 +296,7 @@ class Legs:
         feet0 = {k: v.copy() for k, v in st["feet"].items()}
         root0 = st["root"].copy()
         fw = fwd_of(st["yaw"])
-        sat = st.get("mode") == "sit"
+        sat = st.get("mode") in ("sit", "fours")
         R = right_of(st["yaw"])
         # from sitting: feet pull in under the body first, root moves to where the pelvis is
         newroot = root0 + Matrix.Rotation(st["yaw"], 3, "Z") @ Vector((0, pel0.y, 0)) if sat else root0
@@ -303,12 +304,16 @@ class Legs:
         tgt = {"R": newroot + R * 0.12 - fw * 0.05, "L": newroot - R * 0.12 + fw * 0.08}
         for f in range(f0, f1 + 1):
             u = clamp((f - f0) / max(1, f1 - f0))
-            s = self._pack(st, mode="stand")
+            s = self._pack(st, mode="rise" if u < 1 else "stand")
             if sat:
                 kf = smoother(clamp(u / 0.45))
                 feet = {k: feet0[k].lerp(Vector((tgt[k].x, tgt[k].y, self.gz(tgt[k]) - 0.04)), kf) for k in feet0}
+                up_ = 0.08 * math.sin(math.pi * clamp(u / 0.45))
                 for k in feet:
-                    feet[k].z += 0.08 * math.sin(math.pi * clamp(u / 0.45))
+                    feet[k].z += up_
+                s["lift"] = {k: 0.5 for k in feet} if up_ > 0.004 else {}
+                td0 = 1.0 if st.get("mode") == "fours" else 0.0
+                s["toe_down"] = td0 * (1 - smoother(clamp(u / 0.4))) if td0 else None
                 ku = ease_out(clamp((u - 0.3) / 0.7))
                 root = root0.lerp(newroot, smoother(clamp((u - 0.25) / 0.5)))
                 # pelvis offset is relative to root, keep the world pelvis continuous
@@ -407,8 +412,114 @@ class Legs:
                 self.events.append(dict(f=f, type="step", who=self.name, pos=tuple(st["root"]), style="land"))
             feet = {k: q + Vector((0, 0, z)) for k, q in feet0.items()}
             pel = Vector((0, 0.03 * crouch, -0.035 - 0.16 * crouch + z))
-            s = self._pack(st, mode="stand", feet=feet, pel=pel, prot=(0.1 * crouch, 0, 0), lean=0.2 * crouch - 0.05 * (z > 0))
+            s = self._pack(st, mode="jump" if z > 0.002 else "stand", feet=feet, pel=pel, prot=(0.1 * crouch, 0, 0), lean=0.2 * crouch - 0.05 * (z > 0))
+            if z > 0.002:
+                s["lift"] = {"R": 0.5, "L": 0.5}
             out[f] = s
+        return out
+
+    def _stumble(self, st, a):
+        """Trip, lurch forward off balance, two quick catch steps, recover upright.
+        Anticipation: the lead foot snags (stays planted long). Action: torso pitches, fast catch steps.
+        Reaction: straightens up (pair with flail + face surprised -> relief)."""
+        p = dict(a["p"])
+        a2 = dict(a)
+        a2["act"] = "walk"
+        a2["p"] = dict(by=p.get("by", 0.75), stride=0.34, lift=0.13, sink=0.04, swing=0.9, stumble=False)
+        if "to" in p:
+            a2["p"]["to"] = p["to"]
+            a2["p"].pop("by")
+        out = self._walk(st, a2)
+        f0, f1 = a["f0"], a["f1"]
+        for f, s2 in out.items():
+            u = (f - f0) / max(1, f1 - f0)
+            pitch = 0.55 * math.sin(math.pi * clamp(u / 0.75)) if u < 0.75 else 0.0
+            s2["lean"] = s2.get("lean", 0.05) + pitch
+            s2["pel"] = s2["pel"] + Vector((0, -0.05 * pitch, -0.06 * pitch))
+            s2["pel"].z = min(s2["pel"].z, self._reach_limit(s2["root"], s2["yaw"], s2["pel"], s2["feet"]) - 0.004)
+            s2["mode"] = "stumble"
+        self.events.append(dict(f=f0, type="whoosh", who=self.name, pos=tuple(st["root"])))
+        return out
+
+    def _fall_forward(self, st, a):
+        """Trip and fall forward onto hands and knees (pair with body catch_fall for the hands).
+        Anticipation: pitches forward past balance. Action: drops, knees hit. Reaction: impact, holds on all fours."""
+        p = a["p"]
+        f0, f1 = a["f0"], a["f1"]
+        fi = f0 + round((f1 - f0) * p.get("impact", 0.55))
+        th = st["yaw"]
+        fw, R = fwd_of(th), right_of(th)
+        root0 = st["root"].copy()
+        fwd_m = p.get("forward", 0.35)
+        root1 = root0 + fw * fwd_m
+        root1.z = self.gz(root1)
+        feet0 = {k: v.copy() for k, v in st["feet"].items()}
+        ftgt = {"R": root1 - fw * 0.42 + R * 0.13, "L": root1 - fw * 0.40 - R * 0.13}
+        pel_end = Vector((0, -0.02, 0.43 - HIP_Z))           # hips ~0.43 m above the snow, over the knees
+        pel0 = st["pel"].copy()
+        out = {}
+        self.events.append(dict(f=f0, type="whoosh", who=self.name, pos=tuple(root0)))
+        self.events.append(dict(f=fi, type="impact", who=self.name, pos=tuple(root1 + fw * 0.3), strength=p.get("strength", 0.8)))
+        for f in range(f0, f1 + 1):
+            u = clamp((f - f0) / max(1, fi - f0))
+            k = ease_in(u) * 0.8 + 0.2 * u
+            root = root0.lerp(root1, smoother(u))
+            root.z = self.gz(root)
+            if f > fi:
+                v = (f - fi) / max(1, f1 - fi)
+                bounce = 0.03 * math.exp(-v * 4) * abs(math.sin(v * 9))
+            else:
+                bounce = 0.0
+            pel = pel0.lerp(pel_end, k) + Vector((0, 0, bounce))
+            feet = {}
+            air = {}
+            for s in ("R", "L"):
+                q = feet0[s].lerp(ftgt[s], smoother(clamp(u * 1.2)))
+                lift_ = 0.10 * math.sin(math.pi * clamp(u * 1.2))
+                q.z = self.gz(q) - 0.02 + lift_
+                if lift_ > 0.004:
+                    air[s] = 0.5
+                feet[s] = q
+            s2 = self._pack(st, root=root, mode="fours", feet=feet, pel=pel, prot=(lerp(0.02, 0.55, smooth(u)), 0, 0),
+                            lean=lerp(0.05, 0.95, smooth(u)) - 0.08 * bounce / 0.03, twist=0.0, swing=0.0, lift=air)
+            s2["knee"] = {"R": fw * 0.6 + Vector((0, 0, -1)) - R * 0.1, "L": fw * 0.6 + Vector((0, 0, -1)) + R * 0.1}
+            s2["fyaw"] = {"R": th - 0.1, "L": th + 0.1}
+            s2["toe_down"] = smooth(u)
+            out[f] = s2
+        return out
+
+    def _kneel(self, st, a):
+        """Drop onto the right knee, left foot planted forward (to work at ground level: plant, dig, pick up).
+        Anticipation: steps the left foot forward. Action: lowers onto the knee. Reaction: settles, leans in."""
+        p = a["p"]
+        f0, f1 = a["f0"], a["f1"]
+        down = min(p.get("down", 12), f1 - f0)
+        th = st["yaw"]
+        fw, R = fwd_of(th), right_of(th)
+        root = st["root"].copy()
+        feet0 = {k: v.copy() for k, v in st["feet"].items()}
+        tl = root + fw * 0.36 - R * 0.13
+        tr = root - fw * 0.30 + R * 0.12
+        out = {}
+        pel0 = st["pel"].copy()
+        g = self.gz(root)
+        pel_end = Vector((0, 0.02, (g + 0.44) - (root.z + HIP_Z)))
+        for f in range(f0, f1 + 1):
+            u = clamp((f - f0) / max(1, down))
+            kl = smoother(clamp(u / 0.45))
+            kr = smoother(clamp((u - 0.25) / 0.6))
+            ql = feet0["L"].lerp(tl, kl)
+            ql.z = self.gz(ql) - 0.03 + 0.09 * math.sin(math.pi * kl)
+            qr = feet0["R"].lerp(tr, kr)
+            qr.z = self.gz(qr) - 0.01
+            pel = pel0.lerp(pel_end, smoother(clamp((u - 0.15) / 0.85)))
+            s2 = self._pack(st, mode="kneel", feet={"R": qr, "L": ql}, pel=pel, prot=(0.08 * u, 0, 0), lean=0.12 * u, twist=0.0, swing=0.0)
+            s2["knee"] = {"R": fw * 0.4 + Vector((0, 0, -1)) - R * 0.1, "L": fw + Vector((0, 0, 0.4)) + R * 0.1}
+            s2["fyaw"] = {"R": th - 0.05, "L": th + 0.1}
+            s2["toe_down"] = {"R": kr}
+            if f == f0 + down:
+                self.events.append(dict(f=f, type="step", who=self.name, pos=tuple(qr), style="land"))
+            out[f] = s2
         return out
 
     def _stand_still(self, st, a):
@@ -417,7 +528,8 @@ class Legs:
     _stand_act = _stand_still
 
 
-LEG_ACTS = {"walk", "trudge", "run", "sneak", "back", "turn", "crouch", "rise", "fall_back", "sit", "jump"}
+LEG_ACTS = {"walk", "trudge", "run", "sneak", "back", "turn", "crouch", "rise", "fall_back", "sit", "jump",
+            "stumble", "fall_forward", "kneel"}
 
 
 # ====================================================================================== body actions
@@ -645,10 +757,171 @@ def act_hold_up(f, a, ctx):
             "shrug.R": 0.2 * k, "spine": (-0.06 * k, 0.05 * k, 0)}
 
 
+def act_grab(f, a, ctx):
+    """Reach for a prop and take it. p: prop (id), hand R|L, arrive (0..1 contact time).
+    Anticipation: hand travels (eyes should already be on it - the macro adds the look). Action: palm-down contact,
+    event 'grab' (the prop attaches to the hand). Reaction: lifts it to a carry position."""
+    p = a["p"]
+    hand = "hand." + p.get("hand", "R")
+    sgn = -1 if hand == "hand.R" else 1
+    u = _u(f, a)
+    arr = p.get("arrive", 0.6)
+    fc = a["f0"] + round((a["f1"] - a["f0"]) * arr)
+    grip = ctx["target"]("prop:" + p["prop"] + ":grip")
+    if f <= fc:
+        k = smoother(clamp(u / arr))
+        return {hand: {"world_target": grip + Vector((0, 0, 0.075)), "k": k, "palm_down": True, "pole": V((0.8 * sgn, 0.3, -0.4))},
+                "_ev": [("grab", fc, {"prop": p["prop"], "hand": hand})]}
+    k = smoother(clamp((f - fc) / max(1, a["f1"] - fc)))
+    lift = V((0.22 * sgn, -0.30, 0.95))
+    return {hand: {"world_target": grip + Vector((0, 0, 0.075)), "k": 1.0 - k, "palm_down": True, "pole": V((0.8 * sgn, 0.3, -0.4)),
+                   "then": {"wrist": lift, "fwd": V((0, -1, 0)), "fingers": V((0, -0.3, -1)).normalized(), "pole": V((0.6 * sgn, 0.6, -0.3))}},
+            "_ev": [("grab", fc, {"prop": p["prop"], "hand": hand})]}
+
+
+def act_drop(f, a, ctx):
+    """Let go of a held prop (it falls and bounces). Anticipation: -; action: fingers open (hand flicks up); reaction: look."""
+    p = a["p"]
+    hand = "hand." + p.get("hand", "R")
+    sgn = -1 if hand == "hand.R" else 1
+    t = f - a["f0"]
+    flick = 0.05 * math.sin(math.pi * clamp(t / 6))
+    return {hand: {"wrist": V((0.24 * sgn, -0.32, 0.98 + flick)), "fwd": V((0, -1, 0.3)).normalized(), "fingers": V((0.2 * sgn, -0.2, -1)).normalized(),
+                   "pole": V((0.6 * sgn, 0.6, -0.3))},
+            "_ev": [("release", a["f0"] + 2, {"prop": p["prop"], "hand": hand})]}
+
+
+def act_throw(f, a, ctx):
+    """Throw a held prop at a target. p: prop, at, hand (R), release (0..1, default 0.62), speed (m/s, 7).
+    Anticipation: weight back, arm cocks high behind the head, torso twists away. Action: whip forward (fast),
+    release on the frame (event 'throw' with the aim). Reaction: follow-through across the body, weight forward."""
+    p = a["p"]
+    hand = "hand." + p.get("hand", "R")
+    sgn = -1 if hand == "hand.R" else 1
+    u = _u(f, a)
+    rel = p.get("release", 0.62)
+    fr_ = a["f0"] + round((a["f1"] - a["f0"]) * rel)
+    cock = V((0.30 * sgn, 0.20, 1.45))
+    front = V((0.12 * sgn, -0.40, 1.28))
+    follow = V((-0.02 * sgn, -0.30, 0.92))
+    if u < rel * 0.7:                       # anticipation
+        k = smoother(u / (rel * 0.7))
+        w = V((0.22 * sgn, -0.30, 0.95)).lerp(cock, k)
+        tw = -0.45 * k
+        lean = -0.12 * k
+    elif u < rel:                            # action: whip
+        k = ease_in((u - rel * 0.7) / (rel * 0.3))
+        w = cock.lerp(front, k)
+        tw = lerp(-0.45, 0.25, k)
+        lean = lerp(-0.12, 0.15, k)
+    else:                                    # reaction: follow-through
+        k = ease_out((u - rel) / (1 - rel))
+        w = front.lerp(follow, k)
+        tw = lerp(0.25, 0.35, k)
+        lean = lerp(0.15, 0.22, k)
+    return {hand: {"wrist": w, "fwd": V((0, -1, 0.4)).normalized(), "fingers": V((0, -0.2, 1)).normalized() if u < rel * 0.7 else V((0, -1, -0.2)).normalized(),
+                   "pole": V((0.7 * sgn, 0.4, -0.5))},
+            "spine": (lean, 0.0, tw * sgn * -1), "shrug.R" if sgn < 0 else "shrug.L": 0.15,
+            "_ev": [("throw", fr_, {"prop": p["prop"], "hand": hand, "at": p["at"], "speed": p.get("speed", 7.0)})]}
+
+
+def act_push_hands(f, a, ctx):
+    """Both palms flat on a prop's near side (push), or gripping it (pull: p.pull). Events push_start / push_end."""
+    p = a["p"]
+    k = smoother(clamp(_u(f, a) / 0.25))
+    c = ctx["target"]("prop:" + p["prop"])
+    me = ctx["pelvis_w"]
+    d = c - me
+    d.z = 0
+    d = d.normalized() if d.length > 1e-4 else ctx["fwd"]
+    side = Vector((-d.y, d.x, 0))
+    face = c - d * ctx["prop_half"](p["prop"]) + Vector((0, 0, 0.05))
+    out = {}
+    for h, sg in (("hand.R", -1), ("hand.L", 1)):
+        tgt = face + side * 0.17 * sg - d * 0.06
+        out[h] = {"world_target": tgt, "k": k, "world_fwd": d, "pole": V((0.7 * -sg * -1, 0.5, -0.6))}
+    out["spine"] = (0.35 * k, 0.0, 0.0)
+    out["_ev"] = [("push_start", a["f0"] + round((a["f1"] - a["f0"]) * 0.25), {"prop": p["prop"]}),
+                  ("push_end", a["f1"], {"prop": p["prop"]})]
+    return out
+
+
+def act_catch_fall(f, a, ctx):
+    """Hands shoot forward to catch a forward fall, palms flat on the snow ahead of the shoulders."""
+    k = ease_out(clamp(_u(f, a) / 0.5))
+    out = {}
+    for h, sg in (("hand.R", 1), ("hand.L", -1)):
+        g = ctx["pelvis_w"] + ctx["fwd"] * 0.44 + ctx["right"] * 0.17 * sg
+        g.z = ctx["ground"](g.x, g.y) + 0.09
+        out[h] = {"world_target": g, "k": k, "palm_down": True, "pole": V((-0.6 * sg, 0.8, 0.0))}
+    out["head"] = (-0.25 * k, 0, 0)
+    return out
+
+
+def act_fists_up(f, a, ctx):
+    """Celebrate: both fists punch up (anticipation dip, overshoot, little pumps)."""
+    t = f - a["f0"]
+    dip = math.sin(math.pi * clamp(t / 5)) if t < 5 else 0.0
+    k = back_out(clamp((t - 3) / 10))
+    pump = 0.04 * math.sin(2 * math.pi * max(0, t - 9) / 9)
+    out = {"spine": (-0.08 * k + 0.12 * dip, 0, 0), "shrug.R": 0.2 * k, "shrug.L": 0.2 * k}
+    for h, sg in (("hand.R", -1), ("hand.L", 1)):
+        p0, c, p1 = V((0.24 * sg, -0.12, 0.9 - 0.06 * dip)), V((0.34 * sg, -0.55, 1.20)), V((0.30 * sg, -0.10, 1.52 + pump))
+        kc = clamp(k)                                   # arc forward + up: the elbow never folds past the shoulder
+        w = p0 * (1 - kc) ** 2 + c * 2 * kc * (1 - kc) + p1 * kc ** 2 + (p1 - p0) * (k - kc)
+        out[h] = {"wrist": w,
+                  "fwd": V((-sg, -0.3, 0.2)).normalized(), "fingers": V((0.1 * sg, -0.1, 1)).normalized(), "pole": V((0.8 * sg, 0.3, -0.4))}
+    return out
+
+
+def act_clutch(f, a, ctx):
+    """Pain: a hand clutches the hurt place, body hunches round it, shoulders up. p.part: head|belly|arm|knee."""
+    part = a["p"].get("part", "belly")
+    k = ease_out(clamp(_u(f, a) / 0.25))
+    rock = 0.03 * math.sin((f - a["f0"]) / 3.0)
+    tgt = {"head": V((0.12, -0.18, 1.48)), "belly": V((0.03, -0.24, 0.90)), "arm": V((-0.22, -0.12, 0.98)), "knee": V((0.05, -0.38, 0.62))}[part]
+    out = {"hand.L": {"wrist": tgt, "fwd": V((-1, -0.3, 0)).normalized(), "fingers": V((-0.3, -0.2, -1)).normalized(), "pole": V((0.8, 0.3, -0.4))},
+           "spine": ((0.35 if part in ("belly", "knee") else 0.15) * k + rock, 0, 0), "head": (0.1 * k, 0.05 * k, 0), "shrug.L": 0.15 * k, "shrug.R": 0.15 * k}
+    if part == "head":
+        out["hand.R"] = {"wrist": V((-0.12, -0.16, 1.50)), "fwd": V((1, -0.3, 0)).normalized(), "fingers": V((0.3, -0.2, 1)).normalized(), "pole": V((-0.8, 0.3, -0.4))}
+    return out
+
+
+def act_cower(f, a, ctx):
+    """Fear: hunch low, forearms over the head, peeking. Shivers."""
+    k = ease_out(clamp(_u(f, a) / 0.3))
+    sh = 0.006 * math.sin(f * 2.3)
+    out = {"spine": (0.35 * k, 0, 0), "neck": (0.2 * k, 0, 0), "head": (0.1 * k, 0, 0), "shrug.R": 0.3 * k, "shrug.L": 0.3 * k}
+    for h, sg in (("hand.R", -1), ("hand.L", 1)):
+        out[h] = {"wrist": V((0.06 * sg, -0.22, 1.42 + sh)), "fwd": V((-sg, 0.2, 0.3)).normalized(), "fingers": V((-0.6 * sg, -0.2, 0.7)).normalized(), "pole": V((0.8 * sg, 0.1, -0.5))}
+    return out
+
+
+def act_scratch_head(f, a, ctx):
+    """Confusion: head tilts, right hand scratches the side of the head, left hand on hip."""
+    k = smoother(clamp(_u(f, a) / 0.3))
+    sc = 0.012 * math.sin((f - a["f0"]) * 1.6)
+    return {"hand.R": {"wrist": V((-0.30, -0.04, 1.52 + sc)), "fwd": V((1, 0, 0)), "fingers": V((0.6, 0.1, 0.8)).normalized(), "pole": V((-0.9, 0.2, -0.1))},
+            "head": (0.0, -0.18 * k, 0.05 * k), "shrug.R": 0.12 * k}
+
+
+def act_jolt(f, a, ctx):
+    """Surprise/startle: a small jump of the shoulders and arms, hands up and open, torso pulls back."""
+    t = f - a["f0"]
+    k = back_out(clamp(t / 4))
+    settle = 1 - 0.3 * smooth(clamp((t - 6) / 10))
+    out = {"spine": (-0.15 * k * settle, 0, 0), "neck": (-0.1 * k, 0, 0), "shrug.R": 0.3 * k * settle, "shrug.L": 0.3 * k * settle}
+    for h, sg in (("hand.R", -1), ("hand.L", 1)):
+        out[h] = {"wrist": V((0.36 * sg, -0.28, 1.18)), "fwd": V((0, -1, 0.2)).normalized(), "fingers": V((0.4 * sg, -0.2, 1)).normalized(), "pole": V((0.8 * sg, 0.4, -0.3))}
+    return out
+
+
 BODY_ACTS = {"aim": act_aim, "hug": act_hug, "brace": act_brace, "shake": act_shake, "peer": act_peer, "smack": act_smack,
              "recoil": act_recoil, "flail": act_flail, "wave": act_wave, "point": act_point, "reach": act_reach,
              "push_up": act_push_up, "plant": act_plant, "flash": act_flash, "shrug": act_shrug, "dazed": act_dazed,
-             "hold_up": act_hold_up}
+             "hold_up": act_hold_up, "grab": act_grab, "drop": act_drop, "throw": act_throw, "push_hands": act_push_hands,
+             "catch_fall": act_catch_fall, "fists_up": act_fists_up, "clutch": act_clutch, "cower": act_cower,
+             "scratch_head": act_scratch_head, "jolt": act_jolt}
 
 
 # ====================================================================================== faces
@@ -803,6 +1076,10 @@ class Performer:
         for i, a in enumerate(self.body):
             nxt = [b for b in self.body[i + 1:] if b["chan"] & a["chan"] and b["f0"] >= a["f0"]]
             a["release"] = nxt[0]["f0"] if nxt else None
+            if a["act"] in GROUND_CONTACT:          # palms on the snow come off as soon as she gets up
+                ups = [l["f0"] for l in sorted(legs, key=lambda l: l["f0"]) if l["act"] in ("rise", "stand_still") and l["f0"] >= a["f1"] - 2]
+                if ups and (a["release"] is None or ups[0] < a["release"]):
+                    a["release"] = ups[0]
             a["bin"] = a["p"].get("blend", BLEND_IN.get(a["act"], 5))
         self.look_spring = Spring(2.2, 0.7, 0.4)
         self.hand_springs = {h: Spring(7.0, 0.75, 0.0) for h in ("hand.R", "hand.L")}
@@ -855,7 +1132,7 @@ class Performer:
     def _probe_ctx(self):
         g = Vector((0, 0, 0))
         return {"swing": 0.0, "holding": self.holding, "chest_dir": lambda t: Vector((0, -1, 0)), "target": lambda t: g,
-                "right": Vector((-1, 0, 0)), "fwd": Vector((0, -1, 0)), "pelvis_w": g, "ground": self.ground}
+                "right": Vector((-1, 0, 0)), "fwd": Vector((0, -1, 0)), "pelvis_w": g, "ground": self.ground, "prop_half": lambda pid: 0.2}
 
     def _auto_blinks(self):
         out, f = [], 14 + self.rng_seed % 7
@@ -921,7 +1198,11 @@ class Performer:
             ft = {"pos": L["feet"][s].copy(), "yaw": L["fyaw"][s]}
             if s in L.get("knee", {}):
                 ft["knee"] = L["knee"][s]
-            if s in L.get("lift", {}):
+            td = L.get("toe_down")
+            if td is not None:
+                v = td.get(s, 0.0) if isinstance(td, dict) else td
+                ft["pitch"] = 1.2 * v               # toes dig into the snow, sole up (kneeling, all fours)
+            if s in L.get("lift", {}) and td is None:
                 u = L["lift"][s]
                 ft["pitch"] = 0.32 * math.sin(2 * math.pi * u) * smooth(u / 0.2) * (1 if L["mode"] != "back" else -1)
             P[f"foot.{s}"] = ft
@@ -941,7 +1222,8 @@ class Performer:
             Rs, ps = prev["spine"]
             return (Rs.transposed() @ (self.target(t, f) - (ps + Rs @ Vector((0, 0, 0.2))))).normalized()
         ctx = {"swing": L.get("swing", 0.0), "holding": self.holding, "chest_dir": chest_dir,
-               "target": lambda t: self.target(t, f), "right": rt, "fwd": fw, "pelvis_w": pel_w, "ground": self.ground}
+               "target": lambda t: self.target(t, f), "right": rt, "fwd": fw, "pelvis_w": pel_w, "ground": self.ground,
+               "prop_half": lambda pid: self.targets.get("prop_half:" + pid, lambda: 0.2)()}
         arms = default_arms(ctx)
         P["hand.R"], P["hand.L"] = arms["hand.R"], arms["hand.L"]
         hand_ops = []            # (hand, value, weight) in timeline order; world targets resolved after a test solve
@@ -956,7 +1238,10 @@ class Performer:
                 key = (a["act"], a["f0"], ev[0], ev[1])
                 if key not in self.fired:
                     self.fired.add(key)
-                    self.events.append(dict(f=ev[1], type=ev[0], who=self.name))
+                    e = dict(f=ev[1], type=ev[0], who=self.name)
+                    if len(ev) > 2:
+                        e.update(ev[2])
+                    self.events.append(e)
             wh = self.weight(a, f, hand=True)
             for k, v in part.items():
                 if k.startswith("_"):
@@ -977,10 +1262,15 @@ class Performer:
             if a["f0"] <= f:
                 look = a
         wlook = 0.0
-        if look is not None and look["p"].get("at") is not None and prev is not None:
+        if look is not None and look["p"].get("rel") is not None and prev is not None:
+            hp = prev["head"][1]
+            th = L["yaw"] + math.radians(look["p"]["rel"])
+            look["p"]["_tgt"] = hp + Vector((math.sin(th), -math.cos(th), look["p"].get("up", 0.0))) * 6
+        if look is not None and (look["p"].get("at") is not None or "_tgt" in look["p"]) and prev is not None:
             Rs, ps = prev["spine"]
             head_p = prev["head"][1] + prev["head"][0] @ Vector((0, 0, 0.24))
-            d = Rs.transposed() @ (self.target(look["p"]["at"], f) - head_p)
+            tgt_w = look["p"]["_tgt"] if "_tgt" in look["p"] else self.target(look["p"]["at"], f)
+            d = Rs.transposed() @ (tgt_w - head_p)
             yaw = math.atan2(d.x, -d.y)
             side = look["p"].get("side")            # target behind her: turn over this shoulder (L = her left)
             if side and abs(yaw) > 2.2:
@@ -1037,6 +1327,8 @@ class Performer:
                 kk = v.get("k", 1.0)
                 if kk > 0.98 and w > 0.98:
                     nospring.add(k)
+                if "then" in v:
+                    return blend_hand(v["then"], tgt, kk)
                 return blend_hand(cur, tgt, kk)
             P.update(blend_hands(resolve))
         self._clamp_wrists(P)

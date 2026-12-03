@@ -21,7 +21,7 @@ CATALOGUE = {
              "params": {"to": TO, "by": BY, "face": FACE, "stride": P("m", 0.55, "step length")},
              "stages": {"anticipation": "turns toward the path over the first step", "action": "alternating planted steps",
                         "reaction": "closing step brings the feet together, weight settles"},
-             "events": ["step"], "status": "built"},
+             "events": ["step"], "status": "validated", "boards": ["library_reel_1"]},
     "trudge": {"layer": "legs", "desc": "Deep-snow walk: high lifted steps, strong forward lean, feet sink 8 cm, snow kicks.",
                "params": {"to": TO, "by": BY, "face": FACE}, "events": ["step", "kick"],
                "stages": {"anticipation": "leans into the wind", "action": "high steps pulled out of the snow",
@@ -38,9 +38,9 @@ CATALOGUE = {
              "stages": {"anticipation": "head/eyes turn first (use look)", "action": "two re-planting steps", "reaction": "settle"},
              "events": ["step"], "status": "built"},
     "crouch": {"layer": "legs", "desc": "Squat down, knees forward, hips back.", "params": {"depth": P("m", 0.38, "how far the hips drop"), "down": P("frames", 8, "time to get down")},
-               "stages": {"anticipation": "glance down", "action": "hips drop back and down", "reaction": "hold low"}, "events": [], "status": "built"},
+               "stages": {"anticipation": "glance down", "action": "hips drop back and down", "reaction": "hold low"}, "events": [], "status": "validated", "boards": ["library_reel_1"]},
     "rise": {"layer": "legs", "desc": "Stand up from crouch/kneel/sit (from sitting the feet pull in first; pair with push_up).", "params": {},
-             "stages": {"anticipation": "feet pull in, lean forward", "action": "push up over the feet", "reaction": "straighten"}, "events": [], "status": "built"},
+             "stages": {"anticipation": "feet pull in, lean forward", "action": "push up over the feet", "reaction": "straighten"}, "events": [], "status": "validated", "boards": ["library_reel_1"]},
     "fall_back": {"layer": "legs", "desc": "Lose balance backwards and land on the backside; one boot kicks up. Camera kick + snow burst + thud on impact.",
                   "params": {"impact": P("0..1", 0.55, "when in the action the seat hits"), "back": P("m", 0.32, "how far behind the feet she lands"),
                              "strength": P("0..2", 1.0, "impact size")},
@@ -50,7 +50,16 @@ CATALOGUE = {
     "sit": {"layer": "legs", "desc": "Sit down on the ground under control.", "params": {},
             "stages": {"anticipation": "glance down", "action": "lowers onto the seat", "reaction": "settles"}, "events": ["impact"], "status": "built"},
     "jump": {"layer": "legs", "desc": "Jump on the spot (joy, startle).", "params": {"height": P("m", 0.25, "jump height"), "times": P("int", 1, "number of jumps")},
-             "stages": {"anticipation": "crouch", "action": "launch + air", "reaction": "land with a knee bend"}, "events": ["step"], "status": "built"},
+             "stages": {"anticipation": "crouch", "action": "launch + air", "reaction": "land with a knee bend"}, "events": ["step"], "status": "validated", "boards": ["library_reel_1"]},
+    "stumble": {"layer": "legs", "desc": "Trip, lurch forward off balance, two quick catch steps, recover.", "params": {"by": BY, "to": TO},
+                "stages": {"anticipation": "lead foot snags", "action": "torso pitches, fast catch steps", "reaction": "straightens (pair: flail, surprised -> relief)"},
+                "events": ["whoosh", "step"], "status": "validated", "boards": ["library_reel_1"]},
+    "fall_forward": {"layer": "legs", "desc": "Fall forward onto hands and knees (pair with catch_fall; or use the trip_fall macro).",
+                     "params": {"impact": P("0..1", 0.55, "knee contact time"), "forward": P("m", 0.35, "how far she pitches"), "strength": P("0..2", 0.8, "impact size")},
+                     "stages": {"anticipation": "pitches past balance", "action": "drops, hands shoot out", "reaction": "impact, holds on all fours"},
+                     "events": ["whoosh", "impact"], "status": "validated", "boards": ["library_reel_1"]},
+    "kneel": {"layer": "legs", "desc": "Down onto the right knee, left foot forward (ground work: plant, dig, pick up).", "params": {"down": P("frames", 12, "time to get down")},
+              "stages": {"anticipation": "left foot steps forward", "action": "lowers onto the knee", "reaction": "settles, leans in"}, "events": ["step"], "status": "built"},
     "stand": {"layer": "legs", "desc": "Hold the stance with weight shifts (use sparingly: never static).", "params": {}, "stages": {}, "events": [], "status": "built"},
     # ------------------------------------------------------------------ body (blend in, hold until replaced)
     "aim": {"layer": "body", "desc": "Point the held torch; optional sweep.", "params": {"phi": P("deg", 0, "+ = her right"), "tilt": P("rad", -0.15, "+ = up"),
@@ -90,9 +99,31 @@ CATALOGUE = {
     "flash": {"layer": "body", "desc": "Raise the torch to signal (pair with torch state flash).", "params": {"phi": P("deg", 0, "direction")}, "stages": {"action": "arm raised, thumb clicks"},
               "events": [], "status": "built"},
     "shrug": {"layer": "body", "desc": "Shrug.", "params": {}, "stages": {"action": "shoulders up, palm out", "reaction": "drop"}, "events": [], "status": "built"},
+    "grab": {"layer": "body", "desc": "Reach for a prop and take it (palm-down contact, the prop attaches to the hand).",
+             "params": {"prop": P("id", None, "prop id"), "hand": P("R|L", "R", "which hand"), "arrive": P("0..1", 0.6, "contact time")},
+             "stages": {"anticipation": "eyes on it, hand travels", "action": "contact (event grab)", "reaction": "lifts it to carry"}, "events": ["grab"], "status": "validated", "boards": ["library_reel_1"]},
+    "drop": {"layer": "body", "desc": "Let go of a held prop: it falls, bounces, settles.", "params": {"prop": P("id", None, "prop id"), "hand": P("R|L", "R", "which hand")},
+             "stages": {"action": "fingers open (event release)", "reaction": "hand flicks up"}, "events": ["release", "thud"], "status": "built"},
+    "throw": {"layer": "body", "desc": "Throw a held prop at a target (aimed ballistic flight, bounces, settles).",
+              "params": {"prop": P("id", None, "prop id"), "at": AT, "hand": P("R|L", "R", "which hand"), "release": P("0..1", 0.62, "release time"), "speed": P("m/s", 7.0, "throw speed")},
+              "stages": {"anticipation": "weight back, arm cocks behind the head, torso twists away", "action": "whip forward, release on the frame",
+                         "reaction": "follow-through across the body"}, "events": ["throw", "thud"], "status": "validated", "boards": ["library_reel_1"]},
+    "push_hands": {"layer": "body", "desc": "Palms on a prop's near side; it slides with her (use the push/pull macros).", "params": {"prop": P("id", None, "prop id")},
+                   "stages": {"anticipation": "hands plant", "action": "leans in, it slides", "reaction": "-"}, "events": ["push_start", "push_end", "scrape"], "status": "built"},
+    "catch_fall": {"layer": "body", "desc": "Hands shoot forward, palms flat on the snow (breaking a forward fall).", "params": {},
+                   "stages": {"action": "arms shoot out", "reaction": "palms take the weight"}, "events": [], "status": "validated", "boards": ["library_reel_1"]},
+    "fists_up": {"layer": "body", "desc": "Celebrate: fists punch up with a dip first, then pumps.", "params": {},
+                 "stages": {"anticipation": "dip", "action": "punch up with overshoot", "reaction": "pumps"}, "events": [], "status": "validated", "boards": ["library_reel_1"]},
+    "clutch": {"layer": "body", "desc": "Pain: hand clutches the hurt place, body hunches, rocks.", "params": {"part": P("head|belly|arm|knee", "belly", "where it hurts")},
+               "stages": {"anticipation": "-", "action": "grabs it", "reaction": "hunches and rocks"}, "events": [], "status": "built"},
+    "cower": {"layer": "body", "desc": "Fear: hunch, forearms over the head, shivering.", "params": {}, "stages": {"action": "hunches and covers"}, "events": [], "status": "built"},
+    "scratch_head": {"layer": "body", "desc": "Confusion: head tilt, hand scratches the side of the head.", "params": {}, "stages": {"action": "tilt + scratch"}, "events": [], "status": "validated", "boards": ["library_reel_1"]},
+    "jolt": {"layer": "body", "desc": "Surprise/startle: shoulders and open hands jump up, torso pulls back.", "params": {},
+             "stages": {"anticipation": "-", "action": "jump of the shoulders", "reaction": "settles but stays tense"}, "events": [], "status": "validated", "boards": ["library_reel_1"]},
     # ------------------------------------------------------------------ meta (instant keys)
     "look": {"layer": "meta", "desc": "Eyes lead, head and chest follow with lag + a blink on big turns. Holds until the next look.",
-             "params": {"at": AT, "side": P("L|R", None, "for targets behind her: over which shoulder"), "amount": P("0..1", 1.0, "how much she turns")},
+             "params": {"at": AT, "side": P("L|R", None, "for targets behind her: over which shoulder"), "amount": P("0..1", 1.0, "how much she turns"),
+                        "rel": P("deg", None, "look at an angle relative to her facing instead of a target (+ = her left)"), "up": P("0..1", 0.0, "with rel: look up")},
              "status": "validated", "boards": ["flashlight_v2"]},
     "face": {"layer": "meta", "desc": "Expression (blends; shock/surprise/joy pop with overshoot).",
              "params": {"face": P("enum", "neutral", "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug"),
@@ -102,6 +133,16 @@ CATALOGUE = {
     "blink": {"layer": "meta", "desc": "An extra blink (automatic blinks always run).", "params": {}, "status": "built"},
 }
 
+MACROS = {   # story events -> coordinated performances (director/macros.py); used in boards like actions
+    "pick_up": {"params": {"prop": P("id", None, "prop id"), "hand": P("R|L", "R", "hand"), "depth": P("m", 0.42, "crouch depth")},
+                "expands": "look at it -> crouch -> grab (contact) -> rise -> look away", "status": "validated", "boards": ["library_reel_1"]},
+    "look_around": {"params": {"angle": P("deg", 70, "scan angle each side"), "face": P("enum", "scared", "expression while searching")},
+                    "expands": "eyes lead a scan left, right, back to centre", "status": "validated", "boards": ["library_reel_1"]},
+    "celebrate": {"params": {"times": P("int", 2, "jumps"), "height": P("m", 0.22, "jump height")}, "expands": "joy face + jumps + fists up + joy sting", "status": "validated", "boards": ["library_reel_1"]},
+    "push": {"params": {"prop": P("id", None, "prop id"), "to": TO, "face": FACE}, "expands": "palms on it, strain face, leaning slow walk; it slides", "status": "built"},
+    "pull": {"params": {"prop": P("id", None, "prop id"), "to": TO}, "expands": "grip, strain, walk backwards; it slides", "status": "built"},
+    "trip_fall": {"params": {}, "expands": "surprised -> flail -> fall forward onto hands (catch_fall) -> wince -> dazed", "status": "validated", "boards": ["library_reel_1"]},
+}
 SHOTS = {
     "wide": "establish space; never a static opening", "full": "whole body action", "medium": "waist up: gesture + face",
     "close": "face (emotion); camera at/below eye level", "xclose": "eyes/mouth", "insert": "the key object",
@@ -111,11 +152,11 @@ SHOTS = {
 SHOT_PARAMS = ["on", "az", "dist", "height", "lens", "aim_dz", "look", "move", "amount", "rack", "rack_at", "follow", "handheld",
                "shake_on", "fstop", "focus", "side", "pos", "roll", "dx", "fill", "whoosh", "t", "type"]
 MOVES = ["none", "push", "pull", "orbit", "crane_up", "crane_down", "zoom"]
-SFX = ["sting", "joy", "horn", "whoosh", "impact", "smack", "rattle", "flare", "step"]
+SFX = ["sting", "joy", "horn", "whoosh", "impact", "smack", "rattle", "flare", "step", "thud"]
 
 
 def export(path):
-    Path(path).write_text(json.dumps({"version": 1, "actions": CATALOGUE, "shots": SHOTS, "shot_params": SHOT_PARAMS,
+    Path(path).write_text(json.dumps({"version": 1, "actions": CATALOGUE, "macros": MACROS, "shots": SHOTS, "shot_params": SHOT_PARAMS,
                                       "moves": MOVES, "sfx": SFX}, indent=1))
 
 
