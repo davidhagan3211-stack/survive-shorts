@@ -634,7 +634,7 @@ class Nina:
             hd = P[f"hand.{s}"]
             wrist = Vector(hd["wrist"]) if hd.get("world") else to_chest(hd["wrist"])
             pole = (Rs @ Vector(hd.get("pole", (0.4 * x, 0.6, -0.3)))) if not hd.get("world_pole") else Vector(hd["pole"])
-            elbow, wrist = two_bone_ik(a, b, sh, wrist, sh + pole)
+            elbow, wrist = two_bone_ik(a, b, sh, wrist, sh + pole, P.get("ik_relative", False))
             rest_side = Vector((0, 1, 0))
             for bn, p0, p1 in ((f"upper.{s}", sh, elbow), (f"fore.{s}", elbow, wrist)):
                 d_rest = TAIL[bn] - REST[bn]
@@ -662,7 +662,7 @@ class Nina:
                 pole = Vector(ft["knee"])
             a = (TAIL[f"thigh.{s}"] - REST[f"thigh.{s}"]).length
             b = (TAIL[f"shin.{s}"] - REST[f"shin.{s}"]).length
-            knee, ankle = two_bone_ik(a, b, hip, ankle, hip + pole)
+            knee, ankle = two_bone_ik(a, b, hip, ankle, hip + pole, P.get("ik_relative", False))
             for bn, p0, p1 in ((f"thigh.{s}", hip, knee), (f"shin.{s}", knee, ankle)):
                 out[bn] = (frame_map(TAIL[bn] - REST[bn], Vector((0, -1, 0)), p1 - p0, pole), p0)
             out[f"foot.{s}"] = (fyaw @ Euler((ft.get("pitch", 0.0), 0, 0), "XYZ").to_matrix(), ankle)

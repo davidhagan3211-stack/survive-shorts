@@ -97,9 +97,13 @@ def frame_map(d_rest, s_rest, d_new, s_new):
     return basis(d_new, s_new) @ basis(d_rest, s_rest).transposed()
 
 
-def two_bone_ik(a, b, root, target, pole):
-    """Elbow position for a two-bone limb (lengths a, b) from root to target, bending toward pole."""
+def two_bone_ik(a, b, root, target, pole, rel_root=False):
+    """Elbow position for a two-bone limb (lengths a, b) from root to target, bending toward pole.
+    rel_root=True: the bend direction is measured from the root (correct anywhere in the world). The default
+    (False) keeps the v1 behaviour, which measured from the world origin and is only right near the origin."""
     root, target, pole = Vector(root), Vector(target), Vector(pole)
+    if rel_root:
+        pole = pole - root
     d = target - root
     L = max(1e-4, min(d.length, (a + b) * 0.999))
     dn = d.normalized()

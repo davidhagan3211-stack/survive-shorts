@@ -10,13 +10,17 @@ Layers, evaluated frame by frame in order (stateful, so springs, lags and blinks
   face  - expression presets with transitions + automatic blinks.
 Character space: the character faces -Y, +X is her LEFT, Z up. Hands are in chest rest space (see sk/pose.py).
 """
-import math
+import math, os
 from mathutils import Vector, Matrix
-from sk.util import smooth, smoother, ease_out, ease_in, back_out, clamp, lerp, n1, fbm
+from sk.util import smooth, smoother, ease_out, ease_in, back_out, clamp, lerp, n1, fbm, frame_map, two_bone_ik
 from sk.pose import base_pose, base_face
 from sk.nina import REST, GRIP_TOP_REST, LENS_REST, HC, HR, MOUTH_D
 
 FPS = 30
+WRIST_MAX = math.radians(75)
+HAND_TURN, HAND_TURN_FAST = 18.0, 55.0          # deg per frame
+FAST_ACTS = {"smack", "recoil", "flail", "throw", "catch", "fall_back", "jump", "hold_up", "shake"}
+BLEND_IN = {"peer": 9, "aim": 6, "wave": 6, "hold_up": 3, "smack": 4, "recoil": 2, "flail": 4, "point": 4}   # frames
 LEG = 0.70                 # thigh + shin
 HIP_Z = 0.80               # pelvis rest height above the root
 ANKLE_Z = 0.10
@@ -208,7 +212,7 @@ class Legs:
                     elif f >= a0:
                         u = clamp((f - a0) / max(1e-3, sw_end - a0))
                         k = smoother(u)
-                        h = sty["lift"] * (math.sin(math.pi * min(1.0, u * 1.15)) ** 0.8 if u < 0.87 else math.sin(math.pi * u))
+                        h = sty["lift"] * math.sin(math.pi * u) ** 2 * (1.3 - 0.6 * u)  # eases off the snow, peaks early, sets down softly
                         q = pos.lerp(tgt, k)
                         g = self.gz(q) - sty["sink"] * (1 - math.sin(math.pi * u))
                         feet[side] = Vector((q.x, q.y, g + h))
@@ -357,14 +361,18 @@ class Legs:
                 lean = lerp(-0.35, 0.18, ease_out(u))          # slumps forward, dazed
             uk = clamp((f - f0) / max(1, f1 - f0))
             feet = {}
+            air = {}
             for s in ("R", "L"):
                 ku = smoother(clamp((f - f0) / max(1, (fi - f0) * 1.1)))
                 q = feet0[s].lerp(ftgt[s], ku)
                 q.z = self.gz(q) - 0.04
                 if s == "R":            # the comedy kick: right boot flies up and drops back down
-                    q.z += 0.42 * math.sin(math.pi * clamp((f - f0) / max(1, (fi - f0) * 1.5)))
+                    kick = 0.42 * math.sin(math.pi * clamp((f - f0) / max(1, (fi - f0) * 1.5)))
+                    q.z += kick
+                    if kick > 0.004:
+                        air["R"] = 0.5
                 feet[s] = q
-            st2 = self._pack(st, mode="sit", feet=feet, pel=pel, prot=(prx, 0.0, 0.0), lean=lean, twist=0.0, swing=0.0)
+            st2 = self._pack(st, mode="sit", feet=feet, pel=pel, prot=(prx, 0.0, 0.0), lean=lean, twist=0.0, swing=0.0, lift=air)
             st2["knee"] = {"R": fw + Vector((0, 0, 1.1)) - R * 0.25, "L": fw + Vector((0, 0, 1.1)) + R * 0.25}
             st2["fyaw"] = {"R": th - 0.3, "L": th + 0.3}
             out[f] = st2
@@ -482,7 +490,7 @@ def act_smack(f, a, ctx):
     """Left palm smacks the top of the held torch. Wind-up, hit at p.hit (0..1, default 0.6), recoil.
     Event 'smack' at the contact frame (+ 'flare' if p.fixes)."""
     u = _u(f, a)
-    hit = a["p"].get("hit", 0.6)
+    hit = a["p"].get("hit", 0.65)
     fh = a["f0"] + round((a["f1"] - a["f0"]) * hit)
     # right arm keeps the torch near the face (as in peer), dips on impact
     w = V((-0.19, -0.31, 1.33))
@@ -490,16 +498,21 @@ def act_smack(f, a, ctx):
         w += V((0, 0, -0.06 * math.exp(-(f - fh) / 1.3) * math.cos((f - fh) * 1.6)))
     out = {"hand.R": {"wrist": w, "fwd": V((0.12, 1.0, 0.10)).normalized(), "pole": V((-0.7, 0.4, -0.5))},
            "spine": (0.05, 0.0, 0.0), "neck": (0.03, 0.06, -0.05), "head": (0.02, 0.08, -0.05)}
-    if f < fh - 3:     # wind-up high and wide
-        k = smooth((f - a["f0"]) / max(1, fh - 3 - a["f0"]))
+    if f < fh - 3:     # anticipation: wind-up high and wide (shoulder lifts, body coils)
+        k = smoother((f - a["f0"]) / max(1, fh - 3 - a["f0"]))
         out["hand.L"] = {"wrist": V((0.06, -0.24, 0.98)).lerp(V((0.33, -0.16, 1.56)), k), "fwd": V((-1, 0, 0)),
                          "fingers": V((0, -1, 0.3)), "pole": V((0.8, 0.2, -0.3))}
         out["shrug.L"] = 0.2 * k
-    elif f <= fh + 1:  # strike: snaps onto the torch top (world target)
-        out["hand.L"] = {"world_fn": "torch_top", "pole": V((0.8, 0.2, -0.3))}
-    else:              # bounce off
-        k = ease_out((f - fh - 1) / 5)
-        out["hand.L"] = {"wrist": V((0.15, -0.36, 1.30)).lerp(V((0.12, -0.30, 1.0)), k), "fwd": V((-1, 0, 0)),
+    elif f <= fh + 1:  # strike: swings from the wind-up onto the torch top (world target), contact at fh
+        k = ease_in(clamp((f - (fh - 3)) / 3))
+        out["hand.L"] = {"world_fn": "torch_top", "pole": V((0.8, 0.2, -0.3)), "k": k,
+                         "from": {"wrist": V((0.33, -0.16, 1.56)), "fwd": V((-1, 0, 0)), "fingers": V((0, -1, 0.3)), "pole": V((0.8, 0.2, -0.3))}}
+    elif f <= fh + 5:  # reaction: the palm bounces up off the torch (still relative to it)
+        k = ease_out((f - fh - 1) / 4)
+        out["hand.L"] = {"world_fn": "torch_top", "pole": V((0.8, 0.2, -0.3)), "k": 0.99, "off": (0.03 * k, 0.0, 0.10 * k)}
+    else:              # then settles back toward the body
+        k = smoother((f - fh - 5) / 6)
+        out["hand.L"] = {"wrist": V((-0.08, -0.30, 1.52)).lerp(V((0.12, -0.30, 1.0)), k), "fwd": V((-1, 0, 0)),
                          "fingers": V((0, -1, 0.1)), "pole": V((0.8, 0.2, -0.3))}
     ev = [("smack", fh)]
     if a["p"].get("fixes"):
@@ -515,7 +528,7 @@ def act_recoil(f, a, ctx):
     j = math.exp(-(f - a["f0"]) / 3.0) * math.sin((f - a["f0"]) * 1.2) * 0.05
     torch_away = a["p"].get("torch_away", True)
     out = {"spine": (-0.12 * k, 0.04 * k, 0.08 * k), "neck": (-0.25 * k + j, -0.1 * k, 0.15 * k), "head": (-0.18 * k, -0.12 * k, 0.12 * k),
-           "hand.L": {"wrist": V((0.0, -0.42, 1.30)).lerp(V((0.12, -0.30, 1.60)), k), "fwd": V((0, 1, 0)), "fingers": V((-1, 0, -0.15)),
+           "hand.L": {"wrist": V((0.02, -0.40, 1.28)).lerp(V((0.08, -0.33, 1.44)), k), "fwd": V((0, 1, 0)), "fingers": V((-1, 0, -0.15)),
                       "pole": V((0.8, 0.2, -0.3))}, "shrug.L": 0.15 * k, "shrug.R": 0.1 * k}
     if torch_away:
         out["hand.R"] = {"wrist": V((-0.46, -0.21, 1.10)), "fwd": V((-1.0, -0.15, 0.25)).normalized(), "pole": V((-0.7, 0.4, -0.5))}
@@ -527,9 +540,9 @@ def act_flail(f, a, ctx):
     t = (f - a["f0"]) / FPS
     s1, s2 = math.sin(2 * math.pi * 1.8 * t), math.sin(2 * math.pi * 1.8 * t + 2.2)
     held = ctx["holding"]
-    out = {"hand.L": {"wrist": V((0.45 + 0.08 * s1, -0.10 + 0.18 * s2, 1.20 + 0.25 * s1)), "fwd": V((0, -1, 0.5)).normalized(),
+    out = {"hand.L": {"wrist": V((0.42 + 0.06 * s1, -0.10 + 0.14 * s2, 1.16 + 0.16 * s1)), "fwd": V((0, -1, 0.5)).normalized(),
                       "fingers": V((0.6, 0, 1)).normalized(), "pole": V((0.6, 0.6, -0.3))},
-           "hand.R": {"wrist": V((-0.45 - 0.08 * s2, -0.12 + 0.18 * s1, 1.25 + 0.25 * s2)),
+           "hand.R": {"wrist": V((-0.42 - 0.06 * s2, -0.12 + 0.14 * s1, 1.18 + 0.16 * s2)),
                       "fwd": beam_dir(0.8 + 0.5 * s2, 0.3 + 0.5 * s1) if held else V((0, -1, 0.5)).normalized(), "pole": V((-0.6, 0.6, -0.3))},
            "shrug.L": 0.2, "shrug.R": 0.2, "head": (-0.1 * s1, 0.08 * s2, 0.05 * s1)}
     if not held:
@@ -548,10 +561,10 @@ def act_wave(f, a, ctx):
     wl = math.sin(2 * math.pi * (t - 2.5) / per) * smooth(t / 4)
     out = {"spine": (-0.05 * up, -0.06 * w, 0.05 * w), "shrug.R": 0.18 * up, "shrug.L": 0.18 * up, "head": (-0.08 * up, 0.07 * wl, 0)}
     if arms in ("R", "both"):
-        rw = V((-0.31, -0.22, 0.86)).lerp(V((-0.40, -0.12, 1.80)), up) + V((0.13 * w, 0, -0.02 * abs(w))) * up
+        rw = V((-0.31, -0.22, 0.86)).lerp(V((-0.34, -0.14, 1.53)), up) + V((0.12 * w, 0, -0.03 * abs(w))) * up
         out["hand.R"] = {"wrist": rw, "fwd": V((0.55 * wl, -0.45, 1.0)).normalized(), "pole": V((-0.8, 0.3, -0.4))}
     if arms in ("L", "both"):
-        lw = V((0.29, -0.09, 0.78)).lerp(V((0.40, -0.12, 1.78)), up) + V((0.13 * w, 0, -0.02 * abs(w))) * up
+        lw = V((0.29, -0.09, 0.78)).lerp(V((0.34, -0.14, 1.53)), up) + V((0.12 * w, 0, -0.03 * abs(w))) * up
         out["hand.L"] = {"wrist": lw, "fwd": V((-1, 0, 0)), "fingers": V((0.35 * wl, -0.1, 1.0)).normalized(), "pole": V((0.8, 0.3, -0.4))}
     return out
 
@@ -627,8 +640,8 @@ def act_dazed(f, a, ctx):
 
 def act_hold_up(f, a, ctx):
     """Thrust the held torch high overhead (signal, triumph)."""
-    k = back_out(clamp(_u(f, a) / 0.3))
-    return {"hand.R": {"wrist": V((-0.27, -0.25, 0.95)).lerp(V((-0.33, -0.15, 1.82)), k), "fwd": V((0, -0.6, 1)).normalized(), "pole": V((-0.8, 0.3, -0.4))},
+    k = back_out(clamp((f - a["f0"]) / 7))
+    return {"hand.R": {"wrist": V((-0.27, -0.25, 0.95)).lerp(V((-0.27, -0.16, 1.54)), k), "fwd": V((0, -0.6, 1)).normalized(), "pole": V((-0.8, 0.3, -0.4))},
             "shrug.R": 0.2 * k, "spine": (-0.06 * k, 0.05 * k, 0)}
 
 
@@ -700,16 +713,47 @@ def blend_val(a, b, w):
     return lerp(a, b, w)
 
 
-def blend_hand(a, b, w):
+def natural_fingers(h):
+    """Where the fingers point when an action does not say: continuing the forearm (estimated with the rig's own
+    two-bone IK from the shoulder, wrist and elbow pole), square to the hand's front. If the hand's front runs along
+    the forearm (a torch aimed straight down the arm), the grip's fingers curl downward instead of flipping."""
+    x = -1 if h["wrist"][0] < 0 else 1
+    sh = Vector((0.18 * x, 0, 1.13))
+    w = V(h["wrist"])
+    elbow, w2 = two_bone_ik(0.249, 0.224, sh, w, sh + V(h.get("pole", (0.5 * x, 0.7, -0.2))), True)
+    d = (w2 - elbow).normalized()
+    fw = V(h["fwd"]).normalized()
+    perp = d - fw * d.dot(fw)
+    if perp.length < 0.35:
+        down = Vector((0, 0, -1)) - fw * (-fw.z)
+        perp = perp + down * (0.35 - perp.length)
+    return perp.normalized() if perp.length > 1e-4 else fw.orthogonal()
+
+
+def hand_quat(h):
+    """Hand orientation as a rotation from rest (fingers -Z, front -Y)."""
+    fg = V(h["fingers"]) if h.get("fingers") is not None else natural_fingers(h)
+    return frame_map(Vector((0, 0, -1)), Vector((0, -1, 0)), fg, V(h["fwd"])).to_quaternion()
+
+
+def blend_hand(a, b, w, ref=None):
+    """Positions blend linearly; orientation blends by rotation (slerp), so even opposite hand directions turn
+    smoothly instead of flipping through zero."""
     out = {}
-    for k in ("wrist", "fwd", "pole"):
+    for k in ("wrist", "pole"):
         out[k] = V(a[k]).lerp(V(b[k]), w)
-    out["fwd"].normalize()
-    fa, fb = a.get("fingers"), b.get("fingers")
-    if fa is not None and fb is not None:
-        out["fingers"] = V(fa).lerp(V(fb), w).normalized()
-    elif (fb if w > 0.5 else fa) is not None:
-        out["fingers"] = V(fb if w > 0.5 else fa)
+    qa, qb = hand_quat(a), hand_quat(b)
+    w = clamp(w, 0.0, 1.0)
+    if qa.dot(qb) < 0:          # the short way round
+        qb.negate()
+    q = qa.slerp(qb, w)
+    if ref is not None and abs(qa.dot(qb)) < 0.35:
+        # near a half turn both ways round are equally short: keep turning the way the hand already went
+        q2 = qa.slerp(-qb, w)
+        if abs(q2.dot(ref)) > abs(q.dot(ref)):
+            q = q2
+    out["fwd"] = q @ Vector((0, -1, 0))
+    out["fingers"] = q @ Vector((0, 0, -1))
     return out
 
 
@@ -759,14 +803,50 @@ class Performer:
         for i, a in enumerate(self.body):
             nxt = [b for b in self.body[i + 1:] if b["chan"] & a["chan"] and b["f0"] >= a["f0"]]
             a["release"] = nxt[0]["f0"] if nxt else None
-            a["bin"] = a["p"].get("blend", 5)
+            a["bin"] = a["p"].get("blend", BLEND_IN.get(a["act"], 5))
         self.look_spring = Spring(2.2, 0.7, 0.4)
+        self.hand_springs = {h: Spring(7.0, 0.75, 0.0) for h in ("hand.R", "hand.L")}
+        self.hand_q = {}
         self.eye_spring = Spring(6.0, 0.9, 0.0)
         self.prev_out = None
         self.prev_head_dir = None
         self.fired = set()
         self.rng_seed = seed
         self.auto_blinks = self._auto_blinks()
+
+    def _clamp_wrists(self, P):
+        """Natural joint constraint: a wrist flexes at most WRIST_MAX away from its forearm."""
+        out = self.rig.solve(dict(P, chains={}))
+        Rs, ps = out["spine"]
+        inv = Rs.transposed()
+        for s in ("R", "L"):
+            h = P[f"hand.{s}"]
+            if h.get("world") or "fingers" not in h:
+                continue
+            fore = (inv @ (out[f"hand.{s}"][1] - out[f"fore.{s}"][1])).normalized()
+            fg = V(h["fingers"]).normalized()
+            a = fore.angle(fg) if fore.length > 0 else 0.0
+            if a > WRIST_MAX:
+                # wrists flex about the hand's own side axis: find the smallest turn about it that gets the fingers
+                # within WRIST_MAX of the forearm (stable even when the fingers point straight back up the arm)
+                fw = V(h["fwd"]).normalized()
+                lat = fw.cross(fg)
+                if lat.length < 1e-6:
+                    continue
+                lat.normalize()
+                best = None
+                for i in range(1, 73):
+                    for sgn in (1, -1):
+                        th = sgn * math.radians(2.5 * i)
+                        Rc = Matrix.Rotation(th, 3, lat)
+                        if (Rc @ fg).angle(fore) <= WRIST_MAX + 1e-3:
+                            best = Rc
+                            break
+                    if best is not None:
+                        break
+                if best is not None:
+                    h["fingers"] = best @ fg
+                    h["fwd"] = best @ fw
 
     def _channels(self, a):
         probe = BODY_ACTS[a["act"]](a["f0"] + 1, a, self._probe_ctx())
@@ -790,10 +870,10 @@ class Performer:
             return V(v(f)) if callable(v) else V(v)
         return V(t) if len(t) == 3 else Vector((t[0], t[1], self.ground(t[0], t[1])))
 
-    def weight(self, a, f):
+    def weight(self, a, f, hand=False):
         if f < a["f0"]:
             return 0.0
-        w = smooth((f - a["f0"] + 1) / max(1, a["bin"]))
+        w = smooth((f - a["f0"] + 1) / max(1, max(a["bin"], 5) if hand else a["bin"]))
         rel = a["release"]
         if a["p"].get("hold", True) is False:
             rel = a["f1"] if rel is None else min(rel, a["f1"])
@@ -834,6 +914,7 @@ class Performer:
     def frame(self, f):
         L = self.legs.frames[f]
         P = base_pose(L["root"], L["yaw"])
+        P["ik_relative"] = True
         P["pelvis_off"] = L["pel"].copy()
         P["pelvis_rot"] = L["prot"]
         for s in ("R", "L"):
@@ -842,7 +923,7 @@ class Performer:
                 ft["knee"] = L["knee"][s]
             if s in L.get("lift", {}):
                 u = L["lift"][s]
-                ft["pitch"] = 0.55 * math.sin(2 * math.pi * u) * (1 if L["mode"] != "back" else -1)
+                ft["pitch"] = 0.32 * math.sin(2 * math.pi * u) * smooth(u / 0.2) * (1 if L["mode"] != "back" else -1)
             P[f"foot.{s}"] = ft
         lean, twist = L.get("lean", 0.0), L.get("twist", 0.0)
         breath = 0.012 * math.sin(2 * math.pi * f / 105)
@@ -863,8 +944,8 @@ class Performer:
                "target": lambda t: self.target(t, f), "right": rt, "fwd": fw, "pelvis_w": pel_w, "ground": self.ground}
         arms = default_arms(ctx)
         P["hand.R"], P["hand.L"] = arms["hand.R"], arms["hand.L"]
-        world_hands = {}
-        face_over = None
+        hand_ops = []            # (hand, value, weight) in timeline order; world targets resolved after a test solve
+        base_hands = {"hand.R": P["hand.R"], "hand.L": P["hand.L"]}
         for a in self.body:
             w = self.weight(a, f)
             if w <= 0:
@@ -876,19 +957,18 @@ class Performer:
                 if key not in self.fired:
                     self.fired.add(key)
                     self.events.append(dict(f=ev[1], type=ev[0], who=self.name))
+            wh = self.weight(a, f, hand=True)
             for k, v in part.items():
                 if k.startswith("_"):
                     continue
-                if k.startswith("hand.") and ("world_fn" in v or "world_target" in v):
-                    world_hands[k] = (v, w)
+                w = wh if k.startswith("hand.") else self.weight(a, f)
+                if k.startswith("hand."):
+                    hand_ops.append((k, v, w, a["act"]))
                     continue
                 if k in ("spine", "neck", "head"):
                     base = P[k]
                     P[k] = tuple(base[i] + (v[i] - 0.0) * w for i in range(3)) if k != "spine" else \
                         (lerp(base[0], v[0] + lean * 0.5, w), lerp(base[1], v[1], w), lerp(base[2], v[2], w))
-                elif k.startswith("hand."):
-                    P[k] = blend_hand(P[k], v, w)
-                    world_hands.pop(k, None)
                 else:
                     P[k] = lerp(P.get(k, 0.0), v, w)
         # look-at (stateful lag); looks hold until the next look; 'at': null releases
@@ -918,28 +998,72 @@ class Performer:
         P["head"] = (P["head"][0] + 0.55 * hs.y, P["head"][1] - 0.05 * hs.x, P["head"][2] + 0.40 * hs.x)
         eye = (es - hs)
         turn_speed = abs(es.x - hs.x)
-        # solve once for world-space hand targets
-        if world_hands:
+        # hands: blend every action in order; world targets (contacts) are converted to chest space with a test solve
+        def blend_hands(resolve):
+            hands = {k: dict(v) for k, v in base_hands.items()}
+            for k, v, w, _a in hand_ops:
+                if "world_fn" in v or "world_target" in v:
+                    if resolve is None:
+                        continue
+                    v = resolve(k, v, hands[k], w)
+                hands[k] = blend_hand(hands[k], v, w, self.hand_q.get(k))
+            return hands
+        nospring = set()
+        fast_now = {h: any(k == h and an in FAST_ACTS and w > 0.5 for k, _, w, an in hand_ops) for h in ("hand.R", "hand.L")}
+        P.update(blend_hands(None))
+        if any("world_fn" in v or "world_target" in v for _, v, _, _ in hand_ops):
             out = self.rig.solve(dict(P, chains={}))
             Rs, ps = out["spine"]
             inv = Rs.transposed()
             to_chest = lambda w: inv @ (w - ps) + REST["spine"]
-            for k, (v, w) in world_hands.items():
+
+            def resolve(k, v, cur, w):
                 if v.get("world_fn") == "torch_top":
                     Rh, ph = out["hand.R"]
                     top = ph + Rh @ (GRIP_TOP_REST - REST["hand.R"])
                     fing = (fw + Vector((0, 0, -0.15))).normalized()
-                    tgt = {"wrist": to_chest(top + Vector((0, 0, 0.045)) - fing * 0.065), "fwd": inv @ rt,
-                           "fingers": inv @ fing, "pole": V(v["pole"])}
+                    off = Vector(v.get("off", (0, 0, 0)))
+                    tgt = {"wrist": to_chest(top + Vector((0, 0, 0.045)) - fing * 0.065 + rt * -off.x + Vector((0, 0, off.z))),
+                           "fwd": inv @ rt, "fingers": inv @ fing, "pole": V(v["pole"])}
+                    if "from" in v:
+                        tgt = blend_hand(v["from"], tgt, v.get("k", 1.0))
                     self._contact = top
-                else:
-                    wt = V(v["world_target"])
-                    tgt = {"wrist": to_chest(wt), "fwd": inv @ V(v.get("world_fwd", fw)), "pole": V(v["pole"])}
-                    if v.get("palm_down"):
-                        tgt["fingers"] = inv @ (fw * 0.3 + Vector((0, 0, -1))).normalized()
-                    kk = v.get("k", 1.0)
-                    tgt = blend_hand(P[k], tgt, kk)
-                P[k] = blend_hand(P[k], tgt, w)
+                    if v.get("k", 1.0) >= 0.999 and w > 0.98:
+                        nospring.add(k)
+                    return tgt
+                tgt = {"wrist": to_chest(V(v["world_target"])), "fwd": inv @ V(v.get("world_fwd", fw)), "pole": V(v["pole"])}
+                if v.get("palm_down"):
+                    tgt["fingers"] = inv @ (fw * 0.3 + Vector((0, 0, -1))).normalized()
+                kk = v.get("k", 1.0)
+                if kk > 0.98 and w > 0.98:
+                    nospring.add(k)
+                return blend_hand(cur, tgt, kk)
+            P.update(blend_hands(resolve))
+        self._clamp_wrists(P)
+        # hand springs
+        # hand springs (overlapping action, follow-through) + rotation smoothing: no single-frame pops.
+        # Contact frames (nospring) land exactly and restart the springs from there.
+        for h, sw in self.hand_springs.items():
+            hd = P[h]
+            if hd.get("world"):
+                continue
+            q = hand_quat(hd)
+            if h in nospring or h not in self.hand_q:
+                sw.y = None
+                self.hand_q[h] = q
+            else:
+                qp = self.hand_q[h]
+                if qp.dot(q) < 0:
+                    q.negate()
+                # angular speed limit (a wrist/forearm only turns so fast): big re-orientations become a turn
+                ang = math.degrees(qp.rotation_difference(q).angle)
+                vmax = HAND_TURN_FAST if fast_now[h] else HAND_TURN
+                t = 0.55 if ang * 0.55 <= vmax else vmax / max(ang, 1e-6)
+                self.hand_q[h] = qp.slerp(q, t)
+            hd["wrist"] = sw(V(hd["wrist"]))
+            hd["fwd"] = self.hand_q[h] @ Vector((0, -1, 0))
+            hd["fingers"] = self.hand_q[h] @ Vector((0, 0, -1))
+        self._clamp_wrists(P)
         # face
         F = base_face()
         cur = None

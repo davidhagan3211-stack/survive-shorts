@@ -15,6 +15,7 @@ from sk.pose import Chain
 from sk import world as Wd
 from director.motion import Performer, fwd_of, right_of, FPS
 from director.camera import plan_shot
+from director.validate import Validator, LIMB
 
 A = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 def arg(k, d):
@@ -126,6 +127,7 @@ chains = {"pony": Chain(3, None, stiff=0.06, damp=0.92, drag=0.35, grav=0.8),
           "pom": Chain(1, None, stiff=0.35, damp=0.85, drag=0.15, grav=0.4)}
 cuts = sorted({fr(s["t"][0]) for b in board["beats"] for s in ([b["shot"]] if isinstance(b.get("shot"), dict) else b.get("shot", []))})
 anchors = {}            # frame -> {name: Vector}
+VAL = Validator(Wd.height)
 face_log = {}
 TRACK = {}
 for f in range(1, N + 1):
@@ -145,6 +147,16 @@ for f in range(1, N + 1):
     P["chains"] = pts
     out = nina.solve(P)
     perf.prev_out = out
+    # ---- numerical validation of this frame
+    bones = nina.arm.data.bones
+    tails = {n: out[n][1] + out[n][0] @ (Vector(bones[n].tail_local) - Vector(bones[n].head_local)) for n in LIMB}
+    Rs_, ps_ = out["spine"]
+    tw = {}
+    for h in ("hand.R", "hand.L"):
+        w = P[h]["wrist"]
+        tw[h] = (Vector(w) if P[h].get("world") else ps_ + Rs_ @ (Vector(w) - REST["spine"]), 0.015)
+    active = {a["act"] for a in acts if a["f0"] <= f <= a["f1"] + 2 and a["act"] not in ("face", "look", "torch")}
+    VAL.frame(f, out, tails, L, P, tw, active)
     if not ANIMATIC:
         nina.key(out, f)
         nina.key_face(F, f)
@@ -379,6 +391,25 @@ if not ANIMATIC:
         if getattr(ob, "data", None) is not None and hasattr(ob.data, "shape_keys") and ob.data.shape_keys:
             linear_keys(ob.data.shape_keys)
 
+def proj(p, c):
+    pos, tgt, fd, lens, fstop, roll = c
+    q = (tgt - pos).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), roll)
+    pc = q.inverted() @ (Vector(p) - pos)
+    if pc.z > -0.05:
+        return None
+    k = lens / 18.0
+    return (round(pc.x / -pc.z * k, 4), round(pc.y / -pc.z * k, 4), round(-pc.z, 3))
+
+
+shot_of = {}
+for c, f0, f1, sh in cams:
+    for f in range(f0, f1 + 1):
+        shot_of[f] = sh["type"]
+for f in range(1, N + 1):
+    if f in CAM:
+        VAL.framing(f, shot_of.get(f, "?"), proj(anchors[f]["nina.head"], CAM[f]), proj(anchors[f]["nina.torch"], CAM[f]))
+FAILS = VAL.report(os.path.join(OUT, "validation.json"))
+
 # ================================================================= outputs for sound/captions + animatic
 events.sort(key=lambda e: e["f"])
 if PART == 0:
@@ -386,14 +417,6 @@ if PART == 0:
     json.dump([{k: (list(v) if isinstance(v, (tuple, Vector)) else v) for k, v in e.items()} for e in events],
               open(os.path.join(OUT, "events.json"), "w"), indent=0)
 if ANIMATIC:
-    def proj(p, c):
-        pos, tgt, fd, lens, fstop, roll = c
-        q = (tgt - pos).to_track_quat("-Z", "Y") @ Quaternion((0, 0, 1), roll)
-        pc = q.inverted() @ (Vector(p) - pos)
-        if pc.z > -0.05:
-            return None
-        k = lens / 18.0
-        return (round(pc.x / -pc.z * k, 4), round(pc.y / -pc.z * k, 4), round(-pc.z, 3))
     an = []
     for f in range(1, N + 1):
         c = CAM[f]
