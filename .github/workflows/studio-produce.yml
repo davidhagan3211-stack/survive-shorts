@@ -1,0 +1,415 @@
+# Autonomous studio production: render (parallel) -> verify every frame -> refill missing frames -> assemble MP4 ->
+# QC all scenes -> Telegram delivery (or failure report) -> metrics ledger. Runs entirely on GitHub: no local machine,
+# watcher or Claude session is needed once it has been started.
+#   gh workflow run studio-produce.yml -f board=studio/boards/blizzard_max.json -f quality=preview
+# Restart a failed stage: studio-restart.yml (run_id + stage). Guide: studio/ci/PIPELINE.md
+name: studio-produce
+on:
+  workflow_dispatch:
+    inputs:
+      board: {description: "Board JSON", default: "studio/boards/blizzard_max.json"}
+      quality: {description: "preview (0.34 res, 10 samples) | final (1080x1920, 40 samples)", default: "preview"}
+      frames: {description: "Frames to render (blank = all)", default: ""}
+      parts: {description: "Parallel render jobs (1-20)", default: "20"}
+      label: {description: "Production name (blank = board name)", default: ""}
+      telegram: {description: "Send results/failures to Telegram", type: boolean, default: true}
+      args: {description: "Extra render args (advanced)", default: ""}
+      resume_run: {description: "Continue from this run id (keeps its frames)", default: ""}
+      start_stage: {description: "render | assemble | qc | notify (later stages need resume_run)", default: "render"}
+      test_sim: {description: "TEST ONLY: 'retry:FRAMES;lost:FRAMES' drops frames to exercise retries", default: ""}
+  workflow_call:
+    inputs:
+      board: {type: string, default: "studio/boards/blizzard_max.json"}
+      quality: {type: string, default: "preview"}
+      frames: {type: string, default: ""}
+      parts: {type: string, default: "20"}
+      label: {type: string, default: ""}
+      telegram: {type: boolean, default: true}
+      args: {type: string, default: ""}
+      resume_run: {type: string, default: ""}
+      start_stage: {type: string, default: "render"}
+      test_sim: {type: string, default: ""}
+      ref: {type: string, default: ""}
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      todo: ${{ steps.p.outputs.todo }}
+      all: ${{ steps.p.outputs.all }}
+      parts: ${{ steps.p.outputs.parts }}
+      nparts: ${{ steps.p.outputs.nparts }}
+      args: ${{ steps.p.outputs.args }}
+      stage: ${{ steps.p.outputs.stage }}
+      ref: ${{ steps.p.outputs.ref }}
+      sim_retry: ${{ steps.p.outputs.sim_retry }}
+      sim_lost: ${{ steps.p.outputs.sim_lost }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/source
+        with: {ref: "${{ inputs.ref }}"}
+      - name: Plan
+        id: p
+        env:
+          BOARD: ${{ inputs.board }}
+          QUALITY: ${{ inputs.quality }}
+          ARGS: ${{ inputs.args }}
+          FRAMES: ${{ inputs.frames }}
+          PARTS: ${{ inputs.parts }}
+          STAGE: ${{ inputs.start_stage }}
+          RESUME: ${{ inputs.resume_run }}
+          SIM: ${{ inputs.test_sim }}
+          LABEL: ${{ inputs.label }}
+          REF: ${{ inputs.ref }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$BOARD" =~ ^studio/boards/[A-Za-z0-9_./-]+\.json$ ]] && [ -f "$BOARD" ] || { echo "::error::board not found: $BOARD"; exit 1; }
+          case "$QUALITY" in preview) Q="--res 0.34 --samples 10 --fast";; final) Q="";; *) echo "::error::quality must be preview or final, got '$QUALITY'"; exit 1;; esac
+          [[ "$ARGS" =~ ^[-A-Za-z0-9_.\ ]*$ ]] || { echo "::error::args may only hold letters, digits, - _ . and spaces"; exit 1; }
+          case "$STAGE" in render|assemble|qc|notify) ;; *) echo "::error::start_stage must be render, assemble, qc or notify"; exit 1;; esac
+          [ "$STAGE" = render ] || [ -n "$RESUME" ] || { echo "::error::start_stage=$STAGE needs resume_run"; exit 1; }
+          [ -z "$RESUME" ] || [[ "$RESUME" =~ ^[0-9]+$ ]] || { echo "::error::resume_run must be a run id"; exit 1; }
+          [[ "$PARTS" =~ ^[0-9]+$ ]] && (( PARTS >= 1 && PARTS <= 20 )) || PARTS=20
+          pip install -q pillow
+          N=$(python3 studio/ci/frames.py count "$BOARD")
+          ALL=${FRAMES:-1-$N}
+          [[ "$ALL" =~ ^[0-9,-]+$ ]] || { echo "::error::bad frames '$ALL'"; exit 1; }
+          mkdir -p carried carried_prod carried_qc
+          if [ -n "$RESUME" ]; then
+            gh run download "$RESUME" -p 'frames-*' -D carried -R "$GITHUB_REPOSITORY" || echo "::warning::run $RESUME has no frame artifacts"
+            echo "pruned unreadable carried frames: $(python3 studio/ci/frames.py prune carried)"
+            if [ "$STAGE" = qc ] || [ "$STAGE" = notify ]; then
+              gh run download "$RESUME" -n production -D carried_prod -R "$GITHUB_REPOSITORY" || { echo "::error::run $RESUME has no 'production' artifact (restart from assemble instead)"; exit 1; }
+            fi
+            if [ "$STAGE" = notify ]; then
+              gh run download "$RESUME" -n qc -D carried_qc -R "$GITHUB_REPOSITORY" || echo "::warning::run $RESUME has no 'qc' artifact"
+            fi
+          fi
+          TODO=""
+          [ "$STAGE" != render ] || TODO=$(python3 studio/ci/frames.py minus "$ALL" carried)
+          NT=$(python3 studio/ci/frames.py expand "$TODO" | grep -c . || true)
+          K=$(( NT < PARTS ? NT : PARTS )); (( K >= 1 )) || K=1
+          SR=""; SL=""
+          IFS=';' read -ra SP <<< "$SIM"
+          for x in "${SP[@]}"; do case "$x" in retry:*) SR=${x#retry:};; lost:*) SL=${x#lost:};; esac; done
+          SHA=${REF:-$GITHUB_SHA}
+          python3 - <<PY
+          import json, os
+          json.dump(dict(board="$BOARD", label="${LABEL:-$(basename "$BOARD" .json)}", quality="$QUALITY", args="$Q $ARGS".strip(),
+                         frames="$ALL", n_frames=$N, todo="$TODO", resume_run="$RESUME", start_stage="$STAGE", ref="$SHA",
+                         pipeline_sha="$GITHUB_SHA", run_id="$GITHUB_RUN_ID",
+                         run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"),
+                    open("plan.json", "w"), indent=1)
+          PY
+          {
+            echo "todo=$TODO"; echo "all=$ALL"; echo "nparts=$K"; echo "args=$Q $ARGS"; echo "stage=$STAGE"; echo "ref=$SHA"
+            echo "parts=$(python3 -c "import json;print(json.dumps(list(range($K))))")"
+            echo "sim_retry=$SR"; echo "sim_lost=$SL"
+          } >> "$GITHUB_OUTPUT"
+          echo "### Plan: $BOARD ($QUALITY), $N frames; to render: ${TODO:-none}; parts $K; stage $STAGE ${RESUME:+(resuming $RESUME)}" >> "$GITHUB_STEP_SUMMARY"
+          echo "carried frames: $(find carried -name 'f_*.png' | wc -l)"
+      - uses: actions/upload-artifact@v4
+        with: {name: plan, path: plan.json, retention-days: 90}
+      - uses: actions/upload-artifact@v4
+        if: inputs.resume_run != ''
+        with: {name: frames-carried, path: carried/, retention-days: 30, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@v4
+        if: inputs.start_stage == 'qc' || inputs.start_stage == 'notify'
+        with: {name: production, path: carried_prod/, retention-days: 90}
+      - uses: actions/upload-artifact@v4
+        if: inputs.start_stage == 'notify'
+        with: {name: qc, path: carried_qc/, retention-days: 90, if-no-files-found: ignore}
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/source
+        with: {ref: "${{ needs.plan.outputs.ref }}"}
+      - uses: ./.github/actions/blender
+      - name: Render part ${{ matrix.part }} (verify + retry missing frames in the job)
+        timeout-minutes: 345
+        env:
+          TODO: ${{ needs.plan.outputs.todo }}
+          K: ${{ needs.plan.outputs.nparts }}
+          ARGS: ${{ needs.plan.outputs.args }}
+          PART: ${{ matrix.part }}
+          SIM_RETRY: ${{ needs.plan.outputs.sim_retry }}
+          SIM_LOST: ${{ needs.plan.outputs.sim_lost }}
+        run: bash studio/ci/render_part.sh "$TODO" "$PART" "$K" out "$ARGS"
+      - name: Keep part timing
+        if: always()
+        run: mkdir -p info && cp out/_part_*.json info/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "frames-${{ matrix.part }}", path: out/, retention-days: 30, if-no-files-found: warn}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "partinfo-${{ matrix.part }}", path: info/, retention-days: 90, if-no-files-found: ignore}
+
+  verify:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && (needs.plan.outputs.stage == 'render' || needs.plan.outputs.stage == 'assemble')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      missing: ${{ steps.v.outputs.missing }}
+      chunks: ${{ steps.v.outputs.chunks }}
+      n_missing: ${{ steps.v.outputs.n_missing }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: all}
+      - name: Every expected frame exists and decodes
+        id: v
+        env:
+          ALL: ${{ needs.plan.outputs.all }}
+        run: |
+          pip install -q pillow
+          mkdir -p all
+          echo "pruned unreadable: $(python3 studio/ci/frames.py prune all)"
+          MISS=$(python3 studio/ci/frames.py check all "$ALL" --json check.json)
+          NM=$(python3 studio/ci/frames.py expand "$MISS" | grep -c . || true)
+          echo "missing=$MISS" >> "$GITHUB_OUTPUT"
+          echo "n_missing=$NM" >> "$GITHUB_OUTPUT"
+          echo "chunks=$(python3 studio/ci/frames.py chunks "$MISS" 10)" >> "$GITHUB_OUTPUT"
+          cat check.json
+          if [ -n "$MISS" ]; then
+            echo "::warning::$NM frames missing or unreadable after the render jobs: $MISS (refill renders only these)"
+            echo "### Verify: $NM frames to refill: $MISS" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Verify: all frames present and readable ($ALL)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  refill:
+    needs: [plan, verify]
+    if: always() && needs.verify.result == 'success' && needs.verify.outputs.missing != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        spec: ${{ fromJson(needs.verify.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/source
+        with: {ref: "${{ needs.plan.outputs.ref }}"}
+      - uses: ./.github/actions/blender
+      - name: Render only the missing frames ${{ matrix.spec }}
+        timeout-minutes: 345
+        env:
+          SPEC: ${{ matrix.spec }}
+          ARGS: ${{ needs.plan.outputs.args }}
+        run: bash studio/ci/render_part.sh "$SPEC" 0 1 out "$ARGS"
+      - name: Keep part timing
+        if: always()
+        run: mkdir -p info && for f in out/_part_*.json; do [ -f "$f" ] && cp "$f" "info/_part_refill_${{ strategy.job-index }}.json"; done; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "frames-refill-${{ strategy.job-index }}", path: out/, retention-days: 30, if-no-files-found: warn}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "partinfo-refill-${{ strategy.job-index }}", path: info/, retention-days: 90, if-no-files-found: ignore}
+
+  assemble:
+    needs: [plan, verify, refill]
+    if: always() && needs.plan.result == 'success' && needs.verify.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: ./.github/actions/source
+        with: {ref: "${{ needs.plan.outputs.ref }}"}
+      - uses: ./.github/actions/blender
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: all}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: .}
+      - name: Final frame check (nothing is assembled from an incomplete set)
+        env:
+          ALL: ${{ needs.plan.outputs.all }}
+        run: |
+          mkdir -p frames prod
+          python3 studio/ci/frames.py prune all >/dev/null
+          MISS=$(python3 studio/ci/frames.py check all "$ALL" --json prod/framecheck.json)
+          if [ -n "$MISS" ]; then echo "::error::frames still missing or unreadable after refill: $MISS"; exit 1; fi
+          find all -name 'f_*.png' -exec cp -n -t frames {} +
+          echo "frames: $(ls frames | wc -l)"
+      - name: Animatic pass (board/events for sound + captions, full validator report)
+        env:
+          BOARD: ${{ inputs.board }}
+        run: |
+          set -o pipefail
+          BOARD=$(python3 -c "import json;print(json.load(open('plan.json'))['board'])")
+          xvfb-run -a ~/blender/blender -b --factory-startup --python-exit-code 1 -P studio/render_board.py -- \
+            --board "$BOARD" --out anim --animatic 2>&1 | grep -E "Error|Traceback|File \"|VALIDATION|  FAIL|BAKED|ANIMATIC" | tail -40
+          cp anim/board.json anim/events.json frames/
+          cp anim/board.json anim/validation.json prod/
+          python3 studio/director/animatic.py anim/animatic.json prod/animatic.mp4 --sheet prod/animatic_sheet.png
+      - name: Assemble MP4 (sound, captions, storyboard)
+        run: |
+          python3 studio/director/assemble.py frames prod
+          rm -f prod/sfx.wav prod/captions.ass
+          python3 - <<'PY'
+          import json
+          p = json.load(open("plan.json"))
+          json.dump(p, open("prod/production.json", "w"), indent=1)
+          PY
+          ls -la prod
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact prod/video.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: production, path: prod/, retention-days: 90}
+
+  qc:
+    needs: [plan, assemble]
+    if: always() && needs.plan.result == 'success' && (needs.assemble.result == 'success' || (needs.assemble.result == 'skipped' && needs.plan.outputs.stage == 'qc'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: all}
+      - uses: actions/download-artifact@v4
+        with: {name: production, path: prod}
+      - name: QC all scenes (rendered pixels + validator) -> report
+        run: |
+          pip install -q pillow numpy
+          mkdir -p frames qc
+          python3 studio/ci/frames.py prune all >/dev/null
+          find all -name 'f_*.png' -exec cp -n -t frames {} +
+          python3 studio/director/qc.py frames prod/board.json qc | tail -30
+          python3 studio/ci/report.py prod/board.json prod/validation.json qc/report.json prod/framecheck.json qc/QC_REPORT.md qc/qc_summary.json
+          cat qc/QC_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: qc, path: qc/, retention-days: 90}
+
+  notify:
+    needs: [plan, render, verify, refill, assemble, qc]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: production, path: prod}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: qc, path: qcdir}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "partinfo-*", path: partinfo}
+      - name: Outcome, metrics, Telegram
+        id: o
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEND: ${{ inputs.telegram }}
+          R_PLAN: ${{ needs.plan.result }}
+          R_RENDER: ${{ needs.render.result }}
+          R_VERIFY: ${{ needs.verify.result }}
+          R_REFILL: ${{ needs.refill.result }}
+          R_ASSEMBLE: ${{ needs.assemble.result }}
+          R_QC: ${{ needs.qc.result }}
+          N_REFILL: ${{ needs.verify.outputs.n_missing }}
+          LABEL: ${{ inputs.label }}
+          BOARD: ${{ inputs.board }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          mkdir -p prod partinfo
+          cp qcdir/QC_REPORT.md qcdir/qc_summary.json prod/ 2>/dev/null || true
+          python3 studio/ci/runinfo.py metrics prod/metrics.json partinfo --refilled "${N_REFILL:-0}" --production prod || echo '{}' > prod/metrics.json
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          OK=no
+          if [ -f prod/video.mp4 ] && [ -f prod/qc_summary.json ] && [ "$R_PLAN" = success ]; then OK=yes; fi
+          echo "stages: plan=$R_PLAN render=$R_RENDER verify=$R_VERIFY refill=$R_REFILL assemble=$R_ASSEMBLE qc=$R_QC -> delivered=$OK"
+          if [ "$OK" = yes ]; then
+            [ "$SEND" = true ] && python3 studio/ci/notify.py delivery prod
+            if [ "$R_RENDER" = failure ]; then echo "::notice::some render parts failed but every frame was recovered by retry/refill"; fi
+          else
+            python3 studio/ci/runinfo.py failure fail.txt || echo "could not read the job logs" > fail.txt
+            MSG="❌ Production FAILED: ${LABEL:-$BOARD}
+          Stages: plan=$R_PLAN render=$R_RENDER verify=$R_VERIFY refill=$R_REFILL assemble=$R_ASSEMBLE qc=$R_QC
+          $(head -c 3000 fail.txt)
+          Run: $RUN_URL
+          Completed frames are kept as artifacts. Restart the failed stage: studio-restart.yml with run_id=$GITHUB_RUN_ID"
+            [ "$SEND" = true ] && python3 studio/ci/notify.py text "$MSG"
+            echo "$MSG"
+          fi
+          echo "ok=$OK" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          m = json.load(open("prod/metrics.json"))
+          print("### Metrics")
+          for k in ("render_wall_min", "runner_minutes", "parts", "failed_parts", "failure_rate", "parts_retried_in_job",
+                    "refilled_frames", "render_seconds_per_frame", "cost_usd_actual", "cost_usd_notional_private"):
+              print(f"- {k}: {m.get(k)}")
+          if "qc" in m: print(f"- QC: {m['qc']['overall']} {m['qc']['verdicts']}")
+          PY
+      - name: Production ledger (branch production-log)
+        if: always()
+        env:
+          RESULT: ${{ steps.o.outputs.ok }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          m = json.load(open("prod/metrics.json")) if os.path.exists("prod/metrics.json") else {}
+          row = {k: m.get(k) for k in ("run_id", "label", "board", "quality", "start_stage", "resume_run", "ref", "render_wall_min",
+                 "runner_minutes", "parts", "failed_parts", "failure_rate", "parts_retried_in_job", "refilled_frames",
+                 "render_seconds_per_frame", "cost_usd_actual", "cost_usd_notional_private", "elevenlabs_credits")}
+          row["qc"] = m.get("qc", {}).get("overall")
+          row["qc_verdicts"] = m.get("qc", {}).get("verdicts")
+          row["delivered"] = os.environ.get("RESULT") == "yes"
+          row["finished_utc"] = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M")
+          json.dump(row, open("/tmp/row.json", "w"))
+          PY
+          git config user.name "studio-pipeline"; git config user.email "studio-pipeline@users.noreply.github.com"
+          for i in 1 2 3; do
+            rm -rf /tmp/log && mkdir /tmp/log && cd /tmp/log
+            if git -C "$GITHUB_WORKSPACE" fetch -q origin production-log 2>/dev/null; then
+              git -C "$GITHUB_WORKSPACE" worktree add -f /tmp/log/w FETCH_HEAD >/dev/null 2>&1 || true
+            else
+              git -C "$GITHUB_WORKSPACE" worktree add -f --detach /tmp/log/w >/dev/null 2>&1
+              (cd /tmp/log/w && git checkout -q --orphan production-log && git rm -rqf . && echo "# Studio production ledger (written by studio-produce.yml)" > README.md)
+            fi
+            cd /tmp/log/w
+            python3 - <<'PY'
+          import json
+          row = json.load(open("/tmp/row.json"))
+          open("productions.jsonl", "a").write(json.dumps(row) + "\n")
+          rows = [json.loads(l) for l in open("productions.jsonl") if l.strip()]
+          h = ["finished_utc", "label", "quality", "delivered", "qc", "render_wall_min", "runner_minutes", "failed_parts",
+               "refilled_frames", "cost_usd_actual", "cost_usd_notional_private", "run_id"]
+          md = ["# Studio productions", "", "| " + " | ".join(h) + " |", "|" + "---|" * len(h)]
+          md += ["| " + " | ".join(str(r.get(k, "")) for k in h) + " |" for r in rows]
+          open("PRODUCTIONS.md", "w").write("\n".join(md) + "\n")
+          PY
+            git add -A && git commit -qm "production $GITHUB_RUN_ID" && git push -q origin HEAD:production-log && break
+            cd "$GITHUB_WORKSPACE"; git worktree remove --force /tmp/log/w || true; sleep $((RANDOM % 10 + 3))
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: metrics, path: prod/metrics.json, retention-days: 90, if-no-files-found: ignore}
+      - name: Fail the run when nothing was delivered
+        if: steps.o.outputs.ok != 'yes'
+        run: echo "::error::production not delivered (see the Outcome step)"; exit 1

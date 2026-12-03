@@ -1,0 +1,28 @@
+name: source
+description: >
+  Production source. Pipeline tools (studio/ci, studio/director/qc.py, workflows) always come from the pipeline
+  commit; the creative + render code (boards, stories, character, renderer, director) come from `ref`, the commit
+  the production was started on, so a restarted stage matches the frames already rendered.
+inputs:
+  ref:
+    description: commit of the production (blank = same as the pipeline commit)
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v5
+      with:
+        fetch-depth: 0
+    - shell: bash
+      env:
+        REF: ${{ inputs.ref }}
+      run: |
+        if [ -n "$REF" ] && [ "$REF" != "$(git rev-parse HEAD)" ]; then
+          [[ "$REF" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::bad ref $REF"; exit 1; }
+          PIPE=$(git rev-parse HEAD)
+          git checkout "$REF" -- studio
+          git checkout "$PIPE" -- studio/ci studio/director/qc.py
+          echo "production source: $REF (pipeline tools: $PIPE)"
+        else
+          echo "production source = pipeline commit $(git rev-parse HEAD)"
+        fi

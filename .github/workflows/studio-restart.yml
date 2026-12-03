@@ -1,0 +1,70 @@
+# Restart one stage of a studio production from an earlier run, keeping everything that run already produced.
+#   stage=render   : render ONLY the frames the run is missing, then assemble -> QC -> notify
+#   stage=assemble : (all frames exist) assemble -> QC -> notify; missing frames are refilled first
+#   stage=qc       : QC + notify on the run's existing production artifact
+#   stage=notify   : re-send the run's existing production + QC report to Telegram
+# The original commit is reused for the creative/render code, so restarted output matches the frames already made.
+#   gh workflow run studio-restart.yml -f run_id=123 -f stage=render
+name: studio-restart
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: "Run to continue from", required: true}
+      stage: {description: "render | assemble | qc | notify", default: "render"}
+      board: {description: "Board (blank = the original run's; required for runs made by the old studio.yml)", default: ""}
+      quality: {description: "preview | final (blank = the original run's)", default: ""}
+      telegram: {description: "Send results/failures to Telegram", type: boolean, default: true}
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  meta:
+    runs-on: ubuntu-24.04
+    outputs:
+      board: ${{ steps.m.outputs.board }}
+      quality: ${{ steps.m.outputs.quality }}
+      frames: ${{ steps.m.outputs.frames }}
+      label: ${{ steps.m.outputs.label }}
+      args: ${{ steps.m.outputs.args }}
+      ref: ${{ steps.m.outputs.ref }}
+    steps:
+      - name: Read the original run's plan
+        id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run_id }}
+          BOARD: ${{ inputs.board }}
+          QUALITY: ${{ inputs.quality }}
+          STAGE: ${{ inputs.stage }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::run_id must be a number"; exit 1; }
+          case "$STAGE" in render|assemble|qc|notify) ;; *) echo "::error::stage must be render, assemble, qc or notify"; exit 1;; esac
+          SHA=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" -q .head_sha)
+          if gh run download "$RUN" -n plan -D p -R "$GITHUB_REPOSITORY" 2>/dev/null; then
+            P() { python3 -c "import json;print(json.load(open('p/plan.json')).get('$1',''))"; }
+            B=${BOARD:-$(P board)}; Q=${QUALITY:-$(P quality)}; F=$(P frames); L=$(P label); SHA=$(P ref)
+            A=$(python3 -c "import json;a=json.load(open('p/plan.json'))['args'];q={'preview':'--res 0.34 --samples 10 --fast','final':''}.get('$Q','');print(a.replace(q,'',1).strip() if q else a)")
+          else
+            [ -n "$BOARD" ] || { echo "::error::run $RUN has no plan artifact (old studio.yml run): give the board input"; exit 1; }
+            B=$BOARD; Q=${QUALITY:-preview}; F=""; L=""; A=""
+            echo "::notice::run $RUN predates the pipeline: using board=$B quality=$Q, commit $SHA"
+          fi
+          { echo "board=$B"; echo "quality=$Q"; echo "frames=$F"; echo "label=$L"; echo "args=$A"; echo "ref=$SHA"; } >> "$GITHUB_OUTPUT"
+          echo "### Restart of run $RUN from stage $STAGE: $B ($Q), commit $SHA" >> "$GITHUB_STEP_SUMMARY"
+
+  go:
+    needs: meta
+    uses: ./.github/workflows/studio-produce.yml
+    with:
+      board: ${{ needs.meta.outputs.board }}
+      quality: ${{ needs.meta.outputs.quality }}
+      frames: ${{ needs.meta.outputs.frames }}
+      label: ${{ needs.meta.outputs.label }}
+      args: ${{ needs.meta.outputs.args }}
+      ref: ${{ needs.meta.outputs.ref }}
+      resume_run: ${{ inputs.run_id }}
+      start_stage: ${{ inputs.stage }}
+      telegram: ${{ inputs.telegram }}
+    secrets: inherit

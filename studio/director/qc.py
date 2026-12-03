@@ -11,6 +11,7 @@ Writes to OUT_DIR:
     STATIC       >= 1.2 s inside a shot with almost no image change (nothing moving)
     LIGHT        brightness jumps inside a shot (flicker, light popping on/off unintentionally)
     SAME_COMP    two consecutive shots open on nearly the same composition (a cut that adds nothing)
+    BLACK        >= 2 frames (almost) black (failed render, light off by mistake, camera inside an object)
     WASHED       >= 6 frames bright and flat (glare or fog white-out hides the subject)
     OPENING      the first 3 s are low on motion (weak hook)
 The flags point the eyes; the scene sheets + playback of the assembled video are the actual review.
@@ -108,6 +109,14 @@ for f in sorted(lum) + [10 ** 9]:
     if len(run) >= 6:
         flags.append(dict(kind="WASHED", f=run[0], f1=run[-1], msg=f"{len(run)} frames washed out (bright, low contrast)"))
     run = []
+run = []
+for f in sorted(lum) + [10 ** 9]:
+    if f in lum and lum[f] < 0.035:
+        run.append(f)
+        continue
+    if len(run) >= 2:
+        flags.append(dict(kind="BLACK", f=run[0], f1=run[-1], msg=f"{len(run)} frames black"))
+    run = []
 op = [diff[f] for f in range(2, min(N, 3 * FPS) + 1) if f in diff]
 if op and float(np.mean(op)) < max(0.004, med * 0.8):
     flags.append(dict(kind="OPENING", f=1, msg=f"first 3 s motion {np.mean(op):.4f} vs median {med:.4f}: weak hook"))
@@ -122,6 +131,8 @@ for i, b in enumerate(beats):
     f1 = (starts[i + 1] - 1) if i + 1 < len(starts) else N
     step = max(1, min(EVERY, (f1 - f0) // 8))
     picks = [f for f in range(f0, f1 + 1, step) if f in fr]
+    if not picks:
+        continue
     if f1 in fr and picks[-1] != f1:
         picks.append(f1)
     w0, h0 = Image.open(fr[picks[0]]).size
