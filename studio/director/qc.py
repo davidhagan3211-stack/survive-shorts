@@ -11,6 +11,7 @@ Writes to OUT_DIR:
     STATIC       >= 1.2 s inside a shot with almost no image change (nothing moving)
     LIGHT        brightness jumps inside a shot (flicker, light popping on/off unintentionally)
     SAME_COMP    two consecutive shots open on nearly the same composition (a cut that adds nothing)
+    WASHED       >= 6 frames bright and flat (glare or fog white-out hides the subject)
     OPENING      the first 3 s are low on motion (weak hook)
 The flags point the eyes; the scene sheets + playback of the assembled video are the actual review.
 """
@@ -56,13 +57,14 @@ def beat_of(f):
 
 # ---- per-frame signals on small greyscale thumbnails (one frame in memory at a time)
 SM = (72, 128)
-lum, diff, thumbs = {}, {}, {}
+lum, diff, thumbs, con = {}, {}, {}, {}
 prev = None
 for f in range(1, N + 1):
     if f not in fr:
         continue
     g = np.asarray(Image.open(fr[f]).convert("L").resize(SM), dtype=np.float32) / 255
     lum[f] = float(g.mean())
+    con[f] = float(g.std())
     if prev is not None:
         diff[f] = float(np.abs(g - prev).mean())
     prev = g
@@ -98,6 +100,14 @@ for i in range(1, len(starts)):
         c = float(np.corrcoef(a.ravel(), b.ravel())[0, 1])
         if c > 0.93:
             flags.append(dict(kind="SAME_COMP", f=starts[i], msg=f"shot {i + 1} opens like shot {i} (corr {c:.2f})"))
+run = []                                 # washed out: bright and flat (glare / fog white-out hides the subject)
+for f in sorted(lum) + [10 ** 9]:
+    if f in lum and (lum[f] > 0.78 or (lum[f] > 0.66 and con[f] < 0.09)):
+        run.append(f)
+        continue
+    if len(run) >= 6:
+        flags.append(dict(kind="WASHED", f=run[0], f1=run[-1], msg=f"{len(run)} frames washed out (bright, low contrast)"))
+    run = []
 op = [diff[f] for f in range(2, min(N, 3 * FPS) + 1) if f in diff]
 if op and float(np.mean(op)) < max(0.004, med * 0.8):
     flags.append(dict(kind="OPENING", f=1, msg=f"first 3 s motion {np.mean(op):.4f} vs median {med:.4f}: weak hook"))

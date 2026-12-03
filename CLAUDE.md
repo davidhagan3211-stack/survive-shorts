@@ -92,6 +92,11 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
      framing). Must show **0 FAIL**; every WARN is looked at in the animatic. Numbers complement eyes, never replace
      them. Then low-res stills, then the full render. Deliver the animatic with every render.
   7. Grow the library incrementally, story by story: implement what the current story needs first.
+  8. **QC of rendered previews (user, 2026-12-03): never one frame per scene.** Run `director/qc.py` on the
+     frames, read EVERY scene sheet (a frame every 5) + watch the assembled video. Check body mechanics, camera
+     clipping/angles/transitions, floating objects and collisions, Max's appearance, lighting consistency, mute
+     storytelling, static or repeated poses, the first 3 s, and that every scene earns its place. Record findings
+     and permanent fixes in `PROJECT_STATE.md` section 6. Only a clean preview is sent to the user.
 - **Scalable production standards (user, 2026-12-03, permanent; work starts after the 5-s demo is approved):**
   1. Story direction: every story gets the beats that suit it (hook, motivation, conflict, escalation, physical
      action, surprise, reactions, suspense, comedy where it fits, payoff). No single fixed formula: pacing and

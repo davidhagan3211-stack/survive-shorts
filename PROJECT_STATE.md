@@ -10,20 +10,18 @@ what was decided, what was tried and failed, and what comes next. A fresh sessio
 - **Current job:** the 33-s blizzard story starring **Max** (`studio/stories/blizzard_max/spec.json` ->
   `studio/boards/blizzard_max.json`, 32.82 s, 985 frames, 17 beats, 12 narration sentences).
 - **Status:**
-  - The board passes `check_board.py` (OK) and the validator: **0 FAIL**, 455 WARN.
-    The WARNs were reviewed; they are mostly "key object out of frame" on purpose and small hand-target misses
-    during hugs.
-  - The animatic was checked beat by beat.
-- **Committed and pushed:** commit `95ee787` on `main`, plus tag **`character-max-v1`**.
-- **Low-res cloud preview v2:** GitHub Actions run **47170588730**:
+  - The board passes `check_board.py` and the validator with **0 FAIL**.
+  - The validator now also checks line of sight, the flashlight beam pointing into the lens, and frozen poses.
+- **Low-res cloud preview v4:** GitHub Actions run **47182820397**:
   - `studio.yml`, frames 1-985, 20 parts, `--res 0.34 --samples 10 --fast`.
-  - It is a re-run after fixing the shots found in preview v1 (run 47157841518, see section 6).
-  - When it finishes, download the artifact `studio-result` (video.mp4, clean.mp4, sheet.png, storyboard.png).
-  - Check it with `~/.local/bin/gh run view 47170588730`.
-  - If some parts failed, rerun with `-f recover=47170588730`.
-  - If the assemble job fails, download `frames-*` and run `studio/director/assemble.py` locally. It works; it
-    takes about 10 min on the Chromebook.
-  - Before sending anything, look at real frames, one per beat.
+  - Earlier runs, which you can ignore:
+    - v1 = 47157841518: real frames, reviewed;
+    - v2 = 47170588730: crashed;
+    - v3 = 47178973467 and patch run 47180515080: cancelled.
+  - When it finishes, download the artifact `studio-result`. If the assemble job fails, download `frames-*` and
+    run `studio/director/assemble.py` locally (about 10 min).
+  - If some parts failed, rerun with `-f recover=47182820397`.
+  - **Then run the full QC review in section 2a before sending anything.**
 - **Narration:** the timing currently comes from the OLD take `free/stories/a_blizzard_with/` (vo.mp3 +
   words.json, 31.24 s, 12 sentences).
   - Those files are git-ignored and exist **only on this Chromebook**.
@@ -33,12 +31,9 @@ what was decided, what was tried and failed, and what comes next. A fresh sessio
 
 ## 2. NEXT STEPS (in order)
 
-1. When run 47170588730 completes:
-   - download it: `gh run download 47157841518 -n studio-result -D <dir>`;
-   - look at the sheet and storyboard (real frames, not just numbers);
-   - copy the video, storyboard and animatic into `test-videos/` (git-ignored), e.g.
-     `studio_blizzard_max_preview.mp4`, `_storyboard.png`, `_animatic.mp4`.
-     Regenerate the animatic with `./studio/preview.sh studio/boards/blizzard_max.json <dir>`.
+1. When run 47182820397 completes, do the QC review (2a). Fix anything it finds, re-render the affected frames
+   (`-f frames=a-b` + splice locally), and repeat until it is clean. Then copy into `test-videos/` (git-ignored):
+   `studio_blizzard_max_preview.mp4`, `_storyboard.png`, `_animatic.mp4`.
 2. Send them to Telegram:
    - every message starts with "🧭 NEVER SOLVED";
    - the credentials come from keys.env without printing them, the same way as the earlier deliveries.
@@ -60,6 +55,24 @@ what was decided, what was tried and failed, and what comes next. A fresh sessio
    - deliver on Telegram.
 5. Later, as the user ordered: a **completely different story** (different set, different actions) to prove the
    engine is reusable. Build the set, props and outfits only for what that story needs.
+
+### 2a. QC review of a rendered preview (user requirement, 2026-12-03: never rely on one frame per scene)
+1. `~/town-shorts/.venv/bin/python studio/director/qc.py FRAMES_DIR FRAMES_DIR/board.json QC_DIR` (about 30 s).
+   It writes `scene_XX.png` (every scene, a frame every 5 frames, labelled with the beat's intent), `graph.png`
+   (motion and brightness per frame, cuts marked) and `report.txt`. The flags are POP, STATIC, LIGHT, SAME_COMP,
+   WASHED, OPENING and MISSING.
+2. Read **every** scene sheet. Check:
+   - body mechanics (balance, weight, no snaps);
+   - camera clipping, awkward angles and sudden transitions;
+   - floating or colliding objects;
+   - Max looking the same in every shot (colours not washed out);
+   - consistent lighting and environment;
+   - does each scene tell its beat with the sound off;
+   - static or repeated poses;
+   - the first 3 s grab attention;
+   - every scene earns its place.
+3. Watch the assembled video at real speed (ffmpeg contact strips / frame steps around the cuts).
+4. Write every issue found and its permanent fix into section 6 below.
 
 Known open items (not blocking):
 - **Multiple characters in one board are not supported yet:** two `Nina()` rigs would collide on object names.
@@ -115,6 +128,7 @@ Known open items (not blocking):
 | `camera.py` | shot presets: wide, full, medium, close, xclose, insert, low, high, ots, pov, track, fixed. Params: `on, az, dist, height, lens, aim_dz, look, move(push/pull/crane_up), amount, rack, rack_at, follow, handheld, shake_on`. |
 | `compose.py` | spec + words.json -> board. Times like `"S3"`, `"S3+0.4"`, `"S3e"`; `--rename`. |
 | `check_board.py` | story rules: roles; no static stretch; mute test; shots ≤3.0 s; an action starts in the last second. |
+| `qc.py` | QC on rendered frames: dense per-scene sheets, motion/brightness graph, flags (see 2a). |
 | `validate.py` | per-frame numeric QC: joints, ground, continuity (snaps), framing, contacts. FAIL blocks rendering. |
 | `catalogue.py` | -> `studio/catalogue.json` (46 actions, 27 faces, macros). |
 | `macros.py`, `props.py`, `sound.py` | story macros (pick_up, look_around, celebrate, push, pull, trip_fall), props with physics, event SFX. |
@@ -193,6 +207,46 @@ Known open items (not blocking):
    - the blizzard_max board went from 304 FAIL to 0.
 
 ## 6. Mistakes made before: approaches to AVOID
+
+**QC round on the real preview v1 frames (2026-12-03).** Each item: what was found, then the permanent fix.
+- **Camera inside the buried tent** (f577-626, f820-865): Max was hidden.
+  -> Line-of-sight validator, described below. Fix such shots by mirroring `az`.
+- **Torch-click white-out** (f139-149): the aim sweep pointed the lit beam into the lens through the fog.
+  -> Validator: FAIL if the beam is within 22° of the lens, WARN within 38°. Fixed by sweeping away from the
+  camera (`phi -22`).
+- **Face lost in the scanning close-up** (scene 2): an 18° camera azimuth plus a 60° head scan showed only the
+  side of the head.
+  -> Scanning or looking-around shots go front-on (`az 0`) and a little wider (`dist 1.4`).
+- **Frozen 2.2-s hold** (scene 7, mitt in front of the face): handheld shake and snow fooled the image-motion
+  check.
+  -> Validator "frozen": FAIL if no tracked joint moves 3 cm in 1.5 s. Fixed by acting the beat out: brace,
+  wave, panicked looks left and right.
+- **The rescue was never visible:**
+  - In scene 12 the lights were out of frame.
+  - Scene 13 was 100% white (headlights straight into an over-the-shoulder camera, plus fog x1.5).
+  -> The fog thins to 0.55 as the plow arrives (story: the storm breaks). The plow stops at 6.5 m, not 10.
+  The reveal is a 3/4 over-the-shoulder shot (`az 140`). Board `"headlight": 0.45`. In scene 12 the camera is
+  behind him (`az 160`), so the lights swell beyond him.
+  -> `qc.py` WASHED flag catches white-outs automatically.
+- **Tent peak and guy ropes poked out of the "buried" drift** (scenes 8-14): they read as a floating flag, and a
+  rope passed through Max's legs.
+  -> `bury_tent` takes an optional size `[sx, sy, sz]` (blizzard_max uses `[1, 1.2, 1.25]`). Ropes and stakes
+  hide once the drift is 70% grown.
+- **Back of the head in the honk shot** (scene 16): the suspicion and the plow were both unreadable.
+  -> Over his shoulder onto the (now visible) plow; his face carries the next close-up.
+- **Washed-out face and hat in the final close-up** (scene 17): plow headlights from behind the camera.
+  -> `headlight 0.45`; check again in preview v4. The point gesture was out of frame and too late.
+  -> It now comes earlier with a wider close-up, followed by a mischievous grin and a head scratch.
+- **Pipeline failures:**
+  - Low-res frames were 367 px wide (odd), so the assembler crashed. -> It now scales to even sizes.
+  - Render jobs reported success even when Blender crashed (`| tail` hid the exit code). -> `pipefail` in
+    `studio.yml`.
+  - The line-of-sight code crashed in render mode on zero-scale helpers. -> Those objects are skipped.
+  - Inserting keyframes while iterating `C_SET.all_objects` segfaulted Blender. -> Iterate over a list copy.
+- **Not fixed, watch in v4:**
+  - Scene 1 holds the brace pose for about 1 s (1.3-2.4 s).
+  - Scene 5's drift growth is hard to read from the high camera.
+  - Scene 14's dawn is very foggy and pale.
 
 - **Hand and arm snaps:**
   - Don't drop an action from blending as soon as its *body* weight hits 0: the hands are still fading and
