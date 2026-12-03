@@ -21,6 +21,8 @@ OUT = arg("--out", "/tmp/studio")
 RES = float(arg("--res", "1"))
 SAMPLES = int(arg("--samples", "64"))
 FAST = "--fast" in A          # skip heavy bits for quick looks
+NOSNOW = "--nosnow" in A      # review version: no snow particles / ground drift
+FIXEDCAM = "--fixedcam" in A  # review version: one locked wide camera for all 150 frames
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
 
@@ -38,8 +40,11 @@ Wd.forest(C_SET)
 plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
 Wd.sky(sc, density=0.05)
 focus = bpy.data.objects.new("snowfocus", None); C_SET.objects.link(focus)
-Wd.snowfall(C_SET, "snow_far", 6000 if FAST else 32000, (14, 14, 6), 0.0055, focus, seed=1, emit=0.4)
+if not NOSNOW:
+    Wd.snowfall(C_SET, "snow_far", 6000 if FAST else 32000, (14, 14, 6), 0.0055, focus, seed=1, emit=0.4)
 drift, drift_off = Wd.spindrift(C_SET)
+if NOSNOW:
+    drift.hide_render = True
 nina = Nina(C_CHR)
 
 # ------------------------------------------------------------------ lights
@@ -460,12 +465,21 @@ for c in (c1, c2, c3):
 for f, c in ((1, c1), (73, c2), (109, c3)):
     m = sc.timeline_markers.new(c.name, frame=f); m.camera = c
 sc.camera = c1
+if FIXEDCAM:
+    for m in list(sc.timeline_markers):
+        sc.timeline_markers.remove(m)
+    c0 = cam("cam_fixed", 28)
+    p0 = Vector((2.6, -3.3, 0))
+    p0.z = ground_z(p0.x, p0.y) + 1.05
+    for f in (1, 150):
+        look(c0, f, p0, Vector((-0.1, 0.0, 0.95)), focus_d=(p0 - Vector((0, 0, 1.0))).length, fstop=5.6)
+    sc.camera = c0
 # the snow box and the soft camera fill ride along with the active camera
 for f in range(1, 151):
     c = c1 if f < 73 else c2 if f < 109 else c3
     sc.frame_set(f) if False else None
     loc = c.location  # placeholder, we key from the camera's own keys below
-for c, (f0, f1) in ((c1, (1, 72)), (c2, (73, 108)), (c3, (109, 150))):
+for c, (f0, f1) in (((c0, (1, 150)),) if FIXEDCAM else ((c1, (1, 72)), (c2, (73, 108)), (c3, (109, 150)))):
     for f in range(f0, f1 + 1):
         sc.frame_set(f)
         focus.location = c.matrix_world.translation.copy()
