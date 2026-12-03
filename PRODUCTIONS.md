@@ -3,3 +3,4 @@
 | finished_utc | label | quality | delivered | qc | render_wall_min | runner_minutes | failed_parts | refilled_frames | cost_usd_actual | cost_usd_notional_private | run_id |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-03 21:03 | None | None | False | None | 0.0 | 2 | 0 | 0 | 0.0 | 0.02 | 47202372796 |
+| 2026-12-03 21:08 | blizzard_max | preview | True | WARN | 1.4 | 8 | 0 | 0 | 0.0 | 0.06 | 47202354104 |
