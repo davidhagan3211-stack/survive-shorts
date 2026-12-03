@@ -135,14 +135,14 @@
      2.6
     ],
     "type": "close",
-    "az": 30,
-    "dist": 1.25,
+    "az": -28,
+    "dist": 1.35,
     "lens": 38,
-    "on": "nina.head",
-    "aim_dz": 0.0,
+    "on": "head_torch_mid",
+    "aim_dz": 0.05,
     "move": "push",
     "amount": 0.12,
-    "height": 1.22
+    "height": 1.25
    },
    "do": [
     [
@@ -294,7 +294,7 @@
      4.45
     ],
     "type": "low",
-    "az": 6,
+    "az": -8,
     "dist": 2.7,
     "height": 0.42,
     "lens": 35,
@@ -345,7 +345,7 @@
      null,
      {
       "at": "plow_lights",
-      "side": "L"
+      "side": "R"
      }
     ]
    ]
@@ -364,7 +364,7 @@
      5.0
     ],
     "type": "medium",
-    "az": 150,
+    "az": -150,
     "dist": 1.9,
     "height": 0.75,
     "lens": 32,
