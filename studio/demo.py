@@ -22,7 +22,8 @@ RES = float(arg("--res", "1"))
 SAMPLES = int(arg("--samples", "64"))
 FAST = "--fast" in A          # skip heavy bits for quick looks
 NOSNOW = "--nosnow" in A      # review version: no snow particles / ground drift
-FIXEDCAM = "--fixedcam" in A  # review version: one locked wide camera for all 150 frames
+FIXEDCAM = "--fixedcam" in A
+STYLE = arg("--style", "v1")   # experimental: toon  # review version: one locked wide camera for all 150 frames
 os.makedirs(OUT, exist_ok=True)
 T0 = time.time()
 
@@ -34,11 +35,16 @@ C_SET = bpy.data.collections.new("set"); sc.collection.children.link(C_SET)
 C_CHR = bpy.data.collections.new("nina"); sc.collection.children.link(C_CHR)
 
 # ------------------------------------------------------------------ the set
+if STYLE == "toon":
+    from sk import style as ST
+    Wd.pine = ST.stylised_pine
 ground = Wd.terrain(C_SET)
 tent, tentwind = Wd.tent(C_SET)
 Wd.forest(C_SET)
 plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
-Wd.sky(sc, density=0.05)
+Wd.sky(sc, density=0.05 if STYLE != "toon" else 0.024)
+if STYLE == "toon":
+    ST.mountains(C_SET, Wd.height)
 focus = bpy.data.objects.new("snowfocus", None); C_SET.objects.link(focus)
 if not NOSNOW:
     Wd.snowfall(C_SET, "snow_far", 6000 if FAST else 32000, (14, 14, 6), 0.0055, focus, seed=1, emit=0.4)
@@ -565,6 +571,10 @@ tree.links.new(rl.outputs["Image"], gl.inputs["Image"])
 tree.links.new(gl.outputs["Image"], ld.inputs["Image"])
 tree.links.new(ld.outputs["Image"], co.inputs["Image"])
 
+if STYLE == "toon":
+    ST.matte_everything()
+    ST.shrink_glints()
+    ST.outline_scene(C_CHR)
 print(f"SCENE BUILT in {time.time() - T0:.1f}s")
 if "--blend" in A:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "demo.blend"))
