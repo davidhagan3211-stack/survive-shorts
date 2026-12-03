@@ -115,7 +115,8 @@
      1.0,
      null,
      {
-      "at": "nina.torch"
+      "at": "nina.torch",
+      "amount": 0.45
      }
     ]
    ]
@@ -135,14 +136,24 @@
     ],
     "type": "close",
     "az": 30,
-    "dist": 1.3,
+    "dist": 1.25,
     "lens": 38,
-    "on": "head_torch_mid",
-    "aim_dz": 0.02,
+    "on": "nina.head",
+    "aim_dz": 0.0,
     "move": "push",
-    "amount": 0.12
+    "amount": 0.12,
+    "height": 1.22
    },
    "do": [
+    [
+     "nina",
+     "look",
+     1.3,
+     null,
+     {
+      "at": null
+     }
+    ],
     [
      "nina",
      "shake",
@@ -193,15 +204,6 @@
      {
       "face": "wince",
       "blend": 2
-     }
-    ],
-    [
-     "nina",
-     "look",
-     2.32,
-     null,
-     {
-      "at": null
      }
     ]
    ]
@@ -281,15 +283,15 @@
   {
    "t": [
     3.75,
-    5.0
+    4.45
    ],
    "role": "twist",
-   "shows": "she sits dazed - two huge lights blaze on behind her and throw her shadow across the snow; she whips round, then thrusts the torch up and waves it",
+   "shows": "she sits dazed - two huge lights blaze on behind her and throw her shadow across the snow; she whips round to look",
    "reveals": "rescue: a snowplow's lights (the payoff of all the flashing)",
    "shot": {
     "t": [
      3.75,
-     5.0
+     4.45
     ],
     "type": "low",
     "az": 6,
@@ -302,7 +304,7 @@
     "amount": 0.18,
     "follow": 0.2,
     "rack": "plow_lights",
-    "rack_at": 0.35
+    "rack_at": 0.45
    },
    "sfx": [
     {
@@ -345,7 +347,44 @@
       "at": "plow_lights",
       "side": "L"
      }
+    ]
+   ]
+  },
+  {
+   "t": [
+    4.45,
+    5.0
+   ],
+   "role": "payoff",
+   "shows": "reverse shot from the plow: lit by the headlights she thrusts the torch up and waves it, grinning; the plow honks",
+   "reveals": "she is saved - and she knows it",
+   "shot": {
+    "t": [
+     4.45,
+     5.0
     ],
+    "type": "medium",
+    "az": 150,
+    "dist": 1.9,
+    "height": 0.75,
+    "lens": 32,
+    "on": "nina.head",
+    "aim_dz": -0.2,
+    "move": "push",
+    "amount": 0.15,
+    "follow": 0.2
+   },
+   "sfx": [
+    {
+     "t": 4.5,
+     "s": "joy"
+    },
+    {
+     "t": 4.72,
+     "s": "horn"
+    }
+   ],
+   "do": [
     [
      "nina",
      "hold_up",
@@ -366,7 +405,7 @@
     [
      "nina",
      "face",
-     4.5,
+     4.47,
      null,
      {
       "face": "joy"

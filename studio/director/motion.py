@@ -464,18 +464,18 @@ def act_shake(f, a, ctx):
     t = f - a["f0"]
     ph = 2 * math.pi * t / a["p"].get("period", 3.6)
     amp = smooth(u / 0.15) * (1 - smooth((u - 0.8) / 0.2))
-    w = V((-0.22, -0.36, 1.18)) + V((0.05 * math.sin(ph), 0.0, 0.08 * math.cos(ph))) * amp
+    w = V((-0.22, -0.38, 1.27)) + V((0.05 * math.sin(ph), 0.0, 0.08 * math.cos(ph))) * amp
     fw = (beam_dir(0.35, 0.1) + V((0.35 * math.sin(ph + 1.0), 0, 0.3 * math.cos(ph + 1.0))) * amp).normalized()
     return {"hand.R": {"wrist": w, "fwd": fw, "pole": V((-0.7, 0.4, -0.5))},
-            "spine": (0.08, 0.0, -0.05 + 0.03 * math.sin(ph) * amp), "neck": (0.1, 0, -0.1), "head": (0.06, 0.0, -0.08),
+            "spine": (0.03, 0.0, -0.05 + 0.03 * math.sin(ph) * amp), "neck": (0.02, 0, -0.1), "head": (0.0, 0.0, -0.08),
             "shrug.R": 0.1 * amp, "_ev": [("rattle", a["f0"] + 2)]}
 
 
 def act_peer(f, a, ctx):
     """Bring the torch up and peer straight into the lens (lens toward her face)."""
-    w = V((-0.20, -0.33, 1.25)) + V((0, 0, 0.004 * math.sin(f * 1.7)))
+    w = V((-0.18, -0.31, 1.36)) + V((0, 0, 0.004 * math.sin(f * 1.7)))
     return {"hand.R": {"wrist": w, "fwd": V((0.12, 1.0, 0.10)).normalized(), "pole": V((-0.7, 0.4, -0.5))},
-            "spine": (0.12, 0.0, -0.02), "neck": (0.09, 0.06, -0.04), "head": (0.10, 0.07, -0.03)}
+            "spine": (0.05, 0.0, -0.02), "neck": (0.03, 0.06, -0.04), "head": (0.02, 0.09, -0.03)}
 
 
 def act_smack(f, a, ctx):
@@ -485,11 +485,11 @@ def act_smack(f, a, ctx):
     hit = a["p"].get("hit", 0.6)
     fh = a["f0"] + round((a["f1"] - a["f0"]) * hit)
     # right arm keeps the torch near the face (as in peer), dips on impact
-    w = V((-0.21, -0.33, 1.21))
+    w = V((-0.19, -0.31, 1.33))
     if f >= fh:
         w += V((0, 0, -0.06 * math.exp(-(f - fh) / 1.3) * math.cos((f - fh) * 1.6)))
     out = {"hand.R": {"wrist": w, "fwd": V((0.12, 1.0, 0.10)).normalized(), "pole": V((-0.7, 0.4, -0.5))},
-           "spine": (0.12, 0.0, 0.0), "neck": (0.09, 0.06, -0.05), "head": (0.09, 0.06, -0.05)}
+           "spine": (0.05, 0.0, 0.0), "neck": (0.03, 0.06, -0.05), "head": (0.02, 0.08, -0.05)}
     if f < fh - 3:     # wind-up high and wide
         k = smooth((f - a["f0"]) / max(1, fh - 3 - a["f0"]))
         out["hand.L"] = {"wrist": V((0.06, -0.24, 0.98)).lerp(V((0.33, -0.16, 1.56)), k), "fwd": V((-1, 0, 0)),

@@ -1,0 +1,233 @@
+"""Event-driven sound design: every sound sits on the exact frame of its picture event (events.json from
+render_board.py). No samples, no voice: synthesised (numpy + scipy).
+
+python studio/director/sound.py events.json board.json out.wav
+Events: step kick rattle smack flare torch_on torch_off whoosh impact plow_on cut sting horn joy plant touch.
+Beds: wind (board "storm"), the plow's diesel once it is on. Board extras per beat: "sfx": [{"t": s, "s": name}].
+"""
+import sys, json, wave
+import numpy as np
+try:
+    from scipy.signal import lfilter
+except ImportError:          # slow fallback
+    lfilter = None
+
+SR = 48000
+FPS = 30
+ev = json.load(open(sys.argv[1]))
+board = json.load(open(sys.argv[2]))
+DUR = board["duration"]
+N = int(SR * DUR)
+rng = np.random.default_rng(7)
+t = np.arange(N) / SR
+L = np.zeros(N)
+R = np.zeros(N)
+
+
+def at(f):
+    return int((f - 1) / FPS * SR)
+
+
+def lowpass(x, cut):
+    a = np.exp(-2 * np.pi * cut / SR)
+    if lfilter is not None:
+        return lfilter([1 - a], [1, -a], x)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i in range(len(x)):
+        acc = (1 - a) * x[i] + a * acc
+        y[i] = acc
+    return y
+
+
+def bandpass(x, lo, hi):
+    return lowpass(x, hi) - lowpass(x, lo)
+
+
+def env(n, attack, decay):
+    k = np.arange(n) / SR
+    return np.minimum(1, k / max(attack, 1e-4)) * np.exp(-k / decay)
+
+
+def add(sig, start, gain=1.0, pan=0.0):
+    s = max(0, start)
+    e = min(N, s + len(sig))
+    if e <= s:
+        return
+    seg = sig[: e - s] * gain
+    L[s:e] += seg * np.sqrt(0.5 * (1 - pan))
+    R[s:e] += seg * np.sqrt(0.5 * (1 + pan))
+
+
+def noise(n):
+    return rng.standard_normal(n)
+
+
+# ---------------------------------------------------------------- recipes
+def crunch(start, gain=1.0, deep=True):
+    """Boot into snow: a short low compression + crackly grains."""
+    n = int(0.22 * SR)
+    grains = np.zeros(n)
+    for _ in range(int(rng.integers(7, 13))):
+        p = int(rng.integers(0, int(0.12 * SR)))
+        m = int(0.008 * SR)
+        g = bandpass(noise(m), 1200, 5000) * env(m, 0.0003, 0.002) * rng.uniform(0.3, 1.0)
+        grains[p:p + m] += g[: n - p]
+    body = lowpass(noise(n), 350 if deep else 600) * env(n, 0.004, 0.05) * 3.0
+    add(grains * 0.9 + body, start, 0.55 * gain, rng.uniform(-0.2, 0.2))
+
+
+def kick(start):
+    n = int(0.25 * SR)
+    add(bandpass(noise(n), 1500, 7000) * env(n, 0.01, 0.06), start, 0.18, rng.uniform(-0.3, 0.3))
+
+
+def rattle(start, count=5, period=0.12):
+    for i in range(count):
+        n = int(0.06 * SR)
+        for j in range(3):
+            c = bandpass(noise(n), 2500, 7000) * env(n, 0.0005, 0.008)
+            add(c, start + int(i * period * SR) + j * int(0.012 * SR), 0.9 * (1 - i * 0.12), -0.3)
+
+
+def smack(start):
+    n = int(0.25 * SR)
+    k = np.arange(n) / SR
+    thump = np.sin(2 * np.pi * (95 - 40 * k / 0.25) * k) * env(n, 0.001, 0.05)
+    slap = bandpass(noise(n), 400, 4000) * env(n, 0.0005, 0.02)
+    add(thump * 1.3 + slap * 0.9, start, 1.0, -0.2)
+
+
+def flare(start):
+    n = int(0.35 * SR)
+    k = np.arange(n) / SR
+    tink = (np.sin(2 * np.pi * 2650 * k) + 0.4 * np.sin(2 * np.pi * 5300 * k)) * env(n, 0.001, 0.07)
+    add(tink, start + int(0.02 * SR), 0.35, -0.2)
+    add(bandpass(noise(n), 100, 900) * env(n, 0.01, 0.09), start, 0.6, -0.1)
+    n = int(0.18 * SR)
+    k = np.arange(n) / SR
+    zip_ = np.sin(2 * np.pi * np.cumsum(1400 - 5000 * k) / SR) * env(n, 0.002, 0.06)
+    add(zip_, start + int(0.06 * SR), 0.25, 0.1)
+
+
+def buzz(start, level=1.0):
+    n = int(SR / FPS)
+    k = np.arange(n) / SR
+    b = np.sign(np.sin(2 * np.pi * 120 * k)) * 0.5 + noise(n) * 0.4
+    add(bandpass(b, 200, 3000) * level, start, 0.35, -0.3)
+
+
+def click(start, gain=0.8):
+    n = int(0.03 * SR)
+    add(bandpass(noise(n), 1500, 6000) * env(n, 0.0005, 0.006), start, gain, -0.3)
+
+
+def whoosh(start, dur=0.45, gain=0.5):
+    n = int(dur * SR)
+    k = np.arange(n) / SR
+    e = np.sin(np.pi * k / dur) ** 2
+    w = bandpass(noise(n), 300, 2500) * e
+    add(w, start, gain, 0.0)
+
+
+def impact(start, strength=1.0):
+    n = int(0.6 * SR)
+    k = np.arange(n) / SR
+    boom = np.sin(2 * np.pi * (70 - 35 * k / 0.6) * k) * env(n, 0.002, 0.12)
+    poof = lowpass(noise(n), 900) * env(n, 0.005, 0.18) * 3
+    add((boom * 1.4 + poof) * strength, start, 0.9, 0.0)
+    for i in range(6):
+        crunch(start + int(i * 0.03 * SR), 0.5 * strength)
+
+
+def sting(start):
+    """Dramatic reveal: a low swell + bright stab."""
+    n = int(1.4 * SR)
+    k = np.arange(n) / SR
+    swell = (np.sin(2 * np.pi * 55 * k) + 0.6 * np.sin(2 * np.pi * 82.4 * k) + 0.3 * np.sin(2 * np.pi * 110 * k)) * np.minimum(1, k / 0.05) * np.exp(-k / 0.7)
+    stab = bandpass(noise(n), 2000, 8000) * env(n, 0.001, 0.12)
+    add(swell * 0.9 + stab * 0.4, start, 0.45, 0.0)
+
+
+def joy(start):
+    for i, hz in enumerate([523.25, 659.25, 783.99, 1046.5]):
+        n = int(0.7 * SR)
+        k = np.arange(n) / SR
+        pl = (np.sin(2 * np.pi * hz * k) + 0.35 * np.sin(2 * np.pi * 2 * hz * k) + 0.1 * np.sin(2 * np.pi * 3 * hz * k)) * env(n, 0.002, 0.18)
+        add(pl, start + i * int(0.055 * SR), 0.16, 0.25 * (i - 1.5) / 1.5)
+
+
+def horn(start):
+    n = int(0.32 * SR)
+    k = np.arange(n) / SR
+    e = np.minimum(1, k / 0.015) * np.minimum(1, (0.32 - k) / 0.04)
+    h = (np.tanh(3 * np.sin(2 * np.pi * 349 * k)) + np.tanh(3 * np.sin(2 * np.pi * 440 * k))) * e
+    add(lowpass(h, 2500), start, 0.2, -0.5)
+
+
+def plow_bed(start):
+    n = N - start
+    if n <= 0:
+        return
+    k = np.arange(n) / SR
+    fade = np.clip(k / 1.2, 0, 1) ** 1.5
+    rum = (np.sin(2 * np.pi * 42 * k) + 0.5 * np.sin(2 * np.pi * 84 * k + 1) + 0.3 * np.sin(2 * np.pi * 126 * k)) \
+        * (0.7 + 0.3 * np.sin(2 * np.pi * 8.5 * k)) + lowpass(noise(n), 300) * 1.5
+    add(rum * fade, start, 0.22, -0.4)
+
+
+# ---------------------------------------------------------------- the wind bed
+storm = board.get("storm", 1.0)
+if storm > 0:
+    gust = 0.6 + 0.4 * np.sin(2 * np.pi * 0.31 * t + 1.0) * np.sin(2 * np.pi * 0.13 * t + 0.3)
+    body = lowpass(noise(N), 500) * 2.4
+    whistle = bandpass(noise(N), 700, 1300) * 0.9 * (0.5 + 0.5 * np.sin(2 * np.pi * 0.47 * t) ** 2)
+    wind = (body + whistle) * gust * storm
+    # ducks a little under big moments so they land
+    L += wind * 0.30
+    R += np.roll(wind, 900) * 0.30
+
+# ---------------------------------------------------------------- events
+last_torch = None
+for e in ev:
+    s, ty = at(e["f"]), e["type"]
+    if ty == "step":
+        crunch(s, 1.0 if e.get("style") != "land" else 1.6)
+    elif ty == "kick":
+        kick(s)
+    elif ty == "rattle":
+        rattle(s)
+    elif ty == "smack":
+        smack(s)
+    elif ty == "flare":
+        flare(s)
+    elif ty in ("torch_on", "torch_off"):
+        buzz(s, 1.0 if ty == "torch_on" else 0.4)
+        click(s, 0.5)
+    elif ty == "whoosh":
+        whoosh(s)
+    elif ty == "impact":
+        impact(s, e.get("strength", 1.0))
+    elif ty == "plow_on":
+        plow_bed(s)
+    elif ty == "sting":
+        sting(s)
+    elif ty == "joy":
+        joy(s)
+    elif ty == "horn":
+        horn(s)
+    elif ty in ("plant", "touch"):
+        crunch(s, 0.8)
+    elif ty == "cut" and e.get("move") == "whip":
+        whoosh(s - int(0.15 * SR), 0.3, 0.4)
+
+mix = np.stack([L, R], 1)
+mix *= 0.9 / max(1e-6, np.percentile(np.abs(mix), 99.95))
+mix = np.tanh(mix * 1.2) / np.tanh(1.2)
+mix *= (np.clip(t / 0.12, 0, 1) * np.clip((DUR - t) / 0.12, 0, 1))[:, None]
+with wave.open(sys.argv[3], "wb") as w:
+    w.setnchannels(2)
+    w.setsampwidth(2)
+    w.setframerate(SR)
+    w.writeframes((mix * 32000).astype("<i2").tobytes())
+print("wrote", sys.argv[3])
