@@ -30,7 +30,8 @@ don't pass the new rules and don't need to.
 ## Studio (3D) engine: the approved look is LOCKED (user decision, 2026-12-03)
 
 `studio/` = Blender 4.5 + Cycles, rendered on GitHub Actions (`.github/workflows/studio.yml`, up to 20 runners;
-this Chromebook only builds scenes, never renders). The user approved the **v1 visual style** (git tag
+this Chromebook only builds scenes, never renders). **Current state, next steps, file map, past mistakes:
+`PROJECT_STATE.md` (read it first; update it when the state changes).** The user approved the **v1 visual style** (git tag
 `look-v1-approved`, render `test-videos/studio_demo_v1.mp4`): Nina's rig and design (`studio/sk/nina.py`), her
 materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Punchy grade, bloom.
 
@@ -118,5 +119,11 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   10. Never expose Telegram or other secrets in logs or source control. Never purchase anything without asking.
   11. Order: 5-s demo approved -> 33-s blizzard story -> a completely different story (different set, different
       actions) to prove the engine is reusable.
-- 5-s approval demo first; the full 33-s blizzard story (`free/stories/a_blizzard_with`, its existing voice take)
-  only after the user approves the demo's movement and storytelling.
+- Done: the 5-s demo was approved, then Max was designed and approved. Current: the 33-s blizzard story starring Max
+  (`studio/stories/blizzard_max/spec.json`), awaiting the user's approval of its storyboard + low-res preview and of
+  a new Max voice take (the old take in `free/stories/a_blizzard_with` says "Nina": timing/captions only).
+- Rendering: local checks only (`./studio/preview.sh BOARD DIR`, local Blender
+  `~/.cache/blender/blender-4.5.17-linux-x64/blender`); renders on Actions:
+  `gh workflow run studio.yml -f script=studio/render_board.py -f frames="1-N" -f parts=20 -f args="--board studio/boards/X.json [--res 0.34 --samples 10 --fast]"`
+  (defaults = final quality 1080x1920 / 40 samples; 30 fps); `-f recover=<run id>` re-renders only missing frames;
+  the `studio-result` artifact has video.mp4 / storyboard.png; `director/finish.py` mixes the voice.
