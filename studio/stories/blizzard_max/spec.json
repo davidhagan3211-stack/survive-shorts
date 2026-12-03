@@ -43,24 +43,29 @@
   ],
   [
    "S7",
-   26,
+   24,
    1
   ],
   [
    "S8-0.15",
-   10,
+   6.5,
    1
   ],
   [
    40,
-   10,
+   6.5,
    1
   ]
  ],
  "env": {
   "bury_tent": [
    "S2+0.2",
-   "S2+2.4"
+   "S2+2.4",
+   [
+    1.0,
+    1.2,
+    1.25
+   ]
   ],
   "fog": [
    [
@@ -84,8 +89,16 @@
     1.5
    ],
    [
-    "S9",
+    "S7+0.5",
     1.5
+   ],
+   [
+    "S8",
+    0.55
+   ],
+   [
+    "S9",
+    0.5
    ],
    [
     "S9+1.6",
@@ -375,13 +388,13 @@
   {
    "t0": "S3",
    "role": "problem",
-   "shows": "close, handheld: the whiteout thickens until he can't see the mitten in front of his face",
+   "shows": "close, handheld: whiteout - he holds his mitten up, can't see it, waves it, looks left and right in panic",
    "reveals": "total blindness",
    "shot": {
     "type": "close",
     "az": 10,
-    "dist": 1.1,
-    "lens": 42,
+    "dist": 1.45,
+    "lens": 40,
     "handheld": 1.4,
     "move": "push",
     "amount": 0.12
@@ -406,7 +419,7 @@
      "nina",
      "brace",
      "S3",
-     "S4",
+     "S3+0.9",
      {
       "hold": false
      }
@@ -418,6 +431,43 @@
      null,
      {
       "face": "panic"
+     }
+    ],
+    [
+     "nina",
+     "wave",
+     "S3+0.8",
+     "S4",
+     {
+      "arms": "L",
+      "period": 11
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S3+1.0",
+     null,
+     {
+      "rel": -50
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S3+1.6",
+     null,
+     {
+      "rel": 45
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S3+2.1",
+     null,
+     {
+      "at": null
      }
     ]
    ]
@@ -660,13 +710,13 @@
   {
    "t0": "S7",
    "role": "suspense",
-   "shows": "low angle: the lights grow huge and roar closer; he backs away and falls on his backside",
+   "shows": "low, behind him: the two lights swell huge beyond him; he backs toward us and falls on his backside",
    "reveals": "it's coming straight at him",
    "shot": {
     "type": "low",
-    "az": -110,
-    "dist": 2.8,
-    "height": 0.35,
+    "az": 160,
+    "dist": 3.2,
+    "height": 0.45,
     "lens": 24,
     "on": "nina.chest",
     "follow": 0.4,
@@ -724,18 +774,16 @@
   {
    "t0": "S8",
    "role": "discovery",
-   "shows": "over his shoulder: the work lights show a big orange snowplow, beacon spinning - it stops",
+   "shows": "over his shoulder, 3/4: a big orange snowplow, beacon spinning, rolls up and stops right in front of him",
    "reveals": "rescue!",
    "shot": {
     "type": "ots",
-    "az": 160,
-    "dist": 1.3,
-    "height": 0.35,
-    "lens": 30,
+    "az": 140,
+    "dist": 2.2,
+    "height": 0.6,
+    "lens": 24,
     "on": "nina.head",
-    "look": "plow",
-    "move": "push",
-    "amount": 0.1
+    "look": "plow"
    },
    "sfx": [
     {
@@ -884,17 +932,18 @@
   {
    "t0": "S11-0.1",
    "role": "twist",
-   "shows": "the plow honks behind him; he jolts and turns, suspicious",
+   "shows": "over his shoulder: the snowplow HONKS at him; he jolts and squints at it, suspicious",
    "reveals": "the driver only wanted directions",
    "shot": {
-    "type": "medium",
-    "az": -120,
-    "dist": 2.0,
-    "height": 1.1,
-    "lens": 34,
+    "type": "ots",
+    "az": 160,
+    "dist": 1.4,
+    "height": 0.3,
+    "lens": 32,
     "on": "nina.head",
-    "look": "nina.head",
-    "aim_dz": -0.2
+    "look": "plow",
+    "move": "push",
+    "amount": 0.1
    },
    "sfx": [
     {
@@ -927,6 +976,13 @@
      {
       "face": "suspicious"
      }
+    ],
+    [
+     "nina",
+     "hug",
+     "S11+0.4",
+     "S11+1.2",
+     {}
     ]
    ]
   },
@@ -937,11 +993,11 @@
    "reveals": "the driver only wanted directions",
    "shot": {
     "type": "close",
-    "az": 65,
-    "dist": 1.3,
-    "lens": 40,
+    "az": 40,
+    "dist": 1.7,
+    "lens": 36,
     "on": "nina.head",
-    "aim_dz": -0.1,
+    "aim_dz": -0.15,
     "move": "pull",
     "amount": 0.15
    },
@@ -961,21 +1017,30 @@
      "S11+1.2",
      null,
      {
-      "rel": 65
+      "rel": 45
      }
     ],
     [
      "nina",
      "shrug",
-     "S11+1.4",
-     "S11+2.2",
+     "S11+1.3",
+     "S11+2.0",
      {}
     ],
     [
      "nina",
+     "look",
+     "S11+2.0",
+     null,
+     {
+      "at": null
+     }
+    ],
+    [
+     "nina",
      "point",
-     "S11e+0.65",
-     "S11e+1.5",
+     "S11+2.1",
+     "S11+3.0",
      {
       "at": [
        -12,
@@ -983,6 +1048,22 @@
        1.2
       ]
      }
+    ],
+    [
+     "nina",
+     "face",
+     "S11e+0.7",
+     null,
+     {
+      "face": "mischievous"
+     }
+    ],
+    [
+     "nina",
+     "scratch_head",
+     "S11e+0.9",
+     "S11e+1.55",
+     {}
     ]
    ]
   }

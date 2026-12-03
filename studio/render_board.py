@@ -231,6 +231,9 @@ def anchor(name, f):
     f = max(1, min(N, f))
     if isinstance(name, (list, tuple)):
         return Vector(name) if len(name) == 3 else Vector((name[0], name[1], Wd.height(name[0], name[1]) + 1.0))
+    if isinstance(name, str) and name.startswith("mid:"):   # "mid:nina.chest:plow": halfway between two targets
+        _a, _b = name[4:].split(":")
+        return (anchor(_a, f) + anchor(_b, f)) * 0.5
     if name.endswith("_mid"):          # e.g. "head_torch_mid": halfway between nina.head and nina.torch
         return (anchors[f]["nina.head"] + anchors[f]["nina.torch"]) * 0.5
     return anchors[f][name].copy()
@@ -367,9 +370,10 @@ if ENV and not ANIMATIC:
         moon.data.energy = moon_e0 * (1 + 1.6 * dw)
         moon.data.keyframe_insert("color", frame=f); moon.data.keyframe_insert("energy", frame=f)
 if ENV.get("bury_tent"):
-    bt0, bt1 = ENV["bury_tent"]
+    bt0, bt1 = ENV["bury_tent"][:2]
+    bsx, bsy, bsz = (ENV["bury_tent"][2] if len(ENV["bury_tent"]) > 2 else (1.0, 1.0, 1.0))   # optional drift size
     v_, f_ = uv_sphere(1, 40, 20, (0, 0, 0), zmin=0.0)
-    v_ = [Vector((p_.x * 1.55, p_.y * 1.35, p_.z * 1.25)) * (1 + 0.08 * n1(p_.x * 3 + p_.z, p_.y * 3)) for p_ in v_]
+    v_ = [Vector((p_.x * 1.55 * bsx, p_.y * 1.35 * bsy, p_.z * 1.25 * bsz)) * (1 + 0.08 * n1(p_.x * 3 + p_.z, p_.y * 3)) for p_ in v_]
     mound = mesh_obj("tent_drift", v_, f_, Wd.snow_mat("drift_snow"), coll=C_SET)
     mound.location = Wd.TENT + Vector((0, 0, Wd.height(Wd.TENT.x, Wd.TENT.y) - 0.05))
     mound.rotation_euler = (0, 0, Wd.TENT_YAW)
@@ -377,6 +381,13 @@ if ENV.get("bury_tent"):
         k = smooth(clamp(((f - 1) / FPS - bt0) / max(0.1, bt1 - bt0)))
         mound.scale = (0.75 + 0.25 * k, 0.75 + 0.25 * k, max(0.001, k))
         mound.keyframe_insert("scale", frame=f)
+    # guy ropes + stakes vanish under the snow once the drift is most of the way up (no floating ropes)
+    f_bur = fr(bt0 + 0.7 * (bt1 - bt0))
+    for o in [o for o in C_SET.all_objects if o.name.startswith(("rope", "stake"))]:
+        if o.name.startswith(("rope", "stake")):
+            for hf, hv in ((1, False), (f_bur - 1, False), (f_bur, True)):
+                o.hide_render = hv
+                o.keyframe_insert("hide_render", frame=max(1, hf))
 
 plow_on_logged = False
 for f in range(1, N + 1):
@@ -565,6 +576,17 @@ for f in range(1, N + 1):
         VAL.add("FAIL", f, "framing", f"{hid[0][0]} hidden behind '{hid[0][1]}' in a {st} shot")
     elif hid:
         VAL.add("WARN", f, "framing", f"{hid[0][0]} partly hidden behind '{hid[0][1]}' in a {st} shot")
+# frozen acting (validator): nothing on the body moves for 1.5 s = a static moment under narration
+_JN = ("head", "hand.R", "hand.L", "pelvis", "fore.R", "fore.L")
+_WN = int(1.5 * FPS)
+_frozen = set()
+for f0 in range(1, N - _WN + 1, 3):
+    ref = [TRACK[f0][n][1] for n in _JN]
+    mv = max((TRACK[g][n][1] - r).length for g in range(f0, f0 + _WN) for n, r in zip(_JN, ref))
+    if mv < 0.03:
+        _frozen.update(range(f0, f0 + _WN))
+for f in sorted(_frozen):
+    VAL.add("FAIL", f, "joints", "frozen: no body part moves 3 cm in 1.5 s")
 # glare (validator): a lit flashlight beam pointing into the lens floods the frame white through the fog
 for f in range(1, N + 1):
     if f not in CAM or f not in BEAM or face_log[f][1] < 0.3:
