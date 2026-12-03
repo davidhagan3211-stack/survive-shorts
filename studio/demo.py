@@ -36,7 +36,7 @@ ground = Wd.terrain(C_SET)
 tent, tentwind = Wd.tent(C_SET)
 Wd.forest(C_SET)
 plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
-Wd.sky(sc, density=0.06)
+Wd.sky(sc, density=0.05)
 focus = bpy.data.objects.new("snowfocus", None); C_SET.objects.link(focus)
 Wd.snowfall(C_SET, "snow_far", 6000 if FAST else 32000, (14, 14, 6), 0.0055, focus, seed=1, emit=0.4)
 drift, drift_off = Wd.spindrift(C_SET)
@@ -56,7 +56,7 @@ def light(name, typ, energy, color, loc=None, rot=None, size=None, angle=None):
     if rot: o.rotation_euler = rot
     return o
 
-moon = light("moon", "SUN", 1.6, hexc("#9db8ff"), rot=(math.radians(58), 0, math.radians(215)), angle=math.radians(4))
+moon = light("moon", "SUN", 2.4, hexc("#9db8ff"), rot=(math.radians(58), 0, math.radians(215)), angle=math.radians(4))
 fill = light("camfill", "AREA", 30, hexc("#b8ccff"), size=2.5)
 
 # ------------------------------------------------------------------ staging
@@ -97,17 +97,17 @@ def torch_on(f):
     if f < 65:
         return 0.0
     if f < 73:
-        return 1.0 + 1.2 * math.exp(-(f - 65) / 2.5)
+        return 1.0 + 0.5 * math.exp(-(f - 65) / 2.5)
     return 1.0
 
 # key tracks (chest rest space). S1 = shot 1 (1-72), S2 (73-108), S3 (109-150)
 RW1 = Track([(1, (-0.33, -0.40, 1.02)), (30, (-0.31, -0.42, 1.00)), (37, (-0.31, -0.42, 1.01)),
-             (45, (-0.10, -0.47, 1.29), "b"), (58, (-0.10, -0.46, 1.27)), (63, (-0.11, -0.45, 1.24)),
-             (64, (-0.11, -0.45, 1.20), "l"), (66, (-0.13, -0.44, 1.22)), (71, (-0.46, -0.22, 1.10), "o"),
+             (45, (-0.20, -0.34, 1.24), "b"), (58, (-0.20, -0.33, 1.23)), (63, (-0.21, -0.33, 1.21)),
+             (64, (-0.21, -0.33, 1.17), "l"), (66, (-0.22, -0.33, 1.19)), (71, (-0.46, -0.22, 1.10), "o"),
              (72, (-0.47, -0.21, 1.10))])
 PHI1 = Track([(1, 0.55), (30, 1.05), (32, 1.10), (36, 1.04)])
-LW1 = Track([(1, (0.06, -0.24, 0.98)), (57, (0.06, -0.24, 0.99)), (62, (0.02, -0.40, 1.58), "o"),
-             (64, (0.02, -0.40, 1.58))])
+LW1 = Track([(1, (0.06, -0.24, 0.98)), (57, (0.06, -0.24, 0.99)), (62, (0.10, -0.42, 1.66), "o"),
+             (64, (0.10, -0.42, 1.66))])
 LW1_after = Track([(66, (0.0, -0.42, 1.30)), (70, (0.12, -0.30, 1.60), "o"), (72, (0.12, -0.30, 1.61))])
 SP1 = Track([(1, (0.17, 0.07, 0.0)), (36, (0.17, 0.06, 0.0)), (45, (0.10, 0.02, -0.06), "b"), (58, (0.12, 0.0, -0.08)),
              (63, (0.10, 0.06, 0.12)), (64, (0.14, 0.0, -0.05), "l"), (66, (0.13, 0.0, -0.03)), (70, (-0.10, -0.06, 0.20), "o"),
@@ -344,9 +344,9 @@ for f0 in (8, 41, 78, 100, 112):
     _, mpos, th = torch_track[f0 - 1]
     puff(f"breath{f0}", f0, mpos + fwd_of(th) * 0.06 + Vector((0, 0, -0.02)), Wd.WIND * 0.25 + fwd_of(th) * 0.4, 26, 0.025, 0.12)
 # snow knocked off the torch by the smack
-for i in range(14):
+for i in range(22):
     d = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(0.2, 1.2))).normalized()
-    puff(f"smack{i}", 64, contact + d * 0.03, d * rnd.uniform(0.6, 1.6) + Wd.WIND * 0.15, rnd.randint(9, 16), 0.012, 0.03)
+    puff(f"smack{i}", 64, contact + d * 0.03, d * rnd.uniform(0.6, 1.6) + Wd.WIND * 0.15, rnd.randint(9, 16), 0.006, 0.018)
 
 # tent wind: scroll the flutter noise with the wind (gusty)
 for f in range(1, 151, 2):
@@ -361,11 +361,11 @@ for f in (1, 150):
 
 # snowplow: off/hidden by fog until shot 2, then headlights burn through the storm and it creeps closer
 for f in range(1, 151):
-    dist = 47 - 8.5 * smooth((f - 86) / 64)
+    dist = 36 - 9.0 * smooth((f - 86) / 64)
     pos = Wd.PLOW_DIR * dist
     pos.z = Wd.height(pos.x, pos.y)
     plow.location = pos
-    plow.rotation_euler = (0, 0, math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2 + math.pi)
+    plow.rotation_euler = (0, 0, math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2)
     plow.keyframe_insert("location", frame=f); plow.keyframe_insert("rotation_euler", frame=f)
     on = smooth((f - 86) / 14)
     for h in headlights:
@@ -423,11 +423,11 @@ for f in range(1, 73):
 F2 = fwd_of(TH2); R2 = right_of(TH2)
 for f in range(73, 109):
     t = smoother((f - 73) / 35)
-    back = 2.15 - 0.5 * t
-    pos = -F2 * back + R2 * 0.55 + Vector((0, 0, 1.74 - 0.08 * t))
-    tgt = F2 * 25 + Vector((0, 0, 1.15))
-    fd = lerp(back + 0.1, 30.0, smooth((f - 92) / 9))
-    look(c2, f, pos + hand_noise(f, 0.008, 3), tgt, focus_d=fd, fstop=2.2, roll=-0.015)
+    back = 2.7 - 0.55 * t
+    pos = -F2 * back + R2 * 0.75 + Vector((0, 0, 1.80 - 0.08 * t))
+    tgt = F2 * 25 + Vector((0, 0, 0.55))
+    fd = lerp(back + 0.05, 28.0, smooth((f - 92) / 9))
+    look(c2, f, pos + hand_noise(f, 0.008, 3), tgt, focus_d=fd, fstop=4.0, roll=-0.015)
 for f in range(109, 151):
     t = smoother((f - 109) / 41)
     ang = math.radians(38 + 6 * t)
@@ -460,7 +460,7 @@ for c, (f0, f1) in ((c1, (1, 72)), (c2, (73, 108)), (c3, (109, 150))):
         fill.rotation_mode = "QUATERNION"
         fill.rotation_quaternion = (Vector((0, 0, 1.25)) - fill.location).to_track_quat("-Z", "Y")
         fill.keyframe_insert("location", frame=f); fill.keyframe_insert("rotation_quaternion", frame=f)
-        e = {1: 40, 73: 22, 109: 30}[f0]
+        e = {1: 60, 73: 30, 109: 40}[f0]
         fill.data.energy = e
         fill.data.keyframe_insert("energy", frame=f)
 for ob in (focus, fill):
@@ -511,7 +511,7 @@ for look_name in ("AgX - Punchy", "Punchy"):
         break
     except Exception:
         pass
-sc.view_settings.exposure = float(arg("--exposure", "0.9"))
+sc.view_settings.exposure = float(arg("--exposure", "1.25"))
 # compositor: bloom on the lights, a touch of lens dispersion
 sc.use_nodes = True
 tree = sc.node_tree

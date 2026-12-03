@@ -504,7 +504,7 @@ def sky(sc, density=0.05):
     bg = n["Background"]
     tc = n.new("ShaderNodeTexCoord"); sep = n.new("ShaderNodeSeparateXYZ"); l.new(tc.outputs["Generated"], sep.inputs[0])
     ramp = n.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[0].color = (*hexc("#2a3f66"), 1)
+    ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[0].color = (*hexc("#3d5a8c"), 1)
     ramp.color_ramp.elements[1].position = 0.75; ramp.color_ramp.elements[1].color = (*hexc("#0c1428"), 1)
     l.new(sep.outputs["Z"], ramp.inputs[0])
     sz = n.new("ShaderNodeMapRange"); sz.inputs["From Min"].default_value = -1; sz.inputs["From Max"].default_value = 1
