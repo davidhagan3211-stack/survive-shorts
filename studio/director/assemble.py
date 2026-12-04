@@ -26,7 +26,12 @@ if words:
     from engine.director import captions
     from engine.core import FONT
     ass = out / "captions.ass"
-    captions(words, ass, hide_until=board.get("captions_from", 0.0))
+    if board.get("caption_style") == "pop":           # reference-style word-by-word captions (studio/references)
+        sys.path.insert(0, str(ROOT / "studio/director"))
+        from pop_captions import write_ass
+        write_ass(words, ass, hide_until=board.get("captions_from", 0.0))
+    else:
+        captions(words, ass, hide_until=board.get("captions_from", 0.0))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / "clean.mp4"), "-vf", f"ass={ass}:fontsdir={FONT.parent}",
                     "-c:v", "libx264", "-crf", "16", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "copy", str(out / "video.mp4")], check=True)
 else:

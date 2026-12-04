@@ -56,7 +56,8 @@ B("S1-0.15", "reaction", "low over the table: the bowl lifts away; the spoon spi
 B("S2-0.2", "problem", "insert at the counter: the wall cupboards burst open; plates and cups sail out, spinning",
   "it's not just breakfast", {"type": "fixed", "pos": [-0.6, -2.1, 1.55], "look": [-2.2, -0.9, 1.75], "subject": [-2.0, -1.0, 1.8], "lens": 24},
   [[M, "face", "S2", None, {"face": "shock"}], [M, "jolt", "S2+0.1", "S2+0.5", {}],
-   [M, "look", "S2+0.05", None, {"at": [-2.2, -0.9, 1.75]}]],
+   [M, "look", "S2+0.05", None, {"at": [-2.2, -0.9, 1.75]}],
+   [M, "point", "S2+0.7", "S3-0.25", {"at": [-2.2, -0.9, 1.9]}]],      # (ref01 pacing: the longer line needs acting)
   st("Then the plates.", "six cupboard doors swing open, plates and cups float out spinning", "(escalation)",
      "doors bang open", "plates spin out like frisbees", "the counter run", "shock", "fixed, counter",
      "creaks, china clinking", "plates airborne"))
@@ -207,6 +208,9 @@ spec = {
                "ending": "bowl on his head, milk dripping, a deadpan look into the lens"},
     "sentences_check": 15, "tail": 1.6, "set": "kitchen", "kitchen": {"chaos": True}, "storm": 0,
     "env": {"exposure": [[0, -0.4]]}, "story_standard": True,
+    "caption_style": "pop",                        # studio/references/STYLE_GUIDE.md: word-by-word captions
+    "music": {"bpm": 118, "cues": [[0.0, "playful"], ["S7-0.25", "tense"], ["S11-0.1", "hit"], ["S13-0.25", "playful"],
+                                   ["S14-0.5", "stop"], ["S14e+0.35", "playful"]]},
     "cast": {"nina": {"at": [0.3, -0.48], "face": 180, "torch": False, "style": "max", "outfit": "max_home"}},
     "hinges": {**{f"wcd{i}": [["S2-0.2", 0], [f"S2+{0.1 + 0.07 * i:.2f}", 0], [f"S2+{0.45 + 0.07 * i:.2f}", 115]] for i in range(6)},
                "fridge_door": [["S7+0.4", 0], ["S8+0.2", 100], ["S12-0.8", 100], ["S12-0.5", 0]]},
