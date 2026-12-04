@@ -243,7 +243,8 @@
    ]
   ],
   "sun_size": 0.7,
-  "sun_energy": 1.5
+  "sun_energy": 1.5,
+  "dawn_glow": 0.8
  },
  "headlight": 0.35,
  "story_standard": true,
@@ -1967,13 +1968,18 @@
   },
   {
    "role": "twist",
-   "shows": "close: Max stares... a beat of silence... then utterly unimpressed",
+   "shows": "close from the driver's side: Max stares up at her... a beat of silence... then utterly unimpressed",
    "reveals": "the punchline lands",
    "shot": {
-    "type": "close",
-    "az": 75,
-    "dist": 1.1,
-    "lens": 45,
+    "type": "fixed",
+    "pos": [
+     0.75,
+     -0.95,
+     1.62
+    ],
+    "look": "nina.head",
+    "subject": "nina.head",
+    "lens": 40,
     "move": "push",
     "amount": 0.08,
     "t": [
@@ -2033,8 +2039,8 @@
    "reveals": "the joke",
    "shot": {
     "type": "medium",
-    "az": 110,
-    "dist": 2.2,
+    "az": 15,
+    "dist": 2.0,
     "lens": 30,
     "move": "pull",
     "amount": 0.18,
