@@ -24,7 +24,7 @@ B("S0+1.25", "setup", "insert: the oven clock flicks from 08:13:59 to 08:14:00",
      "seven-segment digits", "oven front, steam-free kitchen", "anticipation", "insert, locked off", "a digital tick, a low hum that cuts out",
      "clock reads 08:14:00 from here on"))
 B("S0+2.15", "discovery", "close: the spoon stops halfway; the cornflakes keep rising past his face",
-  "gravity has gone", {"type": "close", "az": 15, "height": 1.2, "move": "push", "amount": 0.1},
+  "gravity has gone", {"type": "close", "az": -40, "height": 1.2, "move": "push", "amount": 0.1},
   [[M, "face", "S0+2.4", None, {"face": "confused"}], [M, "look", "S0+2.5", None, {"at": [0.3, -0.1, 1.35]}],
    [M, "jolt", "S0+3.6", "S0+4.2", {}]],
   st("gravity switched off.", "flakes and milk lift out of the bowl and drift up past his eyes", "he wants his breakfast",
@@ -168,13 +168,13 @@ B("S12", "payoff", "low: Max drops onto the cushion with a soft whump and grins;
      "low angle, push in", "a soft whump, then smug silence", "Max sitting on the cushion on the floor"))
 # ---- S13 "The cereal did not."
 B("S12+2.2", "twist", "medium: the bowl, still stuck to the ceiling, lets go and lands upside down on his head",
-  "the bowl", {"type": "fixed", "pos": [1.0, 2.1, 0.9], "look": [1.4, -0.3, 1.65], "subject": "zg:bowl", "lens": 22},
+  "the bowl", {"type": "fixed", "pos": [-0.6, 0.9, 0.9], "look": [1.4, -0.3, 1.65], "subject": "zg:bowl", "lens": 22},
   [[M, "jolt", "S13+0.6", "S13+1.0", {}], [M, "face", "S13+0.62", None, {"face": "disbelief"}]],
   st("The cereal did not.", "the cereal bowl drops from the ceiling and lands upside down on his head", "(fate)",
      "a flinch as it hits", "the bowl clonks on, milk splashes", "flakes all over the floor", "disbelief",
      "medium", "a hollow clonk, a splash", "bowl on his head"))
 B("S13+0.9", "twist", "close: a long silent pause; one last cornflake drops onto the bowl",
-  "the end", {"type": "close", "az": 10, "height": 1.2, "dist": 1.35, "aim_dz": 0.2, "lens": 40, "move": "push", "amount": 0.12},
+  "the end", {"type": "close", "az": 10, "height": 1.0, "dist": 1.35, "aim_dz": 0.18, "lens": 40, "move": "push", "amount": 0.12},
   [[M, "face", "S13+1.0", None, {"face": "unimpressed"}], [M, "jolt", "S13e+1.65", "S13e+2.1", {}],
    [M, "face", "S13e+1.7", None, {"face": "disbelief"}]],
   st("(pause)", "a silent beat, then a single cornflake falls onto the upturned bowl", "(comic pause)",
@@ -192,7 +192,7 @@ spec = {
                "emotion": "sleepy -> puzzled -> wonder -> smug -> panic -> focus -> triumph -> disbelief",
                "surprise": "the cushion works perfectly, but the cereal bowl lands on his head",
                "ending": "bowl upside down on his head, one last cornflake falls"},
-    "sentences_check": 14, "tail": 2.45, "set": "kitchen", "storm": 0, "story_standard": True,
+    "sentences_check": 14, "tail": 2.45, "set": "kitchen", "storm": 0, "env": {"exposure": [[0, -0.4]]}, "story_standard": True,
     "cast": {"nina": {"at": [0.3, -0.48], "face": 180, "torch": False, "style": "max", "outfit": "max_home"}},
     "clock": [[0, "08:13:59"], ["S0+1.55", "08:14:00"], ["S1+2.7", "08:14:01"], ["S3-0.2", "08:14:02"], ["S5-0.4", "08:14:03"],
               ["S6+2.4", "08:14:04"], ["S10+1.0", "08:14:05"]],

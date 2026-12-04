@@ -1327,7 +1327,8 @@ FACES.update({   # additions 2026-12-04
                       pupil=0.8, head=(0.02, 0.05, 0.0)),
     "wonder": dict(brow=(0.035, -16), lidU=-60, lidD=-55, mouth={"o": 0.35, "grin": 0.35}, teeth=0.15, pupil=1.15, pop=True),
     "asleep": dict(brow=(0.004, -4), lidU=90, lidD=22, mouth={"o": 0.12}, head=(0.18, 0.08, 0.0)),
-    "unimpressed": dict(brow={"R": (-0.004, 6), "L": (0.010, 2)}, lidU=8, lidD=-44, mouth={"frown": 0.45},
+    # (2026-12-04) lidU 8 -> -10: at 8 the pupils hid under the lid and the render showed two white slits
+    "unimpressed": dict(brow={"R": (-0.004, 6), "L": (0.010, 2)}, lidU=-10, lidD=-44, mouth={"frown": 0.45},
                         gaze=(0.0, 0.0), head=(-0.04, 0.0, 0.0)),
     "talking": dict(brow=(0.018, -8), lidU=-30, lidD=-40, mouth={"grin": 0.25}, teeth=0.2, talk=True),
     "fear_collapse": dict(brow=(0.040, -20), lidU=-80, lidD=-70, mouth={"o": 0.7, "frown": 0.4}, teeth=0.3, pupil=0.6,

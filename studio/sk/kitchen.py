@@ -240,7 +240,7 @@ def build(coll, sc):
     # breakfast
     BS = 1.8          # (2026-12-04) Max's head is 0.5 m wide: a real-size bowl read as a thimble on it
     bowl = lathe("bowl", [(r * BS, z * BS) for r, z in [(0.0, 0.0), (0.045, 0.0), (0.075, 0.03), (0.085, 0.07), (0.078, 0.072), (0.068, 0.035), (0.0, 0.025)]],
-                 principled("bowl_m", hexc("#f7f3ea"), 0.25, coat=0.8), coll)
+                 principled("bowl_m", hexc("#e0532f"), 0.25, coat=0.8), coll)
     bowl.location = (0.3, -0.05, 0.765); props["bowl"], sizes["bowl"] = bowl, (0.085 * BS, 0.085 * BS, 0.04 * BS)
     v, f, _ = loft([(Vector((0, -0.07, 0)), 0.006), (Vector((0, 0.06, 0.005)), 0.006)], seg=8)
     v2, f2 = uv_sphere(1, 12, 6, (0, -0.09, 0.003), (0.018, 0.026, 0.006))
