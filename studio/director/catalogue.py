@@ -183,7 +183,7 @@ SHOTS = {
     "pov": "her eyes", "track": "follows travel", "fixed": "locked-off position",
 }
 SHOT_PARAMS = ["on", "az", "dist", "height", "lens", "aim_dz", "look", "move", "amount", "rack", "rack_at", "follow", "handheld",
-               "shake_on", "fstop", "focus", "side", "pos", "roll", "dx", "fill", "whoosh", "t", "type", "subject"]
+               "shake_on", "fstop", "focus", "side", "pos", "roll", "dx", "fill", "whoosh", "t", "type", "subject", "ahead"]
 MOVES = ["none", "push", "pull", "orbit", "crane_up", "crane_down", "zoom"]
 SFX = ["sting", "joy", "horn", "whoosh", "impact", "smack", "rattle", "flare", "step", "thud",
        "click", "dig", "pat", "collapse", "window", "brake"]

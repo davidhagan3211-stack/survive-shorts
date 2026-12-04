@@ -62,7 +62,7 @@ if SET == "blizzard":                                  # the approved v1 set, un
     Wd.forest(C_SET)
     PLOW_PARTS = None
     if board.get("plow_model") == "detailed":           # (2026-12-04) recognisable truck: wheels turn, springs, opening window
-        plow, headlights, beacon, lamp_m, beacon_m, PLOW_PARTS = Wd.snowplow_detailed(C_SET)
+        plow, headlights, beacon, lamp_m, beacon_m, PLOW_PARTS = Wd.snowplow_detailed(C_SET, open_cab=board.get("plow_open_cab", False))
     else:
         plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
     _ENV0 = board.get("env", {})
@@ -273,6 +273,7 @@ for f in range(1, N + 1):
     for k, v in MARKS.items():
         anchors[f][k] = Vector(v)
     anchors[f]["nina.handL"] = out["hand.L"][1].copy()         # (2026-12-04) POV / insert shots on his mittens
+    anchors[f]["nina.switch"] = pr + Rr @ (GRIP_TOP_REST - REST["hand.R"])   # the torch's push-switch (extreme close-ups)
     anchors[f]["nina.handR"] = out["hand.R"][1].copy()
     face_log[f] = (F, torch)
     TRACK[f] = {n: (out[n][1].copy(), (out[n][1] + out[n][0] @ (Vector(nina.arm.data.bones[n].tail_local) - Vector(nina.arm.data.bones[n].head_local))))
@@ -419,14 +420,23 @@ if ENV and not ANIMATIC:
     dawn_cols = [(*hexc("#f6a77c"), 1), (*hexc("#6f8fc4"), 1)]          # warm horizon, pale blue zenith
     moon_c0, moon_e0 = tuple(moon.data.color), moon.data.energy
     d0 = fog.inputs["Density"].default_value
+    # (2026-12-04) the dawn sky: a second ramp mixed in by a keyed factor (keyframes on colour-ramp elements did not
+    # reach the render: the v6 preview stayed black).
+    wl = sc.world.node_tree.links
+    dramp = wn.new("ShaderNodeValToRGB")
+    for e, c, src in zip(dramp.color_ramp.elements, dawn_cols, ramp.color_ramp.elements):
+        e.position, e.color = src.position, c
+    wl.new(ramp.inputs[0].links[0].from_socket, dramp.inputs[0])
+    mixn = wn.new("ShaderNodeMix"); mixn.data_type = "RGBA"
+    bg_in = wn["Background"].inputs["Color"]
+    wl.new(ramp.outputs[0], mixn.inputs[6]); wl.new(dramp.outputs[0], mixn.inputs[7]); wl.new(mixn.outputs[2], bg_in)
     for f in range(1, N + 1, 2):
         t = (f - 1) / FPS
         fog.inputs["Density"].default_value = d0 * env_at(ENV.get("fog"), t, 1.0)
         fog.inputs["Density"].keyframe_insert("default_value", frame=f)
         dw = env_at(ENV.get("dawn"), t, 0.0)
-        for e, c0, c1 in zip(ramp.color_ramp.elements, night, dawn_cols):
-            e.color = tuple(lerp(x, y, dw) for x, y in zip(c0, c1))
-            e.keyframe_insert("color", frame=f)
+        mixn.inputs[0].default_value = dw
+        mixn.inputs[0].keyframe_insert("default_value", frame=f)
         moon.data.color = tuple(lerp(x, y, dw) for x, y in zip(moon_c0, (1.0, 0.78, 0.58)))
         moon.data.energy = moon_e0 * (1 + 1.6 * dw)
         moon.data.keyframe_insert("color", frame=f); moon.data.keyframe_insert("energy", frame=f)
@@ -462,12 +472,13 @@ for f in (range(1, N + 1) if plow is not None else []):
     plow.location = pos
     plow.rotation_euler = (0, 0, plow_yaw(f))       # = the road heading unless the board steers it (4th plow key)
     plow.keyframe_insert("location", frame=f); plow.keyframe_insert("rotation_euler", frame=f)
+    hk = env_at(ENV.get("headlights"), (f - 1) / FPS, 1.0)   # (2026-12-04) env.headlights [[t, x]] brightness
     for h in headlights:
-        h.data.energy = 25000 * board.get("headlight", 1.0) * on   # board "headlight": glare control (default = v1)
+        h.data.energy = 25000 * board.get("headlight", 1.0) * on * hk   # board "headlight": glare control (default = v1)
         h.data.keyframe_insert("energy", frame=f)
     glass = bpy.data.materials["plow_glass"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     glass.default_value = (0.12 if PLOW_PARTS else 1.5) * on; glass.keyframe_insert("default_value", frame=f)
-    lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = board.get("headlamp_glow", 28) * on
+    lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = board.get("headlamp_glow", 28) * on * hk
     plow_fill.data.energy = 900 * board.get("plow_fill", 1.0) * on; plow_fill.data.keyframe_insert("energy", frame=f)
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     bon = smooth((on - 0.3) / 0.4)
@@ -580,7 +591,8 @@ if board.get("planted"):
                 lv = face_log[f][1]
                 inside = fp <= f < fq
                 ld.energy = 1100 * min(lv, 1.0) * max(1.0, lv) * inside; ld.keyframe_insert("energy", frame=f)
-                lg.energy = 6 * lv * inside * 3.0; lg.keyframe_insert("energy", frame=f)   # flashes light up the snow round it
+                fg = board["planted"].get("flash_glow", 3.0) if lv > 1.01 else 3.0        # (2026-12-04) flashes: much brighter
+                lg.energy = 6 * lv * inside * fg; lg.keyframe_insert("energy", frame=f)   # flashes light up the snow round it
                 if inside:
                     nina.spot.data.energy = 0; nina.spot.data.keyframe_insert("energy", frame=f)
                     nina.glow.data.energy = 0; nina.glow.data.keyframe_insert("energy", frame=f)
@@ -794,7 +806,7 @@ if DRV and PLOW_PARTS:
 if _E.get("sun") and not ANIMATIC:
     sd_ = Vector((*_E.get("sun_dir", [-1.0, 0.3]), 0)).normalized()
     disc, disc_m = Wd.sun_disc(C_SET)
-    disc.scale = (0.3, 0.3, 0.3)
+    disc.scale = (_E.get("sun_size", 0.3),) * 3
     sun_l = light("dawn_sun", "SUN", 0.0, hexc("#ffb37a"), angle=math.radians(2))
     es = disc_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     for f in range(1, N + 1, 2):
@@ -803,7 +815,7 @@ if _E.get("sun") and not ANIMATIC:
         disc.location = sd_ * 45 * math.cos(el) + Vector((0, 0, 45 * math.sin(el)))
         disc.keyframe_insert("location", frame=f)
         es.default_value = 30 * smooth(clamp(k / 0.3)); es.keyframe_insert("default_value", frame=f)
-        sun_l.data.energy = 2.2 * k; sun_l.data.keyframe_insert("energy", frame=f)
+        sun_l.data.energy = _E.get("sun_energy", 2.2) * k; sun_l.data.keyframe_insert("energy", frame=f)
         sun_l.rotation_euler = Vector((-sd_.x, -sd_.y, -math.sin(el) - 0.08)).to_track_quat("-Z", "Y").to_euler()
         sun_l.keyframe_insert("rotation_euler", frame=f)
         if _E.get("moon_fade"):
@@ -1064,7 +1076,8 @@ for f in range(1, N + 1):
 # line of sight (validator): nothing solid between the camera and the subject, and the camera above the snow.
 # Catches cameras inside the tent / snow drift / plow / trees, which the projected-framing check cannot see.
 from mathutils.bvhtree import BVHTree
-_SKIP = ("ground", "spindrift", "rope", "stake", "refl", "pole", "groundsheet", "sleepingbag", "lantern")
+_SKIP = ("ground", "spindrift", "rope", "stake", "refl", "pole", "groundsheet", "sleepingbag", "lantern",
+         "plow_win", "plow_drvwin", "plow_sidewin")      # (2026-12-04) glass panes are see-through
 _plow_yaw = math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2
 
 

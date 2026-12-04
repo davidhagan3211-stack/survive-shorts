@@ -523,7 +523,7 @@ def sky(sc, density=0.05):
 # ================================================================ additions (2026-12-04, visual storytelling phase)
 # Everything below is new and opt-in (boards ask for it); the v1 set above is unchanged.
 
-def snowplow_detailed(coll):
+def snowplow_detailed(coll, open_cab=False):
     """A recognisable municipal snowplow: cab with windscreen + side windows + an opening driver window, separate
     wheel pivots (they turn), a sprung body (suspension), grille, bumper, mirrors, exhaust, roof light bar, steps,
     blade on hydraulic arms. Local frame like snowplow(): drives along -Y, up Z, origin on the ground.
@@ -562,7 +562,25 @@ def snowplow_detailed(coll):
         box(f"plow_slat{i}", (0, -2.26, 0.98 + i * 0.085), (0.66, 0.012, 0.012), steel, 0)
     box("plow_bumper", (0, -2.3, 0.8), (1.0, 0.1, 0.1), steel, 0.03)
     # cab: shell, roof, windscreen + side windows (driver window is its own pane and slides down)
-    box("plow_cab", (0, -0.45, 2.0), (1.05, 0.62, 0.62), yellow)
+    if not open_cab:
+        box("plow_cab", (0, -0.45, 2.0), (1.05, 0.62, 0.62), yellow)
+    else:   # (2026-12-04) hollow cab: panels frame real window openings, so the driver is visible inside
+        for nm, c, sz in (("plow_cab_floor", (0, -0.45, 1.41), (1.05, 0.62, 0.03)),
+                          ("plow_cab_roof", (0, -0.45, 2.59), (1.05, 0.62, 0.03)),
+                          ("plow_cab_back", (0, 0.14, 2.0), (1.05, 0.03, 0.62)),
+                          ("plow_cab_front", (0, -1.04, 1.60), (1.05, 0.03, 0.22)),
+                          ("plow_cab_fronttop", (0, -1.04, 2.58), (1.05, 0.03, 0.04))):
+            box(nm, c, sz, yellow, 0.02)
+        for x in (-1, 1):
+            box("plow_cab_pillar", (0.985 * x, -1.04, 2.18), (0.065, 0.03, 0.36), yellow, 0.01)
+            box("plow_cab_side", (1.02 * x, -0.45, 1.64), (0.03, 0.62, 0.26), yellow, 0.02)
+            box("plow_cab_sidetop", (1.02 * x, -0.45, 2.56), (0.03, 0.62, 0.06), yellow, 0.01)
+            box("plow_cab_postA", (1.02 * x, -1.0, 2.2), (0.03, 0.07, 0.3), yellow, 0.01)
+            box("plow_cab_postB", (1.02 * x, 0.1, 2.2), (0.03, 0.07, 0.3), yellow, 0.01)
+        box("plow_dash", (0, -0.9, 1.95), (0.95, 0.12, 0.08), dark, 0.02)
+        box("plow_seat", (0.42, -0.12, 1.62), (0.25, 0.22, 0.06), dark, 0.03)
+        box("plow_seatback", (0.42, 0.08, 1.95), (0.25, 0.04, 0.3), dark, 0.03)
+        box("plow_seat_L", (-0.42, -0.12, 1.62), (0.25, 0.22, 0.06), dark, 0.03)
     box("plow_roof", (0, -0.45, 2.66), (1.1, 0.68, 0.05), yellow, 0.03)
     box("plow_win", (0, -1.08, 2.18), (0.92, 0.015, 0.36), glass, 0.02)
     box("plow_winframe", (0, -1.075, 2.18), (0.96, 0.01, 0.4), dark, 0.01)

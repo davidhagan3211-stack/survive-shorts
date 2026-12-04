@@ -96,7 +96,7 @@ def plan_shot(shot, f0, f1, anchor, yaw_of, ground, events):
         elif typ == "pov":
             head = subj[i]
             ff = Vector((math.sin(yaws[i]), -math.cos(yaws[i]), 0))
-            pos = head + ff * 0.14 + Vector((0, 0, 0.02))
+            pos = head + ff * sp.get("ahead", 0.14) + Vector((0, 0, 0.02))     # (2026-12-04) "ahead": clear a big head
             tgt = anchor(look_at, f) if look_at != on else head + ff * 10
         elif typ == "fixed":
             pos = Vector(sp["pos"])

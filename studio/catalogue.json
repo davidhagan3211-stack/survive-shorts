@@ -1432,7 +1432,8 @@
   "whoosh",
   "t",
   "type",
-  "subject"
+  "subject",
+  "ahead"
  ],
  "moves": [
   "none",
