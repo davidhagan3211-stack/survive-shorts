@@ -7,6 +7,21 @@ what was decided, what was tried and failed, and what comes next. A fresh sessio
 ---------------------------------------------------------------------------------------------------------------
 ## 1. Where we are right now (2026-12-04)
 
+**LATEST (2026-12-04 afternoon), read first:**
+- The user retired the old narrator (CLAUDE.md "NARRATOR") and asked for an audition. Five premade ElevenLabs voices
+  were sent to Telegram (`studio/voice_audition/candidates.json`: 1 Liam, 2 Brian, 3 Roger, 4 Charlie, 5 Callum;
+  `studio-audition.yml`, artifact run 47304287882 + 47304579053). **Blocked on the user's pick. No full animation
+  render until then.** After the pick: record voice ID/settings/delivery in CLAUDE.md + memory and lock it.
+- Production 001 REWORK = `studio/stories/gravity_rework/` (board `gravity_rework.json`, 31.5 s, 22 beats, 0 FAIL,
+  checked in real low-res stills; storyboard sent to Telegram). Next: voice take with the new narrator
+  (plan.json voice_text still to write, fast and energetic), pace, recompile with real words, cloud preview, QC, Telegram.
+  The original v5 is archived: tag `production-001-v5-original`, `~/never-solved-archive/`.
+- Production 002 `tiny_max`: preview run 47303083558 rendered with the OLD voice. QC fixes applied afterwards (edge
+  shot, chase camera, exposure). It needs a new voice take, re-timing and a new preview once the narrator is picked.
+- Gravity v5 was reviewed by the user: approved look, but "too slow, predictable, visually empty". That led to the
+  permanent ENTERTAINMENT AND RETENTION STANDARDS in CLAUDE.md.
+
+
 Two productions are in flight. Neither has gone to the user yet: each preview is QC'd first (section 2a), then
 sent to Telegram for approval. **No full render and no new ElevenLabs voice take before the user approves.**
 
@@ -395,6 +410,16 @@ bowl on his head). The flags are harmless: POP@118 is the spoon leaving frame, P
 the STATIC flags at 574 and 859 are slow drifts with the subject moving. Minor issue: in scene 13 (f745-779) the brim of his cap
 fills the left third of the frame for about 1 s. It is readable, and it is fixable in the final render if the user asks.
 Clean: sent to Telegram for approval.
+
+**Gravity rework lessons (2026-12-04).**
+- Hiding an empty does not hide its children: `hide_render` must be keyed on every child mesh (floor crack).
+- A body that arrives by `drop_to` lands with a `land_on` event, not `crash`: anything keyed off the landing
+  (crack, boom, camera shake) must listen for both.
+- A startle `jolt` throws the head back about 30 cm: never place a hard object right behind him at that moment. Use
+  `cower` (flinch forward).
+- Floating set dressing drifts into later shots: give every body a drift direction away from the planned cameras
+  and re-run the validator after any float change.
+- Cornflakes at real size (1 cm) are invisible at phone resolution: `flake_scale` 2.2, `flakes_v` 1.8.
 
 **Tiny_max lessons (2026-12-04).**
 - A cast starting on a raised surface (45 m table) had its root at z 0: the first rise lerped the root from the floor
