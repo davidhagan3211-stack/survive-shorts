@@ -981,6 +981,24 @@ if KS is not None:
             for (f0_, a0_), (f1_, a1_) in zip(ks, ks[1:]):
                 if a1_ - a0_ > 30:
                     events.append(dict(f=f0_, type="creak", who=hn))
+    # (2026-12-04) board "slides": {object: [[t, metres], ...]}  drawers slide out along +x (kitchen kd0..2); eased
+    if CH and CH.get("slides"):
+        for sn, keys in board.get("slides", {}).items():
+            h = CH["slides"].get(sn)
+            if h is None:
+                continue
+            x0_ = h.location.x
+            ks = [(fr(t_), d_) for t_, d_ in keys]
+            for f in range(1, N + 1):
+                d_ = ks[0][1] if f <= ks[0][0] else ks[-1][1]
+                for (f0_, d0_), (f1_, d1_) in zip(ks, ks[1:]):
+                    if f0_ <= f <= f1_:
+                        d_ = d0_ + (d1_ - d0_) * _ease((f - f0_) / max(1, f1_ - f0_))
+                if not ANIMATIC:
+                    h.location.x = x0_ + d_; h.keyframe_insert("location", index=0, frame=f)
+            for (f0_, d0_), (f1_, d1_) in zip(ks, ks[1:]):
+                if abs(d1_ - d0_) > 0.08:
+                    events.append(dict(f=f0_, type="drawer", who=sn))
     if CH and ZG_OUT:
         brk = ZS.get("breakable", CH.get("breakable", []))
         rsh = random.Random(23)
@@ -1057,9 +1075,12 @@ if KS is not None:
                 P["pelvis_rot"] = (e_.x, e_.y, 0.0)
                 Rp = Ry @ Euler((e_.x, e_.y, 0.0), "XYZ").to_matrix()
                 t = f / 30
+                lg = ex.get("legs", {})            # (2026-12-04) "legs": {"rate": Hz, "amp": m, "lift": m} = running in mid-air
                 for s_, x in (("R", -1), ("L", 1)):
-                    ph = t * 2 * math.pi * 1.3 + (0 if x < 0 else math.pi)
-                    P[f"foot.{s_}"] = {"pos": c + Rp @ Vector((0.11 * x, -0.12 * math.sin(ph), -0.74)), "knee": Rp @ Vector((0, -1, 0.2)), "yaw": yaw}
+                    ph = t * 2 * math.pi * lg.get("rate", 1.3) + (0 if x < 0 else math.pi)
+                    lift_ = lg.get("lift", 0.0) * max(0.0, math.cos(ph))
+                    P[f"foot.{s_}"] = {"pos": c + Rp @ Vector((0.11 * x, -lg.get("amp", 0.12) * math.sin(ph), -0.74 + lift_)),
+                                       "knee": Rp @ Vector((0, -1, 0.2)), "yaw": yaw}
                 part = BODY_ACTS[act["act"]](f, act, ctx)
                 for k, v in part.items():
                     if k.startswith("hand.") and "world_target" not in v and "world_fn" not in v:

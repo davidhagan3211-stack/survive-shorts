@@ -368,7 +368,13 @@ for e in ev:
 # ---- additions 2026-12-04 (gravity_rework): smashing china, the fridge's huge landing, cupboard creaks
 for e in ev:
     s, ty = at(e["f"]), e["type"]
-    if ty == "smash":                                     # china breaking: a bright crack + a shower of shards
+    if ty == "clang":                                     # (2026-12-04) a frying pan hits a cupboard: metal ring + wood knock
+        clonk(s, 700, 0.9); tone(s, 1180, 1150, 0.5, 0.25); tone(s, 1730, 1700, 0.35, 0.18)
+    elif ty == "drawer":                                  # a drawer slides out: runner rumble + cutlery rattle
+        n = int(0.25 * SR); add(bandpass(noise(n), 150, 900) * env(n, 0.01, 0.12), s, 0.35)
+        for k in range(6):
+            click(s + int((0.05 + 0.035 * k) * SR), 0.3)
+    elif ty == "smash":                                     # china breaking: a bright crack + a shower of shards
         clonk(s, 1500, 0.5)
         n = int(0.5 * SR); add(bandpass(noise(n), 3000, 9000) * env(n, 0.001, 0.18) * 2.0, s, 0.5, 0.2)
         for k in range(5):

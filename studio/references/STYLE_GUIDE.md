@@ -48,6 +48,15 @@ voice. Max, the 3D look, the engine and the narrator (studio/narrator.json) stay
 - Big, readable reactions: double takes, recoils, freezes, deadpan looks to camera. [ref01][user]
 - Side characters: one clear reaction each (shock, confusion, indifference), timed to the gag. [ref01]
 
+## 5b. Animation density and chain reactions [user, 2026-12-04]
+- Each shot layers: Max's main action + face + secondary body motion + objects moving + objects hitting objects
+  + environment reacting + background activity + consequences + a visual joke (where it fits).
+- Max tries to solve the problem physically: grabs, reaches, dodges, slips, loses balance, steers himself.
+- Chain reactions: every action causes the next (Max grabs the table → it turns → his grip slips → he drifts
+  back → the pan comes → he ducks → the pan hits a cupboard → plates escape). No isolated animations.
+- Background gags must be readable: medium or close shots, never tiny figures.
+- Continuity: objects stay where earlier actions left them.
+
 ## 6. Cinematography
 - Follow the action with moving cameras (pans, tracks, cranes) within a location; cut when the place or the
   gag changes. Average shot 2-3.5 s. [ref01]
@@ -72,7 +81,9 @@ voice. Max, the 3D look, the engine and the narrator (studio/narrator.json) stay
 - The ending pays off the hook's question and lands a final laugh. [ref01][user]
 - Thumbnail rule unchanged: bold text, bright, phone-readable, main character visible. [user]
 
-## 10. Measurable targets (check every preview with analyse.py; source: ref01 vs gravity v5)
+## 10. Measurable diagnostics (check every preview with analyse.py; source: ref01 vs gravity v5)
+The user (2026-12-04): these numbers are diagnostics, not targets. Never raise motion with particles, camera
+moves or random objects; raise it with meaningful, coordinated action (section 5b).
 Run `analyse.py PREVIEW.mp4 --id ours_<name> --ours --words BOARD.json` and `--compare` it with a reference.
 | measure | target | ref01 | gravity v5 |
 |---|---|---|---|

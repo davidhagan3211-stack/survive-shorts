@@ -444,4 +444,22 @@ def _chaos(coll, M, props, sizes, street, X0, Y1):
     sizes.update({"bike2": (0.3, 0.85, 0.5), "bin3": (0.32, 0.39, 0.53)})
     out["dz"].update({"bike2": 0.5, "bin3": 0.53})
     props.update(street2); street.update(street2)
+    # (2026-12-04, additions) drawers under the worktop that slide out (board "slides"), cutlery inside that floats
+    # out when one opens: utensils are rigid bodies like the rest (fork0, knife0, spatula0, ladle0)
+    out["slides"] = {}
+    for i, y in enumerate((-0.85, 0.55)):
+        d = bpy.data.objects.new(f"kd{i}", None); coll.objects.link(d); d.location = (X0 + 0.63, y, 0.765)
+        box(f"kd{i}_front", (0.0, 0.0, 0.0), (0.012, 0.17, 0.065), M["cab"], coll, 0.004, parent=d)
+        box(f"kd{i}_handle", (0.022, 0.0, 0.02), (0.01, 0.07, 0.008), M["steel"], coll, 0, parent=d)
+        box(f"kd{i}_tray", (-0.15, 0.0, -0.01), (0.14, 0.15, 0.045), inner, coll, 0.003, parent=d)
+        out["slides"][f"kd{i}"] = d
+    wood = principled("k_spatula", hexc("#c98b4f"), 0.5)
+    for k, (nm, ln, hw, mat) in enumerate((("fork0", 0.1, 0.012, M["steel"]), ("knife0", 0.11, 0.01, M["steel"]),
+                                            ("spatula0", 0.14, 0.03, wood), ("ladle0", 0.13, 0.025, M["steel"]))):
+        u = bpy.data.objects.new(nm, None); coll.objects.link(u)
+        u.location = (X0 + 0.5, -0.85 - 0.09 + 0.06 * k, 0.775); u.rotation_euler = (0, 0, math.pi / 2)
+        box(nm + "_shaft", (0, 0, 0), (ln, 0.006, 0.004), mat, coll, 0.002, parent=u)
+        box(nm + "_head", (ln + 0.02, 0, 0), (0.025, hw, 0.004), mat, coll, 0.002, parent=u)
+        props[nm], sizes[nm] = u, (ln + 0.045, max(hw, 0.012), 0.01)
+
     return out

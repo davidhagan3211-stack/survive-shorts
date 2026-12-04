@@ -144,6 +144,18 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   never a reference's script, scenes, characters, music or voice; never clone a voice. Tools it relies on:
   `tighten_voice.py` (no dead air), `music.py` + `finish.py --music` (continuous original bed),
   board `"caption_style": "pop"` (word-by-word captions).
+- **ANIMATION DENSITY AND ENGAGEMENT (user, 2026-12-04, permanent, every production):** the goal is a video that is
+  difficult to stop watching, not a video with lots of movement. Every video needs: a compelling visual hook within
+  2 s; a clear objective for Max; continuous meaningful visual progression; several coordinated layers of action in
+  each shot (Max's main action, facial expression, secondary body movement, objects moving, objects hitting each
+  other, the environment reacting, background activity, physical consequences, visual comedy); physical cause and
+  effect (chain reactions: every action causes the next; no isolated animations); escalating tension or comedy;
+  unexpected developments; a satisfying payoff. Max physically participates: grabs, dodges, loses balance, reaches
+  for furniture, tries to control his movement, reacts to consequences; exaggerated expressions on comedy beats.
+  Background gags must be readable (medium/close shots, never tiny figures). Important words land on the actions
+  they describe. Objects stay where earlier actions left them. NEVER pad the motion metric with particles,
+  gratuitous camera moves or random object motion: analyse.py motion numbers are diagnostics, not targets.
+  Keep natural vocal dynamics (steady loudness alone is not excitement).
 - **ENTERTAINMENT AND RETENTION STANDARDS (user, 2026-12-04, permanent, every production):**
   1. The main event happens immediately (in the first ~2 s): no seconds of face before it.
   2. A clear problem; Max gets a concrete objective; obstacles; escalation; an uncertain outcome (real danger the

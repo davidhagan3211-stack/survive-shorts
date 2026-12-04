@@ -1308,6 +1308,22 @@ BODY_ACTS = {"aim": act_aim, "hug": act_hug, "brace": act_brace, "shake": act_sh
              "hold_up": act_hold_up, "grab": act_grab, "drop": act_drop, "throw": act_throw, "push_hands": act_push_hands,
              "catch_fall": act_catch_fall, "fists_up": act_fists_up, "clutch": act_clutch, "cower": act_cower,
              "scratch_head": act_scratch_head, "jolt": act_jolt}
+def act_pump(f, a, ctx):
+    """(2026-12-04) Running arms: elbows bent, fists pumping in opposition (a jogger who keeps running in mid-air).
+    p.rate Hz (default 2.4, matched to the extra's "legs" rate)."""
+    t = (f - a["f0"]) / FPS
+    ph = 2 * math.pi * a["p"].get("rate", 2.4) * t
+    s1 = math.sin(ph)
+    out = {}
+    for h, x, sg in (("hand.R", -0.24, 1), ("hand.L", 0.24, -1)):
+        out[h] = {"wrist": V((x, -0.10 - 0.16 * sg * s1, 1.02 + 0.07 * sg * s1)), "fwd": V((0, -1, 0.4)).normalized(),
+                  "fingers": V((0.0, -0.3, 1)).normalized(), "pole": V((2.5 * x, 0.6, -0.5))}
+    out["spine"] = (0.12, 0.0, 0.06 * s1)
+    out["head"] = (0.0, 0.03 * s1, 0.0)
+    return out
+
+
+BODY_ACTS["pump"] = act_pump
 BODY_ACTS.update({"click": act_click, "dig": act_dig, "pat": act_pat, "cover_head": act_cover_head, "ask": act_ask,
                   "look_hands": act_look_hands, "eat": act_eat, "swim": act_swim, "hold_under": act_hold_under,
                   "brush_shoulder": act_brush_shoulder})
