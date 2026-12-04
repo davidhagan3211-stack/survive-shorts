@@ -175,7 +175,9 @@ B("S12+2.2", "twist", "medium: the bowl, still stuck to the ceiling, lets go and
      "medium", "a hollow clonk, a splash", "bowl on his head"))
 B("S13+0.9", "twist", "close: a long silent pause; one last cornflake drops onto the bowl",
   "the end", {"type": "close", "az": 10, "height": 1.0, "dist": 1.35, "aim_dz": 0.18, "lens": 40, "move": "push", "amount": 0.12},
-  [[M, "face", "S13+1.0", None, {"face": "unimpressed"}], [M, "jolt", "S13e+1.65", "S13e+2.1", {}],
+  [[M, "look", "S13+0.95", None, {"at": [1.3, 0.62, 1.0]}],    # (2026-12-04) v3: the floor look from S10 still held, head swung
+   [M, "look", "S13e+0.55", None, {"at": [1.5, -0.45, 2.2]}], [M, "look", "S13e+1.35", None, {"at": [1.3, 0.62, 1.0]}],
+   [M, "face", "S13+1.0", None, {"face": "unimpressed"}], [M, "jolt", "S13e+1.65", "S13e+2.1", {}],
    [M, "face", "S13e+1.7", None, {"face": "disbelief"}]],
   st("(pause)", "a silent beat, then a single cornflake falls onto the upturned bowl", "(comic pause)",
      "a tiny twitch when the flake lands", "the flake bounces off the bowl", "the silent kitchen",
