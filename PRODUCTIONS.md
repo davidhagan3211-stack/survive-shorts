@@ -6,3 +6,4 @@
 | 2026-12-03 21:08 | blizzard_max | preview | True | WARN | 1.4 | 8 | 0 | 0 | 0.0 | 0.06 | 47202354104 |
 | 2026-12-03 21:29 | None | None | False | None | 23.9 | 43 | 3 | 60 | 0.0 | 0.34 | 47202363528 |
 | 2026-12-03 23:36 | PIPELINE TEST 2b (fault injection, 60 frames) | preview | True | WARN | 8.8 | 30 | 1 | 1 | 0.0 | 0.24 | 47226980687 |
+| 2026-12-04 01:27 | blizzard v6 preview (storytelling upgrade) | preview | True | FAIL | 41.0 | 468 | 0 | 0 | 0.0 | 3.74 | 47238159268 |
