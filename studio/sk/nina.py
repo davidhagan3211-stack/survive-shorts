@@ -82,6 +82,16 @@ OUTFITS = {
                     beanie=hexc("#2c4766"), scarf=hexc("#2b8a7e"), fur=hexc("#22716a")),
         "hat": "watchcap", "scarf": "gaiter", "jacket_style": "hoodie", "hands": "skin",
     },
+    # (2026-12-04) street extras for gravity_rework (secondary characters, Nina's identity; Max is never restyled)
+    "ped_jogger": {   # pink running hoodie, black leggings, white trainers, bare hands
+        "col": dict(jacket=hexc("#e8457a"), pants=hexc("#22252b"), boot=hexc("#f2f2f2"), mitt=hexc("#f5c2a0"),
+                    beanie=hexc("#22252b"), scarf=hexc("#e8457a"), fur=hexc("#c73766")),
+        "hat": "watchcap", "scarf": "gaiter", "jacket_style": "hoodie", "hands": "skin",
+    },
+    "ped_commuter": {  # mustard puffer, navy trousers, brown shoes, green bobble hat + scarf
+        "col": dict(jacket=hexc("#e3b23c"), pants=hexc("#1f2f52"), boot=hexc("#5a3520"), mitt=hexc("#1f2f52"),
+                    beanie=hexc("#3c8d5a"), scarf=hexc("#3c8d5a"), fur=hexc("#f1e6d2")),
+    },
 }
 
 # IDENTITY: who the character is. LOCKED once approved (git tag character-max-v1): never redesign these values.

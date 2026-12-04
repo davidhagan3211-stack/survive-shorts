@@ -1,0 +1,3303 @@
+{
+ "name": "gravity_rework",
+ "title": "WHAT IF GRAVITY DISAPPEARED? (Max)",
+ "acting": {
+  "wants": "breakfast, then to enjoy it, then to get out from under the fridge",
+  "problem": "gravity goes; a 200 kg fridge drifts over him and gravity is coming back",
+  "physical": "eats, grabs, floats, ducks a pan, poses, flips, pushes the fridge, swims clear, lands, pats himself, brushes his shoulder",
+  "changes": "the whole kitchen and street float, then crash; china smashes; the floor cracks",
+  "emotion": "sleepy -> wonder -> panic -> joy -> dread -> panic -> desperation -> shock -> smug -> unimpressed",
+  "surprise": "the fridge hangs a beat, then misses him by an inch; then his breakfast lands on his head",
+  "ending": "bowl on his head, milk dripping, a deadpan look into the lens"
+ },
+ "set": "kitchen",
+ "kitchen": {
+  "chaos": true
+ },
+ "storm": 0,
+ "env": {
+  "exposure": [
+   [
+    0,
+    -0.4
+   ]
+  ]
+ },
+ "story_standard": true,
+ "cast": {
+  "nina": {
+   "at": [
+    0.3,
+    -0.48
+   ],
+   "face": 180,
+   "torch": false,
+   "style": "max",
+   "outfit": "max_home"
+  }
+ },
+ "hinges": {
+  "wcd0": [
+   [
+    5.026,
+    0
+   ],
+   [
+    5.326,
+    0
+   ],
+   [
+    5.676,
+    115
+   ]
+  ],
+  "wcd1": [
+   [
+    5.026,
+    0
+   ],
+   [
+    5.396,
+    0
+   ],
+   [
+    5.746,
+    115
+   ]
+  ],
+  "wcd2": [
+   [
+    5.026,
+    0
+   ],
+   [
+    5.466,
+    0
+   ],
+   [
+    5.816,
+    115
+   ]
+  ],
+  "wcd3": [
+   [
+    5.026,
+    0
+   ],
+   [
+    5.536,
+    0
+   ],
+   [
+    5.886,
+    115
+   ]
+  ],
+  "wcd4": [
+   [
+    5.026,
+    0
+   ],
+   [
+    5.606,
+    0
+   ],
+   [
+    5.956,
+    115
+   ]
+  ],
+  "wcd5": [
+   [
+    5.026,
+    0
+   ],
+   [
+    5.676,
+    0
+   ],
+   [
+    6.026,
+    115
+   ]
+  ],
+  "fridge_door": [
+   [
+    13.271,
+    0
+   ],
+   [
+    14.492,
+    100
+   ],
+   [
+    24.175,
+    100
+   ],
+   [
+    24.475,
+    0
+   ]
+  ]
+ },
+ "crack": "fridge",
+ "zerog": {
+  "gravity": [
+   [
+    0,
+    1.0
+   ],
+   [
+    0.82,
+    1.0
+   ],
+   [
+    0.83,
+    0.0
+   ],
+   [
+    22.877,
+    0.0
+   ],
+   [
+    22.887,
+    1.0
+   ]
+  ],
+  "gravity_regions": {
+   "street": [
+    [
+     0,
+     1.0
+    ],
+    [
+     0.82,
+     1.0
+    ],
+    [
+     0.83,
+     0.0
+    ],
+    [
+     23.877,
+     0.0
+    ],
+    [
+     23.887,
+     1.0
+    ]
+   ]
+  },
+  "flakes": 36,
+  "milk": true,
+  "pushers": [
+   "nina.head",
+   "nina.chest",
+   "nina.pelvis",
+   "nina.handR",
+   "nina.handL"
+  ],
+  "bodies": {
+   "table": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.06
+     ],
+     "w": [
+      0.03,
+      0.05,
+      0.02
+     ]
+    },
+    "rest": "up",
+    "mass": 12
+   },
+   "chair_max": {
+    "float": {
+     "v": [
+      0.1,
+      -0.15,
+      0.14
+     ],
+     "w": [
+      0.5,
+      0.2,
+      0.3
+     ],
+     "at": 6.335
+    },
+    "rest": "side"
+   },
+   "chair_far": {
+    "float": {
+     "v": [
+      -0.03,
+      0.05,
+      0.14
+     ],
+     "w": [
+      -0.3,
+      0.4,
+      0.2
+     ]
+    },
+    "rest": "side"
+   },
+   "cushion": {
+    "float": {
+     "v": [
+      0.06,
+      -0.04,
+      0.16
+     ],
+     "w": [
+      0.5,
+      0.8,
+      0.3
+     ]
+    }
+   },
+   "box": {
+    "float": {
+     "v": [
+      0.04,
+      0.02,
+      0.18
+     ],
+     "w": [
+      0.6,
+      0.9,
+      0.5
+     ]
+    },
+    "rest": "side"
+   },
+   "carton": {
+    "float": {
+     "v": [
+      -0.05,
+      0.03,
+      0.16
+     ],
+     "w": [
+      0.8,
+      0.3,
+      0.6
+     ]
+    },
+    "rest": "side"
+   },
+   "mug": {
+    "float": {
+     "v": [
+      -0.03,
+      0.04,
+      0.14
+     ],
+     "w": [
+      1.0,
+      0.5,
+      0.8
+     ]
+    },
+    "rest": "side"
+   },
+   "spoon": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "w": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "bowl": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "w": [
+      0.1,
+      0.2,
+      0.1
+     ]
+    }
+   },
+   "plate0": {
+    "float": {
+     "v": [
+      0.35,
+      -0.15,
+      0.05
+     ],
+     "w": [
+      0.4,
+      0.3,
+      4.0
+     ],
+     "at": 5.476
+    },
+    "rest": "free"
+   },
+   "plate1": {
+    "float": {
+     "v": [
+      0.39999999999999997,
+      -0.09,
+      0.05
+     ],
+     "w": [
+      0.4,
+      0.3,
+      5.0
+     ],
+     "at": 5.546
+    },
+    "rest": "free"
+   },
+   "plate2": {
+    "float": {
+     "v": [
+      0.44999999999999996,
+      -0.03,
+      0.05
+     ],
+     "w": [
+      0.4,
+      0.3,
+      6.0
+     ],
+     "at": 5.616
+    },
+    "rest": "free"
+   },
+   "plate3": {
+    "float": {
+     "v": [
+      0.35,
+      0.03,
+      0.08
+     ],
+     "w": [
+      0.4,
+      0.3,
+      7.0
+     ],
+     "at": 5.686
+    },
+    "rest": "free"
+   },
+   "plate4": {
+    "float": {
+     "v": [
+      0.39999999999999997,
+      0.09,
+      0.08
+     ],
+     "w": [
+      0.4,
+      0.3,
+      8.0
+     ],
+     "at": 5.756
+    },
+    "rest": "free"
+   },
+   "plate5": {
+    "float": {
+     "v": [
+      0.44999999999999996,
+      0.15,
+      0.08
+     ],
+     "w": [
+      0.4,
+      0.3,
+      9.0
+     ],
+     "at": 5.826
+    },
+    "rest": "free"
+   },
+   "cup0": {
+    "float": {
+     "v": [
+      0.3,
+      -0.05,
+      0.08
+     ],
+     "w": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "at": 5.726
+    },
+    "rest": "side"
+   },
+   "cup1": {
+    "float": {
+     "v": [
+      0.3,
+      0.0,
+      0.08
+     ],
+     "w": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "at": 5.826
+    },
+    "rest": "side"
+   },
+   "cup2": {
+    "float": {
+     "v": [
+      0.3,
+      0.05,
+      0.08
+     ],
+     "w": [
+      1.5,
+      0.8,
+      1.2
+     ],
+     "at": 5.926
+    },
+    "rest": "side"
+   },
+   "toaster": {
+    "float": {
+     "v": [
+      0.12,
+      0.03,
+      0.2
+     ],
+     "w": [
+      0.5,
+      0.7,
+      0.3
+     ],
+     "at": 6.85
+    },
+    "rest": "side",
+    "mass": 2
+   },
+   "kettle": {
+    "float": {
+     "v": [
+      0.15,
+      0.06,
+      0.24
+     ],
+     "w": [
+      0.6,
+      -0.4,
+      0.5
+     ],
+     "at": 6.95
+    },
+    "rest": "side",
+    "mass": 1.5
+   },
+   "pan": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.1
+     ],
+     "w": [
+      0,
+      0,
+      0.5
+     ],
+     "at": 7.05
+    },
+    "rest": "up",
+    "mass": 1.2
+   },
+   "fridge": {
+    "float": {
+     "v": [
+      0.03,
+      -0.02,
+      0.06
+     ],
+     "w": [
+      0.0,
+      0.04,
+      0.02
+     ]
+    },
+    "rest": "free",
+    "mass": 200
+   },
+   "car": {
+    "float": {
+     "v": [
+      0.03,
+      0.0,
+      0.3
+     ],
+     "w": [
+      0.005,
+      0.012,
+      0.004
+     ]
+    },
+    "mass": 900,
+    "bounce": 0.18
+   },
+   "bin1": {
+    "float": {
+     "v": [
+      0.02,
+      0.02,
+      0.36
+     ],
+     "w": [
+      0.6,
+      0.3,
+      0.4
+     ]
+    },
+    "rest": "side",
+    "mass": 8
+   },
+   "bin2": {
+    "float": {
+     "v": [
+      -0.03,
+      0.01,
+      0.3
+     ],
+     "w": [
+      -0.4,
+      0.5,
+      0.2
+     ]
+    },
+    "mass": 8
+   },
+   "bin3": {
+    "float": {
+     "v": [
+      0.04,
+      0.03,
+      0.33
+     ],
+     "w": [
+      0.3,
+      -0.6,
+      0.4
+     ]
+    },
+    "rest": "side",
+    "mass": 8
+   },
+   "bike": {
+    "float": {
+     "v": [
+      0.04,
+      0.0,
+      0.38
+     ],
+     "w": [
+      0.4,
+      0.8,
+      0.3
+     ]
+    },
+    "rest": "side",
+    "mass": 12
+   },
+   "bike2": {
+    "float": {
+     "v": [
+      -0.05,
+      0.02,
+      0.34
+     ],
+     "w": [
+      -0.5,
+      0.6,
+      0.2
+     ]
+    },
+    "rest": "side",
+    "mass": 12
+   },
+   "cone0": {
+    "float": {
+     "v": [
+      0.05,
+      0.0,
+      0.4
+     ],
+     "w": [
+      1.2,
+      0.4,
+      0.8
+     ]
+    },
+    "rest": "side",
+    "mass": 2
+   },
+   "cone1": {
+    "float": {
+     "v": [
+      -0.04,
+      0.03,
+      0.36
+     ],
+     "w": [
+      -0.8,
+      1.0,
+      0.5
+     ]
+    },
+    "rest": "side",
+    "mass": 2
+   },
+   "ball": {
+    "float": {
+     "v": [
+      0.06,
+      0.02,
+      0.45
+     ],
+     "w": [
+      2,
+      1,
+      0
+     ]
+    },
+    "mass": 0.5,
+    "bounce": 0.5
+   },
+   "dog": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.2
+     ],
+     "w": [
+      0,
+      0,
+      0
+     ]
+    },
+    "rest": "up",
+    "mass": 20
+   },
+   "neighbour": {
+    "float": {
+     "v": [
+      0.14,
+      0.02,
+      0.2
+     ],
+     "w": [
+      0.12,
+      0.35,
+      0.08
+     ]
+    },
+    "rest": "free",
+    "mass": 70
+   },
+   "jogger": {
+    "float": {
+     "v": [
+      -0.1,
+      0.0,
+      0.24
+     ],
+     "w": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    "rest": "free",
+    "mass": 60
+   },
+   "commuter": {
+    "float": {
+     "v": [
+      0.02,
+      -0.03,
+      0.18
+     ],
+     "w": [
+      0.2,
+      0.05,
+      -0.15
+     ]
+    },
+    "rest": "free",
+    "mass": 80
+   }
+  },
+  "attach": [
+   {
+    "id": "spoon",
+    "t0": 0.0,
+    "t1": 4.065,
+    "to": "nina.handR",
+    "off": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   {
+    "id": "bowl",
+    "t0": 10.053,
+    "t1": 29.311,
+    "to": [
+     1.5,
+     -1.17,
+     2.47
+    ]
+   },
+   {
+    "id": "milkblob",
+    "t0": 10.553,
+    "t1": 28.761,
+    "to": [
+     1.58,
+     -1.11,
+     2.42
+    ]
+   },
+   {
+    "id": "flake1",
+    "t0": 11.053,
+    "t1": 29.461,
+    "to": [
+     1.38,
+     -1.27,
+     2.52
+    ]
+   },
+   {
+    "id": "flake2",
+    "t0": 11.053,
+    "t1": 29.531,
+    "to": [
+     1.5,
+     -1.27,
+     2.52
+    ]
+   },
+   {
+    "id": "flake3",
+    "t0": 11.053,
+    "t1": 29.601,
+    "to": [
+     1.62,
+     -1.27,
+     2.52
+    ]
+   },
+   {
+    "id": "flake4",
+    "t0": 11.053,
+    "t1": 29.671,
+    "to": [
+     1.38,
+     -1.17,
+     2.52
+    ]
+   },
+   {
+    "id": "flake5",
+    "t0": 11.053,
+    "t1": 29.741,
+    "to": [
+     1.5,
+     -1.17,
+     2.52
+    ]
+   },
+   {
+    "id": "flake6",
+    "t0": 11.053,
+    "t1": 29.811,
+    "to": [
+     1.62,
+     -1.17,
+     2.52
+    ]
+   },
+   {
+    "id": "flake7",
+    "t0": 11.053,
+    "t1": 29.881,
+    "to": [
+     1.38,
+     -1.0699999999999998,
+     2.52
+    ]
+   },
+   {
+    "id": "flake8",
+    "t0": 11.053,
+    "t1": 29.951,
+    "to": [
+     1.5,
+     -1.0699999999999998,
+     2.52
+    ]
+   },
+   {
+    "id": "fridge",
+    "t0": 14.692,
+    "t1": 18.232,
+    "to": [
+     1.5,
+     -0.2,
+     1.95
+    ]
+   }
+  ],
+  "glide_to": [
+   {
+    "id": "bowl",
+    "t0": 4.015,
+    "t1": 5.826,
+    "to": [
+     0.35,
+     -0.05,
+     1.95
+    ]
+   },
+   {
+    "id": "bowl",
+    "t0": 5.826,
+    "t1": 10.053,
+    "to": [
+     1.5,
+     -1.17,
+     2.47
+    ],
+    "q": [
+     180,
+     0,
+     0
+    ]
+   },
+   {
+    "id": "milkblob",
+    "t0": 4.415,
+    "t1": 10.553,
+    "to": [
+     1.58,
+     -1.11,
+     2.42
+    ]
+   },
+   {
+    "id": "flake1",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.38,
+     -1.27,
+     2.52
+    ]
+   },
+   {
+    "id": "flake2",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.5,
+     -1.27,
+     2.52
+    ]
+   },
+   {
+    "id": "flake3",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.62,
+     -1.27,
+     2.52
+    ]
+   },
+   {
+    "id": "flake4",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.38,
+     -1.17,
+     2.52
+    ]
+   },
+   {
+    "id": "flake5",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.5,
+     -1.17,
+     2.52
+    ]
+   },
+   {
+    "id": "flake6",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.62,
+     -1.17,
+     2.52
+    ]
+   },
+   {
+    "id": "flake7",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.38,
+     -1.0699999999999998,
+     2.52
+    ]
+   },
+   {
+    "id": "flake8",
+    "t0": 4.415,
+    "t1": 11.053,
+    "to": [
+     1.5,
+     -1.0699999999999998,
+     2.52
+    ]
+   },
+   {
+    "id": "fridge",
+    "t0": 10.653,
+    "t1": 14.692,
+    "to": [
+     1.5,
+     -0.2,
+     1.95
+    ],
+    "q": [
+     0,
+     90,
+     0
+    ]
+   },
+   {
+    "id": "fridge",
+    "t0": 18.232,
+    "t1": 24.525,
+    "to": [
+     1.5,
+     -0.45,
+     1.55
+    ],
+    "q": [
+     0,
+     90,
+     0
+    ]
+   },
+   {
+    "id": "dog",
+    "t0": 3.815,
+    "t1": 10.853,
+    "to": [
+     -2.6,
+     3.05,
+     1.45
+    ],
+    "q": [
+     0,
+     0,
+     90
+    ]
+   },
+   {
+    "id": "dog",
+    "t0": 10.853,
+    "t1": 13.871,
+    "to": [
+     2.7,
+     3.05,
+     1.65
+    ],
+    "q": [
+     0,
+     0,
+     90
+    ]
+   }
+  ],
+  "impulses": [
+   {
+    "t": 4.065,
+    "id": "spoon",
+    "dv": [
+     0.05,
+     0.1,
+     0.35
+    ],
+    "dw": [
+     3.0,
+     1.0,
+     2.0
+    ]
+   },
+   {
+    "t": 6.735,
+    "id": "chair_far",
+    "dv": [
+     0.0,
+     -0.55,
+     0.12
+    ],
+    "dw": [
+     1.0,
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "t": 7.45,
+    "id": "pan",
+    "dv": [
+     2.7,
+     -0.6,
+     0.95
+    ],
+    "dw": [
+     0,
+     0,
+     9.0
+    ]
+   }
+  ],
+  "drop_to": [
+   {
+    "id": "fridge",
+    "t0": 24.525,
+    "t1": 25.025,
+    "to": [
+     1.5,
+     -0.5,
+     0.36
+    ],
+    "q": [
+     0,
+     90,
+     0
+    ]
+   },
+   {
+    "id": "milkblob",
+    "t0": 28.761,
+    "t1": 29.111,
+    "to": "nina.head",
+    "off": [
+     0,
+     -0.02,
+     0.26
+    ]
+   },
+   {
+    "id": "bowl",
+    "t0": 29.311,
+    "t1": 29.561,
+    "to": "nina.head",
+    "off": [
+     0,
+     0,
+     0.3
+    ],
+    "flip": true
+   },
+   {
+    "id": "flake1",
+    "t0": 29.461,
+    "t1": 29.761,
+    "to": "nina.head",
+    "off": [
+     -0.07,
+     -0.06,
+     0.39
+    ]
+   },
+   {
+    "id": "flake2",
+    "t0": 29.531,
+    "t1": 29.831,
+    "to": "nina.head",
+    "off": [
+     0.0,
+     -0.06,
+     0.39
+    ]
+   },
+   {
+    "id": "flake3",
+    "t0": 29.601,
+    "t1": 29.901,
+    "to": "nina.head",
+    "off": [
+     0.07,
+     -0.06,
+     0.39
+    ]
+   },
+   {
+    "id": "flake4",
+    "t0": 29.671,
+    "t1": 29.971,
+    "to": "nina.head",
+    "off": [
+     -0.07,
+     0.0,
+     0.39
+    ]
+   },
+   {
+    "id": "flake5",
+    "t0": 29.741,
+    "t1": 30.041,
+    "to": "nina.head",
+    "off": [
+     0.0,
+     0.0,
+     0.39
+    ]
+   },
+   {
+    "id": "flake6",
+    "t0": 29.811,
+    "t1": 30.111,
+    "to": "nina.head",
+    "off": [
+     0.07,
+     0.0,
+     0.39
+    ]
+   },
+   {
+    "id": "flake7",
+    "t0": 29.881,
+    "t1": 30.181,
+    "to": "nina.head",
+    "off": [
+     -0.07,
+     0.06,
+     0.39
+    ]
+   },
+   {
+    "id": "flake8",
+    "t0": 29.951,
+    "t1": 30.251,
+    "to": "nina.head",
+    "off": [
+     0.0,
+     0.06,
+     0.39
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "id": "neighbour",
+   "body": "neighbour",
+   "at": [
+    -1.4,
+    6.2,
+    1.0
+   ],
+   "style": "nina",
+   "act": "flail",
+   "face": "panic"
+  },
+  {
+   "id": "jogger",
+   "body": "jogger",
+   "at": [
+    2.0,
+    5.4,
+    1.0
+   ],
+   "style": "nina",
+   "outfit": "ped_jogger",
+   "act": "swim",
+   "face": "determined"
+  },
+  {
+   "id": "commuter",
+   "body": "commuter",
+   "at": [
+    -0.3,
+    7.6,
+    1.0
+   ],
+   "style": "nina",
+   "outfit": "ped_commuter",
+   "act": "look_hands",
+   "face": "wonder"
+  }
+ ],
+ "duration": 31.53,
+ "beats": [
+  {
+   "role": "hook",
+   "shows": "medium across the table: Max, half asleep, lifts a spoonful; the cornflakes and milk rise out of the bowl",
+   "reveals": "gravity is going",
+   "shot": {
+    "type": "medium",
+    "az": 30,
+    "height": 1.05,
+    "dist": 1.6,
+    "move": "push",
+    "amount": 0.12,
+    "t": [
+     0.0,
+     1.93
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "sit_chair",
+     0.0,
+     6.535,
+     {
+      "seat": 0.47
+     }
+    ],
+    [
+     "nina",
+     "eat",
+     0.0,
+     1.83,
+     {
+      "times": 1,
+      "stop": 0.75
+     }
+    ],
+    [
+     "nina",
+     "face",
+     0.0,
+     null,
+     {
+      "face": "exhausted"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     1.13,
+     null,
+     {
+      "at": [
+       0.3,
+       -0.05,
+       1.05
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     1.23,
+     null,
+     {
+      "face": "confused"
+     }
+    ],
+    [
+     "nina",
+     "float",
+     6.535,
+     22.887,
+     {
+      "path": [
+       [
+        7.435,
+        0.45,
+        -0.62,
+        0.85
+       ],
+       [
+        8.45,
+        0.85,
+        -0.6,
+        1.0
+       ],
+       [
+        11.653,
+        1.3,
+        -0.3,
+        0.98
+       ],
+       [
+        14.692,
+        1.5,
+        -0.2,
+        0.82
+       ],
+       [
+        21.515,
+        1.52,
+        -0.22,
+        0.78
+       ],
+       [
+        22.887,
+        1.5,
+        -1.17,
+        0.74
+       ]
+      ],
+      "spin": [
+       [
+        8.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        8.3,
+        -0.35,
+        0.0,
+        0.0
+       ],
+       [
+        8.65,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        10.203,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        11.303,
+        6.283,
+        0.0,
+        0.0
+       ],
+       [
+        11.323,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        21.765,
+        1.25,
+        0.0,
+        3.1416
+       ],
+       [
+        22.387,
+        1.2,
+        0.0,
+        3.1416
+       ],
+       [
+        22.837,
+        0.3,
+        0.0,
+        3.1416
+       ]
+      ],
+      "kick": 0.25,
+      "tuck": 0.3
+     }
+    ],
+    [
+     "nina",
+     "land",
+     22.887,
+     31.925,
+     {
+      "seat": 0.12,
+      "at": [
+       1.5,
+       -1.2
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "At 8:14 on a Tuesday,",
+    "visible": "Max eats; flakes and a milk blob lift out of his bowl",
+    "motivation": "breakfast",
+    "action": "spoon halfway, he stops and stares",
+    "object": "flakes and milk float up",
+    "environment": "morning kitchen",
+    "emotion": "sleepy -> puzzled",
+    "camera": "medium, push in",
+    "sound": "crunch, then a rising shimmer",
+    "continuity": "Max seated, spoon in hand"
+   },
+   "t": [
+    0.0,
+    1.93
+   ]
+  },
+  {
+   "role": "discovery",
+   "shows": "close: cornflakes and milk droplets drift up past his face; his eyes follow them up",
+   "reveals": "it's real",
+   "shot": {
+    "type": "close",
+    "az": 25,
+    "height": 1.2,
+    "move": "push",
+    "amount": 0.1,
+    "t": [
+     1.93,
+     3.665
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     2.03,
+     null,
+     {
+      "at": [
+       0.25,
+       -0.2,
+       1.6
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     2.23,
+     null,
+     {
+      "face": "wonder"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     2.83,
+     3.33,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "gravity switched off.",
+    "visible": "flakes tumble upward past his eyes, a wobbling milk blob",
+    "motivation": "(the event)",
+    "action": "eyes and head follow the flakes up",
+    "object": "flakes spin, milk wobbles",
+    "environment": "everything on the table stirs",
+    "emotion": "wonder",
+    "camera": "close, slow push",
+    "sound": "a soft whoosh, tinkling flakes",
+    "continuity": "spoon still in hand"
+   },
+   "t": [
+    1.93,
+    3.665
+   ]
+  },
+  {
+   "role": "reaction",
+   "shows": "low over the table: the bowl lifts away; the spoon spins out of his fingers; he grabs and misses",
+   "reveals": "his breakfast is leaving",
+   "shot": {
+    "type": "low",
+    "az": 35,
+    "height": 0.9,
+    "dist": 1.5,
+    "t": [
+     3.665,
+     5.026
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "reach",
+     3.815,
+     5.115,
+     {
+      "hand": "R",
+      "at": [
+       0.33,
+       -0.15,
+       1.05
+      ],
+      "arrive": 0.7,
+      "blend": 12
+     }
+    ],
+    [
+     "nina",
+     "face",
+     3.965,
+     null,
+     {
+      "face": "surprised"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     3.915,
+     null,
+     {
+      "at": [
+       0.35,
+       -0.05,
+       1.3
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Max's breakfast left first.",
+    "visible": "bowl, spoon and flakes float off; his grab closes on air",
+    "motivation": "get it back",
+    "action": "a lunge with the right hand",
+    "object": "the spoon spins away",
+    "environment": "breakfast hangs in the air",
+    "emotion": "surprise",
+    "camera": "low angle across the table",
+    "sound": "a swish, a clink",
+    "continuity": "bowl rising to the ceiling"
+   },
+   "t": [
+    3.665,
+    5.026
+   ]
+  },
+  {
+   "role": "problem",
+   "shows": "insert at the counter: the wall cupboards burst open; plates and cups sail out, spinning",
+   "reveals": "it's not just breakfast",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -0.6,
+     -2.1,
+     1.55
+    ],
+    "look": [
+     -2.2,
+     -0.9,
+     1.75
+    ],
+    "subject": [
+     -2.0,
+     -1.0,
+     1.8
+    ],
+    "lens": 24,
+    "t": [
+     5.026,
+     6.335
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     5.226,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     5.326,
+     5.726,
+     {}
+    ],
+    [
+     "nina",
+     "look",
+     5.276,
+     null,
+     {
+      "at": [
+       -2.2,
+       -0.9,
+       1.75
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Then the plates.",
+    "visible": "six cupboard doors swing open, plates and cups float out spinning",
+    "motivation": "(escalation)",
+    "action": "doors bang open",
+    "object": "plates spin out like frisbees",
+    "environment": "the counter run",
+    "emotion": "shock",
+    "camera": "fixed, counter",
+    "sound": "creaks, china clinking",
+    "continuity": "plates airborne"
+   },
+   "t": [
+    5.026,
+    6.335
+   ]
+  },
+  {
+   "role": "problem",
+   "shows": "full: his chair drifts out from under him; the far chair tumbles into the table; Max lifts off",
+   "reveals": "he is weightless too",
+   "shot": {
+    "type": "full",
+    "az": 60,
+    "height": 1.2,
+    "dist": 2.6,
+    "move": "crane_up",
+    "amount": 0.3,
+    "t": [
+     6.335,
+     7.15
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     6.435,
+     null,
+     {
+      "face": "panic"
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     6.535,
+     7.15,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "The chairs.",
+    "visible": "both chairs float; the far one bangs into the table; Max rises out of his seat",
+    "motivation": "stay down",
+    "action": "arms windmill",
+    "object": "chairs tumble and collide",
+    "environment": "furniture in the air",
+    "emotion": "panic",
+    "camera": "full, craning up",
+    "sound": "chair legs knock",
+    "continuity": "Max floating from here"
+   },
+   "t": [
+    6.335,
+    7.15
+   ]
+  },
+  {
+   "role": "problem",
+   "shows": "high wide from the corner: toaster, kettle, table, everything afloat; a frying pan spins at Max and he ducks",
+   "reveals": "the whole kitchen",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     2.35,
+     -2.2,
+     2.35
+    ],
+    "look": [
+     -0.6,
+     0.2,
+     1.1
+    ],
+    "subject": "nina.head",
+    "lens": 18,
+    "t": [
+     7.15,
+     8.552
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "recoil",
+     8.0,
+     8.55,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     8.05,
+     null,
+     {
+      "face": "scared"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     7.75,
+     null,
+     {
+      "at": [
+       -1.2,
+       -0.5,
+       1.4
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "The entire kitchen.",
+    "visible": "everything floats; a frying pan spins past his head as he ducks",
+    "motivation": "survive the flying pan",
+    "action": "a sharp duck",
+    "object": "pan whistles past, toaster tumbles",
+    "environment": "the kitchen is a zero-g mess",
+    "emotion": "fear",
+    "camera": "high wide from the corner",
+    "sound": "a whoosh past his ear",
+    "continuity": "pan flies on to the wall"
+   },
+   "t": [
+    7.15,
+    8.552
+   ]
+  },
+  {
+   "role": "discovery",
+   "shows": "exterior from across the road: a car rising, bins spilling, bikes, cones; the jogger swims, a neighbour flails, a commuter checks his hands",
+   "reveals": "the whole street",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     0.6,
+     13.6,
+     1.7
+    ],
+    "look": [
+     0.0,
+     5.6,
+     2.0
+    ],
+    "subject": [
+     -1.0,
+     6.5,
+     2.6
+    ],
+    "lens": 20,
+    "move": "zoom",
+    "amount": 0.08,
+    "t": [
+     8.552,
+     9.903
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look_hands",
+     8.652,
+     9.953,
+     {
+      "blend": 10
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Outside? Total chaos.",
+    "visible": "the street floats: car, bins, bikes, cones, ball and three different reactions",
+    "motivation": "(scale)",
+    "action": "pedestrians tumble, swim, stare",
+    "object": "a bin spills, a car drifts up",
+    "environment": "the whole street",
+    "emotion": "comedy",
+    "camera": "exterior, slow zoom",
+    "sound": "a car alarm, shouts",
+    "continuity": "street afloat"
+   },
+   "t": [
+    8.552,
+    9.903
+   ]
+  },
+  {
+   "role": "turn",
+   "shows": "medium: Max laughs, throws a superhero pose and does a somersault among the floating flakes",
+   "reveals": "he loves it",
+   "shot": {
+    "type": "full",
+    "az": 40,
+    "height": 1.3,
+    "dist": 2.5,
+    "move": "push",
+    "amount": 0.12,
+    "t": [
+     9.903,
+     11.503
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "fists_up",
+     9.953,
+     11.353,
+     {
+      "blend": 10
+     }
+    ],
+    [
+     "nina",
+     "face",
+     9.953,
+     null,
+     {
+      "face": "joy"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Max decided this was the best day of his life.",
+    "visible": "Max poses and somersaults, grinning",
+    "motivation": "he thinks it's brilliant",
+    "action": "superhero pose, a full flip",
+    "object": "flakes swirl round him",
+    "environment": "kitchen still floating",
+    "emotion": "joy",
+    "camera": "medium, push in",
+    "sound": "a whoop",
+    "continuity": "Max upright again after the flip"
+   },
+   "t": [
+    9.903,
+    11.503
+   ]
+  },
+  {
+   "role": "reaction",
+   "shows": "over his shoulder to the window: a dog drifts past outside, paddling; Max does a double take",
+   "reveals": "the dog",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     0.4,
+     -1.9,
+     1.3
+    ],
+    "look": [
+     -0.1,
+     2.8,
+     1.55
+    ],
+    "subject": [
+     0.0,
+     2.45,
+     1.5
+    ],
+    "lens": 26,
+    "t": [
+     11.503,
+     12.621
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     11.553,
+     null,
+     {
+      "at": [
+       0.0,
+       3.0,
+       1.55
+      ]
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     11.953,
+     12.353,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     12.003,
+     null,
+     {
+      "face": "surprised"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "(best day)",
+    "visible": "a golden dog floats past the window paddling all four legs",
+    "motivation": "(comic aside)",
+    "action": "a double take",
+    "object": "the dog's legs paddle, tail wags",
+    "environment": "the street through the window",
+    "emotion": "amazement",
+    "camera": "over the shoulder, fixed",
+    "sound": "a muffled woof",
+    "continuity": "dog continues off to the right"
+   },
+   "t": [
+    11.503,
+    12.621
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "close: his grin dies as he turns; the fridge has left its corner",
+   "reveals": "danger",
+   "shot": {
+    "type": "close",
+    "az": 30,
+    "height": 1.0,
+    "move": "push",
+    "amount": 0.1,
+    "t": [
+     12.621,
+     13.771
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     12.871,
+     null,
+     {
+      "at": [
+       -1.2,
+       1.0,
+       1.5
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     12.971,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Then he saw the fridge.",
+    "visible": "Max's smile drops, his eyes lock on something big",
+    "motivation": "fear",
+    "action": "head snaps round",
+    "object": "-",
+    "environment": "the kitchen",
+    "emotion": "fear",
+    "camera": "close",
+    "sound": "a low drone",
+    "continuity": "fridge free of its corner"
+   },
+   "t": [
+    12.621,
+    13.771
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "low wide: the huge fridge tumbles out of its corner, door swinging open, gliding towards him",
+   "reveals": "the fridge",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -0.8,
+     -2.2,
+     0.5
+    ],
+    "look": [
+     0.8,
+     0.2,
+     1.5
+    ],
+    "subject": "nina.head",
+    "lens": 18,
+    "t": [
+     13.771,
+     14.492
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "hold_up",
+     13.871,
+     19.632,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     13.871,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "(the fridge)",
+    "visible": "the fridge turns onto its back, door open, light glowing inside, drifting over Max",
+    "motivation": "get away",
+    "action": "hands up",
+    "object": "jars rattle in the door",
+    "environment": "kitchen",
+    "emotion": "dread",
+    "camera": "low wide",
+    "sound": "a fridge hum, creaking",
+    "continuity": "fridge over Max"
+   },
+   "t": [
+    13.771,
+    14.492
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "low from the floor: Max tiny underneath, the open fridge hanging over him like a lid",
+   "reveals": "it's right above him",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     2.3,
+     -1.6,
+     0.25
+    ],
+    "look": [
+     1.5,
+     -0.2,
+     1.45
+    ],
+    "subject": "nina.head",
+    "lens": 18,
+    "t": [
+     14.492,
+     16.292
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     14.492,
+     null,
+     {
+      "at": [
+       1.5,
+       -0.2,
+       1.9
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Two hundred kilos of fridge...",
+    "visible": "the fridge fills the top of frame over his head",
+    "motivation": "(threat)",
+    "action": "Max presses his palms up against it",
+    "object": "the fridge door hangs open",
+    "environment": "kitchen",
+    "emotion": "dread",
+    "camera": "low, from the floor",
+    "sound": "a deep hum",
+    "continuity": "fridge 15 cm above his hands"
+   },
+   "t": [
+    14.492,
+    16.292
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "medium: palms pressed against the fridge, Max pushes; it doesn't budge",
+   "reveals": "he can't move it",
+   "shot": {
+    "type": "medium",
+    "az": 70,
+    "height": 1.2,
+    "move": "push",
+    "amount": 0.1,
+    "t": [
+     16.292,
+     18.132
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     16.292,
+     null,
+     {
+      "face": "pain"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "drifting right above him.",
+    "visible": "he strains against it",
+    "motivation": "push it away",
+    "action": "arms locked, straining",
+    "object": "the fridge sways",
+    "environment": "kitchen",
+    "emotion": "strain",
+    "camera": "medium",
+    "sound": "a creak",
+    "continuity": "fridge over Max"
+   },
+   "t": [
+    16.292,
+    18.132
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "wide: everything begins to drift down: chairs, plates, the table; the fridge sinks towards him",
+   "reveals": "gravity is coming back",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     2.4,
+     -2.2,
+     2.0
+    ],
+    "look": [
+     0.9,
+     0.0,
+     1.15
+    ],
+    "subject": "nina.head",
+    "lens": 20,
+    "t": [
+     18.132,
+     19.832
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     18.432,
+     null,
+     {
+      "at": [
+       1.5,
+       -0.5,
+       0.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     18.532,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     18.582,
+     19.032,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "And everything was starting...",
+    "visible": "every object sinks a little; the fridge drops towards his head",
+    "motivation": "(deadline)",
+    "action": "he glances at the floor",
+    "object": "objects sag",
+    "environment": "kitchen",
+    "emotion": "realisation",
+    "camera": "wide",
+    "sound": "a groan of the house",
+    "continuity": "fridge sinking"
+   },
+   "t": [
+    18.132,
+    19.832
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "close: he looks up at the fridge, then at us; pure panic",
+   "reveals": "he has to go",
+   "shot": {
+    "type": "close",
+    "az": -20,
+    "height": 1.0,
+    "move": "push",
+    "amount": 0.08,
+    "t": [
+     19.832,
+     21.465
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     19.832,
+     null,
+     {
+      "at": [
+       1.5,
+       -0.3,
+       1.9
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     19.932,
+     null,
+     {
+      "face": "panic"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     20.632,
+     null,
+     {
+      "at": [
+       1.5,
+       -2.3,
+       1.2
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "to sink.",
+    "visible": "his eyes flick up to the fridge and back",
+    "motivation": "survive",
+    "action": "a gulp",
+    "object": "-",
+    "environment": "kitchen",
+    "emotion": "panic",
+    "camera": "close",
+    "sound": "silence",
+    "continuity": "fridge 40 cm lower"
+   },
+   "t": [
+    19.832,
+    21.465
+   ]
+  },
+  {
+   "role": "turn",
+   "shows": "tracking: Max swims frantically out from under the sinking fridge, dodging a plate",
+   "reveals": "the escape",
+   "shot": {
+    "type": "track",
+    "az": -90,
+    "height": 1.0,
+    "dist": 2.2,
+    "t": [
+     21.465,
+     22.887
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "swim",
+     21.565,
+     22.887,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     21.565,
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Max swam for his life.",
+    "visible": "he breaststrokes away as the fridge comes down behind him",
+    "motivation": "get out from under it",
+    "action": "frantic swimming strokes",
+    "object": "plates and flakes swirl",
+    "environment": "kitchen sinking",
+    "emotion": "desperation",
+    "camera": "tracking side-on",
+    "sound": "splashy air strokes",
+    "continuity": "Max clear of the fridge"
+   },
+   "t": [
+    21.465,
+    22.887
+   ]
+  },
+  {
+   "role": "payoff",
+   "shows": "wide: gravity slams back: the table, chairs and appliances crash; plates shatter; Max drops onto his backside; the fridge still hangs",
+   "reveals": "the crash",
+   "shot": {
+    "type": "wide",
+    "az": 200,
+    "height": 1.3,
+    "dist": 2.6,
+    "shake_on": [
+     "crash",
+     "impact"
+    ],
+    "t": [
+     22.887,
+     23.887
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     22.987,
+     null,
+     {
+      "face": "shock"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Everything came crashing down.",
+    "visible": "everything falls at once; china shatters; Max lands on the floor",
+    "motivation": "(consequence)",
+    "action": "Max thumps down sitting",
+    "object": "plates break, chairs bounce and tip",
+    "environment": "wreckage everywhere",
+    "emotion": "shock",
+    "camera": "wide, shaking",
+    "sound": "a huge crash, shattering china",
+    "continuity": "shards stay on the floor"
+   },
+   "t": [
+    22.887,
+    23.887
+   ]
+  },
+  {
+   "role": "payoff",
+   "shows": "exterior: the car slams onto its springs, bins tip, the pedestrians drop in a heap; the dog lands on its feet and wags",
+   "reveals": "the street crashes",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     5.4,
+     6.4,
+     1.1
+    ],
+    "look": [
+     0.0,
+     5.6,
+     0.8
+    ],
+    "subject": [
+     0.0,
+     6.0,
+     0.8
+    ],
+    "lens": 20,
+    "shake_on": [
+     "crash"
+    ],
+    "t": [
+     23.887,
+     24.525
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "cower",
+     23.887,
+     24.575,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "(street)",
+    "visible": "car bounces, bins and bikes clatter, people fall in a heap, the dog lands neatly and wags",
+    "motivation": "(comedy)",
+    "action": "-",
+    "object": "the car alarm goes off",
+    "environment": "the street",
+    "emotion": "comedy",
+    "camera": "exterior fixed",
+    "sound": "car crunch, alarm",
+    "continuity": "street wrecked"
+   },
+   "t": [
+    23.887,
+    24.525
+   ]
+  },
+  {
+   "role": "payoff",
+   "shows": "ground level: Max sits on the floor; the hanging fridge finally drops and slams down an inch behind him; the floor cracks",
+   "reveals": "the near miss",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -0.4,
+     -2.25,
+     1.0
+    ],
+    "look": [
+     1.4,
+     -0.9,
+     0.45
+    ],
+    "subject": "nina.head",
+    "lens": 22,
+    "shake_on": [
+     "heavy_crash"
+    ],
+    "t": [
+     24.525,
+     26.794
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "cower",
+     25.025,
+     25.675,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     25.025,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     25.575,
+     null,
+     {
+      "at": [
+       1.5,
+       -0.5,
+       0.4
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "The fridge missed him by an inch.",
+    "visible": "the fridge smashes down right behind his back, the floor cracks",
+    "motivation": "(fate)",
+    "action": "a full-body jolt, then a look back",
+    "object": "floor cracks around the fridge",
+    "environment": "the wrecked kitchen",
+    "emotion": "shock",
+    "camera": "ground level, fixed",
+    "sound": "an enormous boom",
+    "continuity": "fridge on the floor behind Max, crack stays"
+   },
+   "t": [
+    24.525,
+    26.794
+   ]
+  },
+  {
+   "role": "payoff",
+   "shows": "medium: Max pats himself down, finds no damage, grins and brushes off his shoulder",
+   "reveals": "he survived",
+   "shot": {
+    "type": "medium",
+    "az": -15,
+    "height": 0.8,
+    "dist": 1.1,
+    "lens": 24,
+    "move": "push",
+    "amount": 0.08,
+    "t": [
+     26.794,
+     28.311
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look_hands",
+     26.894,
+     27.694,
+     {
+      "blend": 8
+     }
+    ],
+    [
+     "nina",
+     "face",
+     27.594,
+     null,
+     {
+      "face": "smug"
+     }
+    ],
+    [
+     "nina",
+     "brush_shoulder",
+     27.594,
+     28.911,
+     {
+      "times": 2,
+      "blend": 12
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Not a scratch.",
+    "visible": "he checks his hands and body, then grins and brushes his shoulder",
+    "motivation": "pride",
+    "action": "pats, grin, brush",
+    "object": "-",
+    "environment": "wreckage all round",
+    "emotion": "triumph",
+    "camera": "medium, push in",
+    "sound": "smug silence",
+    "continuity": "Max sitting on the floor"
+   },
+   "t": [
+    26.794,
+    28.311
+   ]
+  },
+  {
+   "role": "twist",
+   "shows": "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
+   "reveals": "the breakfast",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     0.6,
+     -2.25,
+     0.3
+    ],
+    "look": [
+     1.5,
+     -1.2,
+     1.0
+    ],
+    "subject": "nina.head",
+    "lens": 22,
+    "t": [
+     28.311,
+     30.275
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "jolt",
+     29.111,
+     29.511,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     29.111,
+     null,
+     {
+      "face": "disbelief"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     29.461,
+     29.811,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "Then his breakfast came back.",
+    "visible": "the milk, then the bowl, then the flakes land on his head",
+    "motivation": "(fate)",
+    "action": "two flinches",
+    "object": "milk drips, bowl clonks, flakes bounce",
+    "environment": "the wrecked kitchen",
+    "emotion": "disbelief",
+    "camera": "close",
+    "sound": "a splat, a clonk, pattering flakes",
+    "continuity": "bowl on his head"
+   },
+   "t": [
+    28.311,
+    30.275
+   ]
+  },
+  {
+   "role": "twist",
+   "shows": "close: he turns slowly to the camera, utterly unimpressed, milk dripping",
+   "reveals": "the end",
+   "shot": {
+    "type": "close",
+    "az": 0,
+    "height": 0.85,
+    "dist": 1.0,
+    "aim_dz": 0.15,
+    "lens": 40,
+    "move": "push",
+    "amount": 0.08,
+    "t": [
+     30.275,
+     31.53
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     30.325,
+     null,
+     {
+      "at": [
+       1.5,
+       -2.3,
+       0.95
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     30.375,
+     null,
+     {
+      "face": "unimpressed"
+     }
+    ],
+    [
+     "nina",
+     "shrug",
+     30.925,
+     31.525,
+     {
+      "blend": 10
+     }
+    ]
+   ],
+   "story": {
+    "narration": "(end)",
+    "visible": "Max stares into the lens, bowl on his head",
+    "motivation": "(punchline)",
+    "action": "a slow head turn, a tiny shrug",
+    "object": "a last drip",
+    "environment": "-",
+    "emotion": "unimpressed",
+    "camera": "close, slow push",
+    "sound": "one drip",
+    "continuity": "end"
+   },
+   "t": [
+    30.275,
+    31.53
+   ]
+  }
+ ],
+ "words": [
+  {
+   "w": "At",
+   "s": 0.35,
+   "e": 0.542,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "8:14",
+   "s": 0.552,
+   "e": 1.322,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "on",
+   "s": 1.332,
+   "e": 1.524,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "a",
+   "s": 1.534,
+   "e": 1.726,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "Tuesday,",
+   "s": 1.736,
+   "e": 2.121,
+   "end": false,
+   "comma": true
+  },
+  {
+   "w": "gravity",
+   "s": 2.341,
+   "e": 2.918,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "switched",
+   "s": 2.928,
+   "e": 3.312,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "off.",
+   "s": 3.322,
+   "e": 3.515,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Max's",
+   "s": 3.935,
+   "e": 4.127,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "breakfast",
+   "s": 4.137,
+   "e": 4.522,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "left",
+   "s": 4.532,
+   "e": 4.724,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "first.",
+   "s": 4.734,
+   "e": 4.926,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Then",
+   "s": 5.346,
+   "e": 5.538,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "the",
+   "s": 5.548,
+   "e": 5.741,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "plates.",
+   "s": 5.751,
+   "e": 6.135,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "The",
+   "s": 6.555,
+   "e": 6.748,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "chairs.",
+   "s": 6.758,
+   "e": 6.95,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "The",
+   "s": 7.37,
+   "e": 7.562,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "entire",
+   "s": 7.572,
+   "e": 7.957,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "kitchen.",
+   "s": 7.967,
+   "e": 8.352,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Outside?",
+   "s": 8.772,
+   "e": 9.156,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "Total",
+   "s": 9.166,
+   "e": 9.551,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "chaos.",
+   "s": 9.561,
+   "e": 9.753,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Max",
+   "s": 10.173,
+   "e": 10.365,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "decided",
+   "s": 10.375,
+   "e": 10.952,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "this",
+   "s": 10.962,
+   "e": 11.155,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "was",
+   "s": 11.165,
+   "e": 11.357,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "the",
+   "s": 11.367,
+   "e": 11.559,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "best",
+   "s": 11.569,
+   "e": 11.762,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "day",
+   "s": 11.772,
+   "e": 11.964,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "of",
+   "s": 11.974,
+   "e": 12.166,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "his",
+   "s": 12.176,
+   "e": 12.368,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "life.",
+   "s": 12.378,
+   "e": 12.571,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Then",
+   "s": 12.991,
+   "e": 13.183,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "he",
+   "s": 13.193,
+   "e": 13.385,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "saw",
+   "s": 13.395,
+   "e": 13.588,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "the",
+   "s": 13.598,
+   "e": 13.79,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "fridge.",
+   "s": 13.8,
+   "e": 13.992,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Two",
+   "s": 14.412,
+   "e": 14.605,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "hundred",
+   "s": 14.615,
+   "e": 14.999,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "kilos",
+   "s": 15.009,
+   "e": 15.394,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "of",
+   "s": 15.404,
+   "e": 15.596,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "fridge...",
+   "s": 15.606,
+   "e": 15.798,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "drifting",
+   "s": 16.748,
+   "e": 17.133,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "right",
+   "s": 17.143,
+   "e": 17.335,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "above",
+   "s": 17.345,
+   "e": 17.73,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "him.",
+   "s": 17.74,
+   "e": 17.932,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "And",
+   "s": 18.352,
+   "e": 18.545,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "everything",
+   "s": 18.555,
+   "e": 19.324,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "was",
+   "s": 19.334,
+   "e": 19.526,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "starting...",
+   "s": 19.536,
+   "e": 19.921,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "to",
+   "s": 20.871,
+   "e": 21.063,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "sink.",
+   "s": 21.073,
+   "e": 21.265,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Max",
+   "s": 21.685,
+   "e": 21.878,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "swam",
+   "s": 21.888,
+   "e": 22.08,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "for",
+   "s": 22.09,
+   "e": 22.282,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "his",
+   "s": 22.292,
+   "e": 22.485,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "life.",
+   "s": 22.495,
+   "e": 22.687,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Everything",
+   "s": 23.107,
+   "e": 23.876,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "came",
+   "s": 23.886,
+   "e": 24.078,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "crashing",
+   "s": 24.088,
+   "e": 24.473,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "down.",
+   "s": 24.483,
+   "e": 24.675,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "The",
+   "s": 25.095,
+   "e": 25.288,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "fridge",
+   "s": 25.298,
+   "e": 25.49,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "missed",
+   "s": 25.5,
+   "e": 25.885,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "him",
+   "s": 25.895,
+   "e": 26.087,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "by",
+   "s": 26.097,
+   "e": 26.289,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "an",
+   "s": 26.299,
+   "e": 26.492,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "inch.",
+   "s": 26.502,
+   "e": 26.694,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Not",
+   "s": 27.114,
+   "e": 27.306,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "a",
+   "s": 27.316,
+   "e": 27.508,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "scratch.",
+   "s": 27.518,
+   "e": 27.711,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Then",
+   "s": 28.731,
+   "e": 28.923,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "his",
+   "s": 28.933,
+   "e": 29.125,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "breakfast",
+   "s": 29.135,
+   "e": 29.52,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "came",
+   "s": 29.53,
+   "e": 29.722,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "back.",
+   "s": 29.732,
+   "e": 29.925,
+   "end": true,
+   "comma": false
+  }
+ ]
+}

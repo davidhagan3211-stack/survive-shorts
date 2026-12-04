@@ -89,7 +89,7 @@ elif SET == "tiny":                                    # (2026-12-04) Max one in
     MARKS = {"origin": (0, 0, 0), **{k: tuple(v) for k, v in TS["marks"].items()}}
 else:                                                  # (2026-12-04) kitchen + street (sk/kitchen.py)
     from sk import kitchen as KT
-    KS = KT.build(C_SET, sc)
+    KS = KT.build(C_SET, sc, chaos=bool(board.get("kitchen", {}).get("chaos")))
     Wd.height = KS["height"]                           # this process only: every ground lookup uses the kitchen floor
     Wd.WIND = Vector((0.0, 0.0, 0.0))                  # indoors: no wind on hair/scarf/puffs
     tent = tentwind = plow = headlights = beacon = lamp_m = beacon_m = plow_fill = drift = drift_off = None
@@ -936,6 +936,81 @@ if KS is not None:
                     if land and f >= land[0]:
                         sz = (2.6, 2.6, 0.12)
                     mb.scale = sz; mb.keyframe_insert("scale", frame=f)
+    # ---- (2026-12-04) chaos kitchen systems (board "kitchen": {"chaos": true}; gravity_rework)
+    #   board "hinges": {object: [[t, deg], ...]}   doors swing (wall cupboards wcd0..5, fridge_door); eased between keys
+    #   zerog "breakable": [ids] (default: the kit's plates + cups): the first hard landing smashes it into shards that stay
+    #   board "crack": "fridge"   the floor cracks where that body first lands (persistent damage)
+    #   the dog paddles while it floats and stands once it has landed
+    CH = KS.get("chaos") if KS else None
+    if CH and CH.get("hinges"):
+        def _ease(u):
+            return u * u * (3 - 2 * u)
+        for hn, keys in board.get("hinges", {}).items():
+            h = CH["hinges"].get(hn)
+            if h is None:
+                continue
+            ks = [(fr(t_), a_) for t_, a_ in keys]
+            for f in range(1, N + 1):
+                a_ = ks[0][1] if f <= ks[0][0] else ks[-1][1]
+                for (f0_, a0_), (f1_, a1_) in zip(ks, ks[1:]):
+                    if f0_ <= f <= f1_:
+                        a_ = a0_ + (a1_ - a0_) * _ease((f - f0_) / max(1, f1_ - f0_))
+                if not ANIMATIC:
+                    h.rotation_euler.z = -math.radians(a_); h.keyframe_insert("rotation_euler", index=2, frame=f)
+            for (f0_, a0_), (f1_, a1_) in zip(ks, ks[1:]):
+                if a1_ - a0_ > 30:
+                    events.append(dict(f=f0_, type="creak", who=hn))
+    if CH and ZG_OUT:
+        brk = ZS.get("breakable", CH.get("breakable", []))
+        rsh = random.Random(23)
+        shard_m = None
+        for pid in brk:
+            if pid not in ZG_OUT:
+                continue
+            hits = [e for e in events if e["type"] == "crash" and e.get("who") == pid and e.get("strength", 0) > 0.2]
+            if not hits:
+                continue
+            fb, pos = hits[0]["f"], Vector(hits[0]["pos"])
+            events.append(dict(f=fb, type="smash", who=pid, pos=tuple(pos)))
+            if ANIMATIC:
+                continue
+            ob = KS["props"][pid]
+            for o in [ob] + list(ob.children_recursive):
+                o.hide_render = False; o.keyframe_insert("hide_render", frame=fb - 1)
+                o.hide_render = True; o.keyframe_insert("hide_render", frame=fb)
+            mat = ob.active_material if ob.type == "MESH" else None
+            for k in range(6):
+                a_ = rsh.uniform(0, 2 * math.pi); d_ = rsh.uniform(0.15, 0.55)
+                sv = [Vector((rsh.uniform(-1, 1) * 0.05, rsh.uniform(-1, 1) * 0.05, 0)) for _ in range(3)] + [Vector((0, 0, 0.012))]
+                sh = mesh_obj(f"{pid}_shard{k}", sv, [(0, 1, 2), (0, 1, 3), (1, 2, 3), (2, 0, 3)], mat, smooth_shade=False, coll=C_SET)
+                end = Vector((pos.x + math.cos(a_) * d_, pos.y + math.sin(a_) * d_, 0.002))
+                sh.hide_render = True; sh.keyframe_insert("hide_render", frame=fb - 1)
+                sh.hide_render = False; sh.keyframe_insert("hide_render", frame=fb)
+                for j in range(0, 9):
+                    u = j / 8
+                    sh.location = Vector((pos.x, pos.y, 0.01)).lerp(end, 1 - (1 - u) ** 2) + Vector((0, 0, 0.12 * math.sin(math.pi * u)))
+                    sh.rotation_euler = (0, 0, a_ + 4 * u)
+                    sh.keyframe_insert("location", frame=fb + j); sh.keyframe_insert("rotation_euler", frame=fb + j)
+        if board.get("crack") and board["crack"] in ZG_OUT and CH.get("crack"):
+            hits = [e for e in events if e["type"] == "crash" and e.get("who") == board["crack"]]
+            if hits and not ANIMATIC:
+                cr = CH["crack"]; c0 = ZG_OUT[board["crack"]][hits[0]["f"]][0]
+                cr.location = (c0.x + 0.45, c0.y, 0.0)          # the fridge lands face down: the crack spreads from its edge
+                cr.keyframe_insert("hide_render", frame=hits[0]["f"] - 1)
+                cr.hide_render = False; cr.keyframe_insert("hide_render", frame=hits[0]["f"])
+            if hits:
+                events.append(dict(f=hits[0]["f"], type="heavy_crash", who=board["crack"]))
+        if CH.get("dog_legs") and "dog" in ZG_OUT and not ANIMATIC:
+            land = [e["f"] for e in events if e["type"] == "crash" and e.get("who") == "dog"]
+            fl = land[0] if land else N + 1
+            for f in range(1, N + 1):
+                amp = 0.9 if f < fl else 0.0
+                for k, lg in enumerate(CH["dog_legs"]):
+                    lg.rotation_euler.x = amp * math.sin(f * 0.55 + (k % 2) * math.pi + (k // 2) * 1.2)
+                    lg.keyframe_insert("rotation_euler", index=0, frame=f)
+                tl = CH.get("dog_tail")
+                if tl is not None:
+                    tl.rotation_euler.z = 0.6 * math.sin(f * (0.9 if f < fl else 1.6)); tl.keyframe_insert("rotation_euler", index=2, frame=f)
     # floating extras: a second rig (the neighbour) rides its body, tumbling, arms flailing, legs dangling
     if not ANIMATIC and ZG_OUT:
         from sk.pose import base_pose

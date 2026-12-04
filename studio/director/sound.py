@@ -211,6 +211,9 @@ def clonk(start, pitch=850, gain=0.8):
 CRASH_KIND = {"car": "metal", "bin1": "plastic", "bin2": "plastic", "bike": "metal_small", "table": "wood", "chair_max": "wood",
               "chair_far": "wood", "bowl": "ceramic", "mug": "ceramic", "spoon": "metal_small", "box": "card", "carton": "card",
               "cushion": "soft", "milkblob": "splash", "neighbour": "body"}
+CRASH_KIND.update({"bin3": "plastic", "bike2": "metal_small", "toaster": "metal_small", "kettle": "plastic", "pan": "metal_small",
+                   "cone0": "plastic", "cone1": "plastic", "ball": "soft", "dog": "soft", "fridge": "wood",
+                   **{f"plate{i}": "ceramic" for i in range(6)}, **{f"cup{i}": "ceramic" for i in range(3)}})   # (2026-12-04) chaos kitchen
 crash_flakes = 0
 # ---------------------------------------------------------------- events
 last_torch = None
@@ -361,6 +364,22 @@ for e in ev:
         tone(s + int(0.3 * SR), 700, 700, 0.1, 0.12, 0.2)
     elif ty == "vac_red":                                 # it has seen him: a low descending tone
         tone(s, 520, 260, 0.6, 0.28, 0.0)
+
+# ---- additions 2026-12-04 (gravity_rework): smashing china, the fridge's huge landing, cupboard creaks
+for e in ev:
+    s, ty = at(e["f"]), e["type"]
+    if ty == "smash":                                     # china breaking: a bright crack + a shower of shards
+        clonk(s, 1500, 0.5)
+        n = int(0.5 * SR); add(bandpass(noise(n), 3000, 9000) * env(n, 0.001, 0.18) * 2.0, s, 0.5, 0.2)
+        for k in range(5):
+            click(s + int((0.06 + 0.05 * k) * SR), 0.25)
+    elif ty == "heavy_crash":                             # 200 kg on the floor: a deep boom, rattles, a crack
+        impact(s, 2.6)
+        n = int(1.2 * SR); kk = np.arange(n) / SR
+        add(np.sin(2 * np.pi * 42 * kk) * env(n, 0.002, 0.45) * 1.6, s, 0.9, 0.0)
+        add(bandpass(noise(n), 800, 4000) * env(n, 0.01, 0.35) * 1.2, s + int(0.05 * SR), 0.4, -0.2)
+    elif ty == "creak":                                   # a cupboard door swings open
+        tone(s, 300, 520, 0.35, 0.08, -0.3)
 
 mix = np.stack([L, R], 1)
 mix *= 0.9 / max(1e-6, np.percentile(np.abs(mix), 99.95))

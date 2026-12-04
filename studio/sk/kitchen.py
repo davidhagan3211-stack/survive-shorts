@@ -142,7 +142,7 @@ def bike(coll, name, col):
     return root
 
 
-def build(coll, sc):
+def build(coll, sc, chaos=False):
     M = {
         "wall": principled("k_wall", hexc("#efe2c9"), 0.85),
         "ceil": principled("k_ceil", hexc("#f6f1e8"), 0.9),
@@ -193,7 +193,8 @@ def build(coll, sc):
     for i, y in enumerate((-1.6, -0.95, 0.5, 1.15)):
         box(f"k_door{i}", (X0 + 0.625, y, 0.45), (0.005, 0.3, 0.38), M["cab"], coll, 0.004)
         box(f"k_handle{i}", (X0 + 0.64, y + 0.22, 0.7), (0.012, 0.012, 0.09), M["steel"], coll, 0)
-    box("k_wallcab", (X0 + 0.18, -0.2, 1.85), (0.17, 1.85, 0.36), M["cab"], coll, 0.01)
+    if not chaos:
+        box("k_wallcab", (X0 + 0.18, -0.2, 1.85), (0.17, 1.85, 0.36), M["cab"], coll, 0.01)
     box("k_oven", (X0 + 0.63, -0.15, 0.45), (0.01, 0.32, 0.36), M["dark"], coll, 0.005)
     box("k_ovenglass", (X0 + 0.642, -0.15, 0.42), (0.004, 0.24, 0.2), principled("k_oglass", hexc("#2a2f38"), 0.05, coat=1.0), coll, 0)
     box("k_hob", (X0 + 0.34, -0.15, 0.92), (0.26, 0.3, 0.008), M["dark"], coll, 0.003)
@@ -203,9 +204,10 @@ def build(coll, sc):
     v, f, _ = loft([(Vector((X0 + 0.12, 0.9, 0.9)), 0.015), (Vector((X0 + 0.12, 0.9, 1.15)), 0.015), (Vector((X0 + 0.3, 0.9, 1.2)), 0.015)], seg=8)
     mesh_obj("k_tap", v, f, M["steel"], coll=coll)
     # fridge in the back-left corner
-    box("k_fridge", (X0 + 0.38, Y1 - 0.4, 0.95), (0.36, 0.36, 0.95), M["fridge"], coll, 0.03)
-    box("k_fridge_gap", (X0 + 0.745, Y1 - 0.4, 1.25), (0.004, 0.35, 0.006), M["dark"], coll, 0)
-    box("k_fridge_h", (X0 + 0.76, Y1 - 0.12, 1.45), (0.012, 0.012, 0.18), M["steel"], coll, 0)
+    if not chaos:
+        box("k_fridge", (X0 + 0.38, Y1 - 0.4, 0.95), (0.36, 0.36, 0.95), M["fridge"], coll, 0.03)
+        box("k_fridge_gap", (X0 + 0.745, Y1 - 0.4, 1.25), (0.004, 0.35, 0.006), M["dark"], coll, 0)
+        box("k_fridge_h", (X0 + 0.76, Y1 - 0.12, 1.45), (0.012, 0.012, 0.18), M["steel"], coll, 0)
     # right wall: door + picture
     box("k_doorway", (X1 - 0.01, -1.3, 1.02), (0.012, 0.45, 1.02), M["wood"], coll, 0.005)
     box("k_picture", (X1 - 0.02, 0.8, 1.55), (0.012, 0.4, 0.3), principled("k_pic", hexc("#e8b23a"), 0.5), coll, 0.005)
@@ -283,6 +285,9 @@ def build(coll, sc):
     street["bike"] = bike(coll, "bike", "#f2c230"); street["bike"].location = (-1.6, 4.3, 0.0); street["bike"].rotation_euler = (0, 0, 0.3)
     props.update(street)
     sizes.update({"car": (0.9, 2.1, 0.7), "bin1": (0.32, 0.39, 0.53), "bin2": (0.32, 0.39, 0.53), "bike": (0.3, 0.85, 0.5)})
+    extra = dict(hinges={}, breakable=[], crack=None, dog_legs=[], dz={})
+    if chaos:
+        extra = _chaos(coll, M, props, sizes, street, X0, Y1)
     # lights: low morning sun through the window, window sky fill, pendant
     sun = bpy.data.lights.new("k_sun", "SUN"); sun.energy = 3.2; sun.color = hexc("#ffd9a8"); sun.angle = math.radians(1.5)
     so = bpy.data.objects.new("k_sun", sun); coll.objects.link(so); so.rotation_euler = (math.radians(62), 0, math.radians(165))
@@ -305,6 +310,135 @@ def build(coll, sc):
     # origin -> centre height for the simulator (floor-standing things have their origin on the floor)
     dz = {k: sizes[k][2] for k in ("table", "chair_max", "chair_far", "car", "bin1", "bin2", "bike")}
     dz.update({"bowl": 0.04 * BS, "mug": 0.05})
+    dz.update(extra["dz"])
     regions = {k: "street" for k in street}
-    return dict(height=height, marks=marks, props=props, sizes=sizes, dz=dz, regions=regions, clock=clock, M=M,
+    return dict(height=height, marks=marks, props=props, sizes=sizes, dz=dz, regions=regions, clock=clock, M=M, chaos=extra,
                 bounds={"room": ROOM, "street": (Vector((-20.0, 3.2, 0.0)), Vector((20.0, 30.0, 25.0)))})
+
+
+# ---------------------------------------------------------------- (2026-12-04) "chaos" kitchen: gravity_rework
+# Opt-in (board "kitchen": {"chaos": true}); the plain kitchen (gravity_max) is unchanged. Adds: a movable 200 kg
+# fridge with a swinging door, open-able wall cupboards (hollow, shelves) holding plates and cups that shatter,
+# toaster, kettle, frying pan, a floor crack shown where the fridge lands, and on the street: a dog, a second bike,
+# cones, a ball and a third bin.
+def _chaos(coll, M, props, sizes, street, X0, Y1):
+    out = dict(hinges={}, breakable=[], crack=None, dog_legs=[], dog_tail=None, dz={})
+    inner = principled("k_cab_in", hexc("#dfe7ee"), 0.6)
+    china = principled("k_china", hexc("#f7f4ee"), 0.2, coat=0.7)
+    rim = principled("k_china_rim", hexc("#3f7fb4"), 0.3, coat=0.6)
+    # wall cupboards: a hollow shell (back, top, bottom, ends, a shelf) so what's inside can be seen and float out
+    cx, cy, cz, hx, hy, hz = X0 + 0.18, -0.2, 1.85, 0.17, 1.85, 0.36
+    box("k_wc_back", (cx - hx + 0.01, cy, cz), (0.01, hy, hz), inner, coll, 0)
+    box("k_wc_top", (cx, cy, cz + hz - 0.01), (hx, hy, 0.01), M["cab"], coll, 0)
+    box("k_wc_bot", (cx, cy, cz - hz + 0.01), (hx, hy, 0.01), M["cab"], coll, 0)
+    box("k_wc_shelf", (cx, cy, cz), (hx - 0.01, hy, 0.008), inner, coll, 0)
+    for i, y in enumerate((cy - hy, -0.95 + 0.62, 0.5 + 0.62, cy + hy)):
+        box(f"k_wc_end{i}", (cx, y, cz), (hx, 0.01, hz), M["cab"], coll, 0)
+    for i, (y0, w) in enumerate(((-2.05, 0.62), (-1.43, 0.62), (-0.81, 0.62), (-0.19, 0.62), (0.43, 0.61), (1.04, 0.61))):
+        h = bpy.data.objects.new(f"wcd{i}", None); coll.objects.link(h); h.location = (X0 + 0.355, y0, cz)
+        box(f"wcd{i}_panel", (0.006, w / 2, 0), (0.008, w / 2 - 0.006, hz - 0.012), M["cab"], coll, 0.004, parent=h)
+        box(f"wcd{i}_handle", (0.022, w - 0.08, -0.2), (0.01, 0.01, 0.08), M["steel"], coll, 0, parent=h)
+        out["hinges"][f"wcd{i}"] = h
+    # china: plates stacked on the lower shelf, cups on the upper one (each one a rigid body that can break)
+    for i in range(6):
+        nm = f"plate{i}"
+        pl = lathe(nm, [(0.0, 0.0), (0.09, 0.0), (0.125, 0.018), (0.13, 0.022), (0.12, 0.02), (0.085, 0.006), (0.0, 0.006)], china, coll)
+        box(nm + "_rim", (0, 0, 0.021), (0.001, 0.001, 0.001), rim, coll, 0, parent=pl)
+        pl.location = (cx + 0.02, -1.55 + (i % 3) * 0.32, cz - hz + 0.02 + (i // 3) * 0.024 + 0.002)
+        props[nm], sizes[nm] = pl, (0.13, 0.13, 0.012)
+        out["breakable"].append(nm)
+    for i, col in enumerate(("#e0532f", "#f2c230", "#2f9e8f")):
+        nm = f"cup{i}"
+        cu = lathe(nm, [(0.0, 0.0), (0.04, 0.0), (0.045, 0.09), (0.04, 0.09), (0.036, 0.008), (0.0, 0.008)],
+                   principled(nm + "_m", hexc(col), 0.3, coat=0.6), coll)
+        v, f, _ = loft([(Vector((0.04, 0, 0.065)), 0.006), (Vector((0.065, 0, 0.05)), 0.006), (Vector((0.043, 0, 0.022)), 0.006)], seg=6)
+        mesh_obj(nm + "_handle", v, f, principled(nm + "_m2", hexc(col), 0.3, coat=0.6), coll=coll).parent = cu
+        cu.location = (cx + 0.02, -0.5 + i * 0.25, cz + 0.01)
+        props[nm], sizes[nm] = cu, (0.05, 0.05, 0.045)
+        out["dz"][nm] = 0.045
+        out["breakable"].append(nm)
+    # worktop appliances
+    ts = bpy.data.objects.new("toaster", None); coll.objects.link(ts); ts.location = (X0 + 0.36, -1.3, 0.915 + 0.1)
+    box("toaster_body", (0, 0, 0), (0.08, 0.14, 0.1), M["steel"], coll, 0.03, parent=ts)
+    for dy in (-0.05, 0.05):
+        box("toaster_slot", (0, dy, 0.1), (0.05, 0.012, 0.004), M["dark"], coll, 0, parent=ts)
+    box("toaster_lever", (0.085, 0.1, 0.03), (0.012, 0.02, 0.01), M["dark"], coll, 0, parent=ts)
+    props["toaster"], sizes["toaster"] = ts, (0.08, 0.14, 0.1)
+    ke = lathe("kettle", [(0.0, 0.0), (0.09, 0.0), (0.1, 0.08), (0.085, 0.2), (0.04, 0.24), (0.0, 0.24)],
+               principled("kettle_m", hexc("#d8452e"), 0.3, coat=0.7), coll)
+    v, f, _ = loft([(Vector((0.08, 0, 0.12)), 0.012), (Vector((0.15, 0, 0.2)), 0.008)], seg=6)
+    mesh_obj("kettle_spout", v, f, M["steel"], coll=coll).parent = ke
+    ke.location = (X0 + 0.3, -1.75, 0.915); props["kettle"], sizes["kettle"] = ke, (0.1, 0.1, 0.12)
+    out["dz"]["kettle"] = 0.12
+    pan = lathe("pan", [(0.0, 0.0), (0.13, 0.0), (0.14, 0.05), (0.13, 0.05), (0.12, 0.006), (0.0, 0.006)], M["dark"], coll)
+    v, f, _ = loft([(Vector((0.13, 0, 0.04)), 0.014), (Vector((0.33, 0, 0.06)), 0.014)], seg=6)
+    mesh_obj("pan_handle", v, f, M["wood"], coll=coll).parent = pan
+    pan.location = (X0 + 0.34, -0.15, 0.93); pan.rotation_euler = (0, 0, math.pi * 0.85)
+    props["pan"], sizes["pan"] = pan, (0.14, 0.14, 0.03)
+    # the fridge: one rigid body (origin on the floor), door hinged on its -y edge, opens towards +x (the room)
+    fr = bpy.data.objects.new("fridge", None); coll.objects.link(fr); fr.location = (X0 + 0.38, Y1 - 0.4, 0.0)
+    box("fridge_body", (0, 0, 0.95), (0.36, 0.36, 0.95), M["fridge"], coll, 0.03, parent=fr)
+    box("fridge_in", (0.33, 0, 1.25), (0.03, 0.32, 0.6), principled("k_fridge_in", hexc("#e9f3fb"), 0.5,
+                                                                     emit=hexc("#eaf6ff"), emit_s=0.4), coll, 0, parent=fr)
+    box("fridge_low", (0.37, 0, 0.32), (0.012, 0.355, 0.3), M["fridge"], coll, 0.01, parent=fr)
+    dh = bpy.data.objects.new("fridge_door", None); coll.objects.link(dh); dh.parent = fr; dh.location = (0.375, -0.355, 0)
+    box("fridge_door_panel", (0.0, 0.355, 1.27), (0.014, 0.354, 0.6), M["fridge"], coll, 0.012, parent=dh)
+    box("fridge_door_handle", (0.03, 0.62, 1.1), (0.012, 0.012, 0.18), M["steel"], coll, 0, parent=dh)
+    for k, (col, z) in enumerate((("#f2c230", 1.0), ("#d63b62", 1.35), ("#6aa84f", 1.6))):   # jars on the door shelves
+        box(f"fridge_jar{k}", (-0.05, 0.2 + 0.2 * k, z), (0.035, 0.035, 0.06), principled(f"k_jar{k}", hexc(col), 0.4, coat=0.5), coll, 0.01, parent=dh)
+    out["hinges"]["fridge_door"] = dh
+    props["fridge"], sizes["fridge"] = fr, (0.36, 0.36, 0.95)
+    out["dz"]["fridge"] = 0.95
+    # floor crack (shown where and when the fridge lands): dark jagged strips radiating from the impact
+    import random as _r
+    rr = _r.Random(5)
+    cr = bpy.data.objects.new("k_crack", None); coll.objects.link(cr)
+    crm = principled("k_crack_m", hexc("#2b1a10"), 0.9)
+    for k in range(9):
+        a = k * 2 * math.pi / 9 + rr.uniform(-0.2, 0.2)
+        p = Vector((0, 0, 0.004)); pts = [p.copy()]
+        for j in range(4):
+            a += rr.uniform(-0.5, 0.5)
+            p = p + Vector((math.cos(a), math.sin(a), 0)) * rr.uniform(0.12, 0.22)
+            pts.append(p.copy())
+        v, f, _ = loft([(q, 0.012 * (1 - j / 5)) for j, q in enumerate(pts)], seg=4)
+        mesh_obj("k_crack_line", v, f, crm, coll=coll).parent = cr
+    cr.scale = (1, 1, 0.2); cr.hide_render = True
+    out["crack"] = cr
+    # street: second bike, cones, ball, third bin, and a dog (floats past the window, paddling)
+    street2 = {}
+    street2["bike2"] = bike(coll, "bike2", "#3b7dd8"); street2["bike2"].location = (4.2, 4.6, 0.0); street2["bike2"].rotation_euler = (0, 0, -0.4)
+    street2["bin3"] = bin_(coll, "bin3", "#8a8f96"); street2["bin3"].location = (-3.2, 4.0, 0.0)
+    for k, x in enumerate((-0.6, 5.5)):
+        cn = lathe(f"cone{k}", [(0.0, 0.0), (0.18, 0.0), (0.18, 0.03), (0.13, 0.03), (0.03, 0.55), (0.0, 0.55)],
+                   principled(f"cone{k}_m", hexc("#ff7a1a"), 0.5), coll)
+        box(f"cone{k}_band", (0, 0, 0.3), (0.001, 0.001, 0.001), M["frame"], coll, 0, parent=cn)
+        cn.location = (x, 6.6 + k * 0.8, 0.0); street2[f"cone{k}"] = cn; sizes[f"cone{k}"] = (0.18, 0.18, 0.28)
+        out["dz"][f"cone{k}"] = 0.28
+    v, f = uv_sphere(1, 20, 12, (0, 0, 0), (0.14, 0.14, 0.14))
+    ball = mesh_obj("ball", v, f, principled("ball_m", hexc("#e8402e"), 0.4, coat=0.4), coll=coll)
+    ball.location = (1.0, 5.4, 0.14); street2["ball"] = ball; sizes["ball"] = (0.14, 0.14, 0.14)
+    dog = bpy.data.objects.new("dog", None); coll.objects.link(dog); dog.location = (-4.0, 3.9, 0.35)
+    fur = principled("dog_fur", hexc("#d9a15a"), 0.8, sheen=0.5)
+    dark = principled("dog_dark", hexc("#6b3a1e"), 0.7, sheen=0.4)
+    nose = principled("dog_nose", hexc("#1a1410"), 0.3, coat=0.6)
+    for nm, c, r, m in (("dog_body", (0, 0, 0), (0.13, 0.3, 0.14), fur), ("dog_head", (0, -0.36, 0.14), (0.12, 0.12, 0.11), fur),
+                        ("dog_snout", (0, -0.47, 0.11), (0.06, 0.07, 0.05), fur), ("dog_nose", (0, -0.535, 0.13), (0.025, 0.02, 0.02), nose),
+                        ("dog_earL", (0.1, -0.34, 0.17), (0.03, 0.05, 0.09), dark), ("dog_earR", (-0.1, -0.34, 0.17), (0.03, 0.05, 0.09), dark),
+                        ("dog_eyeL", (0.05, -0.46, 0.19), (0.018, 0.012, 0.018), nose), ("dog_eyeR", (-0.05, -0.46, 0.19), (0.018, 0.012, 0.018), nose)):
+        v, f = uv_sphere(1, 16, 10, c, r)
+        mesh_obj(nm, v, f, m, coll=coll).parent = dog
+    for k, (x, y) in enumerate(((0.08, -0.2), (-0.08, -0.2), (0.08, 0.2), (-0.08, 0.2))):
+        lg = bpy.data.objects.new(f"dog_leg{k}", None); coll.objects.link(lg); lg.parent = dog; lg.location = (x, y, -0.06)
+        v, f, _ = loft([(Vector((0, 0, 0)), 0.04), (Vector((0, 0, -0.2)), 0.035)], seg=8)
+        mesh_obj(f"dog_leg{k}_m", v, f, fur, coll=coll).parent = lg
+        out["dog_legs"].append(lg)
+    tl = bpy.data.objects.new("dog_tail", None); coll.objects.link(tl); tl.parent = dog; tl.location = (0, 0.28, 0.08)
+    v, f, _ = loft([(Vector((0, 0, 0)), 0.03), (Vector((0, 0.12, 0.1)), 0.015)], seg=6)
+    mesh_obj("dog_tail_m", v, f, fur, coll=coll).parent = tl
+    out["dog_tail"] = tl
+    street2["dog"] = dog; sizes["dog"] = (0.15, 0.4, 0.25); out["dz"]["dog"] = 0.25
+    sizes.update({"bike2": (0.3, 0.85, 0.5), "bin3": (0.32, 0.39, 0.53)})
+    out["dz"].update({"bike2": 0.5, "bin3": 0.53})
+    props.update(street2); street.update(street2)
+    return out

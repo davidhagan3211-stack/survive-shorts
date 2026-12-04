@@ -1,0 +1,541 @@
+[
+{
+"w": "At",
+"s": 0.35,
+"e": 0.542,
+"end": false,
+"comma": false
+},
+{
+"w": "8:14",
+"s": 0.552,
+"e": 1.322,
+"end": false,
+"comma": false
+},
+{
+"w": "on",
+"s": 1.332,
+"e": 1.524,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 1.534,
+"e": 1.726,
+"end": false,
+"comma": false
+},
+{
+"w": "Tuesday,",
+"s": 1.736,
+"e": 2.121,
+"end": false,
+"comma": true
+},
+{
+"w": "gravity",
+"s": 2.341,
+"e": 2.918,
+"end": false,
+"comma": false
+},
+{
+"w": "switched",
+"s": 2.928,
+"e": 3.312,
+"end": false,
+"comma": false
+},
+{
+"w": "off.",
+"s": 3.322,
+"e": 3.515,
+"end": true,
+"comma": false
+},
+{
+"w": "Max's",
+"s": 3.935,
+"e": 4.127,
+"end": false,
+"comma": false
+},
+{
+"w": "breakfast",
+"s": 4.137,
+"e": 4.522,
+"end": false,
+"comma": false
+},
+{
+"w": "left",
+"s": 4.532,
+"e": 4.724,
+"end": false,
+"comma": false
+},
+{
+"w": "first.",
+"s": 4.734,
+"e": 4.926,
+"end": true,
+"comma": false
+},
+{
+"w": "Then",
+"s": 5.346,
+"e": 5.538,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 5.548,
+"e": 5.741,
+"end": false,
+"comma": false
+},
+{
+"w": "plates.",
+"s": 5.751,
+"e": 6.135,
+"end": true,
+"comma": false
+},
+{
+"w": "The",
+"s": 6.555,
+"e": 6.748,
+"end": false,
+"comma": false
+},
+{
+"w": "chairs.",
+"s": 6.758,
+"e": 6.95,
+"end": true,
+"comma": false
+},
+{
+"w": "The",
+"s": 7.37,
+"e": 7.562,
+"end": false,
+"comma": false
+},
+{
+"w": "entire",
+"s": 7.572,
+"e": 7.957,
+"end": false,
+"comma": false
+},
+{
+"w": "kitchen.",
+"s": 7.967,
+"e": 8.352,
+"end": true,
+"comma": false
+},
+{
+"w": "Outside?",
+"s": 8.772,
+"e": 9.156,
+"end": false,
+"comma": false
+},
+{
+"w": "Total",
+"s": 9.166,
+"e": 9.551,
+"end": false,
+"comma": false
+},
+{
+"w": "chaos.",
+"s": 9.561,
+"e": 9.753,
+"end": true,
+"comma": false
+},
+{
+"w": "Max",
+"s": 10.173,
+"e": 10.365,
+"end": false,
+"comma": false
+},
+{
+"w": "decided",
+"s": 10.375,
+"e": 10.952,
+"end": false,
+"comma": false
+},
+{
+"w": "this",
+"s": 10.962,
+"e": 11.155,
+"end": false,
+"comma": false
+},
+{
+"w": "was",
+"s": 11.165,
+"e": 11.357,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 11.367,
+"e": 11.559,
+"end": false,
+"comma": false
+},
+{
+"w": "best",
+"s": 11.569,
+"e": 11.762,
+"end": false,
+"comma": false
+},
+{
+"w": "day",
+"s": 11.772,
+"e": 11.964,
+"end": false,
+"comma": false
+},
+{
+"w": "of",
+"s": 11.974,
+"e": 12.166,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 12.176,
+"e": 12.368,
+"end": false,
+"comma": false
+},
+{
+"w": "life.",
+"s": 12.378,
+"e": 12.571,
+"end": true,
+"comma": false
+},
+{
+"w": "Then",
+"s": 12.991,
+"e": 13.183,
+"end": false,
+"comma": false
+},
+{
+"w": "he",
+"s": 13.193,
+"e": 13.385,
+"end": false,
+"comma": false
+},
+{
+"w": "saw",
+"s": 13.395,
+"e": 13.588,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 13.598,
+"e": 13.79,
+"end": false,
+"comma": false
+},
+{
+"w": "fridge.",
+"s": 13.8,
+"e": 13.992,
+"end": true,
+"comma": false
+},
+{
+"w": "Two",
+"s": 14.412,
+"e": 14.605,
+"end": false,
+"comma": false
+},
+{
+"w": "hundred",
+"s": 14.615,
+"e": 14.999,
+"end": false,
+"comma": false
+},
+{
+"w": "kilos",
+"s": 15.009,
+"e": 15.394,
+"end": false,
+"comma": false
+},
+{
+"w": "of",
+"s": 15.404,
+"e": 15.596,
+"end": false,
+"comma": false
+},
+{
+"w": "fridge...",
+"s": 15.606,
+"e": 15.798,
+"end": false,
+"comma": false
+},
+{
+"w": "drifting",
+"s": 16.748,
+"e": 17.133,
+"end": false,
+"comma": false
+},
+{
+"w": "right",
+"s": 17.143,
+"e": 17.335,
+"end": false,
+"comma": false
+},
+{
+"w": "above",
+"s": 17.345,
+"e": 17.73,
+"end": false,
+"comma": false
+},
+{
+"w": "him.",
+"s": 17.74,
+"e": 17.932,
+"end": true,
+"comma": false
+},
+{
+"w": "And",
+"s": 18.352,
+"e": 18.545,
+"end": false,
+"comma": false
+},
+{
+"w": "everything",
+"s": 18.555,
+"e": 19.324,
+"end": false,
+"comma": false
+},
+{
+"w": "was",
+"s": 19.334,
+"e": 19.526,
+"end": false,
+"comma": false
+},
+{
+"w": "starting...",
+"s": 19.536,
+"e": 19.921,
+"end": false,
+"comma": false
+},
+{
+"w": "to",
+"s": 20.871,
+"e": 21.063,
+"end": false,
+"comma": false
+},
+{
+"w": "sink.",
+"s": 21.073,
+"e": 21.265,
+"end": true,
+"comma": false
+},
+{
+"w": "Max",
+"s": 21.685,
+"e": 21.878,
+"end": false,
+"comma": false
+},
+{
+"w": "swam",
+"s": 21.888,
+"e": 22.08,
+"end": false,
+"comma": false
+},
+{
+"w": "for",
+"s": 22.09,
+"e": 22.282,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 22.292,
+"e": 22.485,
+"end": false,
+"comma": false
+},
+{
+"w": "life.",
+"s": 22.495,
+"e": 22.687,
+"end": true,
+"comma": false
+},
+{
+"w": "Everything",
+"s": 23.107,
+"e": 23.876,
+"end": false,
+"comma": false
+},
+{
+"w": "came",
+"s": 23.886,
+"e": 24.078,
+"end": false,
+"comma": false
+},
+{
+"w": "crashing",
+"s": 24.088,
+"e": 24.473,
+"end": false,
+"comma": false
+},
+{
+"w": "down.",
+"s": 24.483,
+"e": 24.675,
+"end": true,
+"comma": false
+},
+{
+"w": "The",
+"s": 25.095,
+"e": 25.288,
+"end": false,
+"comma": false
+},
+{
+"w": "fridge",
+"s": 25.298,
+"e": 25.49,
+"end": false,
+"comma": false
+},
+{
+"w": "missed",
+"s": 25.5,
+"e": 25.885,
+"end": false,
+"comma": false
+},
+{
+"w": "him",
+"s": 25.895,
+"e": 26.087,
+"end": false,
+"comma": false
+},
+{
+"w": "by",
+"s": 26.097,
+"e": 26.289,
+"end": false,
+"comma": false
+},
+{
+"w": "an",
+"s": 26.299,
+"e": 26.492,
+"end": false,
+"comma": false
+},
+{
+"w": "inch.",
+"s": 26.502,
+"e": 26.694,
+"end": true,
+"comma": false
+},
+{
+"w": "Not",
+"s": 27.114,
+"e": 27.306,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 27.316,
+"e": 27.508,
+"end": false,
+"comma": false
+},
+{
+"w": "scratch.",
+"s": 27.518,
+"e": 27.711,
+"end": true,
+"comma": false
+},
+{
+"w": "Then",
+"s": 28.731,
+"e": 28.923,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 28.933,
+"e": 29.125,
+"end": false,
+"comma": false
+},
+{
+"w": "breakfast",
+"s": 29.135,
+"e": 29.52,
+"end": false,
+"comma": false
+},
+{
+"w": "came",
+"s": 29.53,
+"e": 29.722,
+"end": false,
+"comma": false
+},
+{
+"w": "back.",
+"s": 29.732,
+"e": 29.925,
+"end": true,
+"comma": false
+}
+]

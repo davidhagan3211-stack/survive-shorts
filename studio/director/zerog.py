@@ -12,7 +12,7 @@ Board key "zerog":
    "attach":   [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z], "flip": false}]  held / worn
    "drop_to":  [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z], "flip": true}]  falls exactly onto an
                 anchor at t1 (a ballistic arc under the gravity of the moment), then stays attached (bowl on head)
-   "glide_to": [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z]}]  eases from wherever it floats into a moving
+   "glide_to": [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z], "q": [x,y,z] deg (optional end turn)}]  eases from wherever it floats into a moving
                 anchor (a floating cushion drifting into his hand); follow with an "attach" from t1
    "pushers":  [anchor names]  points that shove floating things out of the way (Max's hands, head, pelvis)
    "gravity_regions": {"street": [[t, g], ...]}  a region with its own timing (cut-away shots overlap in film time)
@@ -24,6 +24,11 @@ import random
 from mathutils import Vector, Quaternion, Euler
 
 G = 9.81
+
+
+def _q(deg):
+    """[x, y, z] degrees (XYZ euler) -> Quaternion; None -> identity (upright)."""
+    return Euler([math.radians(x) for x in deg], "XYZ").to_quaternion() if deg else Quaternion()
 
 
 def keys_at(keys, t, default):
@@ -143,7 +148,7 @@ class ZeroG:
                     newp = b.glide0.lerp(tgt, k)
                     b.v = (newp - b.p) * self.fps
                     b.p = newp
-                    b.q = b.glideq.slerp(Quaternion(), k)
+                    b.q = b.glideq.slerp(_q(a.get("q")), k)       # (2026-12-04) "q": [x, y, z] deg target turn; default upright
                     locked.add(b.id)
             for f0, f1, a in drp:
                 b = self.B[a["id"]]
@@ -152,7 +157,8 @@ class ZeroG:
                     tgt = self.anchor(a["to"], f1) + Vector(a.get("off", (0, 0, 0)))
                     gv = Vector((0, 0, -G * gr.get(b.region, g)))
                     b.v = (tgt - b.p - 0.5 * gv * T * T) / T
-                    b.drop = (f0, f1, b.q.copy(), Quaternion((1, 0, 0), math.pi) if a.get("flip") else b.q.copy())
+                    b.drop = (f0, f1, b.q.copy(), Quaternion((1, 0, 0), math.pi) if a.get("flip") else
+                              (_q(a["q"]) if a.get("q") else b.q.copy()))
                     b.resting = False
                 if f0 <= f < f1:
                     k = (f - f0) / max(1, f1 - f0)
