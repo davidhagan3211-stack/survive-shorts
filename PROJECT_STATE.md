@@ -52,8 +52,9 @@ sent to Telegram for approval. **No full render and no new ElevenLabs voice take
   delivered the failure notice to Telegram. T2b, the fault-injection rerun (run 47226980687,
   `test_sim="retry:5,6;lost:25"`): in-job retry re-rendered frames 5-6, refill rendered frame 25, assemble, qc and
   notify all succeeded. The run shows "failure" only because the part that lost frame 25 exits 1 by design.
-- **Not yet confirmed** (GitHub API was returning 502): that T2b's Telegram message arrived, and that its metrics
-  record `refilled_frames`.
+- T2b's metrics ledger entry (branch `production-log`, `productions.jsonl`) confirms `parts_retried_in_job: 1`,
+  `refilled_frames: 1`, `delivered: true` (Telegram accepted the message), QC WARN (8 PASS / 9 WARN / 0 FAIL scenes),
+  `cost_usd_actual: 0.0`, `elevenlabs_credits: 0`. **Every pipeline stage has now passed a real test.**
 
 ## 2. NEXT STEPS (in order)
 
