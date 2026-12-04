@@ -33,3 +33,4 @@
 | 2026-12-04 19:14 | gravity_v4_newvoice | preview | True | FAIL | -0.0 | 2 | 0 | 0 | 0.0 | 0.02 | 47406006396 |
 | 2026-12-04 19:46 | mayhem_probe | preview | True | FAIL | 5.1 | 18 | 0 | 0 | 0.0 | 0.14 | 47410419386 |
 | 2026-12-04 20:01 | mayhem_probe2 | None | False | None | 0.0 | 2 | 1 | 0 | 0.0 | 0.02 | 47412490667 |
+| 2026-12-04 23:27 | gravity_v5_mayhem | preview | True | FAIL | 29.1 | 249 | 0 | 0 | 0.0 | 1.99 | 47442331157 |
