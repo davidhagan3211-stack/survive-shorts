@@ -113,8 +113,8 @@ B("S0+1.6", "discovery", "close: his face as he looks up and up at the cereal bo
      "shock", "close, low", "a single sting", "standing at (-4, -5.5)"))
 # S1 "His phone was on the floor, a very long way down."
 B("S1-0.1", "setup", "over his shoulder at the table edge: far below, his phone on the floorboards",
-  "the goal, and the drop", {"type": "fixed", "pos": [-4.6, -6.4, 47.5], "look": [12.0, -40.0, 0.5], "subject": [14.0, -40.0, 0.5],
-                             "lens": 24, "fstop": 8.0},
+  "the goal, and the drop", {"type": "fixed", "pos": [-8.2, -3.2, 46.6], "look": [-2.46, -11.39, 42.6], "subject": "nina.head",
+                             "lens": 22, "fstop": 8.0},
   [[M, "walk", "S1+0.8", "S1+1.75", {"to": [-6.0, -7.3]}], [M, "crouch", "S1+1.75", "S2-0.35", {"depth": 0.3}],
    [M, "look", "S1+0.3", None, {"at": [14.0, -40.0, 0.5]}], [M, "face", "S1+0.4", None, {"face": "concentrating"}]],
   st("His phone was on the floor,", "Max walks to the table edge and crouches; the phone lies 45 m below", "get help",
@@ -172,7 +172,7 @@ B("S4+2.3", "suspense", "close: Max, still sitting, turns at the sound; his face
      "the vacuum's whirr growing", "alarm", "close", "the whirr gets louder", "-"))
 # S5 "Max could not outrun it."
 B("S5-0.05", "suspense", "tracking: he sprints along the floorboards; the vacuum fills the background, gaining",
-  "the chase", {"type": "track", "az": 75, "height": 1.0, "dist": 6.0, "lens": 24, "fstop": 4.0},
+  "the chase", {"type": "track", "az": 35, "height": 1.2, "dist": 7.0, "lens": 20, "fstop": 5.6},
   [[M, "turn", "S4+2.5", "S5-0.7", {"toward": [20.0, -18.0]}], [M, "run", "S5-0.65", "S6+0.15", {"to": list(MAX_RUN_TO)}],
    [M, "flail", "S5+0.15", "S5+1.3", {}], [M, "face", "S5+0.05", None, {"face": "panic"}],
    [M, "look", "S5+0.6", None, {"at": [-40.0, -17.0, 3.0]}], [M, "look", "S5+1.3", None, {"at": [30.0, -18.0, 1.5]}]],
@@ -291,7 +291,7 @@ spec = {
                "emotion": "groggy -> shock -> determined -> proud -> alarm -> panic -> dazed -> smug -> frustrated -> hopeful -> triumph -> disbelief -> dread",
                "surprise": "the phone won't recognise his tiny face",
                "ending": "the red-eyed vacuum comes back for him"},
-    "sentences_check": 15, "tail": 1.5, "set": "tiny", "storm": 0, "story_standard": True,
+    "sentences_check": 15, "tail": 1.5, "set": "tiny", "storm": 0, "story_standard": True, "env": {"exposure": [[0, -0.35]]},
     "cast": {"nina": {"at": [-6.0, -5.2], "face": -28, "torch": False, "style": "max", "outfit": "max_home"}},
     "movers": {
         "vacuum": {"path": VAC, "anchor_off": [0.0, -11.0, 2.6]},     # anchor = its front light
