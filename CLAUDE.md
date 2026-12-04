@@ -191,6 +191,13 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   (`"zerog"`, `director/zerog.py`: gravity timeline per region, float/impulse/attach/glide_to/drop_to, settling),
   floating extras (`"extras"`). Leg acts `sit_chair`, `float`, `land`; body acts `eat`, `swim`, `hold_under`,
   `brush_shoulder`. Estimated narration timing without spending credits: `director/est_words.py`.
+- **Colour + light direction** (opt-in board keys, 2026-12-04, `render_board.py`; boards without them are unchanged):
+  `"palette"` {material: hex} recolours set materials; `"light_keys"` {light: [[t, energy x, "#hex"?]]} keys existing
+  lights; `"add_lights"` adds keyed mood/practical lights (`"parent"` rides a moving prop, e.g. the fridge glow);
+  `"grade"` [[t, saturation, contrast, vignette, "#tint"?, tint amount?]] is a keyed compositor grade;
+  `"env": {"exposure"}` keys still do flashes (gravity's return). `"kitchen": {"mayhem": true}` adds fruit, four
+  more cups and two sauce bottles as rigid bodies. Rule: more colour/chaos must stay readable (Max's face and the
+  key action first); danger beats go darker/cooler with a red rim, payoffs warm and lit on Max.
 - Done: the 5-s demo was approved, then Max was designed and approved. Current: the 33-s blizzard story starring Max
   (`studio/stories/blizzard_max/spec.json`), awaiting the user's approval of its storyboard + low-res preview and of
   a new Max voice take (the old take in `free/stories/a_blizzard_with` says "Nina": timing/captions only).
