@@ -244,6 +244,21 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   - Secrets only in GitHub secrets (never echoed). Artifacts of this public repo are visible to signed-in GitHub
     users: they may hold our own frames, videos and narration, never keys.env, reference videos/frames or
     transcripts of other creators. Free Actions minutes only (public repo, standard runners).
+- **RENDER PERFORMANCE + SPENDING CONTROLS (user, 2026-12-04):** step 1 (free optimisations) approved; nothing paid.
+  - Previews use `parts=20` (the free plan's 20 concurrent jobs; studio-produce's default). Measured baseline
+    (gravity, 1,022 frames): ~13 s/frame on a 4-core runner at preview quality; 10 parts = 28.5 min render stage.
+  - `render-bench.yml` times the same frames per variant and compares pixels with the baseline (PSNR):
+    `gh workflow run render-bench.yml -f frames=600-659 -f quality=preview`. Flags: `--persistent` (Cycles
+    persistent data), `--device OPTIX|CUDA` (GPU). Adopt a flag in production only if it is faster AND visually
+    identical (>= ~45 dB, or the baseline's own re-render noise).
+  - RunPod GPU benchmark (step 2) is PREPARED, NOT ACTIVE: `studio/ci/runpod_bench.py` + `pod_job.sh`, the gpu job
+    in render-bench.yml. It runs only with the user's approval of the exact cost (`gpu_approved_usd`), the repo
+    variable `RUNPOD_ENABLED=true` and the secret `RUNPOD_API_KEY`. Never set those without the user's explicit OK.
+    Controls: prepaid balance only (the real hard cap; refuses POSTPAID or a balance above `--max-balance`),
+    worst case (max $/h x max minutes) <= approved, real pod price <= max, one pod, deadline, terminate in
+    `finally` + `--reap` job `if: always()`, in-pod self-terminate watchdog. A budget alert is not a limit.
+  - No subscriptions or purchases (Epidemic Sound, Gemini paid, BlenderKit, ActorCore, VPS) without the user's
+    explicit approval of the exact cost.
 - Rendering: no local Blender any more (`preview.sh` / local animatic = superseded by studio-validate.yml, see
   CLOUD-FIRST above); single-script renders on Actions:
   `gh workflow run studio.yml -f script=studio/render_board.py -f frames="1-N" -f parts=20 -f args="--board studio/boards/X.json [--res 0.34 --samples 10 --fast]"`
