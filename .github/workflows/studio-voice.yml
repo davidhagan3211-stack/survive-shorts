@@ -56,6 +56,8 @@ jobs:
         run: |
           [[ "$STORY" =~ ^studio/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
           export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('studio/narrator.json'))['voice_id'])")
+          ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('studio/narrator.json'))['settings']))")
+          export ELEVENLABS_SETTINGS
           python free/voice.py "$STORY"
       - uses: actions/upload-artifact@v4
         with:

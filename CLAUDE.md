@@ -125,7 +125,12 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   10. Never expose Telegram or other secrets in logs or source control. Never purchase anything without asking.
   11. Order: 5-s demo approved -> 33-s blizzard story -> a completely different story (different set, different
       actions) to prove the engine is reusable.
-- **NARRATOR (user, 2026-12-04, later the same day): the previous lock is OVERRIDDEN.** The old narrator
+- **NARRATOR = ElevenLabs voice `rU18Fk3uSDhmg5Xh41o4` (user, 2026-12-04, FINAL and permanent; overrides Brian and every
+  earlier pick below).** Every Never Solved studio production uses it (`studio/narrator.json`: voice_id, eleven_v3,
+  stability 0.5 + similarity 0.8, delivery notes). Pace 165-180 wpm after `tighten_voice.py`, natural variation for
+  suspense and comic beats, never monotone or artificially fast. **Never substitute another voice without the user's
+  approval.** The API key can't read voice metadata (no voices_read permission), so licensing is the user's call.
+- (history) **NARRATOR (user, 2026-12-04, later the same day): the previous lock is OVERRIDDEN.** The old narrator
   (ElevenLabs voice 8GmsjNWRZ3Rk8VmRpvBZ) is too flat for short-form entertainment and is retired. Wanted: an
   energetic, youthful-but-mature, confident, charismatic, slightly mischievous male storyteller who performs the
   story (hook = excitement, discovery = disbelief, danger = urgency, escalation = faster, suspense = controlled

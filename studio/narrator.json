@@ -1,9 +1,15 @@
 {
- "_doc": "The studio's narrator (user pick 2026-12-04: audition candidate 2). Read by .github/workflows/studio-voice.yml, which passes voice_id to free/voice.py. Premade ElevenLabs voice IDs are public, not secrets; the API key stays a secret. The daily stickman bot keeps the ELEVENLABS_VOICE_ID secret.",
+ "_doc": "The studio's ONLY narrator (user decision 2026-12-04, permanent: overrides Brian and every earlier pick; never substitute another voice without the user's approval). Read by .github/workflows/studio-voice.yml, which passes voice_id and settings to free/voice.py. The API key stays a secret. The daily stickman bot keeps the ELEVENLABS_VOICE_ID secret.",
  "provider": "ElevenLabs",
- "name": "Brian",
- "voice_id": "nPczCjzI2devNBz1zQrb",
+ "name": "Never Solved narrator (user's voice rU18Fk3uSDhmg5Xh41o4)",
+ "voice_id": "rU18Fk3uSDhmg5Xh41o4",
  "model": "eleven_v3",
- "settings": {"stability": 0.5},
- "delivery": "Dramatic cinematic storyteller: deep, resonant. Perform, don't read: excitement on the hook, disbelief on discoveries, rising urgency in danger, short controlled pauses for suspense, dry deadpan on comedy beats, a clear stressed punchline. Pauses are trimmed to <= 0.35 s except deliberate comic beats."
+ "settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "use_speaker_boost": true
+ },
+ "settings_why": "eleven_v3 stability 0.5 = 'Natural': emotional range driven by the audio tags at sentence starts, without the drift/mispronunciations of 0.0 'Creative'; similarity 0.8 keeps the voice's identity.",
+ "pace": "165-180 words per minute after studio/director/tighten_voice.py (--max 0.16, one or two deliberate comic beats); never time-stretch more than ~8%.",
+ "delivery": "Energetic, expressive storyteller: excitement on the hook, disbelief on discoveries, rising urgency in danger, short controlled pauses for suspense, dry deadpan on comedy beats, a clearly stressed punchline. Never monotone, never rushed."
 }

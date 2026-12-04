@@ -20,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MODEL = "eleven_v3"
 SETTINGS = {"stability": 0.5}          # "Natural": the setting of the sample the user picked (4_my_voice)
+if os.environ.get("ELEVENLABS_SETTINGS"):     # (2026-12-04, additive) studio narrator settings from studio/narrator.json
+    SETTINGS = json.loads(os.environ["ELEVENLABS_SETTINGS"])
 
 
 def key(name):
