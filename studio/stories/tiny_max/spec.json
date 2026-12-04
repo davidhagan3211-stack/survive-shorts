@@ -38,14 +38,14 @@
      90.0
     ],
     [
-     11.875,
+     11.873,
      -64.0,
      -14.0,
      0.0,
      90.0
     ],
     [
-     12.775,
+     12.773,
      -50.0,
      -17.6,
      0.0,
@@ -53,7 +53,7 @@
      "via"
     ],
     [
-     16.461,
+     16.679,
      -6.1,
      -18.0,
      0.0,
@@ -61,28 +61,28 @@
      "via"
     ],
     [
-     21.397,
+     21.393,
      24.4,
      -18.0,
      0.0,
      90.0
     ],
     [
-     21.846999999999998,
+     21.843,
      21.5,
      -18.0,
      0.0,
      90.0
     ],
     [
-     22.546999999999997,
+     22.543,
      21.5,
      -18.0,
      0.0,
      21.0
     ],
     [
-     26.423,
+     26.694,
      29.5,
      -40.0,
      0.0,
@@ -90,21 +90,21 @@
      "via"
     ],
     [
-     28.8,
+     28.797,
      29.5,
      -60.0,
      0.0,
      0.0
     ],
     [
-     29.6,
+     29.597,
      29.5,
      -60.0,
      0.0,
      120.0
     ],
     [
-     31.036,
+     32.331,
      42.0,
      -46.0,
      0.0,
@@ -112,21 +112,21 @@
      "via"
     ],
     [
-     32.036,
+     33.331,
      42.0,
      -40.0,
      0.0,
      -90.0
     ],
     [
-     36.189,
+     36.644,
      42.0,
      -40.0,
      0.0,
      -90.0
     ],
     [
-     41.4,
+     40.559,
      30.0,
      -40.0,
      0.0,
@@ -152,14 +152,14 @@
      0.0
     ],
     [
-     11.525,
+     11.523,
      -10.8,
      -3.3,
      45.0,
      0.0
     ],
     [
-     11.575,
+     11.573,
      -1.0,
      -21.0,
      0.0,
@@ -172,11 +172,11 @@
      1
     ],
     [
-     7.316,
+     7.883,
      0
     ],
     [
-     11.575,
+     11.573,
      1
     ]
    ]
@@ -196,11 +196,11 @@
      0
     ],
     [
-     7.316,
+     7.883,
      1
     ],
     [
-     11.575,
+     11.573,
      0
     ]
    ]
@@ -213,21 +213,21 @@
     0.0
    ],
    [
-    11.575,
+    11.572999999999999,
     0.0
    ],
    [
-    11.675,
+    11.673,
     5.0,
     "#bfe6ff"
    ],
    [
-    35.739000000000004,
+    36.194,
     5.0,
     "#bfe6ff"
    ],
    [
-    35.789,
+    36.244,
     9.0,
     "#ff2a1e"
    ]
@@ -238,17 +238,17 @@
     0.0
    ],
    [
-    11.625,
+    11.623,
     4.0,
     "#38ff8c"
    ],
    [
-    35.739000000000004,
+    36.194,
     4.0,
     "#38ff8c"
    ],
    [
-    35.789,
+    36.244,
     6.0,
     "#ff2a1e"
    ]
@@ -256,31 +256,31 @@
  },
  "sfx": [
   [
-   11.675,
+   11.673,
    "vac_on"
   ],
   [
-   9.057,
+   9.159,
    "whoosh"
   ],
   [
-   16.461,
+   16.679,
    "vac_bump"
   ],
   [
-   16.511,
+   16.729,
    "whoosh"
   ],
   [
-   21.397,
+   21.393,
    "vac_bump"
   ],
   [
-   26.173,
+   26.444,
    "whoosh"
   ],
   [
-   35.789,
+   36.244,
    "vac_red"
   ]
  ],
@@ -290,11 +290,11 @@
    "off"
   ],
   [
-   27.25,
+   27.247,
    "wake"
   ],
   [
-   32.536,
+   33.831,
    "locked"
   ]
  ],
@@ -341,7 +341,7 @@
      "nina",
      "rise",
      2.08,
-     2.845,
+     3.856,
      {}
     ],
     [
@@ -426,7 +426,7 @@
    }
   },
   {
-   "t0": 1.995,
+   "t0": 3.006,
    "role": "setup",
    "shows": "over his shoulder at the table edge: far below, his phone on the floorboards",
    "reveals": "the goal, and the drop",
@@ -454,8 +454,8 @@
     [
      "nina",
      "walk",
-     2.895,
-     3.845,
+     3.906,
+     4.856,
      {
       "to": [
        -6.0,
@@ -466,8 +466,8 @@
     [
      "nina",
      "crouch",
-     3.845,
-     5.266,
+     4.856,
+     5.833,
      {
       "depth": 0.3
      }
@@ -475,7 +475,7 @@
     [
      "nina",
      "look",
-     2.395,
+     3.406,
      null,
      {
       "at": [
@@ -488,7 +488,7 @@
     [
      "nina",
      "face",
-     2.495,
+     3.506,
      null,
      {
       "face": "concentrating"
@@ -509,7 +509,7 @@
    }
   },
   {
-   "t0": 3.945,
+   "t0": 4.956,
    "role": "problem",
    "shows": "from the floor, looking straight up the table leg: Max is a speck at the top edge",
    "reveals": "a very long way down",
@@ -535,7 +535,7 @@
     [
      "nina",
      "look",
-     3.995,
+     5.006,
      null,
      {
       "at": [
@@ -560,7 +560,7 @@
    }
   },
   {
-   "t0": 5.566,
+   "t0": 6.133,
    "role": "help",
    "shows": "full on the table: he gets up, turns to the folded paper napkin beside him and grabs its corner",
    "reveals": "his plan",
@@ -576,15 +576,15 @@
     [
      "nina",
      "rise",
-     5.266,
-     5.866,
+     5.833,
+     6.433,
      {}
     ],
     [
      "nina",
      "turn",
-     5.866,
-     6.466,
+     6.433,
+     7.033,
      {
       "toward": [
        -8.0,
@@ -595,8 +595,8 @@
     [
      "nina",
      "reach",
-     6.466,
-     7.366,
+     7.033,
+     7.933,
      {
       "hand": "R",
       "at": [
@@ -612,7 +612,7 @@
     [
      "nina",
      "face",
-     5.916,
+     6.483,
      null,
      {
       "face": "determined"
@@ -621,7 +621,7 @@
     [
      "nina",
      "look",
-     5.916,
+     6.483,
      null,
      {
       "at": [
@@ -646,7 +646,7 @@
    }
   },
   {
-   "t0": 7.316,
+   "t0": 7.883,
    "role": "help",
    "shows": "low: he heaves the napkin up over his head like a sail and turns to face the drop",
    "reveals": "the parachute",
@@ -663,15 +663,15 @@
     [
      "nina",
      "hold_up",
-     7.366,
-     11.875,
+     7.933,
+     11.873,
      {}
     ],
     [
      "nina",
      "turn",
-     7.516,
-     8.807,
+     8.083,
+     8.909,
      {
       "toward": [
        -6.0,
@@ -682,7 +682,7 @@
     [
      "nina",
      "face",
-     7.416,
+     7.983,
      null,
      {
       "face": "joy"
@@ -691,7 +691,7 @@
     [
      "nina",
      "look",
-     7.616,
+     8.183,
      null,
      {
       "at": [
@@ -716,7 +716,7 @@
    }
   },
   {
-   "t0": 8.807,
+   "t0": 8.909,
    "role": "problem",
    "shows": "wide, mid-air: he steps off the edge; the napkin canopy catches the air and he drifts down past the table leg",
    "reveals": "it works",
@@ -736,8 +736,8 @@
     [
      "nina",
      "float",
-     8.907,
-     11.575,
+     9.009,
+     11.573,
      {
       "path": [
        [
@@ -786,7 +786,7 @@
     [
      "nina",
      "face",
-     9.507,
+     9.609,
      null,
      {
       "face": "joy"
@@ -807,7 +807,7 @@
    }
   },
   {
-   "t0": 10.507,
+   "t0": 10.609,
    "role": "problem",
    "shows": "low on the floor: he drifts down into frame and lands gently on his backside; the napkin settles beside him",
    "reveals": "a perfect landing",
@@ -827,8 +827,8 @@
     [
      "nina",
      "land",
-     11.575,
-     12.475,
+     11.573,
+     12.473,
      {
       "at": [
        -4.0,
@@ -840,7 +840,7 @@
     [
      "nina",
      "face",
-     11.675,
+     11.673,
      null,
      {
       "face": "relief"
@@ -861,7 +861,7 @@
    }
   },
   {
-   "t0": 11.575,
+   "t0": 11.573,
    "role": "suspense",
    "shows": "low and wide at the dock: a robot vacuum the size of a lorry; its eye lights up and it rolls off the dock",
    "reveals": "a new danger",
@@ -882,7 +882,7 @@
     [
      "nina",
      "face",
-     11.675,
+     11.673,
      null,
      {
       "face": "relief"
@@ -903,7 +903,7 @@
    }
   },
   {
-   "t0": 13.275,
+   "t0": 13.273,
    "role": "suspense",
    "shows": "close: Max, still sitting, turns at the sound; his face falls",
    "reveals": "he sees it",
@@ -919,14 +919,14 @@
     [
      "nina",
      "rise",
-     12.575,
-     13.425,
+     12.573,
+     13.423,
      {}
     ],
     [
      "nina",
      "look",
-     13.275,
+     13.273,
      null,
      {
       "at": [
@@ -939,7 +939,7 @@
     [
      "nina",
      "face",
-     13.375,
+     13.373,
      null,
      {
       "face": "shock"
@@ -948,8 +948,8 @@
     [
      "nina",
      "jolt",
-     13.475,
-     13.875,
+     13.473,
+     13.873,
      {}
     ]
    ],
@@ -967,7 +967,7 @@
    }
   },
   {
-   "t0": 14.205,
+   "t0": 14.411,
    "role": "suspense",
    "shows": "tracking: he sprints along the floorboards; the vacuum fills the background, gaining",
    "reveals": "the chase",
@@ -983,8 +983,8 @@
     [
      "nina",
      "turn",
-     13.475,
-     13.555,
+     13.473,
+     13.761,
      {
       "toward": [
        20.0,
@@ -995,8 +995,8 @@
     [
      "nina",
      "run",
-     13.605,
-     16.261,
+     13.811,
+     16.479,
      {
       "to": [
        4.5,
@@ -1007,14 +1007,14 @@
     [
      "nina",
      "flail",
-     14.405,
-     15.555,
+     14.611,
+     15.761,
      {}
     ],
     [
      "nina",
      "face",
-     14.305,
+     14.511,
      null,
      {
       "face": "panic"
@@ -1023,7 +1023,7 @@
     [
      "nina",
      "look",
-     14.855,
+     15.061,
      null,
      {
       "at": [
@@ -1036,7 +1036,7 @@
     [
      "nina",
      "look",
-     15.555,
+     15.761,
      null,
      {
       "at": [
@@ -1061,7 +1061,7 @@
    }
   },
   {
-   "t0": 16.111,
+   "t0": 16.329,
    "role": "problem",
    "shows": "low side-on: the bumper hits him and flips him up into the air",
    "reveals": "it ran him over",
@@ -1085,44 +1085,44 @@
     [
      "nina",
      "float",
-     16.461,
-     17.410999999999998,
+     16.679,
+     17.628999999999998,
      {
       "path": [
        [
-        16.610999999999997,
-        5.891701535712311,
+        16.828999999999997,
+        7.177447349965832,
         -18.0,
         3.2
        ],
        [
-        16.761,
-        2.928900550579523,
+        16.979,
+        4.28508418535656,
         -18.0,
         8.600000000000001
        ],
        [
-        16.910999999999998,
-        -1.8396438059154354,
+        17.128999999999998,
+        -0.42385570046307564,
         -18.0,
         9.9
        ],
        [
-        17.410999999999998,
-        3.802980955109451,
+        17.628999999999998,
+        5.337216850998335,
         -18.0,
         5.6000000000000005
        ]
       ],
       "spin": [
        [
-        16.910999999999998,
+        17.128999999999998,
         -2.6,
         0.2,
         0.0
        ],
        [
-        17.410999999999998,
+        17.628999999999998,
         0.0,
         0.0,
         0.0
@@ -1135,14 +1135,14 @@
     [
      "nina",
      "flail",
-     16.461,
-     17.410999999999998,
+     16.679,
+     17.628999999999998,
      {}
     ],
     [
      "nina",
      "face",
-     16.461,
+     16.679,
      null,
      {
       "face": "panic"
@@ -1163,7 +1163,7 @@
    }
   },
   {
-   "t0": 17.360999999999997,
+   "t0": 17.578999999999997,
    "role": "turn",
    "shows": "high: he lands on the moving lid, sits up dazed as the floor slides past below",
    "reveals": "he's riding it",
@@ -1181,8 +1181,8 @@
     [
      "nina",
      "ride",
-     17.410999999999998,
-     26.173,
+     17.628999999999998,
+     26.444,
      {
       "path": [
        [
@@ -1193,14 +1193,14 @@
         90.0
        ],
        [
-        11.875,
+        11.873,
         -64.0,
         -14.0,
         0.0,
         90.0
        ],
        [
-        12.775,
+        12.773,
         -50.0,
         -17.6,
         0.0,
@@ -1208,7 +1208,7 @@
         "via"
        ],
        [
-        16.461,
+        16.679,
         -6.1,
         -18.0,
         0.0,
@@ -1216,28 +1216,28 @@
         "via"
        ],
        [
-        21.397,
+        21.393,
         24.4,
         -18.0,
         0.0,
         90.0
        ],
        [
-        21.846999999999998,
+        21.843,
         21.5,
         -18.0,
         0.0,
         90.0
        ],
        [
-        22.546999999999997,
+        22.543,
         21.5,
         -18.0,
         0.0,
         21.0
        ],
        [
-        26.423,
+        26.694,
         29.5,
         -40.0,
         0.0,
@@ -1245,21 +1245,21 @@
         "via"
        ],
        [
-        28.8,
+        28.797,
         29.5,
         -60.0,
         0.0,
         0.0
        ],
        [
-        29.6,
+        29.597,
         29.5,
         -60.0,
         0.0,
         120.0
        ],
        [
-        31.036,
+        32.331,
         42.0,
         -46.0,
         0.0,
@@ -1267,21 +1267,21 @@
         "via"
        ],
        [
-        32.036,
+        33.331,
         42.0,
         -40.0,
         0.0,
         -90.0
        ],
        [
-        36.189,
+        36.644,
         42.0,
         -40.0,
         0.0,
         -90.0
        ],
        [
-        41.4,
+        40.559,
         30.0,
         -40.0,
         0.0,
@@ -1295,14 +1295,14 @@
     [
      "nina",
      "dazed",
-     17.511,
-     19.723,
+     17.729,
+     19.722,
      {}
     ],
     [
      "nina",
      "face",
-     17.511,
+     17.729,
      null,
      {
       "face": "dazed"
@@ -1323,7 +1323,7 @@
    }
   },
   {
-   "t0": 19.623,
+   "t0": 19.622,
    "role": "turn",
    "shows": "medium, riding: the daze clears; he grins and points the way ahead like a captain",
    "reveals": "smug",
@@ -1340,7 +1340,7 @@
     [
      "nina",
      "face",
-     19.723,
+     19.722,
      null,
      {
       "face": "smug"
@@ -1349,8 +1349,8 @@
     [
      "nina",
      "point",
-     19.823,
-     21.097,
+     19.822,
+     21.093,
      {
       "at": [
        40.0,
@@ -1374,7 +1374,7 @@
    }
   },
   {
-   "t0": 20.447,
+   "t0": 20.443,
    "role": "problem",
    "shows": "wide: he leans and pushes on the lid, but the vacuum bonks straight into a chair leg, backs off and turns on its own",
    "reveals": "no steering",
@@ -1395,8 +1395,8 @@
     [
      "nina",
      "brace",
-     20.597,
-     21.397,
+     20.593,
+     21.393,
      {
       "blend": 8
      }
@@ -1404,7 +1404,7 @@
     [
      "nina",
      "face",
-     20.647,
+     20.643,
      null,
      {
       "face": "annoyed"
@@ -1413,14 +1413,14 @@
     [
      "nina",
      "recoil",
-     21.397,
-     21.997,
+     21.393,
+     21.993000000000002,
      {}
     ],
     [
      "nina",
      "face",
-     21.447,
+     21.443,
      null,
      {
       "face": "wince"
@@ -1441,7 +1441,7 @@
    }
   },
   {
-   "t0": 21.947,
+   "t0": 21.943,
    "role": "problem",
    "shows": "close from behind his shoulder: the vacuum swivels and sets off the wrong way; he shrugs",
    "reveals": "not an option",
@@ -1458,8 +1458,8 @@
     [
      "nina",
      "shrug",
-     22.246999999999996,
-     23.046999999999997,
+     22.243,
+     23.043,
      {
       "blend": 12
      }
@@ -1467,7 +1467,7 @@
     [
      "nina",
      "face",
-     22.147,
+     22.143,
      null,
      {
       "face": "sarcastic"
@@ -1488,7 +1488,7 @@
    }
   },
   {
-   "t0": 23.915,
+   "t0": 23.917,
    "role": "turn",
    "shows": "riding OTS: the phone comes into view ahead, right beside their path; he leans forward and points",
    "reveals": "luck",
@@ -1505,7 +1505,7 @@
     [
      "nina",
      "face",
-     23.965,
+     23.967,
      null,
      {
       "face": "surprised"
@@ -1514,8 +1514,8 @@
     [
      "nina",
      "point",
-     24.265,
-     25.973,
+     24.267,
+     26.244,
      {
       "at": [
        14.0,
@@ -1527,7 +1527,7 @@
     [
      "nina",
      "look",
-     24.065,
+     24.067,
      null,
      {
       "at": [
@@ -1552,7 +1552,7 @@
    }
   },
   {
-   "t0": 26.072999999999997,
+   "t0": 26.343999999999998,
    "role": "turn",
    "shows": "wide low: he springs off the lid and arcs through the air towards the phone",
    "reveals": "he jumped",
@@ -1572,18 +1572,18 @@
     [
      "nina",
      "float",
-     26.173,
-     27.122999999999998,
+     26.444,
+     27.394,
      {
       "path": [
        [
-        26.622999999999998,
+        26.894,
         21.5,
         -40.2,
         11.0
        ],
        [
-        27.122999999999998,
+        27.394,
         13.6,
         -40.0,
         2.5
@@ -1591,13 +1591,13 @@
       ],
       "spin": [
        [
-        26.673,
+        26.944,
         -0.4,
         0.0,
         0.0
        ],
        [
-        27.122999999999998,
+        27.394,
         -0.1,
         0.0,
         0.0
@@ -1610,14 +1610,14 @@
     [
      "nina",
      "flail",
-     26.273,
-     27.173,
+     26.544,
+     27.444,
      {}
     ],
     [
      "nina",
      "face",
-     26.173,
+     26.444,
      null,
      {
       "face": "determined"
@@ -1638,7 +1638,7 @@
    }
   },
   {
-   "t0": 27.023,
+   "t0": 27.294,
    "role": "turn",
    "shows": "low on the phone: he slams onto the glass; the screen wakes up in a glow of colour under him",
    "reveals": "he made it",
@@ -1658,8 +1658,8 @@
     [
      "nina",
      "land",
-     27.122999999999998,
-     28.8,
+     27.394,
+     28.797,
      {
       "at": [
        13.6,
@@ -1671,7 +1671,7 @@
     [
      "nina",
      "face",
-     27.173,
+     27.444,
      null,
      {
       "face": "wince"
@@ -1680,8 +1680,8 @@
     [
      "nina",
      "rise",
-     28.7,
-     29.306,
+     28.697,
+     29.586,
      {}
     ]
    ],
@@ -1699,7 +1699,7 @@
    }
   },
   {
-   "t0": 29.006,
+   "t0": 29.286,
    "role": "payoff",
    "shows": "medium: on the glowing screen he throws both fists up in triumph",
    "reveals": "victory",
@@ -1717,8 +1717,8 @@
     [
      "nina",
      "fists_up",
-     29.206,
-     30.156,
+     29.486,
+     30.436,
      {
       "blend": 12
      }
@@ -1726,7 +1726,7 @@
     [
      "nina",
      "face",
-     29.256,
+     29.536,
      null,
      {
       "face": "joy"
@@ -1747,7 +1747,7 @@
    }
   },
   {
-   "t0": 30.156,
+   "t0": 30.436,
    "role": "twist",
    "shows": "full: he marches along the screen to the camera lens at the top and leans over it, face to the lens",
    "reveals": "unlocking",
@@ -1764,8 +1764,8 @@
     [
      "nina",
      "turn",
-     29.956,
-     30.656,
+     30.236,
+     30.936,
      {
       "toward": [
        0.0,
@@ -1776,8 +1776,8 @@
     [
      "nina",
      "walk",
-     30.656,
-     32.136,
+     30.936,
+     33.431,
      {
       "to": [
        10.98,
@@ -1787,8 +1787,27 @@
     ],
     [
      "nina",
+     "face",
+     31.931,
+     null,
+     {
+      "face": "smug"
+     }
+    ],
+    [
+     "nina",
+     "brush_shoulder",
+     32.031,
+     33.331,
+     {
+      "times": 2,
+      "blend": 10
+     }
+    ],
+    [
+     "nina",
      "look",
-     31.936,
+     33.231,
      null,
      {
       "at": [
@@ -1801,7 +1820,7 @@
     [
      "nina",
      "face",
-     31.986,
+     33.281,
      null,
      {
       "face": "concentrating"
@@ -1822,7 +1841,7 @@
    }
   },
   {
-   "t0": 32.136,
+   "t0": 33.431,
    "role": "twist",
    "shows": "insert, looking down at the screen: a red padlock shakes no; his huge tiny face hangs over the lens",
    "reveals": "it doesn't know him",
@@ -1850,7 +1869,7 @@
     [
      "nina",
      "face",
-     32.586,
+     33.881,
      null,
      {
       "face": "disbelief"
@@ -1859,8 +1878,8 @@
     [
      "nina",
      "jolt",
-     32.586,
-     32.986,
+     33.881,
+     34.281,
      {}
     ]
    ],
@@ -1878,7 +1897,7 @@
    }
   },
   {
-   "t0": 33.936,
+   "t0": 35.231,
    "role": "twist",
    "shows": "close: Max stares down at the lock, utterly unimpressed",
    "reveals": "(comic pause)",
@@ -1894,7 +1913,7 @@
     [
      "nina",
      "face",
-     33.986,
+     35.281,
      null,
      {
       "face": "unimpressed"
@@ -1903,7 +1922,7 @@
     [
      "nina",
      "look",
-     34.036,
+     35.331,
      null,
      {
       "at": [
@@ -1916,8 +1935,8 @@
     [
      "nina",
      "scratch_head",
-     33.136,
-     34.636,
+     34.431,
+     35.931,
      {
       "blend": 10
      }
@@ -1925,8 +1944,8 @@
     [
      "nina",
      "shrug",
-     34.736,
-     35.436,
+     36.031,
+     36.731,
      {
       "blend": 10
      }
@@ -1946,7 +1965,7 @@
    }
   },
   {
-   "t0": 35.589,
+   "t0": 36.044,
    "role": "suspense",
    "shows": "low wide: across the floor the vacuum turns towards him; its eye flicks from white to red; it comes",
    "reveals": "it's back",
@@ -1970,7 +1989,7 @@
     [
      "nina",
      "face",
-     35.689,
+     36.144,
      null,
      {
       "face": "unimpressed"
@@ -1979,15 +1998,15 @@
     [
      "nina",
      "jolt",
-     36.089,
-     36.489,
+     36.544,
+     36.944,
      {}
     ],
     [
      "nina",
      "turn",
-     36.239,
-     37.489,
+     36.694,
+     37.944,
      {
       "toward": [
        30.0,
@@ -1998,7 +2017,7 @@
     [
      "nina",
      "look",
-     36.589,
+     37.044,
      null,
      {
       "at": [
@@ -2023,7 +2042,7 @@
    }
   },
   {
-   "t0": 37.389,
+   "t0": 37.844,
    "role": "twist",
    "shows": "over his shoulder: the red-eyed vacuum swings round and bears down on the phone, filling the frame",
    "reveals": "it knows him",
@@ -2038,7 +2057,7 @@
     [
      "nina",
      "face",
-     37.589,
+     38.044,
      null,
      {
       "face": "scared"
@@ -2047,8 +2066,8 @@
     [
      "nina",
      "recoil",
-     37.789,
-     38.489,
+     38.244,
+     38.944,
      {}
     ]
    ],
@@ -2066,7 +2085,7 @@
    }
   },
   {
-   "t0": 38.789,
+   "t0": 39.244,
    "role": "twist",
    "shows": "close: Max turns back to us, the red glow on his face, and cowers as the machine's shadow falls over him",
    "reveals": "immediately",
@@ -2085,7 +2104,7 @@
     [
      "nina",
      "look",
-     38.839,
+     39.294,
      null,
      {
       "at": [
@@ -2098,7 +2117,7 @@
     [
      "nina",
      "face",
-     38.889,
+     39.344,
      null,
      {
       "face": "panic"
@@ -2107,15 +2126,15 @@
     [
      "nina",
      "cower",
-     39.089,
-     41.5,
+     39.544,
+     40.659,
      {}
     ],
     [
      "nina",
      "jolt",
-     40.6,
-     41.0,
+     39.759,
+     40.159,
      {}
     ]
    ],

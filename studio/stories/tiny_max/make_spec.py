@@ -246,6 +246,7 @@ B("S12-0.05", "payoff", "medium: on the glowing screen he throws both fists up i
 B("S12+1.1", "twist", "full: he marches along the screen to the camera lens at the top and leans over it, face to the lens",
   "unlocking", {"type": "full", "az": -60, "height": 1.0, "dist": 4.5, "rel": True, "lens": 28, "follow": 1.0},
   [[M, "turn", "S12+0.9", "S12+1.6", {"toward": [0.0, -40.0]}], [M, "walk", "S12+1.6", "S13+1.7", {"to": [PH_CAM[0] + 1.3, -40.0]}],
+   [M, "face", "S13+0.2", None, {"face": "smug"}], [M, "brush_shoulder", "S13+0.3", "S13+1.6", {"times": 2, "blend": 10}],
    [M, "look", "S13+1.5", None, {"at": PH_CAM}], [M, "face", "S13+1.55", None, {"face": "concentrating"}]],
   st("Unfortunately,", "he walks the length of the phone and bends to the camera dot", "unlock it",
      "walks, leans in", "-", "the screen's glow", "focused", "full, side-on", "steps on glass", "Max at the camera end"))
