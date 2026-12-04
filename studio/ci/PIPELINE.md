@@ -53,3 +53,9 @@ gh workflow run studio-restart.yml -f run_id=<run> -f stage=notify     # re-send
 - Test hook: `test_sim="retry:5,6;lost:25"` drops frames after the first render pass or at the end of a part, to
   exercise the in-job retry and the refill stage. Never use it for real productions.
 - The old `studio.yml` remains for stills and one-off scripts (model sheets, turnarounds).
+
+## Re-rendering only changed shots (2026-12-04)
+`resume_run=RUN_ID@FRAMES` keeps every frame of RUN_ID except FRAMES (e.g. `47238159268@126-160,318-360,440-1039`),
+which are rendered again with the current board; the rest are carried over, then assemble/QC/notify run on the
+whole film. Plain `resume_run=RUN_ID` still means "render only what is missing". (GitHub allows 10 dispatch inputs,
+so this rides on `resume_run` instead of a new input.) `frames.py drop DIR SPEC` does the dropping.

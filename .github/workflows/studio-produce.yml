@@ -14,7 +14,7 @@ on:
       label: {description: "Production name (blank = board name)", default: ""}
       telegram: {description: "Send results/failures to Telegram", type: boolean, default: true}
       args: {description: "Extra render args (advanced)", default: ""}
-      resume_run: {description: "Continue from this run id (keeps its frames)", default: ""}
+      resume_run: {description: "Continue from this run id (keeps its frames); RUN_ID@FRAMES re-renders FRAMES (changed shots)", default: ""}
       start_stage: {description: "render | assemble | qc | notify (later stages need resume_run)", default: "render"}
       test_sim: {description: "TEST ONLY: 'retry:FRAMES;lost:FRAMES' drops frames to exercise retries", default: ""}
   workflow_call:
@@ -74,7 +74,10 @@ jobs:
           [[ "$ARGS" =~ ^[-A-Za-z0-9_.\ ]*$ ]] || { echo "::error::args may only hold letters, digits, - _ . and spaces"; exit 1; }
           case "$STAGE" in render|assemble|qc|notify) ;; *) echo "::error::start_stage must be render, assemble, qc or notify"; exit 1;; esac
           [ "$STAGE" = render ] || [ -n "$RESUME" ] || { echo "::error::start_stage=$STAGE needs resume_run"; exit 1; }
-          [ -z "$RESUME" ] || [[ "$RESUME" =~ ^[0-9]+$ ]] || { echo "::error::resume_run must be a run id"; exit 1; }
+          REDO=""
+          if [[ "$RESUME" == *@* ]]; then REDO=${RESUME#*@}; RESUME=${RESUME%%@*}; fi
+          [ -z "$RESUME" ] || [[ "$RESUME" =~ ^[0-9]+$ ]] || { echo "::error::resume_run must be a run id (or RUN_ID@FRAMES)"; exit 1; }
+          [ -z "$REDO" ] || [[ "$REDO" =~ ^[0-9,-]+$ ]] || { echo "::error::bad redo frames '$REDO'"; exit 1; }
           [[ "$PARTS" =~ ^[0-9]+$ ]] && (( PARTS >= 1 && PARTS <= 20 )) || PARTS=20
           pip install -q pillow
           N=$(python3 studio/ci/frames.py count "$BOARD")
@@ -84,6 +87,7 @@ jobs:
           if [ -n "$RESUME" ]; then
             gh run download "$RESUME" -p 'frames-*' -D carried -R "$GITHUB_REPOSITORY" || echo "::warning::run $RESUME has no frame artifacts"
             echo "pruned unreadable carried frames: $(python3 studio/ci/frames.py prune carried)"
+            [ -z "$REDO" ] || echo "dropped carried frames to re-render: $(python3 studio/ci/frames.py drop carried "$REDO")"
             if [ "$STAGE" = qc ] || [ "$STAGE" = notify ]; then
               gh run download "$RESUME" -n production -D carried_prod -R "$GITHUB_REPOSITORY" || { echo "::error::run $RESUME has no 'production' artifact (restart from assemble instead)"; exit 1; }
             fi

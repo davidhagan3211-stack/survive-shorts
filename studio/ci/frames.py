@@ -99,6 +99,12 @@ elif cmd == "prune":                         # delete unreadable frames (and emp
     for p in gone:
         p.unlink()
     print(len(gone))
+elif cmd == "drop":                          # (2026-12-04) delete DIR's frames in SPEC so they are rendered again
+    want = set(parse(sys.argv[3]))
+    gone = [p for p in Path(sys.argv[2]).rglob("f_*.png") if int(p.stem[2:]) in want]
+    for p in gone:
+        p.unlink()
+    print(len(gone))
 elif cmd == "minus":
     missing, bad, _ = scan(sys.argv[3], parse(sys.argv[2]))
     print(compact(missing + bad))
