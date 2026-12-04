@@ -29,4 +29,5 @@ own productions with Max. One folder per reference; one consolidated guide that 
 3. Write `<id>/analysis.md` + `<id>/techniques.md`, add the line to `INDEX.md`.
 4. Merge new techniques into `STYLE_GUIDE.md` (mark the source reference id on each rule; resolve conflicts in
    favour of the user's latest explicit instruction).
-5. Never copy: no reuse of a reference's script lines, scene sequence, characters, music or voice; no voice cloning.
+5. Contact sheets (`sheet_*.png`) are kept local (git-ignored): other creators' frames never go in this public repo.
+6. Never copy: no reuse of a reference's script lines, scene sequence, characters, music or voice; no voice cloning.

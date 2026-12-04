@@ -23,3 +23,4 @@ bot_out/
 keys.env*
 !keys.example.env
 studio/references/*/sheet_*.png
+studio/references/ref*/transcript.txt
