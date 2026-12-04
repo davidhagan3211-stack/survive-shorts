@@ -136,6 +136,14 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   `studio-voice.yml` reads. The `ELEVENLABS_VOICE_ID` secret (old voice) now only serves the daily stickman bot.
   The user also asked for reference-matched auditions (`studio/references/`); a later pick replaces narrator.json.
   No purchases/subscriptions/credits without approval.
+- **CREATIVE STYLE GUIDE (user, 2026-12-04, permanent): every production follows `studio/references/STYLE_GUIDE.md`**
+  (story, script, narration, storyboard, animation, camera, editing, sound, engagement). It merges the user's
+  standards below with techniques from the user's reference videos (`studio/references/`, README there: how to add
+  a reference). Read it before writing any story, script or board. New reference from the user -> analyse with
+  /watch, add `refNN_<id>/analysis.md + techniques.md`, update INDEX.md and STYLE_GUIDE.md. Copy techniques only,
+  never a reference's script, scenes, characters, music or voice; never clone a voice. Tools it relies on:
+  `tighten_voice.py` (no dead air), `music.py` + `finish.py --music` (continuous original bed),
+  board `"caption_style": "pop"` (word-by-word captions).
 - **ENTERTAINMENT AND RETENTION STANDARDS (user, 2026-12-04, permanent, every production):**
   1. The main event happens immediately (in the first ~2 s): no seconds of face before it.
   2. A clear problem; Max gets a concrete objective; obstacles; escalation; an uncertain outcome (real danger the
