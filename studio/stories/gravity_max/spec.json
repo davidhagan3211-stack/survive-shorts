@@ -1093,7 +1093,7 @@
   {
    "t0": "S5",
    "role": "discovery",
-   "shows": "exterior, low: the street floats: a red car, wheelie bins and a bike drift up; the neighbour tumbles past with her coffee",
+   "shows": "exterior, low: the street floats: a red car, wheelie bins and a bike drift up; the neighbour tumbles past, flailing",
    "reveals": "it's the whole world",
    "shot": {
     "type": "fixed",
@@ -1637,7 +1637,7 @@
   {
    "t0": "S11",
    "role": "payoff",
-   "shows": "exterior: the car slams down on its springs, bins bounce, the bike clatters, the neighbour lands on the car roof",
+   "shows": "exterior: the car slams down on its springs, bins bounce, the bike clatters, the neighbour drops onto the road",
    "reveals": "the street crashes too",
    "shot": {
     "type": "fixed",

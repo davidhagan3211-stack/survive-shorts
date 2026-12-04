@@ -31,6 +31,7 @@ sent to Telegram for approval. **No full render and no new ElevenLabs voice take
   assets, continuity), `narration.txt` (82 words, 14 sentences), `spec.json` (22 beats, `story_standard`, every
   beat with all 10 story fields), `words_est.json` (ESTIMATED timing from `director/est_words.py`: no voice, no
   credits; 4.0 syllables/s, calibrated on the blizzard take's 4.3).
+- Source of truth: `studio/stories/gravity_max/make_spec.py` (edit it, run it -> spec.json, then compose).
 - Board `boards/gravity_max.json`: 43.87 s, `check_board.py` OK, animatic **0 FAIL** (44 continuity, 72 joint and
   24 framing WARN).
 - Low-res cloud preview: run **47241141100** (preview, 20 parts, telegram=false), started 01:12 UTC. First test of
