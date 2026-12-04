@@ -1026,6 +1026,11 @@ if TS is not None:
         return M_
     for _n in _MV:
         MV_XF[_n] = (lambda n_: (lambda f: _mv_matrix(n_, f)))(_n)
+    for t_, st_ in board.get("screen", []):            # sounds of the phone (animatic too: sound.py reads these events)
+        if st_ in ("wake", "locked"):
+            events.append(dict(f=fr(t_), type={"wake": "chime", "locked": "lock_buzz"}[st_], who="phone"))
+    for t_, ty_ in board.get("sfx", []):                # board "sfx": [[t, event type], ...] (vac_on, vac_bump, ...)
+        events.append(dict(f=fr(t_), type=ty_, who="board"))
     # canopy lines: rim of the canopy -> his hands
     _RIM = [Vector((3.6 * sx, 3.6 * sy, 0.55)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     for f in range(1, N + 1):
@@ -1070,12 +1075,9 @@ if TS is not None:
             for o in _objs["padlock_parts"]:
                 o.hide_render = st_ != "locked"; o.keyframe_insert("hide_render", frame=f_)
             if st_ == "locked":
-                events.append(dict(f=f_, type="buzz", who="phone"))
                 for k_ in range(0, 25):
                     _lock.location.x = 0.35 * math.sin(k_ * 1.9) * (1 - k_ / 25)
                     _lock.keyframe_insert("location", frame=f_ + k_)
-            elif st_ == "wake":
-                events.append(dict(f=f_, type="chime", who="phone"))
         for _n, keys_ in board.get("glow", {}).items():
             _m = _objs[_n].active_material if _objs[_n].type == "MESH" else None
             if _m is None:

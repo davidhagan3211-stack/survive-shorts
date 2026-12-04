@@ -302,6 +302,8 @@ spec = {
                    "show": [[0.0, 0], [T("S2+1.7"), 1], [T("S4+0.6"), 0]]}},
     "glow": {"vac_eye": [[0.0, 0.0], [t_go - 0.3, 0.0], [t_go - 0.2, 5.0, "#bfe6ff"], [t_red - 0.05, 5.0, "#bfe6ff"], [t_red, 9.0, "#ff2a1e"]],
              "vac_led": [[0.0, 0.0], [t_go - 0.25, 4.0, "#38ff8c"], [t_red - 0.05, 4.0, "#38ff8c"], [t_red, 6.0, "#ff2a1e"]]},
+    "sfx": [[t_go - 0.2, "vac_on"], [T("S3+0.15"), "whoosh"], [t_hit, "vac_bump"], [t_hit + 0.05, "whoosh"],
+            [t_bump, "vac_bump"], [t_leap, "whoosh"], [t_red, "vac_red"]],
     "screen": [[0.0, "off"], [T("S11+0.05"), "wake"], [T("S13+2.1"), "locked"]],
     "beats": beats}
 json.dump(spec, open(os.path.join(HERE, "spec.json"), "w"), indent=1)

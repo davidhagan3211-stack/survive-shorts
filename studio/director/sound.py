@@ -325,6 +325,43 @@ for e in ev:
     elif ty == "cut" and e.get("move") == "whip":
         whoosh(s - int(0.15 * SR), 0.3, 0.4)
 
+# ---- additions 2026-12-04 (tiny_max): the robot vacuum's motor bed follows its speed; phone + vacuum cues
+VAC = board.get("movers", {}).get("vacuum", {}).get("path")
+if VAC:
+    import os as _os
+    sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), ".."))
+    from director.movers import mover_at
+    on_t = min([e["f"] / FPS for e in ev if e["type"] == "vac_on"] or [0.0])
+    hop = 480
+    sp = []
+    for i in range(0, N, hop):
+        tt = i / SR
+        a_, b_ = mover_at(VAC, tt), mover_at(VAC, tt + 0.05)
+        sp.append(((b_[0] - a_[0]) ** 2 + (b_[1] - a_[1]) ** 2) ** 0.5 / 0.05 + abs(b_[3] - a_[3]) / 0.05 * 0.08)
+    sp = np.repeat(np.array(sp), hop)[:N]
+    lvl = np.where(t >= on_t, 0.05 + 0.3 * np.clip(sp / 15.0, 0, 1), 0.0)
+    lvl = lfilter([0.002], [1, -0.998], lvl) if lfilter else lvl
+    motor = (np.sin(2 * np.pi * 96 * t) * 0.5 + np.sin(2 * np.pi * 192 * t) * 0.25 + np.sin(2 * np.pi * 288 * t) * 0.12)
+    whirr = bandpass(noise(N), 500, 2600) * 0.8
+    bed = (motor * 0.6 + whirr) * lvl
+    L += bed * 0.9; R += bed * 0.9
+for e in ev:
+    s, ty = at(e["f"]), e["type"]
+    if ty == "chime":                                     # the screen wakes: two soft rising notes
+        tone(s, 880, 880, 0.18, 0.18, -0.1); tone(s + int(0.14 * SR), 1320, 1320, 0.3, 0.16, 0.1)
+    elif ty == "lock_buzz":                               # face not recognised: a flat double buzz
+        for k in (0, 1):
+            n = int(0.16 * SR); kk = np.arange(n) / SR
+            add(np.sign(np.sin(2 * np.pi * 150 * kk)) * env(n, 0.005, 0.03) * 0.5, s + int(k * 0.22 * SR), 0.3, 0.0)
+    elif ty == "vac_on":                                  # the vacuum wakes: a cheerful two-note beep
+        tone(s, 1046, 1046, 0.12, 0.2, 0.2); tone(s + int(0.15 * SR), 1568, 1568, 0.18, 0.2, 0.2)
+    elif ty == "vac_bump":                                # plastic bumper against the chair leg
+        impact(s, 0.6)
+        n = int(0.2 * SR); add(bandpass(noise(n), 400, 1800) * env(n, 0.002, 0.07) * 1.6, s, 0.35, 0.2)
+        tone(s + int(0.3 * SR), 700, 700, 0.1, 0.12, 0.2)
+    elif ty == "vac_red":                                 # it has seen him: a low descending tone
+        tone(s, 520, 260, 0.6, 0.28, 0.0)
+
 mix = np.stack([L, R], 1)
 mix *= 0.9 / max(1e-6, np.percentile(np.abs(mix), 99.95))
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)
