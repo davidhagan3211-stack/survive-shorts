@@ -126,6 +126,27 @@ def check(b):
         F("ending: the last beat must be a payoff or twist")
     if not any(a[1] >= D - 1.0 for a in phys):
         F("ending: no physical action starts in the last second")
+    # 7. (user, 2026-12-04) story standard: every beat documents its visible event; narration is never told by a face alone
+    if b.get("story_standard"):
+        NEED = ("narration", "visible", "motivation", "action", "object", "environment", "emotion", "camera", "sound", "continuity")
+        for i, bt in enumerate(beats):
+            st = bt.get("story") or {}
+            miss = [k for k in NEED if not str(st.get(k, "")).strip()]
+            if miss:
+                F(f"beat {i}: story fields missing: {', '.join(miss)}")
+        for s in sent:
+            a0, a1 = s[0]["s"], s[-1]["e"]
+            txt = " ".join(w["w"] for w in s)
+            over = [bt for bt in beats if bt["t"][0] < a1 and bt["t"][1] > a0]
+            shown = [bt for bt in over if (bt.get("story") or {}).get("visible", "").strip()]
+            if not shown:
+                F(f"story: no beat shows \"{txt}\" happening")
+                continue
+            def _types(bt):
+                sh = bt.get("shot")
+                return {x.get("type") for x in ([sh] if isinstance(sh, dict) else (sh or []))}
+            if all(_types(bt) <= {"close", "xclose"} for bt in over):
+                F(f"story: \"{txt}\" is only covered by face close-ups (show the event itself)")
     return fails, warns
 
 

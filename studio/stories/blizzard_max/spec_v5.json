@@ -1,0 +1,1072 @@
+{
+ "name": "blizzard_max",
+ "title": "WOULD YOU SURVIVE A BLIZZARD WITH A FLASHLIGHT? (Max)",
+ "acting": {
+  "wants": "to get out of the blizzard alive",
+  "problem": "whiteout, his tent is buried, he can't see, he has nothing but a flashlight",
+  "physical": "staggers out, braces, searches, digs in, plants the torch, signals in threes, backs off, falls, celebrates",
+  "changes": "his signal brings the plow; the storm clears at dawn",
+  "emotion": "shock -> fear -> grit -> panic -> focus -> hope -> terror -> joy -> sarcasm",
+  "surprise": "the huge lights are a snowplow - and the driver only wanted directions",
+  "ending": "deadpan look to camera, he points the way"
+ },
+ "sentences_check": 12,
+ "tail": 1.6,
+ "set": "blizzard",
+ "storm": 1.0,
+ "cast": {
+  "nina": {
+   "at": [
+    1.08,
+    0.7
+   ],
+   "face": -24,
+   "torch": true,
+   "style": "max"
+  }
+ },
+ "plow": [
+  [
+   0,
+   40,
+   0
+  ],
+  [
+   "S6+0.35",
+   30,
+   0
+  ],
+  [
+   "S6+0.7",
+   30,
+   1
+  ],
+  [
+   "S7",
+   24,
+   1
+  ],
+  [
+   "S8-0.15",
+   6.5,
+   1
+  ],
+  [
+   40,
+   6.5,
+   1
+  ]
+ ],
+ "env": {
+  "bury_tent": [
+   "S2+0.2",
+   "S2+2.4",
+   [
+    1.0,
+    1.2,
+    1.25
+   ]
+  ],
+  "fog": [
+   [
+    0,
+    1.0
+   ],
+   [
+    "S3-0.2",
+    1.0
+   ],
+   [
+    "S3+0.5",
+    4.0
+   ],
+   [
+    "S4+0.1",
+    4.0
+   ],
+   [
+    "S4+1.0",
+    1.5
+   ],
+   [
+    "S7+0.5",
+    1.5
+   ],
+   [
+    "S8",
+    0.55
+   ],
+   [
+    "S9",
+    0.5
+   ],
+   [
+    "S9+1.6",
+    0.35
+   ]
+  ],
+  "dawn": [
+   [
+    "S9-0.1",
+    0.0
+   ],
+   [
+    "S9+1.6",
+    1.0
+   ]
+  ]
+ },
+ "beats": [
+  {
+   "t0": 0.0,
+   "role": "hook",
+   "shows": "Max staggers out of his tent straight into a howling blizzard",
+   "reveals": "who, where, the danger",
+   "shot": {
+    "type": "low",
+    "az": -40,
+    "dist": 2.6,
+    "height": 0.4,
+    "lens": 26,
+    "follow": 0.6
+   },
+   "do": [
+    [
+     "nina",
+     "stumble",
+     0.0,
+     1.0,
+     {
+      "by": 0.8
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     0.0,
+     0.6,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     0.0,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "torch",
+     0.0,
+     null,
+     {
+      "state": "off"
+     }
+    ],
+    [
+     "nina",
+     "brace",
+     0.9,
+     "S0+2.2",
+     {
+      "hold": false
+     }
+    ],
+    [
+     "nina",
+     "face",
+     1.0,
+     null,
+     {
+      "face": "cold"
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S0+2.2",
+   "role": "setup",
+   "shows": "close: he squints into the whiteout, scanning left and right",
+   "reveals": "no landmarks, nothing to see",
+   "shot": {
+    "type": "close",
+    "az": 0,
+    "lens": 45,
+    "move": "push",
+    "amount": 0.1,
+    "handheld": 0.6,
+    "dist": 1.4
+   },
+   "do": [
+    [
+     "nina",
+     "look_around",
+     "S0+2.2",
+     "S1",
+     {
+      "angle": 60,
+      "face": "scared"
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S1",
+   "role": "discovery",
+   "shows": "low hero: he raises the flashlight and clicks it on - the beam cuts the storm",
+   "reveals": "his only tool",
+   "shot": {
+    "type": "medium",
+    "az": -35,
+    "dist": 1.7,
+    "height": 0.9,
+    "lens": 32,
+    "on": "head_torch_mid",
+    "move": "push",
+    "amount": 0.15
+   },
+   "do": [
+    [
+     "nina",
+     "aim",
+     "S1",
+     "S2",
+     {
+      "phi": -22,
+      "sweep": 18,
+      "rate": 0.6,
+      "tilt": -0.05
+     }
+    ],
+    [
+     "nina",
+     "torch",
+     "S1+0.45",
+     null,
+     {
+      "state": "on"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S1+0.5",
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S1+1.6",
+   "role": "discovery",
+   "shows": "tracking: he pushes on through knee-deep snow, sweeping the beam",
+   "reveals": "he is going to fight it",
+   "shot": {
+    "type": "track",
+    "az": -70,
+    "dist": 2.6,
+    "height": 1.0,
+    "lens": 30
+   },
+   "do": [
+    [
+     "nina",
+     "trudge",
+     "S1+1.2",
+     "S2",
+     {
+      "by": 1.0
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S2",
+   "role": "problem",
+   "shows": "high wide: he trudges back - the drift swallows his tent; he freezes",
+   "reveals": "his shelter is gone",
+   "shot": {
+    "type": "high",
+    "az": 175,
+    "dist": 3.0,
+    "height": 3.4,
+    "lens": 26,
+    "on": "nina.chest",
+    "aim_dz": 0.3,
+    "follow": 0.5
+   },
+   "do": [
+    [
+     "nina",
+     "aim",
+     "S2",
+     "S3",
+     {
+      "phi": 0,
+      "tilt": -0.2
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S2",
+     null,
+     {
+      "face": "exhausted"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S2+0.3",
+     null,
+     {
+      "at": "tent"
+     }
+    ],
+    [
+     "nina",
+     "turn",
+     "S2",
+     "S2+1.0",
+     {
+      "toward": [
+       0.86,
+       0.2
+      ]
+     }
+    ],
+    [
+     "nina",
+     "trudge",
+     "S2+1.0",
+     "S2+2.0",
+     {
+      "to": [
+       0.86,
+       0.2
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S2+1.8",
+   "role": "reaction",
+   "shows": "close: he stares at where his tent was - it's gone",
+   "reveals": "his shelter is buried",
+   "shot": {
+    "type": "close",
+    "az": -20,
+    "lens": 45,
+    "move": "push",
+    "amount": 0.1
+   },
+   "do": [
+    [
+     "nina",
+     "jolt",
+     "S2+2.0",
+     "S3",
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     "S2+2.0",
+     null,
+     {
+      "face": "shock"
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S3",
+   "role": "problem",
+   "shows": "close, handheld: whiteout - he holds his mitten up, can't see it, waves it, looks left and right in panic",
+   "reveals": "total blindness",
+   "shot": {
+    "type": "close",
+    "az": 10,
+    "dist": 1.45,
+    "lens": 40,
+    "handheld": 1.4,
+    "move": "push",
+    "amount": 0.12
+   },
+   "sfx": [
+    {
+     "t": "S3-0.1",
+     "s": "whoosh"
+    }
+   ],
+   "do": [
+    [
+     "nina",
+     "look",
+     "S3",
+     null,
+     {
+      "at": null
+     }
+    ],
+    [
+     "nina",
+     "brace",
+     "S3",
+     "S3+0.9",
+     {
+      "hold": false
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S3+0.1",
+     null,
+     {
+      "face": "panic"
+     }
+    ],
+    [
+     "nina",
+     "wave",
+     "S3+0.8",
+     "S4",
+     {
+      "arms": "L",
+      "period": 11
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S3+1.0",
+     null,
+     {
+      "rel": -50
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S3+1.6",
+     null,
+     {
+      "rel": 45
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S3+2.1",
+     null,
+     {
+      "at": null
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S4",
+   "role": "help",
+   "shows": "side-on: he rams the flashlight deep into the drift over his tent, beam pointing at the sky",
+   "reveals": "his plan",
+   "shot": {
+    "type": "full",
+    "az": 80,
+    "dist": 2.3,
+    "height": 0.8,
+    "lens": 30,
+    "on": "nina.chest",
+    "aim_dz": -0.1,
+    "move": "push",
+    "amount": 0.15
+   },
+   "do": [
+    [
+     "nina",
+     "plant",
+     "S4",
+     "S5",
+     {
+      "at": [
+       1.04,
+       0.61,
+       0.47
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S4",
+     null,
+     {
+      "face": "concentrating"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S4",
+     null,
+     {
+      "at": [
+       1.04,
+       0.61,
+       0.5
+      ]
+     }
+    ],
+    [
+     "nina",
+     "hug",
+     "S4+0.9",
+     "S5",
+     {}
+    ]
+   ]
+  },
+  {
+   "t0": "S5",
+   "role": "help",
+   "shows": "high: the beam stabs up into the storm and blinks in threes; he waves his free arm at the sky",
+   "reveals": "a distress signal",
+   "shot": {
+    "type": "high",
+    "az": 150,
+    "dist": 3.0,
+    "height": 3.0,
+    "lens": 28,
+    "on": "nina.chest",
+    "look": "nina.torch",
+    "move": "crane_up",
+    "amount": 0.3
+   },
+   "do": [
+    [
+     "nina",
+     "wave",
+     "S5+0.2",
+     "S5+1.4",
+     {
+      "arms": "L",
+      "period": 13
+     }
+    ],
+    [
+     "nina",
+     "torch",
+     "S5",
+     null,
+     {
+      "state": "flash",
+      "count": 3,
+      "period": 7,
+      "gap": 12,
+      "times": 3
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S5",
+     null,
+     {
+      "face": "determined"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S5",
+     null,
+     {
+      "at": null
+     }
+    ],
+    [
+     "nina",
+     "hug",
+     "S5+1.4",
+     "S6+0.7",
+     {}
+    ]
+   ]
+  },
+  {
+   "t0": "S6",
+   "role": "turn",
+   "shows": "low, from behind him: two huge lights blaze on far beyond him; he jolts",
+   "reveals": "something is out there",
+   "shot": {
+    "type": "low",
+    "az": -135,
+    "dist": 2.4,
+    "height": 0.5,
+    "lens": 26,
+    "on": "nina.chest",
+    "aim_dz": 0.5,
+    "rack": "plow_lights",
+    "rack_at": 0.4
+   },
+   "sfx": [
+    {
+     "t": "S6+0.7",
+     "s": "sting"
+    }
+   ],
+   "do": [
+    [
+     "nina",
+     "look",
+     "S6+0.75",
+     null,
+     {
+      "at": "plow_lights"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S6+0.75",
+     null,
+     {
+      "face": "surprised"
+     }
+    ],
+    [
+     "nina",
+     "torch",
+     "S6+0.75",
+     null,
+     {
+      "state": "on"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     "S6+0.75",
+     "S6+1.3",
+     {}
+    ]
+   ]
+  },
+  {
+   "t0": "S6+1.6",
+   "role": "turn",
+   "shows": "full: he yanks the torch out of the drift and turns to face the lights",
+   "reveals": "he's going to meet it",
+   "shot": {
+    "type": "full",
+    "az": 50,
+    "dist": 3.0,
+    "height": 0.9,
+    "lens": 30,
+    "on": "nina.chest",
+    "follow": 0.4
+   },
+   "do": [
+    [
+     "nina",
+     "turn",
+     "S6+1.6",
+     "S7",
+     {
+      "toward": [
+       -13.7,
+       20.9
+      ]
+     }
+    ],
+    [
+     "nina",
+     "aim",
+     "S6+1.6",
+     "S8",
+     {
+      "phi": 0,
+      "tilt": 0.05
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S6+1.6",
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S7",
+   "role": "suspense",
+   "shows": "low, behind him: the two lights swell huge beyond him; he backs toward us and falls on his backside",
+   "reveals": "it's coming straight at him",
+   "shot": {
+    "type": "low",
+    "az": 160,
+    "dist": 3.2,
+    "height": 0.45,
+    "lens": 24,
+    "on": "nina.chest",
+    "follow": 0.4,
+    "shake_on": [
+     "impact"
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     "S7",
+     null,
+     {
+      "face": "scared"
+     }
+    ],
+    [
+     "nina",
+     "back",
+     "S7",
+     "S7+0.75",
+     {
+      "by": 0.7,
+      "stumble": true
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     "S7+0.2",
+     "S7+1.3",
+     {}
+    ],
+    [
+     "nina",
+     "fall_back",
+     "S7+0.75",
+     "S7+1.45",
+     {
+      "impact": 0.6
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S7+0.8",
+     null,
+     {
+      "face": "panic"
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S8",
+   "role": "discovery",
+   "shows": "over his shoulder, 3/4: a big orange snowplow, beacon spinning, rolls up and stops right in front of him",
+   "reveals": "rescue!",
+   "shot": {
+    "type": "ots",
+    "az": 140,
+    "dist": 2.2,
+    "height": 0.6,
+    "lens": 24,
+    "on": "nina.head",
+    "look": "plow"
+   },
+   "sfx": [
+    {
+     "t": "S8+0.1",
+     "s": "horn"
+    }
+   ],
+   "do": [
+    [
+     "nina",
+     "look",
+     "S8",
+     null,
+     {
+      "at": "plow"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S8",
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S8+0.9",
+     null,
+     {
+      "face": "relief"
+     }
+    ],
+    [
+     "nina",
+     "dazed",
+     "S8",
+     "S8+0.6",
+     {}
+    ],
+    [
+     "nina",
+     "push_up",
+     "S8+0.7",
+     "S9",
+     {}
+    ]
+   ]
+  },
+  {
+   "t0": "S9",
+   "role": "reaction",
+   "shows": "wide: dawn breaks, the storm clears; he gets up, clicks off the torch and stretches out",
+   "reveals": "the night is over",
+   "shot": {
+    "type": "wide",
+    "az": 110,
+    "dist": 6.0,
+    "height": 1.4,
+    "lens": 26,
+    "on": "nina.chest",
+    "move": "crane_up",
+    "amount": 0.3
+   },
+   "do": [
+    [
+     "nina",
+     "rise",
+     "S9",
+     "S9+0.9",
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     "S9",
+     null,
+     {
+      "face": "exhausted"
+     }
+    ],
+    [
+     "nina",
+     "torch",
+     "S9+1.0",
+     null,
+     {
+      "state": "off"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S9+1.2",
+     null,
+     {
+      "face": "relief"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S9+0.2",
+     null,
+     {
+      "at": null
+     }
+    ],
+    [
+     "nina",
+     "hold_up",
+     "S9+1.0",
+     "S9+1.6",
+     {}
+    ]
+   ]
+  },
+  {
+   "t0": "S10",
+   "role": "payoff",
+   "shows": "low hero: he leaps with both fists up",
+   "reveals": "he survived",
+   "shot": {
+    "type": "low",
+    "az": 35,
+    "dist": 2.5,
+    "height": 0.35,
+    "lens": 26,
+    "on": "nina.chest"
+   },
+   "do": [
+    [
+     "nina",
+     "celebrate",
+     "S10",
+     "S10e+0.2",
+     {
+      "times": 2,
+      "height": 0.2
+     }
+    ]
+   ]
+  },
+  {
+   "t0": "S11-0.1",
+   "role": "twist",
+   "shows": "over his shoulder: the snowplow HONKS at him; he jolts and squints at it, suspicious",
+   "reveals": "the driver only wanted directions",
+   "shot": {
+    "type": "ots",
+    "az": 160,
+    "dist": 1.4,
+    "height": 0.3,
+    "lens": 32,
+    "on": "nina.head",
+    "look": "plow",
+    "move": "push",
+    "amount": 0.1
+   },
+   "sfx": [
+    {
+     "t": "S11-0.1",
+     "s": "horn"
+    }
+   ],
+   "do": [
+    [
+     "nina",
+     "jolt",
+     "S11-0.05",
+     "S11+0.4",
+     {}
+    ],
+    [
+     "nina",
+     "look",
+     "S11-0.05",
+     null,
+     {
+      "at": "plow"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S11",
+     null,
+     {
+      "face": "suspicious"
+     }
+    ],
+    [
+     "nina",
+     "hug",
+     "S11+0.4",
+     "S11+1.2",
+     {}
+    ]
+   ]
+  },
+  {
+   "t0": "S11+1.2",
+   "role": "twist",
+   "shows": "close to camera: sarcastic disbelief, a shrug - then he points the driver the way",
+   "reveals": "the driver only wanted directions",
+   "shot": {
+    "type": "close",
+    "az": 40,
+    "dist": 1.7,
+    "lens": 36,
+    "on": "nina.head",
+    "aim_dz": -0.15,
+    "move": "pull",
+    "amount": 0.15
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     "S11+1.2",
+     null,
+     {
+      "face": "sarcastic"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S11+1.2",
+     null,
+     {
+      "rel": 45
+     }
+    ],
+    [
+     "nina",
+     "shrug",
+     "S11+1.3",
+     "S11+2.0",
+     {}
+    ],
+    [
+     "nina",
+     "look",
+     "S11+2.0",
+     null,
+     {
+      "at": null
+     }
+    ],
+    [
+     "nina",
+     "point",
+     "S11+2.1",
+     "S11+3.0",
+     {
+      "at": [
+       -12,
+       0,
+       1.2
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S11e+0.7",
+     null,
+     {
+      "face": "mischievous"
+     }
+    ],
+    [
+     "nina",
+     "scratch_head",
+     "S11e+0.9",
+     "S11e+1.55",
+     {}
+    ]
+   ]
+  }
+ ],
+ "headlight": 0.45
+}

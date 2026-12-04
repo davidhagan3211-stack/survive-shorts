@@ -143,6 +143,28 @@ MACROS = {   # story events -> coordinated performances (director/macros.py); us
     "pull": {"params": {"prop": P("id", None, "prop id"), "to": TO}, "expands": "grip, strain, walk backwards; it slides", "status": "built"},
     "trip_fall": {"params": {}, "expands": "surprised -> flail -> fall forward onto hands (catch_fall) -> wince -> dazed", "status": "validated", "boards": ["library_reel_1"]},
 }
+# ---- additions 2026-12-04 (visual-storytelling phase): status "built" until a board validates them
+CATALOGUE.update({
+    "click": {"layer": "body", "desc": "Left mitten thumb presses the red switch on top of the held torch (extreme close-up).",
+              "params": {"hit": P("0..1", 0.55, "press moment")}, "stages": {"anticipation": "torch comes up in front of the chest, mitten reaches over",
+              "action": "thumb presses the switch (it sinks)", "reaction": "mitten lifts off"}, "events": ["click"], "status": "built"},
+    "dig": {"layer": "body", "desc": "Kneeling: scoop snow out of a hole at a point and fling it aside (alternating or one hand).",
+            "params": {"at": AT, "strokes": P("int", 4, "scoops"), "hands": P("enum", None, "L | R | both")},
+            "stages": {"anticipation": "reach into the hole", "action": "drag the snow back", "reaction": "flick it aside (snow flies)"},
+            "events": ["dig"], "status": "built"},
+    "pat": {"layer": "body", "desc": "Firm pats packing snow round something (or presses on it), p.times beats.",
+            "params": {"at": AT, "times": P("int", 3, "pats"), "hand": P("enum", None, "L | R | both")}, "events": ["pat"], "status": "built"},
+    "cover_head": {"layer": "body", "desc": "Both arms snap over the head, shoulders up (something collapses/falls), then peeks out.",
+                   "params": {}, "status": "built"},
+    "look_hands": {"layer": "body", "desc": "Both mittens up in front of the face, in and out, turning: he can't see them (made for POV).",
+                   "params": {}, "status": "built"},
+    "ask": {"layer": "body", "desc": "Open palm up and out with little beats on the stressed words (asking, explaining).",
+            "params": {"hand": P("enum", "L", "L | R"), "beats": P("int", 3, "word beats")}, "status": "built"},
+})
+CATALOGUE["face"]["params"]["face"]["desc"] += " asleep unimpressed talking fear_collapse"
+CATALOGUE["reach"]["params"]["lean"] = P("rad", 0.0, "bend the spine toward a low target")
+CATALOGUE["sit"]["params"]["instant"] = P("bool", False, "already sitting for the whole span (a story opens on him seated)")
+
 SHOTS = {
     "wide": "establish space; never a static opening", "full": "whole body action", "medium": "waist up: gesture + face",
     "close": "face (emotion); camera at/below eye level", "xclose": "eyes/mouth", "insert": "the key object",
@@ -150,9 +172,10 @@ SHOTS = {
     "pov": "her eyes", "track": "follows travel", "fixed": "locked-off position",
 }
 SHOT_PARAMS = ["on", "az", "dist", "height", "lens", "aim_dz", "look", "move", "amount", "rack", "rack_at", "follow", "handheld",
-               "shake_on", "fstop", "focus", "side", "pos", "roll", "dx", "fill", "whoosh", "t", "type"]
+               "shake_on", "fstop", "focus", "side", "pos", "roll", "dx", "fill", "whoosh", "t", "type", "subject"]
 MOVES = ["none", "push", "pull", "orbit", "crane_up", "crane_down", "zoom"]
-SFX = ["sting", "joy", "horn", "whoosh", "impact", "smack", "rattle", "flare", "step", "thud"]
+SFX = ["sting", "joy", "horn", "whoosh", "impact", "smack", "rattle", "flare", "step", "thud",
+       "click", "dig", "pat", "collapse", "window", "brake"]
 
 
 def export(path):

@@ -518,3 +518,165 @@ def sky(sc, density=0.05):
     vol.name = "fog"
     l.new(vol.outputs[0], n["World Output"].inputs["Volume"])
     return w
+
+
+# ================================================================ additions (2026-12-04, visual storytelling phase)
+# Everything below is new and opt-in (boards ask for it); the v1 set above is unchanged.
+
+def snowplow_detailed(coll):
+    """A recognisable municipal snowplow: cab with windscreen + side windows + an opening driver window, separate
+    wheel pivots (they turn), a sprung body (suspension), grille, bumper, mirrors, exhaust, roof light bar, steps,
+    blade on hydraulic arms. Local frame like snowplow(): drives along -Y, up Z, origin on the ground.
+    Returns (root, heads, beacon_spot, lamp_mat, beacon_mat, parts) with
+    parts = {"susp", "wheels": [(pivot, radius)], "window", "window_drop", "seat", "blade", "spray"}."""
+    root = bpy.data.objects.new("plow", None); coll.objects.link(root)
+    susp = bpy.data.objects.new("plow_susp", None); coll.objects.link(susp); susp.parent = root
+    yellow = principled("plow_paint", hexc("#ff9a00"), 0.35, coat=0.6)
+    dark = principled("plow_dark", hexc("#1d1f24"), 0.6)
+    steel = principled("plow_steel", hexc("#8d939c"), 0.3, metal=0.9)
+    rubber = principled("plow_tyre", hexc("#141416"), 0.85)
+    glass = principled("plow_glass", hexc("#6fa8c8"), 0.05, emit=hexc("#ffcf7a"), emit_s=0.0)
+    glass.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.55
+
+    def box(name, c, s, mat, bevel=0.06, parent=susp):
+        v = [Vector((x * s[0], y * s[1], z * s[2])) + Vector(c) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+        f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+        ob = mesh_obj(name, v, f, mat, smooth_shade=False, coll=coll)
+        if bevel:
+            b = ob.modifiers.new("bev", "BEVEL"); b.width = bevel; b.segments = 3
+        ob.parent = parent
+        return ob
+
+    def tube(name, a, b, r, mat, parent=susp, seg=12):
+        v, f, _ = loft([(Vector(a), r), (Vector(b), r)], seg=seg)
+        ob = mesh_obj(name, v, f, mat, coll=coll); ob.parent = parent
+        return ob
+
+    # chassis rails + rear body (sander box) + engine hood
+    box("plow_frame", (0, 0.4, 0.78), (0.75, 2.6, 0.12), dark, 0.03)
+    box("plow_body", (0, 1.45, 1.45), (1.15, 1.45, 0.62), yellow)
+    box("plow_bodyrim", (0, 1.45, 2.1), (1.2, 1.5, 0.05), dark, 0.02)
+    box("plow_hood", (0, -1.6, 1.25), (0.95, 0.62, 0.42), yellow)
+    box("plow_grille", (0, -2.23, 1.2), (0.7, 0.02, 0.3), dark, 0.01)
+    for i in range(6):
+        box(f"plow_slat{i}", (0, -2.26, 0.98 + i * 0.085), (0.66, 0.012, 0.012), steel, 0)
+    box("plow_bumper", (0, -2.3, 0.8), (1.0, 0.1, 0.1), steel, 0.03)
+    # cab: shell, roof, windscreen + side windows (driver window is its own pane and slides down)
+    box("plow_cab", (0, -0.45, 2.0), (1.05, 0.62, 0.62), yellow)
+    box("plow_roof", (0, -0.45, 2.66), (1.1, 0.68, 0.05), yellow, 0.03)
+    box("plow_win", (0, -1.08, 2.18), (0.92, 0.015, 0.36), glass, 0.02)
+    box("plow_winframe", (0, -1.075, 2.18), (0.96, 0.01, 0.4), dark, 0.01)
+    box("plow_sidewin_L", (-1.06, -0.45, 2.2), (0.012, 0.48, 0.3), glass, 0.01)
+    drop = 0.55                                    # right-hand drive (UK): the driver's window is on +X
+    win = box("plow_drvwin", (1.065, -0.45, 2.2), (0.012, 0.48, 0.3), glass, 0.01)
+    box("plow_door_R", (1.058, -0.45, 1.72), (0.006, 0.5, 0.25), dark, 0.0)
+    box("plow_handle_R", (1.07, -0.1, 1.82), (0.02, 0.07, 0.015), steel, 0.0)
+    for x in (-1, 1):
+        box(f"plow_step{x}", (x * 1.0, -0.45, 1.0), (0.12, 0.3, 0.025), steel, 0.01)
+        tube(f"plow_mirrorarm{x}", (x * 1.05, -0.95, 2.3), (x * 1.38, -1.05, 2.3), 0.025, dark)
+        box(f"plow_mirror{x}", (x * 1.42, -1.05, 2.25), (0.05, 0.03, 0.18), dark, 0.02)
+    tube("plow_exhaust", (0.85, 0.25, 1.4), (0.85, 0.25, 3.05), 0.07, steel)
+    box("plow_lightbar", (0, -0.45, 2.76), (0.75, 0.12, 0.06), dark, 0.02)
+    # blade on two hydraulic arms
+    bv, bf = [], []
+    for i in range(13):
+        u = -1 + 2 * i / 12
+        for j in range(7):
+            t = j / 6
+            a = math.radians(-30 + 110 * t)
+            bv.append(Vector((u * 1.75, -2.95 - 0.45 * math.cos(a) + 0.25 * abs(u) ** 2, 0.12 + 0.5 * (1 + math.sin(a)) * 0.9)))
+    for i in range(12):
+        for j in range(6):
+            a = i * 7 + j
+            bf.append((a, a + 1, a + 8, a + 7))
+    bl = mesh_obj("plow_blade", bv, bf, principled("blade", hexc("#ff5a1a"), 0.4, coat=0.4), coll=coll)
+    bl.modifiers.new("thick", "SOLIDIFY").thickness = 0.06
+    bl.parent = root                                   # the blade rides on the ground, not the springs
+    box("plow_bladeedge", (0, -3.28, 0.12), (1.75, 0.05, 0.05), steel, 0.01, parent=root)
+    for x in (-0.55, 0.55):
+        tube(f"plow_ram{x}", (x, -2.25, 0.85), (x, -2.95, 0.6), 0.06, steel, parent=root)
+    # wheels: pivot empty at each axle centre; tyre + hub + tread lugs turn with it
+    wheels = []
+    R = 0.55
+    for x in (-1.08, 1.08):
+        for y in (-1.15, 1.85):
+            pv = bpy.data.objects.new("plow_wheelpivot", None); coll.objects.link(pv)
+            pv.parent = root; pv.location = (x, y, R)
+            v, f, _ = loft([((-0.2, 0, 0), R), ((0.2, 0, 0), R)], seg=24, ref=Vector((0, 0, 1)))
+            w = mesh_obj("wheel", v, f, rubber, coll=coll); w.parent = pv
+            v, f, _ = loft([((-0.21 * (1 if x < 0 else -1), 0, 0), 0.3), ((0.0, 0, 0), 0.3)], seg=16, ref=Vector((0, 0, 1)))
+            hub = mesh_obj("wheelhub", [p + Vector((0 if x > 0 else 0, 0, 0)) for p in v], f, yellow, coll=coll); hub.parent = pv
+            for k in range(14):
+                a = 2 * math.pi * k / 14
+                lug = box("wheellug", (0, 0, R + 0.015), (0.19, 0.045, 0.03), rubber, 0, parent=pv)
+                lug.rotation_euler = (a, 0, 0)                 # built at the top, turned about the axle
+            wheels.append((pv, R))
+    lamp = principled("headlamp", (1, 1, 1), 0.1, emit=(1.0, 0.95, 0.85), emit_s=0.0)
+    beacon_m = principled("beacon", hexc("#ff8a00"), 0.2, emit=hexc("#ff7a00"), emit_s=0.0)
+    heads = []
+    for x in (-0.62, 0.62):
+        v, f = uv_sphere(0.13, 16, 8, (x, -2.24, 1.38), (1, 0.35, 1))
+        h = mesh_obj("headlamp", v, f, lamp, coll=coll); h.parent = susp
+        ld = bpy.data.lights.new("headlight", "SPOT"); ld.energy = 0; ld.color = (1.0, 0.94, 0.82)
+        ld.spot_size = math.radians(48); ld.spot_blend = 0.6; ld.shadow_soft_size = 0.15
+        lo = bpy.data.objects.new("headlight", ld); coll.objects.link(lo)
+        lo.parent = susp; lo.location = (x, -2.4, 1.38); lo.rotation_euler = (math.radians(-86), 0, 0)
+        heads.append(lo)
+    v, f = uv_sphere(0.15, 16, 8, (0, -0.45, 2.92), (1, 1, 0.7))
+    bc = mesh_obj("beacon", v, f, beacon_m, coll=coll); bc.parent = susp
+    ld = bpy.data.lights.new("beacon_spot", "SPOT"); ld.energy = 0; ld.color = (1.0, 0.45, 0.05)
+    ld.spot_size = math.radians(40); ld.spot_blend = 0.5
+    bs = bpy.data.objects.new("beacon_spot", ld); coll.objects.link(bs); bs.parent = susp; bs.location = (0, -0.45, 2.92)
+    parts = {"susp": susp, "wheels": wheels, "window": win, "window_drop": drop, "seat": Vector((0.42, -0.30, 1.50)),
+             "blade": bl, "spray": Vector((0, -3.45, 0.35)), "glass": glass}
+    return root, heads, bs, lamp, beacon_m, parts
+
+
+def tent_collapse_keys(coll, tent_ob, flap_ob):
+    """Shape key 'collapse' on the tent + door flap (ridge sags, walls fold out under snow) and two A-frame poles
+    per end that bow and break. Returns [objects with a 'collapse' shape key] (value 0 = standing, 1 = flattened)."""
+    L, W, H = 1.9, 0.82, 1.12
+    Rinv = Matrix.Rotation(-TENT_YAW, 3, "Z")
+    Rw = Matrix.Rotation(TENT_YAW, 3, "Z")
+
+    def flat(pw):
+        p = Rinv @ (Vector(pw) - TENT)
+        s = clamp(abs(p.y) / (L / 2))                      # 0 at the middle, 1 at the ends
+        k = 0.22 + 0.33 * s * s                            # the middle goes flattest
+        z = p.z * k
+        x = p.x * (1.0 + 0.35 * (1 - p.z / H) * (1 - k))   # fabric spreads outward as it comes down
+        return TENT + Rw @ Vector((x, p.y, z))
+
+    out = []
+    for ob in (tent_ob, flap_ob):
+        if ob is None:
+            continue
+        ob.shape_key_add(name="Basis")
+        sk = ob.shape_key_add(name="collapse")
+        for i, v in enumerate(ob.data.vertices):
+            sk.data[i].co = flat(v.co)
+        out.append(ob)
+    pole = principled("tent_pole", hexc("#3a3f48"), 0.35, metal=0.7)
+    for yend in (L / 2 + 0.012, -L / 2 - 0.012):
+        for side in (-1, 1):
+            pts = [Vector((side * W * (1 - t), yend, H * t)) for t in (0, 0.25, 0.5, 0.75, 1.0)]
+            v, f, ring = loft([(TENT + Rw @ p, 0.011) for p in pts], seg=8)
+            ob = mesh_obj("tent_pole", v, f, pole, coll=coll)
+            ob.shape_key_add(name="Basis")
+            sk = ob.shape_key_add(name="collapse")
+            for i, vv in enumerate(ob.data.vertices):
+                p = Rinv @ (vv.co - TENT)
+                t = clamp(p.z / H)
+                bow = math.sin(math.pi * t) * 0.18           # bends outward, then lies down with the fabric
+                q = Vector((p.x + side * bow, p.y + (0.08 if yend > 0 else -0.08) * t, p.z * 0.25))
+                sk.data[i].co = TENT + Rw @ q
+            out.append(ob)
+    return out
+
+
+def sun_disc(coll, dist=160.0):
+    """Emissive sun for dawn: a disc far away on the horizon (move/scale it from the board timeline)."""
+    v, f = uv_sphere(1, 24, 12, (0, 0, 0))
+    m = principled("sun_disc", hexc("#ffd08a"), 0.5, emit=hexc("#ffb862"), emit_s=0.0)
+    ob = mesh_obj("sun_disc", [p * 4.5 for p in v], f, m, coll=coll)
+    return ob, m

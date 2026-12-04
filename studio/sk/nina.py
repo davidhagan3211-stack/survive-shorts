@@ -877,6 +877,28 @@ class Nina:
         self.mouth["teeth"] = F.get("teeth", 0.0)
         self.mouth.keyframe_insert('["teeth"]', frame=f)
 
+    def add_switch(self):
+        """(addition 2026-12-04, opt-in) A red rubber push-switch on top of the barrel, where the left mitten lands in
+        'smack': makes the click readable in an extreme close-up. key_switch() presses it."""
+        x, z = -0.29, 0.607
+        v, f = uv_sphere(1, 16, 8, (0, 0, 0), (0.011, 0.016, 0.009), zmin=-0.2)
+        ob = mesh_obj("torch_switch", v, f, principled("torch_switch", hexc("#d8262b"), 0.55), coll=self.coll)
+        self.switch_rest = GRIP_TOP_REST + Vector((0, 0, -0.008))   # on top of the barrel
+        ob.data.transform(Matrix.Translation(self.switch_rest))
+        _rigid(ob, self.arm, "hand.R")
+        self.switch = ob
+        ob.shape_key_add(name="Basis")
+        sk = ob.shape_key_add(name="press")
+        for i, vv in enumerate(ob.data.vertices):
+            sk.data[i].co = vv.co + Vector((0, 0, -0.007))
+
+    def key_switch(self, pressed, f):
+        if getattr(self, "switch", None) is None:
+            return
+        k = self.switch.data.shape_keys.key_blocks["press"]
+        k.value = pressed
+        k.keyframe_insert("value", frame=f)
+
     def key_torch(self, on, f, flare=1.0):
         self.spot.data.energy = 1100 * on * flare
         self.spot.data.keyframe_insert("energy", frame=f)

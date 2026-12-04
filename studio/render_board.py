@@ -56,7 +56,13 @@ assert board.get("set", "blizzard") == "blizzard", "only the blizzard set exists
 ground = Wd.terrain(C_SET)
 tent, tentwind = Wd.tent(C_SET)
 Wd.forest(C_SET)
-plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
+PLOW_PARTS = None
+if board.get("plow_model") == "detailed":           # (2026-12-04) recognisable truck: wheels turn, springs, opening window
+    plow, headlights, beacon, lamp_m, beacon_m, PLOW_PARTS = Wd.snowplow_detailed(C_SET)
+else:
+    plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
+_ENV0 = board.get("env", {})
+TENT_COLLAPSE = Wd.tent_collapse_keys(C_SET, tent, bpy.data.objects.get("tentflap")) if _ENV0.get("tent_collapse") else []
 _pf = bpy.data.lights.new("plow_fill", "AREA"); _pf.energy = 0; _pf.size = 3.0; _pf.color = (1.0, 0.85, 0.65)
 plow_fill = bpy.data.objects.new("plow_fill", _pf); C_SET.objects.link(plow_fill); plow_fill.parent = plow
 plow_fill.location = (0, -4.2, 3.6)                       # roof work lights: washes the cab, blade and body from the front
@@ -91,16 +97,31 @@ pk = board.get("plow", [[0, 36, 0]])
 def plow_at(t):
     if t <= pk[0][0]:
         return pk[0][1], pk[0][2]
-    for (t0, d0, l0), (t1, d1, l1) in zip(pk, pk[1:]):
+    for (t0, d0, l0, *_), (t1, d1, l1, *_) in zip(pk, pk[1:]):
         if t <= t1:
             k = smooth((t - t0) / max(1e-6, t1 - t0))
             return lerp(d0, d1, k), lerp(l0, l1, k)
     return pk[-1][1], pk[-1][2]
 
 
+PLOW_YAW0 = math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2
+PLOW_SIDE = Matrix.Rotation(PLOW_YAW0, 3, "Z") @ Vector((1, 0, 0))      # the truck's driver side (its local +X, right-hand drive)
+def plow_lat(t):
+    """optional 4th plow key = sideways offset (m) toward the truck's driver side; finishes early so it ends straight"""
+    if len(pk[0]) < 4:
+        return 0.0
+    if t <= pk[0][0]:
+        return pk[0][3]
+    for a_, b_ in zip(pk, pk[1:]):
+        if t <= b_[0]:
+            k = smooth(clamp((t - a_[0]) / max(1e-6, b_[0] - a_[0]) * 2.0))
+            return lerp(a_[3], b_[3], k)
+    return pk[-1][3]
+
+
 def plow_pos(f):
     d, _ = plow_at((f - 1) / FPS)
-    p = Wd.PLOW_DIR * d
+    p = Wd.PLOW_DIR * d + PLOW_SIDE * plow_lat((f - 1) / FPS)
     p.z = Wd.height(p.x, p.y)
     return p
 
@@ -109,9 +130,34 @@ def plow_pos(f):
 targets = {k: Vector(v) for k, v in MARKS.items()}
 targets["plow"] = lambda f: plow_pos(f) + Vector((0, 0, 1.3))
 targets["plow_lights"] = lambda f: plow_pos(f) - Wd.PLOW_DIR * 1.9 + Vector((0, 0, 1.25))
+
+
+def plow_yaw(f):
+    """heading follows the path (steering) once the truck moves sideways; straight along the road otherwise"""
+    a_, b_ = plow_pos(max(1, f - 2)), plow_pos(min(N, f + 2))
+    v = b_ - a_
+    v.z = 0
+    if v.length < 0.02 or len(pk[0]) < 4:
+        return PLOW_YAW0
+    yv = math.atan2(v.x, -v.y)
+    w = clamp(v.length / 0.12)
+    return PLOW_YAW0 + w * math.atan2(math.sin(yv - PLOW_YAW0), math.cos(yv - PLOW_YAW0))
+
+
+def plow_xf(f):
+    return Matrix.Translation(plow_pos(f)) @ Matrix.Rotation(plow_yaw(f), 4, "Z")
+
+
+DRV = board.get("driver")
+DRV_SEAT = Vector((0.42, -0.30, 1.50))                    # plow-local hip point of the driver (right-hand drive)
+targets["driver"] = lambda f: plow_xf(f) @ (DRV_SEAT + Vector((0.18, -0.05, 0.78)))
+targets["plow_window"] = lambda f: plow_xf(f) @ Vector((1.07, -0.45, 2.2))
+targets["plow_wheel"] = lambda f: plow_xf(f) @ Vector((1.3, -1.15, 0.55))
 cast = board["cast"]["nina"]
 nina = Nina(C_CHR, cast.get("style"), cast.get("outfit"))
 nina.lens_glow = board.get("lens_glow", 14)           # user 2026-12-03: less flashlight glare (beam light unchanged)
+if board.get("torch_switch") and not ANIMATIC:
+    nina.add_switch()                                    # (2026-12-04) red push-switch: readable in an extreme close-up
 if not cast.get("torch", True):
     for o in C_CHR.objects:
         if o.name.startswith("torch"):
@@ -213,6 +259,8 @@ for f in range(1, N + 1):
                   "contact": getattr(perf, "_contact", None)}
     for k, v in MARKS.items():
         anchors[f][k] = Vector(v)
+    anchors[f]["nina.handL"] = out["hand.L"][1].copy()         # (2026-12-04) POV / insert shots on his mittens
+    anchors[f]["nina.handR"] = out["hand.R"][1].copy()
     face_log[f] = (F, torch)
     TRACK[f] = {n: (out[n][1].copy(), (out[n][1] + out[n][0] @ (Vector(nina.arm.data.bones[n].tail_local) - Vector(nina.arm.data.bones[n].head_local))))
                 for n in ("pelvis", "spine", "neck", "head", "upper.R", "fore.R", "hand.R", "upper.L", "fore.L", "hand.L",
@@ -399,14 +447,14 @@ for f in range(1, N + 1):
     if ANIMATIC:
         continue
     plow.location = pos
-    plow.rotation_euler = (0, 0, math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2)
+    plow.rotation_euler = (0, 0, plow_yaw(f))       # = the road heading unless the board steers it (4th plow key)
     plow.keyframe_insert("location", frame=f); plow.keyframe_insert("rotation_euler", frame=f)
     for h in headlights:
         h.data.energy = 25000 * board.get("headlight", 1.0) * on   # board "headlight": glare control (default = v1)
         h.data.keyframe_insert("energy", frame=f)
     glass = bpy.data.materials["plow_glass"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
-    glass.default_value = 1.5 * on; glass.keyframe_insert("default_value", frame=f)
-    lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 28 * on
+    glass.default_value = (0.12 if PLOW_PARTS else 1.5) * on; glass.keyframe_insert("default_value", frame=f)
+    lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = board.get("headlamp_glow", 28) * on
     plow_fill.data.energy = 900 * board.get("plow_fill", 1.0) * on; plow_fill.data.keyframe_insert("energy", frame=f)
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     bon = smooth((on - 0.3) / 0.4)
@@ -414,6 +462,346 @@ for f in range(1, N + 1):
     beacon.rotation_euler = (math.radians(-80), 0, f / 30 * 2 * math.pi * 1.1); beacon.keyframe_insert("rotation_euler", frame=f)
     bs = beacon_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     bs.default_value = 80 * bon * (0.55 + 0.45 * max(0, math.cos(f / 30 * 2 * math.pi * 1.1))); bs.keyframe_insert("default_value", frame=f)
+
+# ================================================================= (2026-12-04) visual-storytelling systems, all opt-in by board keys
+#   env.tent_shake [[t, amp]]   fabric flutter x amp + whole-tent shudder + lamp flicker
+#   env.tent_snow  [[t, 0..1]]  snow builds up on the fabric (shader)
+#   env.tent_collapse [t0, t1]  ridge gives way, poles bow, lantern goes out (stays down: persistent damage)
+#   env.sun [[t, 0..1]], env.sun_dir [x, y], env.exposure [[t, ev offset]]   sunrise + exposure control
+#   board.planted {"hide_from": "plant"|t}  the torch stays where it was planted until a 'pick' event
+#   board.plow_window [t_open, t_close], board.driver {...}   detailed plow driver scene
+def env_curve(keys, t, default):
+    if not keys:
+        return default
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if t0 <= t <= t1:
+            return lerp(v0, v1, smooth((t - t0) / max(1e-6, t1 - t0)))
+    return keys[-1][1]
+
+
+_E = board.get("env", {})
+_tent_objs = [tent] + [o for o in (bpy.data.objects.get("tentflap"),) if o] + [o for o in C_SET.all_objects if o.name.startswith("tent_pole")]
+_lamp = bpy.data.objects.get("tent_lamp")
+_lant = bpy.data.materials.get("lantern")
+if _E.get("tent_shake") and not ANIMATIC:
+    base = {o.name: o.location.copy() for o in _tent_objs}
+    mods = [(o.modifiers["wind"], o.modifiers["wind"].strength) for o in _tent_objs if "wind" in o.modifiers]
+    e0 = _lamp.data.energy if _lamp else 0
+    for f in range(1, N + 1):
+        amp = env_curve(_E["tent_shake"], (f - 1) / FPS, 1.0)
+        for m, s0 in mods:
+            m.strength = s0 * amp
+            m.keyframe_insert("strength", frame=f)
+        j = Vector((n1(f * 0.7, 31), n1(f * 0.7, 32), 0.3 * n1(f * 0.9, 33))) * 0.012 * max(0.0, amp - 1)
+        for o in _tent_objs:
+            o.location = base[o.name] + j
+            o.keyframe_insert("location", frame=f)
+        if _lamp:
+            _lamp.data.energy = e0 * (1 + 0.18 * max(0.0, amp - 1) * n1(f * 0.8, 34))
+            _lamp.data.keyframe_insert("energy", frame=f)
+if _E.get("tent_snow") and not ANIMATIC:
+    mr = [n_ for n_ in bpy.data.materials["tent_out"].node_tree.nodes if n_.type == "MAP_RANGE"]
+    if mr:
+        a0, b0 = mr[0].inputs["From Min"].default_value, mr[0].inputs["From Max"].default_value
+        for f in range(1, N + 1, 3):
+            k = env_curve(_E["tent_snow"], (f - 1) / FPS, 0.0)
+            mr[0].inputs["From Min"].default_value = a0 - 1.1 * k
+            mr[0].inputs["From Max"].default_value = b0 - 1.1 * k
+            mr[0].inputs["From Min"].keyframe_insert("default_value", frame=f)
+            mr[0].inputs["From Max"].keyframe_insert("default_value", frame=f)
+if _E.get("tent_collapse"):
+    c0, c1 = _E["tent_collapse"][:2]
+    fc0, fc1 = fr(c0), fr(c1)
+    events.append(dict(f=fc0 + round(0.55 * (fc1 - fc0)), type="collapse", who="tent", pos=tuple(Wd.TENT)))
+    if not ANIMATIC:
+        for f in range(1, N + 1):
+            u = clamp((f - fc0) / max(1, fc1 - fc0))
+            k = (u ** 2.2) if u < 0.8 else 1.0 + 0.06 * math.sin((u - 0.8) / 0.2 * math.pi) * (1 - u) * 5   # holds, gives way, settles
+            for o in TENT_COLLAPSE:
+                kb = o.data.shape_keys.key_blocks["collapse"]
+                kb.value = min(1.05, k) if f >= fc0 else 0.0
+                kb.keyframe_insert("value", frame=f)
+            if f >= fc0:                                   # the lantern is crushed under the snow and goes out
+                if _lamp:
+                    _lamp.data.energy = 55 * (1 - smooth(u)); _lamp.data.keyframe_insert("energy", frame=f)
+                if _lant:
+                    es = _lant.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+                    es.default_value = 40 * (1 - smooth(u)); es.keyframe_insert("default_value", frame=f)
+
+# ---- the planted torch: stays upright in the snow from the plant event until a 'pick' event
+PLANT = None
+if board.get("planted"):
+    _pl = sorted(e["f"] for e in events if e["type"] == "plant")
+    if _pl:
+        fp = _pl[0]
+        _pk = sorted(e["f"] for e in events if e["type"] == "pick" and e["f"] > fp)
+        fq = _pk[0] if _pk else N + 1
+        lens_p, beam_d = BEAM[fp][0].copy(), BEAM[fp][1].copy()
+        PLANT = (fp, fq, lens_p, beam_d)
+        for f in range(fp, min(N, fq - 1) + 1):           # cameras + validator follow the planted torch
+            anchors[f]["nina.torch"] = lens_p.copy()
+            BEAM[f] = (lens_p.copy(), beam_d.copy())
+        if not ANIMATIC:
+            sc.frame_set(fp)
+            dg = bpy.context.evaluated_depsgraph_get()
+            held = [o for o in C_CHR.objects if o.name.startswith("torch_") and o.type == "MESH"]
+            for o in held:
+                me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+                cp = bpy.data.objects.new("planted_" + o.name, me); C_SET.objects.link(cp)
+                cp.matrix_world = o.matrix_world.copy()
+                for hf, hv in ((1, True), (fp - 1, True), (fp, False), (fq - 1, False), (fq, True)):
+                    if 1 <= hf <= N:
+                        cp.hide_render = hv; cp.keyframe_insert("hide_render", frame=hf)
+                for hf, hv in ((1, False), (fp - 1, False), (fp, True), (fq - 1, True), (fq, False)):
+                    if 1 <= hf <= N:
+                        o.hide_render = hv; o.keyframe_insert("hide_render", frame=hf)
+            ld = bpy.data.lights.new("planted_spot", "SPOT"); ld.energy = 0; ld.color = nina.spot.data.color
+            ld.spot_size = nina.spot.data.spot_size; ld.spot_blend = nina.spot.data.spot_blend; ld.shadow_soft_size = 0.012
+            ps_ = bpy.data.objects.new("planted_spot", ld); C_SET.objects.link(ps_)
+            ps_.matrix_world = Matrix.Translation(lens_p + beam_d * 0.01) @ beam_d.to_track_quat("-Z", "Y").to_matrix().to_4x4()
+            lg = bpy.data.lights.new("planted_glow", "POINT"); lg.energy = 0; lg.color = (1.0, 0.85, 0.65); lg.shadow_soft_size = 0.05
+            pg = bpy.data.objects.new("planted_glow", lg); C_SET.objects.link(pg); pg.location = lens_p + beam_d * 0.05
+            for f in range(max(1, fp - 1), min(N, fq) + 1):
+                lv = face_log[f][1]
+                inside = fp <= f < fq
+                ld.energy = 1100 * min(lv, 1.0) * max(1.0, lv) * inside; ld.keyframe_insert("energy", frame=f)
+                lg.energy = 6 * lv * inside * 3.0; lg.keyframe_insert("energy", frame=f)   # flashes light up the snow round it
+                if inside:
+                    nina.spot.data.energy = 0; nina.spot.data.keyframe_insert("energy", frame=f)
+                    nina.glow.data.energy = 0; nina.glow.data.keyframe_insert("energy", frame=f)
+            # packed snow round its base (appears as he pats it down): persistent
+            pats = sorted(e["f"] for e in events if e["type"] == "pat" and fp <= e["f"] < fq)
+            v_, f_ = uv_sphere(1, 20, 8, (0, 0, 0), zmin=0.0)
+            v_ = [Vector((p_.x * 0.13, p_.y * 0.13, p_.z * 0.09)) * (1 + 0.15 * n1(p_.x * 5, p_.y * 5)) for p_ in v_]
+            mnd = mesh_obj("torch_mound", v_, f_, Wd.snow_mat("mound_snow"), coll=C_SET)
+            base_p = lens_p - beam_d * 0.24
+            mnd.location = Vector((base_p.x, base_p.y, Wd.height(base_p.x, base_p.y) - 0.02))
+            pa, pb = (pats[0], pats[-1]) if pats else (fp, fp + 6)
+            for f in (1, pa - 1, pa, pb):
+                k = 0.0 if f < pa else smooth(clamp((f - pa + 1) / max(1, pb - pa + 1)))
+                mnd.scale = (max(0.001, k),) * 3; mnd.keyframe_insert("scale", frame=max(1, f))
+
+# ---- the torch's push-switch follows every click
+if getattr(nina, "switch", None) is not None:
+    nina.key_switch(0.0, 1)
+    for e in [e for e in events if e["type"] == "click"]:
+        for df, v in ((-1, 0.0), (0, 1.0), (3, 1.0), (5, 0.0)):
+            if 1 <= e["f"] + df <= N:
+                nina.key_switch(v, e["f"] + df)
+
+# ---- fx for the new actions: digging throws snow aside, pats, the tent collapse, the plow blade
+for e in [e for e in events if e["type"] in ("dig", "pat", "collapse")]:
+    if e["type"] == "dig":
+        p0 = Vector(e["pos"]) + Vector((0, 0, 0.05))
+        burst(f"dig{e['f']}_", e["f"], p0, 9, (0.6, 1.4), (0.01, 0.03), up=1.4, life=(10, 18))
+    elif e["type"] == "pat":
+        burst(f"pat{e['f']}_", e["f"], Vector(e["pos"]), 5, (0.3, 0.7), (0.006, 0.016), up=0.6, life=(6, 12))
+    else:
+        for i_ in range(8):
+            a_ = i_ / 8 * 2 * math.pi
+            c_ = Wd.TENT + Vector((math.cos(a_) * 1.0, math.sin(a_) * 0.8, 0.6))
+            burst(f"col{i_}_", e["f"] + i_ % 3, c_, 4, (0.8, 2.0), (0.03, 0.08), up=1.0, life=(14, 24))
+
+if PLOW_PARTS:
+    wheels, susp = PLOW_PARTS["wheels"], PLOW_PARTS["susp"]
+    travelled, pitch, pv_, prev_speed, moving = 0.0, 0.0, 0.0, 0.0, False
+    yaw_prev = plow_yaw(1)
+    ridge_m = Wd.snow_mat("ridge_snow")
+    ridge_done = set()
+    for f in range(1, N + 1):
+        p_now, p_prev = plow_pos(f), plow_pos(max(1, f - 1))
+        step = (p_now - p_prev).length
+        travelled += step
+        speed = step
+        acc = speed - prev_speed
+        prev_speed = speed
+        _, on = plow_at((f - 1) / FPS)
+        if speed > 0.03:
+            moving = True
+        elif moving and speed < 0.004:
+            moving = False
+            events.append(dict(f=f, type="brake", who="plow", pos=tuple(p_now)))
+        if ANIMATIC:
+            continue
+        for pvt, R in wheels:
+            pvt.rotation_euler = (travelled / R, 0, 0)
+            pvt.keyframe_insert("rotation_euler", frame=f)
+        # springs: nose dips under braking and rebounds; engine shiver when running
+        pv_ += (-acc * 3.2 - pitch) * 0.22
+        pv_ *= 0.72
+        pitch += pv_
+        bob = 0.006 * math.sin(f * 1.3) * clamp(speed / 0.2) + 0.0018 * math.sin(f * 2.7) * (on > 0.05)
+        susp.rotation_euler = (clamp(pitch, -0.06, 0.06), 0.004 * math.sin(f * 0.9) * clamp(speed / 0.2), 0)
+        susp.location = (0, 0, bob)
+        susp.keyframe_insert("rotation_euler", frame=f); susp.keyframe_insert("location", frame=f)
+        xf = plow_xf(f)
+        Rw = xf.to_3x3()
+        # the blade throws snow off both ends while it moves
+        if speed > 0.03 and f % 3 == 0:
+            for sd in (-1, 1):
+                at = xf @ Vector((sd * 1.85, -3.25, 0.35))
+                vel = Rw @ Vector((sd * 1.6, -0.6, 1.1)) * (0.6 + speed * 6)
+                for k_ in range(3):
+                    jit = Vector((rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 0.4)))
+                    puff(f"spray{f}_{sd}_{k_}", f, at + jit * 0.3, vel + jit, rnd.randint(12, 20), 0.05, 0.22, grav=0.9)
+        # persistent ridges of plowed snow along both sides of its path (appear as the blade passes)
+        if speed > 0.03:
+            seg = int(travelled / 0.9)
+            if seg not in ridge_done:
+                ridge_done.add(seg)
+                for sd in (-1, 1):
+                    at = xf @ Vector((sd * 2.05, -2.9, 0.0))
+                    v_, f_ = uv_sphere(1, 12, 6, (0, 0, 0), zmin=0.0)
+                    v_ = [Rw @ Vector((p_.x * 0.38, p_.y * 0.6, p_.z * 0.3)) * (1 + 0.12 * n1(p_.x * 4 + seg, p_.y * 4)) for p_ in v_]
+                    rg = mesh_obj(f"ridge{seg}_{sd}", v_, f_, ridge_m, coll=C_SET)
+                    rg.location = Vector((at.x, at.y, Wd.height(at.x, at.y) - 0.05))
+                    for hf, sv in ((1, 0.001), (f - 1, 0.001), (f + 4, 1.0)):
+                        rg.scale = (sv, sv, sv); rg.keyframe_insert("scale", frame=max(1, hf))
+    # driver window
+    pw = board.get("plow_window")
+    if pw:
+        fw0, fw1 = fr(pw[0]), fr(pw[1]) if len(pw) > 1 else N + 10
+        events.append(dict(f=fw0, type="window", who="plow"))
+        if not ANIMATIC:
+            win, drop = PLOW_PARTS["window"], PLOW_PARTS["window_drop"]
+            for f in sorted({1, fw0 - 1, fw0 + 12, fw1, fw1 + 12} & set(range(1, N + 1))):
+                k = 0.0 if f < fw0 else (smooth(clamp((f - fw0) / 12)) if f < fw1 else 1 - smooth(clamp((f - fw1) / 12)))
+                win.location = (0, 0, -drop * k); win.keyframe_insert("location", frame=f)
+    # cab light: the driver reads as a person at night
+    cl = bpy.data.lights.new("cab_light", "POINT"); cl.energy = 0; cl.color = (1.0, 0.82, 0.6); cl.shadow_soft_size = 0.2
+    cab = bpy.data.objects.new("cab_light", cl); C_SET.objects.link(cab); cab.parent = PLOW_PARTS["susp"]; cab.location = (-0.2, -0.2, 2.45)
+    for f in range(1, N + 1, 3):
+        _, on = plow_at((f - 1) / FPS)
+        cl.energy = board.get("cab_light", 18) * on; cl.keyframe_insert("energy", frame=f)
+    # steering wheel
+    if not ANIMATIC:
+        v_, f_, _ = Wd.loft([(Vector((0.17 * math.cos(a_), 0, 0.17 * math.sin(a_))), 0.016) for a_ in
+                             [i_ / 24 * 2 * math.pi for i_ in range(25)]], seg=8)
+        sw = mesh_obj("plow_steer", v_, f_, bpy.data.materials["plow_dark"], coll=C_SET)
+        sw.parent = PLOW_PARTS["susp"]; sw.location = DRV_SEAT + Vector((0, -0.42, 0.42)); sw.rotation_euler = (math.radians(-35), 0, 0)
+
+# ---- the second character: the plow driver (a seated performance driven by the board, rides with the truck)
+if DRV and PLOW_PARTS:
+    from director.motion import face_of, blend_face, blend_hand, BODY_ACTS as _BA
+    from sk.pose import base_pose
+    C_DRV = bpy.data.collections.new("driver"); sc.collection.children.link(C_DRV)
+    drv = Nina(C_DRV, DRV.get("style", "nina"), DRV.get("outfit"))
+    for o in C_DRV.objects:
+        if o.name.startswith("torch"):
+            o.hide_render = True
+    dacts = [{"act": d[0], "f0": fr(d[1]), "f1": fr(d[2] if d[2] is not None else d[1]), "p": dict(d[3] if len(d) > 3 else {})}
+             for d in DRV.get("do", [])]
+    faces_ = sorted([a for a in dacts if a["act"] == "face"], key=lambda a: a["f0"])
+    looks_ = sorted([a for a in dacts if a["act"] == "look"], key=lambda a: a["f0"])
+    leans_ = [a for a in dacts if a["act"] == "lean"]
+    gest_ = [a for a in dacts if a["act"] in _BA]
+    dchains = {"pony": Chain(3, None, stiff=0.06, damp=0.92, drag=0.35, grav=0.8),
+               "scarfA": Chain(4, None, stiff=0.03, damp=0.93, drag=0.9, grav=0.6),
+               "scarfB": Chain(3, None, stiff=0.03, damp=0.93, drag=0.9, grav=0.6),
+               "pom": Chain(1, None, stiff=0.35, damp=0.85, drag=0.15, grav=0.4)}
+    wheel_hand = {"hand.R": {"wrist": Vector((-0.17, -0.40, 1.02)), "fwd": Vector((0, 0, 1)), "pole": Vector((-0.6, 0.6, -0.4))},
+                  "hand.L": {"wrist": Vector((0.17, -0.40, 1.02)), "fwd": Vector((0, 0, 1)), "pole": Vector((0.6, 0.6, -0.4))}}
+    hy, hp = 0.0, 0.0
+    Fprev = None
+    for f in range(1, N + 1):
+        xf = plow_xf(f)
+        yaw = plow_yaw(f)
+        lean = 0.0
+        for a in leans_:
+            if f >= a["f0"]:
+                u = clamp((f - a["f0"]) / max(1, a["f1"] - a["f0"]))
+                lean = lerp(lean, a["p"].get("amount", 1.0), smooth(u))
+        seat_w = xf @ (DRV_SEAT + Vector((0.12 * lean, 0, 0)))           # slides toward the window
+        Ry = Matrix.Rotation(yaw, 3, "Z")
+        P = base_pose(seat_w - Ry @ REST["pelvis"], yaw)
+        for s_, x_ in (("R", -0.12), ("L", 0.12)):
+            P[f"foot.{s_}"] = {"pos": xf @ (DRV_SEAT + Vector((x_, -0.55, -0.42))), "knee": Ry @ Vector((0, -1, 0.9)), "yaw": yaw}
+        # look: head + spine turn to the target (eased), toward the window when leaning
+        tgt = None
+        for a in looks_:
+            if f >= a["f0"]:
+                tgt = a["p"].get("at")
+        ty_, tp_ = 0.0, 0.0
+        if tgt is not None:
+            hw = xf @ (DRV_SEAT + Vector((0, 0, 0.78)))
+            tw = anchor(tgt, f) if isinstance(tgt, str) and tgt in anchors[f] else (targets[tgt](f) if isinstance(tgt, str) else Vector(tgt))
+            d = Ry.transposed() @ (tw - hw)
+            ty_ = clamp(math.atan2(d.x, -d.y), -1.5, 1.5)
+            tp_ = clamp(-math.atan2(d.z, math.hypot(d.x, d.y)), -0.5, 0.5)
+        hy += (ty_ - hy) * 0.2
+        hp += (tp_ - hp) * 0.2
+        P["spine"] = (0.04, 0.14 * lean, 0.30 * hy)
+        P["neck"] = (0.5 * hp, 0, 0.32 * hy)
+        P["head"] = (0.5 * hp, 0, 0.38 * hy)
+        P["pelvis_rot"] = (0, 0, 0.12 * hy)
+        # hands: on the wheel unless a gesture (library action) takes one
+        hands = {k: dict(v) for k, v in wheel_hand.items()}
+        ctx = {"target": lambda t: anchor(t, f) if isinstance(t, str) else Vector(t), "holding": False, "swing": 0.0,
+               "chest_dir": lambda t: Vector((0, -1, 0))}
+        for a in gest_:
+            if a["f0"] - 6 <= f <= a["f1"] + 8:
+                part = _BA[a["act"]](min(max(f, a["f0"]), a["f1"]), a, ctx)
+                w = smooth(clamp((f - a["f0"] + 6) / 6)) * (1 - smooth(clamp((f - a["f1"]) / 8)))
+                for k, v in part.items():
+                    if k in hands and "world_target" not in v:
+                        hands[k] = blend_hand(hands[k], v, w)
+                    elif k in ("spine", "neck", "head") and w > 0:
+                        P[k] = tuple(x + w * y for x, y in zip(P[k], v))
+        P.update(hands)
+        # face
+        cur = None
+        for a in faces_:
+            if f >= a["f0"]:
+                cur = a
+        F = face_of(cur["p"]["face"] if cur else "neutral", f)
+        if Fprev is not None and cur is not None and f - cur["f0"] < 7:
+            F = blend_face(Fprev, F, smooth((f - cur["f0"] + 1) / 7))
+        Fprev = F if cur is None or f - cur["f0"] >= 6 else Fprev
+        if F.get("head"):
+            P["head"] = tuple(x + y for x, y in zip(P["head"], F["head"]))
+        out_d = drv.solve(dict(P, chains={}))
+        pts = {}
+        for cname, ch in dchains.items():
+            st_, ln_, dr_, _ = drv.chain_anchor(out_d, cname)
+            if ch.lens is None or ch.p is None:
+                ch.lens = ln_
+            pts[cname] = ch.step(st_, dr_, Wd.WIND * 0.15 * (0.4 + 0.6 * lean), 1 / 30)
+        P["chains"] = pts
+        out_d = drv.solve(P)
+        anchors[f]["driver"] = out_d["head"][1] + out_d["head"][0] @ (HC - REST["head"])
+        anchors[f]["driver.hand"] = out_d["hand.R"][1].copy()
+        if not ANIMATIC:
+            drv.key(out_d, f)
+            drv.key_face(F, f)
+    print("DRIVER BAKED")
+
+# ---- dawn: a real sunrise (sun disc rises, warm low sun takes over from the moon, exposure keeps the snow readable)
+if _E.get("sun") and not ANIMATIC:
+    sd_ = Vector((*_E.get("sun_dir", [-1.0, 0.3]), 0)).normalized()
+    disc, disc_m = Wd.sun_disc(C_SET)
+    disc.scale = (0.3, 0.3, 0.3)
+    sun_l = light("dawn_sun", "SUN", 0.0, hexc("#ffb37a"), angle=math.radians(2))
+    es = disc_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    for f in range(1, N + 1, 2):
+        k = env_curve(_E["sun"], (f - 1) / FPS, 0.0)
+        el = math.radians(lerp(-3.0, 6.0, k))
+        disc.location = sd_ * 45 * math.cos(el) + Vector((0, 0, 45 * math.sin(el)))
+        disc.keyframe_insert("location", frame=f)
+        es.default_value = 30 * smooth(clamp(k / 0.3)); es.keyframe_insert("default_value", frame=f)
+        sun_l.data.energy = 2.2 * k; sun_l.data.keyframe_insert("energy", frame=f)
+        sun_l.rotation_euler = Vector((-sd_.x, -sd_.y, -math.sin(el) - 0.08)).to_track_quat("-Z", "Y").to_euler()
+        sun_l.keyframe_insert("rotation_euler", frame=f)
+        if _E.get("moon_fade"):
+            moon.data.energy = 2.4 * (1 - 0.65 * k)
+            moon.data.keyframe_insert("energy", frame=f)
+if _E.get("exposure") and not ANIMATIC:
+    ev0 = float(arg("--exposure", "1.25"))
+    for f in range(1, N + 1, 2):
+        sc.view_settings.exposure = ev0 + env_curve(_E["exposure"], (f - 1) / FPS, 0.0)
+        sc.view_settings.keyframe_insert("exposure", frame=f)
+
 
 # ================================================================= cameras: one per shot, cut by markers
 def cam(name, lens):
@@ -506,11 +894,17 @@ def proj(p, c):
 
 
 shot_of = {}
+subj_of = {}             # (2026-12-04) shot "subject": what the shot must keep in frame instead of Max's head
 for c, f0, f1, sh in cams:
     for f in range(f0, f1 + 1):
         shot_of[f] = sh["type"]
+        if sh.get("subject") or sh["type"] == "pov":
+            subj_of[f] = sh.get("subject") or sh.get("look", "nina.torch")
 for f in range(1, N + 1):
     if f in CAM:
+        if f in subj_of:                  # pov (the camera is his eyes) / reveal of another subject (the plow)
+            VAL.framing(f, "insert", (0.0, 0.0, 1.0), proj(anchor(subj_of[f], f), CAM[f]))
+            continue
         VAL.framing(f, shot_of.get(f, "?"), proj(anchors[f]["nina.head"], CAM[f]),
                     proj(anchors[f]["nina.torch"], CAM[f]) if cast.get("torch", True) else None)
 # line of sight (validator): nothing solid between the camera and the subject, and the camera above the snow.
@@ -522,7 +916,7 @@ _plow_yaw = math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2
 
 def _world_at(o, f):
     if o == plow:
-        return Matrix.Translation(plow_pos(f)) @ Matrix.Rotation(_plow_yaw, 4, "Z")
+        return plow_xf(f)                         # = road heading unless steered
     if o.name == "tent_drift" and ENV.get("bury_tent"):
         _b0, _b1 = ENV["bury_tent"]
         k = smooth(clamp(((f - 1) / FPS - _b0) / max(0.1, _b1 - _b0)))
@@ -549,8 +943,10 @@ _static = {o.name: _world_at(o, 1).inverted() for o, _ in _occl}
 _moving = {o.name for o, _ in _occl if o.name == "tent_drift" or (o.parent is not None and (o.parent == plow or o.parent.parent == plow))}
 
 
-def _blocked(f, a, b):
+def _blocked(f, a, b, skip_plow=False):
     for o, bvh in _occl:
+        if skip_plow and o.name in _moving and o.name != "tent_drift":
+            continue                               # the subject is the plow itself: its own parts don't hide it
         Mi = _world_at(o, f).inverted() if o.name in _moving else _static[o.name]
         la, lb = Mi @ a, Mi @ b
         d = lb - la
@@ -570,7 +966,11 @@ for f in range(1, N + 1):
         VAL.add("FAIL", f, "framing", "camera under the snow")
     st = shot_of.get(f, "?")
     keys = ["nina.torch"] if st in ("insert", "pov") else ["nina.head", "nina.chest"]
-    hid = [(k, _blocked(f, pos, anchors[f][k])) for k in keys]
+    if f in subj_of:
+        _sa = anchor(subj_of[f], f)
+        anchors[f]["_subject"] = _sa
+        keys = ["_subject"]
+    hid = [(k, _blocked(f, pos, anchors[f][k], skip_plow=str(subj_of.get(f, "")).startswith("plow"))) for k in keys]
     hid = [(k, o) for k, o in hid if o]
     if hid and len(hid) == len(keys):
         VAL.add("FAIL", f, "framing", f"{hid[0][0]} hidden behind '{hid[0][1]}' in a {st} shot")
@@ -692,6 +1092,8 @@ tree.links.new(ld.outputs["Image"], co.inputs["Image"])
 print(f"SCENE BUILT in {time.time() - T0:.1f}s")
 if "--blend" in A:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "scene.blend"))
+if "--build-only" in A:                     # (2026-12-04) test every render-mode code path without rendering
+    sys.exit(0)
 
 
 def parse(spec):

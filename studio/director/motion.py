@@ -399,7 +399,18 @@ class Legs:
         """Sit down on the ground (controlled)."""
         a2 = dict(a)
         a2["p"] = dict(a["p"], impact=0.8, strength=0.3, back=0.25)
-        return self._fall_back(st, a2)
+        if not a["p"].get("instant"):
+            return self._fall_back(st, a2)
+        # (2026-12-04) p.instant: already sitting for the whole span (a story that opens on him seated / asleep)
+        n_ev = len(self.events)
+        a3 = dict(a2, f1=a2["f0"] + 40)
+        out = self._fall_back(st, a3)
+        del self.events[n_ev:]
+        last = self._pack(out[max(out)])
+        for k_, q_ in last["feet"].items():           # seated: both heels rest on the snow (no kicked-up leg)
+            q_.z = self.gz(q_) - 0.03
+        last["lift"] = {}
+        return {f: self._pack(last) for f in range(a["f0"], a["f1"] + 1)}
 
     def _jump(self, st, a):
         """Jump on the spot (joy / startle). p: height (m)."""
@@ -710,8 +721,12 @@ def act_reach(f, a, ctx):
     hand = "hand." + p.get("hand", "L")
     k = smoother(clamp(_u(f, a) / p.get("arrive", 0.6)))
     tgt = ctx["target"](p["at"])
-    return {hand: {"world_target": tgt, "k": k, "pole": V((0.8 if hand == "hand.L" else -0.8, 0.2, -0.5))},
-            "_ev": [(p.get("event", "touch"), a["f0"] + round((a["f1"] - a["f0"]) * p.get("arrive", 0.6)))]}
+    out = {hand: {"world_target": tgt, "k": k, "pole": V((0.8 if hand == "hand.L" else -0.8, 0.2, -0.5))},
+           "_ev": [(p.get("event", "touch"), a["f0"] + round((a["f1"] - a["f0"]) * p.get("arrive", 0.6)))]}
+    if p.get("lean"):                       # (2026-12-04) bend toward something low (as plant does)
+        out["spine"] = (p["lean"] * k, 0.0, 0.0)
+        out["neck"] = (-0.4 * p["lean"] * k, 0.0, 0.0)
+    return out
 
 
 def act_push_up(f, a, ctx):
@@ -933,12 +948,137 @@ def act_jolt(f, a, ctx):
     return out
 
 
+# ---- additions 2026-12-04 (visual-storytelling phase): click, dig, pat, flinch, cover_head, ask
+def act_click(f, a, ctx):
+    """Left mitten thumb presses the switch on top of the held torch (extreme close-up readable): brings the torch up
+    in front of the chest, reaches over, presses at p.hit (default 0.55), holds 3 frames, lets go.
+    Event 'click' at the press frame (render_board presses the switch + sound)."""
+    hit = a["p"].get("hit", 0.55)
+    fh = a["f0"] + round((a["f1"] - a["f0"]) * hit)
+    u = _u(f, a)
+    lift = smoother(clamp(u / 0.35))
+    out = {"hand.R": {"wrist": V((-0.24, -0.30, 1.10)).lerp(V((-0.16, -0.33, 1.24)), lift),
+                      "fwd": V((0.25, -1.0, 0.15)).normalized(), "pole": V((-0.7, 0.4, -0.5))},
+           "spine": (0.06 * lift, 0.0, 0.0), "neck": (0.10 * lift, 0.0, 0.0), "head": (0.12 * lift, 0.0, 0.0)}
+    if f < fh - 6:
+        k = smoother((f - a["f0"]) / max(1, fh - 6 - a["f0"]))
+        out["hand.L"] = {"wrist": V((0.20, -0.18, 1.0)).lerp(V((0.02, -0.30, 1.32)), k), "fwd": V((-1, 0, 0)),
+                         "fingers": V((0, -1, 0.2)), "pole": V((0.8, 0.2, -0.3))}
+    elif f <= fh + 3:          # thumb on the switch: press (off.z down) then hold
+        k = smoother(clamp((f - (fh - 6)) / 6))
+        press = -0.012 if f >= fh else 0.0
+        out["hand.L"] = {"world_fn": "torch_top", "pole": V((0.8, 0.2, -0.3)), "k": k, "off": (0.0, 0.0, press),
+                         "from": {"wrist": V((0.02, -0.30, 1.32)), "fwd": V((-1, 0, 0)), "fingers": V((0, -1, 0.2)), "pole": V((0.8, 0.2, -0.3))}}
+    else:                      # lets go: blends from the switch back down to rest (continuous with the contact)
+        r = smoother(clamp((f - fh - 3) / 9))
+        out["hand.L"] = {"world_fn": "torch_top", "pole": V((0.8, 0.2, -0.3)), "k": 1.0 - r, "off": (0.0, 0.0, 0.03 * r),
+                         "from": {"wrist": V((0.16, -0.24, 1.02)), "fwd": V((-1, 0, 0)), "fingers": V((0, -1, 0.1)), "pole": V((0.8, 0.2, -0.3))}}
+    out["_ev"] = [("click", fh)]
+    return out
+
+
+def act_dig(f, a, ctx):
+    """Kneeling, both mittens scoop snow out of a hole at p.at, alternating (p.strokes, default 4), throwing it aside.
+    Each stroke: reach in (palm down) -> drag back -> flick out to the side. Events 'dig' (pos) per stroke."""
+    p = a["p"]
+    tgt = ctx["target"](p["at"])
+    n = p.get("strokes", 4)
+    u = _u(f, a)
+    s = u * n
+    i = min(int(s), n - 1)
+    v = s - i
+    lean = 0.55
+    out = {"spine": (lean, 0.0, 0.08 * (1 if i % 2 else -1)), "neck": (-0.2, 0, 0), "head": (-0.05, 0, 0)}
+    only = p.get("hands")                       # "L" / "R": one hand digs (the other holds the torch)
+    for side, hand in ((1, "hand.L"), (-1, "hand.R")):
+        if only and hand != "hand." + only:
+            continue
+        mine = (i % 2 == 0) == (side < 0) if not only else True
+        lateral = V((0, 0, 0)) + Vector((0.09 * side, 0, 0))
+        if mine:             # one continuous loop: flicked-out -> into the hole -> drag back -> flick out again
+            A = tgt + lateral * 0.5 + Vector((0, 0, 0.02))
+            B = tgt + lateral * 0.5 + Vector((0, 0, 0.07))
+            C = tgt + lateral * 2.0 + Vector((0, 0, 0.2))
+            if v < 0.35:
+                g = C.lerp(A, smoother(v / 0.35))
+            elif v < 0.7:
+                g = A.lerp(B, smoother((v - 0.35) / 0.35))
+            else:
+                g = B.lerp(C, ease_out((v - 0.7) / 0.3))
+            out[hand] = {"world_target": g, "k": 1.0, "palm_down": True, "pole": V((0.8 * side, 0.4, -0.6))}
+        else:
+            out[hand] = {"world_target": tgt + lateral * 1.6 + Vector((0, 0, 0.30)), "k": 0.85, "palm_down": True,
+                         "pole": V((0.8 * side, 0.4, -0.6))}
+    out["_ev"] = [("dig", a["f0"] + round((j + 0.55) / n * (a["f1"] - a["f0"])), {"pos": tuple(tgt)}) for j in range(n)]
+    return out
+
+
+def act_pat(f, a, ctx):
+    """Packs snow around something at p.at with both mittens (short firm pats, p.times). Events 'pat'."""
+    p = a["p"]
+    tgt = ctx["target"](p["at"])
+    n = p.get("times", 3)
+    u = _u(f, a)
+    s = u * n
+    v = s - int(min(s, n - 1e-6))
+    hz = 0.09 * (0.5 + 0.5 * math.cos(2 * math.pi * v))      # up -> down onto the snow -> up
+    out = {"spine": (0.55, 0, 0), "neck": (-0.2, 0, 0)}
+    for side, hand in ((1, "hand.L"), (-1, "hand.R")):
+        if p.get("hand") and hand != "hand." + p["hand"]:
+            continue
+        out[hand] = {"world_target": tgt + Vector((0.08 * side * (0 if p.get("hand") else 1), 0, 0.03 + hz)), "k": 1.0, "palm_down": True,
+                     "pole": V((0.8 * side, 0.4, -0.6))}
+    out["_ev"] = [("pat", a["f0"] + round((j + 0.5) / n * (a["f1"] - a["f0"])), {"pos": tuple(tgt)}) for j in range(n)]
+    return out
+
+
+def act_cover_head(f, a, ctx):
+    """Both arms snap up over the head (something falls / collapses on him), crouching shoulders, then peeks out."""
+    u = _u(f, a)
+    k = back_out(clamp(u / 0.2)) if u < 0.2 else 1.0
+    peek = smoother(clamp((u - 0.7) / 0.3))
+    return {"hand.R": {"wrist": V((-0.14, -0.16, 1.60 - 0.08 * peek)), "fwd": V((0.6, 0.2, 0.8)).normalized(), "pole": V((-0.9, 0.2, 0.1))},
+            "hand.L": {"wrist": V((0.14, -0.16, 1.60 - 0.08 * peek)), "fwd": V((-0.6, 0.2, 0.8)).normalized(), "pole": V((0.9, 0.2, 0.1))},
+            "spine": (0.25 * k * (1 - 0.5 * peek), 0, 0), "neck": (0.25 * k * (1 - peek), 0, 0), "shrug.R": 0.35 * k, "shrug.L": 0.35 * k}
+
+
+def act_look_hands(f, a, ctx):
+    """Holds both mittens up in front of his face, pulls them in and pushes them out, turning them (can't see them).
+    Made for a first-person shot: the hands stay in a POV camera's frame."""
+    u = _u(f, a)
+    k = smoother(clamp(u / 0.2))
+    t = f - a["f0"]
+    d = 0.06 * math.sin(t / 7.0)                       # in and out: trying to find them
+    out = {"neck": (0.06 * k, 0, 0), "head": (0.05 * k, 0, 0.04 * math.sin(t / 9.0))}
+    for sd, hand in ((1, "hand.L"), (-1, "hand.R")):
+        w = V((0.2 * sd, -0.2, 0.95)).lerp(V((0.15 * sd, -0.36 + d, 1.38 + 0.02 * math.sin(t / 5.0 + sd))), k)
+        fwd = V((-0.6 * sd, 0.2, 0.8)) if hand == "hand.L" else V((0.1, -1.0, 0.25))   # the torch beam goes out into the white
+        out[hand] = {"wrist": w, "fwd": fwd.normalized(), "fingers": V((0.1 * sd, -0.3, 1)).normalized(),
+                     "pole": V((0.8 * sd, 0.3, -0.5))}
+    return out
+
+
+def act_ask(f, a, ctx):
+    """Seated/leaning talker gestures while asking: open palm up and out, little beats on stressed words (p.beats)."""
+    u = _u(f, a)
+    beats = a["p"].get("beats", 3)
+    bob = 0.03 * math.sin(u * beats * 2 * math.pi)
+    k = smoother(clamp(u / 0.2))
+    sd = 1 if a["p"].get("hand", "L") == "L" else -1
+    M = lambda v: V((v[0] * sd, v[1], v[2]))
+    return {"hand." + a["p"].get("hand", "L"): {"wrist": M((0.20, -0.20, 1.05)).lerp(M((0.32, -0.42, 1.30 + bob)), k),
+                       "fwd": M((-0.3, -1, 0.3)).normalized(), "fingers": M((0.2, -0.6, 0.8)).normalized(), "pole": M((0.8, 0.3, -0.4))},
+            "head": (-0.04 + 0.03 * math.sin(u * beats * 2 * math.pi), 0.06, 0.0)}
+
+
 BODY_ACTS = {"aim": act_aim, "hug": act_hug, "brace": act_brace, "shake": act_shake, "peer": act_peer, "smack": act_smack,
              "recoil": act_recoil, "flail": act_flail, "wave": act_wave, "point": act_point, "reach": act_reach,
              "push_up": act_push_up, "plant": act_plant, "flash": act_flash, "shrug": act_shrug, "dazed": act_dazed,
              "hold_up": act_hold_up, "grab": act_grab, "drop": act_drop, "throw": act_throw, "push_hands": act_push_hands,
              "catch_fall": act_catch_fall, "fists_up": act_fists_up, "clutch": act_clutch, "cower": act_cower,
              "scratch_head": act_scratch_head, "jolt": act_jolt}
+BODY_ACTS.update({"click": act_click, "dig": act_dig, "pat": act_pat, "cover_head": act_cover_head, "ask": act_ask,
+                  "look_hands": act_look_hands})
 
 
 # ====================================================================================== faces
@@ -989,6 +1129,16 @@ FACES = {
 }
 
 
+FACES.update({   # additions 2026-12-04
+    "asleep": dict(brow=(0.004, -4), lidU=90, lidD=22, mouth={"o": 0.12}, head=(0.18, 0.08, 0.0)),
+    "unimpressed": dict(brow={"R": (-0.004, 6), "L": (0.010, 2)}, lidU=8, lidD=-44, mouth={"frown": 0.45},
+                        gaze=(0.0, 0.0), head=(-0.04, 0.0, 0.0)),
+    "talking": dict(brow=(0.018, -8), lidU=-30, lidD=-40, mouth={"grin": 0.25}, teeth=0.2, talk=True),
+    "fear_collapse": dict(brow=(0.040, -20), lidU=-80, lidD=-70, mouth={"o": 0.7, "frown": 0.4}, teeth=0.3, pupil=0.6,
+                          tremble=0.8, pop=True, head=(0.08, 0, 0)),
+})
+
+
 def face_of(name, f):
     d = FACES[name]
     F = base_face()
@@ -1006,6 +1156,8 @@ def face_of(name, f):
         j = tr * (math.sin(f * 2.9) + 0.6 * math.sin(f * 5.3 + 1.0))
         F["brow"] = {s: (F["brow"][s][0] + 0.0012 * j, F["brow"][s][1] + 1.2 * j) for s in "RL"}
         F["lidU"] = {s: F["lidU"][s] - 2.0 * abs(j) for s in "RL"}
+    if d.get("talk"):                          # speaking: jaw flaps on a syllable rhythm (~5 per second)
+        F["mouth"]["o"] = F["mouth"].get("o", 0) + max(0.0, 0.32 * math.sin(f * 1.05) + 0.12 * math.sin(f * 2.3 + 1))
     if d.get("pant"):                          # out of breath: the mouth pumps
         F["mouth"]["o"] = F["mouth"].get("o", 0) + 0.18 * math.sin(f * 0.9)
     F["head"] = tuple(d.get("head", (0.0, 0.0, 0.0)))

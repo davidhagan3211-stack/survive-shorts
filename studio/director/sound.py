@@ -228,6 +228,26 @@ for e in ev:
         if e["f"] % 3 == 0:
             n = int(0.12 * SR)
             add(lowpass(noise(n), 900) * env(n, 0.01, 0.05) * 2, s, 0.25, 0.0)
+    # ---- additions 2026-12-04 (visual-storytelling phase)
+    elif ty == "click":                       # rubber switch under a mitten: a firm, close click
+        click(s, 1.0)
+        n = int(0.03 * SR); add(bandpass(noise(n), 2500, 6000) * env(n, 0.001, 0.01) * 1.2, s, 0.35, 0.0)
+    elif ty == "dig":
+        crunch(s, 0.9)
+        n = int(0.25 * SR); add(lowpass(noise(n), 1400) * env(n, 0.02, 0.12) * 1.5, s + int(0.05 * SR), 0.22, 0.2)
+    elif ty == "pat":
+        crunch(s, 0.6, deep=False)
+    elif ty == "collapse":                    # poles snap, fabric slumps under the snow, a heavy whump
+        impact(s, 0.9)
+        whoosh(s - int(0.1 * SR), 0.5, 0.6)
+        for k in range(3):
+            n = int(0.02 * SR); add(bandpass(noise(n), 1800, 5000) * env(n, 0.001, 0.008) * 2, s + int((0.03 + 0.07 * k) * SR), 0.3, -0.2 + 0.2 * k)
+    elif ty == "window":                      # electric window motor
+        n = int(0.55 * SR); k = np.arange(n) / SR
+        add(bandpass(noise(n), 250, 900) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * k)) * env(n, 0.04, 0.1) * 1.4, s, 0.3, -0.3)
+    elif ty == "brake":                       # air brakes: a hiss as the truck settles
+        n = int(0.7 * SR)
+        add(bandpass(noise(n), 2500, 8000) * env(n, 0.01, 0.45) * 1.3, s, 0.35, -0.2)
     elif ty == "cut" and e.get("move") == "whip":
         whoosh(s - int(0.15 * SR), 0.3, 0.4)
 

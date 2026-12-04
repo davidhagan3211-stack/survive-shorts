@@ -271,7 +271,13 @@
   "sit": {
    "layer": "legs",
    "desc": "Sit down on the ground under control.",
-   "params": {},
+   "params": {
+    "instant": {
+     "type": "bool",
+     "default": false,
+     "desc": "already sitting for the whole span (a story opens on him seated)"
+    }
+   },
    "stages": {
     "anticipation": "glance down",
     "action": "lowers onto the seat",
@@ -691,6 +697,11 @@
      "type": "str",
      "default": "touch",
      "desc": "event name at contact"
+    },
+    "lean": {
+     "type": "rad",
+     "default": 0.0,
+     "desc": "bend the spine toward a low target"
     }
    },
    "stages": {
@@ -1008,7 +1019,7 @@
     "face": {
      "type": "enum",
      "default": "neutral",
-     "desc": "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug confused suspicious embarrassed disgust panic exhausted pain sarcastic concentrating mischievous disappointed nervous_laugh"
+     "desc": "neutral cold strain determined surprised shock scared annoyed curious wince dazed joy relief deadpan smug confused suspicious embarrassed disgust panic exhausted pain sarcastic concentrating mischievous disappointed nervous_laugh asleep unimpressed talking fear_collapse"
     },
     "blend": {
      "type": "frames",
@@ -1060,6 +1071,110 @@
    "layer": "meta",
    "desc": "An extra blink (automatic blinks always run).",
    "params": {},
+   "status": "built"
+  },
+  "click": {
+   "layer": "body",
+   "desc": "Left mitten thumb presses the red switch on top of the held torch (extreme close-up).",
+   "params": {
+    "hit": {
+     "type": "0..1",
+     "default": 0.55,
+     "desc": "press moment"
+    }
+   },
+   "stages": {
+    "anticipation": "torch comes up in front of the chest, mitten reaches over",
+    "action": "thumb presses the switch (it sinks)",
+    "reaction": "mitten lifts off"
+   },
+   "events": [
+    "click"
+   ],
+   "status": "built"
+  },
+  "dig": {
+   "layer": "body",
+   "desc": "Kneeling: scoop snow out of a hole at a point and fling it aside (alternating or one hand).",
+   "params": {
+    "at": {
+     "type": "target",
+     "default": null,
+     "desc": "a mark ('tent', 'plow', 'nina.torch'...), a prop id, or [x, y] / [x, y, z]"
+    },
+    "strokes": {
+     "type": "int",
+     "default": 4,
+     "desc": "scoops"
+    },
+    "hands": {
+     "type": "enum",
+     "default": null,
+     "desc": "L | R | both"
+    }
+   },
+   "stages": {
+    "anticipation": "reach into the hole",
+    "action": "drag the snow back",
+    "reaction": "flick it aside (snow flies)"
+   },
+   "events": [
+    "dig"
+   ],
+   "status": "built"
+  },
+  "pat": {
+   "layer": "body",
+   "desc": "Firm pats packing snow round something (or presses on it), p.times beats.",
+   "params": {
+    "at": {
+     "type": "target",
+     "default": null,
+     "desc": "a mark ('tent', 'plow', 'nina.torch'...), a prop id, or [x, y] / [x, y, z]"
+    },
+    "times": {
+     "type": "int",
+     "default": 3,
+     "desc": "pats"
+    },
+    "hand": {
+     "type": "enum",
+     "default": null,
+     "desc": "L | R | both"
+    }
+   },
+   "events": [
+    "pat"
+   ],
+   "status": "built"
+  },
+  "cover_head": {
+   "layer": "body",
+   "desc": "Both arms snap over the head, shoulders up (something collapses/falls), then peeks out.",
+   "params": {},
+   "status": "built"
+  },
+  "look_hands": {
+   "layer": "body",
+   "desc": "Both mittens up in front of the face, in and out, turning: he can't see them (made for POV).",
+   "params": {},
+   "status": "built"
+  },
+  "ask": {
+   "layer": "body",
+   "desc": "Open palm up and out with little beats on the stressed words (asking, explaining).",
+   "params": {
+    "hand": {
+     "type": "enum",
+     "default": "L",
+     "desc": "L | R"
+    },
+    "beats": {
+     "type": "int",
+     "default": 3,
+     "desc": "word beats"
+    }
+   },
    "status": "built"
   }
  },
@@ -1210,7 +1325,8 @@
   "fill",
   "whoosh",
   "t",
-  "type"
+  "type",
+  "subject"
  ],
  "moves": [
   "none",
@@ -1231,6 +1347,12 @@
   "rattle",
   "flare",
   "step",
-  "thud"
+  "thud",
+  "click",
+  "dig",
+  "pat",
+  "collapse",
+  "window",
+  "brake"
  ]
 }
