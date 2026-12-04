@@ -3,27 +3,32 @@
 We take *how* it tells a story, never *what*: no airport, luggage, rubber duck, carousel, its lines or its look.
 Everything below is applied to Max in our 3D world (STYLE_GUIDE.md holds the merged rules).
 
-## Why our gravity v5 / rework v1 felt less entertaining (comparison, 2026-12-04)
-Measured or read from our own files, not guessed:
-| | ref01 | gravity v5 (original) | gravity rework v1 script |
-|---|---|---|---|
-| Cuts | ~20 in 72 s (3.5 s average) + camera moves | 20 in 44 s (2.2 s average) | 22 beats in 31.5 s |
-| Narration | one continuous chain of cause and effect | dry, with deliberate pauses | lists: "Then the plates. / The chairs. / The entire kitchen." |
-| Jokes per sentence | about 1 specific absurd detail | rare | few: mostly naming what floats |
-| Pauses ≥ 0.25 s | 3 in 72 s | dry delivery with pauses | Brian audition: 10-11 in 22-25 s |
-| Captions | 1-3 words, active word yellow | 2-4 words, all white, edge to edge | same as v5 |
-| Music | the track never goes quiet (bed under the voice) | none: the pipeline had no music | none |
-| Side-character reactions | 4 (agent, officer, handler, wife), each a laugh | none | pedestrians outside, not a joke |
-| Callbacks | pink suitcase, HEAVY sticker | none | breakfast returns (good) |
+## Why our gravity v5 feels less entertaining (measured by analyse.py, same tool on both)
+`python3 studio/references/analyse.py --compare ref01_A9W1Bc81yCo ours_gravity_v5`
 
-Conclusions:
-1. **We already cut more often than the reference.** Faster cutting is not the gap; the user's rule
-   "camera changes are not story progress" is confirmed by the numbers.
-2. **The words were naming things, not telling a story.** "The chairs." gives the viewer nothing the
-   picture doesn't. The reference's lines each add a cause, a consequence or a joke the picture then shows.
-3. **Dead air**: pauses in the voice plus no music. The reference never lets the sound drop.
-4. **Captions** in our house style are too long and too flat to pull the eye along.
-5. **No reaction characters**: the reference's laughs often come from someone else's face.
+| measure | ref01 | our gravity v5 | meaning |
+|---|---|---|---|
+| on-screen motion (mean luma change/s) | **10.2** | **4.4** | 2.3x more moves on the reference's screen every second |
+| average shot | 3.62 s | 2.09 s | we cut **more** often; cutting is not the gap |
+| words per minute | **163** | **119** | the reference talks 37% faster |
+| narrator gaps > 0.3 s | 5 (in 72 s) | **12 (11.1 s in 44 s)** | a quarter of v5 has no narration |
+| words per sentence | 14.5 | 5.9 | ours stop-start; theirs flows as a chain |
+| loudness range | 3.1 LU | 6.7 LU | theirs is steady (a constant bed); ours dips and spikes |
+| first word | 0.0 s | 0.35 s | both quick |
+| pitch range | 14.1 st | 16.3 st | both expressive (mixed-track measurement) |
+
+Caveat: motion is measured on 64x114 greyscale; flat 2D colour changes score a little higher than soft 3D
+shading, so part of the 2.3x is style. The gap is still large and matches the user's "visually empty".
+
+**Most significant differences (in order):**
+1. **Less happens on screen.** Half the movement per second. More cuts can't fix that; more animated events per
+   shot can (whole-room chaos, reactions, secondary motion).
+2. **Dead air.** 11 s of the 44 s has no narration, and the loudness swings: the viewer has gaps in which to
+   scroll away. The reference never stops talking and never drops in level.
+3. **The words list things instead of telling a chain.** v5: "He tried swimming. It went well for about a
+   second." Mostly good jokes, but each separated by a pause, so the energy resets every sentence.
+4. **Captions**: 2-4 white words vs the reference's 1-3 words with the spoken word in yellow (less to pull the eye).
+5. **No reaction characters and no music**: the pipeline had no music at all.
 
 ## Techniques adopted
 - Hook = the event is already happening at 0 s, plus a question to the viewer ("What happens when…?").

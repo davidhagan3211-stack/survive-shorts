@@ -71,3 +71,16 @@ voice. Max, the 3D look, the engine and the narrator (studio/narrator.json) stay
 - The hook asks the viewer a question they want answered. [ref01]
 - The ending pays off the hook's question and lands a final laugh. [ref01][user]
 - Thumbnail rule unchanged: bold text, bright, phone-readable, main character visible. [user]
+
+## 10. Measurable targets (check every preview with analyse.py; source: ref01 vs gravity v5)
+Run `analyse.py PREVIEW.mp4 --id ours_<name> --ours --words BOARD.json` and `--compare` it with a reference.
+| measure | target | ref01 | gravity v5 |
+|---|---|---|---|
+| words per minute | 150-175 | 163 | 119 |
+| narrator gaps > 0.3 s | ≤ 1 per 10 s, each a chosen comic beat | 0.7 per 10 s | 2.7 per 10 s |
+| loudness range | ≤ 4.5 LU (steady: bed + voice) | 3.1 | 6.7 |
+| on-screen motion (mean) | ≥ 7 (3D scores lower than flat 2D) | 10.2 | 4.4 |
+| near-static seconds (motion < 0.5) | 0 | 0 | 0 |
+| average shot | 2-3.5 s | 3.6 | 2.1 |
+| first word | ≤ 0.3 s, event on screen by 1 s | 0.0 | 0.35 |
+A miss is reported in the PROJECT_STATE QC record with the reason; it is not silently accepted.
