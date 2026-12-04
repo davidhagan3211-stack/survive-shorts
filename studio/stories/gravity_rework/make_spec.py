@@ -46,18 +46,17 @@ B("S0+1.75", "discovery", "close: milk droplets and cornflakes drift up past his
      "confusion -> excitement", "close, slow push", "a soft whoosh, tinkling flakes", "spoon still in hand"))
 # ---- S1 "Max chased his cornflakes."  (he kicks off: the chair shoots away behind him)
 B("S1-0.15", "reaction", "low over the table: Max kicks off his chair (it tumbles away), rises and snatches at the cornflakes; the spoon spins off",
-  "he goes after breakfast", {"type": "low", "az": 35, "height": 0.9, "dist": 1.6},
-  [[M, "reach", "S1+0.05", "S1+0.75", {"hand": "L", "at": [0.24, -0.3, 1.35], "arrive": 0.55, "blend": 10}],
-   [M, "reach", "S1+0.5", "S2-0.05", {"hand": "R", "at": [0.38, -0.28, 1.45], "arrive": 0.6, "blend": 10}],
+  "he goes after breakfast", {"type": "low", "az": 35, "height": 1.05, "dist": 1.6},
+  [[M, "snatch", "S1+0.05", "S2-0.3", {"rate": 1.7, "blend": 14}],
    [M, "face", "S1+0.0", None, {"face": "joy"}], [M, "look", "S1+0.0", None, {"at": [0.3, -0.15, 1.8]}]],
   st("Max chased his cornflakes.", "chair kicked away; two grabs at the flakes, both miss", "get his breakfast",
      "a kick-off and two snatches", "the chair tumbles; the spoon spins away", "breakfast scattering upward", "excitement",
      "low angle across the table", "a chair clatter, a swish", "chair drifting behind him"))
 # ---- S2 "He grabbed the table to steady himself."
 B("S2-0.15", "problem", "medium: drifting too high, Max reaches down and grabs the table edge with both hands; he steadies, relieved",
-  "he gets a grip", {"type": "medium", "az": -35, "height": 1.15, "dist": 1.9, "lens": 30},
-  [[M, "reach", "S2+0.0", "S3+0.35", {"hand": "R", "at": [0.08, -0.17, 0.8], "arrive": 0.3, "blend": 10}],
-   [M, "reach", "S2+0.1", "S3+0.35", {"hand": "L", "at": [0.54, -0.17, 0.8], "arrive": 0.3, "blend": 10}],
+  "he gets a grip", {"type": "medium", "az": -55, "height": 1.3, "dist": 1.9, "lens": 30},
+  [[M, "reach", "S2+0.2", "S3+0.35", {"hand": "R", "at": [0.1, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
+   [M, "reach", "S2+0.25", "S3+0.35", {"hand": "L", "at": [0.52, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
    [M, "look", "S2+0.0", None, {"at": [0.3, -0.1, 0.78]}], [M, "face", "S2+0.0", None, {"face": "determined"}],
    [M, "face", "S2+0.8", None, {"face": "relief"}], [M, "look", "S2+1.0", None, {"at": [1.2, -1.6, 1.15]}]],
   st("He grabbed the table to steady himself.", "both hands clamp on the table edge; his legs float up behind",
@@ -73,16 +72,16 @@ B("S3-0.1", "problem", "wide: the table turns like a roundabout, flings the mug 
      "panic", "wide, fixed", "a scrape, clatters", "table turning in mid-air"))
 # ---- S4 "Then the frying pan came for him."  (he slams into the counter: a drawer bursts open, the pan pops off the hob)
 B("S4-0.2", "problem", "medium at the counter: Max slams into it; a drawer shoots open and cutlery floats out; the jolt pops the frying pan off the hob; it spins straight at his face and he ducks",
-  "the pan", {"type": "fixed", "pos": [1.25, 1.25, 1.5], "look": [-1.7, -0.5, 1.15], "subject": "nina.head", "lens": 24},
+  "the pan", {"type": "fixed", "pos": [-1.2, 1.0, 1.45], "look": [-1.75, -0.35, 1.2], "subject": "nina.head", "lens": 24},
   [[M, "brace", "S4-0.1", "S4+0.45", {"blend": 8}], [M, "face", "S4-0.05", None, {"face": "pain"}],
    [M, "look", "S4+0.25", None, {"at": [-2.0, -0.35, 1.45]}], [M, "face", "S4+0.35", None, {"face": "scared"}],
-   [M, "cower", "S4+0.55", "S4+1.15", {"blend": 8}]],
+   [M, "cower", "S4+0.55", "S4+1.15", {"blend": 12}]],
   st("Then the frying pan came for him.", "the impact opens a drawer; forks drift out; the pan spins at him; he ducks",
      "not get hit", "a thump into the counter, then a duck", "cutlery spins, the pan whirls", "the counter", "pain -> fear",
      "medium, fixed", "a thud, a drawer rattle, a whoosh", "drawer open, cutlery floating"))
 # ---- S5 "It missed, and burst the cupboards open."
 B("S5-0.15", "problem", "over his shoulder: the pan smashes into the wall cupboards with a clang; every door bursts open and plates and cups spin out at him; he dodges a plate and a cup bonks his head",
-  "the cupboards", {"type": "fixed", "pos": [-0.35, -2.05, 1.55], "look": [-1.55, -0.75, 1.55], "subject": "nina.head", "lens": 18},
+  "the cupboards", {"type": "fixed", "pos": [-0.35, -2.05, 1.62], "look": [-1.55, -0.75, 1.55], "subject": "nina.head", "lens": 18},
   [[M, "look", "S5+0.1", None, {"at": [-2.2, -1.3, 1.85]}], [M, "face", "S5+0.25", None, {"face": "shock"}],
    [M, "recoil", "S5+0.75", "S5+1.2", {}], [M, "jolt", "S5+1.45", "S5+1.85", {}], [M, "face", "S5+1.5", None, {"face": "annoyed"}]],
   st("It missed, and burst the cupboards open.", "clang; six doors fly open; plates frisbee out; a cup bounces off his head",
@@ -183,11 +182,11 @@ B("S14e+0.35", "twist", "close: he turns slowly to the camera, utterly unimpress
      "a last drip", "-", "unimpressed", "close, slow push", "one drip", "end"))
 
 # ---- Max's body path: floats from the chair, drifts, somersaults, hangs under the fridge, swims clear, lands
-FLOAT = {"path": [["S1+0.7", 0.3, -0.62, 0.45], ["S2+0.45", 0.3, -0.46, 0.28], ["S3+0.05", 0.3, -0.48, 0.37], ["S3+0.35", 0.32, -0.48, 0.33],
+FLOAT = {"path": [["S1+0.7", 0.3, -0.62, 0.45], ["S2+0.45", 0.3, -0.41, 0.25], ["S3+0.05", 0.3, -0.43, 0.33], ["S3+0.35", 0.32, -0.43, 0.3],
                   ["S3+0.95", -0.25, -0.78, 0.55], ["S4-0.08", -1.5, -0.5, 0.5], ["S4+0.15", -1.42, -0.52, 0.52],
                   ["S5+1.9", -1.35, -0.55, 0.55], ["S7+0.3", -0.2, -0.4, 0.72],
                   ["S8+0.4", 1.5, -0.2, 0.82], ["S10-0.05", 1.52, -0.22, 0.78], ["S11-0.1", 1.5, -1.17, 0.74]],
-         "spin": [["S3+0.35", 0.0, 0.0, 0.0], ["S3+0.9", 0.35, -0.7, 0.8], ["S4-0.08", 0.0, -0.15, 1.571],
+         "spin": [["S2+0.1", 0.0, 0.0, 0.0], ["S2+0.6", 0.6, 0.0, 0.0], ["S3+0.35", 0.6, 0.0, 0.0], ["S3+0.9", 0.35, -0.7, 0.8], ["S4-0.08", 0.0, -0.15, 1.571],
                   ["S4+0.3", 0.0, 0.0, 1.571], ["S6+0.4", 0.0, 0.0, 1.571], ["S7+0.4", 0.0, 0.0, 0.0],
                   ["S10+0.2", 1.25, 0.0, 3.1416], ["S11-0.6", 1.2, 0.0, 3.1416], ["S11-0.15", 0.3, 0.0, 3.1416]],
          "kick": 0.25, "tuck": 0.3}
@@ -224,8 +223,8 @@ spec = {
             "table": {"float": {"v": [-0.08, 0.22, 0.1], "w": [0.2, 0.08, -1.7], "at": "S3+0.1"}, "rest": "up", "mass": 12},
             "chair_max": {"float": {"v": [0.45, -0.2, 0.18], "w": [1.1, 0.3, 0.6], "at": "S1+0.05"}, "rest": "side"},
             "chair_far": {"float": {"v": [0.25, 0.4, 0.12], "w": [0.6, -0.4, 0.9], "at": "S3+0.35"}, "rest": "side"},
-            "cushion": {"float": {"v": [0.06, -0.04, 0.16], "w": [0.5, 0.8, 0.3]}},
-            "box": {"float": {"v": [0.55, 0.25, 0.3], "w": [2.6, 0.9, 1.5], "at": "S3+0.2"}, "rest": "side"},
+            "cushion": {"float": {"v": [-0.25, 0.15, 0.08], "w": [0.5, 0.8, 0.3]}},
+            "box": {"float": {"v": [0.35, 0.3, 0.28], "w": [2.6, 0.9, 1.5], "at": "S2-0.3"}, "rest": "side"},
             "carton": {"float": {"v": [-0.35, 0.3, 0.3], "w": [2.0, 0.3, 1.6], "at": "S3+0.25"}, "rest": "side"},
             "mug": {"float": {"v": [-0.5, 0.25, 0.25], "w": [3.0, 1.5, 2.0], "at": "S3+0.15"}, "rest": "side"},
             "spoon": {"float": {"v": [0.0, 0.0, 0.0], "w": [0, 0, 0]}},
@@ -280,7 +279,7 @@ spec = {
                      {"id": "cup1", "t0": "S5+1.05", "t1": "S5+1.45", "to": "nina.head", "off": [0.0, 0.0, 0.22], "ease": "in"}],
         "attach_extra_note": "fridge holds at FR_HANG between its glides",
         "impulses": [{"t": "S1+0.25", "id": "spoon", "dv": [0.05, 0.1, 0.35], "dw": [3.0, 1.0, 2.0]},
-                     {"t": "S5+0.22", "id": "pan", "dv": [0.9, 0.5, -0.1], "dw": [4.0, 2.0, 6.0]},
+                     {"t": "S5+0.22", "id": "pan", "dv": [-0.2, 1.3, -0.1], "dw": [4.0, 2.0, 6.0]},
                      {"t": "S5+1.47", "id": "cup1", "dv": [0.6, 0.4, 0.5], "dw": [5.0, 3.0, 2.0]}],
         "drop_to": [{"id": "fridge", "t0": "S12-0.45", "t1": "S12+0.05", "to": FR_LAND, "q": FR_Q},
                     {"id": "milkblob", "t0": "S14+0.15", "t1": "S14+0.5", "to": "nina.head", "off": [0, -0.02, 0.26]},

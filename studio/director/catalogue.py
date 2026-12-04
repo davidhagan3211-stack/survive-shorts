@@ -161,6 +161,7 @@ CATALOGUE.update({
     "eat": {"layer": "body", "desc": "Spoon from the bowl to the mouth; p.stop freezes the last lift (something is wrong).",
             "params": {"times": P("int", 1, "bites"), "stop": P("0..1", None, "freeze the last lift here")}, "status": "built"},
     "swim": {"layer": "body", "desc": "Breaststroke through the air (zero-g).", "params": {"period": P("s", 0.9, "stroke")}, "status": "built"},
+    "snatch": {"layer": "body", "desc": "Hands alternately shoot forward-up and grab at air (chasing floating things; body-relative).", "params": {"rate": P("Hz", 1.6, "snatches per second"), "up": P("m", 0.0, "extra height")}, "status": "built"},
     "pump": {"layer": "body", "desc": "Running arms, fists pumping (a jogger running on air; extras).", "params": {"rate": P("Hz", 2.4, "arm swings per second")}, "status": "built"},
     "hold_under": {"layer": "body", "desc": "Both hands at the hips gripping what's wedged under him (cushion), braced.", "params": {}, "status": "built"},
     "brush_shoulder": {"layer": "body", "desc": "Smug: brushes the dust off his shoulder.", "params": {"times": P("int", 2, "brushes")}, "status": "built"},

@@ -1323,7 +1323,27 @@ def act_pump(f, a, ctx):
     return out
 
 
+def act_snatch(f, a, ctx):
+    """(2026-12-04) Snatch at things floating just out of reach: hands alternately shoot forward-up and close on air
+    (body-relative, so it works while he flies). p.rate snatches/s per hand (default 1.6), p.up extra height (m)."""
+    p = a["p"]
+    t = (f - a["f0"]) / FPS
+    ph = 2 * math.pi * p.get("rate", 1.6) * t
+    k = smoother(clamp(_u(f, a) / 0.15))
+    up = p.get("up", 0.0)
+    out = {}
+    for h, x, off in (("hand.L", 0.2, 0.0), ("hand.R", -0.2, math.pi)):
+        e = 0.5 + 0.5 * math.sin(ph + off)            # 0 = pulled back, 1 = fully out
+        out[h] = {"wrist": V((x * (1 - 0.35 * e), -0.18 - 0.22 * e * k, 1.2 + (0.15 + up) * e * k)),
+                  "fwd": V((0, -1, 0.6)).normalized(), "fingers": V((0, -0.4, 1)).normalized(),
+                  "pole": V((2.5 * x, 0.5, -0.5))}
+    out["spine"] = (-0.08 * k, 0.0, 0.05 * math.sin(ph))
+    out["shrug.L"] = out["shrug.R"] = 0.15 * k
+    return out
+
+
 BODY_ACTS["pump"] = act_pump
+BODY_ACTS["snatch"] = act_snatch
 BODY_ACTS.update({"click": act_click, "dig": act_dig, "pat": act_pat, "cover_head": act_cover_head, "ask": act_ask,
                   "look_hands": act_look_hands, "eat": act_eat, "swim": act_swim, "hold_under": act_hold_under,
                   "brush_shoulder": act_brush_shoulder})
