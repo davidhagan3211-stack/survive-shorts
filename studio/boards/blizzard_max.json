@@ -244,7 +244,7 @@
   ],
   "sun_size": 0.7,
   "sun_energy": 1.5,
-  "dawn_glow": 0.8
+  "dawn_glow": 0.35
  },
  "headlight": 0.35,
  "story_standard": true,
@@ -1971,14 +1971,10 @@
    "shows": "close from the driver's side: Max stares up at her... a beat of silence... then utterly unimpressed",
    "reveals": "the punchline lands",
    "shot": {
-    "type": "fixed",
-    "pos": [
-     0.75,
-     -0.95,
-     1.62
-    ],
-    "look": "nina.head",
-    "subject": "nina.head",
+    "type": "close",
+    "az": -4,
+    "dist": 0.85,
+    "height": 1.62,
     "lens": 40,
     "move": "push",
     "amount": 0.08,
@@ -2035,15 +2031,19 @@
   },
   {
    "role": "twist",
-   "shows": "medium with the plow behind him: he flatly points back the way it came, then gives the camera a look",
+   "shows": "medium from his open side, the plow behind him: he flatly points back the way it came, then turns and gives the camera a look",
    "reveals": "the joke",
    "shot": {
-    "type": "medium",
-    "az": 15,
-    "dist": 2.0,
-    "lens": 30,
+    "type": "fixed",
+    "pos": [
+     3.3,
+     -0.05,
+     1.3
+    ],
+    "look": "nina.chest",
+    "lens": 32,
     "move": "pull",
-    "amount": 0.18,
+    "amount": 0.15,
     "t": [
      32.222,
      34.62
@@ -2075,17 +2075,8 @@
     ],
     [
      "nina",
-     "look",
-     33.222,
-     null,
-     {
-      "at": null
-     }
-    ],
-    [
-     "nina",
      "face",
-     33.322,
+     34.022,
      null,
      {
       "face": "sarcastic"
@@ -2094,10 +2085,35 @@
     [
      "nina",
      "shrug",
-     33.722,
-     34.422,
+     34.122,
+     34.622,
      {
-      "blend": 9
+      "blend": 15
+     }
+    ],
+    [
+     "nina",
+     "turn",
+     33.022,
+     34.122,
+     {
+      "toward": [
+       3.3,
+       -0.05
+      ]
+     }
+    ],
+    [
+     "nina",
+     "look",
+     33.822,
+     null,
+     {
+      "at": [
+       3.3,
+       -0.05,
+       1.3
+      ]
      }
     ]
    ],

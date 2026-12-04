@@ -801,6 +801,8 @@ if DRV and PLOW_PARTS:
         out_d = drv.solve(P)
         anchors[f]["driver"] = out_d["head"][1] + out_d["head"][0] @ (HC - REST["head"])
         anchors[f]["driver.hand"] = out_d["hand.R"][1].copy()
+        anchors[f]["driver.elbow"] = out_d["fore.R"][1].copy()            # (2026-12-04) the arm can block the camera
+        anchors[f]["driver.shoulder"] = out_d["upper.R"][1].copy()
         if not ANIMATIC:
             drv.key(out_d, f)
             drv.key_face(F, f)
@@ -1144,6 +1146,10 @@ def _zg_anc(o):
 _moving |= {o.name for o, _ in _occl if _zg_anc(o)}
 
 
+# the cab space of snowplow_detailed (sk/world.py, plow local frame); solid plow parts are ray-tested separately
+_PB = (Vector((-1.1, -1.1, 1.38)), Vector((1.1, 0.2, 2.65))) if plow is not None and board.get("plow_open_cab") else None
+
+
 def _blocked(f, a, b, skip_plow=False):
     for o, bvh in _occl:
         if skip_plow and o.name in _moving and o.name != "tent_drift":
@@ -1165,6 +1171,24 @@ for f in range(1, N + 1):
     pos = CAM[f][0]
     if pos.z < Wd.height(pos.x, pos.y) + 0.05:
         VAL.add("FAIL", f, "framing", "camera under the snow")
+    if "driver" in anchors[f] and f in CAM:           # (2026-12-04) the driver's head/arm filled the v10 last shot
+        _sph = [(anchors[f]["driver"], 0.24)]
+        for _a, _b in (("driver.shoulder", "driver.elbow"), ("driver.elbow", "driver.hand")):
+            for _k in (0.0, 0.33, 0.66, 1.0):
+                _sph.append((anchors[f][_a].lerp(anchors[f][_b], _k), 0.09))
+        _subj = str(subj_of.get(f, ""))
+        if not _subj.startswith("driver"):
+            _t = anchor(subj_of[f], f) if f in subj_of else anchors[f]["nina.head"]
+            _d = _t - pos; _L = _d.length; _d = _d / max(1e-6, _L)
+            for _c, _r in _sph:
+                _s = (_c - pos).dot(_d)
+                if (_c - pos).length < _r or (0.05 < _s < _L and ((_c - pos) - _d * _s).length < _r * 0.8):
+                    VAL.add("FAIL", f, "framing", "the driver's body blocks the camera")
+                    break
+    if _PB is not None and plow is not None:
+        _lp = _world_at(plow, f).inverted() @ pos
+        if all(_PB[0][i] < _lp[i] < _PB[1][i] for i in range(3)):
+            VAL.add("FAIL", f, "framing", "camera inside the snowplow cab")
     if (pos - anchors[f]["nina.head"]).length < HR * 1.12:      # (2026-12-04) POVs rendered black from inside the head
         VAL.add("FAIL", f, "framing", "camera inside Max's head")
     st = shot_of.get(f, "?")
