@@ -187,6 +187,31 @@ if storm > 0:
     L += wind * 0.30
     R += np.roll(wind, 900) * 0.30
 
+# ---------------------------------------------------------------- (2026-12-04) indoor room tone: fridge hum + faint street
+if board.get("set") == "kitchen":
+    hum = (np.sin(2 * np.pi * 50 * t) * 0.5 + np.sin(2 * np.pi * 100 * t) * 0.25) * 0.05 + lowpass(noise(N), 220) * 0.35
+    L += hum * 0.25
+    R += hum * 0.25
+
+
+def tone(start, f0, f1, dur, gain, pan=0.0):
+    """a sine sweep f0 -> f1 Hz (power-down / power-up)"""
+    n = int(dur * SR); k = np.arange(n) / SR
+    fr = f0 + (f1 - f0) * k / dur
+    add(np.sin(2 * np.pi * np.cumsum(fr) / SR) * env(n, 0.02, dur * 0.4), start, gain, pan)
+
+
+def clonk(start, pitch=850, gain=0.8):
+    """hollow ceramic knock (bowl on a head)"""
+    n = int(0.35 * SR); k = np.arange(n) / SR
+    sig = (np.sin(2 * np.pi * pitch * k) + 0.6 * np.sin(2 * np.pi * pitch * 2.7 * k)) * np.exp(-k * 18)
+    add(sig + bandpass(noise(n), 1500, 5000) * env(n, 0.001, 0.02), start, gain, 0.0)
+
+
+CRASH_KIND = {"car": "metal", "bin1": "plastic", "bin2": "plastic", "bike": "metal_small", "table": "wood", "chair_max": "wood",
+              "chair_far": "wood", "bowl": "ceramic", "mug": "ceramic", "spoon": "metal_small", "box": "card", "carton": "card",
+              "cushion": "soft", "milkblob": "splash", "neighbour": "body"}
+crash_flakes = 0
 # ---------------------------------------------------------------- events
 last_torch = None
 for e in ev:
@@ -248,6 +273,55 @@ for e in ev:
     elif ty == "brake":                       # air brakes: a hiss as the truck settles
         n = int(0.7 * SR)
         add(bandpass(noise(n), 2500, 8000) * env(n, 0.01, 0.45) * 1.3, s, 0.35, -0.2)
+    # ---- additions 2026-12-04 (gravity / kitchen)
+    elif ty == "gravity_off" and e.get("region", "room") == "room":
+        tone(s, 140, 38, 1.4, 0.35)                     # everything powers down
+        whoosh(s, 0.9, 0.35)
+    elif ty == "gravity_on" and e.get("region", "room") == "room":
+        impact(s, 1.2)
+        tone(s - int(0.25 * SR), 35, 90, 0.3, 0.3)
+    elif ty == "tick":
+        click(s, 0.55)
+    elif ty == "crash":
+        who = str(e.get("who", ""))
+        kind = CRASH_KIND.get(who, "flake" if who.startswith("flake") else "wood")
+        st = e.get("strength", 0.6)
+        if kind == "flake":
+            crash_flakes += 1
+            if crash_flakes % 4 == 0:                   # a pattering of flakes, not 36 clicks
+                click(s, 0.12)
+        elif kind == "metal":
+            impact(s, 1.5 * st + 0.4)
+            n = int(0.6 * SR); add(bandpass(noise(n), 1800, 6000) * env(n, 0.002, 0.25) * 1.6, s, 0.4, -0.3)
+            k = np.arange(int(2.4 * SR)) / SR           # and the car alarm starts
+            alarm = np.sign(np.sin(2 * np.pi * np.where((k * 2.5) % 1 < 0.5, 950, 700) * k)) * 0.5
+            add(bandpass(alarm, 500, 2500) * np.clip(k / 0.05, 0, 1) * np.clip((2.4 - k) / 0.3, 0, 1), s + int(0.25 * SR), 0.16, -0.4)
+        elif kind == "metal_small":
+            n = int(0.25 * SR); add(bandpass(noise(n), 2500, 8000) * env(n, 0.001, 0.08) * 1.5, s, 0.3 * st + 0.1, 0.2)
+        elif kind == "plastic":
+            impact(s, 0.5 * st + 0.2)
+            n = int(0.2 * SR); add(bandpass(noise(n), 400, 1800) * env(n, 0.002, 0.07) * 1.6, s, 0.3, 0.3)
+        elif kind == "ceramic":
+            clonk(s, 1300, 0.35 * st + 0.15)
+        elif kind == "splash":
+            n = int(0.3 * SR); add(bandpass(noise(n), 300, 2500) * env(n, 0.005, 0.12) * 1.2, s, 0.3, 0.0)
+        elif kind == "soft":
+            impact(s, 0.2)
+        elif kind == "body":
+            impact(s, 0.7)
+        else:                                            # wood: table / chairs
+            impact(s, 0.9 * st + 0.3)
+            n = int(0.18 * SR); add(bandpass(noise(n), 600, 2400) * env(n, 0.002, 0.06) * 1.8, s, 0.35, 0.1)
+    elif ty == "bump":
+        impact(s, 0.15 * e.get("strength", 0.5))
+    elif ty == "knock":
+        impact(s, 0.4)
+    elif ty == "land_on":
+        if e.get("who") == "bowl":
+            clonk(s, 820, 1.0)
+            n = int(0.4 * SR); add(bandpass(noise(n), 400, 3000) * env(n, 0.01, 0.15), s + int(0.03 * SR), 0.35, 0.0)
+        else:
+            click(s, 0.3)                                # the last cornflake: one tiny tick in the silence
     elif ty == "cut" and e.get("move") == "whip":
         whoosh(s - int(0.15 * SR), 0.3, 0.4)
 

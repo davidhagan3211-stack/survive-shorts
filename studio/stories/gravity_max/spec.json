@@ -13,6 +13,7 @@
  "sentences_check": 14,
  "tail": 2.45,
  "set": "kitchen",
+ "storm": 0,
  "story_standard": true,
  "cast": {
   "nina": {

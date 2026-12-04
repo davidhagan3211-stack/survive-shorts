@@ -823,9 +823,12 @@ if _E.get("exposure") and not ANIMATIC:
 ZG_OUT = {}
 if KS is not None:
     from director.zerog import ZeroG
-    if board.get("clock") and not ANIMATIC:
-        for t_, txt in board["clock"]:
-            KS["clock"].show(txt, fr(t_))
+    if board.get("clock"):
+        for i_, (t_, txt) in enumerate(board["clock"]):
+            if not ANIMATIC:
+                KS["clock"].show(txt, fr(t_))
+            if i_:
+                events.append(dict(f=fr(t_), type="tick", who="clock"))
     ZS = board.get("zerog")
     if ZS:
         bodies, objs = {}, {}
@@ -905,10 +908,6 @@ if KS is not None:
                     if land and f >= land[0]:
                         sz = (2.6, 2.6, 0.12)
                     mb.scale = sz; mb.keyframe_insert("scale", frame=f)
-        # sound + fx hooks
-        for e in sim.events:
-            if e["type"] == "crash" and not ANIMATIC and not ZS["bodies"].get(e["who"], {}).get("particle"):
-                e2 = dict(e); e2["type"] = "thud"; e2.setdefault("prop", e["who"]); events.append(e2)
     # floating extras: a second rig (the neighbour) rides its body, tumbling, arms flailing, legs dangling
     if not ANIMATIC and ZG_OUT:
         from sk.pose import base_pose
