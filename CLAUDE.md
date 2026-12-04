@@ -125,18 +125,33 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   10. Never expose Telegram or other secrets in logs or source control. Never purchase anything without asking.
   11. Order: 5-s demo approved -> 33-s blizzard story -> a completely different story (different set, different
       actions) to prove the engine is reusable.
-- **PERMANENT NARRATOR LOCK (user, 2026-12-04, applies to every production):** the approved narrator of our
-  previous videos is the channel's voice, and Max + this narrator are the channel's permanent identity. Never change
-  the provider (ElevenLabs), voice ID (`ELEVENLABS_VOICE_ID` secret = 8GmsjNWRZ3Rk8VmRpvBZ), model (`eleven_v3`),
-  settings (`free/voice.py` SETTINGS: stability 0.5, "Natural"), accent, pronunciation, tone, speaking style, audio
-  processing (`studio/director/finish.py`: voice x1.6, sound effects side-chain ducked, limiter 0.95) or delivery.
-  Per story, only pacing, emphasis and pauses change (punctuation, "...", v3 audio tags like [pause] [whispers]).
-  Never try alternative voices, models or settings unless the user specifically asks. Every narration take uses
-  `free/voice.py` unchanged (in Actions: `studio-voice.yml`).
+- **NARRATOR (user, 2026-12-04, later the same day): the previous lock is OVERRIDDEN.** The old narrator
+  (ElevenLabs voice 8GmsjNWRZ3Rk8VmRpvBZ) is too flat for short-form entertainment and is retired. Wanted: an
+  energetic, youthful-but-mature, confident, charismatic, slightly mischievous male storyteller who performs the
+  story (hook = excitement, discovery = disbelief, danger = urgency, escalation = faster, suspense = controlled
+  pauses, comedy = sarcastic/deadpan, ending = punchline emphasis). Never robotic, documentary-monotone, childish,
+  shouting or exaggerated-influencer. Audition: `studio/voice_audition/candidates.json` + `studio-audition.yml`
+  (5 candidates, same excerpt). **No full animation render until the user picks the new narrator**; then record its
+  provider, voice ID, model, settings and delivery notes here and lock it. No purchases/subscriptions/credits
+  without approval.
+- **ENTERTAINMENT AND RETENTION STANDARDS (user, 2026-12-04, permanent, every production):**
+  1. The main event happens immediately (in the first ~2 s): no seconds of face before it.
+  2. A clear problem; Max gets a concrete objective; obstacles; escalation; an uncertain outcome (real danger the
+     audience wants resolved); meaningful physical consequences; a satisfying, visually clear ending/punchline.
+  3. Meaningful new visual information every ~1-2 s without losing clarity. A camera change is not story
+     progress; moving objects are not a plot. Cut anything that doesn't entertain.
+  4. Short: 28-32 s is the target for this format. No dead pauses, repeated shots, repeated inserts or slow
+     explanations.
+  5. Big events affect the whole environment (many objects, characters reacting differently, background gags);
+     never an empty set with one moving thing. Consequences persist (damage stays).
+  6. Narration sounds like an entertaining person telling an unbelievable story: short punchy sentences, no
+     predictable wording, every sentence makes you want the next one.
+  7. Fictional comedy, not scientific simulation.
 - **CREATIVE DIRECTION (user, 2026-12-04, permanent): read `studio/CREATIVE_DIRECTION.md` before writing any
   story, storyboard or spec.** Max is an entertainment brand for teens/young adults (our own identity, never a copy
-  of Rick's Clips); his engine: his clever fix causes a bigger problem. Dry, serious third-person narrator; but/
-  therefore plots; varied endings; 30-45 s, 75-110 words, 1080x1920 >= 30 fps; 19 deliverables per production in
+  of Rick's Clips); his engine: his clever fix causes a bigger problem. Narrator: see NARRATOR above (energetic
+  performer; deadpan only for comedy beats); but/therefore plots; varied endings; 28-32 s (ENTERTAINMENT
+  standards above override the older 30-45 s / 75-110 words), 1080x1920 >= 30 fps; 19 deliverables per production in
   `studio/stories/<name>/`; a 100-point story quality gate (rewrite below 75). Idea bank: `studio/stories/IDEAS.md`.
 - **Visual storytelling standard (user, 2026-12-04, permanent; enforced by `check_board.py` when the spec has
   `"story_standard": true`, which every new spec must set):** every narrated event is SHOWN happening (never a face
