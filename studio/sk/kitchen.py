@@ -238,9 +238,10 @@ def build(coll, sc):
     cu = mesh_obj("cushion", v, f, principled("cushion_m", hexc("#d63b62"), 0.75, sheen=0.6), coll=coll)
     cu.location = (0.3, 1.02, 0.53); props["cushion"], sizes["cushion"] = cu, (0.2, 0.2, 0.06)
     # breakfast
-    bowl = lathe("bowl", [(0.0, 0.0), (0.045, 0.0), (0.075, 0.03), (0.085, 0.07), (0.078, 0.072), (0.068, 0.035), (0.0, 0.025)],
+    BS = 1.8          # (2026-12-04) Max's head is 0.5 m wide: a real-size bowl read as a thimble on it
+    bowl = lathe("bowl", [(r * BS, z * BS) for r, z in [(0.0, 0.0), (0.045, 0.0), (0.075, 0.03), (0.085, 0.07), (0.078, 0.072), (0.068, 0.035), (0.0, 0.025)]],
                  principled("bowl_m", hexc("#f7f3ea"), 0.25, coat=0.8), coll)
-    bowl.location = (0.3, -0.05, 0.765); props["bowl"], sizes["bowl"] = bowl, (0.085, 0.085, 0.04)
+    bowl.location = (0.3, -0.05, 0.765); props["bowl"], sizes["bowl"] = bowl, (0.085 * BS, 0.085 * BS, 0.04 * BS)
     v, f, _ = loft([(Vector((0, -0.07, 0)), 0.006), (Vector((0, 0.06, 0.005)), 0.006)], seg=8)
     v2, f2 = uv_sphere(1, 12, 6, (0, -0.09, 0.003), (0.018, 0.026, 0.006))
     off = len(v)
@@ -303,7 +304,7 @@ def build(coll, sc):
              "street": (0.0, 8.0, 1.5), "door": (X1, -1.3, 1.0), "fridge": (X0 + 0.38, Y1 - 0.4, 1.0)}
     # origin -> centre height for the simulator (floor-standing things have their origin on the floor)
     dz = {k: sizes[k][2] for k in ("table", "chair_max", "chair_far", "car", "bin1", "bin2", "bike")}
-    dz.update({"bowl": 0.04, "mug": 0.05})
+    dz.update({"bowl": 0.04 * BS, "mug": 0.05})
     regions = {k: "street" for k in street}
     return dict(height=height, marks=marks, props=props, sizes=sizes, dz=dz, regions=regions, clock=clock, M=M,
                 bounds={"room": ROOM, "street": (Vector((-20.0, 3.2, 0.0)), Vector((20.0, 30.0, 25.0)))})

@@ -388,6 +388,46 @@
     ]
    },
    {
+    "id": "bin1",
+    "t0": 16.5,
+    "t1": 20.7,
+    "to": [
+     1.2,
+     4.9,
+     2.4
+    ]
+   },
+   {
+    "id": "bin2",
+    "t0": 16.5,
+    "t1": 20.7,
+    "to": [
+     2.7,
+     5.1,
+     1.7
+    ]
+   },
+   {
+    "id": "bike",
+    "t0": 16.5,
+    "t1": 20.7,
+    "to": [
+     -1.7,
+     5.3,
+     2.7
+    ]
+   },
+   {
+    "id": "car",
+    "t0": 16.5,
+    "t1": 20.7,
+    "to": [
+     -3.0,
+     8.2,
+     3.3
+    ]
+   },
+   {
     "id": "flake0",
     "t0": 2.23,
     "t1": 9.28,
@@ -468,7 +508,7 @@
     "off": [
      0,
      0,
-     0.13
+     0.3
     ],
     "flip": true
    },
@@ -584,7 +624,7 @@
      -0.2,
      0.74
     ],
-    "lens": 42,
+    "lens": 28,
     "t": [
      1.48,
      2.38
@@ -757,12 +797,16 @@
    "shows": "wide from behind: the whole kitchen floats: box, carton, mug and the far chair drift up",
    "reveals": "it's not just the cereal",
    "shot": {
-    "type": "wide",
-    "az": 165,
-    "dist": 1.55,
-    "height": 1.45,
-    "move": "orbit",
-    "amount": 15,
+    "type": "fixed",
+    "pos": [
+     -0.35,
+     -2.2,
+     2.15
+    ],
+    "look": "nina.head",
+    "lens": 22,
+    "move": "zoom",
+    "amount": 0.1,
     "t": [
      7.19,
      8.68
@@ -907,7 +951,7 @@
    "reveals": "overconfidence",
    "shot": {
     "type": "medium",
-    "az": -25,
+    "az": 40,
     "height": 1.6,
     "move": "push",
     "amount": 0.15,
@@ -1159,19 +1203,19 @@
    "shot": {
     "type": "fixed",
     "pos": [
-     0.6,
-     3.45,
-     0.55
+     0.3,
+     13.0,
+     0.6
     ],
     "look": [
      -0.6,
-     9.0,
-     1.7
+     5.5,
+     2.0
     ],
     "subject": [
      -0.6,
-     7.5,
-     1.7
+     6.5,
+     1.8
     ],
     "lens": 22,
     "move": "zoom",
@@ -1213,7 +1257,7 @@
    "reveals": "how long can this last?",
    "shot": {
     "type": "low",
-    "az": 20,
+    "az": 200,
     "height": 0.45,
     "dist": 2.1,
     "aim_dz": 0.0,
@@ -1291,9 +1335,9 @@
      -0.2,
      0.74
     ],
-    "lens": 40,
+    "lens": 26,
     "move": "zoom",
-    "amount": 0.2,
+    "amount": 0.15,
     "t": [
      22.95,
      23.95
@@ -1340,7 +1384,7 @@
    "reveals": "he knows what's coming",
    "shot": {
     "type": "medium",
-    "az": 35,
+    "az": 55,
     "height": 1.95,
     "dist": 1.7,
     "t": [
@@ -1392,15 +1436,18 @@
   },
   {
    "role": "suspense",
-   "shows": "POV: straight down from the ceiling to the hard floor, chairs hanging in between",
+   "shows": "beside his head at the ceiling, looking straight down to the hard floor, chairs hanging in between",
    "reveals": "it's a long way down",
    "shot": {
-    "type": "pov",
-    "look": [
-     1.5,
-     0.95,
-     0.0
+    "type": "fixed",
+    "pos": [
+     1.15,
+     -0.15,
+     2.35
     ],
+    "look": "zg:table",
+    "aim_dz": -0.6,
+    "subject": "zg:table",
     "lens": 22,
     "move": "zoom",
     "amount": 0.25,
@@ -1633,7 +1680,7 @@
      -0.2,
      0.74
     ],
-    "lens": 46,
+    "lens": 30,
     "t": [
      31.1,
      32.27
@@ -1766,14 +1813,14 @@
    "shot": {
     "type": "fixed",
     "pos": [
-     4.2,
-     4.3,
+     5.2,
+     7.0,
      1.2
     ],
     "look": [
-     -1.2,
-     8.6,
-     0.9
+     -0.6,
+     7.0,
+     1.0
     ],
     "subject": [
      -1.2,
@@ -1891,10 +1938,19 @@
    "shows": "medium: the bowl, still stuck to the ceiling, lets go and lands upside down on his head",
    "reveals": "the bowl",
    "shot": {
-    "type": "medium",
-    "az": -30,
-    "height": 1.0,
-    "dist": 1.6,
+    "type": "fixed",
+    "pos": [
+     1.0,
+     2.1,
+     0.9
+    ],
+    "look": [
+     1.4,
+     -0.3,
+     1.65
+    ],
+    "subject": "zg:bowl",
+    "lens": 22,
     "t": [
      39.17,
      40.92
@@ -1942,10 +1998,12 @@
    "shot": {
     "type": "close",
     "az": 10,
-    "height": 1.0,
-    "dist": 0.95,
+    "height": 1.2,
+    "dist": 1.35,
+    "aim_dz": 0.2,
+    "lens": 40,
     "move": "push",
-    "amount": 0.2,
+    "amount": 0.12,
     "t": [
      40.92,
      43.87

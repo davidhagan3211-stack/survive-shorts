@@ -18,7 +18,7 @@ B(0.0, "hook", "medium: Max, half asleep in his hoodie, shovels cereal into his 
      "spoon from bowl to mouth", "cornflakes and milk in the bowl, mug, cereal box", "kitchen, morning sun through the window",
      "sleepy routine", "medium, slow push in", "crunching, spoon on china, a fridge hum", "Max seated, spoon in the right hand"))
 B("S0+1.25", "setup", "insert: the oven clock flicks from 08:13:59 to 08:14:00",
-  "the exact moment; the countdown starts", {"type": "fixed", "pos": [-1.55, -0.2, 0.82], "look": CLOCK, "subject": CLOCK, "lens": 42},
+  "the exact moment; the countdown starts", {"type": "fixed", "pos": [-1.55, -0.2, 0.82], "look": CLOCK, "subject": CLOCK, "lens": 28},
   [[M, "face", "S0+1.3", None, {"face": "neutral"}]],
   st("8:14", "the green digits change to 08:14:00", "(the world, not Max)", "the clock ticks over",
      "seven-segment digits", "oven front, steam-free kitchen", "anticipation", "insert, locked off", "a digital tick, a low hum that cuts out",
@@ -39,7 +39,7 @@ B("S1-0.2", "reaction", "low over the table: the spoon slips out of his fingers;
      "a lunge upwards with the right hand", "spoon spins away, the bowl rises towards the ceiling", "breakfast hangs in the air",
      "surprise", "low angle across the table top", "a swish, a clink of spoon on bowl", "spoon and bowl now airborne"))
 B("S1+2.0", "problem", "wide from behind: the whole kitchen floats: box, carton, mug and the far chair drift up",
-  "it's not just the cereal", {"type": "wide", "az": 165, "dist": 1.55, "height": 1.45, "move": "orbit", "amount": 15},
+  "it's not just the cereal", {"type": "fixed", "pos": [-0.35, -2.2, 2.15], "look": "nina.head", "lens": 22, "move": "zoom", "amount": 0.1},
   [[M, "hold_up", "S1+2.1", "S2-0.1", {}], [M, "face", "S1+2.1", None, {"face": "shock"}],
    [M, "look", "S1+2.2", None, {"at": [0.65, 0.6, 1.4]}]],
   st("left without him.", "the cereal box, milk carton, mug and the chair opposite all rise", "work out what's happening",
@@ -55,7 +55,7 @@ B("S2", "turn", "full: Max lets go and floats up out of his chair, staring at hi
      "lifts off, examines his hands", "the chair tips and floats away", "kitchen in zero gravity",
      "wonder", "full shot, craning up with him", "a rising shimmer, chair legs scraping", "Max airborne from now on"))
 B("S2+2.55", "reaction", "medium: a superhero pose in mid-air, very pleased with himself",
-  "overconfidence", {"type": "medium", "az": -25, "height": 1.6, "move": "push", "amount": 0.15},
+  "overconfidence", {"type": "medium", "az": 40, "height": 1.6, "move": "push", "amount": 0.15},
   [[M, "fists_up", "S2+2.6", "S3-0.1", {"blend": 12}], [M, "face", "S2+2.6", None, {"face": "smug"}]],
   st("he assumed it was a superpower.", "Max strikes a superhero pose, floating, grinning", "he thinks he's special",
      "fists up, chest out", "flakes drift around him like confetti", "floating breakfast around him",
@@ -84,7 +84,7 @@ B("S4+0.15", "problem", "wide from up high: his kick hits the table; the table s
      "Max now at the ceiling, face down"))
 # ---- S5 "Outside, the whole street had the same problem."
 B("S5", "discovery", "exterior, low: the street floats: a red car, wheelie bins and a bike drift up; the neighbour tumbles past, flailing",
-  "it's the whole world", {"type": "fixed", "pos": [0.6, 3.45, 0.55], "look": [-0.6, 9.0, 1.7], "subject": [-0.6, 7.5, 1.7], "lens": 22,
+  "it's the whole world", {"type": "fixed", "pos": [0.3, 13.0, 0.6], "look": [-0.6, 5.5, 2.0], "subject": [-0.6, 6.5, 1.8], "lens": 22,
                            "move": "zoom", "amount": 0.15},
   [[M, "flail", "S5+0.3", "S5+2.6", {}]],
   st("Outside, the whole street had the same problem.", "car, bins, bike and the neighbour float above the road",
@@ -93,27 +93,27 @@ B("S5", "discovery", "exterior, low: the street floats: a red car, wheelie bins 
      "street gravity off; things keep drifting"))
 # ---- S6 "Then Max remembered the one rule of physics he'd learned at school."
 B("S5+2.7", "clue", "low from the floor: Max spread against the ceiling turns his head towards the clock",
-  "how long can this last?", {"type": "low", "az": 20, "height": 0.45, "dist": 2.1, "aim_dz": 0.0},
+  "how long can this last?", {"type": "low", "az": 200, "height": 0.45, "dist": 2.1, "aim_dz": 0.0},
   [[M, "peer", "S6+0.2", "S6+1.9", {}], [M, "look", "S6+0.1", None, {"at": CLOCK}],
    [M, "face", "S6+0.15", None, {"face": "concentrating"}]],
   st("Then Max remembered", "pinned to the ceiling, Max cranes round to look at the oven clock", "find out how long this lasts",
      "peers across the kitchen", "the pendant lamp swings, cereal drifts past", "kitchen seen from the floor, everything above",
      "worry", "low angle from the floor", "a ticking that gets louder", "Max on the ceiling, face down"))
 B("S6+2.0", "clue", "insert: the clock reads 08:14:03 and ticks to 08:14:04",
-  "time's nearly up", {"type": "fixed", "pos": [-1.5, -0.02, 0.98], "look": CLOCK, "subject": CLOCK, "lens": 40, "move": "zoom", "amount": 0.2},
+  "time's nearly up", {"type": "fixed", "pos": [-1.5, -0.02, 0.98], "look": CLOCK, "subject": CLOCK, "lens": 26, "move": "zoom", "amount": 0.15},
   [[M, "flail", "S6+2.0", "S6+3.0", {}], [M, "face", "S6+2.5", None, {"face": "shock"}]],
   st("the one rule of physics", "the digits flick to 08:14:04", "(the countdown)", "the clock ticks",
      "seven-segment digits", "oven front", "tension", "insert, slow zoom", "a loud tick", "08:14:04"))
 B("S6+3.0", "reaction", "medium at ceiling height: the penny drops; he looks down",
-  "he knows what's coming", {"type": "medium", "az": 35, "height": 1.95, "dist": 1.7},
+  "he knows what's coming", {"type": "medium", "az": 55, "height": 1.95, "dist": 1.7},
   [[M, "jolt", "S6+3.1", "S6+3.6", {}], [M, "cover_head", "S6+3.7", "S7+0.1", {}],
    [M, "face", "S6+3.1", None, {"face": "scared"}]],
   st("he'd learned at school.", "Max flinches and stares down at the floor below", "he realises he'll fall",
      "a startled jolt, head turns down", "a floating mug knocks against him", "the hard tiled floor far below",
      "dawning fear", "medium at his height", "a gulp", "still at the ceiling"))
 # ---- S7 "What goes up..."
-B("S7", "suspense", "POV: straight down from the ceiling to the hard floor, chairs hanging in between",
-  "it's a long way down", {"type": "pov", "look": [1.5, 0.95, 0.0], "lens": 22, "move": "zoom", "amount": 0.25},
+B("S7", "suspense", "beside his head at the ceiling, looking straight down to the hard floor, chairs hanging in between",
+  "it's a long way down", {"type": "fixed", "pos": [1.15, -0.15, 2.35], "look": "zg:table", "aim_dz": -0.6, "subject": "zg:table", "lens": 22, "move": "zoom", "amount": 0.25},
   [[M, "flail", "S7", "S8", {}], [M, "face", "S7", None, {"face": "scared"}]],
   st("What goes up...", "his view: the floor 2 metres below, floating chairs and flakes", "(his fear)",
      "his hands shake into view", "a chair turns slowly beneath him", "the floor waiting", "dread",
@@ -137,7 +137,7 @@ B("S9", "turn", "medium: he flips upright and stuffs the cushion under his backs
      "urgency", "medium, push in", "a fabric whump", "Max sitting in the air on the cushion"))
 # ---- S10 "At 8:14 and five seconds, gravity came back."
 B("S9+1.2", "suspense", "insert: 08:14:05",
-  "zero", {"type": "fixed", "pos": [-1.58, -0.38, 0.7], "look": CLOCK, "subject": CLOCK, "lens": 46},
+  "zero", {"type": "fixed", "pos": [-1.58, -0.38, 0.7], "look": CLOCK, "subject": CLOCK, "lens": 30},
   [[M, "brace", "S9+1.2", "S10+1.7", {"blend": 12}], [M, "face", "S9+1.3", None, {"face": "scared"}]],
   st("At 8:14 and five seconds,", "the clock flicks to 08:14:05", "(the deadline)", "the clock ticks",
      "digits", "oven front", "tension", "insert, locked off", "the final tick, then silence", "08:14:05"))
@@ -152,7 +152,7 @@ B("S10+1.7", "payoff", "wide: everything in the kitchen drops at once; Max stays
      "Max hangs above the cushion"))
 # ---- S11 "So did everything else."
 B("S11", "payoff", "exterior: the car slams down on its springs, bins bounce, the bike clatters, the neighbour drops onto the road",
-  "the street crashes too", {"type": "fixed", "pos": [4.2, 4.3, 1.2], "look": [-1.2, 8.6, 0.9], "subject": [-1.2, 8.0, 1.0], "lens": 22,
+  "the street crashes too", {"type": "fixed", "pos": [5.2, 7.0, 1.2], "look": [-0.6, 7.0, 1.0], "subject": [-1.2, 8.0, 1.0], "lens": 22,
                              "move": "zoom", "amount": 0.12},
   [[M, "flail", "S11", "S12-0.1", {}]],
   st("So did everything else.", "car, bins, bike and the neighbour crash to the ground", "(cutaway) the consequences",
@@ -168,13 +168,13 @@ B("S12", "payoff", "low: Max drops onto the cushion with a soft whump and grins;
      "low angle, push in", "a soft whump, then smug silence", "Max sitting on the cushion on the floor"))
 # ---- S13 "The cereal did not."
 B("S12+2.2", "twist", "medium: the bowl, still stuck to the ceiling, lets go and lands upside down on his head",
-  "the bowl", {"type": "medium", "az": -30, "height": 1.0, "dist": 1.6},
+  "the bowl", {"type": "fixed", "pos": [1.0, 2.1, 0.9], "look": [1.4, -0.3, 1.65], "subject": "zg:bowl", "lens": 22},
   [[M, "jolt", "S13+0.6", "S13+1.0", {}], [M, "face", "S13+0.62", None, {"face": "disbelief"}]],
   st("The cereal did not.", "the cereal bowl drops from the ceiling and lands upside down on his head", "(fate)",
      "a flinch as it hits", "the bowl clonks on, milk splashes", "flakes all over the floor", "disbelief",
      "medium", "a hollow clonk, a splash", "bowl on his head"))
 B("S13+0.9", "twist", "close: a long silent pause; one last cornflake drops onto the bowl",
-  "the end", {"type": "close", "az": 10, "height": 1.0, "dist": 0.95, "move": "push", "amount": 0.2},
+  "the end", {"type": "close", "az": 10, "height": 1.2, "dist": 1.35, "aim_dz": 0.2, "lens": 40, "move": "push", "amount": 0.12},
   [[M, "face", "S13+1.0", None, {"face": "unimpressed"}], [M, "jolt", "S13e+1.65", "S13e+2.1", {}],
    [M, "face", "S13e+1.7", None, {"face": "disbelief"}]],
   st("(pause)", "a silent beat, then a single cornflake falls onto the upturned bowl", "(comic pause)",
@@ -221,13 +221,18 @@ spec = {
                    {"id": "cushion", "t0": "S8+1.2", "t1": "S9+0.0", "to": "nina.handR"},
                    {"id": "cushion", "t0": "S9+0.55", "t1": "S13e+2.45", "to": "nina.pelvis", "off": [0, 0, -0.2]}],
         "glide_to": [{"id": "bowl", "t0": "S1+0.1", "t1": "S2+0.6", "to": [1.4, -0.15, 2.51]},
+                     # (2026-12-04) the street must visibly drift while it is on screen (S5): scripted rise
+                     {"id": "bin1", "t0": "S5-1.0", "t1": "S5+3.2", "to": [1.2, 4.9, 2.4]},
+                     {"id": "bin2", "t0": "S5-1.0", "t1": "S5+3.2", "to": [2.7, 5.1, 1.7]},
+                     {"id": "bike", "t0": "S5-1.0", "t1": "S5+3.2", "to": [-1.7, 5.3, 2.7]},
+                     {"id": "car", "t0": "S5-1.0", "t1": "S5+3.2", "to": [-3.0, 8.2, 3.3]},
                      {"id": "flake0", "t0": "S0+2.0", "t1": "S2+0.6", "to": [1.43, -0.2, 2.535]},
                      {"id": "cushion", "t0": "S8-0.2", "t1": "S8+1.2", "to": "nina.handR"},
                      {"id": "cushion", "t0": "S9+0.0", "t1": "S9+0.55", "to": "nina.pelvis", "off": [0, 0, -0.2]}],
         "impulses": [{"t": "S1+0.3", "id": "spoon", "dv": [0.05, 0.08, 0.32], "dw": [3.0, 1.0, 2.0]},
                      {"t": "S4+1.15", "id": "table", "dv": [0.1, 0.15, -1.1], "dw": [0.4, 0.1, 0.3]},
                      {"t": "S4+1.15", "id": "chair_far", "dv": [0.2, 0.3, 0.2], "dw": [1.0, 0.0, 0.5]}],
-        "drop_to": [{"id": "bowl", "t0": "S13+0.05", "t1": "S13+0.6", "to": "nina.head", "off": [0, 0, 0.13], "flip": True},
+        "drop_to": [{"id": "bowl", "t0": "S13+0.05", "t1": "S13+0.6", "to": "nina.head", "off": [0, 0, 0.30], "flip": True},
                     {"id": "flake0", "t0": "S13e+1.0", "t1": "S13e+1.65", "to": "nina.head", "off": [0.02, -0.03, 0.235]}]},
     "extras": [{"id": "neighbour", "body": "neighbour", "at": [-1.4, 6.2, 1.0], "style": "nina", "act": "flail", "face": "panic"}],
     "beats": beats}

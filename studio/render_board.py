@@ -904,6 +904,7 @@ if KS is not None:
                     PROPLOG[f][pid] = ZG_OUT[pid][f][0].copy()
             for pid in ZG_OUT:
                 anchors[f]["zg:" + pid] = ZG_OUT[pid][f][0].copy()
+        ZG_OB = {ob.name: (pid, dz) for pid, (ob, dz) in objs.items()}      # (2026-12-04) the validator sees them move
         if not ANIMATIC:
             for pid, (ob, dz) in objs.items():
                 ob.rotation_mode = "QUATERNION"
@@ -1085,7 +1086,14 @@ _SKIP = ("ground", "spindrift", "rope", "stake", "refl", "pole", "groundsheet", 
 _plow_yaw = math.atan2(Wd.PLOW_DIR.y, Wd.PLOW_DIR.x) - math.pi / 2
 
 
+_ZG_SMALL = ("bowl", "spoon", "mug", "milk", "carton", "cushion")   # hand props: never count as walls
+
+
 def _world_at(o, f):
+    if o.name in globals().get("ZG_OB", {}):
+        _pid, _dz = ZG_OB[o.name]
+        _c, _q = ZG_OUT[_pid][f]
+        return Matrix.LocRotScale(_c - _q.to_matrix() @ Vector((0, 0, _dz)), _q, o.scale)
     if o == plow:
         return plow_xf(f)                         # = road heading unless steered
     if o.name == "tent_drift" and ENV.get("bury_tent"):
@@ -1105,7 +1113,8 @@ def _zg_moving(o):      # (2026-12-04) kitchen props fly about: never treat them
         return True
     while o is not None:
         if o in KS["props"].values():
-            return True
+            # (2026-12-04) big flying props (table, chairs, box, car...) DO hide things: tracked per frame below
+            return o.name not in globals().get("ZG_OB", {}) or any(k in o.name for k in _ZG_SMALL)
         o = o.parent
     return False
 
@@ -1124,6 +1133,15 @@ _occl = [(o, BVHTree.FromPolygons([v.co.copy() for v in o.data.vertices], [tuple
          for o in C_SET.all_objects if _solid(o)]
 _static = {o.name: _world_at(o, 1).inverted() for o, _ in _occl}
 _moving = {o.name for o, _ in _occl if o.name == "tent_drift" or (o.parent is not None and (o.parent == plow or o.parent.parent == plow))}
+def _zg_anc(o):
+    while o is not None:
+        if o.name in globals().get("ZG_OB", {}):
+            return True
+        o = o.parent
+    return False
+
+
+_moving |= {o.name for o, _ in _occl if _zg_anc(o)}
 
 
 def _blocked(f, a, b, skip_plow=False):
@@ -1147,6 +1165,8 @@ for f in range(1, N + 1):
     pos = CAM[f][0]
     if pos.z < Wd.height(pos.x, pos.y) + 0.05:
         VAL.add("FAIL", f, "framing", "camera under the snow")
+    if (pos - anchors[f]["nina.head"]).length < HR * 1.12:      # (2026-12-04) POVs rendered black from inside the head
+        VAL.add("FAIL", f, "framing", "camera inside Max's head")
     st = shot_of.get(f, "?")
     keys = ["nina.torch"] if st in ("insert", "pov") else ["nina.head", "nina.chest"]
     if f in subj_of:
