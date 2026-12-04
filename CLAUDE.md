@@ -189,6 +189,28 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
 - Done: the 5-s demo was approved, then Max was designed and approved. Current: the 33-s blizzard story starring Max
   (`studio/stories/blizzard_max/spec.json`), awaiting the user's approval of its storyboard + low-res preview and of
   a new Max voice take (the old take in `free/stories/a_blizzard_with` says "Nina": timing/captions only).
+- **CLOUD-FIRST PRODUCTION (user, 2026-12-04, permanent): the Chromebook is a control interface, not a workstation.**
+  Local Blender runs (even animatic validation) get killed by memory pressure on 2.7 GB. Locally only: edit
+  spec/make_spec, `compose.py` + `check_board.py` (pure Python, seconds), git, `gh`, reading QC images. Everything
+  heavy runs on GitHub Actions (public repo: free minutes; never a paid runner or service without approval):
+  1. Validate: `gh workflow run studio-validate.yml -f board=studio/boards/X.json [-f telegram=true]` (animatic +
+     validator; FAILs grouped by beat in the run summary + artifact "validation").
+  2. Voice (credits! one take per approved script): `gh workflow run studio-voice.yml -f story=studio/stories/X`
+     -> artifact "voice" (kept 14 days, never committed). Compose the board from that take's words.json (download
+     it to the scratchpad; tighten there with tighten_voice.py, which is light) or `director/est_words.py`.
+  3. Produce: `gh workflow run studio-produce.yml -f board=... -f quality=preview -f voice_run=<studio-voice run id>
+     -f tighten="--max 0.16 N:0.6" [-f telegram=true]` = render (parallel) -> verify/refill frames -> animatic +
+     validator -> assemble (SFX, pop captions) -> narration + music bed mix (fails if the take's words/timing
+     drift > 80 ms from the board) -> analyse.py measurements (prod/measured.md) -> QC of every scene -> Telegram
+     delivery (video, storyboard, QC report, animatic) -> metrics ledger. Runs to the end even if the Chromebook
+     is off. Changed shots only: `-f resume_run=RUN_ID@FRAMES`; re-deliver without rendering:
+     `-f resume_run=RUN_ID -f start_stage=notify -f telegram=true`.
+  4. Never keep a local waiting loop (it is killed under memory pressure): check with one
+     `gh run view RUN --json status,conclusion`, or let Telegram report. Download only the artifacts to read
+     (`gh run download RUN -n qc`), into the scratchpad.
+  5. Before delivering to the user: read every QC scene sheet (qc artifact). Camera rule learned 2026-12-04:
+     shot `height` is above the FLOOR; for a floating/raised Max use `"rel": true` (height above his feet) and
+     az 0 (= in front of his face), or the close-ups look up his chin or through furniture.
 - Rendering: local checks only (`./studio/preview.sh BOARD DIR`, local Blender
   `~/.cache/blender/blender-4.5.17-linux-x64/blender`); renders on Actions:
   `gh workflow run studio.yml -f script=studio/render_board.py -f frames="1-N" -f parts=20 -f args="--board studio/boards/X.json [--res 0.34 --samples 10 --fast]"`
