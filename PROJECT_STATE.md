@@ -324,6 +324,13 @@ Known open items (not blocking):
   hands were all INSIDE the drift. v8: drift depth 0.8 (still covers the tent), POV `ahead` 0.36, close az 70, plus a
   new check that fails a non-Max subject hidden by Max's own body. Proven by re-running the old v7 cameras: 157
   FAIL frames, all matching what the render shows. v8 preview = run 47253981883 (re-renders 240-1039).
+- **v8 preview (run 47253981883):** drift fix worked (flashes and panic close-up now read), but `dawn_glow` (emissive
+  fog) turned the whole ending white: removed. The "POV" looked down at his own chest: Max's arms are shorter than
+  his head is deep, so a camera in front of his face is level with his mittens. **A true POV of his hands is
+  impossible with this rig**; the beat is now a side close at hand height (az -63). v9 = run 47261711097.
+- **CI hang (gravity run 47241141100):** one runner sat 2.5 h in `apt-get update` before rendering anything. The
+  Blender setup now time-limits and retries apt, and the setup step is capped at 40 min; the refill stage re-renders
+  a lost part's frames.
 - **Rule:** a validator check is only trusted after it FAILs a case known to be broken. Test new checks on a bad
   board first.
 - **Rule:** shots whose subject is not Max must set `subject`; after a preview, read the full-size frames of every
