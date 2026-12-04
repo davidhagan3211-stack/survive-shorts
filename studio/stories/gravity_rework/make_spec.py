@@ -41,7 +41,7 @@ B(0.0, "hook", "medium from his left: Max mid-bite, spoon in his mouth; the corn
 B("S0+1.75", "discovery", "close: milk droplets and cornflakes drift up past his face; confusion turns into a delighted grin",
   "it's real, and it's brilliant", {"type": "close", "az": 10, "height": 1.12, "rel": True, "dist": 1.1, "lens": 35, "aim_dz": 0.04, "move": "push", "amount": 0.1},
   [[M, "look", "S0+1.8", None, {"at": [0.25, -0.2, 1.7]}], [M, "face", "S0+2.0", None, {"face": "wonder"}],
-   [M, "face", "S1-0.45", None, {"face": "joy"}], [M, "fists_up", "S1-0.55", "S1-0.1", {"blend": 6}]],
+   [M, "face", "S1-0.45", None, {"face": "joy"}]],
   st("(gravity off)", "flakes tumble upward past his eyes; a wobbling milk blob", "(the event)",
      "eyes follow the flakes; the grin arrives", "flakes spin, milk wobbles", "the table stirs",
      "confusion -> excitement", "close, slow push", "a soft whoosh, tinkling flakes", "spoon still in hand"))
@@ -111,7 +111,9 @@ B("S7+0.9", "suspense", "low wide: the huge fridge tumbles out of its corner, do
 # ---- S8 "Two hundred kilos of fridge... drifting right above him."
 B("S8+0.2", "suspense", "low from the floor: Max tiny underneath, the open fridge hanging over him like a lid",
   "it's right above him", {"type": "fixed", "pos": [2.3, -1.6, 0.25], "look": [1.5, -0.2, 1.45], "subject": "nina.head", "lens": 18},
-  [[M, "look", "S8+0.2", None, {"at": [1.5, -0.2, 1.9]}]],
+  [[M, "look", "S8+0.2", None, {"at": [1.5, -0.2, 1.9]}], [M, "jolt", "S8+0.5", "S8+0.85", {}],
+   [M, "look", "S8+0.9", None, {"at": [0.9, -0.2, 1.95]}], [M, "look", "S8+1.35", None, {"at": [2.1, -0.25, 1.95]}],
+   [M, "look", "S8+1.8", None, {"at": [1.5, -0.2, 1.9]}]],
   st("Two hundred kilos,", "the fridge fills the top of frame over his head", "(threat)",
      "Max presses his palms up against it", "the fridge door hangs open", "kitchen", "dread",
      "low, from the floor", "a deep hum", "fridge 15 cm above his hands"))
@@ -139,7 +141,7 @@ B("S10-0.1", "turn", "tracking: Max swims frantically out from under the sinking
      "splashy air strokes", "Max clear of the fridge"))
 # ---- S11 "Everything came crashing down."
 B("S11-0.1", "payoff", "wide: gravity slams back: the table, chairs and appliances crash; plates shatter; Max drops onto his backside; the fridge still hangs",
-  "the crash", {"type": "fixed", "pos": [-1.6, -2.0, 1.15], "look": [1.0, -0.4, 0.9], "subject": "nina.head", "lens": 18, "shake_on": ["crash", "impact"]},
+  "the crash", {"type": "fixed", "pos": [-1.6, -2.0, 1.15], "look": [1.0, -0.4, 0.9], "subject": "nina.head", "lens": 18, "shake_on": ["impact"]},
   [[M, "face", "S11", None, {"face": "shock"}], [M, "cover_head", "S11+0.05", "S11+0.8", {"blend": 6}]],
   st("Gravity came back all at once.", "everything falls at once; china shatters; Max lands on the floor", "(consequence)",
      "Max thumps down sitting", "plates break, chairs bounce and tip", "wreckage everywhere", "shock",
@@ -255,7 +257,7 @@ spec = {
             ["S4+0.05", "rattle"], ["S4+0.55", "creak"], ["S5+0.45", "rattle"], ["S5+0.8", "whoosh"], ["S5+1.0", "whoosh"],
             ["S5+1.75", "creak"], ["S7+0.05", "sting"], ["S7+0.45", "creak"], ["S8+0.5", "creak"], ["S9+0.35", "creak"],
             ["S10+0.15", "whoosh"], ["S10+0.75", "whoosh"], ["S10+1.35", "whoosh"],
-            ["S11-0.1", "impact"], ["S11-0.06", "smash"], ["S11+0.04", "smash"], ["S11+0.16", "smash"], ["S11+0.3", "rattle"],
+            ["S11-0.1", "impact"], ["S11+0.12", "impact"], ["S11-0.06", "smash"], ["S11+0.04", "smash"], ["S11+0.16", "smash"], ["S11+0.3", "rattle"],
             ["S14+0.5", "smack"]],
     "zerog": {
         "gravity": grav_room, "gravity_regions": {"street": grav_street},
@@ -263,7 +265,7 @@ spec = {
         "pushers": ["nina.head", "nina.chest", "nina.pelvis", "nina.handR", "nina.handL"],
         "bodies": {
             "table": {"float": {"v": [-0.1, 0.26, 0.14], "w": [0.3, 0.12, -2.3], "at": "S3+0.1"}, "rest": "up", "mass": 12},
-            "chair_max": {"float": {"v": [0.55, -0.22, 0.24], "w": [2.0, 0.6, 1.3], "at": "S1+0.05"}, "rest": "side", "bounce": 0.45},
+            "chair_max": {"float": {"v": [0.45, -0.2, 0.18], "w": [1.6, 0.5, 1.0], "at": "S1+0.05"}, "rest": "side", "bounce": 0.45},
             "chair_far": {"float": {"v": [0.3, 0.45, 0.16], "w": [1.2, -0.8, 1.7], "at": "S3+0.35"}, "rest": "side", "bounce": 0.45},
             "cushion": {"float": {"v": [-0.25, 0.15, 0.12], "w": [1.5, 1.8, 0.9]}, "bounce": 0.6},
             # (mayhem) fruit lifts off the table with the cereal and keeps tumbling in the background; bounces on the crash
