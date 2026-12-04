@@ -360,6 +360,13 @@ Known open items (not blocking):
   wheel (dark blobs). Validator: driver head/arm block = FAIL, camera inside the open cab = FAIL (a generic
   "inside a bounding box" test was tried and dropped: false alarms on the dome-shaped drift/tent). v11: Max turns
   away from the plow to give the camera his look; glow 0.35 (run 47276125242).
+- **Blizzard v11-v13 QC (2026-12-04):** v11 sunrise and new ending clean. Torch-planting insert: v11 showed his hat,
+  v12 (aimed at the torch) was all cheek - the torch sits 0.18 m under his chin, so any tight insert is mostly face.
+  v13 frames face + mittens + torch side-on from 1.4 m: readable. All 23 scene sheets read; muted test: hook, tent
+  collapse, whiteout panic, torch signal, plow reveal, sunrise and the "directions" twist all read without sound.
+  **CLEAN -> sent to Telegram for approval** (run 47287605178).
+- **Gravity v3 QC (run 47279857750):** final close head swing + smeared face (stale floor look), lampshade over his
+  head in the superhero shot, flailing arm blob in the look-down. Fixed in v4 (run 47286899197).
 
 **Gravity production lessons (2026-12-04).** Each item: the trap, then the rule.
 - A new leg act named `drop` collided with the existing body act `drop` (let go of a prop): the Performer called
