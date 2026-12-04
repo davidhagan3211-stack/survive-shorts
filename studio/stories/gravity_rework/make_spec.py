@@ -91,7 +91,7 @@ B("S6-0.15", "turn", "medium: Max laughs, throws a superhero pose and does a som
      "superhero pose, a full flip", "flakes swirl round him", "kitchen still floating", "joy", "medium, push in",
      "a whoop", "Max upright again after the flip"))
 B("S6+1.45", "reaction", "over his shoulder to the window: a dog drifts past outside, paddling; Max does a double take",
-  "the dog", {"type": "fixed", "pos": [-1.0, -1.5, 1.4], "look": [0.0, 2.6, 1.5], "subject": [0.0, 2.45, 1.5], "lens": 26},
+  "the dog", {"type": "fixed", "pos": [1.0, -1.6, 1.45], "look": [-0.1, 2.6, 1.5], "subject": [0.0, 2.45, 1.5], "lens": 26},
   [[M, "look", "S6+1.5", None, {"at": [0.0, 3.0, 1.55]}], [M, "jolt", "S6+1.9", "S6+2.3", {}],
    [M, "face", "S6+1.95", None, {"face": "surprised"}]],
   st("(best day)", "a golden dog floats past the window paddling all four legs", "(comic aside)",
