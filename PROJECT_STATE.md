@@ -19,8 +19,9 @@ sent to Telegram for approval. **No full render and no new ElevenLabs voice take
   window) revealed from a low angle, a believable sunrise (sun disc + dawn sky, exposure keyed down), and the
   driver (Nina) stops, opens the window and asks for directions; Max's unimpressed reaction with a comic pause.
 - Animatic: **0 FAIL** (was 479), 271 WARN.
-- Low-res cloud preview: `studio-produce.yml` run **47238159268** (preview quality, 20 parts, telegram=false),
-  started 00:43 UTC. It is also the first test of the v6 render-mode code paths (never run locally: 2.7 GB RAM).
+- v6 low-res preview (run 47238159268) rendered fine but failed QC (section 6). v7 fixes are in commit 30111c2
+  (animatic 0 FAIL); v7 preview = run **47245807556**, re-rendering only changed frames
+  (`resume_run=47238159268@126-160,318-360,440-1039`).
 - Voice: the only take is the OLD Nina take (`free/stories/a_blizzard_with/`, git-ignored, this Chromebook only),
   used for timing/captions with `--rename "Nina=Max,Her=His,She=He,her=his"`. Not usable for the final.
 
@@ -302,6 +303,23 @@ Known open items (not blocking):
   - Don't build standalone tech demos: every piece of work now serves a publishable story.
   - Don't use the old Nina voice take for a Max final.
   - Don't spend money (assets, subscriptions, compute, ElevenLabs credits) without asking.
+
+**Blizzard v6 preview QC (run 47238159268, 2026-12-04): the animatic said 0 FAIL, the pixels said otherwise.**
+- POV black (f323-358): the camera sat 0.14 m in front of the head centre, inside Max's big head. Fix: shot param
+  `ahead` (0.42 for Max).
+- Plow reveal washed out (f631-655): camera on the headlight axis in thick fog. Fix: camera 6 m off-axis,
+  `env.headlights` dip and a fog dip for the shot.
+- The three flashes were invisible: the high camera looked over Max's back at a torch hidden behind his body, and
+  the flash glow was weak. The validator's line of sight only tests set objects, not the character. Fix: side-on
+  camera with `subject: nina.torch`, `planted.flash_glow` 60.
+- No sunrise: keyframes on colour-ramp elements never reached the render, so the sky stayed black and the rising
+  sun disc looked like a lamp beside his hand. Fix: dawn ramp + keyed Mix node (verified in Blender).
+- Driver unreadable: the cab was a solid box; only her leaning head showed, behind Max's cap. Fix: opt-in hollow
+  cab (`plow_open_cab`), glass is not an occluder, the shot validates `subject: driver`.
+- Ending pastel/washed: strong dawn sun through haze. Fix: `sun_energy` 1.5, end fog 0.12, exposure -0.7.
+- Re-rendering changed shots was not possible with resume (it only filled missing frames): `resume_run=ID@FRAMES`.
+- **Rule:** shots whose subject is not Max must set `subject`; after a preview, read the full-size frames of every
+  story-critical moment, not only the sheets.
 
 **Gravity production lessons (2026-12-04).** Each item: the trap, then the rule.
 - A new leg act named `drop` collided with the existing body act `drop` (let go of a prop): the Performer called
