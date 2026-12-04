@@ -1943,6 +1943,12 @@
         0.0
        ],
        [
+        21.862,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
         22.268,
         1.25,
         0.0,
@@ -2002,10 +2008,11 @@
    "reveals": "it's real, and it's brilliant",
    "shot": {
     "type": "close",
-    "az": 70,
-    "height": 1.0,
-    "dist": 1.1,
-    "lens": 30,
+    "az": 40,
+    "height": 1.15,
+    "dist": 1.05,
+    "lens": 28,
+    "aim_dz": 0.18,
     "move": "push",
     "amount": 0.1,
     "t": [
@@ -2134,9 +2141,9 @@
    "reveals": "he gets a grip",
    "shot": {
     "type": "medium",
-    "az": -55,
-    "height": 1.3,
-    "dist": 1.9,
+    "az": -15,
+    "height": 1.05,
+    "dist": 1.7,
     "lens": 30,
     "t": [
      4.615,
@@ -2540,8 +2547,8 @@
    "reveals": "danger",
    "shot": {
     "type": "close",
-    "az": 30,
-    "height": 1.0,
+    "az": -40,
+    "height": 1.1,
     "move": "push",
     "amount": 0.1,
     "t": [
@@ -2668,7 +2675,7 @@
     "lens": 18,
     "t": [
      17.581,
-     19.381
+     20.162
     ]
    },
    "do": [
@@ -2700,49 +2707,6 @@
    },
    "t": [
     17.581,
-    19.381
-   ]
-  },
-  {
-   "role": "suspense",
-   "shows": "medium: palms pressed against the fridge, Max pushes; it doesn't budge",
-   "reveals": "he can't move it",
-   "shot": {
-    "type": "medium",
-    "az": 70,
-    "height": 1.2,
-    "move": "push",
-    "amount": 0.1,
-    "t": [
-     19.381,
-     20.162
-    ]
-   },
-   "do": [
-    [
-     "nina",
-     "face",
-     19.381,
-     null,
-     {
-      "face": "pain"
-     }
-    ]
-   ],
-   "story": {
-    "narration": "right above his head.",
-    "visible": "he strains against it",
-    "motivation": "push it away",
-    "action": "arms locked, straining",
-    "object": "the fridge sways",
-    "environment": "kitchen",
-    "emotion": "strain",
-    "camera": "medium",
-    "sound": "a creak",
-    "continuity": "fridge over Max"
-   },
-   "t": [
-    19.381,
     20.162
    ]
   },
@@ -3128,10 +3092,11 @@
    "reveals": "he survived",
    "shot": {
     "type": "medium",
-    "az": -15,
-    "height": 0.8,
-    "dist": 1.1,
-    "lens": 24,
+    "az": 30,
+    "height": 0.95,
+    "dist": 1.3,
+    "lens": 26,
+    "aim_dz": 0.1,
     "move": "push",
     "amount": 0.08,
     "t": [
@@ -3162,7 +3127,7 @@
      "nina",
      "brush_shoulder",
      29.27,
-     30.301,
+     29.751,
      {
       "times": 2,
       "blend": 12
@@ -3195,12 +3160,12 @@
     "pos": [
      0.6,
      -2.25,
-     0.3
+     0.55
     ],
     "look": [
      1.5,
      -1.2,
-     1.0
+     1.05
     ],
     "subject": "nina.head",
     "lens": 22,

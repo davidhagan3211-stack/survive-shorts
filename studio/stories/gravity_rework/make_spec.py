@@ -38,7 +38,7 @@ B(0.0, "hook", "medium from his left: Max mid-bite, spoon in his mouth; the corn
      "breakfast", "chewing, then he freezes and stares", "flakes and milk float up", "morning kitchen",
      "sleepy -> confused", "medium, from his left, push in", "crunch, then a rising shimmer", "bowl on the table"))
 B("S0+1.75", "discovery", "close: milk droplets and cornflakes drift up past his face; confusion turns into a delighted grin",
-  "it's real, and it's brilliant", {"type": "close", "az": 70, "height": 1.0, "dist": 1.1, "lens": 30, "move": "push", "amount": 0.1},
+  "it's real, and it's brilliant", {"type": "close", "az": 40, "height": 1.15, "dist": 1.05, "lens": 28, "aim_dz": 0.18, "move": "push", "amount": 0.1},
   [[M, "look", "S0+1.8", None, {"at": [0.25, -0.2, 1.7]}], [M, "face", "S0+2.0", None, {"face": "wonder"}],
    [M, "face", "S1-0.2", None, {"face": "joy"}]],
   st("(gravity off)", "flakes tumble upward past his eyes; a wobbling milk blob", "(the event)",
@@ -54,7 +54,7 @@ B("S1-0.15", "reaction", "low over the table: Max kicks off his chair (it tumble
      "low angle across the table", "a chair clatter, a swish", "chair drifting behind him"))
 # ---- S2 "He grabbed the table to steady himself."
 B("S2-0.15", "problem", "medium: drifting too high, Max reaches down and grabs the table edge with both hands; he steadies, relieved",
-  "he gets a grip", {"type": "medium", "az": -55, "height": 1.3, "dist": 1.9, "lens": 30},
+  "he gets a grip", {"type": "medium", "az": -15, "height": 1.05, "dist": 1.7, "lens": 30},
   [[M, "reach", "S2+0.2", "S3+0.35", {"hand": "R", "at": [0.1, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
    [M, "reach", "S2+0.25", "S3+0.35", {"hand": "L", "at": [0.52, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
    [M, "look", "S2+0.0", None, {"at": [0.3, -0.1, 0.78]}], [M, "face", "S2+0.0", None, {"face": "determined"}],
@@ -96,7 +96,7 @@ B("S6-0.15", "discovery", "street, medium tracking pan: a jogger keeps running i
      "medium, panning with him", "a car alarm, distant shouts, a woof", "street afloat"))
 # ---- S7 "Then he saw the fridge."
 B("S7-0.25", "suspense", "close: his grin dies as he turns; the fridge has left its corner",
-  "danger", {"type": "close", "az": 30, "height": 1.0, "move": "push", "amount": 0.1},
+  "danger", {"type": "close", "az": -40, "height": 1.1, "move": "push", "amount": 0.1},
   [[M, "look", "S7", None, {"at": [-1.2, 1.0, 1.5]}], [M, "face", "S7+0.1", None, {"face": "scared"}]],
   st("Then the fridge broke free.", "Max's smile drops, his eyes lock on something big", "fear",
      "head snaps round", "-", "the kitchen", "fear", "close", "a low drone", "fridge free of its corner"))
@@ -112,11 +112,6 @@ B("S8+0.2", "suspense", "low from the floor: Max tiny underneath, the open fridg
   st("Two hundred kilos,", "the fridge fills the top of frame over his head", "(threat)",
      "Max presses his palms up against it", "the fridge door hangs open", "kitchen", "dread",
      "low, from the floor", "a deep hum", "fridge 15 cm above his hands"))
-B("S8+2.0", "suspense", "medium: palms pressed against the fridge, Max pushes; it doesn't budge",
-  "he can't move it", {"type": "medium", "az": 70, "height": 1.2, "move": "push", "amount": 0.1},
-  [[M, "face", "S8+2.0", None, {"face": "pain"}]],
-  st("right above his head.", "he strains against it", "push it away",
-     "arms locked, straining", "the fridge sways", "kitchen", "strain", "medium", "a creak", "fridge over Max"))
 # ---- S9 "And everything was starting... to sink."
 B("S9-0.1", "suspense", "wide: everything begins to drift down: chairs, plates, the table; the fridge sinks towards him",
   "gravity is coming back", {"type": "fixed", "pos": [-1.9, -2.25, 1.1], "look": [1.2, -0.3, 1.35], "subject": "nina.head", "lens": 20},
@@ -161,14 +156,14 @@ B("S12-0.45", "payoff", "ground level: Max sits on the floor; the hanging fridge
      "ground level, fixed", "an enormous boom", "fridge on the floor behind Max, crack stays"))
 # ---- S13 "Not a scratch."
 B("S13-0.2", "payoff", "medium: Max pats himself down, finds no damage, grins and brushes off his shoulder",
-  "he survived", {"type": "medium", "az": -15, "height": 0.8, "dist": 1.1, "lens": 24, "move": "push", "amount": 0.08},
+  "he survived", {"type": "medium", "az": 30, "height": 0.95, "dist": 1.3, "lens": 26, "aim_dz": 0.1, "move": "push", "amount": 0.08},
   [[M, "look_hands", "S13-0.1", "S13+0.7", {"blend": 8}], [M, "face", "S13+0.6", None, {"face": "smug"}],
-   [M, "brush_shoulder", "S13+0.6", "S14+0.3", {"times": 2, "blend": 12}]],
+   [M, "brush_shoulder", "S13+0.6", "S14-0.25", {"times": 2, "blend": 12}]],
   st("Not a scratch.", "he checks his hands and body, then grins and brushes his shoulder", "pride",
      "pats, grin, brush", "-", "wreckage all round", "triumph", "medium, push in", "smug silence", "Max sitting on the floor"))
 # ---- S14 "Then his breakfast came back."
 B("S14-0.3", "twist", "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
-  "the breakfast", {"type": "fixed", "pos": [0.6, -2.25, 0.3], "look": [1.5, -1.2, 1.0], "subject": "nina.head", "lens": 22},
+  "the breakfast", {"type": "fixed", "pos": [0.6, -2.25, 0.55], "look": [1.5, -1.2, 1.05], "subject": "nina.head", "lens": 22},
   [[M, "jolt", "S14+0.5", "S14+0.9", {}], [M, "face", "S14+0.5", None, {"face": "disbelief"}],
    [M, "jolt", "S14+0.85", "S14+1.2", {}]],
   st("Then breakfast came back too.", "the milk, then the bowl, then the flakes land on his head", "(fate)",
@@ -187,7 +182,7 @@ FLOAT = {"path": [["S1+0.7", 0.3, -0.62, 0.45], ["S2+0.45", 0.3, -0.41, 0.25], [
                   ["S5+1.9", -1.35, -0.55, 0.55], ["S7+0.3", -0.2, -0.4, 0.72],
                   ["S8+0.4", 1.5, -0.2, 0.82], ["S10-0.05", 1.52, -0.22, 0.78], ["S11-0.1", 1.5, -1.17, 0.74]],
          "spin": [["S2+0.1", 0.0, 0.0, 0.0], ["S2+0.6", 0.6, 0.0, 0.0], ["S3+0.35", 0.6, 0.0, 0.0], ["S3+0.9", 0.35, -0.7, 0.8], ["S4-0.08", 0.0, -0.15, 1.571],
-                  ["S4+0.3", 0.0, 0.0, 1.571], ["S6+0.4", 0.0, 0.0, 1.571], ["S7+0.4", 0.0, 0.0, 0.0],
+                  ["S4+0.3", 0.0, 0.0, 1.571], ["S6+0.4", 0.0, 0.0, 1.571], ["S7+0.4", 0.0, 0.0, 0.0], ["S9+1.6", 0.0, 0.0, 0.0],
                   ["S10+0.2", 1.25, 0.0, 3.1416], ["S11-0.6", 1.2, 0.0, 3.1416], ["S11-0.15", 0.3, 0.0, 3.1416]],
          "kick": 0.25, "tuck": 0.3}
 beats[0]["do"] += [[M, "float", "S1-0.1", "S11-0.1", FLOAT], [M, "land", "S11-0.1", "S14e+2.0", {"seat": 0.12, "at": SEAT}]]
