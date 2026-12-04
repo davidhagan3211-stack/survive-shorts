@@ -8,6 +8,9 @@ on:
       config:
         description: "Candidates file"
         default: "studio/voice_audition/candidates.json"
+      only:
+        description: "Only these candidate numbers (e.g. 3 or 1,4); empty = all"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -16,6 +19,7 @@ jobs:
     timeout-minutes: 15
     env:
       CONFIG: ${{ inputs.config }}
+      ONLY: ${{ inputs.only }}
     steps:
       - uses: actions/checkout@v5
       - name: Voices (from the secrets; never committed)
@@ -23,6 +27,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           [[ "$CONFIG" =~ ^studio/voice_audition/[a-z0-9_]+\.json$ ]] || { echo "::error::bad config path"; exit 1; }
+          [[ "$ONLY" =~ ^[0-9,]*$ ]] || { echo "::error::bad only"; exit 1; }
           python3 studio/ci/audition.py "$CONFIG" audition
       - uses: actions/upload-artifact@v4
         with:

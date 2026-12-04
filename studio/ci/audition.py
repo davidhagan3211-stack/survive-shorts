@@ -7,7 +7,10 @@ from pathlib import Path
 cfg = json.load(open(sys.argv[1])); out = Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
 K = os.environ["ELEVENLABS_API_KEY"]
 takes = []
+ONLY = {int(x) for x in os.environ.get("ONLY", "").split(",") if x.strip()}
 for c in cfg["candidates"]:
+    if ONLY and c["n"] not in ONLY:
+        continue
     body = json.dumps({"text": c.get("text", cfg["text"]), "model_id": cfg["model"],
                        "voice_settings": c.get("settings", cfg["settings"])}).encode()
     req = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{c['voice_id']}?output_format=mp3_44100_128",
