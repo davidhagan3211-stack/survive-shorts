@@ -22,3 +22,4 @@ bot_out/
 # editor backups of keys.env (they hold the keys too)
 keys.env*
 !keys.example.env
+studio/references/*/sheet_*.png
