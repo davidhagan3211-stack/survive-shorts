@@ -1433,7 +1433,8 @@
   "t",
   "type",
   "subject",
-  "ahead"
+  "ahead",
+  "eye_dz"
  ],
  "moves": [
   "none",

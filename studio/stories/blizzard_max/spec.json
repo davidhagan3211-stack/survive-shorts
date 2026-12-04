@@ -117,7 +117,7 @@
    "S2+2.6",
    [
     1.0,
-    1.2,
+    0.8,
     1.25
    ]
   ],
@@ -234,10 +234,19 @@
    [
     "S7+0.86",
     1.0
+   ],
+   [
+    "S8+1.0",
+    1.0
+   ],
+   [
+    "S8+1.6",
+    0.25
    ]
   ],
   "sun_size": 0.7,
-  "sun_energy": 1.5
+  "sun_energy": 1.5,
+  "dawn_glow": 40.0
  },
  "beats": [
   {
@@ -752,7 +761,8 @@
     "look": "mid:nina.handL:nina.handR",
     "lens": 24,
     "handheld": 1.2,
-    "ahead": 0.42
+    "ahead": 0.36,
+    "eye_dz": -0.03
    },
    "sfx": [
     {
@@ -800,7 +810,7 @@
    "reveals": "he is lost",
    "shot": {
     "type": "close",
-    "az": 10,
+    "az": 70,
     "dist": 1.45,
     "lens": 40,
     "handheld": 1.4,
@@ -991,9 +1001,9 @@
    "shot": {
     "type": "fixed",
     "pos": [
-     -1.5,
-     -0.4,
-     1.5
+     -0.3,
+     1.0,
+     1.4
     ],
     "look": "mid:nina.head:nina.torch",
     "subject": "nina.torch",

@@ -437,6 +437,10 @@ if ENV and not ANIMATIC:
         dw = env_at(ENV.get("dawn"), t, 0.0)
         mixn.inputs[0].default_value = dw
         mixn.inputs[0].keyframe_insert("default_value", frame=f)
+        if ENV.get("dawn_glow"):           # (2026-12-04) the world fog is infinite: the sky is lit fog, so dawn warms the fog
+            fog.inputs["Emission Color"].default_value = (*hexc("#ffb58a"), 1)
+            fog.inputs["Emission Strength"].default_value = ENV["dawn_glow"] * dw * fog.inputs["Density"].default_value
+            fog.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
         moon.data.color = tuple(lerp(x, y, dw) for x, y in zip(moon_c0, (1.0, 0.78, 0.58)))
         moon.data.energy = moon_e0 * (1 + 1.6 * dw)
         moon.data.keyframe_insert("color", frame=f); moon.data.keyframe_insert("energy", frame=f)
@@ -479,7 +483,7 @@ for f in (range(1, N + 1) if plow is not None else []):
     glass = bpy.data.materials["plow_glass"].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
     glass.default_value = (0.12 if PLOW_PARTS else 1.5) * on; glass.keyframe_insert("default_value", frame=f)
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = board.get("headlamp_glow", 28) * on * hk
-    plow_fill.data.energy = 900 * board.get("plow_fill", 1.0) * on; plow_fill.data.keyframe_insert("energy", frame=f)
+    plow_fill.data.energy = 900 * board.get("plow_fill", 1.0) * on * hk; plow_fill.data.keyframe_insert("energy", frame=f)
     lamp_m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
     bon = smooth((on - 0.3) / 0.4)
     beacon.data.energy = 16000 * bon; beacon.data.keyframe_insert("energy", frame=f)
@@ -1085,7 +1089,7 @@ def _world_at(o, f):
     if o == plow:
         return plow_xf(f)                         # = road heading unless steered
     if o.name == "tent_drift" and ENV.get("bury_tent"):
-        _b0, _b1 = ENV["bury_tent"]
+        _b0, _b1 = ENV["bury_tent"][:2]          # (2026-12-04) the 3rd value (size) made this raise: drift was never an occluder
         k = smooth(clamp(((f - 1) / FPS - _b0) / max(0.1, _b1 - _b0)))
         return (Matrix.Translation(o.location) @ o.rotation_euler.to_matrix().to_4x4()
                 @ Matrix.Diagonal((0.75 + 0.25 * k, 0.75 + 0.25 * k, max(0.001, k), 1)))
@@ -1150,6 +1154,16 @@ for f in range(1, N + 1):
         anchors[f]["_subject"] = _sa
         keys = ["_subject"]
     hid = [(k, _blocked(f, pos, anchors[f][k], skip_plow=str(subj_of.get(f, "")).startswith("plow"))) for k in keys]
+    if f in subj_of and not str(subj_of[f]).startswith("nina.head"):     # (2026-12-04) Max's own body can hide it
+        _t = anchors[f]["_subject"]
+        _ax = [(anchors[f]["nina.head"], 0.2), (anchors[f]["nina.chest"], 0.22), (anchors[f]["nina.pelvis"], 0.19),
+               ((anchors[f]["nina.chest"] + anchors[f]["nina.pelvis"]) * 0.5, 0.2)]
+        _d = _t - pos; _L = _d.length; _d = _d / max(1e-6, _L)
+        for _c, _r in _ax:
+            _s = (_c - pos).dot(_d)
+            if 0.05 < _s < _L - _r * 0.5 and ((_c - pos) - _d * _s).length < _r and (_t - _c).length > _r:
+                hid = [("_subject", "Max's body")]
+                break
     hid = [(k, o) for k, o in hid if o]
     if hid and len(hid) == len(keys):
         VAL.add("FAIL", f, "framing", f"{hid[0][0]} hidden behind '{hid[0][1]}' in a {st} shot")
