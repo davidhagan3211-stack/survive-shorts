@@ -23,3 +23,4 @@
 | 2026-12-04 07:24 | blizzard_v13_preview | preview | True | WARN | 5.2 | 59 | 0 | 0 | 0.0 | 0.47 | 47287605178 |
 | 2026-12-04 07:31 | gravity_v4_preview | preview | True | WARN | 15.4 | 103 | 0 | 0 | 0.0 | 0.82 | 47286899197 |
 | 2026-12-04 08:57 | gravity_v5_voice_preview | preview | True | WARN | 20.9 | 259 | 0 | 0 | 0.0 | 2.07 | 47298414276 |
+| 2026-12-04 09:24 | tiny_max_v1 | preview | True | FAIL | 15.6 | 193 | 0 | 0 | 0.0 | 1.54 | 47303083558 |
