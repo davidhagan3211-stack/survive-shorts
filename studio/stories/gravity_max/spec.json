@@ -11,7 +11,7 @@
   "ending": "bowl upside down on his head, one last cornflake falls"
  },
  "sentences_check": 14,
- "tail": 2.45,
+ "tail": 2.1,
  "set": "kitchen",
  "storm": 0,
  "env": {
@@ -1143,7 +1143,7 @@
    }
   },
   {
-   "t0": "S5",
+   "t0": "S5-0.35",
    "role": "discovery",
    "shows": "exterior, low: the street floats: a red car, wheelie bins and a bike drift up; the neighbour tumbles past, flailing",
    "reveals": "it's the whole world",
@@ -1191,7 +1191,7 @@
    }
   },
   {
-   "t0": "S5+2.7",
+   "t0": "S5+2.55",
    "role": "clue",
    "shows": "low from the floor: Max spread against the ceiling turns his head towards the clock",
    "reveals": "how long can this last?",
@@ -1207,8 +1207,17 @@
      "nina",
      "peer",
      "S6+0.2",
-     "S6+1.9",
+     "S6+0.9",
      {}
+    ],
+    [
+     "nina",
+     "scratch_head",
+     "S6+0.9",
+     "S6+2.3",
+     {
+      "blend": 10
+     }
     ],
     [
      "nina",
@@ -1597,6 +1606,32 @@
      null,
      {
       "face": "scared"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S10-0.1",
+     null,
+     {
+      "at": [
+       -1.955,
+       -0.2,
+       0.74
+      ]
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S10+0.7",
+     null,
+     {
+      "at": [
+       1.5,
+       -0.4,
+       0.0
+      ]
      }
     ]
    ],

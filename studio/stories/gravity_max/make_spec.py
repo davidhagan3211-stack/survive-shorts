@@ -83,7 +83,7 @@ B("S4+0.15", "problem", "wide from up high: his kick hits the table; the table s
      "Max is pinned against the ceiling", "panic", "high angle, pulling back", "a wooden bang, then a thump on the ceiling",
      "Max now at the ceiling, face down"))
 # ---- S5 "Outside, the whole street had the same problem."
-B("S5", "discovery", "exterior, low: the street floats: a red car, wheelie bins and a bike drift up; the neighbour tumbles past, flailing",
+B("S5-0.35", "discovery", "exterior, low: the street floats: a red car, wheelie bins and a bike drift up; the neighbour tumbles past, flailing",
   "it's the whole world", {"type": "fixed", "pos": [0.3, 13.0, 0.6], "look": [-0.6, 5.5, 2.0], "subject": [-0.6, 6.5, 1.8], "lens": 22,
                            "move": "zoom", "amount": 0.15},
   [[M, "flail", "S5+0.3", "S5+2.6", {}]],
@@ -92,9 +92,10 @@ B("S5", "discovery", "exterior, low: the street floats: a red car, wheelie bins 
      "a sunny suburban street in zero gravity", "awe and comedy", "exterior low angle, slow zoom", "a car alarm, distant shouting",
      "street gravity off; things keep drifting"))
 # ---- S6 "Then Max remembered the one rule of physics he'd learned at school."
-B("S5+2.7", "clue", "low from the floor: Max spread against the ceiling turns his head towards the clock",
+B("S5+2.55", "clue", "low from the floor: Max spread against the ceiling turns his head towards the clock",
   "how long can this last?", {"type": "low", "az": 200, "height": 0.45, "dist": 2.1, "aim_dz": 0.0},
-  [[M, "peer", "S6+0.2", "S6+1.9", {}], [M, "look", "S6+0.1", None, {"at": CLOCK}],
+  [[M, "peer", "S6+0.2", "S6+0.9", {}], [M, "scratch_head", "S6+0.9", "S6+2.3", {"blend": 10}],   # (2026-12-04) real voice: "remembered" = a head scratch (no frozen hold)
+   [M, "look", "S6+0.1", None, {"at": CLOCK}],
    [M, "face", "S6+0.15", None, {"face": "concentrating"}]],
   st("Then Max remembered", "pinned to the ceiling, Max cranes round to look at the oven clock", "find out how long this lasts",
      "peers across the kitchen", "the pendant lamp swings, cereal drifts past", "kitchen seen from the floor, everything above",
@@ -138,7 +139,8 @@ B("S9", "turn", "medium: he flips upright and stuffs the cushion under his backs
 # ---- S10 "At 8:14 and five seconds, gravity came back."
 B("S9+1.2", "suspense", "insert: 08:14:05",
   "zero", {"type": "fixed", "pos": [-1.58, -0.38, 0.7], "look": CLOCK, "subject": CLOCK, "lens": 30},
-  [[M, "brace", "S9+1.2", "S10+1.7", {"blend": 12}], [M, "face", "S9+1.3", None, {"face": "scared"}]],
+  [[M, "brace", "S9+1.2", "S10+1.7", {"blend": 12}], [M, "face", "S9+1.3", None, {"face": "scared"}],
+   [M, "look", "S10-0.1", None, {"at": CLOCK}], [M, "look", "S10+0.7", None, {"at": [1.5, -0.4, 0.0]}]],
   st("At 8:14 and five seconds,", "the clock flicks to 08:14:05", "(the deadline)", "the clock ticks",
      "digits", "oven front", "tension", "insert, locked off", "the final tick, then silence", "08:14:05"))
 B("S10+1.7", "payoff", "wide: everything in the kitchen drops at once; Max stays up there for one awful moment",
@@ -194,7 +196,7 @@ spec = {
                "emotion": "sleepy -> puzzled -> wonder -> smug -> panic -> focus -> triumph -> disbelief",
                "surprise": "the cushion works perfectly, but the cereal bowl lands on his head",
                "ending": "bowl upside down on his head, one last cornflake falls"},
-    "sentences_check": 14, "tail": 2.45, "set": "kitchen", "storm": 0, "env": {"exposure": [[0, -0.4]]}, "story_standard": True,
+    "sentences_check": 14, "tail": 2.1, "set": "kitchen", "storm": 0, "env": {"exposure": [[0, -0.4]]}, "story_standard": True,
     "cast": {"nina": {"at": [0.3, -0.48], "face": 180, "torch": False, "style": "max", "outfit": "max_home"}},
     "clock": [[0, "08:13:59"], ["S0+1.55", "08:14:00"], ["S1+2.7", "08:14:01"], ["S3-0.2", "08:14:02"], ["S5-0.4", "08:14:03"],
               ["S6+2.4", "08:14:04"], ["S10+1.0", "08:14:05"]],
