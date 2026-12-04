@@ -54,7 +54,7 @@ B("S1-0.15", "reaction", "low over the table: Max kicks off his chair (it tumble
      "low angle across the table", "a chair clatter, a swish", "chair drifting behind him"))
 # ---- S2 "He grabbed the table to steady himself."
 B("S2-0.15", "problem", "medium: drifting too high, Max reaches down and grabs the table edge with both hands; he steadies, relieved",
-  "he gets a grip", {"type": "medium", "az": 0, "height": 1.2, "rel": True, "dist": 1.7, "lens": 30},
+  "he gets a grip", {"type": "medium", "az": 0, "height": 1.75, "rel": True, "dist": 1.5, "lens": 28, "aim_dz": 0.2},
   [[M, "reach", "S2+0.2", "S3+0.35", {"hand": "R", "at": [0.1, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
    [M, "reach", "S2+0.25", "S3+0.35", {"hand": "L", "at": [0.52, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
    [M, "look", "S2+0.0", None, {"at": [0.3, -0.1, 0.78]}], [M, "face", "S2+0.0", None, {"face": "determined"}],
@@ -156,14 +156,14 @@ B("S12-0.45", "payoff", "ground level: Max sits on the floor; the hanging fridge
      "ground level, fixed", "an enormous boom", "fridge on the floor behind Max, crack stays"))
 # ---- S13 "Not a scratch."
 B("S13-0.2", "payoff", "medium: Max pats himself down, finds no damage, grins and brushes off his shoulder",
-  "he survived", {"type": "medium", "az": 10, "height": 0.62, "dist": 1.4, "lens": 28, "aim_dz": 0.15, "move": "push", "amount": 0.08},
+  "he survived", {"type": "medium", "az": 0, "height": 0.62, "dist": 1.0, "lens": 24, "aim_dz": 0.15, "move": "push", "amount": 0.06},
   [[M, "look_hands", "S13-0.1", "S13+0.7", {"blend": 8}], [M, "face", "S13+0.6", None, {"face": "smug"}],
-   [M, "brush_shoulder", "S13+0.6", "S14-0.25", {"times": 2, "blend": 12}]],
+   [M, "brush_shoulder", "S13+0.6", "S14+0.3", {"times": 2, "blend": 12}]],
   st("Not a scratch.", "he checks his hands and body, then grins and brushes his shoulder", "pride",
      "pats, grin, brush", "-", "wreckage all round", "triumph", "medium, push in", "smug silence", "Max sitting on the floor"))
 # ---- S14 "Then his breakfast came back."
 B("S14-0.3", "twist", "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
-  "the breakfast", {"type": "full", "az": -25, "height": 0.85, "dist": 1.6, "lens": 26, "aim_dz": 0.45, "on": "nina.head"},
+  "the breakfast", {"type": "fixed", "pos": [0.6, -2.25, 0.95], "look": [1.45, -1.0, 1.1], "subject": "nina.head", "lens": 26},
   [[M, "face", "S14+0.5", None, {"face": "wince"}], [M, "face", "S14+0.95", None, {"face": "disbelief"}],
    [M, "shrug", "S14+1.1", "S14+1.7", {"blend": 10}]],
   st("Then breakfast came back too.", "the milk, then the bowl, then the flakes land on his head", "(fate)",

@@ -2143,10 +2143,11 @@
    "shot": {
     "type": "medium",
     "az": 0,
-    "height": 1.2,
+    "height": 1.75,
     "rel": true,
-    "dist": 1.7,
-    "lens": 30,
+    "dist": 1.5,
+    "lens": 28,
+    "aim_dz": 0.2,
     "t": [
      4.615,
      6.736
@@ -3104,13 +3105,13 @@
    "reveals": "he survived",
    "shot": {
     "type": "medium",
-    "az": 10,
+    "az": 0,
     "height": 0.62,
-    "dist": 1.4,
-    "lens": 28,
+    "dist": 1.0,
+    "lens": 24,
     "aim_dz": 0.15,
     "move": "push",
-    "amount": 0.08,
+    "amount": 0.06,
     "t": [
      28.47,
      29.701
@@ -3139,7 +3140,7 @@
      "nina",
      "brush_shoulder",
      29.27,
-     29.751,
+     30.301,
      {
       "times": 2,
       "blend": 12
@@ -3168,13 +3169,19 @@
    "shows": "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
    "reveals": "the breakfast",
    "shot": {
-    "type": "full",
-    "az": -25,
-    "height": 0.85,
-    "dist": 1.6,
+    "type": "fixed",
+    "pos": [
+     0.6,
+     -2.25,
+     0.95
+    ],
+    "look": [
+     1.45,
+     -1.0,
+     1.1
+    ],
+    "subject": "nina.head",
     "lens": 26,
-    "aim_dz": 0.45,
-    "on": "nina.head",
     "t": [
      29.701,
      32.023
