@@ -26,7 +26,7 @@ FR_LAND = [1.5, -0.5, 0.36]         # lands ~8 cm behind his head (he flinches f
 FR_Q = [0, 90, 0]                    # door side down, long axis along x
 CEIL_BOWL = [1.5, -1.17, 2.47]
 CEIL_MILK = [1.58, -1.11, 2.42]
-WIN_DOG0, WIN_DOG1 = [-2.8, 3.2, 1.35], [2.9, 3.2, 1.5]
+WIN_DOG0, WIN_DOG1 = [-2.8, 3.2, 1.72], [2.9, 3.2, 1.8]
 
 # ---- S0 "At 8:14 on a Tuesday, gravity switched off."  (gravity goes at S0+0.6, under a second in)
 B(0.0, "hook", "medium across the table: Max, half asleep, lifts a spoonful; the cornflakes and milk rise out of the bowl",
