@@ -944,11 +944,11 @@
    "reveals": "the beacon is set",
    "shot": {
     "type": "insert",
-    "on": "nina.torch",
+    "on": "mid:nina.head:nina.torch",
     "az": 100,
-    "dist": 0.95,
-    "height": 0.42,
-    "lens": 55,
+    "dist": 1.4,
+    "height": 0.85,
+    "lens": 32,
     "subject": "nina.torch",
     "move": "push",
     "amount": 0.1
