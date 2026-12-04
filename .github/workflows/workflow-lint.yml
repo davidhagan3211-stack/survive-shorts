@@ -1,0 +1,28 @@
+# Pre-execution check: every change to a workflow file is linted with actionlint (YAML syntax, expressions, inputs,
+# job dependencies). A broken workflow is reported to Telegram instead of failing silently with "No jobs were run".
+# Locally before pushing: ~/.local/bin/actionlint .github/workflows/*.yml
+name: workflow-lint
+on:
+  push:
+    paths: [".github/workflows/**", ".github/actions/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: actionlint
+        id: l
+        run: |
+          bash <(curl -sSfL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash) 1.7.12
+          ./actionlint -color=false -shellcheck= .github/workflows/*.yml 2>&1 | tee lint.txt
+      - name: Telegram on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 studio/ci/notify.py text "Workflow lint FAILED on ${GITHUB_SHA::7} - a workflow file is broken and will not run. $(head -3 lint.txt 2>/dev/null)"

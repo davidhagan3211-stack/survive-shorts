@@ -39,4 +39,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           BOARD: ${{ inputs.board }}
-        run: python3 studio/ci/notify.py text "Validation $(basename "$BOARD" .json): $(head -1 out/fails.txt)"
+        run: |
+          python3 studio/ci/notify.py text "Validation $(basename "$BOARD" .json) - $(head -1 out/fails.txt)"
