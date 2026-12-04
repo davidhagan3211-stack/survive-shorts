@@ -243,8 +243,7 @@
    ]
   ],
   "sun_size": 0.7,
-  "sun_energy": 1.5,
-  "dawn_glow": 40.0
+  "sun_energy": 1.5
  },
  "headlight": 0.35,
  "story_standard": true,
@@ -927,15 +926,18 @@
   },
   {
    "role": "problem",
-   "shows": "HIS POV: he lifts his mittens in front of his face - the whiteout swallows them into grey ghosts",
+   "shows": "close at hand height: he lifts his mittens in front of his panicked face - the whiteout swallows them into grey ghosts",
    "reveals": "total blindness",
    "shot": {
-    "type": "pov",
-    "look": "mid:nina.handL:nina.handR",
-    "lens": 24,
+    "type": "insert",
+    "on": "mid:nina.handL:nina.handR",
+    "az": -63,
+    "dist": 0.9,
+    "height": 1.3,
+    "lens": 26,
     "handheld": 1.2,
-    "ahead": 0.36,
-    "eye_dz": -0.03,
+    "move": "push",
+    "amount": 0.1,
     "t": [
      10.57,
      11.92
