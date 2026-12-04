@@ -109,7 +109,10 @@ def check(b):
         end = shots[i + 1]["t"][0] if i + 1 < len(shots) else D
         if end - sh["t"][0] > SHOT_MAX:
             F(f"shot {i} ({sh['type']}) lasts {end - sh['t'][0]:.1f}s > {SHOT_MAX}s")
-        if i and sh["type"] == shots[i - 1]["type"] and abs(sh.get("az", 0) - shots[i - 1].get("az", 0)) < 30:
+        _pv = shots[i - 1] if i else None
+        _same_fixed = (i and sh["type"] == "fixed" == _pv["type"] and "pos" in sh and "pos" in _pv
+                       and sum((x - y) ** 2 for x, y in zip(sh["pos"], _pv["pos"])) ** 0.5 < 3.0)   # (2026-12-04) fixed: by camera position
+        if (i and sh["type"] == shots[i - 1]["type"] and sh["type"] != "fixed" and abs(sh.get("az", 0) - shots[i - 1].get("az", 0)) < 30) or _same_fixed:
             F(f"shot {i}: same composition as the shot before ({sh['type']})")
     if len({s["type"] for s in shots}) < min(3, len(shots)):
         W("fewer than 3 kinds of shot")

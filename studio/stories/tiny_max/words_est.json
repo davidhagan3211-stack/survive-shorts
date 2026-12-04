@@ -1,0 +1,646 @@
+[
+{
+"w": "Max",
+"s": 0.35,
+"e": 0.583,
+"end": false,
+"comma": false
+},
+{
+"w": "woke",
+"s": 0.593,
+"e": 0.825,
+"end": false,
+"comma": false
+},
+{
+"w": "up",
+"s": 0.835,
+"e": 1.068,
+"end": false,
+"comma": false
+},
+{
+"w": "one",
+"s": 1.078,
+"e": 1.31,
+"end": false,
+"comma": false
+},
+{
+"w": "inch",
+"s": 1.32,
+"e": 1.553,
+"end": false,
+"comma": false
+},
+{
+"w": "tall.",
+"s": 1.563,
+"e": 1.795,
+"end": true,
+"comma": false
+},
+{
+"w": "His",
+"s": 2.215,
+"e": 2.448,
+"end": false,
+"comma": false
+},
+{
+"w": "phone",
+"s": 2.458,
+"e": 2.69,
+"end": false,
+"comma": false
+},
+{
+"w": "was",
+"s": 2.7,
+"e": 2.933,
+"end": false,
+"comma": false
+},
+{
+"w": "on",
+"s": 2.943,
+"e": 3.176,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 3.186,
+"e": 3.418,
+"end": false,
+"comma": false
+},
+{
+"w": "floor,",
+"s": 3.428,
+"e": 3.661,
+"end": false,
+"comma": true
+},
+{
+"w": "a",
+"s": 3.881,
+"e": 4.113,
+"end": false,
+"comma": false
+},
+{
+"w": "very",
+"s": 4.123,
+"e": 4.588,
+"end": false,
+"comma": false
+},
+{
+"w": "long",
+"s": 4.598,
+"e": 4.831,
+"end": false,
+"comma": false
+},
+{
+"w": "way",
+"s": 4.841,
+"e": 5.073,
+"end": false,
+"comma": false
+},
+{
+"w": "down.",
+"s": 5.083,
+"e": 5.316,
+"end": true,
+"comma": false
+},
+{
+"w": "So",
+"s": 5.736,
+"e": 5.969,
+"end": false,
+"comma": false
+},
+{
+"w": "he",
+"s": 5.979,
+"e": 6.211,
+"end": false,
+"comma": false
+},
+{
+"w": "made",
+"s": 6.221,
+"e": 6.454,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 6.464,
+"e": 6.696,
+"end": false,
+"comma": false
+},
+{
+"w": "parachute",
+"s": 6.706,
+"e": 7.404,
+"end": false,
+"comma": false
+},
+{
+"w": "out",
+"s": 7.414,
+"e": 7.647,
+"end": false,
+"comma": false
+},
+{
+"w": "of",
+"s": 7.657,
+"e": 7.889,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 7.899,
+"e": 8.132,
+"end": false,
+"comma": false
+},
+{
+"w": "napkin.",
+"s": 8.142,
+"e": 8.607,
+"end": true,
+"comma": false
+},
+{
+"w": "It",
+"s": 9.027,
+"e": 9.259,
+"end": false,
+"comma": false
+},
+{
+"w": "worked",
+"s": 9.269,
+"e": 9.734,
+"end": false,
+"comma": false
+},
+{
+"w": "beautifully.",
+"s": 9.744,
+"e": 10.675,
+"end": true,
+"comma": false
+},
+{
+"w": "Then",
+"s": 11.095,
+"e": 11.327,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 11.337,
+"e": 11.57,
+"end": false,
+"comma": false
+},
+{
+"w": "robot",
+"s": 11.58,
+"e": 12.045,
+"end": false,
+"comma": false
+},
+{
+"w": "vacuum",
+"s": 12.055,
+"e": 12.52,
+"end": false,
+"comma": false
+},
+{
+"w": "started",
+"s": 12.53,
+"e": 12.995,
+"end": false,
+"comma": false
+},
+{
+"w": "its",
+"s": 13.005,
+"e": 13.238,
+"end": false,
+"comma": false
+},
+{
+"w": "morning",
+"s": 13.248,
+"e": 13.713,
+"end": false,
+"comma": false
+},
+{
+"w": "shift.",
+"s": 13.723,
+"e": 13.955,
+"end": true,
+"comma": false
+},
+{
+"w": "Max",
+"s": 14.375,
+"e": 14.608,
+"end": false,
+"comma": false
+},
+{
+"w": "could",
+"s": 14.618,
+"e": 14.85,
+"end": false,
+"comma": false
+},
+{
+"w": "not",
+"s": 14.86,
+"e": 15.093,
+"end": false,
+"comma": false
+},
+{
+"w": "outrun",
+"s": 15.103,
+"e": 15.568,
+"end": false,
+"comma": false
+},
+{
+"w": "it.",
+"s": 15.578,
+"e": 15.811,
+"end": true,
+"comma": false
+},
+{
+"w": "It",
+"s": 16.231,
+"e": 16.463,
+"end": false,
+"comma": false
+},
+{
+"w": "ran",
+"s": 16.473,
+"e": 16.706,
+"end": false,
+"comma": false
+},
+{
+"w": "him",
+"s": 16.716,
+"e": 16.948,
+"end": false,
+"comma": false
+},
+{
+"w": "over.",
+"s": 16.958,
+"e": 17.423,
+"end": true,
+"comma": false
+},
+{
+"w": "Luckily,",
+"s": 17.843,
+"e": 18.541,
+"end": false,
+"comma": true
+},
+{
+"w": "he",
+"s": 18.761,
+"e": 18.994,
+"end": false,
+"comma": false
+},
+{
+"w": "ended",
+"s": 19.004,
+"e": 19.469,
+"end": false,
+"comma": false
+},
+{
+"w": "up",
+"s": 19.479,
+"e": 19.711,
+"end": false,
+"comma": false
+},
+{
+"w": "on",
+"s": 19.721,
+"e": 19.954,
+"end": false,
+"comma": false
+},
+{
+"w": "top.",
+"s": 19.964,
+"e": 20.197,
+"end": true,
+"comma": false
+},
+{
+"w": "Steering,",
+"s": 20.617,
+"e": 21.082,
+"end": false,
+"comma": true
+},
+{
+"w": "it",
+"s": 21.302,
+"e": 21.534,
+"end": false,
+"comma": false
+},
+{
+"w": "turned",
+"s": 21.544,
+"e": 22.009,
+"end": false,
+"comma": false
+},
+{
+"w": "out,",
+"s": 22.019,
+"e": 22.252,
+"end": false,
+"comma": true
+},
+{
+"w": "was",
+"s": 22.472,
+"e": 22.704,
+"end": false,
+"comma": false
+},
+{
+"w": "not",
+"s": 22.714,
+"e": 22.947,
+"end": false,
+"comma": false
+},
+{
+"w": "an",
+"s": 22.957,
+"e": 23.19,
+"end": false,
+"comma": false
+},
+{
+"w": "option.",
+"s": 23.2,
+"e": 23.665,
+"end": true,
+"comma": false
+},
+{
+"w": "But",
+"s": 24.085,
+"e": 24.317,
+"end": false,
+"comma": false
+},
+{
+"w": "it",
+"s": 24.327,
+"e": 24.56,
+"end": false,
+"comma": false
+},
+{
+"w": "drove",
+"s": 24.57,
+"e": 24.802,
+"end": false,
+"comma": false
+},
+{
+"w": "right",
+"s": 24.812,
+"e": 25.045,
+"end": false,
+"comma": false
+},
+{
+"w": "past",
+"s": 25.055,
+"e": 25.287,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 25.297,
+"e": 25.53,
+"end": false,
+"comma": false
+},
+{
+"w": "phone.",
+"s": 25.54,
+"e": 25.773,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 26.193,
+"e": 26.425,
+"end": false,
+"comma": false
+},
+{
+"w": "jumped.",
+"s": 26.435,
+"e": 26.9,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 27.32,
+"e": 27.553,
+"end": false,
+"comma": false
+},
+{
+"w": "landed",
+"s": 27.563,
+"e": 28.028,
+"end": false,
+"comma": false
+},
+{
+"w": "on",
+"s": 28.038,
+"e": 28.27,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 28.28,
+"e": 28.513,
+"end": false,
+"comma": false
+},
+{
+"w": "screen.",
+"s": 28.523,
+"e": 28.756,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 29.176,
+"e": 29.408,
+"end": false,
+"comma": false
+},
+{
+"w": "had",
+"s": 29.418,
+"e": 29.651,
+"end": false,
+"comma": false
+},
+{
+"w": "done",
+"s": 29.661,
+"e": 29.893,
+"end": false,
+"comma": false
+},
+{
+"w": "it.",
+"s": 29.903,
+"e": 30.136,
+"end": true,
+"comma": false
+},
+{
+"w": "Unfortunately,",
+"s": 30.556,
+"e": 31.951,
+"end": false,
+"comma": true
+},
+{
+"w": "his",
+"s": 32.171,
+"e": 32.404,
+"end": false,
+"comma": false
+},
+{
+"w": "phone",
+"s": 32.414,
+"e": 32.646,
+"end": false,
+"comma": false
+},
+{
+"w": "no",
+"s": 32.656,
+"e": 32.889,
+"end": false,
+"comma": false
+},
+{
+"w": "longer",
+"s": 32.899,
+"e": 33.364,
+"end": false,
+"comma": false
+},
+{
+"w": "recognised",
+"s": 33.374,
+"e": 34.304,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 34.314,
+"e": 34.547,
+"end": false,
+"comma": false
+},
+{
+"w": "face.",
+"s": 34.557,
+"e": 34.789,
+"end": true,
+"comma": false
+},
+{
+"w": "The",
+"s": 35.809,
+"e": 36.042,
+"end": false,
+"comma": false
+},
+{
+"w": "vacuum,",
+"s": 36.052,
+"e": 36.517,
+"end": false,
+"comma": true
+},
+{
+"w": "however,",
+"s": 36.737,
+"e": 37.435,
+"end": false,
+"comma": true
+},
+{
+"w": "recognised",
+"s": 37.655,
+"e": 38.585,
+"end": false,
+"comma": false
+},
+{
+"w": "him",
+"s": 38.595,
+"e": 38.827,
+"end": false,
+"comma": false
+},
+{
+"w": "immediately.",
+"s": 38.837,
+"e": 40.0,
+"end": true,
+"comma": false
+}
+]

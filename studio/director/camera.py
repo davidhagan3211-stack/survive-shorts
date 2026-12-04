@@ -105,6 +105,8 @@ def plan_shot(shot, f0, f1, anchor, yaw_of, ground, events):
             gp = Vector((bases[i].x, bases[i].y, 0))
             pos = gp + fwd * dist + side * sp.get("dx", 0.0)
             pos.z = ground(pos.x, pos.y) + hgt
+            if sp.get("rel"):                         # (2026-12-04) height above HIS feet (on a table, on a moving vacuum)
+                pos.z = bases[i].z - sp.get("ref_h", 1.05) + hgt
         # never under the snow
         pos.z = max(pos.z, ground(pos.x, pos.y) + 0.12)
         # handheld breathing + event kicks

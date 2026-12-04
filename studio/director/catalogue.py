@@ -167,6 +167,10 @@ CATALOGUE.update({
     "float": {"layer": "legs", "desc": "Weightless: pelvis follows a path, body tumbles (spin), legs dangle/kick.",
               "params": {"path": P("[[t,x,y,z]]", None, "pelvis keys"), "spin": P("[[t,pitch,roll,yaw]]", None, "body turn"),
                          "kick": P("0..1", 0.3, "swimming kicks"), "tuck": P("0..1", 0.15, "knees up")}, "status": "built"},
+    "ride": {"layer": "legs", "desc": "Sitting on a moving platform (robot vacuum lid): follows the platform's mover path, sways against its turns.",
+             "params": {"path": P("[[t,x,y,z,yaw]]", None, "the platform's mover keys"), "top": P("m", 0.0, "platform top"),
+                        "at": P("xy", [0, 0], "seat point on the platform"), "face": P("deg", 0, "facing vs the platform"),
+                        "seat": P("m", 0.2, "pelvis above the top")}, "status": "built"},
     "land": {"layer": "legs", "desc": "Gravity returns: falls onto a seat on the floor (p.seat), rights itself, impact, settle.",
              "params": {"seat": P("m", 0.26, "pelvis height when landed"), "at": P("xy", None, "landing point")}, "events": ["impact"], "status": "built"},
     "ask": {"layer": "body", "desc": "Open palm up and out with little beats on the stressed words (asking, explaining).",
@@ -183,7 +187,7 @@ SHOTS = {
     "pov": "her eyes", "track": "follows travel", "fixed": "locked-off position",
 }
 SHOT_PARAMS = ["on", "az", "dist", "height", "lens", "aim_dz", "look", "move", "amount", "rack", "rack_at", "follow", "handheld",
-               "shake_on", "fstop", "focus", "side", "pos", "roll", "dx", "fill", "whoosh", "t", "type", "subject", "ahead", "eye_dz"]
+               "shake_on", "fstop", "focus", "side", "pos", "roll", "dx", "fill", "whoosh", "t", "type", "subject", "ahead", "eye_dz", "rel", "ref_h"]
 MOVES = ["none", "push", "pull", "orbit", "crane_up", "crane_down", "zoom"]
 SFX = ["sting", "joy", "horn", "whoosh", "impact", "smack", "rattle", "flare", "step", "thud",
        "click", "dig", "pat", "collapse", "window", "brake"]

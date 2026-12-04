@@ -53,9 +53,10 @@ events = []
 
 # ================================================================= the set (blizzard = the approved v1 set)
 SET = board.get("set", "blizzard")
-assert SET in ("blizzard", "kitchen"), f"unknown set {SET}"
+assert SET in ("blizzard", "kitchen", "tiny"), f"unknown set {SET}"
 focus = bpy.data.objects.new("snowfocus", None); C_SET.objects.link(focus)
 KS = None
+TS = None                                              # (2026-12-04) tiny set (sk/tiny.py)
 if SET == "blizzard":                                  # the approved v1 set, unchanged
     ground = Wd.terrain(C_SET)
     tent, tentwind = Wd.tent(C_SET)
@@ -78,6 +79,14 @@ if SET == "blizzard":                                  # the approved v1 set, un
     drift.hide_render = NOSNOW
     MARKS = {"origin": (0, 0, 0), "tent": tuple(Wd.TENT), "tent_door": tuple(Wd.TENT + Matrix.Rotation(Wd.TENT_YAW, 3, "Z") @ Vector((0, -1.15, 0))),
              "road": tuple(Wd.PLOW_DIR * 6)}
+elif SET == "tiny":                                    # (2026-12-04) Max one inch tall: the kitchen at 60x (sk/tiny.py)
+    from sk import tiny as TT
+    TS = TT.build(C_SET, sc)
+    Wd.height = TS["height"]
+    Wd.WIND = Vector((0.0, 0.0, 0.0))
+    tent = tentwind = plow = headlights = beacon = lamp_m = beacon_m = plow_fill = drift = drift_off = None
+    PLOW_PARTS, TENT_COLLAPSE, _ENV0 = None, [], {}
+    MARKS = {"origin": (0, 0, 0), **{k: tuple(v) for k, v in TS["marks"].items()}}
 else:                                                  # (2026-12-04) kitchen + street (sk/kitchen.py)
     from sk import kitchen as KT
     KS = KT.build(C_SET, sc)
@@ -976,6 +985,110 @@ if KS is not None:
             print(f"EXTRA {ex['id']} BAKED")
 
 
+# ================================================================= (2026-12-04) movers (tiny set, any set with named objects)
+#   board "movers": {object: {"path": [[t, x, y, z, yaw_deg], ...]}            drive (director/movers.py, shared with "ride")
+#                            {"follow": {"anchor": a, "off": [x, y, z], "t": [t0, t1]}}   ride along with a target
+#                            "show": [[t, 0|1], ...], "spin": deg/s (about z, e.g. the vacuum's side brush)}
+#   board "screen": [[t, "off"|"wake"|"locked"], ...]   phone screen; "locked" shows the red padlock, shaking for 0.8 s
+#   board "glow": {object: [[t, strength], ...]}         emission strength keys of that object's material
+MV_XF = {}
+if TS is not None:
+    from director.movers import mover_at
+    _MV = board.get("movers", {})
+    _objs = TS["objs"]
+    _BASE = {n_: _objs[n_].matrix_basis.copy() for n_ in _MV}
+
+    def _shown(spec, t):
+        v = 1
+        for k_ in spec.get("show", []):
+            if k_[0] <= t:
+                v = k_[1]
+        return v
+
+    def _mv_matrix(name, f, _spec=None):
+        spec = _MV[name]
+        t = (f - 1) / FPS
+        o = _objs[name]
+        if not _shown(spec, t):
+            return Matrix.Translation((0, 0, -500))
+        if "path" in spec:
+            x, y, z, yaw = mover_at(spec["path"], t)
+            M_ = Matrix.Translation((x, y, z)) @ Matrix.Rotation(math.radians(yaw), 4, "Z")
+        elif "follow" in spec:
+            fo = spec["follow"]
+            tt = min(max(t, fo.get("t", [0, 1e9])[0]), fo.get("t", [0, 1e9])[1])
+            c = anchor(fo["anchor"], fr(tt)) + Vector(fo.get("off", (0, 0, 0)))
+            M_ = Matrix.Translation(c) @ Matrix.Rotation(math.radians(fo.get("yaw", 0.0)), 4, "Z")
+        else:
+            M_ = _BASE[name].copy()
+        if spec.get("spin"):
+            M_ = M_ @ Matrix.Rotation(math.radians(spec["spin"] * t), 4, "Z")
+        return M_
+    for _n in _MV:
+        MV_XF[_n] = (lambda n_: (lambda f: _mv_matrix(n_, f)))(_n)
+    # canopy lines: rim of the canopy -> his hands
+    _RIM = [Vector((3.6 * sx, 3.6 * sy, 0.55)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for f in range(1, N + 1):
+        PROPLOG.setdefault(f, {})
+        for _n in _MV:
+            M_ = MV_XF[_n](f)
+            anchors[f]["mv:" + _n] = M_ @ Vector(_MV[_n].get("anchor_off", (0, 0, 0)))    # e.g. the vacuum's front light
+            if M_.to_translation().z > -100:
+                PROPLOG[f][_n] = M_.to_translation()
+    if not ANIMATIC:
+        for _n in _MV:
+            o = _objs[_n]
+            o.rotation_mode = "XYZ"
+            for f in range(1, N + 1):
+                o.matrix_basis = MV_XF[_n](f)
+                o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+                if o.type == "MESH":
+                    o.hide_render = not _shown(_MV[_n], (f - 1) / FPS)
+                    o.keyframe_insert("hide_render", frame=f)
+        if "canopy" in _MV:
+            for i in range(4):
+                ln = _objs[f"canopy_line{i}"]
+                for f in range(1, N + 1):
+                    up = _shown(_MV["canopy"], (f - 1) / FPS)
+                    a_ = MV_XF["canopy"](f) @ _RIM[i]
+                    b_ = anchors[f]["nina.handL" if i in (0, 3) else "nina.handR"]
+                    d_ = b_ - a_
+                    ln.location = a_ if up else Vector((0, 0, -500))
+                    ln.rotation_mode = "QUATERNION"
+                    ln.rotation_quaternion = d_.to_track_quat("Z", "Y")
+                    ln.scale = (1, 1, max(0.01, d_.length))
+                    ln.hide_render = not up
+                    for k_ in ("location", "rotation_quaternion", "scale", "hide_render"):
+                        ln.keyframe_insert(k_, frame=f)
+        # phone screen: off -> wake (wallpaper glow) -> locked (padlock, shakes 0.8 s)
+        _sb = TS["screen"].node_tree.nodes["Principled BSDF"]
+        _lock = _objs["padlock"]
+        for t_, st_ in board.get("screen", []):
+            f_ = fr(t_)
+            _sb.inputs["Emission Strength"].default_value = {"off": 0.0, "wake": 2.2, "locked": 1.4}[st_]
+            _sb.inputs["Emission Strength"].keyframe_insert("default_value", frame=f_)
+            for o in _objs["padlock_parts"]:
+                o.hide_render = st_ != "locked"; o.keyframe_insert("hide_render", frame=f_)
+            if st_ == "locked":
+                events.append(dict(f=f_, type="buzz", who="phone"))
+                for k_ in range(0, 25):
+                    _lock.location.x = 0.35 * math.sin(k_ * 1.9) * (1 - k_ / 25)
+                    _lock.keyframe_insert("location", frame=f_ + k_)
+            elif st_ == "wake":
+                events.append(dict(f=f_, type="chime", who="phone"))
+        for _n, keys_ in board.get("glow", {}).items():
+            _m = _objs[_n].active_material if _objs[_n].type == "MESH" else None
+            if _m is None:
+                continue
+            _b = _m.node_tree.nodes["Principled BSDF"]
+            for k_ in keys_:                         # [t, strength] or [t, strength, "#rrggbb"]
+                _b.inputs["Emission Strength"].default_value = k_[1]
+                _b.inputs["Emission Strength"].keyframe_insert("default_value", frame=fr(k_[0]))
+                if len(k_) > 2:
+                    _b.inputs["Emission Color"].default_value = (*hexc(k_[2]), 1)
+                    _b.inputs["Emission Color"].keyframe_insert("default_value", frame=fr(k_[0]))
+
+
 # ================================================================= cameras: one per shot, cut by markers
 def cam(name, lens):
     c = bpy.data.objects.new(name, bpy.data.cameras.new(name)); C_SET.objects.link(c)
@@ -1092,6 +1205,10 @@ _ZG_SMALL = ("bowl", "spoon", "mug", "milk", "carton", "cushion")   # hand props
 
 
 def _world_at(o, f):
+    if o.name in MV_XF:                           # (2026-12-04) keyed movers (tiny set): the validator sees them move
+        if o.parent is not None:
+            return _world_at(o.parent, f) @ o.matrix_parent_inverse @ MV_XF[o.name](f)
+        return MV_XF[o.name](f)
     if o.name in globals().get("ZG_OB", {}):
         _pid, _dz = ZG_OB[o.name]
         _c, _q = ZG_OUT[_pid][f]
@@ -1144,6 +1261,15 @@ def _zg_anc(o):
 
 
 _moving |= {o.name for o, _ in _occl if _zg_anc(o)}
+def _mv_anc(o):
+    while o is not None:
+        if o.name in MV_XF:
+            return True
+        o = o.parent
+    return False
+
+
+_moving |= {o.name for o, _ in _occl if _mv_anc(o)}
 
 
 # the cab space of snowplow_detailed (sk/world.py, plow local frame); solid plow parts are ray-tested separately

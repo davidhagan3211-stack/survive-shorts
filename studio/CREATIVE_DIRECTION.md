@@ -27,7 +27,9 @@ unpredictable endings.
   - Model line: "Max had just discovered he could fly. Unfortunately, he hadn't worked out how to land."
 - Never: childish voices, hype, "Did you know", "In this video", generic AI phrasing, introductions.
 - Short sentences. Leave room for silent comic beats; the pictures do the work.
-- Voice: ElevenLabs in GitHub Actions only. **Ask before every new take** (it costs credits). Voice files are never committed.
+- Voice: **the locked channel narrator** (CLAUDE.md "PERMANENT NARRATOR LOCK", user 2026-12-04): same voice, provider,
+  model, settings and mix in every film; only pacing, emphasis and pauses change. Made in GitHub Actions only
+  (`studio-voice.yml`); one take per approved script (credits); voice files are never committed.
 
 ## 4. Structure (a toolkit, not a template)
 HOOK -> DISCOVERY -> OBJECTIVE -> ATTEMPT -> CONSEQUENCE -> ESCALATION -> BREAKTHROUGH -> TWIST -> PAYOFF.

@@ -1,0 +1,2106 @@
+{
+ "name": "tiny_max",
+ "title": "WHAT IF MAX WOKE UP ONE INCH TALL?",
+ "acting": {
+  "wants": "to reach his phone and call for help",
+  "problem": "he is one inch tall: the table is a cliff and the robot vacuum is a lorry",
+  "physical": "sits up, peers down, runs, grabs and lifts a napkin, parachutes, lands, runs, is flipped, rides, pushes, points, leaps, lands, celebrates, walks, leans to the lens",
+  "changes": "the napkin becomes a parachute; the vacuum wakes, hits him, carries him, bumps a chair, returns; the screen wakes then locks",
+  "emotion": "groggy -> shock -> determined -> proud -> alarm -> panic -> dazed -> smug -> frustrated -> hopeful -> triumph -> disbelief -> dread",
+  "surprise": "the phone won't recognise his tiny face",
+  "ending": "the red-eyed vacuum comes back for him"
+ },
+ "sentences_check": 15,
+ "tail": 1.5,
+ "set": "tiny",
+ "storm": 0,
+ "story_standard": true,
+ "cast": {
+  "nina": {
+   "at": [
+    -6.0,
+    -5.2
+   ],
+   "face": -28,
+   "torch": false,
+   "style": "max",
+   "outfit": "max_home"
+  }
+ },
+ "movers": {
+  "vacuum": {
+   "path": [
+    [
+     0.0,
+     -64.0,
+     -14.0,
+     0.0,
+     90.0
+    ],
+    [
+     11.875,
+     -64.0,
+     -14.0,
+     0.0,
+     90.0
+    ],
+    [
+     12.775,
+     -50.0,
+     -17.6,
+     0.0,
+     95.0,
+     "via"
+    ],
+    [
+     16.461,
+     -6.1,
+     -18.0,
+     0.0,
+     90.0,
+     "via"
+    ],
+    [
+     21.397,
+     24.4,
+     -18.0,
+     0.0,
+     90.0
+    ],
+    [
+     21.846999999999998,
+     21.5,
+     -18.0,
+     0.0,
+     90.0
+    ],
+    [
+     22.546999999999997,
+     21.5,
+     -18.0,
+     0.0,
+     21.0
+    ],
+    [
+     26.423,
+     29.5,
+     -40.0,
+     0.0,
+     0.0,
+     "via"
+    ],
+    [
+     28.8,
+     29.5,
+     -60.0,
+     0.0,
+     0.0
+    ],
+    [
+     29.6,
+     29.5,
+     -60.0,
+     0.0,
+     120.0
+    ],
+    [
+     31.036,
+     42.0,
+     -46.0,
+     0.0,
+     170.0,
+     "via"
+    ],
+    [
+     32.036,
+     42.0,
+     -40.0,
+     0.0,
+     -90.0
+    ],
+    [
+     36.189,
+     42.0,
+     -40.0,
+     0.0,
+     -90.0
+    ],
+    [
+     41.4,
+     30.0,
+     -40.0,
+     0.0,
+     -90.0
+    ]
+   ],
+   "anchor_off": [
+    0.0,
+    -11.0,
+    2.6
+   ]
+  },
+  "vac_brush": {
+   "spin": 540
+  },
+  "napkin": {
+   "path": [
+    [
+     0.0,
+     -10.8,
+     -3.3,
+     45.0,
+     0.0
+    ],
+    [
+     11.525,
+     -10.8,
+     -3.3,
+     45.0,
+     0.0
+    ],
+    [
+     11.575,
+     -1.0,
+     -21.0,
+     0.0,
+     30.0
+    ]
+   ],
+   "show": [
+    [
+     0.0,
+     1
+    ],
+    [
+     7.316,
+     0
+    ],
+    [
+     11.575,
+     1
+    ]
+   ]
+  },
+  "canopy": {
+   "follow": {
+    "anchor": "mid:nina.handL:nina.handR",
+    "off": [
+     0.0,
+     0.0,
+     1.9
+    ]
+   },
+   "show": [
+    [
+     0.0,
+     0
+    ],
+    [
+     7.316,
+     1
+    ],
+    [
+     11.575,
+     0
+    ]
+   ]
+  }
+ },
+ "glow": {
+  "vac_eye": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    11.575,
+    0.0
+   ],
+   [
+    11.675,
+    5.0,
+    "#bfe6ff"
+   ],
+   [
+    35.739000000000004,
+    5.0,
+    "#bfe6ff"
+   ],
+   [
+    35.789,
+    9.0,
+    "#ff2a1e"
+   ]
+  ],
+  "vac_led": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    11.625,
+    4.0,
+    "#38ff8c"
+   ],
+   [
+    35.739000000000004,
+    4.0,
+    "#38ff8c"
+   ],
+   [
+    35.789,
+    6.0,
+    "#ff2a1e"
+   ]
+  ]
+ },
+ "screen": [
+  [
+   0.0,
+   "off"
+  ],
+  [
+   27.25,
+   "wake"
+  ],
+  [
+   32.536,
+   "locked"
+  ]
+ ],
+ "beats": [
+  {
+   "t0": 0.0,
+   "role": "hook",
+   "shows": "wide, table level: a tiny Max sits up on a vast table; the cereal box towers like a tower block, the mug like a silo",
+   "reveals": "he is tiny",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -16.0,
+     -24.0,
+     48.6
+    ],
+    "look": "nina.head",
+    "subject": "nina.head",
+    "lens": 26,
+    "move": "push",
+    "amount": 0.06,
+    "fstop": 4.0
+   },
+   "do": [
+    [
+     "nina",
+     "sit",
+     0.0,
+     2.08,
+     {
+      "instant": true
+     }
+    ],
+    [
+     "nina",
+     "push_up",
+     1.58,
+     2.18,
+     {
+      "blend": 14
+     }
+    ],
+    [
+     "nina",
+     "rise",
+     2.08,
+     2.845,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     0.0,
+     null,
+     {
+      "face": "exhausted"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     1.23,
+     null,
+     {
+      "at": [
+       8.0,
+       3.0,
+       58.0
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Max woke up one inch tall.",
+    "visible": "Max sits up and stands beside a cereal box 18 m tall; a spoon like a bridge girder",
+    "motivation": "waking up",
+    "action": "sits up, stands, looks up",
+    "object": "the giant breakfast things",
+    "environment": "a kitchen table the size of a car park, morning sun",
+    "emotion": "groggy",
+    "camera": "wide from table level, slow push",
+    "sound": "a tiny yawn, a huge fridge hum",
+    "continuity": "Max in his hoodie on the table"
+   }
+  },
+  {
+   "t0": 1.83,
+   "role": "discovery",
+   "shows": "close: his face as he looks up and up at the cereal box; his jaw drops",
+   "reveals": "the scale hits him",
+   "shot": {
+    "type": "close",
+    "az": -30,
+    "height": 1.35,
+    "dist": 1.1,
+    "lens": 35,
+    "move": "push",
+    "amount": 0.08
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     1.93,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     2.03,
+     2.43,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "(beat)",
+    "visible": "his eyes go wide at the size of everything",
+    "motivation": "disbelief",
+    "action": "a jolt",
+    "object": "-",
+    "environment": "the cereal box fills the sky behind him",
+    "emotion": "shock",
+    "camera": "close, low",
+    "sound": "a single sting",
+    "continuity": "standing at (-4, -5.5)"
+   }
+  },
+  {
+   "t0": 1.995,
+   "role": "setup",
+   "shows": "over his shoulder at the table edge: far below, his phone on the floorboards",
+   "reveals": "the goal, and the drop",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -4.6,
+     -6.4,
+     47.5
+    ],
+    "look": [
+     12.0,
+     -40.0,
+     0.5
+    ],
+    "subject": [
+     14.0,
+     -40.0,
+     0.5
+    ],
+    "lens": 24,
+    "fstop": 8.0
+   },
+   "do": [
+    [
+     "nina",
+     "walk",
+     2.895,
+     3.845,
+     {
+      "to": [
+       -6.0,
+       -7.3
+      ]
+     }
+    ],
+    [
+     "nina",
+     "crouch",
+     3.845,
+     5.266,
+     {
+      "depth": 0.3
+     }
+    ],
+    [
+     "nina",
+     "look",
+     2.395,
+     null,
+     {
+      "at": [
+       14.0,
+       -40.0,
+       0.5
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     2.495,
+     null,
+     {
+      "face": "concentrating"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "His phone was on the floor,",
+    "visible": "Max walks to the table edge and crouches; the phone lies 45 m below",
+    "motivation": "get help",
+    "action": "walks, crouches, peers down",
+    "object": "-",
+    "environment": "the drop to the floorboards",
+    "emotion": "worry",
+    "camera": "high over his shoulder",
+    "sound": "wind at the edge",
+    "continuity": "phone on the floor at (14, -40)"
+   }
+  },
+  {
+   "t0": 3.945,
+   "role": "problem",
+   "shows": "from the floor, looking straight up the table leg: Max is a speck at the top edge",
+   "reveals": "a very long way down",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     6.0,
+     -36.0,
+     0.6
+    ],
+    "look": [
+     -6.0,
+     -7.6,
+     45.6
+    ],
+    "subject": "nina.head",
+    "lens": 30,
+    "fstop": 5.6,
+    "move": "zoom",
+    "amount": 0.35
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     3.995,
+     null,
+     {
+      "at": [
+       14.0,
+       -40.0,
+       0.5
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "a very long way down.",
+    "visible": "low on the floor beside the phone, the table edge 45 m up, Max tiny at the top",
+    "motivation": "-",
+    "action": "he peers over",
+    "object": "-",
+    "environment": "the cliff of the table",
+    "emotion": "dread",
+    "camera": "floor-level, zooming up",
+    "sound": "a distant creak",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 5.566,
+   "role": "help",
+   "shows": "full on the table: he gets up, turns to the folded paper napkin beside him and grabs its corner",
+   "reveals": "his plan",
+   "shot": {
+    "type": "full",
+    "az": 60,
+    "height": 1.2,
+    "dist": 4.5,
+    "rel": true,
+    "lens": 28
+   },
+   "do": [
+    [
+     "nina",
+     "rise",
+     5.266,
+     5.866,
+     {}
+    ],
+    [
+     "nina",
+     "turn",
+     5.866,
+     6.466,
+     {
+      "toward": [
+       -8.0,
+       -7.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "reach",
+     6.466,
+     7.366,
+     {
+      "hand": "R",
+      "at": [
+       -6.27,
+       -7.45,
+       45.85
+      ],
+      "arrive": 0.8,
+      "event": "grab",
+      "blend": 10
+     }
+    ],
+    [
+     "nina",
+     "face",
+     5.916,
+     null,
+     {
+      "face": "determined"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     5.916,
+     null,
+     {
+      "at": [
+       -12.0,
+       -4.0,
+       45.0
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "So he made a parachute",
+    "visible": "Max runs to the napkin and seizes its corner",
+    "motivation": "a way down",
+    "action": "runs, grabs",
+    "object": "the napkin corner lifts",
+    "environment": "table top",
+    "emotion": "determined",
+    "camera": "full, side-on",
+    "sound": "paper rustle",
+    "continuity": "napkin at (-12, -4)"
+   }
+  },
+  {
+   "t0": 7.316,
+   "role": "help",
+   "shows": "low: he heaves the napkin up over his head like a sail and turns to face the drop",
+   "reveals": "the parachute",
+   "shot": {
+    "type": "low",
+    "az": -40,
+    "height": 0.6,
+    "dist": 5.0,
+    "rel": true,
+    "lens": 24,
+    "aim_dz": 1.4
+   },
+   "do": [
+    [
+     "nina",
+     "hold_up",
+     7.366,
+     11.875,
+     {}
+    ],
+    [
+     "nina",
+     "turn",
+     7.516,
+     8.807,
+     {
+      "toward": [
+       -6.0,
+       -14.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     7.416,
+     null,
+     {
+      "face": "joy"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     7.616,
+     null,
+     {
+      "at": [
+       -7.0,
+       -30.0,
+       30.0
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "out of a napkin.",
+    "visible": "the napkin opens into a dome over him as he lifts it; he strides to the edge",
+    "motivation": "proud of the plan",
+    "action": "arms up holding the canopy",
+    "object": "the napkin billows",
+    "environment": "the table edge, the drop beyond",
+    "emotion": "pride",
+    "camera": "low angle",
+    "sound": "a whump of paper",
+    "continuity": "canopy over him from here"
+   }
+  },
+  {
+   "t0": 8.807,
+   "role": "problem",
+   "shows": "wide, mid-air: he steps off the edge; the napkin canopy catches the air and he drifts down past the table leg",
+   "reveals": "it works",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     24.0,
+     -40.0,
+     26.0
+    ],
+    "look": "nina.chest",
+    "subject": "nina.head",
+    "lens": 30,
+    "fstop": 5.6
+   },
+   "do": [
+    [
+     "nina",
+     "float",
+     8.907,
+     11.575,
+     {
+      "path": [
+       [
+        "S3+0.5",
+        -6.0,
+        -9.8,
+        45.6
+       ],
+       [
+        "S3+1.6",
+        -5.5,
+        -13.5,
+        32.0
+       ],
+       [
+        "S4-0.2",
+        -4.5,
+        -16.5,
+        12.0
+       ],
+       [
+        "S4+0.6",
+        -4.0,
+        -18.0,
+        2.0
+       ]
+      ],
+      "spin": [
+       [
+        "S3+1.0",
+        0.05,
+        0.08,
+        0.2
+       ],
+       [
+        "S4+0.6",
+        0.0,
+        -0.05,
+        0.0
+       ]
+      ],
+      "kick": 0.25,
+      "tuck": 0.1
+     }
+    ],
+    [
+     "nina",
+     "face",
+     9.507,
+     null,
+     {
+      "face": "joy"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "It worked beautifully.",
+    "visible": "Max floats down under the napkin canopy, legs kicking happily",
+    "motivation": "get to the floor",
+    "action": "steps off, glides",
+    "object": "the canopy holds",
+    "environment": "the table leg like a tower beside him",
+    "emotion": "joy",
+    "camera": "wide, a long way off",
+    "sound": "soft wind, flapping paper",
+    "continuity": "descending at (-5, -14)"
+   }
+  },
+  {
+   "t0": 10.507,
+   "role": "problem",
+   "shows": "low on the floor: he drifts down into frame and lands gently on his backside; the napkin settles beside him",
+   "reveals": "a perfect landing",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     6.0,
+     -27.0,
+     1.2
+    ],
+    "look": "nina.chest",
+    "subject": "nina.head",
+    "lens": 26,
+    "fstop": 4.0
+   },
+   "do": [
+    [
+     "nina",
+     "land",
+     11.575,
+     12.475,
+     {
+      "at": [
+       -4.0,
+       -18.0
+      ],
+      "seat": 0.26
+     }
+    ],
+    [
+     "nina",
+     "face",
+     11.675,
+     null,
+     {
+      "face": "relief"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "(landing)",
+    "visible": "Max touches down softly; the canopy collapses into the folded napkin on the floor",
+    "motivation": "-",
+    "action": "lands, sits",
+    "object": "the napkin flops down",
+    "environment": "floorboards like a road",
+    "emotion": "relief",
+    "camera": "low, floor level",
+    "sound": "a soft pat",
+    "continuity": "Max on the floor at (-4, -18)"
+   }
+  },
+  {
+   "t0": 11.575,
+   "role": "suspense",
+   "shows": "low and wide at the dock: a robot vacuum the size of a lorry; its eye lights up and it rolls off the dock",
+   "reveals": "a new danger",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -44.0,
+     -34.0,
+     1.5
+    ],
+    "look": "mv:vacuum",
+    "aim_dz": 3.0,
+    "subject": "mv:vacuum",
+    "lens": 26,
+    "fstop": 5.6
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     11.675,
+     null,
+     {
+      "face": "relief"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Then the robot vacuum started",
+    "visible": "the vacuum's white eye switches on, its brush spins, it drives off the dock",
+    "motivation": "(the machine)",
+    "action": "-",
+    "object": "the vacuum wakes and moves",
+    "environment": "the dock against the cabinets",
+    "emotion": "menace",
+    "camera": "low, ground level",
+    "sound": "a beep, a rising whirr",
+    "continuity": "vacuum leaves the dock at (-64, -14)"
+   }
+  },
+  {
+   "t0": 13.275,
+   "role": "suspense",
+   "shows": "close: Max, still sitting, turns at the sound; his face falls",
+   "reveals": "he sees it",
+   "shot": {
+    "type": "close",
+    "az": 30,
+    "height": 1.0,
+    "dist": 1.35,
+    "rel": true,
+    "lens": 35
+   },
+   "do": [
+    [
+     "nina",
+     "rise",
+     12.575,
+     13.425,
+     {}
+    ],
+    [
+     "nina",
+     "look",
+     13.275,
+     null,
+     {
+      "at": [
+       -40.0,
+       -16.0,
+       3.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     13.375,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     13.475,
+     13.875,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "its morning shift.",
+    "visible": "Max scrambles up, staring at the approaching machine",
+    "motivation": "danger",
+    "action": "stands, jolts",
+    "object": "-",
+    "environment": "the vacuum's whirr growing",
+    "emotion": "alarm",
+    "camera": "close",
+    "sound": "the whirr gets louder",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 14.205,
+   "role": "suspense",
+   "shows": "tracking: he sprints along the floorboards; the vacuum fills the background, gaining",
+   "reveals": "the chase",
+   "shot": {
+    "type": "track",
+    "az": 75,
+    "height": 1.0,
+    "dist": 6.0,
+    "lens": 24,
+    "fstop": 4.0
+   },
+   "do": [
+    [
+     "nina",
+     "turn",
+     13.475,
+     13.555,
+     {
+      "toward": [
+       20.0,
+       -18.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "run",
+     13.605,
+     16.261,
+     {
+      "to": [
+       4.5,
+       -18.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     14.405,
+     15.555,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     14.305,
+     null,
+     {
+      "face": "panic"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     14.855,
+     null,
+     {
+      "at": [
+       -40.0,
+       -17.0,
+       3.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "look",
+     15.555,
+     null,
+     {
+      "at": [
+       30.0,
+       -18.0,
+       1.5
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Max could not outrun it.",
+    "visible": "Max runs flat out; the huge disc closes in behind him",
+    "motivation": "escape",
+    "action": "sprints, glances back",
+    "object": "the vacuum eats the gap",
+    "environment": "the floor, chair legs ahead",
+    "emotion": "panic",
+    "camera": "tracking side-on",
+    "sound": "pounding feet, roaring whirr",
+    "continuity": "Max running east along y = -18"
+   }
+  },
+  {
+   "t0": 16.111,
+   "role": "problem",
+   "shows": "low side-on: the bumper hits him and flips him up into the air",
+   "reveals": "it ran him over",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     18.0,
+     -30.0,
+     17.0
+    ],
+    "look": [
+     2.0,
+     -18.0,
+     5.0
+    ],
+    "subject": "nina.head",
+    "lens": 24,
+    "fstop": 5.6
+   },
+   "do": [
+    [
+     "nina",
+     "float",
+     16.461,
+     17.410999999999998,
+     {
+      "path": [
+       [
+        16.610999999999997,
+        5.891701535712311,
+        -18.0,
+        3.2
+       ],
+       [
+        16.761,
+        2.928900550579523,
+        -18.0,
+        8.600000000000001
+       ],
+       [
+        16.910999999999998,
+        -1.8396438059154354,
+        -18.0,
+        9.9
+       ],
+       [
+        17.410999999999998,
+        3.802980955109451,
+        -18.0,
+        5.6000000000000005
+       ]
+      ],
+      "spin": [
+       [
+        16.910999999999998,
+        -2.6,
+        0.2,
+        0.0
+       ],
+       [
+        17.410999999999998,
+        0.0,
+        0.0,
+        0.0
+       ]
+      ],
+      "kick": 0.3,
+      "tuck": 0.5
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     16.461,
+     17.410999999999998,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     16.461,
+     null,
+     {
+      "face": "panic"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "It ran him over.",
+    "visible": "the bumper scoops him; he somersaults over the lid",
+    "motivation": "-",
+    "action": "flung up, tumbling",
+    "object": "the vacuum doesn't slow",
+    "environment": "-",
+    "emotion": "terror",
+    "camera": "low, side-on",
+    "sound": "a thunk, a yelp",
+    "continuity": "Max airborne over the vacuum"
+   }
+  },
+  {
+   "t0": 17.360999999999997,
+   "role": "turn",
+   "shows": "high: he lands on the moving lid, sits up dazed as the floor slides past below",
+   "reveals": "he's riding it",
+   "shot": {
+    "type": "high",
+    "az": 150,
+    "height": 6.0,
+    "dist": 7.5,
+    "rel": true,
+    "lens": 26,
+    "follow": 1.0,
+    "fstop": 4.0
+   },
+   "do": [
+    [
+     "nina",
+     "ride",
+     17.410999999999998,
+     26.173,
+     {
+      "path": [
+       [
+        0.0,
+        -64.0,
+        -14.0,
+        0.0,
+        90.0
+       ],
+       [
+        11.875,
+        -64.0,
+        -14.0,
+        0.0,
+        90.0
+       ],
+       [
+        12.775,
+        -50.0,
+        -17.6,
+        0.0,
+        95.0,
+        "via"
+       ],
+       [
+        16.461,
+        -6.1,
+        -18.0,
+        0.0,
+        90.0,
+        "via"
+       ],
+       [
+        21.397,
+        24.4,
+        -18.0,
+        0.0,
+        90.0
+       ],
+       [
+        21.846999999999998,
+        21.5,
+        -18.0,
+        0.0,
+        90.0
+       ],
+       [
+        22.546999999999997,
+        21.5,
+        -18.0,
+        0.0,
+        21.0
+       ],
+       [
+        26.423,
+        29.5,
+        -40.0,
+        0.0,
+        0.0,
+        "via"
+       ],
+       [
+        28.8,
+        29.5,
+        -60.0,
+        0.0,
+        0.0
+       ],
+       [
+        29.6,
+        29.5,
+        -60.0,
+        0.0,
+        120.0
+       ],
+       [
+        31.036,
+        42.0,
+        -46.0,
+        0.0,
+        170.0,
+        "via"
+       ],
+       [
+        32.036,
+        42.0,
+        -40.0,
+        0.0,
+        -90.0
+       ],
+       [
+        36.189,
+        42.0,
+        -40.0,
+        0.0,
+        -90.0
+       ],
+       [
+        41.4,
+        30.0,
+        -40.0,
+        0.0,
+        -90.0
+       ]
+      ],
+      "top": 5.4,
+      "face": 0
+     }
+    ],
+    [
+     "nina",
+     "dazed",
+     17.511,
+     19.723,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     17.511,
+     null,
+     {
+      "face": "dazed"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Luckily, he ended up on top.",
+    "visible": "Max sits on the lid, head wobbling, as the vacuum drives on",
+    "motivation": "-",
+    "action": "sits up, wobbles",
+    "object": "the vacuum carries him",
+    "environment": "floorboards rushing by 5 m below",
+    "emotion": "dazed",
+    "camera": "high, travelling with him",
+    "sound": "the hum under him",
+    "continuity": "Max riding from here"
+   }
+  },
+  {
+   "t0": 19.623,
+   "role": "turn",
+   "shows": "medium, riding: the daze clears; he grins and points the way ahead like a captain",
+   "reveals": "smug",
+   "shot": {
+    "type": "medium",
+    "az": -35,
+    "height": 1.0,
+    "dist": 3.2,
+    "rel": true,
+    "lens": 30,
+    "follow": 1.0
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     19.723,
+     null,
+     {
+      "face": "smug"
+     }
+    ],
+    [
+     "nina",
+     "point",
+     19.823,
+     21.097,
+     {
+      "at": [
+       40.0,
+       -18.0,
+       3.0
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "(beat)",
+    "visible": "Max grins, points forward as if he is driving",
+    "motivation": "he's in charge now",
+    "action": "points ahead",
+    "object": "-",
+    "environment": "the chair legs ahead",
+    "emotion": "smug",
+    "camera": "medium, travelling",
+    "sound": "a cheerful beep",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 20.447,
+   "role": "problem",
+   "shows": "wide: he leans and pushes on the lid, but the vacuum bonks straight into a chair leg, backs off and turns on its own",
+   "reveals": "no steering",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     8.0,
+     -44.0,
+     7.0
+    ],
+    "look": "mv:vacuum",
+    "aim_dz": 4.0,
+    "subject": "nina.head",
+    "lens": 24,
+    "fstop": 5.6
+   },
+   "do": [
+    [
+     "nina",
+     "brace",
+     20.597,
+     21.397,
+     {
+      "blend": 8
+     }
+    ],
+    [
+     "nina",
+     "face",
+     20.647,
+     null,
+     {
+      "face": "annoyed"
+     }
+    ],
+    [
+     "nina",
+     "recoil",
+     21.397,
+     21.997,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     21.447,
+     null,
+     {
+      "face": "wince"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Steering, it turned out,",
+    "visible": "he shoves and leans; the vacuum bumps the chair leg, stops, backs up, swivels",
+    "motivation": "steer to the phone",
+    "action": "pushes on the lid, jolts at the bump",
+    "object": "bump, reverse, rotate",
+    "environment": "the chair leg like a pillar",
+    "emotion": "frustration",
+    "camera": "wide, side-on",
+    "sound": "a plastic bonk, beeps",
+    "continuity": "vacuum turning at (21.5, -18)"
+   }
+  },
+  {
+   "t0": 21.947,
+   "role": "problem",
+   "shows": "close from behind his shoulder: the vacuum swivels and sets off the wrong way; he shrugs",
+   "reveals": "not an option",
+   "shot": {
+    "type": "close",
+    "az": 140,
+    "height": 1.2,
+    "dist": 1.6,
+    "rel": true,
+    "lens": 30,
+    "follow": 1.0
+   },
+   "do": [
+    [
+     "nina",
+     "shrug",
+     22.246999999999996,
+     23.046999999999997,
+     {
+      "blend": 12
+     }
+    ],
+    [
+     "nina",
+     "face",
+     22.147,
+     null,
+     {
+      "face": "sarcastic"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "was not an option.",
+    "visible": "the view over his shoulder swings as the machine turns",
+    "motivation": "-",
+    "action": "shrugs",
+    "object": "the vacuum turns itself",
+    "environment": "the floor ahead",
+    "emotion": "resigned",
+    "camera": "OTS",
+    "sound": "motor whine",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 23.915,
+   "role": "turn",
+   "shows": "riding OTS: the phone comes into view ahead, right beside their path; he leans forward and points",
+   "reveals": "luck",
+   "shot": {
+    "type": "high",
+    "az": 160,
+    "height": 4.0,
+    "dist": 6.0,
+    "rel": true,
+    "lens": 26,
+    "follow": 1.0
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     23.965,
+     null,
+     {
+      "face": "surprised"
+     }
+    ],
+    [
+     "nina",
+     "point",
+     24.265,
+     25.973,
+     {
+      "at": [
+       14.0,
+       -40.0,
+       0.5
+      ]
+     }
+    ],
+    [
+     "nina",
+     "look",
+     24.065,
+     null,
+     {
+      "at": [
+       14.0,
+       -40.0,
+       0.5
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "But it drove right past the phone.",
+    "visible": "the phone slides into view beside the vacuum's path",
+    "motivation": "his chance",
+    "action": "points, leans",
+    "object": "-",
+    "environment": "the phone on the floorboards",
+    "emotion": "hope",
+    "camera": "over his shoulder",
+    "sound": "a rising note",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 26.072999999999997,
+   "role": "turn",
+   "shows": "wide low: he springs off the lid and arcs through the air towards the phone",
+   "reveals": "he jumped",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     14.0,
+     -62.0,
+     9.0
+    ],
+    "look": "nina.chest",
+    "subject": "nina.head",
+    "lens": 24,
+    "fstop": 5.6
+   },
+   "do": [
+    [
+     "nina",
+     "float",
+     26.173,
+     27.122999999999998,
+     {
+      "path": [
+       [
+        26.622999999999998,
+        21.5,
+        -40.2,
+        11.0
+       ],
+       [
+        27.122999999999998,
+        13.6,
+        -40.0,
+        2.5
+       ]
+      ],
+      "spin": [
+       [
+        26.673,
+        -0.4,
+        0.0,
+        0.0
+       ],
+       [
+        27.122999999999998,
+        -0.1,
+        0.0,
+        0.0
+       ]
+      ],
+      "kick": 0.5,
+      "tuck": 0.3
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     26.273,
+     27.173,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     26.173,
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "He jumped.",
+    "visible": "Max launches off the moving vacuum into the air",
+    "motivation": "seize the chance",
+    "action": "leaps",
+    "object": "the vacuum drives on without him",
+    "environment": "the phone below",
+    "emotion": "daring",
+    "camera": "wide, low",
+    "sound": "a whoosh",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 27.023,
+   "role": "turn",
+   "shows": "low on the phone: he slams onto the glass; the screen wakes up in a glow of colour under him",
+   "reveals": "he made it",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     9.0,
+     -50.0,
+     2.2
+    ],
+    "look": "nina.chest",
+    "subject": "nina.head",
+    "lens": 30,
+    "fstop": 4.0
+   },
+   "do": [
+    [
+     "nina",
+     "land",
+     27.122999999999998,
+     28.8,
+     {
+      "at": [
+       13.6,
+       -40.0
+      ],
+      "seat": 0.26
+     }
+    ],
+    [
+     "nina",
+     "face",
+     27.173,
+     null,
+     {
+      "face": "wince"
+     }
+    ],
+    [
+     "nina",
+     "rise",
+     28.7,
+     29.306,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "He landed on the screen.",
+    "visible": "he lands on the phone; the screen lights up",
+    "motivation": "-",
+    "action": "lands, sits, gets up",
+    "object": "the screen wakes (wallpaper glow)",
+    "environment": "the phone like a glowing stage",
+    "emotion": "relief",
+    "camera": "low",
+    "sound": "a thud, a wake-up chime",
+    "continuity": "screen on from here"
+   }
+  },
+  {
+   "t0": 29.006,
+   "role": "payoff",
+   "shows": "medium: on the glowing screen he throws both fists up in triumph",
+   "reveals": "victory",
+   "shot": {
+    "type": "medium",
+    "az": 20,
+    "height": 0.9,
+    "dist": 2.6,
+    "rel": true,
+    "lens": 30,
+    "move": "push",
+    "amount": 0.1
+   },
+   "do": [
+    [
+     "nina",
+     "fists_up",
+     29.206,
+     30.156,
+     {
+      "blend": 12
+     }
+    ],
+    [
+     "nina",
+     "face",
+     29.256,
+     null,
+     {
+      "face": "joy"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "He had done it.",
+    "visible": "fists up, beaming, the screen glowing under his feet",
+    "motivation": "-",
+    "action": "fists up",
+    "object": "-",
+    "environment": "-",
+    "emotion": "triumph",
+    "camera": "medium, push in",
+    "sound": "a tiny victory cheer",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 30.156,
+   "role": "twist",
+   "shows": "full: he marches along the screen to the camera lens at the top and leans over it, face to the lens",
+   "reveals": "unlocking",
+   "shot": {
+    "type": "full",
+    "az": -60,
+    "height": 1.0,
+    "dist": 4.5,
+    "rel": true,
+    "lens": 28,
+    "follow": 1.0
+   },
+   "do": [
+    [
+     "nina",
+     "turn",
+     29.956,
+     30.656,
+     {
+      "toward": [
+       0.0,
+       -40.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "walk",
+     30.656,
+     32.136,
+     {
+      "to": [
+       10.98,
+       -40.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "look",
+     31.936,
+     null,
+     {
+      "at": [
+       9.68,
+       -40.0,
+       0.49
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     31.986,
+     null,
+     {
+      "face": "concentrating"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Unfortunately,",
+    "visible": "he walks the length of the phone and bends to the camera dot",
+    "motivation": "unlock it",
+    "action": "walks, leans in",
+    "object": "-",
+    "environment": "the screen's glow",
+    "emotion": "focused",
+    "camera": "full, side-on",
+    "sound": "steps on glass",
+    "continuity": "Max at the camera end"
+   }
+  },
+  {
+   "t0": 32.136,
+   "role": "twist",
+   "shows": "insert, looking down at the screen: a red padlock shakes no; his huge tiny face hangs over the lens",
+   "reveals": "it doesn't know him",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     13.2,
+     -40.6,
+     3.4
+    ],
+    "look": [
+     11.0,
+     -40.0,
+     0.5
+    ],
+    "subject": [
+     12.6,
+     -40.0,
+     0.5
+    ],
+    "lens": 28,
+    "fstop": 4.0
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     32.586,
+     null,
+     {
+      "face": "disbelief"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     32.586,
+     32.986,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "his phone no longer recognised his face.",
+    "visible": "the red padlock appears on the screen and shakes",
+    "motivation": "-",
+    "action": "a flinch",
+    "object": "lock icon shakes",
+    "environment": "-",
+    "emotion": "disbelief",
+    "camera": "insert from above",
+    "sound": "an error buzz",
+    "continuity": "screen locked from here"
+   }
+  },
+  {
+   "t0": 33.936,
+   "role": "twist",
+   "shows": "close: Max stares down at the lock, utterly unimpressed",
+   "reveals": "(comic pause)",
+   "shot": {
+    "type": "close",
+    "az": 0,
+    "height": 1.1,
+    "dist": 1.1,
+    "rel": true,
+    "lens": 38
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     33.986,
+     null,
+     {
+      "face": "unimpressed"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     34.036,
+     null,
+     {
+      "at": [
+       -20.0,
+       -40.0,
+       2.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "scratch_head",
+     33.136,
+     34.636,
+     {
+      "blend": 10
+     }
+    ],
+    [
+     "nina",
+     "shrug",
+     34.736,
+     35.436,
+     {
+      "blend": 10
+     }
+    ]
+   ],
+   "story": {
+    "narration": "(pause)",
+    "visible": "Max's flat stare",
+    "motivation": "-",
+    "action": "a slow look up",
+    "object": "-",
+    "environment": "-",
+    "emotion": "deadpan",
+    "camera": "close",
+    "sound": "silence",
+    "continuity": "-"
+   }
+  },
+  {
+   "t0": 35.589,
+   "role": "suspense",
+   "shows": "low wide: across the floor the vacuum turns towards him; its eye flicks from white to red; it comes",
+   "reveals": "it's back",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     4.0,
+     -49.0,
+     1.8
+    ],
+    "look": [
+     24.0,
+     -40.0,
+     2.6
+    ],
+    "subject": "mv:vacuum",
+    "lens": 26,
+    "fstop": 5.6
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     35.689,
+     null,
+     {
+      "face": "unimpressed"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     36.089,
+     36.489,
+     {}
+    ],
+    [
+     "nina",
+     "turn",
+     36.239,
+     37.489,
+     {
+      "toward": [
+       30.0,
+       -40.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "look",
+     36.589,
+     null,
+     {
+      "at": [
+       30.0,
+       -40.0,
+       3.0
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "The vacuum, however,",
+    "visible": "the vacuum's eye turns red; it rolls towards the phone",
+    "motivation": "(the machine)",
+    "action": "-",
+    "object": "it turns and advances",
+    "environment": "the floor between them",
+    "emotion": "menace",
+    "camera": "low wide",
+    "sound": "a low beep, the whirr returns",
+    "continuity": "vacuum approaching from the east"
+   }
+  },
+  {
+   "t0": 37.389,
+   "role": "twist",
+   "shows": "over his shoulder: the red-eyed vacuum swings round and bears down on the phone, filling the frame",
+   "reveals": "it knows him",
+   "shot": {
+    "type": "ots",
+    "dist": 1.7,
+    "height": 0.3,
+    "lens": 30,
+    "side": -1
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     37.589,
+     null,
+     {
+      "face": "scared"
+     }
+    ],
+    [
+     "nina",
+     "recoil",
+     37.789,
+     38.489,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "recognised him",
+    "visible": "Max turns to face the vacuum; it advances, red eye blazing",
+    "motivation": "-",
+    "action": "turns, recoils",
+    "object": "the vacuum comes on",
+    "environment": "-",
+    "emotion": "dread",
+    "camera": "over his shoulder",
+    "sound": "the whirr, louder",
+    "continuity": "Max facing east"
+   }
+  },
+  {
+   "t0": 38.789,
+   "role": "twist",
+   "shows": "close: Max turns back to us, the red glow on his face, and cowers as the machine's shadow falls over him",
+   "reveals": "immediately",
+   "shot": {
+    "type": "close",
+    "az": 180,
+    "height": 1.15,
+    "dist": 1.3,
+    "rel": true,
+    "lens": 40,
+    "move": "push",
+    "amount": 0.15,
+    "fstop": 2.8
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     38.839,
+     null,
+     {
+      "at": [
+       0.0,
+       -40.0,
+       1.6
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     38.889,
+     null,
+     {
+      "face": "panic"
+     }
+    ],
+    [
+     "nina",
+     "cower",
+     39.089,
+     41.5,
+     {}
+    ],
+    [
+     "nina",
+     "jolt",
+     40.6,
+     41.0,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "immediately.",
+    "visible": "Max's terrified face, the red eye looming behind him; he cowers",
+    "motivation": "-",
+    "action": "cowers, a last flinch",
+    "object": "the vacuum's red eye fills the background",
+    "environment": "-",
+    "emotion": "terror",
+    "camera": "close, push in",
+    "sound": "the whirr peaks, cut",
+    "continuity": "end"
+   }
+  }
+ ]
+}

@@ -67,6 +67,9 @@ class Legs:
         self.N = nframes
         self.frames = {}
         root = Vector((start[0], start[1], 0))
+        _g0 = ground(start[0], start[1])
+        if _g0 > 1.0:              # (2026-12-04) starting on a raised surface (tiny_max: a 45 m table): root on it, not at z 0
+            root.z = _g0           # (snow/kitchen starts are below 1 m: unchanged)
         R = right_of(yaw)
         feet = {"R": root + R * 0.11, "L": root - R * 0.11}
         st = dict(root=root, yaw=yaw, feet=feet, fyaw={"R": yaw - 0.15, "L": yaw + 0.15}, mode="stand",
@@ -674,6 +677,42 @@ class Legs:
             out[f] = s2
         return out
 
+    def _ride(self, st, a):
+        """(2026-12-04, tiny_max) Sitting on a moving platform (the robot vacuum's lid): the seat follows p.path, the
+        SAME [[t, x, y, z, yaw_deg]] keys the renderer drives the prop with (director/movers.py). p.top = platform top
+        above its origin (m), p.at = [x, y] seat point on the platform (local, m), p.face = facing relative to the
+        platform (deg), p.seat = pelvis height above the top. He sways against the turns. Mode 'float' (no ground)."""
+        from director.movers import mover_at, local_to_world
+        p = a["p"]
+        f0, f1 = a["f0"], a["f1"]
+        keys = p["path"]
+        top, at = p.get("top", 0.0), p.get("at", [0.0, 0.0])
+        seat = p.get("seat", 0.2)
+        out = {}
+        prev_yaw = None
+        roll_s = 0.0
+        for f in range(f0, f1 + 1):
+            t = (f - 1) / 30
+            x, y, z = local_to_world(keys, t, (at[0], at[1], top))
+            yaw_m = mover_at(keys, t)[3]
+            th = math.radians(yaw_m + p.get("face", 0.0))
+            yr = 0.0 if prev_yaw is None else (yaw_m - prev_yaw + 180) % 360 - 180
+            prev_yaw = yaw_m
+            roll_s = roll_s * 0.85 + clamp(-yr * 0.25, -0.35, 0.35) * 0.15       # leans against the turn
+            fw, R = fwd_of(th), right_of(th)
+            root = Vector((x, y, z))
+            pel = Vector((0, 0, (z + seat) - (root.z + HIP_Z)))
+            feet = {"R": root + fw * 0.42 + R * 0.17, "L": root + fw * 0.36 - R * 0.15}
+            for k in feet:
+                feet[k].z = z + 0.02
+            s2 = self._pack(st, mode="float", root=root, yaw=th, feet=feet, pel=pel, prot=(-0.08, roll_s, 0.0),
+                            lean=0.1, twist=0.0, swing=0.0, lift={"R": 0.5, "L": 0.5})     # off the floor (on the lid)
+            s2["knee"] = {"R": fw + Vector((0, 0, 0.9)) - R * 0.25, "L": fw + Vector((0, 0, 0.9)) + R * 0.25}
+            s2["fyaw"] = {"R": th - 0.3, "L": th + 0.3}
+            s2["toe_down"] = None
+            out[f] = s2
+        return out
+
     def _stand_still(self, st, a):
         return {f: self._stand(st, f) for f in range(a["f0"], a["f1"] + 1)}
 
@@ -682,7 +721,7 @@ class Legs:
 
 LEG_ACTS = {"walk", "trudge", "run", "sneak", "back", "turn", "crouch", "rise", "fall_back", "sit", "jump",
             "stumble", "fall_forward", "kneel"}
-LEG_ACTS |= {"sit_chair", "float", "land"}           # (2026-12-04)
+LEG_ACTS |= {"sit_chair", "float", "land", "ride"}   # (2026-12-04)
 
 
 # ====================================================================================== body actions
