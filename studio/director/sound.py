@@ -214,6 +214,9 @@ CRASH_KIND = {"car": "metal", "bin1": "plastic", "bin2": "plastic", "bike": "met
 CRASH_KIND.update({"bin3": "plastic", "bike2": "metal_small", "toaster": "metal_small", "kettle": "plastic", "pan": "metal_small",
                    "cone0": "plastic", "cone1": "plastic", "ball": "soft", "dog": "soft", "fridge": "wood",
                    **{f"plate{i}": "ceramic" for i in range(6)}, **{f"cup{i}": "ceramic" for i in range(3)}})   # (2026-12-04) chaos kitchen
+CRASH_KIND.update({**{f"cup{i}": "ceramic" for i in range(3, 7)}, **{f"plate{i}": "ceramic" for i in range(6, 18)},
+                   "apple0": "soft", "apple1": "soft", "apple2": "soft", "orange0": "soft", "orange1": "soft", "lemon0": "soft",
+                   "bottle0": "plastic", "bottle1": "plastic"})   # (2026-12-04, additions) mayhem kitchen props
 crash_flakes = 0
 # ---------------------------------------------------------------- events
 last_torch = None

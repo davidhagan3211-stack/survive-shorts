@@ -89,7 +89,8 @@ elif SET == "tiny":                                    # (2026-12-04) Max one in
     MARKS = {"origin": (0, 0, 0), **{k: tuple(v) for k, v in TS["marks"].items()}}
 else:                                                  # (2026-12-04) kitchen + street (sk/kitchen.py)
     from sk import kitchen as KT
-    KS = KT.build(C_SET, sc, chaos=bool(board.get("kitchen", {}).get("chaos")))
+    KS = KT.build(C_SET, sc, chaos=bool(board.get("kitchen", {}).get("chaos")),
+                  mayhem=bool(board.get("kitchen", {}).get("mayhem")))
     Wd.height = KS["height"]                           # this process only: every ground lookup uses the kitchen floor
     Wd.WIND = Vector((0.0, 0.0, 0.0))                  # indoors: no wind on hair/scarf/puffs
     tent = tentwind = plow = headlights = beacon = lamp_m = beacon_m = plow_fill = drift = drift_off = None
@@ -842,6 +843,66 @@ if _E.get("exposure") and not ANIMATIC:
         sc.view_settings.exposure = ev0 + env_curve(_E["exposure"], (f - 1) / FPS, 0.0)
         sc.view_settings.keyframe_insert("exposure", frame=f)
 
+# ---- (2026-12-04, additions) colour + lighting direction, all opt-in board keys (boards without them are unchanged)
+#   "palette": {material name: "#hex"}         set a material's base colour (stronger prop/set colour separation)
+#   "light_keys": {light object: [[t, energy x, "#hex" optional], ...]}   key an existing light over time
+#   "add_lights": [{"name", "type": POINT|AREA|SPOT, "at": [x,y,z], "aim": [x,y,z], "energy", "color", "size",
+#                   "parent": object name, "keys": [[t, energy x], ...]}]   extra practical / mood lights
+for mn, hx in board.get("palette", {}).items():
+    mt = bpy.data.materials.get(mn)
+    bs = mt and mt.node_tree and mt.node_tree.nodes.get("Principled BSDF")
+    if bs:
+        bs.inputs["Base Color"].default_value = (*hexc(hx), 1.0)
+    else:
+        print(f"WARN palette: no material {mn}")
+
+
+def _lkeys(keys, t):
+    """-> (energy multiplier, colour or None) at time t; keys [[t, mult, "#hex" optional], ...]"""
+    col = lambda k_: hexc(k_[2]) if len(k_) > 2 else None
+    if t <= keys[0][0]:
+        return keys[0][1], col(keys[0])
+    for a_, b_ in zip(keys, keys[1:]):
+        if a_[0] <= t <= b_[0]:
+            k_ = smooth((t - a_[0]) / max(1e-6, b_[0] - a_[0]))
+            ca, cb = col(a_), col(b_)
+            cb = cb or ca
+            c_ = tuple(lerp(x, y, k_) for x, y in zip(ca, cb)) if ca is not None else None
+            return lerp(a_[1], b_[1], k_), c_
+    return keys[-1][1], col(keys[-1])
+
+
+_LK = dict(board.get("light_keys", {}))
+for al in board.get("add_lights", []):
+    ld_ = bpy.data.lights.new(al["name"], al.get("type", "POINT"))
+    ld_.energy = al.get("energy", 50); ld_.color = hexc(al.get("color", "#ffffff"))
+    if hasattr(ld_, "size") and "size" in al:
+        ld_.size = al["size"]
+    if al.get("type") == "SPOT":
+        ld_.spot_size = math.radians(al.get("cone", 50)); ld_.spot_blend = 0.6
+    ob_ = bpy.data.objects.new(al["name"], ld_); C_SET.objects.link(ob_)
+    ob_.location = Vector(al["at"])
+    if al.get("aim"):
+        ob_.rotation_euler = (Vector(al["aim"]) - Vector(al["at"])).to_track_quat("-Z", "Y").to_euler()
+    if al.get("parent") and bpy.data.objects.get(al["parent"]):
+        par = bpy.data.objects[al["parent"]]
+        ob_.parent = par; ob_.matrix_parent_inverse = par.matrix_world.inverted()
+    if al.get("keys"):
+        _LK[al["name"]] = al["keys"]
+if not ANIMATIC:
+    for ln, keys in _LK.items():
+        lo = bpy.data.objects.get(ln)
+        if not lo or lo.type != "LIGHT":
+            print(f"WARN light_keys: no light {ln}"); continue
+        e0 = lo.data.energy
+        for f in range(1, N + 1):
+            em, col = _lkeys(keys, (f - 1) / FPS)
+            lo.data.energy = e0 * em
+            lo.data.keyframe_insert("energy", frame=f)
+            if col is not None:
+                lo.data.color = col
+                lo.data.keyframe_insert("color", frame=f)
+
 
 # ================================================================= (2026-12-04) kitchen systems: clock, zero gravity, floating extras
 #   board "clock": [[t, "08:14:00"], ...]   seven-segment oven clock (frame exact)
@@ -1572,6 +1633,61 @@ co = tree.nodes.new("CompositorNodeComposite")
 tree.links.new(rl.outputs["Image"], gl.inputs["Image"])
 tree.links.new(gl.outputs["Image"], ld.inputs["Image"])
 tree.links.new(ld.outputs["Image"], co.inputs["Image"])
+# (2026-12-04, additions) board "grade": [[t, saturation, contrast, vignette 0..1, "#tint" optional, tint 0..1], ...]
+#   a keyed colour grade after the lens: saturation (1 = as rendered), contrast (0 = as rendered, +10 = punchier),
+#   a soft vignette (danger beats) and an optional colour wash. Boards without "grade" keep the chain above.
+GR = board.get("grade")
+if GR and not ANIMATIC:
+    hs = tree.nodes.new("CompositorNodeHueSat")
+    bc = tree.nodes.new("CompositorNodeBrightContrast")
+    em = tree.nodes.new("CompositorNodeEllipseMask")
+    em.width, em.height = 0.95, 0.82
+    bl = tree.nodes.new("CompositorNodeBlur")
+    try:                                     # Blender <= 4.4: properties; 4.5+: the size is an input socket
+        bl.filter_type = "GAUSS"; bl.use_relative = True; bl.factor_x = bl.factor_y = 30.0
+    except (AttributeError, TypeError):
+        if "Size" in bl.inputs:
+            try:
+                bl.inputs["Size"].default_value = (int(0.3 * r.resolution_x), int(0.3 * r.resolution_x))
+            except TypeError:
+                bl.inputs["Size"].default_value = int(0.3 * r.resolution_x)
+    mr = tree.nodes.new("CompositorNodeMapRange")
+    vg = tree.nodes.new("CompositorNodeMixRGB"); vg.blend_type = "MULTIPLY"
+    tn = tree.nodes.new("CompositorNodeMixRGB"); tn.blend_type = "SOFT_LIGHT"
+    tree.links.remove(ld.outputs["Image"].links[0])
+    tree.links.new(ld.outputs["Image"], hs.inputs["Image"])
+    tree.links.new(hs.outputs["Image"], bc.inputs["Image"])
+    tree.links.new(em.outputs["Mask"], bl.inputs["Image"])
+    tree.links.new(bl.outputs["Image"], mr.inputs["Value"])
+    tree.links.new(bc.outputs["Image"], vg.inputs[1])
+    tree.links.new(mr.outputs["Value"], vg.inputs[2])
+    tree.links.new(vg.outputs["Image"], tn.inputs[1])
+    tree.links.new(tn.outputs["Image"], co.inputs["Image"])
+    vg.inputs[0].default_value = 1.0
+
+    def _g(t):
+        if t <= GR[0][0]:
+            a_ = b_ = GR[0]; k_ = 0.0
+        elif t >= GR[-1][0]:
+            a_ = b_ = GR[-1]; k_ = 0.0
+        else:
+            a_, b_ = next((x, y) for x, y in zip(GR, GR[1:]) if x[0] <= t <= y[0])
+            k_ = smooth((t - a_[0]) / max(1e-6, b_[0] - a_[0]))
+        g = [lerp(a_[i], b_[i], k_) for i in (1, 2, 3)]
+        ta, tb = (a_[4] if len(a_) > 4 else "#808080"), (b_[4] if len(b_) > 4 else (a_[4] if len(a_) > 4 else "#808080"))
+        tc = tuple(lerp(x, y, k_) for x, y in zip(hexc(ta), hexc(tb)))
+        tf = lerp(a_[5] if len(a_) > 5 else 0.0, b_[5] if len(b_) > 5 else 0.0, k_)
+        return g, tc, tf
+    _sat_in = hs.inputs.get("Saturation") or hs.inputs[2]
+    print("grade nodes:", [i_.name for i_ in hs.inputs], [i_.name for i_ in bc.inputs], [i_.name for i_ in bl.inputs])
+    for f in range(1, N + 1):
+        (sat, con, vig), tc, tf = _g((f - 1) / FPS)
+        _sat_in.default_value = sat; _sat_in.keyframe_insert("default_value", frame=f)
+        bc.inputs["Contrast"].default_value = con; bc.inputs["Contrast"].keyframe_insert("default_value", frame=f)
+        mr.inputs["To Min"].default_value = 1.0 - vig; mr.inputs["To Min"].keyframe_insert("default_value", frame=f)
+        tn.inputs[0].default_value = tf; tn.inputs[0].keyframe_insert("default_value", frame=f)
+        tn.inputs[2].default_value = (*tc, 1.0); tn.inputs[2].keyframe_insert("default_value", frame=f)
+    print(f"grade: {len(GR)} keys")
 print(f"SCENE BUILT in {time.time() - T0:.1f}s")
 if "--blend" in A:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "scene.blend"))

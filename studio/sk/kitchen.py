@@ -142,7 +142,7 @@ def bike(coll, name, col):
     return root
 
 
-def build(coll, sc, chaos=False):
+def build(coll, sc, chaos=False, mayhem=False):
     M = {
         "wall": principled("k_wall", hexc("#efe2c9"), 0.85),
         "ceil": principled("k_ceil", hexc("#f6f1e8"), 0.9),
@@ -288,6 +288,8 @@ def build(coll, sc, chaos=False):
     extra = dict(hinges={}, breakable=[], crack=None, dog_legs=[], dz={})
     if chaos:
         extra = _chaos(coll, M, props, sizes, street, X0, Y1)
+        if mayhem:
+            _mayhem(coll, props, sizes, extra, X0)
     # lights: low morning sun through the window, window sky fill, pendant
     sun = bpy.data.lights.new("k_sun", "SUN"); sun.energy = 3.2; sun.color = hexc("#ffd9a8"); sun.angle = math.radians(1.5)
     so = bpy.data.objects.new("k_sun", sun); coll.objects.link(so); so.rotation_euler = (math.radians(62), 0, math.radians(165))
@@ -471,3 +473,40 @@ def _chaos(coll, M, props, sizes, street, X0, Y1):
         props[nm], sizes[nm] = u, (ln + 0.045, max(hw, 0.012), 0.01)
 
     return out
+
+
+# ---------------------------------------------------------------- (2026-12-04, additions) "mayhem" kitchen
+# Opt-in (board "kitchen": {"chaos": true, "mayhem": true}); chaos-only boards are unchanged. More loose, brightly
+# coloured things to float, spin and bounce: fruit on the table, four more cups in the wall cupboards, two sauce
+# bottles on the worktop. Every one is an ordinary prop, so the zero-g simulator makes it a rigid body.
+MAYHEM_FRUIT = (("apple0", "#e8382f", 0.042, (0.12, 0.62)), ("orange0", "#ff8a1f", 0.045, (0.24, 0.66)),
+                ("lemon0", "#ffd726", 0.038, (0.36, 0.62)), ("apple1", "#7ccf3a", 0.042, (0.48, 0.66)),
+                ("orange1", "#ff8a1f", 0.045, (0.58, 0.58)), ("apple2", "#e8382f", 0.042, (0.05, 0.3)))
+MAYHEM_CUPS = (("cup3", "#7b4fd6", -1.45), ("cup4", "#e84a8a", -0.85), ("cup5", "#3fb8e8", 0.45), ("cup6", "#8fd14f", 1.05))
+
+
+def _mayhem(coll, props, sizes, out, X0):
+    for nm, col, r, (x, y) in MAYHEM_FRUIT:
+        v, f = uv_sphere(1, 16, 10, (0, 0, 0), (r, r, r * 0.92))
+        fr_ = mesh_obj(nm, v, f, principled(nm + "_m", hexc(col), 0.35, coat=0.5), coll=coll)
+        add_subsurf(fr_, 1)
+        fr_.location = (x, y, 0.765 + r * 0.92)
+        props[nm], sizes[nm] = fr_, (r, r, r * 0.92)
+    cx, cz = X0 + 0.18, 1.85
+    for nm, col, y in MAYHEM_CUPS:
+        cu = lathe(nm, [(0.0, 0.0), (0.04, 0.0), (0.045, 0.09), (0.04, 0.09), (0.036, 0.008), (0.0, 0.008)],
+                   principled(nm + "_m", hexc(col), 0.3, coat=0.6), coll)
+        v, f, _ = loft([(Vector((0.04, 0, 0.065)), 0.006), (Vector((0.065, 0, 0.05)), 0.006), (Vector((0.043, 0, 0.022)), 0.006)], seg=6)
+        mesh_obj(nm + "_handle", v, f, principled(nm + "_m2", hexc(col), 0.3, coat=0.6), coll=coll).parent = cu
+        cu.location = (cx + 0.02, y, cz + 0.01)
+        props[nm], sizes[nm] = cu, (0.05, 0.05, 0.045)
+        out["dz"][nm] = 0.045
+        out["breakable"].append(nm)
+    for k, (nm, col, cap) in enumerate((("bottle0", "#e5322b", "#f6f1e8"), ("bottle1", "#ffcf1f", "#e5322b"))):
+        bt = lathe(nm, [(0.0, 0.0), (0.035, 0.0), (0.038, 0.12), (0.022, 0.16), (0.012, 0.17), (0.0, 0.17)],
+                   principled(nm + "_m", hexc(col), 0.3, coat=0.6), coll)
+        v, f = uv_sphere(1, 10, 6, (0, 0, 0.18), (0.014, 0.014, 0.014))
+        mesh_obj(nm + "_cap", v, f, principled(nm + "_c", hexc(cap), 0.4), coll=coll).parent = bt
+        bt.location = (X0 + 0.32, 0.85 + 0.12 * k, 0.915)
+        props[nm], sizes[nm] = bt, (0.038, 0.038, 0.09)
+        out["dz"][nm] = 0.09

@@ -32,15 +32,16 @@ WIN_DOG0, WIN_DOG1 = [-2.8, 3.2, 1.72], [2.9, 3.2, 1.8]
 B(0.0, "hook", "medium from his left: Max mid-bite, spoon in his mouth; the cornflakes and milk lift out of the bowl in front of him",
   "gravity is going", {"type": "medium", "az": 62, "height": 1.2, "dist": 1.45, "lens": 32, "move": "push", "amount": 0.12},
   [[M, "sit_chair", 0.0, "S1-0.1", {"seat": 0.47}], [M, "eat", 0.0, "S0+1.4", {"times": 1, "stop": 0.6}],
-   [M, "face", 0.0, None, {"face": "exhausted"}], [M, "look", "S0+0.8", None, {"at": [0.3, -0.1, 1.15]}],
-   [M, "face", "S0+0.9", None, {"face": "confused"}], [M, "look", "S0+1.5", None, {"at": [0.3, -0.15, 1.6]}]],
+   [M, "face", 0.0, None, {"face": "exhausted"}], [M, "jolt", "S0+0.62", "S0+0.98", {}],
+   [M, "face", "S0+0.64", None, {"face": "shock"}], [M, "look", "S0+0.8", None, {"at": [0.3, -0.1, 1.15]}],
+   [M, "look", "S0+1.3", None, {"at": [0.3, -0.15, 1.6]}]],
   st("What happens when gravity switches off mid-bite?", "mid-bite; flakes and milk rise out of the bowl past his nose",
      "breakfast", "chewing, then he freezes and stares", "flakes and milk float up", "morning kitchen",
      "sleepy -> confused", "medium, from his left, push in", "crunch, then a rising shimmer", "bowl on the table"))
 B("S0+1.75", "discovery", "close: milk droplets and cornflakes drift up past his face; confusion turns into a delighted grin",
   "it's real, and it's brilliant", {"type": "close", "az": 10, "height": 1.12, "rel": True, "dist": 1.1, "lens": 35, "aim_dz": 0.04, "move": "push", "amount": 0.1},
   [[M, "look", "S0+1.8", None, {"at": [0.25, -0.2, 1.7]}], [M, "face", "S0+2.0", None, {"face": "wonder"}],
-   [M, "face", "S1-0.2", None, {"face": "joy"}]],
+   [M, "face", "S1-0.45", None, {"face": "joy"}], [M, "fists_up", "S1-0.55", "S1-0.1", {"blend": 6}]],
   st("(gravity off)", "flakes tumble upward past his eyes; a wobbling milk blob", "(the event)",
      "eyes follow the flakes; the grin arrives", "flakes spin, milk wobbles", "the table stirs",
      "confusion -> excitement", "close, slow push", "a soft whoosh, tinkling flakes", "spoon still in hand"))
@@ -83,6 +84,7 @@ B("S4-0.2", "problem", "medium at the counter: Max slams into it; a drawer shoot
 B("S5-0.15", "problem", "over his shoulder: the pan smashes into the wall cupboards with a clang; every door bursts open and plates and cups spin out at him; he dodges a plate and a cup bonks his head",
   "the cupboards", {"type": "fixed", "pos": [-0.35, -2.05, 1.62], "look": [-1.55, -0.75, 1.55], "subject": "nina.head", "lens": 18},
   [[M, "look", "S5+0.1", None, {"at": [-2.2, -1.3, 1.85]}], [M, "face", "S5+0.25", None, {"face": "shock"}],
+   [M, "flail", "S5+0.3", "S5+0.72", {"blend": 6}], [M, "face", "S5+0.5", None, {"face": "panic"}],
    [M, "recoil", "S5+0.75", "S5+1.2", {}], [M, "jolt", "S5+1.45", "S5+1.85", {}], [M, "face", "S5+1.5", None, {"face": "annoyed"}]],
   st("It missed, and burst the cupboards open.", "clang; six doors fly open; plates frisbee out; a cup bounces off his head",
      "survive the china", "a dodge, then a bonk", "plates and cups everywhere", "cupboards hanging open", "shock -> annoyed",
@@ -97,12 +99,13 @@ B("S6-0.15", "discovery", "street, medium tracking pan: a jogger keeps running i
 # ---- S7 "Then he saw the fridge."
 B("S7-0.25", "suspense", "close: his grin dies as he turns; the fridge has left its corner",
   "danger", {"type": "close", "az": -10, "height": 1.12, "rel": True, "dist": 1.1, "lens": 35, "aim_dz": 0.04, "move": "push", "amount": 0.1},
-  [[M, "look", "S7", None, {"at": [-1.2, 1.0, 1.5]}], [M, "face", "S7+0.1", None, {"face": "scared"}]],
+  [[M, "look", "S7", None, {"at": [-1.2, 1.0, 1.5]}], [M, "face", "S7+0.1", None, {"face": "scared"}],
+   [M, "jolt", "S7+0.08", "S7+0.45", {}]],
   st("Then the fridge broke free.", "Max's smile drops, his eyes lock on something big", "fear",
      "head snaps round", "-", "the kitchen", "fear", "close", "a low drone", "fridge free of its corner"))
 B("S7+0.9", "suspense", "low wide: the huge fridge tumbles out of its corner, door swinging open, gliding towards him",
   "the fridge", {"type": "fixed", "pos": [-0.8, -2.2, 0.5], "look": [0.8, 0.2, 1.5], "subject": "nina.head", "lens": 18},
-  [[M, "hold_up", "S7+1.0", "S9+1.4", {}], [M, "face", "S7+1.0", None, {"face": "scared"}]],
+  [[M, "hold_up", "S7+1.0", "S9+1.4", {}], [M, "face", "S7+1.0", None, {"face": "panic"}]],
   st("(the fridge)", "the fridge turns onto its back, door open, light glowing inside, drifting over Max", "get away",
      "hands up", "jars rattle in the door", "kitchen", "dread", "low wide", "a fridge hum, creaking", "fridge over Max"))
 # ---- S8 "Two hundred kilos of fridge... drifting right above him."
@@ -120,7 +123,7 @@ B("S9-0.1", "suspense", "wide: everything begins to drift down: chairs, plates, 
   st("And everything started sinking.", "every object sinks a little; the fridge drops towards his head", "(deadline)",
      "he glances at the floor", "objects sag", "kitchen", "realisation", "wide", "a groan of the house", "fridge sinking"))
 B("S9+1.0", "suspense", "close: he looks up at the fridge, then at us; pure panic",
-  "he has to go", {"type": "close", "az": 15, "height": 1.12, "rel": True, "dist": 1.1, "lens": 35, "aim_dz": 0.04, "move": "push", "amount": 0.08},
+  "he has to go", {"type": "close", "az": 12, "height": 0.95, "rel": True, "dist": 1.0, "lens": 30, "aim_dz": 0.14, "move": "push", "amount": 0.08},
   [[M, "look", "S9+1.0", None, {"at": [1.5, -0.3, 1.9]}], [M, "face", "S9+1.05", None, {"face": "panic"}],
    [M, "look", "S9+1.45", None, {"at": [1.5, -2.3, 1.2]}]],
   st("(panic)", "his eyes flick up to the fridge and back", "survive", "a gulp", "-", "kitchen", "panic",
@@ -128,14 +131,16 @@ B("S9+1.0", "suspense", "close: he looks up at the fridge, then at us; pure pani
 # ---- S10 "Max swam for his life."
 B("S10-0.1", "turn", "tracking: Max swims frantically out from under the sinking fridge, dodging a plate",
   "the escape", {"type": "track", "az": -70, "height": 1.0, "dist": 2.2},
-  [[M, "swim", "S10", "S11-0.1", {"blend": 14}], [M, "face", "S10", None, {"face": "determined"}]],
+  [[M, "swim", "S10", "S11-0.1", {"blend": 14}], [M, "face", "S10", None, {"face": "panic"}],
+   [M, "look", "S10+0.6", None, {"at": [1.5, -0.3, 1.5]}], [M, "look", "S10+1.15", None, {"at": [1.5, -2.3, 1.0]}],
+   [M, "face", "S10+1.2", None, {"face": "determined"}]],
   st("So Max swam for his life.", "he breaststrokes away as the fridge comes down behind him", "get out from under it",
      "frantic swimming strokes", "plates and flakes swirl", "kitchen sinking", "desperation", "tracking side-on",
      "splashy air strokes", "Max clear of the fridge"))
 # ---- S11 "Everything came crashing down."
 B("S11-0.1", "payoff", "wide: gravity slams back: the table, chairs and appliances crash; plates shatter; Max drops onto his backside; the fridge still hangs",
   "the crash", {"type": "fixed", "pos": [-1.6, -2.0, 1.15], "look": [1.0, -0.4, 0.9], "subject": "nina.head", "lens": 18, "shake_on": ["crash", "impact"]},
-  [[M, "face", "S11", None, {"face": "shock"}]],
+  [[M, "face", "S11", None, {"face": "shock"}], [M, "cover_head", "S11+0.05", "S11+0.8", {"blend": 6}]],
   st("Gravity came back all at once.", "everything falls at once; china shatters; Max lands on the floor", "(consequence)",
      "Max thumps down sitting", "plates break, chairs bounce and tip", "wreckage everywhere", "shock",
      "wide, shaking", "a huge crash, shattering china", "shards stay on the floor"))
@@ -150,21 +155,23 @@ B("S12-0.45", "payoff", "ground level: Max sits on the floor; the hanging fridge
   "the near miss", {"type": "fixed", "pos": [-0.4, -2.25, 1.0], "look": [1.4, -0.9, 0.45], "subject": "nina.head", "lens": 22,
                     "shake_on": ["heavy_crash"]},
   [[M, "cower", "S12+0.05", "S12+0.7", {}], [M, "face", "S12+0.05", None, {"face": "shock"}],
-   [M, "look", "S12+0.6", None, {"at": [1.5, -0.5, 0.4]}]],
+   [M, "look", "S12+0.6", None, {"at": [1.5, -0.5, 0.4]}], [M, "face", "S12+1.05", None, {"face": "relief"}]],
   st("The fridge missed by an inch.", "the fridge smashes down right behind his back, the floor cracks", "(fate)",
      "a full-body jolt, then a look back", "floor cracks around the fridge", "the wrecked kitchen", "shock",
      "ground level, fixed", "an enormous boom", "fridge on the floor behind Max, crack stays"))
 # ---- S13 "Not a scratch."
 B("S13-0.2", "payoff", "medium: Max pats himself down, finds no damage, grins and brushes off his shoulder",
-  "he survived", {"type": "medium", "az": 0, "height": 0.62, "dist": 1.0, "lens": 24, "aim_dz": 0.15, "move": "push", "amount": 0.06},
+  "he survived", {"type": "medium", "az": 35, "height": 0.75, "dist": 1.1, "lens": 26, "aim_dz": 0.25, "move": "push", "amount": 0.06},
   [[M, "look_hands", "S13-0.1", "S13+0.7", {"blend": 8}], [M, "face", "S13+0.6", None, {"face": "smug"}],
    [M, "brush_shoulder", "S13+0.6", "S14+0.3", {"times": 2, "blend": 12}]],
   st("Not a scratch.", "he checks his hands and body, then grins and brushes his shoulder", "pride",
      "pats, grin, brush", "-", "wreckage all round", "triumph", "medium, push in", "smug silence", "Max sitting on the floor"))
 # ---- S14 "Then his breakfast came back."
 B("S14-0.3", "twist", "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
-  "the breakfast", {"type": "full", "az": 15, "height": 0.9, "dist": 1.15, "lens": 22, "aim_dz": 0.4, "on": "nina.head"},
-  [[M, "face", "S14+0.5", None, {"face": "wince"}], [M, "face", "S14+0.95", None, {"face": "disbelief"}],
+  "the breakfast", {"type": "full", "az": 0, "height": 1.0, "dist": 1.0, "lens": 24, "aim_dz": 0.3, "on": "nina.head"},
+  [[M, "look", "S14-0.25", None, {"at": CEIL_BOWL}], [M, "face", "S14-0.2", None, {"face": "shock"}],
+   [M, "face", "S14+0.5", None, {"face": "wince"}], [M, "look", "S14+0.6", None, {"at": [1.5, -2.3, 0.85]}],
+   [M, "face", "S14+0.95", None, {"face": "disbelief"}],
    [M, "shrug", "S14+1.1", "S14+1.7", {"blend": 10}]],
   st("Then breakfast came back too.", "the milk, then the bowl, then the flakes land on his head", "(fate)",
      "two flinches", "milk drips, bowl clonks, flakes bounce", "the wrecked kitchen", "disbelief",
@@ -172,7 +179,7 @@ B("S14-0.3", "twist", "close: milk splats onto his head, the bowl lands upside d
 B("S14e+0.35", "twist", "close: he turns slowly to the camera, utterly unimpressed, milk dripping",
   "the end", {"type": "close", "az": 0, "height": 0.85, "dist": 1.0, "aim_dz": 0.15, "lens": 40, "move": "push", "amount": 0.08},
   [[M, "look", "S14e+0.4", None, {"at": [1.5, -2.3, 0.95]}], [M, "face", "S14e+0.45", None, {"face": "unimpressed"}],
-   [M, "shrug", "S14e+1.0", "S14e+1.6", {"blend": 10}]],
+   [M, "blink", "S14e+0.95", "S14e+1.2", {}], [M, "shrug", "S14e+1.5", "S14e+2.1", {"blend": 10}]],
   st("(end)", "Max stares into the lens, bowl on his head", "(punchline)", "a slow head turn, a tiny shrug",
      "a last drip", "-", "unimpressed", "close, slow push", "one drip", "end"))
 
@@ -190,6 +197,34 @@ beats[0]["do"] += [[M, "float", "S1-0.1", "S11-0.1", FLOAT], [M, "land", "S11-0.
 grav_room = [[0, 1.0], ["S0+0.59", 1.0], ["S0+0.6", 0.0], ["S11-0.11", 0.0], ["S11-0.1", 1.0]]
 grav_street = [[0, 1.0], ["S0+0.59", 1.0], ["S0+0.6", 0.0], ["S11+0.89", 0.0], ["S11+0.9", 1.0]]
 flk = [f"flake{i}" for i in range(1, 9)]
+# ---- (mayhem, 2026-12-04) colour + light direction: brighter, more saturated morning; the fridge beats go dark, cool
+# and red-rimmed with a glowing fridge; gravity's return flashes; the payoff and punchline are warm and lit on Max.
+PALETTE = {"k_wall": "#f6dc9c", "k_cab": "#2a6bd6", "k_chair": "#f4512a", "k_tile": "#cdeee6", "k_floor": "#c98550",
+           "cushion_m": "#ea2f6d", "k_china_rim": "#ff6b3d", "bowl_m": "#ff4a28", "cbox_m": "#ffc21f", "milk_b": "#2f7fe6",
+           "mug_m": "#22b8dc", "kettle_m": "#ff3d2e"}
+DANGER0, DANGER1, CRASH = "S7-0.3", "S7+0.35", "S11-0.1"
+EXPOSURE = [[0, -0.3], [DANGER0, -0.3], [DANGER1, -0.62], [CRASH + "", -0.62], [CRASH, -0.62],
+            ["S11-0.08", 0.4], ["S11+0.1", -0.2], ["S12-0.06", -0.25], ["S12+0.02", -0.25], ["S12+0.05", 0.3],
+            ["S12+0.25", -0.25], ["S13-0.3", -0.22]]
+EXPOSURE = [k for i, k in enumerate(EXPOSURE) if i == 0 or k[0] != EXPOSURE[i - 1][0]]
+LIGHT_KEYS = {"k_sun": [[0, 1.15], [DANGER0, 1.15], [DANGER1, 0.4], ["S11-0.12", 0.4], ["S11-0.06", 1.2]],
+              "k_window": [[0, 1.1], [DANGER0, 1.1], [DANGER1, 0.5], ["S11-0.12", 0.5], ["S11-0.06", 1.1]],
+              "k_fill": [[0, 1.1], [DANGER0, 1.1], [DANGER1, 0.6], ["S11-0.12", 0.6], ["S11-0.06", 1.1]],
+              "k_pendant": [[0, 1.3, "#ffcf8a"], [DANGER0, 1.3, "#ffcf8a"], [DANGER1, 1.7, "#ff7a4a"], ["S11-0.12", 1.7, "#ff7a4a"],
+                            ["S11-0.06", 1.3, "#ffcf8a"]]}
+ADD_LIGHTS = [  # the fridge's own light, glowing out of the open door while it hangs over him
+    {"name": "fridge_glow", "type": "POINT", "at": [-1.97, 2.0, 1.2], "energy": 70, "color": "#a8dcff", "parent": "fridge",
+     "keys": [[0, 0], ["S7+0.35", 0], ["S7+0.7", 1], ["S12-0.6", 1], ["S12-0.45", 0]]},
+    # a red danger rim from beyond the fridge onto Max while he's under it
+    {"name": "danger_rim", "type": "AREA", "at": [2.4, 0.9, 2.3], "aim": [1.5, -0.3, 1.2], "energy": 160, "size": 1.2,
+     "color": "#ff4a2a", "keys": [[0, 0], [DANGER0, 0], [DANGER1, 1], ["S11-0.12", 1], ["S11-0.06", 0]]},
+    # the payoff + punchline: a warm key on Max where he lands, so his face pops
+    {"name": "hero_key", "type": "SPOT", "at": [1.5, -2.2, 1.9], "aim": [1.5, -1.2, 0.75], "energy": 140, "cone": 45,
+     "color": "#fff0d8", "keys": [[0, 0], ["S12-0.5", 0], ["S12+0.3", 1]]}]
+#   grade: [t, saturation, contrast, vignette, "#tint", tint amount]
+GRADE = [[0, 1.24, 8, 0.1], [DANGER0, 1.24, 8, 0.1], [DANGER1, 1.06, 15, 0.4, "#3d5fa8", 0.18],
+         ["S11-0.12", 1.04, 16, 0.45, "#3d5fa8", 0.2], ["S11-0.06", 1.32, 14, 0.18], ["S12+0.6", 1.3, 12, 0.16],
+         ["S13-0.3", 1.28, 9, 0.12, "#ffb060", 0.08], ["S14e+0.35", 1.26, 10, 0.16, "#ffb060", 0.06]]
 spec = {
     "name": "gravity_rework", "title": "WHAT IF GRAVITY DISAPPEARED? (Max)",
     "acting": {"wants": "breakfast, then to enjoy it, then to get out from under the fridge",
@@ -199,35 +234,54 @@ spec = {
                "emotion": "sleepy -> wonder -> panic -> joy -> dread -> panic -> desperation -> shock -> smug -> unimpressed",
                "surprise": "the fridge hangs a beat, then misses him by an inch; then his breakfast lands on his head",
                "ending": "bowl on his head, milk dripping, a deadpan look into the lens"},
-    "sentences_check": 15, "tail": 1.6, "set": "kitchen", "kitchen": {"chaos": True}, "storm": 0,
-    "env": {"exposure": [[0, -0.4]]}, "story_standard": True,
+    "sentences_check": 15, "tail": 2.4, "set": "kitchen", "kitchen": {"chaos": True, "mayhem": True}, "storm": 0,
+    "env": {"exposure": EXPOSURE}, "story_standard": True,
+    "palette": PALETTE, "light_keys": LIGHT_KEYS, "add_lights": ADD_LIGHTS, "grade": GRADE,
     "caption_style": "pop",                        # studio/references/STYLE_GUIDE.md: word-by-word captions
-    "music": {"bpm": 118, "cues": [[0.0, "playful"], ["S7-0.25", "tense"], ["S11-0.1", "hit"], ["S13-0.25", "playful"],
-                                   ["S14-0.5", "stop"], ["S14e+0.35", "playful"]]},
+    "music": {"bpm": 128, "cues": [[0.0, "playful"], ["S7-0.25", "tense"], ["S9+1.0", "stop"], ["S10-0.1", "tense"],
+                                   ["S11-0.1", "hit"], ["S13-0.25", "playful"], ["S14-0.5", "stop"], ["S14e+0.9", "playful"]]},
     "cast": {"nina": {"at": [0.3, -0.48], "face": 180, "torch": False, "style": "max", "outfit": "max_home"}},
-    "hinges": {**{f"wcd{i}": [["S5", 0], [f"S5+{0.18 + 0.05 * abs(i - 1):.2f}", 0], [f"S5+{0.38 + 0.05 * abs(i - 1):.2f}", 118]] for i in range(6)},
-               "fridge_door": [["S7+0.4", 0], ["S8+0.2", 100], ["S12-0.8", 100], ["S12-0.5", 0]]},
+    "hinges": {**{f"wcd{i}": [[0, 0], [f"S3+{0.2 + 0.04 * i:.2f}", 0], [f"S3+{0.32 + 0.04 * i:.2f}", 16], [f"S3+{0.46 + 0.04 * i:.2f}", 2],
+                               [f"S3+{0.6 + 0.04 * i:.2f}", 11], [f"S3+{0.76 + 0.04 * i:.2f}", 0],
+                               ["S5", 0], [f"S5+{0.18 + 0.05 * abs(i - 1):.2f}", 0], [f"S5+{0.38 + 0.05 * abs(i - 1):.2f}", 118]] for i in range(6)},
+               # the fridge door twitches twice before it breaks free (foreshadowing), then swings open
+               "fridge_door": [[0, 0], ["S4+0.45", 0], ["S4+0.6", 20], ["S4+0.8", 0], ["S5+1.6", 0], ["S5+1.75", 14], ["S5+1.95", 0],
+                               ["S7+0.4", 0], ["S8+0.2", 100], ["S12-0.8", 100], ["S12-0.5", 0]]},
     "crack": "fridge",
     "slides": {"kd0": [["S4-0.08", 0.0], ["S4+0.12", 0.3]], "kd1": [["S4+0.05", 0.0], ["S4+0.3", 0.22]]},
-    "sfx": [["S4-0.08", "thud"], ["S5+0.2", "clang"], ["S4+0.0", "whoosh"], ["S4+0.6", "whoosh"], ["S5+1.5", "knock"], ["S1+0.05", "kick"]],
+    "sfx": [["S4-0.08", "thud"], ["S5+0.2", "clang"], ["S4+0.0", "whoosh"], ["S4+0.6", "whoosh"], ["S5+1.5", "knock"], ["S1+0.05", "kick"],
+            # (mayhem) every new piece of chaos gets its sound: rattles, creaks, near-miss whooshes, a much bigger crash
+            ["S0+0.62", "whoosh"], ["S3+0.3", "rattle"], ["S3+0.35", "creak"], ["S3+0.55", "scrape"], ["S3+0.7", "rattle"],
+            ["S4+0.05", "rattle"], ["S4+0.55", "creak"], ["S5+0.45", "rattle"], ["S5+0.8", "whoosh"], ["S5+1.0", "whoosh"],
+            ["S5+1.75", "creak"], ["S7+0.05", "sting"], ["S7+0.45", "creak"], ["S8+0.5", "creak"], ["S9+0.35", "creak"],
+            ["S10+0.15", "whoosh"], ["S10+0.75", "whoosh"], ["S10+1.35", "whoosh"],
+            ["S11-0.1", "impact"], ["S11-0.06", "smash"], ["S11+0.04", "smash"], ["S11+0.16", "smash"], ["S11+0.3", "rattle"],
+            ["S14+0.5", "smack"]],
     "zerog": {
         "gravity": grav_room, "gravity_regions": {"street": grav_street},
-        "flakes": 60, "flake_scale": 2.2, "flakes_v": 1.8, "milk": True, "milk_drops": 14,
+        "flakes": 110, "flake_scale": 2.2, "flakes_v": 2.3, "milk": True, "milk_drops": 30,
         "pushers": ["nina.head", "nina.chest", "nina.pelvis", "nina.handR", "nina.handL"],
         "bodies": {
-            "table": {"float": {"v": [-0.08, 0.22, 0.1], "w": [0.2, 0.08, -1.7], "at": "S3+0.1"}, "rest": "up", "mass": 12},
-            "chair_max": {"float": {"v": [0.45, -0.2, 0.18], "w": [1.1, 0.3, 0.6], "at": "S1+0.05"}, "rest": "side"},
-            "chair_far": {"float": {"v": [0.25, 0.4, 0.12], "w": [0.6, -0.4, 0.9], "at": "S3+0.35"}, "rest": "side"},
-            "cushion": {"float": {"v": [-0.25, 0.15, 0.08], "w": [0.5, 0.8, 0.3]}},
+            "table": {"float": {"v": [-0.1, 0.26, 0.14], "w": [0.3, 0.12, -2.3], "at": "S3+0.1"}, "rest": "up", "mass": 12},
+            "chair_max": {"float": {"v": [0.55, -0.22, 0.24], "w": [2.0, 0.6, 1.3], "at": "S1+0.05"}, "rest": "side", "bounce": 0.45},
+            "chair_far": {"float": {"v": [0.3, 0.45, 0.16], "w": [1.2, -0.8, 1.7], "at": "S3+0.35"}, "rest": "side", "bounce": 0.45},
+            "cushion": {"float": {"v": [-0.25, 0.15, 0.12], "w": [1.5, 1.8, 0.9]}, "bounce": 0.6},
+            # (mayhem) fruit lifts off the table with the cereal and keeps tumbling in the background; bounces on the crash
+            **{fid: {"float": {"v": [0.05 * ((k % 3) - 1), -0.04 + 0.03 * k, 0.12 + 0.025 * k], "w": [2.0 + k, 1.2, -1.5 + 0.6 * k]},
+                     "rest": "free", "mass": 0.2, "bounce": 0.65} for k, fid in enumerate(("apple0", "orange0", "lemon0", "apple1", "orange1", "apple2"))},
+            **{f"cup{i}": {"float": {"v": [0.5, 0.07 * (i - 4.5), 0.06], "w": [2.0, 1.0, 1.6], "at": f"S5+{0.5 + 0.08 * (i - 3):.2f}"},
+                           "rest": "side", "bounce": 0.4} for i in range(3, 7)},
+            **{b: {"float": {"v": [0.32, 0.12 * (2 * k - 1), 0.28], "w": [2.4, 1.0 - 2.0 * k, 1.8], "at": "S4+0.02"},
+                   "rest": "side", "mass": 0.5, "bounce": 0.5} for k, b in enumerate(("bottle0", "bottle1"))},
             "box": {"float": {"v": [0.35, 0.3, 0.28], "w": [2.6, 0.9, 1.5], "at": "S2-0.3"}, "rest": "side"},
             "carton": {"float": {"v": [-0.35, 0.3, 0.3], "w": [2.0, 0.3, 1.6], "at": "S3+0.25"}, "rest": "side"},
             "mug": {"float": {"v": [-0.5, 0.25, 0.25], "w": [3.0, 1.5, 2.0], "at": "S3+0.15"}, "rest": "side"},
             "spoon": {"float": {"v": [0.0, 0.0, 0.0], "w": [0, 0, 0]}},
             "bowl": {"float": {"v": [0.0, 0.0, 0.0], "w": [0.0, 0.0, 0.0]}},
             **{f"plate{i}": {"float": {"v": [0.75 + 0.08 * (i % 3), 0.12 * (i - 2.5), 0.06 + 0.05 * (i // 3)],
-                                       "w": [0.4, 0.3, 4.0 + i], "at": f"S5+{0.3 + 0.07 * i:.2f}"}, "rest": "free"} for i in range(6)},
+                                       "w": [0.6, 0.4, 6.0 + i], "at": f"S5+{0.3 + 0.07 * i:.2f}"}, "rest": "free", "bounce": 0.45} for i in range(6)},
             **{f"plate{i}": {"float": {"v": [0.6 + 0.1 * (i % 4), 0.1 * ((i % 5) - 2), 0.04 + 0.04 * (i % 3)],
-                                       "w": [0.5, 0.2, 3.5 + 0.3 * i], "at": f"S5+{0.4 + 0.045 * (i - 6):.2f}"}, "rest": "free"} for i in range(6, 18)},
+                                       "w": [0.7, 0.3, 5.5 + 0.3 * i], "at": f"S5+{0.4 + 0.045 * (i - 6):.2f}"}, "rest": "free", "bounce": 0.45} for i in range(6, 18)},
             **{f"cup{i}": {"float": {"v": [0.45, 0.06 * (i - 1), 0.05], "w": [1.5, 0.8, 1.2], "at": f"S5+{0.45 + 0.1 * i:.2f}"},
                            "rest": "side"} for i in range(3)},
             **{u: {"float": {"v": [0.35 + 0.05 * k, -0.05 + 0.06 * k, 0.12 + 0.03 * k], "w": [0.5, 0.3, 3.0 + k], "at": f"S4+{0.15 + 0.06 * k:.2f}"},
