@@ -412,7 +412,7 @@ def env_at(keys, t, default):
         if t0 <= t <= t1:
             return lerp(v0, v1, smooth((t - t0) / max(1e-6, t1 - t0)))
     return keys[-1][1]
-if ENV and not ANIMATIC:
+if ENV and not ANIMATIC and "fog" in sc.world.node_tree.nodes:      # (2026-12-04) blizzard sky only: the kitchen has no fog
     wn = sc.world.node_tree.nodes
     fog = wn["fog"]
     ramp = [n_ for n_ in wn if n_.type == "VALTORGB"][0]
