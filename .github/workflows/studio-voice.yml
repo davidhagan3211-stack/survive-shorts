@@ -1,5 +1,5 @@
-# Narration take for a studio story with the LOCKED channel narrator (CLAUDE.md "PERMANENT NARRATOR LOCK"):
-# free/voice.py unchanged (ElevenLabs eleven_v3, ELEVENLABS_VOICE_ID secret, stability 0.5). Reads
+# Narration take for a studio story with the studio narrator (studio/narrator.json, user pick 2026-12-04):
+# free/voice.py unchanged (ElevenLabs eleven_v3, stability 0.5); the voice ID comes from studio/narrator.json. Reads
 # studio/stories/<name>/plan.json "voice_text". Costs credits (~255 per 30 s): one take per approved script.
 # Voice files are never committed: they leave only as a short-lived artifact.
 # Run: gh workflow run studio-voice.yml -f story=studio/stories/gravity_max   -> artifact "voice": vo.mp3 + words.json
@@ -26,9 +26,9 @@ jobs:
       - name: Voice (locked narrator, from the secrets; never committed)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
         run: |
           [[ "$STORY" =~ ^studio/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
+          export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('studio/narrator.json'))['voice_id'])")
           python free/voice.py "$STORY"
       - uses: actions/upload-artifact@v4
         with:

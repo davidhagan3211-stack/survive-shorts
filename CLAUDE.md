@@ -130,10 +130,12 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   energetic, youthful-but-mature, confident, charismatic, slightly mischievous male storyteller who performs the
   story (hook = excitement, discovery = disbelief, danger = urgency, escalation = faster, suspense = controlled
   pauses, comedy = sarcastic/deadpan, ending = punchline emphasis). Never robotic, documentary-monotone, childish,
-  shouting or exaggerated-influencer. Audition: `studio/voice_audition/candidates.json` + `studio-audition.yml`
-  (5 candidates, same excerpt). **No full animation render until the user picks the new narrator**; then record its
-  provider, voice ID, model, settings and delivery notes here and lock it. No purchases/subscriptions/credits
-  without approval.
+  shouting or exaggerated-influencer. Audition: `studio/voice_audition/candidates.json` + `studio-audition.yml`.
+  **Picked (user, 2026-12-04): candidate 2 "Brian"**, ElevenLabs premade voice `nPczCjzI2devNBz1zQrb`, eleven_v3,
+  stability 0.5; recorded in `studio/narrator.json` (provider, ID, model, settings, delivery notes), which
+  `studio-voice.yml` reads. The `ELEVENLABS_VOICE_ID` secret (old voice) now only serves the daily stickman bot.
+  The user also asked for reference-matched auditions (`studio/references/`); a later pick replaces narrator.json.
+  No purchases/subscriptions/credits without approval.
 - **ENTERTAINMENT AND RETENTION STANDARDS (user, 2026-12-04, permanent, every production):**
   1. The main event happens immediately (in the first ~2 s): no seconds of face before it.
   2. A clear problem; Max gets a concrete objective; obstacles; escalation; an uncertain outcome (real danger the
