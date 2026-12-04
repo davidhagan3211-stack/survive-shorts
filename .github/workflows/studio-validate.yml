@@ -1,0 +1,42 @@
+# Cloud board validation (animatic + numerical validator) so the Chromebook never runs Blender.
+#   gh workflow run studio-validate.yml -f board=studio/boards/X.json
+# Result: the run summary lists every FAIL grouped by beat; artifact "validation" = validation.json, animatic.mp4,
+# animatic_sheet.png, fails.txt. Telegram gets a one-line result when telegram=true.
+name: studio-validate
+on:
+  workflow_dispatch:
+    inputs:
+      board: {description: "Board JSON", required: true}
+      telegram: {description: "Send the result line to Telegram", type: boolean, default: false}
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/blender
+        timeout-minutes: 40
+      - name: Animatic + validator
+        env:
+          BOARD: ${{ inputs.board }}
+        run: |
+          set -o pipefail
+          [[ "$BOARD" =~ ^studio/boards/[A-Za-z0-9_./-]+\.json$ ]] && [ -f "$BOARD" ] || { echo "::error::board not found"; exit 1; }
+          python3 studio/director/check_board.py "$BOARD" | grep -v "^WARN" | tail -5
+          xvfb-run -a ~/blender/blender -b --factory-startup --python-exit-code 1 -P studio/render_board.py -- \
+            --board "$BOARD" --out anim --animatic 2>&1 | grep -E "Error|Traceback|File \"|VALIDATION|BAKED|ANIMATIC" | tail -20
+          mkdir -p out && cp anim/validation.json out/
+          python3 studio/ci/vgroup.py anim/validation.json "$BOARD" | tee out/fails.txt
+          python3 studio/director/animatic.py anim/animatic.json out/animatic.mp4 --sheet out/animatic_sheet.png || true
+          { echo '### Validation'; echo '```'; cat out/fails.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: validation, path: out/, retention-days: 30}
+      - name: Telegram
+        if: inputs.telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BOARD: ${{ inputs.board }}
+        run: python3 studio/ci/notify.py text "Validation $(basename "$BOARD" .json): $(head -1 out/fails.txt)"

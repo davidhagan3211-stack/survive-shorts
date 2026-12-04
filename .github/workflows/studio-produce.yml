@@ -17,6 +17,9 @@ on:
       resume_run: {description: "Continue from this run id (keeps its frames); RUN_ID@FRAMES re-renders FRAMES (changed shots)", default: ""}
       start_stage: {description: "render | assemble | qc | notify (later stages need resume_run)", default: "render"}
       test_sim: {description: "TEST ONLY: 'retry:FRAMES;lost:FRAMES' drops frames to exercise retries", default: ""}
+      voice_run: {description: "studio-voice run id whose 'voice' take to mix in (blank = no narration)", default: ""}
+      tighten: {description: "tighten_voice.py args, e.g. '--max 0.16 80:0.6' (blank = take as recorded)", default: ""}
+      music_gain: {description: "Music bed level under the voice", default: "0.30"}
   workflow_call:
     inputs:
       board: {type: string, default: "studio/boards/blizzard_max.json"}
@@ -30,6 +33,9 @@ on:
       start_stage: {type: string, default: "render"}
       test_sim: {type: string, default: ""}
       ref: {type: string, default: ""}
+      voice_run: {type: string, default: ""}
+      tighten: {type: string, default: ""}
+      music_gain: {type: string, default: "0.30"}
 permissions:
   contents: read
   actions: read
@@ -280,6 +286,41 @@ jobs:
           PY
           ls -la prod
           ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact prod/video.mp4
+      - uses: actions/download-artifact@v4
+        if: inputs.voice_run != ''
+        with: {name: voice, path: voice, run-id: "${{ inputs.voice_run }}", github-token: "${{ github.token }}"}
+      - name: Narration + music bed + sync check (narrator take from a studio-voice run; never committed)
+        if: inputs.voice_run != ''
+        env:
+          TIGHTEN: ${{ inputs.tighten }}
+          GAIN: ${{ inputs.music_gain }}
+        run: |
+          set -euo pipefail
+          [[ "$TIGHTEN" =~ ^[-0-9.:\ a-z]*$ ]] || { echo "::error::bad tighten args"; exit 1; }
+          [[ "$GAIN" =~ ^[0-9.]+$ ]] || { echo "::error::bad music_gain"; exit 1; }
+          pip install -q numpy
+          if [ -n "$TIGHTEN" ]; then python3 studio/director/tighten_voice.py voice vt $TIGHTEN; else cp -r voice vt; fi
+          # The board was composed from a words.json: the take mixed here must match it word for word.
+          python3 - <<'PY'
+          import json, sys
+          w = json.load(open("vt/words.json")); b = json.load(open("prod/board.json"))["words"]
+          if len(w) != len(b) or any(x["w"] != y["w"] for x, y in zip(w, b)):
+              sys.exit("::error::the voice take's words differ from the board's: wrong voice_run?")
+          d = max(abs(x["s"] - y["s"]) for x, y in zip(w, b))
+          print(f"voice/board sync: max word-start drift {d*1000:.0f} ms")
+          if d > 0.08:
+              sys.exit("::error::voice timing drifts from the board by more than 80 ms: wrong voice_run or tighten args?")
+          PY
+          python3 studio/director/music.py prod/board.json music.wav
+          mv prod/video.mp4 sfx_only.mp4
+          python3 studio/director/finish.py sfx_only.mp4 vt/vo.mp3 prod/video.mp4 --voice-at 0 --music music.wav --music-gain "$GAIN"
+          ffprobe -v error -show_entries format=duration -of compact prod/video.mp4
+      - name: Measurements (analyse.py; diagnostics, not targets)
+        if: inputs.voice_run != ''
+        continue-on-error: true
+        run: |
+          python3 studio/references/analyse.py prod/video.mp4 --id ours_ci --ours --words prod/board.json | tail -2
+          cp studio/references/ours_ci/measured.md prod/measured.md
       - uses: actions/upload-artifact@v4
         with: {name: production, path: prod/, retention-days: 90}
 

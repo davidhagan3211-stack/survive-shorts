@@ -36,4 +36,4 @@ jobs:
           path: |
             ${{ inputs.story }}/vo.mp3
             ${{ inputs.story }}/words.json
-          retention-days: 3
+          retention-days: 14   # long enough for preview -> approval -> final render; never committed

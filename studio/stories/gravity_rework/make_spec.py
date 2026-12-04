@@ -38,7 +38,7 @@ B(0.0, "hook", "medium from his left: Max mid-bite, spoon in his mouth; the corn
      "breakfast", "chewing, then he freezes and stares", "flakes and milk float up", "morning kitchen",
      "sleepy -> confused", "medium, from his left, push in", "crunch, then a rising shimmer", "bowl on the table"))
 B("S0+1.75", "discovery", "close: milk droplets and cornflakes drift up past his face; confusion turns into a delighted grin",
-  "it's real, and it's brilliant", {"type": "close", "az": 40, "height": 1.15, "dist": 1.05, "lens": 28, "aim_dz": 0.18, "move": "push", "amount": 0.1},
+  "it's real, and it's brilliant", {"type": "close", "az": 10, "height": 1.12, "rel": True, "dist": 1.1, "lens": 35, "aim_dz": 0.04, "move": "push", "amount": 0.1},
   [[M, "look", "S0+1.8", None, {"at": [0.25, -0.2, 1.7]}], [M, "face", "S0+2.0", None, {"face": "wonder"}],
    [M, "face", "S1-0.2", None, {"face": "joy"}]],
   st("(gravity off)", "flakes tumble upward past his eyes; a wobbling milk blob", "(the event)",
@@ -54,7 +54,7 @@ B("S1-0.15", "reaction", "low over the table: Max kicks off his chair (it tumble
      "low angle across the table", "a chair clatter, a swish", "chair drifting behind him"))
 # ---- S2 "He grabbed the table to steady himself."
 B("S2-0.15", "problem", "medium: drifting too high, Max reaches down and grabs the table edge with both hands; he steadies, relieved",
-  "he gets a grip", {"type": "medium", "az": -15, "height": 1.05, "dist": 1.7, "lens": 30},
+  "he gets a grip", {"type": "medium", "az": 0, "height": 1.2, "rel": True, "dist": 1.7, "lens": 30},
   [[M, "reach", "S2+0.2", "S3+0.35", {"hand": "R", "at": [0.1, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
    [M, "reach", "S2+0.25", "S3+0.35", {"hand": "L", "at": [0.52, -0.2, 0.82], "arrive": 0.3, "blend": 18}],
    [M, "look", "S2+0.0", None, {"at": [0.3, -0.1, 0.78]}], [M, "face", "S2+0.0", None, {"face": "determined"}],
@@ -96,7 +96,7 @@ B("S6-0.15", "discovery", "street, medium tracking pan: a jogger keeps running i
      "medium, panning with him", "a car alarm, distant shouts, a woof", "street afloat"))
 # ---- S7 "Then he saw the fridge."
 B("S7-0.25", "suspense", "close: his grin dies as he turns; the fridge has left its corner",
-  "danger", {"type": "close", "az": -40, "height": 1.1, "move": "push", "amount": 0.1},
+  "danger", {"type": "close", "az": -10, "height": 1.12, "rel": True, "dist": 1.1, "lens": 35, "aim_dz": 0.04, "move": "push", "amount": 0.1},
   [[M, "look", "S7", None, {"at": [-1.2, 1.0, 1.5]}], [M, "face", "S7+0.1", None, {"face": "scared"}]],
   st("Then the fridge broke free.", "Max's smile drops, his eyes lock on something big", "fear",
      "head snaps round", "-", "the kitchen", "fear", "close", "a low drone", "fridge free of its corner"))
@@ -120,7 +120,7 @@ B("S9-0.1", "suspense", "wide: everything begins to drift down: chairs, plates, 
   st("And everything started sinking.", "every object sinks a little; the fridge drops towards his head", "(deadline)",
      "he glances at the floor", "objects sag", "kitchen", "realisation", "wide", "a groan of the house", "fridge sinking"))
 B("S9+1.0", "suspense", "close: he looks up at the fridge, then at us; pure panic",
-  "he has to go", {"type": "close", "az": -20, "height": 1.0, "move": "push", "amount": 0.08},
+  "he has to go", {"type": "close", "az": 15, "height": 1.12, "rel": True, "dist": 1.1, "lens": 35, "aim_dz": 0.04, "move": "push", "amount": 0.08},
   [[M, "look", "S9+1.0", None, {"at": [1.5, -0.3, 1.9]}], [M, "face", "S9+1.05", None, {"face": "panic"}],
    [M, "look", "S9+1.45", None, {"at": [1.5, -2.3, 1.2]}]],
   st("(panic)", "his eyes flick up to the fridge and back", "survive", "a gulp", "-", "kitchen", "panic",
@@ -128,7 +128,7 @@ B("S9+1.0", "suspense", "close: he looks up at the fridge, then at us; pure pani
 # ---- S10 "Max swam for his life."
 B("S10-0.1", "turn", "tracking: Max swims frantically out from under the sinking fridge, dodging a plate",
   "the escape", {"type": "track", "az": -70, "height": 1.0, "dist": 2.2},
-  [[M, "swim", "S10", "S11-0.1", {}], [M, "face", "S10", None, {"face": "determined"}]],
+  [[M, "swim", "S10", "S11-0.1", {"blend": 14}], [M, "face", "S10", None, {"face": "determined"}]],
   st("So Max swam for his life.", "he breaststrokes away as the fridge comes down behind him", "get out from under it",
      "frantic swimming strokes", "plates and flakes swirl", "kitchen sinking", "desperation", "tracking side-on",
      "splashy air strokes", "Max clear of the fridge"))
@@ -156,16 +156,16 @@ B("S12-0.45", "payoff", "ground level: Max sits on the floor; the hanging fridge
      "ground level, fixed", "an enormous boom", "fridge on the floor behind Max, crack stays"))
 # ---- S13 "Not a scratch."
 B("S13-0.2", "payoff", "medium: Max pats himself down, finds no damage, grins and brushes off his shoulder",
-  "he survived", {"type": "medium", "az": 30, "height": 0.95, "dist": 1.3, "lens": 26, "aim_dz": 0.1, "move": "push", "amount": 0.08},
+  "he survived", {"type": "medium", "az": 10, "height": 0.62, "dist": 1.4, "lens": 28, "aim_dz": 0.15, "move": "push", "amount": 0.08},
   [[M, "look_hands", "S13-0.1", "S13+0.7", {"blend": 8}], [M, "face", "S13+0.6", None, {"face": "smug"}],
    [M, "brush_shoulder", "S13+0.6", "S14-0.25", {"times": 2, "blend": 12}]],
   st("Not a scratch.", "he checks his hands and body, then grins and brushes his shoulder", "pride",
      "pats, grin, brush", "-", "wreckage all round", "triumph", "medium, push in", "smug silence", "Max sitting on the floor"))
 # ---- S14 "Then his breakfast came back."
 B("S14-0.3", "twist", "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
-  "the breakfast", {"type": "fixed", "pos": [0.6, -2.25, 0.55], "look": [1.5, -1.2, 1.05], "subject": "nina.head", "lens": 22},
-  [[M, "jolt", "S14+0.5", "S14+0.9", {}], [M, "face", "S14+0.5", None, {"face": "disbelief"}],
-   [M, "jolt", "S14+0.85", "S14+1.2", {}]],
+  "the breakfast", {"type": "full", "az": -25, "height": 0.85, "dist": 1.6, "lens": 26, "aim_dz": 0.45, "on": "nina.head"},
+  [[M, "face", "S14+0.5", None, {"face": "wince"}], [M, "face", "S14+0.95", None, {"face": "disbelief"}],
+   [M, "shrug", "S14+1.1", "S14+1.7", {"blend": 10}]],
   st("Then breakfast came back too.", "the milk, then the bowl, then the flakes land on his head", "(fate)",
      "two flinches", "milk drips, bowl clonks, flakes bounce", "the wrecked kitchen", "disbelief",
      "close", "a splat, a clonk, pattering flakes", "bowl on his head"))
