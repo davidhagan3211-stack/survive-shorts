@@ -211,8 +211,8 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   5. Before delivering to the user: read every QC scene sheet (qc artifact). Camera rule learned 2026-12-04:
      shot `height` is above the FLOOR; for a floating/raised Max use `"rel": true` (height above his feet) and
      az 0 (= in front of his face), or the close-ups look up his chin or through furniture.
-- Rendering: local checks only (`./studio/preview.sh BOARD DIR`, local Blender
-  `~/.cache/blender/blender-4.5.17-linux-x64/blender`); renders on Actions:
+- Rendering: no local Blender any more (`preview.sh` / local animatic = superseded by studio-validate.yml, see
+  CLOUD-FIRST above); single-script renders on Actions:
   `gh workflow run studio.yml -f script=studio/render_board.py -f frames="1-N" -f parts=20 -f args="--board studio/boards/X.json [--res 0.34 --samples 10 --fast]"`
   (defaults = final quality 1080x1920 / 40 samples; 30 fps); `-f recover=<run id>` re-renders only missing frames;
   the `studio-result` artifact has video.mp4 / storyboard.png; `director/finish.py` mixes the voice.
