@@ -336,6 +336,19 @@ Known open items (not blocking):
 - **Rule:** shots whose subject is not Max must set `subject`; after a preview, read the full-size frames of every
   story-critical moment, not only the sheets.
 
+**Gravity v1 preview QC (run 47241141100): failed; v2 = run 47265602327.**
+- The twist was invisible: the real-size bowl (17 cm) landed 0.13 m above the head bone, i.e. INSIDE Max's 0.5 m
+  head; only its rim showed, as white bars across his eyes. Fix: bowl 1.8x (`BS` in kitchen.py), drop offset 0.30
+  (rim on the cap), the drop shot validates `subject: zg:bowl` so the bowl on the ceiling is in frame.
+- Flying props hid Max (cereal box over his face in the superhero pose, the table in the ceiling shot): zero-g
+  props were excluded from line of sight. Now big props are occluders, posed per frame from the sim (`ZG_OB`).
+- The ceiling POV was black (camera inside his head): new FAIL "camera inside Max's head" for every shot type.
+- Clock inserts cut digits off (lens too long); the street shot showed only the neighbour (bins/bike beside the
+  camera; drag had stopped everything by S5): camera across the road, scripted `glide_to` rise during the shot.
+- Open (check in v2): ceiling shots wash out a little (bright ceiling); the spoon-slip shot is partly behind the
+  table edge.
+- **Rule:** after a twist/punchline, check the punchline object's size against Max's head and hands (chibi scale).
+
 **Gravity production lessons (2026-12-04).** Each item: the trap, then the rule.
 - A new leg act named `drop` collided with the existing body act `drop` (let go of a prop): the Performer called
   the wrong function, and the catalogue entry silently overwrote the old one. **Check `BODY_ACTS`, `LEG_ACTS` and
