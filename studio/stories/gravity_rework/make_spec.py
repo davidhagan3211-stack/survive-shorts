@@ -135,7 +135,7 @@ B("S9+1.6", "suspense", "close: he looks up at the fridge, then at us; pure pani
      "close", "silence", "fridge 40 cm lower"))
 # ---- S10 "Max swam for his life."
 B("S10-0.1", "turn", "tracking: Max swims frantically out from under the sinking fridge, dodging a plate",
-  "the escape", {"type": "track", "az": -90, "height": 1.0, "dist": 2.2},
+  "the escape", {"type": "track", "az": -70, "height": 1.0, "dist": 2.2},
   [[M, "swim", "S10", "S11-0.1", {}], [M, "face", "S10", None, {"face": "determined"}]],
   st("Max swam for his life.", "he breaststrokes away as the fridge comes down behind him", "get out from under it",
      "frantic swimming strokes", "plates and flakes swirl", "kitchen sinking", "desperation", "tracking side-on",
@@ -216,7 +216,7 @@ spec = {
         "flakes": 60, "flake_scale": 2.2, "flakes_v": 1.8, "milk": True, "milk_drops": 14,
         "pushers": ["nina.head", "nina.chest", "nina.pelvis", "nina.handR", "nina.handL"],
         "bodies": {
-            "table": {"float": {"v": [-0.12, 0.14, 0.07], "w": [0.03, 0.05, 0.02], "at": "S2+0.5"}, "rest": "up", "mass": 12},
+            "table": {"float": {"v": [-0.16, -0.04, 0.07], "w": [0.03, 0.05, 0.02], "at": "S2+0.5"}, "rest": "up", "mass": 12},
             "chair_max": {"float": {"v": [-0.18, 0.05, 0.12], "w": [0.5, 0.2, 0.3], "at": "S3-0.1"}, "rest": "side"},
             "chair_far": {"float": {"v": [-0.03, 0.05, 0.14], "w": [-0.3, 0.4, 0.2]}, "rest": "side"},
             "cushion": {"float": {"v": [0.06, -0.04, 0.16], "w": [0.5, 0.8, 0.3]}},
