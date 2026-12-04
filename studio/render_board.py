@@ -1579,6 +1579,29 @@ if ANIMATIC:
 r = sc.render
 r.engine = "CYCLES"
 sc.cycles.device = "CPU"
+# (2026-12-04, additions) benchmark/perf flags, off by default:
+#   --persistent       keep the synced scene between frames (Cycles persistent data): skips re-syncing static geometry
+#   --device OPTIX|CUDA  render on the GPU (RunPod benchmark); falls back to CPU with a warning if no device is found
+if "--persistent" in A:
+    r_ = sc.render; r_.use_persistent_data = True
+    print("PERF persistent data on")
+_DEV = arg("--device", "CPU").upper()
+if _DEV in ("OPTIX", "CUDA"):
+    try:
+        cp_ = bpy.context.preferences.addons["cycles"].preferences
+        cp_.compute_device_type = _DEV
+        cp_.get_devices()
+        _gpus = [d for d in cp_.devices if d.type == _DEV]
+        for d in cp_.devices:
+            d.use = d.type == _DEV
+        if _gpus:
+            sc.cycles.device = "GPU"
+            sc.cycles.denoising_use_gpu = True
+            print("PERF device", _DEV, [d.name for d in _gpus])
+        else:
+            print(f"WARN no {_DEV} device found: rendering on CPU")
+    except Exception as e_:
+        print(f"WARN GPU setup failed ({e_}): rendering on CPU")
 sc.cycles.samples = SAMPLES
 sc.cycles.use_adaptive_sampling = True
 sc.cycles.adaptive_threshold = 0.02

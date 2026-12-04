@@ -1,0 +1,122 @@
+# Render benchmark (2026-12-04): the same frames rendered by several variants, timed per frame and compared pixel
+# by pixel with the current production renderer (baseline). CPU variants run free on GitHub runners.
+# The RunPod GPU variant is PREPARED BUT OFF: it runs only when (1) the user has approved the exact cost, given here
+# as gpu_approved_usd, (2) the repo variable RUNPOD_ENABLED is 'true', (3) the secret RUNPOD_API_KEY exists.
+# All spending controls are in studio/ci/runpod_bench.py.
+name: render-bench
+run-name: "bench ${{ inputs.frames }} ${{ inputs.quality }} gpu=${{ inputs.gpu }}"
+on:
+  workflow_dispatch:
+    inputs:
+      board: {description: "Board JSON", default: "studio/boards/gravity_rework.json"}
+      frames: {description: "Frames to benchmark", default: "600-659"}
+      quality: {description: "preview | final", default: "preview"}
+      cpu_variants: {description: "CPU variants: baseline, persistent (comma list)", default: "baseline,persistent"}
+      gpu: {description: "Also run the RunPod GPU variant (needs approval + RUNPOD_ENABLED)", type: boolean, default: false}
+      gpu_approved_usd: {description: "USD the user approved for this GPU run (0 = none)", default: "0"}
+      gpu_max_hourly: {description: "Refuse a GPU dearer than this (USD/h)", default: "0.60"}
+      gpu_max_minutes: {description: "Hard pod lifetime (minutes)", default: "45"}
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: render-bench
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      variants: ${{ steps.p.outputs.variants }}
+      qargs: ${{ steps.p.outputs.qargs }}
+    steps:
+      - id: p
+        env:
+          V: ${{ inputs.cpu_variants }}
+          Q: ${{ inputs.quality }}
+          FR: ${{ inputs.frames }}
+          BOARD: ${{ inputs.board }}
+        run: |
+          set -euo pipefail
+          [[ "$BOARD" =~ ^studio/boards/[A-Za-z0-9_./-]+\.json$ ]] || { echo "::error::bad board"; exit 1; }
+          [[ "$FR" =~ ^[0-9,-]+$ ]] || { echo "::error::bad frames"; exit 1; }
+          case "$Q" in preview) QA="--res 0.34 --samples 10 --fast";; final) QA="";; *) echo "::error::quality"; exit 1;; esac
+          out="["; sep=""
+          for v in ${V//,/ }; do case "$v" in baseline|persistent) out+="$sep\"$v\""; sep=",";; *) echo "::error::unknown variant $v"; exit 1;; esac; done
+          echo "variants=$out]" >> "$GITHUB_OUTPUT"
+          echo "qargs=$QA" >> "$GITHUB_OUTPUT"
+
+  cpu:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: ${{ fromJson(needs.plan.outputs.variants) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/blender
+        timeout-minutes: 40
+      - name: Render ${{ matrix.variant }}
+        env:
+          BOARD: ${{ inputs.board }}
+          FR: ${{ inputs.frames }}
+          QA: ${{ needs.plan.outputs.qargs }}
+          V: ${{ matrix.variant }}
+        run: |
+          X=""; [ "$V" = persistent ] && X="--persistent"
+          bash studio/ci/bench.sh "$BOARD" "$FR" "bench_$V" "$V" "$QA $X"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "bench-${{ matrix.variant }}", path: "bench_${{ matrix.variant }}/", retention-days: 14}
+
+  gpu:
+    needs: plan
+    if: inputs.gpu && vars.RUNPOD_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v5
+      - name: GPU benchmark on RunPod (spending controls in runpod_bench.py)
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ inputs.gpu_approved_usd }}
+          MAXH: ${{ inputs.gpu_max_hourly }}
+          MAXM: ${{ inputs.gpu_max_minutes }}
+          BOARD: ${{ inputs.board }}
+          FR: ${{ inputs.frames }}
+          QA: ${{ needs.plan.outputs.qargs }}
+        run: |
+          python3 studio/ci/runpod_bench.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
+            --sha "$GITHUB_SHA" --board "$BOARD" --frames "$FR" --args "$QA" --out bench_gpu
+      - name: Reap any pod left behind (always)
+        if: always()
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: python3 studio/ci/runpod_bench.py --reap
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: bench-gpu, path: bench_gpu/, retention-days: 14, if-no-files-found: ignore}
+
+  compare:
+    needs: [plan, cpu, gpu]
+    if: always() && needs.cpu.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {pattern: "bench-*", path: res}
+      - name: Compare
+        env:
+          BOARD: ${{ inputs.board }}
+        run: |
+          pip install -q pillow numpy
+          D=""; for v in baseline persistent gpu; do [ -f "res/bench-$v/bench.json" ] && D="$D res/bench-$v"; done
+          P=""; [ -f res/bench-gpu/runpod.json ] && P="--price gpu=$(python3 -c "import json;print(json.load(open('res/bench-gpu/runpod.json'))['cost_per_hour'] or 0)")"
+          python3 studio/ci/bench_compare.py "$BOARD" bench.md $D $P --parts 20
+          cat bench.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: bench-report, path: bench.md, retention-days: 30}
