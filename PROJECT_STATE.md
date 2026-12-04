@@ -422,6 +422,19 @@ gaps 4 -> 2, **on-screen motion 5.1 -> 5.2 (target >= 7, reference 10.2): missed
 same animation. Next: more simultaneous motion per shot. Second-half word timings of this take are misaligned
 by v3 (bunched words after audio tags): re-align before the full re-time.
 
+**Animation-density round (gravity v3, 2026-12-04): new reusable systems.**
+- Kitchen: 12 more plates (18 in all, every cupboard section), drawers kd0/kd1 with cutlery bodies (fork0, knife0,
+  spatula0, ladle0). Board `"slides": {obj: [[t, metres]]}` slides drawers out (+ "drawer" sound).
+- zerog `glide_to` `"ease": linear|in|out|inout`: linear keeps speed through waypoints (a thrown pan never hovers).
+- Extras: `"legs": {"rate", "amp", "lift"}` (running in mid-air) + act `pump` (running arms). Cameras can follow any
+  floating body with `"look": "zg:<id>"` (medium tracking pan on a background gag).
+- Act `snatch`: body-relative grabbing at floating things. World-space `reach` targets FAIL while Max flies
+  (his body moves faster than the IK can track a fixed point); use body-relative acts in flight.
+- Sounds: "clang" (pan on cupboard), "drawer".
+- Lessons: a floating body near a fixed camera fills the frame (the cushion): give every body a drift direction
+  away from camera lines. Mid-sentence v3 audio tags bunch the word timings: put tags only at sentence starts.
+  Fixed cameras within 3 m count as the same composition: plan camera positions across the room.
+
 **Gravity rework lessons (2026-12-04).**
 - Hiding an empty does not hide its children: `hide_render` must be keyed on every child mesh (floor crack).
 - A body that arrives by `drop_to` lands with a `land_on` event, not `crash`: anything keyed off the landing
