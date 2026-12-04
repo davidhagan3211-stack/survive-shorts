@@ -444,6 +444,14 @@ def _chaos(coll, M, props, sizes, street, X0, Y1):
     sizes.update({"bike2": (0.3, 0.85, 0.5), "bin3": (0.32, 0.39, 0.53)})
     out["dz"].update({"bike2": 0.5, "bin3": 0.53})
     props.update(street2); street.update(street2)
+    # (2026-12-04, additions) "dozens of plates": twelve more, stacked in every cupboard section (plate6..plate17)
+    for j in range(12):
+        nm = f"plate{6 + j}"
+        pl = lathe(nm, [(0.0, 0.0), (0.09, 0.0), (0.125, 0.018), (0.13, 0.022), (0.12, 0.02), (0.085, 0.006), (0.0, 0.006)], china, coll)
+        sec = (-1.75, -1.15, -0.5, 0.15, 0.75, 1.35)[j % 6]
+        pl.location = (cx + 0.02, sec, cz + 0.012 + (j // 6) * 0.024)
+        props[nm], sizes[nm] = pl, (0.13, 0.13, 0.012)
+        out["breakable"].append(nm)
     # (2026-12-04, additions) drawers under the worktop that slide out (board "slides"), cutlery inside that floats
     # out when one opens: utensils are rigid bodies like the rest (fork0, knife0, spatula0, ladle0)
     out["slides"] = {}

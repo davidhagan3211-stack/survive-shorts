@@ -71,86 +71,86 @@
  "hinges": {
   "wcd0": [
    [
-    "S2-0.2",
+    "S5",
     0
    ],
    [
-    "S2+0.10",
+    "S5+0.23",
     0
    ],
    [
-    "S2+0.45",
-    115
+    "S5+0.43",
+    118
    ]
   ],
   "wcd1": [
    [
-    "S2-0.2",
+    "S5",
     0
    ],
    [
-    "S2+0.17",
+    "S5+0.18",
     0
    ],
    [
-    "S2+0.52",
-    115
+    "S5+0.38",
+    118
    ]
   ],
   "wcd2": [
    [
-    "S2-0.2",
+    "S5",
     0
    ],
    [
-    "S2+0.24",
+    "S5+0.23",
     0
    ],
    [
-    "S2+0.59",
-    115
+    "S5+0.43",
+    118
    ]
   ],
   "wcd3": [
    [
-    "S2-0.2",
+    "S5",
     0
    ],
    [
-    "S2+0.31",
+    "S5+0.28",
     0
    ],
    [
-    "S2+0.66",
-    115
+    "S5+0.48",
+    118
    ]
   ],
   "wcd4": [
    [
-    "S2-0.2",
+    "S5",
     0
    ],
    [
-    "S2+0.38",
+    "S5+0.33",
     0
    ],
    [
-    "S2+0.73",
-    115
+    "S5+0.53",
+    118
    ]
   ],
   "wcd5": [
    [
-    "S2-0.2",
+    "S5",
     0
    ],
    [
-    "S2+0.45",
+    "S5+0.38",
     0
    ],
    [
-    "S2+0.80",
-    115
+    "S5+0.58",
+    118
    ]
   ],
   "fridge_door": [
@@ -173,6 +173,54 @@
   ]
  },
  "crack": "fridge",
+ "slides": {
+  "kd0": [
+   [
+    "S4-0.08",
+    0.0
+   ],
+   [
+    "S4+0.12",
+    0.3
+   ]
+  ],
+  "kd1": [
+   [
+    "S4+0.05",
+    0.0
+   ],
+   [
+    "S4+0.3",
+    0.22
+   ]
+  ]
+ },
+ "sfx": [
+  [
+   "S4-0.08",
+   "thud"
+  ],
+  [
+   "S5+0.2",
+   "clang"
+  ],
+  [
+   "S4+0.0",
+   "whoosh"
+  ],
+  [
+   "S4+0.6",
+   "whoosh"
+  ],
+  [
+   "S5+1.5",
+   "knock"
+  ],
+  [
+   "S1+0.05",
+   "kick"
+  ]
+ ],
  "zerog": {
   "gravity": [
    [
@@ -236,16 +284,16 @@
    "table": {
     "float": {
      "v": [
-      -0.16,
-      -0.04,
-      0.07
+      -0.08,
+      0.22,
+      0.1
      ],
      "w": [
-      0.03,
-      0.05,
-      0.02
+      0.2,
+      0.08,
+      -1.7
      ],
-     "at": "S2+0.5"
+     "at": "S3+0.1"
     },
     "rest": "up",
     "mass": 12
@@ -253,31 +301,32 @@
    "chair_max": {
     "float": {
      "v": [
-      -0.18,
-      0.05,
-      0.12
+      0.45,
+      -0.2,
+      0.18
      ],
      "w": [
-      0.5,
-      0.2,
-      0.3
+      1.1,
+      0.3,
+      0.6
      ],
-     "at": "S3-0.1"
+     "at": "S1+0.05"
     },
     "rest": "side"
    },
    "chair_far": {
     "float": {
      "v": [
-      -0.03,
-      0.05,
-      0.14
+      0.25,
+      0.4,
+      0.12
      ],
      "w": [
-      -0.3,
-      0.4,
-      0.2
-     ]
+      0.6,
+      -0.4,
+      0.9
+     ],
+     "at": "S3+0.35"
     },
     "rest": "side"
    },
@@ -298,45 +347,48 @@
    "box": {
     "float": {
      "v": [
-      0.06,
-      -0.08,
-      0.18
+      0.55,
+      0.25,
+      0.3
      ],
      "w": [
-      0.6,
+      2.6,
       0.9,
-      0.5
-     ]
+      1.5
+     ],
+     "at": "S3+0.2"
     },
     "rest": "side"
    },
    "carton": {
     "float": {
      "v": [
-      -0.05,
-      -0.06,
-      0.16
+      -0.35,
+      0.3,
+      0.3
      ],
      "w": [
-      0.8,
+      2.0,
       0.3,
-      0.6
-     ]
+      1.6
+     ],
+     "at": "S3+0.25"
     },
     "rest": "side"
    },
    "mug": {
     "float": {
      "v": [
-      -0.03,
-      -0.05,
-      0.14
+      -0.5,
+      0.25,
+      0.25
      ],
      "w": [
-      1.0,
-      0.5,
-      0.8
-     ]
+      3.0,
+      1.5,
+      2.0
+     ],
+     "at": "S3+0.15"
     },
     "rest": "side"
    },
@@ -359,172 +411,432 @@
      "v": [
       0.0,
       0.0,
-      0.05
+      0.0
      ],
      "w": [
-      0.1,
-      0.2,
-      0.1
+      0.0,
+      0.0,
+      0.0
      ]
     }
    },
    "plate0": {
     "float": {
      "v": [
-      0.7,
-      -0.25,
-      0.08
+      0.75,
+      -0.3,
+      0.06
      ],
      "w": [
       0.4,
       0.3,
       4.0
      ],
-     "at": "S2+0.15"
+     "at": "S5+0.30"
     },
     "rest": "free"
    },
    "plate1": {
     "float": {
      "v": [
-      0.7799999999999999,
-      -0.15000000000000002,
-      0.08
+      0.83,
+      -0.18,
+      0.06
      ],
      "w": [
       0.4,
       0.3,
       5.0
      ],
-     "at": "S2+0.21"
+     "at": "S5+0.37"
     },
     "rest": "free"
    },
    "plate2": {
     "float": {
      "v": [
-      0.86,
-      -0.05,
-      0.08
+      0.91,
+      -0.06,
+      0.06
      ],
      "w": [
       0.4,
       0.3,
       6.0
      ],
-     "at": "S2+0.27"
+     "at": "S5+0.44"
     },
     "rest": "free"
    },
    "plate3": {
     "float": {
      "v": [
-      0.7,
-      0.05,
-      0.13
+      0.75,
+      0.06,
+      0.11
      ],
      "w": [
       0.4,
       0.3,
       7.0
      ],
-     "at": "S2+0.33"
+     "at": "S5+0.51"
     },
     "rest": "free"
    },
    "plate4": {
     "float": {
      "v": [
-      0.7799999999999999,
-      0.15000000000000002,
-      0.13
+      0.83,
+      0.18,
+      0.11
      ],
      "w": [
       0.4,
       0.3,
       8.0
      ],
-     "at": "S2+0.39"
+     "at": "S5+0.58"
     },
     "rest": "free"
    },
    "plate5": {
     "float": {
      "v": [
-      0.86,
-      0.25,
-      0.13
+      0.91,
+      0.3,
+      0.11
      ],
      "w": [
       0.4,
       0.3,
       9.0
      ],
-     "at": "S2+0.45"
+     "at": "S5+0.65"
+    },
+    "rest": "free"
+   },
+   "plate6": {
+    "float": {
+     "v": [
+      0.8,
+      -0.1,
+      0.04
+     ],
+     "w": [
+      0.5,
+      0.2,
+      5.3
+     ],
+     "at": "S5+0.40"
+    },
+    "rest": "free"
+   },
+   "plate7": {
+    "float": {
+     "v": [
+      0.9,
+      0.0,
+      0.08
+     ],
+     "w": [
+      0.5,
+      0.2,
+      5.6
+     ],
+     "at": "S5+0.45"
+    },
+    "rest": "free"
+   },
+   "plate8": {
+    "float": {
+     "v": [
+      0.6,
+      0.1,
+      0.12
+     ],
+     "w": [
+      0.5,
+      0.2,
+      5.9
+     ],
+     "at": "S5+0.49"
+    },
+    "rest": "free"
+   },
+   "plate9": {
+    "float": {
+     "v": [
+      0.7,
+      0.2,
+      0.04
+     ],
+     "w": [
+      0.5,
+      0.2,
+      6.199999999999999
+     ],
+     "at": "S5+0.54"
+    },
+    "rest": "free"
+   },
+   "plate10": {
+    "float": {
+     "v": [
+      0.8,
+      -0.2,
+      0.08
+     ],
+     "w": [
+      0.5,
+      0.2,
+      6.5
+     ],
+     "at": "S5+0.58"
+    },
+    "rest": "free"
+   },
+   "plate11": {
+    "float": {
+     "v": [
+      0.9,
+      -0.1,
+      0.12
+     ],
+     "w": [
+      0.5,
+      0.2,
+      6.8
+     ],
+     "at": "S5+0.62"
+    },
+    "rest": "free"
+   },
+   "plate12": {
+    "float": {
+     "v": [
+      0.6,
+      0.0,
+      0.04
+     ],
+     "w": [
+      0.5,
+      0.2,
+      7.1
+     ],
+     "at": "S5+0.67"
+    },
+    "rest": "free"
+   },
+   "plate13": {
+    "float": {
+     "v": [
+      0.7,
+      0.1,
+      0.08
+     ],
+     "w": [
+      0.5,
+      0.2,
+      7.4
+     ],
+     "at": "S5+0.72"
+    },
+    "rest": "free"
+   },
+   "plate14": {
+    "float": {
+     "v": [
+      0.8,
+      0.2,
+      0.12
+     ],
+     "w": [
+      0.5,
+      0.2,
+      7.7
+     ],
+     "at": "S5+0.76"
+    },
+    "rest": "free"
+   },
+   "plate15": {
+    "float": {
+     "v": [
+      0.9,
+      -0.2,
+      0.04
+     ],
+     "w": [
+      0.5,
+      0.2,
+      8.0
+     ],
+     "at": "S5+0.80"
+    },
+    "rest": "free"
+   },
+   "plate16": {
+    "float": {
+     "v": [
+      0.6,
+      -0.1,
+      0.08
+     ],
+     "w": [
+      0.5,
+      0.2,
+      8.3
+     ],
+     "at": "S5+0.85"
+    },
+    "rest": "free"
+   },
+   "plate17": {
+    "float": {
+     "v": [
+      0.7,
+      0.0,
+      0.12
+     ],
+     "w": [
+      0.5,
+      0.2,
+      8.6
+     ],
+     "at": "S5+0.90"
     },
     "rest": "free"
    },
    "cup0": {
     "float": {
      "v": [
-      0.3,
-      -0.05,
-      0.08
+      0.45,
+      -0.06,
+      0.05
      ],
      "w": [
       1.5,
       0.8,
       1.2
      ],
-     "at": "S2+0.50"
+     "at": "S5+0.45"
     },
     "rest": "side"
    },
    "cup1": {
     "float": {
      "v": [
-      0.3,
+      0.45,
       0.0,
-      0.08
+      0.05
      ],
      "w": [
       1.5,
       0.8,
       1.2
      ],
-     "at": "S2+0.60"
+     "at": "S5+0.55"
     },
     "rest": "side"
    },
    "cup2": {
     "float": {
      "v": [
-      0.3,
-      0.05,
-      0.08
+      0.45,
+      0.06,
+      0.05
      ],
      "w": [
       1.5,
       0.8,
       1.2
      ],
-     "at": "S2+0.70"
+     "at": "S5+0.65"
     },
     "rest": "side"
+   },
+   "fork0": {
+    "float": {
+     "v": [
+      0.35,
+      -0.05,
+      0.12
+     ],
+     "w": [
+      0.5,
+      0.3,
+      3.0
+     ],
+     "at": "S4+0.15"
+    },
+    "rest": "side",
+    "mass": 0.2
+   },
+   "knife0": {
+    "float": {
+     "v": [
+      0.39999999999999997,
+      0.009999999999999995,
+      0.15
+     ],
+     "w": [
+      0.5,
+      0.3,
+      4.0
+     ],
+     "at": "S4+0.21"
+    },
+    "rest": "side",
+    "mass": 0.2
+   },
+   "spatula0": {
+    "float": {
+     "v": [
+      0.44999999999999996,
+      0.06999999999999999,
+      0.18
+     ],
+     "w": [
+      0.5,
+      0.3,
+      5.0
+     ],
+     "at": "S4+0.27"
+    },
+    "rest": "side",
+    "mass": 0.2
+   },
+   "ladle0": {
+    "float": {
+     "v": [
+      0.5,
+      0.13,
+      0.21
+     ],
+     "w": [
+      0.5,
+      0.3,
+      6.0
+     ],
+     "at": "S4+0.33"
+    },
+    "rest": "side",
+    "mass": 0.2
    },
    "toaster": {
     "float": {
      "v": [
-      0.12,
-      0.03,
+      0.2,
+      0.25,
       0.2
      ],
      "w": [
-      0.5,
+      0.8,
       0.7,
-      0.3
+      0.5
      ],
-     "at": "S4-0.4"
+     "at": "S4-0.05"
     },
     "rest": "side",
     "mass": 2
@@ -532,16 +844,16 @@
    "kettle": {
     "float": {
      "v": [
+      0.25,
       0.15,
-      0.06,
-      0.24
+      0.3
      ],
      "w": [
       0.6,
-      -0.4,
+      -0.9,
       0.5
      ],
-     "at": "S4-0.3"
+     "at": "S4+0.0"
     },
     "rest": "side",
     "mass": 1.5
@@ -551,14 +863,13 @@
      "v": [
       0.0,
       0.0,
-      0.1
+      0.0
      ],
      "w": [
       0,
       0,
-      0.5
-     ],
-     "at": "S4-0.2"
+      0
+     ]
     },
     "rest": "up",
     "mass": 1.2
@@ -757,14 +1068,14 @@
    "jogger": {
     "float": {
      "v": [
-      -0.1,
       0.0,
-      0.24
+      0.0,
+      0.1
      ],
      "w": [
-      0.05,
-      0.1,
-      0.2
+      0.0,
+      0.0,
+      0.0
      ]
     },
     "rest": "free",
@@ -797,6 +1108,26 @@
      0,
      0,
      0.0
+    ]
+   },
+   {
+    "id": "bowl",
+    "t0": 0.0,
+    "t1": "S1+0.2",
+    "to": [
+     0.3,
+     -0.05,
+     0.765
+    ]
+   },
+   {
+    "id": "pan",
+    "t0": 0.0,
+    "t1": "S4-0.08",
+    "to": [
+     -2.26,
+     -0.15,
+     0.93
     ]
    },
    {
@@ -1059,11 +1390,42 @@
    {
     "id": "dog",
     "t0": "S1+0.0",
-    "t1": "S6+0.8",
+    "t1": "S6-0.2",
     "to": [
-     -2.8,
-     3.2,
-     1.72
+     4.6,
+     6.4,
+     1.5
+    ],
+    "q": [
+     0,
+     0,
+     -90
+    ]
+   },
+   {
+    "id": "dog",
+    "t0": "S6-0.2",
+    "t1": "S7+0.3",
+    "to": [
+     0.2,
+     6.4,
+     1.7
+    ],
+    "q": [
+     0,
+     0,
+     -90
+    ],
+    "ease": "linear"
+   },
+   {
+    "id": "jogger",
+    "t0": "S1+0.0",
+    "t1": "S6-0.2",
+    "to": [
+     1.0,
+     5.4,
+     1.75
     ],
     "q": [
      0,
@@ -1072,19 +1434,81 @@
     ]
    },
    {
-    "id": "dog",
-    "t0": "S6+0.8",
-    "t1": "S7+1.0",
+    "id": "jogger",
+    "t0": "S6-0.2",
+    "t1": "S7+0.3",
     "to": [
-     2.9,
-     3.2,
-     1.8
+     1.9,
+     5.4,
+     1.82
     ],
     "q": [
      0,
      0,
      90
-    ]
+    ],
+    "ease": "linear"
+   },
+   {
+    "id": "pan",
+    "t0": "S4-0.08",
+    "t1": "S4+0.3",
+    "to": [
+     -1.95,
+     -0.4,
+     1.5
+    ],
+    "q": [
+     170,
+     30,
+     0
+    ],
+    "ease": "out"
+   },
+   {
+    "id": "pan",
+    "t0": "S4+0.3",
+    "t1": "S4+0.85",
+    "to": "nina.head",
+    "off": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "q": [
+     10,
+     80,
+     0
+    ],
+    "ease": "in"
+   },
+   {
+    "id": "pan",
+    "t0": "S4+0.85",
+    "t1": "S5+0.2",
+    "to": [
+     -2.15,
+     -1.3,
+     1.85
+    ],
+    "q": [
+     175,
+     20,
+     0
+    ],
+    "ease": "linear"
+   },
+   {
+    "id": "cup1",
+    "t0": "S5+1.05",
+    "t1": "S5+1.45",
+    "to": "nina.head",
+    "off": [
+     0.0,
+     0.0,
+     0.22
+    ],
+    "ease": "in"
    }
   ],
   "impulses": [
@@ -1103,31 +1527,31 @@
     ]
    },
    {
-    "t": "S3+0.3",
-    "id": "chair_far",
+    "t": "S5+0.22",
+    "id": "pan",
     "dv": [
-     0.0,
-     -0.55,
-     0.12
+     0.9,
+     0.5,
+     -0.1
     ],
     "dw": [
-     1.0,
-     0.0,
-     0.5
+     4.0,
+     2.0,
+     6.0
     ]
    },
    {
-    "t": "S4+0.2",
-    "id": "pan",
+    "t": "S5+1.47",
+    "id": "cup1",
     "dv": [
-     2.7,
-     -0.6,
-     0.95
+     0.6,
+     0.4,
+     0.5
     ],
     "dw": [
-     0,
-     0,
-     9.0
+     5.0,
+     3.0,
+     2.0
     ]
    }
   ],
@@ -1283,8 +1707,16 @@
    ],
    "style": "nina",
    "outfit": "ped_jogger",
-   "act": "swim",
-   "face": "determined"
+   "act": "pump",
+   "p": {
+    "rate": 2.4
+   },
+   "legs": {
+    "rate": 2.4,
+    "amp": 0.3,
+    "lift": 0.18
+   },
+   "face": "confused"
   },
   {
    "id": "commuter",
@@ -1304,13 +1736,14 @@
   {
    "t0": 0.0,
    "role": "hook",
-   "shows": "medium across the table: Max, half asleep, lifts a spoonful; the cornflakes and milk rise out of the bowl",
+   "shows": "medium from his left: Max mid-bite, spoon in his mouth; the cornflakes and milk lift out of the bowl in front of him",
    "reveals": "gravity is going",
    "shot": {
     "type": "medium",
-    "az": 30,
-    "height": 1.05,
-    "dist": 1.6,
+    "az": 62,
+    "height": 1.2,
+    "dist": 1.45,
+    "lens": 32,
     "move": "push",
     "amount": 0.12
    },
@@ -1319,7 +1752,7 @@
      "nina",
      "sit_chair",
      0.0,
-     "S3+0.1",
+     "S1-0.1",
      {
       "seat": 0.47
      }
@@ -1328,10 +1761,10 @@
      "nina",
      "eat",
      0.0,
-     "S0+1.6",
+     "S0+1.4",
      {
       "times": 1,
-      "stop": 0.75
+      "stop": 0.6
      }
     ],
     [
@@ -1346,20 +1779,20 @@
     [
      "nina",
      "look",
-     "S0+0.9",
+     "S0+0.8",
      null,
      {
       "at": [
        0.3,
-       -0.05,
-       1.05
+       -0.1,
+       1.15
       ]
      }
     ],
     [
      "nina",
      "face",
-     "S0+1.0",
+     "S0+0.9",
      null,
      {
       "face": "confused"
@@ -1367,28 +1800,77 @@
     ],
     [
      "nina",
+     "look",
+     "S0+1.5",
+     null,
+     {
+      "at": [
+       0.3,
+       -0.15,
+       1.6
+      ]
+     }
+    ],
+    [
+     "nina",
      "float",
-     "S3+0.1",
+     "S1-0.1",
      "S11-0.1",
      {
       "path": [
        [
-        "S3+1.0",
-        0.45,
+        "S1+0.7",
+        0.3,
         -0.62,
-        0.85
+        0.45
        ],
        [
-        "S4+1.2",
-        0.85,
-        -0.6,
-        1.0
+        "S2+0.45",
+        0.3,
+        -0.46,
+        0.28
        ],
        [
-        "S6+1.6",
-        1.3,
-        -0.3,
-        0.98
+        "S3+0.05",
+        0.3,
+        -0.48,
+        0.37
+       ],
+       [
+        "S3+0.35",
+        0.32,
+        -0.48,
+        0.33
+       ],
+       [
+        "S3+0.95",
+        -0.25,
+        -0.78,
+        0.55
+       ],
+       [
+        "S4-0.08",
+        -1.5,
+        -0.5,
+        0.5
+       ],
+       [
+        "S4+0.15",
+        -1.42,
+        -0.52,
+        0.52
+       ],
+       [
+        "S5+1.9",
+        -1.35,
+        -0.55,
+        0.55
+       ],
+       [
+        "S7+0.3",
+        -0.2,
+        -0.4,
+        0.72
        ],
        [
         "S8+0.4",
@@ -1411,37 +1893,37 @@
       ],
       "spin": [
        [
-        "S4+0.75",
+        "S3+0.35",
         0.0,
         0.0,
         0.0
        ],
        [
-        "S4+1.05",
-        -0.35,
-        0.0,
-        0.0
+        "S3+0.9",
+        0.35,
+        -0.7,
+        0.8
        ],
        [
-        "S4+1.4",
+        "S4-0.08",
         0.0,
-        0.0,
-        0.0
+        -0.15,
+        1.571
        ],
        [
-        "S6+0.15",
+        "S4+0.3",
         0.0,
         0.0,
-        0.0
+        1.571
        ],
        [
-        "S6+1.25",
-        6.283,
+        "S6+0.4",
         0.0,
-        0.0
+        0.0,
+        1.571
        ],
        [
-        "S6+1.27",
+        "S7+0.4",
         0.0,
         0.0,
         0.0
@@ -1484,23 +1966,23 @@
     ]
    ],
    "story": {
-    "narration": "At 8:14 on a Tuesday,",
-    "visible": "Max eats; flakes and a milk blob lift out of his bowl",
+    "narration": "What happens when gravity switches off mid-bite?",
+    "visible": "mid-bite; flakes and milk rise out of the bowl past his nose",
     "motivation": "breakfast",
-    "action": "spoon halfway, he stops and stares",
+    "action": "chewing, then he freezes and stares",
     "object": "flakes and milk float up",
     "environment": "morning kitchen",
-    "emotion": "sleepy -> puzzled",
-    "camera": "medium, push in",
+    "emotion": "sleepy -> confused",
+    "camera": "medium, from his left, push in",
     "sound": "crunch, then a rising shimmer",
-    "continuity": "Max seated, spoon in hand"
+    "continuity": "bowl on the table"
    }
   },
   {
-   "t0": "S0+1.7",
+   "t0": "S0+1.75",
    "role": "discovery",
-   "shows": "close: cornflakes and milk droplets drift up past his face; his eyes follow them up",
-   "reveals": "it's real",
+   "shows": "close: milk droplets and cornflakes drift up past his face; confusion turns into a delighted grin",
+   "reveals": "it's real, and it's brilliant",
    "shot": {
     "type": "close",
     "az": 70,
@@ -1520,7 +2002,7 @@
       "at": [
        0.25,
        -0.2,
-       1.6
+       1.7
       ]
      }
     ],
@@ -1535,20 +2017,22 @@
     ],
     [
      "nina",
-     "jolt",
-     "S0+2.6",
-     "S0+3.1",
-     {}
+     "face",
+     "S1-0.2",
+     null,
+     {
+      "face": "joy"
+     }
     ]
    ],
    "story": {
-    "narration": "gravity switched off.",
-    "visible": "flakes tumble upward past his eyes, a wobbling milk blob",
+    "narration": "(gravity off)",
+    "visible": "flakes tumble upward past his eyes; a wobbling milk blob",
     "motivation": "(the event)",
-    "action": "eyes and head follow the flakes up",
+    "action": "eyes follow the flakes; the grin arrives",
     "object": "flakes spin, milk wobbles",
-    "environment": "everything on the table stirs",
-    "emotion": "wonder",
+    "environment": "the table stirs",
+    "emotion": "confusion -> excitement",
     "camera": "close, slow push",
     "sound": "a soft whoosh, tinkling flakes",
     "continuity": "spoon still in hand"
@@ -1557,166 +2041,211 @@
   {
    "t0": "S1-0.15",
    "role": "reaction",
-   "shows": "low over the table: the bowl lifts away; the spoon spins out of his fingers; he grabs and misses",
-   "reveals": "his breakfast is leaving",
+   "shows": "low over the table: Max kicks off his chair (it tumbles away), rises and snatches at the cornflakes; the spoon spins off",
+   "reveals": "he goes after breakfast",
    "shot": {
     "type": "low",
     "az": 35,
     "height": 0.9,
-    "dist": 1.5
+    "dist": 1.6
    },
    "do": [
     [
      "nina",
      "reach",
-     "S1+0.0",
-     "S1+1.3",
+     "S1+0.05",
+     "S1+0.75",
+     {
+      "hand": "L",
+      "at": [
+       0.24,
+       -0.3,
+       1.35
+      ],
+      "arrive": 0.55,
+      "blend": 10
+     }
+    ],
+    [
+     "nina",
+     "reach",
+     "S1+0.5",
+     "S2-0.05",
      {
       "hand": "R",
       "at": [
-       0.33,
-       -0.15,
-       1.05
+       0.38,
+       -0.28,
+       1.45
       ],
-      "arrive": 0.7,
-      "blend": 12
+      "arrive": 0.6,
+      "blend": 10
      }
     ],
     [
      "nina",
      "face",
-     "S1+0.15",
+     "S1+0.0",
      null,
      {
-      "face": "surprised"
+      "face": "joy"
      }
     ],
     [
      "nina",
      "look",
-     "S1+0.1",
+     "S1+0.0",
      null,
      {
       "at": [
-       0.35,
-       -0.05,
-       1.3
+       0.3,
+       -0.15,
+       1.8
       ]
      }
     ]
    ],
    "story": {
-    "narration": "Max's breakfast left first.",
-    "visible": "bowl, spoon and flakes float off; his grab closes on air",
-    "motivation": "get it back",
-    "action": "a lunge with the right hand",
-    "object": "the spoon spins away",
-    "environment": "breakfast hangs in the air",
-    "emotion": "surprise",
+    "narration": "Max chased his cornflakes.",
+    "visible": "chair kicked away; two grabs at the flakes, both miss",
+    "motivation": "get his breakfast",
+    "action": "a kick-off and two snatches",
+    "object": "the chair tumbles; the spoon spins away",
+    "environment": "breakfast scattering upward",
+    "emotion": "excitement",
     "camera": "low angle across the table",
-    "sound": "a swish, a clink",
-    "continuity": "bowl rising to the ceiling"
+    "sound": "a chair clatter, a swish",
+    "continuity": "chair drifting behind him"
    }
   },
   {
-   "t0": "S2-0.2",
+   "t0": "S2-0.15",
    "role": "problem",
-   "shows": "insert at the counter: the wall cupboards burst open; plates and cups sail out, spinning",
-   "reveals": "it's not just breakfast",
+   "shows": "medium: drifting too high, Max reaches down and grabs the table edge with both hands; he steadies, relieved",
+   "reveals": "he gets a grip",
    "shot": {
-    "type": "fixed",
-    "pos": [
-     -0.6,
-     -2.1,
-     1.55
-    ],
-    "look": [
-     -2.2,
-     -0.9,
-     1.75
-    ],
-    "subject": [
-     -2.0,
-     -1.0,
-     1.8
-    ],
-    "lens": 24
+    "type": "medium",
+    "az": -35,
+    "height": 1.15,
+    "dist": 1.9,
+    "lens": 30
    },
    "do": [
     [
      "nina",
-     "face",
-     "S2",
-     null,
+     "reach",
+     "S2+0.0",
+     "S3+0.35",
      {
-      "face": "shock"
+      "hand": "R",
+      "at": [
+       0.08,
+       -0.17,
+       0.8
+      ],
+      "arrive": 0.3,
+      "blend": 10
      }
     ],
     [
      "nina",
-     "jolt",
+     "reach",
      "S2+0.1",
-     "S2+0.5",
-     {}
+     "S3+0.35",
+     {
+      "hand": "L",
+      "at": [
+       0.54,
+       -0.17,
+       0.8
+      ],
+      "arrive": 0.3,
+      "blend": 10
+     }
     ],
     [
      "nina",
      "look",
-     "S2+0.05",
+     "S2+0.0",
      null,
      {
       "at": [
-       -2.2,
-       -0.9,
-       1.75
+       0.3,
+       -0.1,
+       0.78
       ]
      }
     ],
     [
      "nina",
-     "point",
-     "S2+0.7",
-     "S3-0.25",
+     "face",
+     "S2+0.0",
+     null,
+     {
+      "face": "determined"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S2+0.8",
+     null,
+     {
+      "face": "relief"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S2+1.0",
+     null,
      {
       "at": [
-       -2.2,
-       -0.9,
-       1.9
+       1.2,
+       -1.6,
+       1.15
       ]
      }
     ]
    ],
    "story": {
-    "narration": "Then the plates.",
-    "visible": "six cupboard doors swing open, plates and cups float out spinning",
-    "motivation": "(escalation)",
-    "action": "doors bang open",
-    "object": "plates spin out like frisbees",
-    "environment": "the counter run",
-    "emotion": "shock",
-    "camera": "fixed, counter",
-    "sound": "creaks, china clinking",
-    "continuity": "plates airborne"
+    "narration": "He grabbed the table to steady himself.",
+    "visible": "both hands clamp on the table edge; his legs float up behind",
+    "motivation": "stop drifting",
+    "action": "a lunge down, a two-handed grip",
+    "object": "the table wobbles",
+    "environment": "kitchen floating round him",
+    "emotion": "relief",
+    "camera": "medium from the right",
+    "sound": "a wooden knock",
+    "continuity": "Max holding the table"
    }
   },
   {
    "t0": "S3-0.1",
    "role": "problem",
-   "shows": "full: his chair drifts out from under him; the far chair tumbles into the table; Max lifts off",
-   "reveals": "he is weightless too",
+   "shows": "wide: the table turns like a roundabout, flings the mug and cereal box off, knocks the far chair away; Max's grip slips and he tumbles backwards across the kitchen",
+   "reveals": "the table spins",
    "shot": {
-    "type": "full",
-    "az": 60,
-    "height": 1.2,
-    "dist": 2.6,
-    "move": "crane_up",
-    "amount": 0.3
+    "type": "fixed",
+    "pos": [
+     1.95,
+     -2.0,
+     1.7
+    ],
+    "look": [
+     -0.5,
+     -0.35,
+     0.85
+    ],
+    "subject": "nina.head",
+    "lens": 19
    },
    "do": [
     [
      "nina",
      "face",
-     "S3",
+     "S3+0.25",
      null,
      {
       "face": "panic"
@@ -1725,56 +2254,93 @@
     [
      "nina",
      "flail",
-     "S3+0.1",
+     "S3+0.4",
      "S4-0.1",
      {}
+    ],
+    [
+     "nina",
+     "look",
+     "S3+0.3",
+     null,
+     {
+      "at": [
+       0.3,
+       0.3,
+       0.8
+      ]
+     }
     ]
    ],
    "story": {
-    "narration": "The chairs.",
-    "visible": "both chairs float; the far one bangs into the table; Max rises out of his seat",
-    "motivation": "stay down",
-    "action": "arms windmill",
-    "object": "chairs tumble and collide",
-    "environment": "furniture in the air",
+    "narration": "The table had other plans.",
+    "visible": "the table spins, flinging things off; Max loses his grip and cartwheels away",
+    "motivation": "hold on",
+    "action": "fingers slip, arms windmill",
+    "object": "mug, box and carton fly; the far chair is knocked spinning",
+    "environment": "the whole room moving",
     "emotion": "panic",
-    "camera": "full, craning up",
-    "sound": "chair legs knock",
-    "continuity": "Max floating from here"
+    "camera": "wide, fixed",
+    "sound": "a scrape, clatters",
+    "continuity": "table turning in mid-air"
    }
   },
   {
-   "t0": "S4-0.1",
+   "t0": "S4-0.2",
    "role": "problem",
-   "shows": "high wide from the corner: toaster, kettle, table, everything afloat; a frying pan spins at Max and he ducks",
-   "reveals": "the whole kitchen",
+   "shows": "medium at the counter: Max slams into it; a drawer shoots open and cutlery floats out; the jolt pops the frying pan off the hob; it spins straight at his face and he ducks",
+   "reveals": "the pan",
    "shot": {
     "type": "fixed",
     "pos": [
-     2.35,
-     -2.2,
-     2.35
+     1.25,
+     1.25,
+     1.5
     ],
     "look": [
-     -0.6,
-     0.2,
-     1.1
+     -1.7,
+     -0.5,
+     1.15
     ],
     "subject": "nina.head",
-    "lens": 18
+    "lens": 24
    },
    "do": [
     [
      "nina",
-     "recoil",
-     "S4+0.75",
-     "S4+1.3",
-     {}
+     "brace",
+     "S4-0.1",
+     "S4+0.45",
+     {
+      "blend": 8
+     }
     ],
     [
      "nina",
      "face",
-     "S4+0.8",
+     "S4-0.05",
+     null,
+     {
+      "face": "pain"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     "S4+0.25",
+     null,
+     {
+      "at": [
+       -2.0,
+       -0.35,
+       1.45
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     "S4+0.35",
      null,
      {
       "face": "scared"
@@ -1782,200 +2348,145 @@
     ],
     [
      "nina",
+     "cower",
+     "S4+0.55",
+     "S4+1.15",
+     {
+      "blend": 8
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Then the frying pan came for him.",
+    "visible": "the impact opens a drawer; forks drift out; the pan spins at him; he ducks",
+    "motivation": "not get hit",
+    "action": "a thump into the counter, then a duck",
+    "object": "cutlery spins, the pan whirls",
+    "environment": "the counter",
+    "emotion": "pain -> fear",
+    "camera": "medium, fixed",
+    "sound": "a thud, a drawer rattle, a whoosh",
+    "continuity": "drawer open, cutlery floating"
+   }
+  },
+  {
+   "t0": "S5-0.15",
+   "role": "problem",
+   "shows": "over his shoulder: the pan smashes into the wall cupboards with a clang; every door bursts open and plates and cups spin out at him; he dodges a plate and a cup bonks his head",
+   "reveals": "the cupboards",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -0.35,
+     -2.05,
+     1.55
+    ],
+    "look": [
+     -1.55,
+     -0.75,
+     1.55
+    ],
+    "subject": "nina.head",
+    "lens": 18
+   },
+   "do": [
+    [
+     "nina",
      "look",
-     "S4+0.5",
+     "S5+0.1",
      null,
      {
       "at": [
-       -1.2,
-       -0.5,
-       1.4
+       -2.2,
+       -1.3,
+       1.85
       ]
-     }
-    ]
-   ],
-   "story": {
-    "narration": "The entire kitchen.",
-    "visible": "everything floats; a frying pan spins past his head as he ducks",
-    "motivation": "survive the flying pan",
-    "action": "a sharp duck",
-    "object": "pan whistles past, toaster tumbles",
-    "environment": "the kitchen is a zero-g mess",
-    "emotion": "fear",
-    "camera": "high wide from the corner",
-    "sound": "a whoosh past his ear",
-    "continuity": "pan flies on to the wall"
-   }
-  },
-  {
-   "t0": "S5-0.1",
-   "role": "discovery",
-   "shows": "exterior from across the road: a car rising, bins spilling, bikes, cones; the jogger swims, a neighbour flails, a commuter checks his hands",
-   "reveals": "the whole street",
-   "shot": {
-    "type": "fixed",
-    "pos": [
-     0.6,
-     11.5,
-     1.6
-    ],
-    "look": [
-     0.0,
-     5.6,
-     2.3
-    ],
-    "subject": [
-     -1.0,
-     6.5,
-     2.6
-    ],
-    "lens": 26,
-    "move": "zoom",
-    "amount": 0.08
-   },
-   "do": [
-    [
-     "nina",
-     "look_hands",
-     "S5",
-     "S6-0.1",
-     {
-      "blend": 10
-     }
-    ]
-   ],
-   "story": {
-    "narration": "Outside? Total chaos.",
-    "visible": "the street floats: car, bins, bikes, cones, ball and three different reactions",
-    "motivation": "(scale)",
-    "action": "pedestrians tumble, swim, stare",
-    "object": "a bin spills, a car drifts up",
-    "environment": "the whole street",
-    "emotion": "comedy",
-    "camera": "exterior, slow zoom",
-    "sound": "a car alarm, shouts",
-    "continuity": "street afloat"
-   }
-  },
-  {
-   "t0": "S6-0.15",
-   "role": "turn",
-   "shows": "medium: Max laughs, throws a superhero pose and does a somersault among the floating flakes",
-   "reveals": "he loves it",
-   "shot": {
-    "type": "fixed",
-    "pos": [
-     2.45,
-     1.7,
-     1.9
-    ],
-    "look": [
-     1.2,
-     -0.35,
-     1.15
-    ],
-    "subject": "nina.head",
-    "lens": 20
-   },
-   "do": [
-    [
-     "nina",
-     "fists_up",
-     "S6-0.1",
-     "S6+1.3",
-     {
-      "blend": 10
      }
     ],
     [
      "nina",
      "face",
-     "S6-0.1",
+     "S5+0.25",
      null,
      {
-      "face": "joy"
+      "face": "shock"
      }
-    ]
-   ],
-   "story": {
-    "narration": "Max decided this was the best day of his life.",
-    "visible": "Max poses and somersaults, grinning",
-    "motivation": "he thinks it's brilliant",
-    "action": "superhero pose, a full flip",
-    "object": "flakes swirl round him",
-    "environment": "kitchen still floating",
-    "emotion": "joy",
-    "camera": "medium, push in",
-    "sound": "a whoop",
-    "continuity": "Max upright again after the flip"
-   }
-  },
-  {
-   "t0": "S6+1.45",
-   "role": "reaction",
-   "shows": "over his shoulder to the window: a dog drifts past outside, paddling; Max does a double take",
-   "reveals": "the dog",
-   "shot": {
-    "type": "fixed",
-    "pos": [
-     1.0,
-     -1.6,
-     1.45
     ],
-    "look": [
-     -0.1,
-     2.6,
-     1.5
-    ],
-    "subject": [
-     0.0,
-     2.45,
-     1.5
-    ],
-    "lens": 26
-   },
-   "do": [
     [
      "nina",
-     "look",
-     "S6+1.5",
-     null,
-     {
-      "at": [
-       0.0,
-       3.0,
-       1.55
-      ]
-     }
+     "recoil",
+     "S5+0.75",
+     "S5+1.2",
+     {}
     ],
     [
      "nina",
      "jolt",
-     "S6+1.9",
-     "S6+2.3",
+     "S5+1.45",
+     "S5+1.85",
      {}
     ],
     [
      "nina",
      "face",
-     "S6+1.95",
+     "S5+1.5",
      null,
      {
-      "face": "surprised"
+      "face": "annoyed"
      }
     ]
    ],
    "story": {
-    "narration": "(best day)",
-    "visible": "a golden dog floats past the window paddling all four legs",
-    "motivation": "(comic aside)",
-    "action": "a double take",
-    "object": "the dog's legs paddle, tail wags",
-    "environment": "the street through the window",
-    "emotion": "amazement",
+    "narration": "It missed, and burst the cupboards open.",
+    "visible": "clang; six doors fly open; plates frisbee out; a cup bounces off his head",
+    "motivation": "survive the china",
+    "action": "a dodge, then a bonk",
+    "object": "plates and cups everywhere",
+    "environment": "cupboards hanging open",
+    "emotion": "shock -> annoyed",
     "camera": "over the shoulder, fixed",
-    "sound": "a muffled woof",
-    "continuity": "dog continues off to the right"
+    "sound": "clang, creaks, china clinking, a bonk",
+    "continuity": "plates airborne, doors open"
+   }
+  },
+  {
+   "t0": "S6-0.15",
+   "role": "discovery",
+   "shows": "street, medium tracking pan: a jogger keeps running in mid-air, legs pumping, completely confused; behind him the dog paddles past, a neighbour flails, the car and bins rise",
+   "reveals": "the street",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     3.2,
+     3.9,
+     1.75
+    ],
+    "look": "zg:jogger",
+    "subject": "zg:jogger",
+    "lens": 34
+   },
+   "do": [
+    [
+     "nina",
+     "look_hands",
+     "S6",
+     "S7-0.1",
+     {
+      "blend": 10
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Outside, a jogger refused to stop jogging.",
+    "visible": "the jogger runs on air, getting nowhere, baffled; dog, neighbour, car and bins float behind",
+    "motivation": "(comic aside)",
+    "action": "-",
+    "object": "legs and arms pump; the dog paddles",
+    "environment": "the whole street afloat",
+    "emotion": "comedy",
+    "camera": "medium, panning with him",
+    "sound": "a car alarm, distant shouts, a woof",
+    "continuity": "street afloat"
    }
   },
   {
@@ -2015,7 +2526,7 @@
     ]
    ],
    "story": {
-    "narration": "Then he saw the fridge.",
+    "narration": "Then the fridge broke free.",
     "visible": "Max's smile drops, his eyes lock on something big",
     "motivation": "fear",
     "action": "head snaps round",
@@ -2114,7 +2625,7 @@
     ]
    ],
    "story": {
-    "narration": "Two hundred kilos of fridge...",
+    "narration": "Two hundred kilos,",
     "visible": "the fridge fills the top of frame over his head",
     "motivation": "(threat)",
     "action": "Max presses his palms up against it",
@@ -2150,7 +2661,7 @@
     ]
    ],
    "story": {
-    "narration": "drifting right above him.",
+    "narration": "right above his head.",
     "visible": "he strains against it",
     "motivation": "push it away",
     "action": "arms locked, straining",
@@ -2214,7 +2725,7 @@
     ]
    ],
    "story": {
-    "narration": "And everything was starting...",
+    "narration": "And everything started sinking.",
     "visible": "every object sinks a little; the fridge drops towards his head",
     "motivation": "(deadline)",
     "action": "he glances at the floor",
@@ -2227,7 +2738,7 @@
    }
   },
   {
-   "t0": "S9+1.6",
+   "t0": "S9+1.0",
    "role": "suspense",
    "shows": "close: he looks up at the fridge, then at us; pure panic",
    "reveals": "he has to go",
@@ -2242,7 +2753,7 @@
     [
      "nina",
      "look",
-     "S9+1.6",
+     "S9+1.0",
      null,
      {
       "at": [
@@ -2255,7 +2766,7 @@
     [
      "nina",
      "face",
-     "S9+1.7",
+     "S9+1.05",
      null,
      {
       "face": "panic"
@@ -2264,7 +2775,7 @@
     [
      "nina",
      "look",
-     "S9+2.4",
+     "S9+1.45",
      null,
      {
       "at": [
@@ -2276,7 +2787,7 @@
     ]
    ],
    "story": {
-    "narration": "to sink.",
+    "narration": "(panic)",
     "visible": "his eyes flick up to the fridge and back",
     "motivation": "survive",
     "action": "a gulp",
@@ -2318,7 +2829,7 @@
     ]
    ],
    "story": {
-    "narration": "Max swam for his life.",
+    "narration": "So Max swam for his life.",
     "visible": "he breaststrokes away as the fridge comes down behind him",
     "motivation": "get out from under it",
     "action": "frantic swimming strokes",
@@ -2339,7 +2850,7 @@
     "type": "fixed",
     "pos": [
      -1.6,
-     -2.15,
+     -2.0,
      1.15
     ],
     "look": [
@@ -2366,7 +2877,7 @@
     ]
    ],
    "story": {
-    "narration": "Everything came crashing down.",
+    "narration": "Gravity came back all at once.",
     "visible": "everything falls at once; china shatters; Max lands on the floor",
     "motivation": "(consequence)",
     "action": "Max thumps down sitting",
@@ -2411,7 +2922,9 @@
      "cower",
      "S11+0.9",
      "S12-0.4",
-     {}
+     {
+      "blend": 8
+     }
     ]
    ],
    "story": {
@@ -2482,7 +2995,7 @@
     ]
    ],
    "story": {
-    "narration": "The fridge missed him by an inch.",
+    "narration": "The fridge missed by an inch.",
     "visible": "the fridge smashes down right behind his back, the floor cracks",
     "motivation": "(fate)",
     "action": "a full-body jolt, then a look back",
@@ -2597,7 +3110,7 @@
     ]
    ],
    "story": {
-    "narration": "Then his breakfast came back.",
+    "narration": "Then breakfast came back too.",
     "visible": "the milk, then the bowl, then the flakes land on his head",
     "motivation": "(fate)",
     "action": "two flinches",

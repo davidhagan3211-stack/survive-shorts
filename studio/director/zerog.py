@@ -12,7 +12,7 @@ Board key "zerog":
    "attach":   [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z], "flip": false}]  held / worn
    "drop_to":  [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z], "flip": true}]  falls exactly onto an
                 anchor at t1 (a ballistic arc under the gravity of the moment), then stays attached (bowl on head)
-   "glide_to": [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z], "q": [x,y,z] deg (optional end turn)}]  eases from wherever it floats into a moving
+   "glide_to": [{"id": id, "t0": t, "t1": t, "to": anchor, "off": [x,y,z], "q": [x,y,z] deg (optional end turn), "ease": inout|linear|in|out}]  eases from wherever it floats into a moving
                 anchor (a floating cushion drifting into his hand); follow with an "attach" from t1
    "pushers":  [anchor names]  points that shove floating things out of the way (Max's hands, head, pelvis)
    "gravity_regions": {"street": [[t, g], ...]}  a region with its own timing (cut-away shots overlap in film time)
@@ -143,7 +143,8 @@ class ZeroG:
                     b.glideq = b.q.copy()
                 if f0 <= f <= f1:
                     k = (f - f0) / max(1, f1 - f0)
-                    k = k * k * (3 - 2 * k)
+                    e_ = a.get("ease", "inout")        # (2026-12-04) "linear" keeps speed through waypoints (a thrown pan)
+                    k = k if e_ == "linear" else (k * k if e_ == "in" else (1 - (1 - k) ** 2 if e_ == "out" else k * k * (3 - 2 * k)))
                     tgt = self.anchor(a["to"], f) + Vector(a.get("off", (0, 0, 0)))
                     newp = b.glide0.lerp(tgt, k)
                     b.v = (newp - b.p) * self.fps
