@@ -100,7 +100,8 @@ def build(coll, sc):
         "brush": principled("t_brush", hexc("#d8d2c4"), 0.7),
         "eye": principled("t_eye", hexc("#e8f6ff"), 0.3, emit=hexc("#bfe6ff"), emit_s=0.0),
         "led": principled("t_led", hexc("#38ff8c"), 0.3, emit=hexc("#38ff8c"), emit_s=0.0),
-        "lock": principled("t_lock", hexc("#ff3b30"), 0.4, emit=hexc("#ff3b30"), emit_s=6.0),
+        "lock": principled("t_lock", hexc("#e0201a"), 0.4, emit=hexc("#ff2a1f"), emit_s=1.6),
+        "lockhole": principled("t_lockhole", hexc("#3a0806"), 0.6),
         "dock": principled("t_dock", hexc("#e9ecef"), 0.3, coat=0.5),
     }
     objs = {}
@@ -112,6 +113,11 @@ def build(coll, sc):
     box("t_wallB", (0, 62, 60), (200, 1, 60), M["wall"], coll, 0)
     box("t_skirt", (0, 60.5, 2.5), (200, 0.6, 2.5), M["top"], coll, 0)
     box("t_wallL", (-96, -40, 60), (1, 200, 60), M["wall"], coll, 0)
+    # (2026-12-04) the room closes for low/up shots: ceiling + far walls, seen by the camera only (no shadows, no bounce)
+    for nm, loc, half in (("t_ceil", (0, -40, 121), (220, 220, 1)), ("t_wallR", (120, -40, 60), (1, 220, 62)),
+                          ("t_wallF", (0, -170, 60), (220, 1, 62))):
+        o = box(nm, loc, half, M["wall"], coll, 0)
+        o.visible_shadow = False; o.visible_diffuse = False
     # the table and its contents
     x0, x1, y0, y1, tz = TABLE
     box("t_table", ((x0 + x1) / 2, (y0 + y1) / 2, tz - 0.9), ((x1 - x0) / 2, (y1 - y0) / 2, 0.9), M["wood"], coll, 0.3)
@@ -180,12 +186,15 @@ def build(coll, sc):
     cam_dot.location = (0, hl - 0.18, 0)
     lock = bpy.data.objects.new("padlock", None); coll.objects.link(lock); lock.parent = ph
     lock.location = (0, 1.4, ht + 0.03)
-    lb = box("padlock_body", (0, 0, 0.01), (0.75, 0.55, 0.01), M["lock"], coll, 0, parent=lock)
-    sh = cyl("padlock_shackle", 0.55, 0.0, 0.02, M["lock"], coll, seg=16, arc=(0, math.pi), r_in=0.38)
-    sh.parent = lock; sh.location = (0, 0.5, 0)
-    for o in (lb, sh):
+    lb = box("padlock_body", (0, 0, 0.01), (0.8, 0.62, 0.01), M["lock"], coll, 0, parent=lock)
+    sh = cyl("padlock_shackle", 0.5, 0.0, 0.02, M["lock"], coll, seg=16, arc=(0, math.pi), r_in=0.3)
+    sh.parent = lock; sh.location = (0, 0.6, 0)
+    sl = [box("padlock_leg", (sx * 0.4, 0.62, 0.01), (0.1, 0.06, 0.01), M["lock"], coll, 0, parent=lock) for sx in (-1, 1)]
+    kh = cyl("padlock_keyhole", 0.14, 0.02, 0.035, M["lockhole"], coll, seg=12); kh.parent = lock; kh.location = (0, 0.08, 0)
+    ks = box("padlock_keyslot", (0, -0.16, 0.028), (0.05, 0.17, 0.008), M["lockhole"], coll, 0, parent=lock)
+    for o in (lb, sh, kh, ks, *sl):
         o.hide_render = True
-    objs["padlock"] = lock; objs["padlock_parts"] = [lb, sh]; objs["phone"] = ph
+    objs["padlock"] = lock; objs["padlock_parts"] = [lb, sh, kh, ks, *sl]; objs["phone"] = ph
     # the robot vacuum (origin on the floor at its centre, facing -y) + its dock
     vac = bpy.data.objects.new("vacuum", None); coll.objects.link(vac)
     vac.location = (-70.0, -14.0, 0.0)

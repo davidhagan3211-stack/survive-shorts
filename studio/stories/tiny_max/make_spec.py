@@ -262,7 +262,7 @@ B("S13+3.5", "twist", "close: Max stares down at the lock, utterly unimpressed",
   st("(pause)", "Max's flat stare", "-", "a slow look up", "-", "-", "deadpan", "close", "silence", "-"))
 # S14 "The vacuum, however, recognised him immediately."
 B("S14-0.1", "suspense", "low wide: across the floor the vacuum turns towards him; its eye flicks from white to red; it comes",
-  "it's back", {"type": "fixed", "pos": [4.0, -49.0, 1.8], "look": [24.0, -40.0, 2.6], "subject": "mv:vacuum", "lens": 26, "fstop": 5.6},
+  "it's back", {"type": "fixed", "pos": [-6.0, -52.0, 2.2], "look": [22.0, -40.0, 2.0], "subject": "mv:vacuum", "lens": 30, "fstop": 5.6},
   [[M, "face", "S14+0.0", None, {"face": "unimpressed"}], [M, "jolt", "S14+0.4", "S14+0.8", {}],
    [M, "turn", "S14+0.55", "S14+1.8", {"toward": [30.0, -40.0]}], [M, "look", "S14+0.9", None, {"at": [30.0, -40.0, 3.0]}]],
   st("The vacuum, however,", "the vacuum's eye turns red; it rolls towards the phone", "(the machine)", "-",
