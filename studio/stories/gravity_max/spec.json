@@ -919,7 +919,7 @@
    "reveals": "overconfidence",
    "shot": {
     "type": "medium",
-    "az": 40,
+    "az": -40,
     "height": 1.6,
     "move": "push",
     "amount": 0.15
@@ -1360,9 +1360,9 @@
    "shot": {
     "type": "fixed",
     "pos": [
-     1.15,
-     -0.15,
-     2.35
+     0.6,
+     -0.4,
+     2.3
     ],
     "look": "zg:table",
     "aim_dz": -0.6,

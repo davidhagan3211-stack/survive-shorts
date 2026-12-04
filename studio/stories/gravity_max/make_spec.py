@@ -55,7 +55,7 @@ B("S2", "turn", "full: Max lets go and floats up out of his chair, staring at hi
      "lifts off, examines his hands", "the chair tips and floats away", "kitchen in zero gravity",
      "wonder", "full shot, craning up with him", "a rising shimmer, chair legs scraping", "Max airborne from now on"))
 B("S2+2.55", "reaction", "medium: a superhero pose in mid-air, very pleased with himself",
-  "overconfidence", {"type": "medium", "az": 40, "height": 1.6, "move": "push", "amount": 0.15},
+  "overconfidence", {"type": "medium", "az": -40, "height": 1.6, "move": "push", "amount": 0.15},
   [[M, "fists_up", "S2+2.6", "S3-0.1", {"blend": 12}], [M, "face", "S2+2.6", None, {"face": "smug"}]],
   st("he assumed it was a superpower.", "Max strikes a superhero pose, floating, grinning", "he thinks he's special",
      "fists up, chest out", "flakes drift around him like confetti", "floating breakfast around him",
@@ -113,7 +113,7 @@ B("S6+3.0", "reaction", "medium at ceiling height: the penny drops; he looks dow
      "dawning fear", "medium at his height", "a gulp", "still at the ceiling"))
 # ---- S7 "What goes up..."
 B("S7", "suspense", "beside his head at the ceiling, looking straight down to the hard floor, chairs hanging in between",
-  "it's a long way down", {"type": "fixed", "pos": [1.15, -0.15, 2.35], "look": "zg:table", "aim_dz": -0.6, "subject": "zg:table", "lens": 22, "move": "zoom", "amount": 0.25},
+  "it's a long way down", {"type": "fixed", "pos": [0.6, -0.4, 2.3], "look": "zg:table", "aim_dz": -0.6, "subject": "zg:table", "lens": 22, "move": "zoom", "amount": 0.25},
   [[M, "flail", "S7", "S8", {}], [M, "face", "S7", None, {"face": "scared"}]],
   st("What goes up...", "his view: the floor 2 metres below, floating chairs and flakes", "(his fear)",
      "his hands shake into view", "a chair turns slowly beneath him", "the floor waiting", "dread",
