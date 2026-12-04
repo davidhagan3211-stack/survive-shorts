@@ -21,7 +21,7 @@ def B(t0, role, shows, reveals, shot, do, story):
 
 SEAT = [1.5, -1.2]                  # where Max lands (sitting on the floor, facing -y: towards the camera side)
 FR_HANG = [1.5, -0.2, 1.95]         # the fridge, lying on its back, hangs over him
-FR_LOW = [1.5, -0.45, 1.55]          # ... and sinks after him
+FR_LOW = [1.5, -0.45, 1.66]          # ... and sinks after him
 FR_LAND = [1.5, -0.5, 0.36]         # lands ~8 cm behind his head (he flinches forward, never back into it)
 FR_Q = [0, 90, 0]                    # door side down, long axis along x
 CEIL_BOWL = [1.5, -1.17, 2.47]
@@ -125,9 +125,9 @@ B("S9-0.1", "suspense", "wide: everything begins to drift down: chairs, plates, 
   st("And everything started sinking.", "every object sinks a little; the fridge drops towards his head", "(deadline)",
      "he glances at the floor", "objects sag", "kitchen", "realisation", "wide", "a groan of the house", "fridge sinking"))
 B("S9+1.0", "suspense", "close: he looks up at the fridge, then at us; pure panic",
-  "he has to go", {"type": "close", "az": 12, "height": 0.95, "rel": True, "dist": 1.0, "lens": 30, "aim_dz": 0.14, "move": "push", "amount": 0.08},
-  [[M, "look", "S9+1.0", None, {"at": [1.5, -0.3, 1.9]}], [M, "face", "S9+1.05", None, {"face": "panic"}],
-   [M, "look", "S9+1.45", None, {"at": [1.5, -2.3, 1.2]}]],
+  "he has to go", {"type": "close", "az": 12, "height": 1.04, "rel": True, "dist": 1.0, "lens": 30, "aim_dz": 0.06, "move": "push", "amount": 0.08},
+  [[M, "look", "S9+0.95", None, {"at": [1.5, -2.3, 1.25]}], [M, "face", "S9+1.0", None, {"face": "panic"}],
+   [M, "look", "S9+1.35", None, {"at": [1.5, -0.3, 1.9]}], [M, "look", "S9+1.6", None, {"at": [1.5, -2.3, 1.25]}]],
   st("(panic)", "his eyes flick up to the fridge and back", "survive", "a gulp", "-", "kitchen", "panic",
      "close", "silence", "fridge 40 cm lower"))
 # ---- S10 "Max swam for his life."
@@ -205,27 +205,30 @@ PALETTE = {"k_wall": "#f2e6cf", "k_cab": "#2f72cc", "k_chair": "#ec5a34", "k_til
            "cushion_m": "#ea2f6d", "k_china_rim": "#ff6b3d", "bowl_m": "#ff4a28", "cbox_m": "#ffc21f", "milk_b": "#2f7fe6",
            "mug_m": "#22b8dc", "kettle_m": "#ff3d2e"}
 DANGER0, DANGER1, CRASH = "S7-0.3", "S7+0.35", "S11-0.1"
-EXPOSURE = [[0, -0.35], [DANGER0, -0.35], [DANGER1, -0.62], [CRASH + "", -0.62], [CRASH, -0.62],
+EXPOSURE = [[0, -0.35], [DANGER0, -0.35], [DANGER1, -0.48], [CRASH + "", -0.48], [CRASH, -0.48],
             ["S11-0.08", 0.4], ["S11+0.1", -0.2], ["S12-0.06", -0.25], ["S12+0.02", -0.25], ["S12+0.05", 0.3],
             ["S12+0.25", -0.25], ["S13-0.3", -0.22]]
 EXPOSURE = [k for i, k in enumerate(EXPOSURE) if i == 0 or k[0] != EXPOSURE[i - 1][0]]
-LIGHT_KEYS = {"k_sun": [[0, 1.15], [DANGER0, 1.15], [DANGER1, 0.4], ["S11-0.12", 0.4], ["S11-0.06", 1.2]],
-              "k_window": [[0, 1.1], [DANGER0, 1.1], [DANGER1, 0.5], ["S11-0.12", 0.5], ["S11-0.06", 1.1]],
-              "k_fill": [[0, 1.1], [DANGER0, 1.1], [DANGER1, 0.6], ["S11-0.12", 0.6], ["S11-0.06", 1.1]],
-              "k_pendant": [[0, 1.3, "#ffcf8a"], [DANGER0, 1.3, "#ffcf8a"], [DANGER1, 1.7, "#ff7a4a"], ["S11-0.12", 1.7, "#ff7a4a"],
+LIGHT_KEYS = {"k_sun": [[0, 1.15], [DANGER0, 1.15], [DANGER1, 0.7], ["S11-0.12", 0.7], ["S11-0.06", 1.2]],
+              "k_window": [[0, 1.1], [DANGER0, 1.1], [DANGER1, 0.7], ["S11-0.12", 0.7], ["S11-0.06", 1.1]],
+              "k_fill": [[0, 1.1], [DANGER0, 1.1], [DANGER1, 0.95], ["S11-0.12", 0.95], ["S11-0.06", 1.1]],
+              "k_pendant": [[0, 1.3, "#ffcf8a"], [DANGER0, 1.3, "#ffcf8a"], [DANGER1, 1.4, "#ffa070"], ["S11-0.12", 1.4, "#ffa070"],
                             ["S11-0.06", 1.3, "#ffcf8a"]]}
 ADD_LIGHTS = [  # the fridge's own light, glowing out of the open door while it hangs over him
     {"name": "fridge_glow", "type": "POINT", "at": [-1.97, 2.0, 1.2], "energy": 70, "color": "#a8dcff", "parent": "fridge",
      "keys": [[0, 0], ["S7+0.35", 0], ["S7+0.7", 1], ["S12-0.6", 1], ["S12-0.45", 0]]},
     # a red danger rim from beyond the fridge onto Max while he's under it
-    {"name": "danger_rim", "type": "AREA", "at": [2.4, 0.9, 2.3], "aim": [1.5, -0.3, 1.2], "energy": 160, "size": 1.2,
-     "color": "#ff4a2a", "keys": [[0, 0], [DANGER0, 0], [DANGER1, 1], ["S11-0.12", 1], ["S11-0.06", 0]]},
+    {"name": "danger_rim", "type": "SPOT", "at": [2.4, 0.9, 2.3], "aim": [1.5, -0.3, 1.2], "energy": 45, "cone": 28,
+     "color": "#ff5a3a", "keys": [[0, 0], [DANGER0, 0], [DANGER1, 1], ["S11-0.12", 1], ["S11-0.06", 0]]},
+    # (QC: Max went black under the fridge) a cool front fill keeps his face readable while the room is dark
+    {"name": "danger_fill", "type": "AREA", "at": [1.9, -2.1, 1.0], "aim": [1.5, -0.3, 1.45], "energy": 90, "size": 1.0,
+     "color": "#cfe0ff", "keys": [[0, 0], [DANGER0, 0], [DANGER1, 1], ["S11-0.12", 1], ["S11-0.06", 0]]},
     # the payoff + punchline: a warm key on Max where he lands, so his face pops
     {"name": "hero_key", "type": "SPOT", "at": [1.5, -2.2, 1.9], "aim": [1.5, -1.2, 0.75], "energy": 140, "cone": 45,
      "color": "#fff0d8", "keys": [[0, 0], ["S12-0.5", 0], ["S12+0.3", 1]]}]
 #   grade: [t, saturation, contrast, vignette, "#tint", tint amount]
-GRADE = [[0, 1.1, 5, 0.08], [DANGER0, 1.1, 5, 0.08], [DANGER1, 0.98, 12, 0.38, "#3d5fa8", 0.16],
-         ["S11-0.12", 0.96, 13, 0.42, "#3d5fa8", 0.18], ["S11-0.06", 1.14, 10, 0.15], ["S12+0.6", 1.12, 8, 0.12],
+GRADE = [[0, 1.1, 5, 0.08], [DANGER0, 1.1, 5, 0.08], [DANGER1, 1.0, 10, 0.3, "#3d5fa8", 0.12],
+         ["S11-0.12", 1.0, 11, 0.34, "#3d5fa8", 0.13], ["S11-0.06", 1.08, 9, 0.14], ["S12+0.6", 1.06, 7, 0.12],
          ["S13-0.3", 1.1, 6, 0.1, "#ffb060", 0.05], ["S14e+0.35", 1.1, 7, 0.14, "#ffb060", 0.04]]
 spec = {
     "name": "gravity_rework", "title": "WHAT IF GRAVITY DISAPPEARED? (Max)",
@@ -317,6 +320,7 @@ spec = {
                      {"id": "milkblob", "t0": "S1+0.6", "t1": "S6+0.5", "to": CEIL_MILK},
                      *[{"id": fid, "t0": "S1+0.6", "t1": "S6+1.0",
                         "to": [CEIL_BOWL[0] + 0.12 * ((k % 3) - 1), CEIL_BOWL[1] + 0.1 * ((k // 3) - 1), 2.52]} for k, fid in enumerate(flk)],
+                     {"id": "chair_max", "t0": "S3-0.15", "t1": "S3+1.3", "to": [-0.9, 1.75, 1.7], "q": [70, 25, 140], "ease": "out"},
                      {"id": "fridge", "t0": "S7-0.2", "t1": "S8+0.6", "to": FR_HANG, "q": FR_Q},
                      {"id": "fridge", "t0": "S9+0.0", "t1": "S12-0.45", "to": FR_LOW, "q": FR_Q},
                      {"id": "dog", "t0": "S1+0.0", "t1": "S6-0.2", "to": [4.6, 6.4, 1.5], "q": [0, 0, -90]},
