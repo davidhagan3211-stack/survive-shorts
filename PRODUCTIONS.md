@@ -20,3 +20,4 @@
 | 2026-12-04 06:57 | gravity_v3_preview | preview | True | WARN | 39.1 | 302 | 0 | 0 | 0.0 | 2.42 | 47279857750 |
 | 2026-12-04 07:09 | blizzard_v12_preview | preview | True | WARN | 3.9 | 58 | 0 | 0 | 0.0 | 0.46 | 47285598757 |
 | 2026-12-04 07:21 | gravity_v4_preview | preview | True | WARN | 8.7 | 95 | 20 | 92 | 0.0 | 0.76 | 47286537582 |
+| 2026-12-04 07:24 | blizzard_v13_preview | preview | True | WARN | 5.2 | 59 | 0 | 0 | 0.0 | 0.47 | 47287605178 |
