@@ -2,7 +2,7 @@
 (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID = encrypted GitHub secrets); the token is never printed.
 
 python3 studio/ci/notify.py text "message"
-python3 studio/ci/notify.py file video|photo|document PATH "caption"
+python3 studio/ci/notify.py file video|photo|document|audio PATH "caption"
 python3 studio/ci/notify.py delivery PRODUCTION_DIR          video + storyboard + QC report + summary
 Every message starts with the channel's prefix. Exit 0 even when Telegram is not configured (prints a note).
 """
@@ -63,7 +63,7 @@ def send_file(kind, path, caption=""):
         p, caption = small, caption + "\n(compressed copy for Telegram; full quality in the GitHub artifact)"
     if kind == "photo" and p.stat().st_size > 9 * 2 ** 20:
         kind = "document"
-    method = {"video": "sendVideo", "photo": "sendPhoto", "document": "sendDocument"}[kind]
+    method = {"video": "sendVideo", "photo": "sendPhoto", "document": "sendDocument", "audio": "sendAudio"}[kind]
     fields = {"chat_id": CHAT, "caption": (PREFIX + caption)[:1024]}
     if kind == "video":
         fields["supports_streaming"] = "true"
