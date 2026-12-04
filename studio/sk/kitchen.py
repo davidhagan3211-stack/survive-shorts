@@ -403,7 +403,9 @@ def _chaos(coll, M, props, sizes, street, X0, Y1):
             pts.append(p.copy())
         v, f, _ = loft([(q, 0.012 * (1 - j / 5)) for j, q in enumerate(pts)], seg=4)
         mesh_obj("k_crack_line", v, f, crm, coll=coll).parent = cr
-    cr.scale = (1, 1, 0.2); cr.hide_render = True
+    cr.scale = (1, 1, 0.2)
+    for o in [cr] + list(cr.children):          # hidden until the renderer shows it (children do not inherit hide_render)
+        o.hide_render = True
     out["crack"] = cr
     # street: second bike, cones, ball, third bin, and a dog (floats past the window, paddling)
     street2 = {}

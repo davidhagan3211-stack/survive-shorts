@@ -880,7 +880,8 @@ if KS is not None:
             FS = ZS.get("flake_scale", 1.0)              # (2026-12-04) gravity_rework: 2.2 = readable on a phone
             bodies[fid] = (c, (0.011 * FS, 0.009 * FS, 0.0025 * FS), q)
             ZS["bodies"].setdefault(fid, {"particle": True, "mass": 0.01, "rest": "free",
-                                          "float": {"v": [rflake.uniform(-0.05, 0.05), rflake.uniform(-0.05, 0.05), rflake.uniform(0.08, 0.32)],
+                                          "float": {"v": [rflake.uniform(-0.05, 0.05), rflake.uniform(-0.05, 0.05),
+                                                          rflake.uniform(0.08, 0.32) * ZS.get("flakes_v", 1.0)],
                                                     "w": [rflake.uniform(-4, 4), rflake.uniform(-4, 4), rflake.uniform(-3, 3)],
                                                     "at": ZS.get("flakes_at")}})
             if not ANIMATIC:
@@ -1012,7 +1013,7 @@ if KS is not None:
                     sh.rotation_euler = (0, 0, a_ + 4 * u)
                     sh.keyframe_insert("location", frame=fb + j); sh.keyframe_insert("rotation_euler", frame=fb + j)
         if board.get("crack") and board["crack"] in ZG_OUT and CH.get("crack"):
-            hits = [e for e in events if e["type"] == "crash" and e.get("who") == board["crack"]]
+            hits = [e for e in events if e["type"] in ("crash", "land_on") and e.get("who") == board["crack"]]   # drop_to lands with land_on
             if hits and not ANIMATIC:
                 cr = CH["crack"]; c0 = ZG_OUT[board["crack"]][hits[0]["f"]][0]
                 cr.location = (c0.x + 0.45, c0.y, 0.0)          # the fridge lands face down: the crack spreads from its edge

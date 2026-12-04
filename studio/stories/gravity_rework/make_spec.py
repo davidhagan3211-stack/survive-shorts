@@ -77,7 +77,7 @@ B("S4-0.1", "problem", "high wide from the corner: toaster, kettle, table, every
      "high wide from the corner", "a whoosh past his ear", "pan flies on to the wall"))
 # ---- S5 "Outside? Total chaos."
 B("S5-0.1", "discovery", "exterior from across the road: a car rising, bins spilling, bikes, cones; the jogger swims, a neighbour flails, a commuter checks his hands",
-  "the whole street", {"type": "fixed", "pos": [0.6, 13.6, 1.7], "look": [0.0, 5.6, 2.0], "subject": [-1.0, 6.5, 2.6], "lens": 20,
+  "the whole street", {"type": "fixed", "pos": [0.6, 11.5, 1.6], "look": [0.0, 5.6, 2.3], "subject": [-1.0, 6.5, 2.6], "lens": 26,
                        "move": "zoom", "amount": 0.08},
   [[M, "look_hands", "S5", "S6-0.1", {"blend": 10}]],
   st("Outside? Total chaos.", "the street floats: car, bins, bikes, cones, ball and three different reactions", "(scale)",
@@ -85,13 +85,13 @@ B("S5-0.1", "discovery", "exterior from across the road: a car rising, bins spil
      "exterior, slow zoom", "a car alarm, shouts", "street afloat"))
 # ---- S6 "Max decided this was the best day of his life."
 B("S6-0.15", "turn", "medium: Max laughs, throws a superhero pose and does a somersault among the floating flakes",
-  "he loves it", {"type": "fixed", "pos": [2.3, 0.95, 1.4], "look": [1.2, -0.35, 1.2], "subject": "nina.head", "lens": 20},
+  "he loves it", {"type": "fixed", "pos": [2.45, 1.7, 1.9], "look": [1.2, -0.35, 1.15], "subject": "nina.head", "lens": 20},
   [[M, "fists_up", "S6-0.1", "S6+1.3", {"blend": 10}], [M, "face", "S6-0.1", None, {"face": "joy"}]],
   st("Max decided this was the best day of his life.", "Max poses and somersaults, grinning", "he thinks it's brilliant",
      "superhero pose, a full flip", "flakes swirl round him", "kitchen still floating", "joy", "medium, push in",
      "a whoop", "Max upright again after the flip"))
 B("S6+1.45", "reaction", "over his shoulder to the window: a dog drifts past outside, paddling; Max does a double take",
-  "the dog", {"type": "fixed", "pos": [0.4, -1.9, 1.3], "look": [-0.1, 2.8, 1.55], "subject": [0.0, 2.45, 1.5], "lens": 26},
+  "the dog", {"type": "fixed", "pos": [-1.0, -1.5, 1.4], "look": [0.0, 2.6, 1.5], "subject": [0.0, 2.45, 1.5], "lens": 26},
   [[M, "look", "S6+1.5", None, {"at": [0.0, 3.0, 1.55]}], [M, "jolt", "S6+1.9", "S6+2.3", {}],
    [M, "face", "S6+1.95", None, {"face": "surprised"}]],
   st("(best day)", "a golden dog floats past the window paddling all four legs", "(comic aside)",
@@ -213,7 +213,7 @@ spec = {
     "crack": "fridge",
     "zerog": {
         "gravity": grav_room, "gravity_regions": {"street": grav_street},
-        "flakes": 60, "flake_scale": 2.2, "milk": True, "milk_drops": 14,
+        "flakes": 60, "flake_scale": 2.2, "flakes_v": 1.8, "milk": True, "milk_drops": 14,
         "pushers": ["nina.head", "nina.chest", "nina.pelvis", "nina.handR", "nina.handL"],
         "bodies": {
             "table": {"float": {"v": [-0.12, 0.14, 0.07], "w": [0.03, 0.05, 0.02], "at": "S2+0.5"}, "rest": "up", "mass": 12},
@@ -256,7 +256,7 @@ spec = {
                      {"id": "milkblob", "t0": "S1+0.6", "t1": "S6+0.5", "to": CEIL_MILK},
                      *[{"id": fid, "t0": "S1+0.6", "t1": "S6+1.0",
                         "to": [CEIL_BOWL[0] + 0.12 * ((k % 3) - 1), CEIL_BOWL[1] + 0.1 * ((k // 3) - 1), 2.52]} for k, fid in enumerate(flk)],
-                     {"id": "fridge", "t0": "S6+0.6", "t1": "S8+0.4", "to": FR_HANG, "q": FR_Q},
+                     {"id": "fridge", "t0": "S7-0.2", "t1": "S8+0.6", "to": FR_HANG, "q": FR_Q},
                      {"id": "fridge", "t0": "S9+0.0", "t1": "S12-0.45", "to": FR_LOW, "q": FR_Q},
                      {"id": "dog", "t0": "S1+0.0", "t1": "S6+0.8", "to": WIN_DOG0, "q": [0, 0, 90]},
                      {"id": "dog", "t0": "S6+0.8", "t1": "S7+1.0", "to": WIN_DOG1, "q": [0, 0, 90]}],
@@ -275,7 +275,7 @@ spec = {
                 "act": "look_hands", "face": "wonder"}],
     "beats": beats}
 # the fridge must hold between its two glides (S8+0.4 .. S9): attach it there
-spec["zerog"]["attach"].append({"id": "fridge", "t0": "S8+0.4", "t1": "S9+0.0", "to": FR_HANG})
+spec["zerog"]["attach"].append({"id": "fridge", "t0": "S8+0.6", "t1": "S9+0.0", "to": FR_HANG})
 spec["zerog"].pop("attach_extra_note")
 json.dump(spec, open(os.path.join(HERE, "spec.json"), "w"), indent=1)
 print(len(beats), "beats")
