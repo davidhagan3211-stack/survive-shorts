@@ -201,11 +201,11 @@ grav_street = [[0, 1.0], ["S0+0.59", 1.0], ["S0+0.6", 0.0], ["S11+0.89", 0.0], [
 flk = [f"flake{i}" for i in range(1, 9)]
 # ---- (mayhem, 2026-12-04) colour + light direction: brighter, more saturated morning; the fridge beats go dark, cool
 # and red-rimmed with a glowing fridge; gravity's return flashes; the payoff and punchline are warm and lit on Max.
-PALETTE = {"k_wall": "#f6dc9c", "k_cab": "#2a6bd6", "k_chair": "#f4512a", "k_tile": "#cdeee6", "k_floor": "#c98550",
+PALETTE = {"k_wall": "#f2e6cf", "k_cab": "#2f72cc", "k_chair": "#ec5a34", "k_tile": "#d4ede8",
            "cushion_m": "#ea2f6d", "k_china_rim": "#ff6b3d", "bowl_m": "#ff4a28", "cbox_m": "#ffc21f", "milk_b": "#2f7fe6",
            "mug_m": "#22b8dc", "kettle_m": "#ff3d2e"}
 DANGER0, DANGER1, CRASH = "S7-0.3", "S7+0.35", "S11-0.1"
-EXPOSURE = [[0, -0.3], [DANGER0, -0.3], [DANGER1, -0.62], [CRASH + "", -0.62], [CRASH, -0.62],
+EXPOSURE = [[0, -0.35], [DANGER0, -0.35], [DANGER1, -0.62], [CRASH + "", -0.62], [CRASH, -0.62],
             ["S11-0.08", 0.4], ["S11+0.1", -0.2], ["S12-0.06", -0.25], ["S12+0.02", -0.25], ["S12+0.05", 0.3],
             ["S12+0.25", -0.25], ["S13-0.3", -0.22]]
 EXPOSURE = [k for i, k in enumerate(EXPOSURE) if i == 0 or k[0] != EXPOSURE[i - 1][0]]
@@ -224,9 +224,9 @@ ADD_LIGHTS = [  # the fridge's own light, glowing out of the open door while it 
     {"name": "hero_key", "type": "SPOT", "at": [1.5, -2.2, 1.9], "aim": [1.5, -1.2, 0.75], "energy": 140, "cone": 45,
      "color": "#fff0d8", "keys": [[0, 0], ["S12-0.5", 0], ["S12+0.3", 1]]}]
 #   grade: [t, saturation, contrast, vignette, "#tint", tint amount]
-GRADE = [[0, 1.24, 8, 0.1], [DANGER0, 1.24, 8, 0.1], [DANGER1, 1.06, 15, 0.4, "#3d5fa8", 0.18],
-         ["S11-0.12", 1.04, 16, 0.45, "#3d5fa8", 0.2], ["S11-0.06", 1.32, 14, 0.18], ["S12+0.6", 1.3, 12, 0.16],
-         ["S13-0.3", 1.28, 9, 0.12, "#ffb060", 0.08], ["S14e+0.35", 1.26, 10, 0.16, "#ffb060", 0.06]]
+GRADE = [[0, 1.1, 5, 0.08], [DANGER0, 1.1, 5, 0.08], [DANGER1, 0.98, 12, 0.38, "#3d5fa8", 0.16],
+         ["S11-0.12", 0.96, 13, 0.42, "#3d5fa8", 0.18], ["S11-0.06", 1.14, 10, 0.15], ["S12+0.6", 1.12, 8, 0.12],
+         ["S13-0.3", 1.1, 6, 0.1, "#ffb060", 0.05], ["S14e+0.35", 1.1, 7, 0.14, "#ffb060", 0.04]]
 spec = {
     "name": "gravity_rework", "title": "WHAT IF GRAVITY DISAPPEARED? (Max)",
     "acting": {"wants": "breakfast, then to enjoy it, then to get out from under the fridge",
