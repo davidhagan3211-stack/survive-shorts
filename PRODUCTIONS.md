@@ -25,3 +25,4 @@
 | 2026-12-04 08:57 | gravity_v5_voice_preview | preview | True | WARN | 20.9 | 259 | 0 | 0 | 0.0 | 2.07 | 47298414276 |
 | 2026-12-04 09:24 | tiny_max_v1 | preview | True | FAIL | 15.6 | 193 | 0 | 0 | 0.0 | 1.54 | 47303083558 |
 | 2026-12-04 12:40 | gravity_ref01_demo | preview | True | FAIL | 13.0 | 117 | 0 | 0 | 0.0 | 0.94 | 47334120199 |
+| 2026-12-04 13:34 | gravity_v3_density | preview | True | FAIL | 16.4 | 276 | 0 | 0 | 0.0 | 2.21 | 47341894025 |
