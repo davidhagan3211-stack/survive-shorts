@@ -1,0 +1,14 @@
+{
+ "_doc": "Reference-matched audition (2026-12-04, studio/references/ref01_A9W1Bc81yCo): the measured reference narration is a male voice (median pitch ~115 Hz), very expressive (about 14 semitones p10-p90), continuous (3 pauses >= 0.25 s in 72 s), about 2.7 words/s. Same text, model and settings for all three. ElevenLabs premade voices (commercial use is allowed on paid ElevenLabs plans). No cloning. Run: gh workflow run studio-audition.yml -f config=studio/voice_audition/reference_ref01.json",
+ "model": "eleven_v3",
+ "settings": {"stability": 0.5},
+ "text": "[curious] What happens when gravity switches off at breakfast? [amused] Max's cornflakes found out first. Then every plate made a break for it. His chair left, so Max went too. [laughing] Even the frying pan came for him. Outside, a jogger refused to stop jogging. [delighted] Max loved it... [deadpan] until the dog floated past. [tense] Then the fridge moved. Two hundred kilos, right above his head.",
+ "candidates": [
+  {"n": 1, "label": "Brian (your pick) in the reference style", "name": "Brian", "voice_id": "nPczCjzI2devNBz1zQrb",
+   "why": "your choice from the first audition, now with continuous, chained delivery like the reference"},
+  {"n": 2, "label": "Liam: closest measured match", "name": "Liam", "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "why": "in the first audition his pitch (119 Hz) and range (14 semitones) measured almost identical to the reference narrator"},
+  {"n": 3, "label": "George: warm British storyteller", "name": "George", "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+   "why": "the reference script is written in British English (baggage reclaim, rather confused); a warm, wry storyteller"}
+ ]
+}
