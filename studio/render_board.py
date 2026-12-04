@@ -8,12 +8,12 @@ Part 0 also writes DIR/board.json and DIR/events.json for sound + captions (dire
 import sys, os, math, json, random, time
 sys.path.insert(0, os.path.dirname(__file__))
 import bpy
-from mathutils import Vector, Matrix, Quaternion
+from mathutils import Vector, Matrix, Quaternion, Euler
 from sk.util import n1, fbm, smooth, ease_out, clamp, lerp, principled, hexc, uv_sphere, mesh_obj, linear_keys
 from sk.nina import Nina, REST, HC, HR, MOUTH_D, LENS_REST, GRIP_TOP_REST
 from sk.pose import Chain
 from sk import world as Wd
-from director.motion import Performer, fwd_of, right_of, FPS
+from director.motion import Performer, fwd_of, right_of, FPS, face_of
 from director.camera import plan_shot
 from director.validate import Validator, LIMB
 from director.motion import LEG_ACTS, BODY_ACTS
@@ -52,29 +52,40 @@ C_CHR = bpy.data.collections.new("cast"); sc.collection.children.link(C_CHR)
 events = []
 
 # ================================================================= the set (blizzard = the approved v1 set)
-assert board.get("set", "blizzard") == "blizzard", "only the blizzard set exists so far"
-ground = Wd.terrain(C_SET)
-tent, tentwind = Wd.tent(C_SET)
-Wd.forest(C_SET)
-PLOW_PARTS = None
-if board.get("plow_model") == "detailed":           # (2026-12-04) recognisable truck: wheels turn, springs, opening window
-    plow, headlights, beacon, lamp_m, beacon_m, PLOW_PARTS = Wd.snowplow_detailed(C_SET)
-else:
-    plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
-_ENV0 = board.get("env", {})
-TENT_COLLAPSE = Wd.tent_collapse_keys(C_SET, tent, bpy.data.objects.get("tentflap")) if _ENV0.get("tent_collapse") else []
-_pf = bpy.data.lights.new("plow_fill", "AREA"); _pf.energy = 0; _pf.size = 3.0; _pf.color = (1.0, 0.85, 0.65)
-plow_fill = bpy.data.objects.new("plow_fill", _pf); C_SET.objects.link(plow_fill); plow_fill.parent = plow
-plow_fill.location = (0, -4.2, 3.6)                       # roof work lights: washes the cab, blade and body from the front
-plow_fill.rotation_euler = (Vector((0, 0, 1.4)) - Vector((0, -4.2, 3.6))).to_track_quat("-Z", "Y").to_euler()
-Wd.sky(sc, density=0.05 * board.get("fog", 1.0))
+SET = board.get("set", "blizzard")
+assert SET in ("blizzard", "kitchen"), f"unknown set {SET}"
 focus = bpy.data.objects.new("snowfocus", None); C_SET.objects.link(focus)
-if not NOSNOW and not ANIMATIC:
-    Wd.snowfall(C_SET, "snow_far", 6000 if FAST else 32000, (14, 14, 6), 0.0055, focus, seed=1, emit=0.4)
-drift, drift_off = Wd.spindrift(C_SET)
-drift.hide_render = NOSNOW
-MARKS = {"origin": (0, 0, 0), "tent": tuple(Wd.TENT), "tent_door": tuple(Wd.TENT + Matrix.Rotation(Wd.TENT_YAW, 3, "Z") @ Vector((0, -1.15, 0))),
-         "road": tuple(Wd.PLOW_DIR * 6)}
+KS = None
+if SET == "blizzard":                                  # the approved v1 set, unchanged
+    ground = Wd.terrain(C_SET)
+    tent, tentwind = Wd.tent(C_SET)
+    Wd.forest(C_SET)
+    PLOW_PARTS = None
+    if board.get("plow_model") == "detailed":           # (2026-12-04) recognisable truck: wheels turn, springs, opening window
+        plow, headlights, beacon, lamp_m, beacon_m, PLOW_PARTS = Wd.snowplow_detailed(C_SET)
+    else:
+        plow, headlights, beacon, lamp_m, beacon_m = Wd.snowplow(C_SET)
+    _ENV0 = board.get("env", {})
+    TENT_COLLAPSE = Wd.tent_collapse_keys(C_SET, tent, bpy.data.objects.get("tentflap")) if _ENV0.get("tent_collapse") else []
+    _pf = bpy.data.lights.new("plow_fill", "AREA"); _pf.energy = 0; _pf.size = 3.0; _pf.color = (1.0, 0.85, 0.65)
+    plow_fill = bpy.data.objects.new("plow_fill", _pf); C_SET.objects.link(plow_fill); plow_fill.parent = plow
+    plow_fill.location = (0, -4.2, 3.6)                       # roof work lights: washes the cab, blade and body from the front
+    plow_fill.rotation_euler = (Vector((0, 0, 1.4)) - Vector((0, -4.2, 3.6))).to_track_quat("-Z", "Y").to_euler()
+    Wd.sky(sc, density=0.05 * board.get("fog", 1.0))
+    if not NOSNOW and not ANIMATIC:
+        Wd.snowfall(C_SET, "snow_far", 6000 if FAST else 32000, (14, 14, 6), 0.0055, focus, seed=1, emit=0.4)
+    drift, drift_off = Wd.spindrift(C_SET)
+    drift.hide_render = NOSNOW
+    MARKS = {"origin": (0, 0, 0), "tent": tuple(Wd.TENT), "tent_door": tuple(Wd.TENT + Matrix.Rotation(Wd.TENT_YAW, 3, "Z") @ Vector((0, -1.15, 0))),
+             "road": tuple(Wd.PLOW_DIR * 6)}
+else:                                                  # (2026-12-04) kitchen + street (sk/kitchen.py)
+    from sk import kitchen as KT
+    KS = KT.build(C_SET, sc)
+    Wd.height = KS["height"]                           # this process only: every ground lookup uses the kitchen floor
+    Wd.WIND = Vector((0.0, 0.0, 0.0))                  # indoors: no wind on hair/scarf/puffs
+    tent = tentwind = plow = headlights = beacon = lamp_m = beacon_m = plow_fill = drift = drift_off = None
+    PLOW_PARTS, TENT_COLLAPSE, _ENV0 = None, [], {}
+    MARKS = {"origin": (0, 0, 0), **{k: tuple(v) for k, v in KS["marks"].items()}}
 
 
 def light(name, typ, energy, color, rot=None, size=None, angle=None):
@@ -90,6 +101,8 @@ def light(name, typ, energy, color, rot=None, size=None, angle=None):
 
 
 moon = light("moon", "SUN", 2.4, hexc("#9db8ff"), rot=(math.radians(58), 0, math.radians(215)), angle=math.radians(4))
+if SET != "blizzard":
+    moon.data.energy = 0.0                             # the kitchen has its own sun / window / pendant lights
 fill = light("camfill", "AREA", 30, hexc("#b8ccff"), size=2.5)
 
 # ================================================================= the plow (board keys: [t, distance m, lights 0..1])
@@ -297,7 +310,7 @@ for f in range(2, N + 1):
 # ================================================================= fx: puffs, footprints, plow
 puff_m = principled("puff", (0.95, 0.97, 1.0), 0.6, emit=(0.9, 0.95, 1.0), emit_s=0.3)
 breath_m = None
-if not ANIMATIC:
+if not ANIMATIC and SET == "blizzard":                # cold breath only in the snow
     breath_m = bpy.data.materials.new("breath"); breath_m.use_nodes = True
     nd, lk = breath_m.node_tree.nodes, breath_m.node_tree.links
     nd.remove(nd["Principled BSDF"])
@@ -344,7 +357,7 @@ def burst(tag, f0, at, n, speed, size, up=0.8, life=(10, 20)):
 # footprints: a shadowed dent + a crumbly rim, appearing when the foot lifts off again (shown from the plant frame)
 fp_m = principled("footprint", (0.50, 0.58, 0.80), 0.9)
 for (f, pos, yaw, side, dep) in perf.legs.plants:
-    if ANIMATIC:
+    if ANIMATIC or SET != "blizzard":                 # footprints in snow only
         break
     v, fc = uv_sphere(1, 14, 6, (0, 0, 0), (0.075, 0.14, 0.012), zmin=-1, zmax=0.0)
     ob = mesh_obj(f"print{f}{side}", v, fc, fp_m, coll=C_SET)
@@ -352,7 +365,7 @@ for (f, pos, yaw, side, dep) in perf.legs.plants:
     ob.rotation_euler = (0, 0, yaw)
     for k, s in ((max(1, f - 1), 0.0), (f, 1.0)):
         ob.scale = (s, s, s); ob.keyframe_insert("scale", frame=k)
-for e in events:
+for e in (events if SET == "blizzard" else []):     # snow bursts (kicks, steps, landings) in snow only
     p = Vector(e.get("pos", (0, 0, 0)))
     if e["type"] == "kick":
         burst(f"kick{e['f']}_", e["f"], p + Vector((0, 0, 0.05)), 5, (0.4, 1.0), (0.006, 0.022), up=1.2, life=(8, 14))
@@ -375,10 +388,10 @@ for f0 in range(8, N - 10, 36):
     th = TRACK[f0]["_yaw"]
     puff(f"breath{f0}", f0, m + fwd_of(th) * 0.06 + Vector((0, 0, -0.02)), Wd.WIND * 0.25 + fwd_of(th) * 0.4, 26, 0.03, 0.09, breath_m)
 
-for f in range(1, N + 1, 2):
+for f in (range(1, N + 1, 2) if tentwind is not None else []):
     tentwind.location = -Wd.WIND * f / 30 * 0.12 + Vector((0, 0, 0.3 * math.sin(f / 7)))
     tentwind.keyframe_insert("location", frame=f)
-for f in (1, N):
+for f in ((1, N) if drift_off is not None else ()):
     drift_off.inputs[0].default_value = -f / 30 * 1.3
     drift_off.inputs[1].default_value = f / 30 * 0.35
     drift_off.inputs[0].keyframe_insert("default_value", frame=f)
@@ -438,7 +451,7 @@ if ENV.get("bury_tent"):
                 o.keyframe_insert("hide_render", frame=max(1, hf))
 
 plow_on_logged = False
-for f in range(1, N + 1):
+for f in (range(1, N + 1) if plow is not None else []):
     pos = plow_pos(f)
     _, on = plow_at((f - 1) / FPS)
     if on > 0.05 and not plow_on_logged:
@@ -482,7 +495,7 @@ def env_curve(keys, t, default):
 
 
 _E = board.get("env", {})
-_tent_objs = [tent] + [o for o in (bpy.data.objects.get("tentflap"),) if o] + [o for o in C_SET.all_objects if o.name.startswith("tent_pole")]
+_tent_objs = ([tent] + [o for o in (bpy.data.objects.get("tentflap"),) if o] + [o for o in C_SET.all_objects if o.name.startswith("tent_pole")]) if tent else []
 _lamp = bpy.data.objects.get("tent_lamp")
 _lant = bpy.data.materials.get("lantern")
 if _E.get("tent_shake") and not ANIMATIC:
@@ -803,6 +816,148 @@ if _E.get("exposure") and not ANIMATIC:
         sc.view_settings.keyframe_insert("exposure", frame=f)
 
 
+# ================================================================= (2026-12-04) kitchen systems: clock, zero gravity, floating extras
+#   board "clock": [[t, "08:14:00"], ...]   seven-segment oven clock (frame exact)
+#   board "zerog": see director/zerog.py     every kitchen/street prop is a rigid body; + "flakes": n, "milk": true
+#   board "extras": [{"id": "neighbour", "style": "nina", "body": sim body id, "act": "flail", "hold": prop id}]
+ZG_OUT = {}
+if KS is not None:
+    from director.zerog import ZeroG
+    if board.get("clock") and not ANIMATIC:
+        for t_, txt in board["clock"]:
+            KS["clock"].show(txt, fr(t_))
+    ZS = board.get("zerog")
+    if ZS:
+        bodies, objs = {}, {}
+        for pid, ob in KS["props"].items():
+            dz = KS["dz"].get(pid, 0.0)
+            q = ob.rotation_euler.to_quaternion()
+            bodies[pid] = (ob.location + Vector((0, 0, dz)), KS["sizes"][pid], q)
+            objs[pid] = (ob, dz)
+            ZS.setdefault("bodies", {}).setdefault(pid, {})
+            ZS["bodies"][pid].setdefault("region", KS["regions"].get(pid, "room"))
+        ZS["bodies"].setdefault("table", {})["surface"] = True
+        ZS["bodies"]["table"].setdefault("mass", 12)
+        # cornflakes in the bowl + the milk inside it (both float out when gravity goes)
+        bowl_c = bodies["bowl"][0]
+        rflake = random.Random(11)
+        flake_m = principled("flake", hexc("#e7a93b"), 0.6)
+        for i in range(ZS.get("flakes", 36)):
+            a_, r_ = rflake.uniform(0, 2 * math.pi), rflake.uniform(0, 0.055)
+            c = bowl_c + Vector((math.cos(a_) * r_, math.sin(a_) * r_, 0.012 + rflake.uniform(0, 0.02)))
+            fid = f"flake{i}"
+            q = Euler((rflake.uniform(-0.5, 0.5), rflake.uniform(-0.5, 0.5), rflake.uniform(0, 6))).to_quaternion()
+            bodies[fid] = (c, (0.011, 0.009, 0.0025), q)
+            ZS["bodies"].setdefault(fid, {"particle": True, "mass": 0.01, "rest": "free",
+                                          "float": {"v": [rflake.uniform(-0.05, 0.05), rflake.uniform(-0.05, 0.05), rflake.uniform(0.08, 0.32)],
+                                                    "w": [rflake.uniform(-4, 4), rflake.uniform(-4, 4), rflake.uniform(-3, 3)],
+                                                    "at": ZS.get("flakes_at")}})
+            if not ANIMATIC:
+                v_, f_ = uv_sphere(1, 8, 4, (0, 0, 0), (0.011, 0.009, 0.0025))
+                v_ = [p_ * (1 + 0.25 * n1(p_.x * 90 + i, p_.y * 90)) for p_ in v_]
+                objs[fid] = (mesh_obj(fid, v_, f_, flake_m, coll=C_SET), 0.0)
+        if ZS.get("milk", True):
+            bodies["milkblob"] = (bowl_c + Vector((0, 0, 0.01)), (0.045, 0.045, 0.02), Quaternion())
+            ZS["bodies"].setdefault("milkblob", {"particle": True, "mass": 0.2, "rest": "free",
+                                                 "float": {"v": [0.0, 0.02, 0.12], "w": [0.4, 0.2, 0.3], "at": ZS.get("milk_at")}})
+            if not ANIMATIC:
+                v_, f_ = uv_sphere(1, 20, 12, (0, 0, 0), (0.05, 0.05, 0.022))
+                mb = mesh_obj("milkblob", v_, f_, principled("milk_liquid", hexc("#fbfbf6"), 0.15, sss=0.6, sss_r=(1, 0.95, 0.85), coat=0.5), coll=C_SET)
+                objs["milkblob"] = (mb, 0.0)
+        # extras ride a simulated body (the neighbour floating down the street)
+        for ex in board.get("extras", []):
+            bodies[ex["body"]] = (Vector(ex["at"]), (0.3, 0.3, 0.8), Quaternion())
+            ZS["bodies"].setdefault(ex["body"], {})
+            ZS["bodies"][ex["body"]].setdefault("region", ex.get("region", "street"))
+            ZS["bodies"][ex["body"]].setdefault("mass", 70)
+        sim = ZeroG(ZS, bodies, N, FPS, KS["bounds"], lambda name, f: anchor(name, f))
+        ZG_OUT = sim.run()
+        if ANIMATIC:                                   # QC dump: world positions of every non-particle body
+            json.dump({pid: [[f, *[round(x, 3) for x in ZG_OUT[pid][f][0]], *[round(x, 4) for x in ZG_OUT[pid][f][1]]]
+                             for f in range(1, N + 1, 3)]
+                       for pid in ZG_OUT if not ZS["bodies"].get(pid, {}).get("particle")},
+                      open(os.path.join(OUT, "zerog.json"), "w"))
+        events += sim.events
+        for f in range(1, N + 1):
+            PROPLOG.setdefault(f, {})
+            for pid in ("bowl", "spoon", "cushion", "table", "box", "car"):
+                if pid in ZG_OUT:
+                    PROPLOG[f][pid] = ZG_OUT[pid][f][0].copy()
+            for pid in ZG_OUT:
+                anchors[f]["zg:" + pid] = ZG_OUT[pid][f][0].copy()
+        if not ANIMATIC:
+            for pid, (ob, dz) in objs.items():
+                ob.rotation_mode = "QUATERNION"
+                for f in range(1, N + 1):
+                    c, q = ZG_OUT[pid][f]
+                    ob.location = c - q.to_matrix() @ Vector((0, 0, dz))
+                    ob.rotation_quaternion = q
+                    ob.keyframe_insert("location", frame=f); ob.keyframe_insert("rotation_quaternion", frame=f)
+            # milk: a flat pool in the bowl until it lifts, wobbles while floating, a puddle once it lands
+            if "milkblob" in objs:
+                mb = objs["milkblob"][0]
+                land = [e["f"] for e in sim.events if e["type"] == "crash" and e["who"] == "milkblob"]
+                for f in range(1, N + 1):
+                    c, q = ZG_OUT["milkblob"][f]
+                    lifted = (c - bowl_c).length > 0.02
+                    w_ = 1 + 0.18 * math.sin(f * 0.45) * lifted
+                    sz = (1.0 * w_, 1.0 / w_, 0.35) if not lifted else (w_, 1 / w_, 1.6)
+                    if land and f >= land[0]:
+                        sz = (2.6, 2.6, 0.12)
+                    mb.scale = sz; mb.keyframe_insert("scale", frame=f)
+        # sound + fx hooks
+        for e in sim.events:
+            if e["type"] == "crash" and not ANIMATIC and not ZS["bodies"].get(e["who"], {}).get("particle"):
+                e2 = dict(e); e2["type"] = "thud"; e2.setdefault("prop", e["who"]); events.append(e2)
+    # floating extras: a second rig (the neighbour) rides its body, tumbling, arms flailing, legs dangling
+    if not ANIMATIC and ZG_OUT:
+        from sk.pose import base_pose
+        for ex in board.get("extras", []):
+            C_EX = bpy.data.collections.new("extra_" + ex["id"]); sc.collection.children.link(C_EX)
+            rig = Nina(C_EX, ex.get("style", "nina"), ex.get("outfit"))
+            for o in C_EX.objects:
+                if o.name.startswith("torch"):
+                    o.hide_render = True
+            act = {"act": ex.get("act", "flail"), "f0": 1, "f1": N, "p": dict(ex.get("p", {}))}
+            ctx = {"target": lambda t: Vector((0, 0, 0)), "holding": False, "swing": 0.0, "chest_dir": lambda t: Vector((0, -1, 0))}
+            ex_chains = {"pony": Chain(3, None, stiff=0.06, damp=0.92, drag=0.35, grav=0.8),
+                         "scarfA": Chain(4, None, stiff=0.03, damp=0.93, drag=0.9, grav=0.6),
+                         "scarfB": Chain(3, None, stiff=0.03, damp=0.93, drag=0.9, grav=0.6),
+                         "pom": Chain(1, None, stiff=0.35, damp=0.85, drag=0.15, grav=0.4)}
+            for f in range(1, N + 1):
+                c, q = ZG_OUT[ex["body"]][f]
+                e_ = q.to_euler("ZXY")
+                yaw = e_.z + ex.get("yaw", 0.0)
+                Ry = Matrix.Rotation(yaw, 3, "Z")
+                P = base_pose(c - Ry @ REST["pelvis"], yaw)
+                P["pelvis_rot"] = (e_.x, e_.y, 0.0)
+                Rp = Ry @ Euler((e_.x, e_.y, 0.0), "XYZ").to_matrix()
+                t = f / 30
+                for s_, x in (("R", -1), ("L", 1)):
+                    ph = t * 2 * math.pi * 1.3 + (0 if x < 0 else math.pi)
+                    P[f"foot.{s_}"] = {"pos": c + Rp @ Vector((0.11 * x, -0.12 * math.sin(ph), -0.74)), "knee": Rp @ Vector((0, -1, 0.2)), "yaw": yaw}
+                part = BODY_ACTS[act["act"]](f, act, ctx)
+                for k, v in part.items():
+                    if k.startswith("hand.") and "world_target" not in v and "world_fn" not in v:
+                        P[k] = v
+                    elif k in ("spine", "neck", "head"):
+                        P[k] = v
+                out_e = rig.solve(dict(P, chains={}))
+                pts = {}
+                for cname, ch in ex_chains.items():
+                    st_, ln_, dr_, _ = rig.chain_anchor(out_e, cname)
+                    if ch.lens is None or ch.p is None:
+                        ch.lens = ln_
+                    pts[cname] = ch.step(st_, dr_, Vector((0, 0, 0)), 1 / 30)
+                P["chains"] = pts
+                out_e = rig.solve(P)
+                rig.key(out_e, f)
+                F = face_of(ex.get("face", "panic"), f)
+                rig.key_face(F, f)
+                anchors[f][ex["id"] + ".hand"] = out_e["hand.R"][1].copy()
+            print(f"EXTRA {ex['id']} BAKED")
+
+
 # ================================================================= cameras: one per shot, cut by markers
 def cam(name, lens):
     c = bpy.data.objects.new(name, bpy.data.cameras.new(name)); C_SET.objects.link(c)
@@ -927,8 +1082,20 @@ def _world_at(o, f):
     return o.matrix_basis.copy()
 
 
+def _zg_moving(o):      # (2026-12-04) kitchen props fly about: never treat them as static walls
+    if KS is None:
+        return False
+    if o.name.startswith(("flake", "milkblob", "seg", "dot")):
+        return True
+    while o is not None:
+        if o in KS["props"].values():
+            return True
+        o = o.parent
+    return False
+
+
 def _solid(o):          # only real set pieces: skip FX/keyed helpers whose current scale is 0 (render mode)
-    if o.type != "MESH" or not len(o.data.polygons) or any(k in o.name for k in _SKIP):
+    if o.type != "MESH" or not len(o.data.polygons) or any(k in o.name for k in _SKIP) or _zg_moving(o):
         return False
     try:
         _world_at(o, 1).inverted()
@@ -1023,7 +1190,7 @@ if ANIMATIC:
                 grid.append(proj((x, y, Wd.height(x, y)), c))
         an.append({"f": f, "bones": bones, "head": proj(anchors[f]["nina.head"], c), "torch": proj(anchors[f]["nina.torch"], c),
                    "lvl": TRACK[f]["_torch"], "pz": round(TRACK[f]["_pz"], 3), "plow": proj(anchors[f]["plow_lights"], c), "plow_on": plow_at((f - 1) / FPS)[1],
-                   "grid": grid, "tent": proj(Wd.TENT + Vector((0, 0, 0.6)), c),
+                   "grid": grid, "tent": proj(Wd.TENT + Vector((0, 0, 0.6)), c) if SET == "blizzard" else None,
                    "props": {k: proj(v, c) for k, v in PROPLOG.get(f, {}).items()},
                    "face": {k: face_log[f][0][k] for k in ("lidU", "brow", "mouth")}})
     json.dump({"frames": an, "events": [{k: (list(v) if isinstance(v, (tuple, Vector)) else v) for k, v in e.items()} for e in events],

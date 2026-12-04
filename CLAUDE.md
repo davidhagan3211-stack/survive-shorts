@@ -41,7 +41,8 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   secondary character, also locked (`look-v1-approved`).
   - Wardrobe: outfits live in `OUTFITS` (sk/nina.py), separate from identity; board cast `"outfit": "<name>"`.
     Only add an outfit when a story needs it; every outfit must pass the motion test board
-    (`boards/max_motion_test.json`) with no clipping. Current: `max_winter` (default).
+    (`boards/max_motion_test.json`) with no clipping. Current: `max_winter` (default), `max_home` (hoodie, bare
+    hands, watch cap kept indoors because the hair under it was never designed; gravity story).
   - Facial acting: presets in `director/motion.py` FACES (27, incl. confused, suspicious, embarrassed, disgust,
     panic, exhausted, pain, sarcastic, concentrating, mischievous, disappointed, nervous_laugh). Faces blend
     (7 frames default, pops for shock/surprise/joy/panic), drive the head (tilt/duck/pull back), tremble when
@@ -124,6 +125,22 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   10. Never expose Telegram or other secrets in logs or source control. Never purchase anything without asking.
   11. Order: 5-s demo approved -> 33-s blizzard story -> a completely different story (different set, different
       actions) to prove the engine is reusable.
+- **CREATIVE DIRECTION (user, 2026-12-04, permanent): read `studio/CREATIVE_DIRECTION.md` before writing any
+  story, storyboard or spec.** Max is an entertainment brand for teens/young adults (our own identity, never a copy
+  of Rick's Clips); his engine: his clever fix causes a bigger problem. Dry, serious third-person narrator; but/
+  therefore plots; varied endings; 30-45 s, 75-110 words, 1080x1920 >= 30 fps; 19 deliverables per production in
+  `studio/stories/<name>/`; a 100-point story quality gate (rewrite below 75). Idea bank: `studio/stories/IDEAS.md`.
+- **Visual storytelling standard (user, 2026-12-04, permanent; enforced by `check_board.py` when the spec has
+  `"story_standard": true`, which every new spec must set):** every narrated event is SHOWN happening (never a face
+  close-up in its place, never a caption doing the work); the film must be understandable with the sound off
+  (mandatory muted test on every preview); every beat records narration, visible event, motivation, action, object
+  response, environment, emotion, camera, sound, continuity; a beat whose narration has no visible event is
+  rejected; bright lights never hide the subject; low-res preview first, re-render only changed shots.
+- **Sets** (board `"set"`): `blizzard` (approved v1, `sk/world.py`) and `kitchen` (kitchen + street outside,
+  `sk/kitchen.py`, 2026-12-04). Kitchen systems: seven-segment oven clock (`"clock"`), zero-gravity rigid bodies
+  (`"zerog"`, `director/zerog.py`: gravity timeline per region, float/impulse/attach/glide_to/drop_to, settling),
+  floating extras (`"extras"`). Leg acts `sit_chair`, `float`, `land`; body acts `eat`, `swim`, `hold_under`,
+  `brush_shoulder`. Estimated narration timing without spending credits: `director/est_words.py`.
 - Done: the 5-s demo was approved, then Max was designed and approved. Current: the 33-s blizzard story starring Max
   (`studio/stories/blizzard_max/spec.json`), awaiting the user's approval of its storyboard + low-res preview and of
   a new Max voice take (the old take in `free/stories/a_blizzard_with` says "Nina": timing/captions only).

@@ -46,7 +46,7 @@ for fr in frames:
         if q:
             r = max(1, 3 - g[2] * 0.4)
             dr.ellipse([q[0] - r, q[1] - r, q[0] + r, q[1] + r], fill=(120, 140, 190))
-    t = px(fr["tent"])
+    t = px(fr["tent"]) if fr.get("tent") else None
     if t:
         dr.text(t, "TENT", fill=(255, 200, 120), font=font)
     if fr["plow"] and fr["plow_on"] > 0.05:

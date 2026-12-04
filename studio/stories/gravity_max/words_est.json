@@ -1,0 +1,576 @@
+[
+{
+"w": "At",
+"s": 0.35,
+"e": 0.6,
+"end": false,
+"comma": false
+},
+{
+"w": "8:14",
+"s": 0.61,
+"e": 1.61,
+"end": false,
+"comma": false
+},
+{
+"w": "on",
+"s": 1.62,
+"e": 1.87,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 1.88,
+"e": 2.13,
+"end": false,
+"comma": false
+},
+{
+"w": "Tuesday",
+"s": 2.14,
+"e": 2.64,
+"end": false,
+"comma": false
+},
+{
+"w": "morning,",
+"s": 2.65,
+"e": 3.15,
+"end": false,
+"comma": true
+},
+{
+"w": "gravity",
+"s": 3.37,
+"e": 4.12,
+"end": false,
+"comma": false
+},
+{
+"w": "switched",
+"s": 4.13,
+"e": 4.63,
+"end": false,
+"comma": false
+},
+{
+"w": "off.",
+"s": 4.64,
+"e": 4.89,
+"end": true,
+"comma": false
+},
+{
+"w": "Max",
+"s": 5.31,
+"e": 5.56,
+"end": false,
+"comma": false
+},
+{
+"w": "noticed",
+"s": 5.57,
+"e": 6.32,
+"end": false,
+"comma": false
+},
+{
+"w": "when",
+"s": 6.33,
+"e": 6.58,
+"end": false,
+"comma": false
+},
+{
+"w": "his",
+"s": 6.59,
+"e": 6.84,
+"end": false,
+"comma": false
+},
+{
+"w": "breakfast",
+"s": 6.85,
+"e": 7.35,
+"end": false,
+"comma": false
+},
+{
+"w": "left",
+"s": 7.36,
+"e": 7.61,
+"end": false,
+"comma": false
+},
+{
+"w": "without",
+"s": 7.62,
+"e": 8.12,
+"end": false,
+"comma": false
+},
+{
+"w": "him.",
+"s": 8.13,
+"e": 8.38,
+"end": true,
+"comma": false
+},
+{
+"w": "Naturally,",
+"s": 8.8,
+"e": 9.8,
+"end": false,
+"comma": true
+},
+{
+"w": "he",
+"s": 10.02,
+"e": 10.27,
+"end": false,
+"comma": false
+},
+{
+"w": "assumed",
+"s": 10.28,
+"e": 11.03,
+"end": false,
+"comma": false
+},
+{
+"w": "it",
+"s": 11.04,
+"e": 11.29,
+"end": false,
+"comma": false
+},
+{
+"w": "was",
+"s": 11.3,
+"e": 11.55,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 11.56,
+"e": 11.81,
+"end": false,
+"comma": false
+},
+{
+"w": "superpower.",
+"s": 11.82,
+"e": 12.82,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 13.24,
+"e": 13.49,
+"end": false,
+"comma": false
+},
+{
+"w": "tried",
+"s": 13.5,
+"e": 13.75,
+"end": false,
+"comma": false
+},
+{
+"w": "swimming.",
+"s": 13.76,
+"e": 14.26,
+"end": true,
+"comma": false
+},
+{
+"w": "It",
+"s": 14.68,
+"e": 14.93,
+"end": false,
+"comma": false
+},
+{
+"w": "went",
+"s": 14.94,
+"e": 15.19,
+"end": false,
+"comma": false
+},
+{
+"w": "well,",
+"s": 15.2,
+"e": 15.45,
+"end": false,
+"comma": true
+},
+{
+"w": "for",
+"s": 15.67,
+"e": 15.92,
+"end": false,
+"comma": false
+},
+{
+"w": "about",
+"s": 15.93,
+"e": 16.43,
+"end": false,
+"comma": false
+},
+{
+"w": "a",
+"s": 16.44,
+"e": 16.69,
+"end": false,
+"comma": false
+},
+{
+"w": "second.",
+"s": 16.7,
+"e": 17.2,
+"end": true,
+"comma": false
+},
+{
+"w": "Outside,",
+"s": 17.62,
+"e": 18.12,
+"end": false,
+"comma": true
+},
+{
+"w": "the",
+"s": 18.34,
+"e": 18.59,
+"end": false,
+"comma": false
+},
+{
+"w": "whole",
+"s": 18.6,
+"e": 19.1,
+"end": false,
+"comma": false
+},
+{
+"w": "street",
+"s": 19.11,
+"e": 19.36,
+"end": false,
+"comma": false
+},
+{
+"w": "had",
+"s": 19.37,
+"e": 19.62,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 19.63,
+"e": 19.88,
+"end": false,
+"comma": false
+},
+{
+"w": "same",
+"s": 19.89,
+"e": 20.14,
+"end": false,
+"comma": false
+},
+{
+"w": "problem.",
+"s": 20.15,
+"e": 20.65,
+"end": true,
+"comma": false
+},
+{
+"w": "Then",
+"s": 21.07,
+"e": 21.32,
+"end": false,
+"comma": false
+},
+{
+"w": "Max",
+"s": 21.33,
+"e": 21.58,
+"end": false,
+"comma": false
+},
+{
+"w": "remembered",
+"s": 21.59,
+"e": 22.59,
+"end": false,
+"comma": false
+},
+{
+"w": "the",
+"s": 22.6,
+"e": 22.85,
+"end": false,
+"comma": false
+},
+{
+"w": "one",
+"s": 22.86,
+"e": 23.11,
+"end": false,
+"comma": false
+},
+{
+"w": "rule",
+"s": 23.12,
+"e": 23.62,
+"end": false,
+"comma": false
+},
+{
+"w": "of",
+"s": 23.63,
+"e": 23.88,
+"end": false,
+"comma": false
+},
+{
+"w": "physics",
+"s": 23.89,
+"e": 24.39,
+"end": false,
+"comma": false
+},
+{
+"w": "he'd",
+"s": 24.4,
+"e": 24.65,
+"end": false,
+"comma": false
+},
+{
+"w": "learned",
+"s": 24.66,
+"e": 25.16,
+"end": false,
+"comma": false
+},
+{
+"w": "at",
+"s": 25.17,
+"e": 25.42,
+"end": false,
+"comma": false
+},
+{
+"w": "school.",
+"s": 25.43,
+"e": 25.68,
+"end": true,
+"comma": false
+},
+{
+"w": "What",
+"s": 26.1,
+"e": 26.35,
+"end": false,
+"comma": false
+},
+{
+"w": "goes",
+"s": 26.36,
+"e": 26.61,
+"end": false,
+"comma": false
+},
+{
+"w": "up...",
+"s": 26.62,
+"e": 26.87,
+"end": true,
+"comma": false
+},
+{
+"w": "He",
+"s": 27.82,
+"e": 28.07,
+"end": false,
+"comma": false
+},
+{
+"w": "needed",
+"s": 28.08,
+"e": 28.58,
+"end": false,
+"comma": false
+},
+{
+"w": "something",
+"s": 28.59,
+"e": 29.34,
+"end": false,
+"comma": false
+},
+{
+"w": "soft.",
+"s": 29.35,
+"e": 29.6,
+"end": true,
+"comma": false
+},
+{
+"w": "Fast.",
+"s": 30.02,
+"e": 30.27,
+"end": true,
+"comma": false
+},
+{
+"w": "At",
+"s": 30.69,
+"e": 30.94,
+"end": false,
+"comma": false
+},
+{
+"w": "8:14",
+"s": 30.95,
+"e": 31.95,
+"end": false,
+"comma": false
+},
+{
+"w": "and",
+"s": 31.96,
+"e": 32.21,
+"end": false,
+"comma": false
+},
+{
+"w": "five",
+"s": 32.22,
+"e": 32.47,
+"end": false,
+"comma": false
+},
+{
+"w": "seconds,",
+"s": 32.48,
+"e": 32.98,
+"end": false,
+"comma": true
+},
+{
+"w": "gravity",
+"s": 33.2,
+"e": 33.95,
+"end": false,
+"comma": false
+},
+{
+"w": "came",
+"s": 33.96,
+"e": 34.21,
+"end": false,
+"comma": false
+},
+{
+"w": "back.",
+"s": 34.22,
+"e": 34.47,
+"end": true,
+"comma": false
+},
+{
+"w": "So",
+"s": 34.89,
+"e": 35.14,
+"end": false,
+"comma": false
+},
+{
+"w": "did",
+"s": 35.15,
+"e": 35.4,
+"end": false,
+"comma": false
+},
+{
+"w": "everything",
+"s": 35.41,
+"e": 36.41,
+"end": false,
+"comma": false
+},
+{
+"w": "else.",
+"s": 36.42,
+"e": 36.67,
+"end": true,
+"comma": false
+},
+{
+"w": "The",
+"s": 37.09,
+"e": 37.34,
+"end": false,
+"comma": false
+},
+{
+"w": "cushion",
+"s": 37.35,
+"e": 37.85,
+"end": false,
+"comma": false
+},
+{
+"w": "worked",
+"s": 37.86,
+"e": 38.36,
+"end": false,
+"comma": false
+},
+{
+"w": "perfectly.",
+"s": 38.37,
+"e": 39.12,
+"end": true,
+"comma": false
+},
+{
+"w": "The",
+"s": 40.14,
+"e": 40.39,
+"end": false,
+"comma": false
+},
+{
+"w": "cereal",
+"s": 40.4,
+"e": 40.9,
+"end": false,
+"comma": false
+},
+{
+"w": "did",
+"s": 40.91,
+"e": 41.16,
+"end": false,
+"comma": false
+},
+{
+"w": "not.",
+"s": 41.17,
+"e": 41.42,
+"end": true,
+"comma": false
+}
+]

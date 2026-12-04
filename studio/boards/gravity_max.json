@@ -1,0 +1,2574 @@
+{
+ "name": "gravity_max",
+ "title": "WHAT IF GRAVITY DISAPPEARED FOR 5 SECONDS? (Max)",
+ "acting": {
+  "wants": "breakfast, then to enjoy his superpower, then to survive the landing",
+  "problem": "gravity switches off; he launches himself into the ceiling, and it's coming back in seconds",
+  "physical": "eats, grabs at his spoon, floats up, poses, swims, kicks the table, hits the ceiling, grabs the cushion, wedges it, drops, brushes his shoulder",
+  "changes": "everything floats, then everything crashes",
+  "emotion": "sleepy -> puzzled -> wonder -> smug -> panic -> focus -> triumph -> disbelief",
+  "surprise": "the cushion works perfectly, but the cereal bowl lands on his head",
+  "ending": "bowl upside down on his head, one last cornflake falls"
+ },
+ "set": "kitchen",
+ "story_standard": true,
+ "cast": {
+  "nina": {
+   "at": [
+    0.3,
+    -0.48
+   ],
+   "face": 180,
+   "torch": false,
+   "style": "max",
+   "outfit": "max_home"
+  }
+ },
+ "clock": [
+  [
+   0,
+   "08:13:59"
+  ],
+  [
+   1.78,
+   "08:14:00"
+  ],
+  [
+   7.89,
+   "08:14:01"
+  ],
+  [
+   12.92,
+   "08:14:02"
+  ],
+  [
+   17.1,
+   "08:14:03"
+  ],
+  [
+   23.35,
+   "08:14:04"
+  ],
+  [
+   31.57,
+   "08:14:05"
+  ]
+ ],
+ "zerog": {
+  "gravity": [
+   [
+    0,
+    1.0
+   ],
+   [
+    1.77,
+    1.0
+   ],
+   [
+    1.78,
+    0.0
+   ],
+   [
+    32.56,
+    0.0
+   ],
+   [
+    32.57,
+    1.0
+   ]
+  ],
+  "gravity_regions": {
+   "street": [
+    [
+     0,
+     1.0
+    ],
+    [
+     1.77,
+     1.0
+    ],
+    [
+     1.78,
+     0.0
+    ],
+    [
+     35.01,
+     0.0
+    ],
+    [
+     35.02,
+     1.0
+    ]
+   ]
+  },
+  "flakes": 36,
+  "milk": true,
+  "pushers": [
+   "nina.head",
+   "nina.chest",
+   "nina.pelvis",
+   "nina.handR",
+   "nina.handL"
+  ],
+  "bodies": {
+   "table": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.03
+     ],
+     "w": [
+      0.02,
+      0.03,
+      0.01
+     ]
+    },
+    "rest": "up",
+    "mass": 12
+   },
+   "chair_max": {
+    "float": {
+     "v": [
+      0.06,
+      -0.12,
+      0.12
+     ],
+     "w": [
+      0.5,
+      0.2,
+      0.3
+     ],
+     "at": 9.18
+    },
+    "rest": "side"
+   },
+   "chair_far": {
+    "float": {
+     "v": [
+      -0.03,
+      0.05,
+      0.14
+     ],
+     "w": [
+      -0.3,
+      0.4,
+      0.2
+     ]
+    },
+    "rest": "side"
+   },
+   "cushion": {
+    "float": {
+     "v": [
+      0.06,
+      -0.04,
+      0.16
+     ],
+     "w": [
+      0.5,
+      0.8,
+      0.3
+     ]
+    }
+   },
+   "box": {
+    "float": {
+     "v": [
+      0.02,
+      0.01,
+      0.12
+     ],
+     "w": [
+      0.6,
+      0.9,
+      0.5
+     ]
+    },
+    "rest": "side"
+   },
+   "carton": {
+    "float": {
+     "v": [
+      -0.03,
+      0.02,
+      0.1
+     ],
+     "w": [
+      0.8,
+      0.3,
+      0.6
+     ]
+    },
+    "rest": "side"
+   },
+   "mug": {
+    "float": {
+     "v": [
+      -0.02,
+      0.03,
+      0.09
+     ],
+     "w": [
+      1.0,
+      0.5,
+      0.8
+     ]
+    },
+    "rest": "side"
+   },
+   "spoon": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "w": [
+      0,
+      0,
+      0
+     ]
+    }
+   },
+   "bowl": {
+    "float": {
+     "v": [
+      0.0,
+      0.0,
+      0.05
+     ],
+     "w": [
+      0.1,
+      0.2,
+      0.1
+     ]
+    }
+   },
+   "car": {
+    "float": {
+     "v": [
+      0.03,
+      0.0,
+      0.26
+     ],
+     "w": [
+      0.005,
+      0.012,
+      0.004
+     ]
+    },
+    "mass": 900,
+    "bounce": 0.18
+   },
+   "bin1": {
+    "float": {
+     "v": [
+      0.02,
+      0.02,
+      0.32
+     ],
+     "w": [
+      0.6,
+      0.3,
+      0.4
+     ]
+    },
+    "rest": "side",
+    "mass": 8
+   },
+   "bin2": {
+    "float": {
+     "v": [
+      -0.03,
+      0.01,
+      0.28
+     ],
+     "w": [
+      -0.4,
+      0.5,
+      0.2
+     ]
+    },
+    "mass": 8
+   },
+   "bike": {
+    "float": {
+     "v": [
+      0.04,
+      0.0,
+      0.34
+     ],
+     "w": [
+      0.4,
+      0.8,
+      0.3
+     ]
+    },
+    "rest": "side",
+    "mass": 12
+   },
+   "neighbour": {
+    "float": {
+     "v": [
+      0.14,
+      0.02,
+      0.17
+     ],
+     "w": [
+      0.12,
+      0.35,
+      0.08
+     ]
+    },
+    "rest": "free",
+    "mass": 70
+   }
+  },
+  "attach": [
+   {
+    "id": "spoon",
+    "t0": 0.0,
+    "t1": 5.49,
+    "to": "nina.handR",
+    "off": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   {
+    "id": "bowl",
+    "t0": 9.28,
+    "t1": 40.07,
+    "to": [
+     1.4,
+     -0.15,
+     2.51
+    ]
+   },
+   {
+    "id": "flake0",
+    "t0": 9.28,
+    "t1": 42.42,
+    "to": [
+     1.43,
+     -0.2,
+     2.535
+    ]
+   },
+   {
+    "id": "cushion",
+    "t0": 28.9,
+    "t1": 29.9,
+    "to": "nina.handR"
+   },
+   {
+    "id": "cushion",
+    "t0": 30.45,
+    "t1": 43.87,
+    "to": "nina.pelvis",
+    "off": [
+     0,
+     0,
+     -0.2
+    ]
+   }
+  ],
+  "glide_to": [
+   {
+    "id": "bowl",
+    "t0": 5.29,
+    "t1": 9.28,
+    "to": [
+     1.4,
+     -0.15,
+     2.51
+    ]
+   },
+   {
+    "id": "flake0",
+    "t0": 2.23,
+    "t1": 9.28,
+    "to": [
+     1.43,
+     -0.2,
+     2.535
+    ]
+   },
+   {
+    "id": "cushion",
+    "t0": 27.5,
+    "t1": 28.9,
+    "to": "nina.handR"
+   },
+   {
+    "id": "cushion",
+    "t0": 29.9,
+    "t1": 30.45,
+    "to": "nina.pelvis",
+    "off": [
+     0,
+     0,
+     -0.2
+    ]
+   }
+  ],
+  "impulses": [
+   {
+    "t": 5.49,
+    "id": "spoon",
+    "dv": [
+     0.05,
+     0.08,
+     0.32
+    ],
+    "dw": [
+     3.0,
+     1.0,
+     2.0
+    ]
+   },
+   {
+    "t": 15.71,
+    "id": "table",
+    "dv": [
+     0.1,
+     0.15,
+     -1.1
+    ],
+    "dw": [
+     0.4,
+     0.1,
+     0.3
+    ]
+   },
+   {
+    "t": 15.71,
+    "id": "chair_far",
+    "dv": [
+     0.2,
+     0.3,
+     0.2
+    ],
+    "dw": [
+     1.0,
+     0.0,
+     0.5
+    ]
+   }
+  ],
+  "drop_to": [
+   {
+    "id": "bowl",
+    "t0": 40.07,
+    "t1": 40.62,
+    "to": "nina.head",
+    "off": [
+     0,
+     0,
+     0.13
+    ],
+    "flip": true
+   },
+   {
+    "id": "flake0",
+    "t0": 42.42,
+    "t1": 43.07,
+    "to": "nina.head",
+    "off": [
+     0.02,
+     -0.03,
+     0.235
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "id": "neighbour",
+   "body": "neighbour",
+   "at": [
+    -1.4,
+    6.2,
+    1.0
+   ],
+   "style": "nina",
+   "act": "flail",
+   "face": "panic"
+  }
+ ],
+ "duration": 43.87,
+ "beats": [
+  {
+   "role": "hook",
+   "shows": "medium: Max, half asleep in his hoodie, shovels cereal into his mouth at the kitchen table",
+   "reveals": "an ordinary breakfast",
+   "shot": {
+    "type": "medium",
+    "az": -40,
+    "height": 1.15,
+    "move": "push",
+    "amount": 0.12,
+    "t": [
+     0.0,
+     1.48
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "sit_chair",
+     0.0,
+     8.93,
+     {
+      "seat": 0.47
+     }
+    ],
+    [
+     "nina",
+     "eat",
+     0.0,
+     3.23,
+     {
+      "times": 2,
+      "stop": 0.75
+     }
+    ],
+    [
+     "nina",
+     "face",
+     0.0,
+     null,
+     {
+      "face": "exhausted"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "At 8:14 on a Tuesday morning,",
+    "visible": "Max eats cereal, sleepy, at a sunny kitchen table",
+    "motivation": "breakfast before work",
+    "action": "spoon from bowl to mouth",
+    "object": "cornflakes and milk in the bowl, mug, cereal box",
+    "environment": "kitchen, morning sun through the window",
+    "emotion": "sleepy routine",
+    "camera": "medium, slow push in",
+    "sound": "crunching, spoon on china, a fridge hum",
+    "continuity": "Max seated, spoon in the right hand"
+   },
+   "t": [
+    0.0,
+    1.48
+   ]
+  },
+  {
+   "role": "setup",
+   "shows": "insert: the oven clock flicks from 08:13:59 to 08:14:00",
+   "reveals": "the exact moment; the countdown starts",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -1.55,
+     -0.2,
+     0.82
+    ],
+    "look": [
+     -1.955,
+     -0.2,
+     0.74
+    ],
+    "subject": [
+     -1.955,
+     -0.2,
+     0.74
+    ],
+    "lens": 42,
+    "t": [
+     1.48,
+     2.38
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     1.53,
+     null,
+     {
+      "face": "neutral"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "8:14",
+    "visible": "the green digits change to 08:14:00",
+    "motivation": "(the world, not Max)",
+    "action": "the clock ticks over",
+    "object": "seven-segment digits",
+    "environment": "oven front, steam-free kitchen",
+    "emotion": "anticipation",
+    "camera": "insert, locked off",
+    "sound": "a digital tick, a low hum that cuts out",
+    "continuity": "clock reads 08:14:00 from here on"
+   },
+   "t": [
+    1.48,
+    2.38
+   ]
+  },
+  {
+   "role": "discovery",
+   "shows": "close: the spoon stops halfway; the cornflakes keep rising past his face",
+   "reveals": "gravity has gone",
+   "shot": {
+    "type": "close",
+    "az": 15,
+    "height": 1.2,
+    "move": "push",
+    "amount": 0.1,
+    "t": [
+     2.38,
+     4.99
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     2.63,
+     null,
+     {
+      "face": "confused"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     2.73,
+     null,
+     {
+      "at": [
+       0.3,
+       -0.1,
+       1.35
+      ]
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     3.83,
+     4.43,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "gravity switched off.",
+    "visible": "flakes and milk lift out of the bowl and drift up past his eyes",
+    "motivation": "he wants his breakfast",
+    "action": "the spoon freezes, he stares",
+    "object": "cornflakes tumble upwards, a milk blob wobbles up",
+    "environment": "everything on the table starts to lift",
+    "emotion": "puzzled",
+    "camera": "close, slow push",
+    "sound": "a soft whoosh, tinkling flakes",
+    "continuity": "spoon still in his hand"
+   },
+   "t": [
+    2.38,
+    4.99
+   ]
+  },
+  {
+   "role": "reaction",
+   "shows": "low over the table: the spoon slips out of his fingers; he grabs at it and misses",
+   "reveals": "his breakfast is leaving",
+   "shot": {
+    "type": "low",
+    "az": 35,
+    "height": 0.95,
+    "dist": 1.5,
+    "t": [
+     4.99,
+     7.19
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "reach",
+     5.44,
+     6.89,
+     {
+      "hand": "R",
+      "at": [
+       0.36,
+       -0.25,
+       1.15
+      ],
+      "arrive": 0.5,
+      "event": "grab"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     5.49,
+     null,
+     {
+      "face": "surprised"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     5.39,
+     null,
+     {
+      "at": [
+       0.42,
+       -0.1,
+       1.6
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Max noticed when his breakfast",
+    "visible": "the spoon, bowl and milk float up out of reach; his grab closes on air",
+    "motivation": "get the spoon back",
+    "action": "a lunge upwards with the right hand",
+    "object": "spoon spins away, the bowl rises towards the ceiling",
+    "environment": "breakfast hangs in the air",
+    "emotion": "surprise",
+    "camera": "low angle across the table top",
+    "sound": "a swish, a clink of spoon on bowl",
+    "continuity": "spoon and bowl now airborne"
+   },
+   "t": [
+    4.99,
+    7.19
+   ]
+  },
+  {
+   "role": "problem",
+   "shows": "wide from behind: the whole kitchen floats: box, carton, mug and the far chair drift up",
+   "reveals": "it's not just the cereal",
+   "shot": {
+    "type": "wide",
+    "az": 165,
+    "dist": 1.55,
+    "height": 1.45,
+    "move": "orbit",
+    "amount": 15,
+    "t": [
+     7.19,
+     8.68
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "hold_up",
+     7.29,
+     8.58,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     7.29,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "look",
+     7.39,
+     null,
+     {
+      "at": [
+       0.65,
+       0.6,
+       1.4
+      ]
+     }
+    ]
+   ],
+   "story": {
+    "narration": "left without him.",
+    "visible": "the cereal box, milk carton, mug and the chair opposite all rise",
+    "motivation": "work out what's happening",
+    "action": "hands up, leaning back",
+    "object": "objects turn slowly in the air, colliding gently",
+    "environment": "the room is full of floating things",
+    "emotion": "shock",
+    "camera": "wide from behind him, slow orbit, window in the background",
+    "sound": "soft bumps, a cupboard door creaks",
+    "continuity": "Max still seated"
+   },
+   "t": [
+    7.19,
+    8.68
+   ]
+  },
+  {
+   "role": "turn",
+   "shows": "full: Max lets go and floats up out of his chair, staring at his hands in wonder",
+   "reveals": "he thinks it's him",
+   "shot": {
+    "type": "full",
+    "az": 70,
+    "height": 1.3,
+    "dist": 2.4,
+    "move": "crane_up",
+    "amount": 0.4,
+    "t": [
+     8.68,
+     11.23
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "float",
+     8.93,
+     12.97,
+     {
+      "path": [
+       [
+        11.08,
+        0.32,
+        -0.5,
+        0.95
+       ],
+       [
+        12.97,
+        0.36,
+        -0.52,
+        1.25
+       ]
+      ],
+      "spin": [
+       [
+        12.97,
+        0.12,
+        0.05,
+        0.0
+       ]
+      ],
+      "kick": 0.15,
+      "tuck": 0.35
+     }
+    ],
+    [
+     "nina",
+     "look_hands",
+     8.98,
+     11.18,
+     {
+      "blend": 12
+     }
+    ],
+    [
+     "nina",
+     "face",
+     8.98,
+     null,
+     {
+      "face": "wonder"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Naturally,",
+    "visible": "Max rises out of his chair, the chair drifts away below him",
+    "motivation": "he is thrilled",
+    "action": "lifts off, examines his hands",
+    "object": "the chair tips and floats away",
+    "environment": "kitchen in zero gravity",
+    "emotion": "wonder",
+    "camera": "full shot, craning up with him",
+    "sound": "a rising shimmer, chair legs scraping",
+    "continuity": "Max airborne from now on"
+   },
+   "t": [
+    8.68,
+    11.23
+   ]
+  },
+  {
+   "role": "reaction",
+   "shows": "medium: a superhero pose in mid-air, very pleased with himself",
+   "reveals": "overconfidence",
+   "shot": {
+    "type": "medium",
+    "az": -25,
+    "height": 1.6,
+    "move": "push",
+    "amount": 0.15,
+    "t": [
+     11.23,
+     13.12
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "fists_up",
+     11.28,
+     13.02,
+     {
+      "blend": 12
+     }
+    ],
+    [
+     "nina",
+     "face",
+     11.28,
+     null,
+     {
+      "face": "smug"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "he assumed it was a superpower.",
+    "visible": "Max strikes a superhero pose, floating, grinning",
+    "motivation": "he thinks he's special",
+    "action": "fists up, chest out",
+    "object": "flakes drift around him like confetti",
+    "environment": "floating breakfast around him",
+    "emotion": "smug",
+    "camera": "medium, push in",
+    "sound": "a heroic swell, cut short",
+    "continuity": "the table is just in front of him"
+   },
+   "t": [
+    11.23,
+    13.12
+   ]
+  },
+  {
+   "role": "setup",
+   "shows": "tracking side-on: he breaststrokes through the air over the table",
+   "reveals": "his plan: swim",
+   "shot": {
+    "type": "track",
+    "az": 90,
+    "height": 1.35,
+    "dist": 1.9,
+    "t": [
+     13.12,
+     14.71
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "float",
+     12.97,
+     15.41,
+     {
+      "path": [
+       [
+        15.41,
+        0.45,
+        0.12,
+        1.6
+       ]
+      ],
+      "spin": [
+       [
+        13.72,
+        0.95,
+        0.0,
+        0.0
+       ]
+      ],
+      "kick": 0.85,
+      "tuck": 0.0
+     }
+    ],
+    [
+     "nina",
+     "swim",
+     13.12,
+     15.36,
+     {
+      "period": 0.85,
+      "blend": 14
+     }
+    ],
+    [
+     "nina",
+     "face",
+     13.12,
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "He tried swimming.",
+    "visible": "Max swims a clumsy breaststroke forward over the table",
+    "motivation": "test the superpower",
+    "action": "arms sweep, legs kick",
+    "object": "floating flakes swirl in his wake",
+    "environment": "the table drifts beneath him",
+    "emotion": "determination",
+    "camera": "tracking, side-on",
+    "sound": "whooshing arm strokes",
+    "continuity": "moving towards the window, over the table"
+   },
+   "t": [
+    13.12,
+    14.71
+   ]
+  },
+  {
+   "role": "problem",
+   "shows": "wide from up high: his kick hits the table; the table shoots to the floor and Max rockets into the ceiling",
+   "reveals": "every action has a reaction",
+   "shot": {
+    "type": "high",
+    "az": 150,
+    "height": 2.15,
+    "dist": 2.2,
+    "move": "pull",
+    "amount": 0.2,
+    "t": [
+     14.71,
+     17.5
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "float",
+     15.41,
+     15.71,
+     {
+      "path": [
+       [
+        15.71,
+        0.6,
+        0.1,
+        1.62
+       ]
+      ],
+      "spin": [
+       [
+        15.71,
+        -0.15,
+        0.0,
+        0.0
+       ]
+      ],
+      "kick": 0.0,
+      "tuck": 0.0
+     }
+    ],
+    [
+     "nina",
+     "float",
+     15.71,
+     17.9,
+     {
+      "path": [
+       [
+        16.46,
+        1.5,
+        -0.5,
+        2.3
+       ]
+      ],
+      "spin": [
+       [
+        16.46,
+        1.45,
+        0.12,
+        0.0
+       ]
+      ],
+      "kick": 0.6,
+      "tuck": 0.1
+     }
+    ],
+    [
+     "nina",
+     "flail",
+     15.76,
+     17.8,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     15.76,
+     null,
+     {
+      "face": "panic"
+     }
+    ],
+    [
+     "nina",
+     "sfx",
+     15.71,
+     null,
+     {
+      "s": "thud"
+     }
+    ],
+    [
+     "nina",
+     "sfx",
+     16.46,
+     null,
+     {
+      "s": "thud"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "It went well, for about a second.",
+    "visible": "his feet slam the table: it jolts down to the floor, he shoots up and hits the ceiling",
+    "motivation": "he kicked too hard",
+    "action": "a big kick, then flailing",
+    "object": "the table crashes down and bounces, chairs tumble",
+    "environment": "Max is pinned against the ceiling",
+    "emotion": "panic",
+    "camera": "high angle, pulling back",
+    "sound": "a wooden bang, then a thump on the ceiling",
+    "continuity": "Max now at the ceiling, face down"
+   },
+   "t": [
+    14.71,
+    17.5
+   ]
+  },
+  {
+   "role": "discovery",
+   "shows": "exterior, low: the street floats: a red car, wheelie bins and a bike drift up; the neighbour tumbles past with her coffee",
+   "reveals": "it's the whole world",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     0.6,
+     3.45,
+     0.55
+    ],
+    "look": [
+     -0.6,
+     9.0,
+     1.7
+    ],
+    "subject": [
+     -0.6,
+     7.5,
+     1.7
+    ],
+    "lens": 22,
+    "move": "zoom",
+    "amount": 0.15,
+    "t": [
+     17.5,
+     20.2
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "flail",
+     17.8,
+     20.1,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "Outside, the whole street had the same problem.",
+    "visible": "car, bins, bike and the neighbour float above the road",
+    "motivation": "(cutaway) show the scale",
+    "action": "the neighbour flails and spins",
+    "object": "the car turns slowly, a bin lid opens",
+    "environment": "a sunny suburban street in zero gravity",
+    "emotion": "awe and comedy",
+    "camera": "exterior low angle, slow zoom",
+    "sound": "a car alarm, distant shouting",
+    "continuity": "street gravity off; things keep drifting"
+   },
+   "t": [
+    17.5,
+    20.2
+   ]
+  },
+  {
+   "role": "clue",
+   "shows": "low from the floor: Max spread against the ceiling turns his head towards the clock",
+   "reveals": "how long can this last?",
+   "shot": {
+    "type": "low",
+    "az": 20,
+    "height": 0.45,
+    "dist": 2.1,
+    "aim_dz": 0.0,
+    "t": [
+     20.2,
+     22.95
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "peer",
+     21.15,
+     22.85,
+     {}
+    ],
+    [
+     "nina",
+     "look",
+     21.05,
+     null,
+     {
+      "at": [
+       -1.955,
+       -0.2,
+       0.74
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     21.1,
+     null,
+     {
+      "face": "concentrating"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Then Max remembered",
+    "visible": "pinned to the ceiling, Max cranes round to look at the oven clock",
+    "motivation": "find out how long this lasts",
+    "action": "peers across the kitchen",
+    "object": "the pendant lamp swings, cereal drifts past",
+    "environment": "kitchen seen from the floor, everything above",
+    "emotion": "worry",
+    "camera": "low angle from the floor",
+    "sound": "a ticking that gets louder",
+    "continuity": "Max on the ceiling, face down"
+   },
+   "t": [
+    20.2,
+    22.95
+   ]
+  },
+  {
+   "role": "clue",
+   "shows": "insert: the clock reads 08:14:03 and ticks to 08:14:04",
+   "reveals": "time's nearly up",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -1.5,
+     -0.02,
+     0.98
+    ],
+    "look": [
+     -1.955,
+     -0.2,
+     0.74
+    ],
+    "subject": [
+     -1.955,
+     -0.2,
+     0.74
+    ],
+    "lens": 40,
+    "move": "zoom",
+    "amount": 0.2,
+    "t": [
+     22.95,
+     23.95
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "flail",
+     22.95,
+     23.95,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     23.45,
+     null,
+     {
+      "face": "shock"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "the one rule of physics",
+    "visible": "the digits flick to 08:14:04",
+    "motivation": "(the countdown)",
+    "action": "the clock ticks",
+    "object": "seven-segment digits",
+    "environment": "oven front",
+    "emotion": "tension",
+    "camera": "insert, slow zoom",
+    "sound": "a loud tick",
+    "continuity": "08:14:04"
+   },
+   "t": [
+    22.95,
+    23.95
+   ]
+  },
+  {
+   "role": "reaction",
+   "shows": "medium at ceiling height: the penny drops; he looks down",
+   "reveals": "he knows what's coming",
+   "shot": {
+    "type": "medium",
+    "az": 35,
+    "height": 1.95,
+    "dist": 1.7,
+    "t": [
+     23.95,
+     25.98
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "jolt",
+     24.05,
+     24.55,
+     {}
+    ],
+    [
+     "nina",
+     "cover_head",
+     24.65,
+     26.08,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     24.05,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "he'd learned at school.",
+    "visible": "Max flinches and stares down at the floor below",
+    "motivation": "he realises he'll fall",
+    "action": "a startled jolt, head turns down",
+    "object": "a floating mug knocks against him",
+    "environment": "the hard tiled floor far below",
+    "emotion": "dawning fear",
+    "camera": "medium at his height",
+    "sound": "a gulp",
+    "continuity": "still at the ceiling"
+   },
+   "t": [
+    23.95,
+    25.98
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "POV: straight down from the ceiling to the hard floor, chairs hanging in between",
+   "reveals": "it's a long way down",
+   "shot": {
+    "type": "pov",
+    "look": [
+     1.5,
+     0.95,
+     0.0
+    ],
+    "lens": 22,
+    "move": "zoom",
+    "amount": 0.25,
+    "t": [
+     25.98,
+     27.7
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "flail",
+     25.98,
+     27.7,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     25.98,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "What goes up...",
+    "visible": "his view: the floor 2 metres below, floating chairs and flakes",
+    "motivation": "(his fear)",
+    "action": "his hands shake into view",
+    "object": "a chair turns slowly beneath him",
+    "environment": "the floor waiting",
+    "emotion": "dread",
+    "camera": "POV, a slow push (zoom)",
+    "sound": "silence, heartbeat",
+    "continuity": "the cushion is visible floating near the far chair"
+   },
+   "t": [
+    25.98,
+    27.7
+   ]
+  },
+  {
+   "role": "turn",
+   "shows": "full at his level: he spots the floating cushion, stretches out and grabs it",
+   "reveals": "a plan",
+   "shot": {
+    "type": "full",
+    "az": 60,
+    "height": 1.85,
+    "dist": 2.2,
+    "t": [
+     27.7,
+     29.9
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     27.7,
+     null,
+     {
+      "at": [
+       1.0,
+       0.1,
+       1.9
+      ]
+     }
+    ],
+    [
+     "nina",
+     "face",
+     27.8,
+     null,
+     {
+      "face": "determined"
+     }
+    ],
+    [
+     "nina",
+     "reach",
+     27.9,
+     29.6,
+     {
+      "hand": "R",
+      "at": [
+       1.3,
+       0.05,
+       2.1
+      ],
+      "arrive": 0.7,
+      "event": "grab"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "He needed something soft.",
+    "visible": "the cushion drifts by; he stretches and grabs it",
+    "motivation": "something to land on",
+    "action": "a long reach, fingers close on the cushion",
+    "object": "the cushion squashes in his grip",
+    "environment": "the kitchen still floating",
+    "emotion": "focus",
+    "camera": "full shot at ceiling height",
+    "sound": "a soft fabric thump",
+    "continuity": "cushion in his right hand"
+   },
+   "t": [
+    27.7,
+    29.9
+   ]
+  },
+  {
+   "role": "turn",
+   "shows": "medium: he flips upright and stuffs the cushion under his backside",
+   "reveals": "the plan in action",
+   "shot": {
+    "type": "medium",
+    "az": 120,
+    "height": 1.6,
+    "dist": 1.8,
+    "move": "push",
+    "amount": 0.15,
+    "t": [
+     29.9,
+     31.1
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "float",
+     17.9,
+     36.87,
+     {
+      "path": [
+       [
+        29.7,
+        1.5,
+        -0.5,
+        2.3
+       ],
+       [
+        30.4,
+        1.5,
+        -0.5,
+        1.65
+       ],
+       [
+        36.87,
+        1.5,
+        -0.5,
+        1.66
+       ]
+      ],
+      "spin": [
+       [
+        29.7,
+        1.4,
+        0.0,
+        0.0
+       ],
+       [
+        30.4,
+        -0.15,
+        0.0,
+        0.0
+       ]
+      ],
+      "kick": 0.25,
+      "tuck": 0.8
+     }
+    ],
+    [
+     "nina",
+     "hold_under",
+     29.9,
+     37.57,
+     {
+      "blend": 10
+     }
+    ],
+    [
+     "nina",
+     "face",
+     29.9,
+     null,
+     {
+      "face": "determined"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "Fast.",
+    "visible": "Max swings upright and jams the cushion beneath himself, gripping it",
+    "motivation": "be ready before gravity comes back",
+    "action": "a quick flip, hands wedge the cushion",
+    "object": "the cushion squashes under him",
+    "environment": "everything still floating",
+    "emotion": "urgency",
+    "camera": "medium, push in",
+    "sound": "a fabric whump",
+    "continuity": "Max sitting in the air on the cushion"
+   },
+   "t": [
+    29.9,
+    31.1
+   ]
+  },
+  {
+   "role": "suspense",
+   "shows": "insert: 08:14:05",
+   "reveals": "zero",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     -1.58,
+     -0.38,
+     0.7
+    ],
+    "look": [
+     -1.955,
+     -0.2,
+     0.74
+    ],
+    "subject": [
+     -1.955,
+     -0.2,
+     0.74
+    ],
+    "lens": 46,
+    "t": [
+     31.1,
+     32.27
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "brace",
+     31.1,
+     32.27,
+     {
+      "blend": 12
+     }
+    ],
+    [
+     "nina",
+     "face",
+     31.2,
+     null,
+     {
+      "face": "scared"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "At 8:14 and five seconds,",
+    "visible": "the clock flicks to 08:14:05",
+    "motivation": "(the deadline)",
+    "action": "the clock ticks",
+    "object": "digits",
+    "environment": "oven front",
+    "emotion": "tension",
+    "camera": "insert, locked off",
+    "sound": "the final tick, then silence",
+    "continuity": "08:14:05"
+   },
+   "t": [
+    31.1,
+    32.27
+   ]
+  },
+  {
+   "role": "payoff",
+   "shows": "wide: everything in the kitchen drops at once; Max stays up there for one awful moment",
+   "reveals": "gravity is back, and Max hasn't noticed yet",
+   "shot": {
+    "type": "wide",
+    "az": 205,
+    "height": 1.35,
+    "dist": 1.9,
+    "move": "push",
+    "amount": 0.12,
+    "t": [
+     32.27,
+     34.77
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "look",
+     32.67,
+     null,
+     {
+      "at": [
+       1.5,
+       -0.4,
+       0.0
+      ]
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     32.67,
+     33.17,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     32.72,
+     null,
+     {
+      "face": "shock"
+     }
+    ],
+    [
+     "nina",
+     "wave",
+     33.47,
+     34.77,
+     {
+      "arms": 1,
+      "period": 0.5
+     }
+    ],
+    [
+     "nina",
+     "face",
+     33.47,
+     null,
+     {
+      "face": "nervous_laugh"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "gravity came back.",
+    "visible": "the table, chairs, box, mug and flakes crash to the floor; Max hangs in the air, then waves goodbye",
+    "motivation": "he is still holding his breath",
+    "action": "a jolt, a little wave",
+    "object": "everything smashes down and bounces",
+    "environment": "the kitchen floor is covered in breakfast",
+    "emotion": "shock, then a nervous grin",
+    "camera": "wide, slow push",
+    "sound": "a huge crash, rattling cutlery",
+    "continuity": "Max hangs above the cushion"
+   },
+   "t": [
+    32.27,
+    34.77
+   ]
+  },
+  {
+   "role": "payoff",
+   "shows": "exterior: the car slams down on its springs, bins bounce, the bike clatters, the neighbour lands on the car roof",
+   "reveals": "the street crashes too",
+   "shot": {
+    "type": "fixed",
+    "pos": [
+     4.2,
+     4.3,
+     1.2
+    ],
+    "look": [
+     -1.2,
+     8.6,
+     0.9
+    ],
+    "subject": [
+     -1.2,
+     8.0,
+     1.0
+    ],
+    "lens": 22,
+    "move": "zoom",
+    "amount": 0.12,
+    "t": [
+     34.77,
+     36.97
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "flail",
+     34.77,
+     36.87,
+     {}
+    ]
+   ],
+   "story": {
+    "narration": "So did everything else.",
+    "visible": "car, bins, bike and the neighbour crash to the ground",
+    "motivation": "(cutaway) the consequences",
+    "action": "everything falls at once",
+    "object": "the car bounces, a bin lid flies off",
+    "environment": "the street is a mess",
+    "emotion": "comedy",
+    "camera": "exterior, slow zoom",
+    "sound": "a car crunch, the alarm, a bin clatter",
+    "continuity": "street gravity back"
+   },
+   "t": [
+    34.77,
+    36.97
+   ]
+  },
+  {
+   "role": "payoff",
+   "shows": "low: Max drops onto the cushion with a soft whump and grins; he brushes off his shoulder",
+   "reveals": "the plan worked",
+   "shot": {
+    "type": "low",
+    "az": 25,
+    "height": 0.4,
+    "dist": 2.0,
+    "move": "push",
+    "amount": 0.15,
+    "t": [
+     36.97,
+     39.17
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "land",
+     36.87,
+     43.87,
+     {
+      "seat": 0.26
+     }
+    ],
+    [
+     "nina",
+     "face",
+     37.37,
+     null,
+     {
+      "face": "surprised"
+     }
+    ],
+    [
+     "nina",
+     "face",
+     37.87,
+     null,
+     {
+      "face": "smug"
+     }
+    ],
+    [
+     "nina",
+     "brush_shoulder",
+     37.87,
+     39.57,
+     {
+      "times": 2,
+      "blend": 10
+     }
+    ]
+   ],
+   "story": {
+    "narration": "The cushion worked perfectly.",
+    "visible": "Max lands on the cushion, unhurt, and brushes his shoulder smugly",
+    "motivation": "he is proud of his plan",
+    "action": "drop, bounce, settle, brush",
+    "object": "the cushion squashes flat",
+    "environment": "the wrecked kitchen around him",
+    "emotion": "triumph",
+    "camera": "low angle, push in",
+    "sound": "a soft whump, then smug silence",
+    "continuity": "Max sitting on the cushion on the floor"
+   },
+   "t": [
+    36.97,
+    39.17
+   ]
+  },
+  {
+   "role": "twist",
+   "shows": "medium: the bowl, still stuck to the ceiling, lets go and lands upside down on his head",
+   "reveals": "the bowl",
+   "shot": {
+    "type": "medium",
+    "az": -30,
+    "height": 1.0,
+    "dist": 1.6,
+    "t": [
+     39.17,
+     40.92
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "jolt",
+     40.62,
+     41.02,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     40.64,
+     null,
+     {
+      "face": "disbelief"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "The cereal did not.",
+    "visible": "the cereal bowl drops from the ceiling and lands upside down on his head",
+    "motivation": "(fate)",
+    "action": "a flinch as it hits",
+    "object": "the bowl clonks on, milk splashes",
+    "environment": "flakes all over the floor",
+    "emotion": "disbelief",
+    "camera": "medium",
+    "sound": "a hollow clonk, a splash",
+    "continuity": "bowl on his head"
+   },
+   "t": [
+    39.17,
+    40.92
+   ]
+  },
+  {
+   "role": "twist",
+   "shows": "close: a long silent pause; one last cornflake drops onto the bowl",
+   "reveals": "the end",
+   "shot": {
+    "type": "close",
+    "az": 10,
+    "height": 1.0,
+    "dist": 0.95,
+    "move": "push",
+    "amount": 0.2,
+    "t": [
+     40.92,
+     43.87
+    ]
+   },
+   "do": [
+    [
+     "nina",
+     "face",
+     41.02,
+     null,
+     {
+      "face": "unimpressed"
+     }
+    ],
+    [
+     "nina",
+     "jolt",
+     43.07,
+     43.52,
+     {}
+    ],
+    [
+     "nina",
+     "face",
+     43.12,
+     null,
+     {
+      "face": "disbelief"
+     }
+    ]
+   ],
+   "story": {
+    "narration": "(pause)",
+    "visible": "a silent beat, then a single cornflake falls onto the upturned bowl",
+    "motivation": "(comic pause)",
+    "action": "a tiny twitch when the flake lands",
+    "object": "the flake bounces off the bowl",
+    "environment": "the silent kitchen",
+    "emotion": "disbelief",
+    "camera": "close, slow push in",
+    "sound": "silence, one tiny tick",
+    "continuity": "end"
+   },
+   "t": [
+    40.92,
+    43.87
+   ]
+  }
+ ],
+ "words": [
+  {
+   "w": "At",
+   "s": 0.35,
+   "e": 0.6,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "8:14",
+   "s": 0.61,
+   "e": 1.61,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "on",
+   "s": 1.62,
+   "e": 1.87,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "a",
+   "s": 1.88,
+   "e": 2.13,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "Tuesday",
+   "s": 2.14,
+   "e": 2.64,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "morning,",
+   "s": 2.65,
+   "e": 3.15,
+   "end": false,
+   "comma": true
+  },
+  {
+   "w": "gravity",
+   "s": 3.37,
+   "e": 4.12,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "switched",
+   "s": 4.13,
+   "e": 4.63,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "off.",
+   "s": 4.64,
+   "e": 4.89,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Max",
+   "s": 5.31,
+   "e": 5.56,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "noticed",
+   "s": 5.57,
+   "e": 6.32,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "when",
+   "s": 6.33,
+   "e": 6.58,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "his",
+   "s": 6.59,
+   "e": 6.84,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "breakfast",
+   "s": 6.85,
+   "e": 7.35,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "left",
+   "s": 7.36,
+   "e": 7.61,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "without",
+   "s": 7.62,
+   "e": 8.12,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "him.",
+   "s": 8.13,
+   "e": 8.38,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Naturally,",
+   "s": 8.8,
+   "e": 9.8,
+   "end": false,
+   "comma": true
+  },
+  {
+   "w": "he",
+   "s": 10.02,
+   "e": 10.27,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "assumed",
+   "s": 10.28,
+   "e": 11.03,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "it",
+   "s": 11.04,
+   "e": 11.29,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "was",
+   "s": 11.3,
+   "e": 11.55,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "a",
+   "s": 11.56,
+   "e": 11.81,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "superpower.",
+   "s": 11.82,
+   "e": 12.82,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "He",
+   "s": 13.24,
+   "e": 13.49,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "tried",
+   "s": 13.5,
+   "e": 13.75,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "swimming.",
+   "s": 13.76,
+   "e": 14.26,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "It",
+   "s": 14.68,
+   "e": 14.93,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "went",
+   "s": 14.94,
+   "e": 15.19,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "well,",
+   "s": 15.2,
+   "e": 15.45,
+   "end": false,
+   "comma": true
+  },
+  {
+   "w": "for",
+   "s": 15.67,
+   "e": 15.92,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "about",
+   "s": 15.93,
+   "e": 16.43,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "a",
+   "s": 16.44,
+   "e": 16.69,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "second.",
+   "s": 16.7,
+   "e": 17.2,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Outside,",
+   "s": 17.62,
+   "e": 18.12,
+   "end": false,
+   "comma": true
+  },
+  {
+   "w": "the",
+   "s": 18.34,
+   "e": 18.59,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "whole",
+   "s": 18.6,
+   "e": 19.1,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "street",
+   "s": 19.11,
+   "e": 19.36,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "had",
+   "s": 19.37,
+   "e": 19.62,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "the",
+   "s": 19.63,
+   "e": 19.88,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "same",
+   "s": 19.89,
+   "e": 20.14,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "problem.",
+   "s": 20.15,
+   "e": 20.65,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Then",
+   "s": 21.07,
+   "e": 21.32,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "Max",
+   "s": 21.33,
+   "e": 21.58,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "remembered",
+   "s": 21.59,
+   "e": 22.59,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "the",
+   "s": 22.6,
+   "e": 22.85,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "one",
+   "s": 22.86,
+   "e": 23.11,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "rule",
+   "s": 23.12,
+   "e": 23.62,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "of",
+   "s": 23.63,
+   "e": 23.88,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "physics",
+   "s": 23.89,
+   "e": 24.39,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "he'd",
+   "s": 24.4,
+   "e": 24.65,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "learned",
+   "s": 24.66,
+   "e": 25.16,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "at",
+   "s": 25.17,
+   "e": 25.42,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "school.",
+   "s": 25.43,
+   "e": 25.68,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "What",
+   "s": 26.1,
+   "e": 26.35,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "goes",
+   "s": 26.36,
+   "e": 26.61,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "up...",
+   "s": 26.62,
+   "e": 26.87,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "He",
+   "s": 27.82,
+   "e": 28.07,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "needed",
+   "s": 28.08,
+   "e": 28.58,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "something",
+   "s": 28.59,
+   "e": 29.34,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "soft.",
+   "s": 29.35,
+   "e": 29.6,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "Fast.",
+   "s": 30.02,
+   "e": 30.27,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "At",
+   "s": 30.69,
+   "e": 30.94,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "8:14",
+   "s": 30.95,
+   "e": 31.95,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "and",
+   "s": 31.96,
+   "e": 32.21,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "five",
+   "s": 32.22,
+   "e": 32.47,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "seconds,",
+   "s": 32.48,
+   "e": 32.98,
+   "end": false,
+   "comma": true
+  },
+  {
+   "w": "gravity",
+   "s": 33.2,
+   "e": 33.95,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "came",
+   "s": 33.96,
+   "e": 34.21,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "back.",
+   "s": 34.22,
+   "e": 34.47,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "So",
+   "s": 34.89,
+   "e": 35.14,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "did",
+   "s": 35.15,
+   "e": 35.4,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "everything",
+   "s": 35.41,
+   "e": 36.41,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "else.",
+   "s": 36.42,
+   "e": 36.67,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "The",
+   "s": 37.09,
+   "e": 37.34,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "cushion",
+   "s": 37.35,
+   "e": 37.85,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "worked",
+   "s": 37.86,
+   "e": 38.36,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "perfectly.",
+   "s": 38.37,
+   "e": 39.12,
+   "end": true,
+   "comma": false
+  },
+  {
+   "w": "The",
+   "s": 40.14,
+   "e": 40.39,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "cereal",
+   "s": 40.4,
+   "e": 40.9,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "did",
+   "s": 40.91,
+   "e": 41.16,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "not.",
+   "s": 41.17,
+   "e": 41.42,
+   "end": true,
+   "comma": false
+  }
+ ]
+}

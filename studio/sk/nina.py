@@ -75,6 +75,13 @@ OUTFITS = {
                     beanie=hexc("#2c4766"), scarf=hexc("#2c4766"), fur=hexc("#e9dcc6")),
         "hat": "watchcap", "scarf": "gaiter",
     },
+    # (2026-12-04) at home: teal knit hoodie (rolled hood collar = the gaiter), grey joggers, dark slippers, bare hands.
+    # The navy watch cap stays: part of Max's locked silhouette (the hair under it was never designed).
+    "max_home": {
+        "col": dict(jacket=hexc("#2b8a7e"), pants=hexc("#5a5e66"), boot=hexc("#2e3138"), mitt=hexc("#f5c2a0"),
+                    beanie=hexc("#2c4766"), scarf=hexc("#2b8a7e"), fur=hexc("#22716a")),
+        "hat": "watchcap", "scarf": "gaiter", "jacket_style": "hoodie", "hands": "skin",
+    },
 }
 
 # IDENTITY: who the character is. LOCKED once approved (git tag character-max-v1): never redesign these values.
@@ -164,6 +171,7 @@ def _mats(style=None):
         return m
 
     M["jacket"] = quilted("jacket", COL_["jacket"], 1.0)
+    _hoodie = style.get("jacket_style") == "hoodie"
     M["pants"] = principled("pants", COL_["pants"], 0.7, sheen=0.3)
 
     def knit(name, col, scale=60):
@@ -185,6 +193,10 @@ def _mats(style=None):
 
     M["beanie"] = knit("beanie", COL_["beanie"], 70 if not style else 110)
     M["mitt"] = knit("mitt", COL_["mitt"], 90)
+    if _hoodie:                                   # (2026-12-04 outfit option) soft knit instead of the quilted puffer
+        M["jacket"] = knit("jacket", COL_["jacket"], 38)
+    if style.get("hands") == "skin":              # bare hands (same mitten-shaped hands, skin material)
+        M["mitt"] = principled("hand_skin", COL["skin"], 0.45, sss=0.25, sss_r=(1.0, 0.35, 0.2), sss_s=0.04)
     M["scarf"] = knit("scarf", COL_["scarf"], 55)
     M["fur"] = knit("fur", COL_["fur"], 200)
     M["boot"] = principled("boot", COL_["boot"], 0.55, coat=0.3)
@@ -339,6 +351,8 @@ class Nina:
                     rx, ry = a0 + (a1 - a0) * t, b0 + (b1 - b0) * t
                     break
             q = 1 + 0.045 * math.sin(math.pi * (z - 0.70) / 0.09) ** 2 * (1 if 0.68 < z < 1.13 else 0)
+            if self.S.get("jacket_style") == "hoodie":       # no quilted bulges, slightly slimmer
+                q = 0.96
             S_ = self.S
             if S_:
                 rx *= S_.get("torso", 1.0)
@@ -370,7 +384,8 @@ class Nina:
             pts = [(0.10 * x, 0, 1.12), (0.18 * x, 0, 1.13), (0.245 * x, 0, 0.89), (0.285 * x, 0, 0.67)]
             ka = self.S.get("arm", 1.0)
             _tube(f"sleeve.{s}", arm, pts, [r * ka for r in (0.075, 0.085, 0.072, 0.064)],
-                  [f"clav.{s}", f"upper.{s}", f"fore.{s}"], M["jacket"], per=7, bump=0.05)
+                  [f"clav.{s}", f"upper.{s}", f"fore.{s}"], M["jacket"], per=7,
+                  bump=None if self.S.get("jacket_style") == "hoodie" else 0.05)
             v, f = uv_sphere(1, 20, 8, (0.287 * x, 0, 0.665), (0.066 * ka, 0.066 * ka, 0.03))
             _rigid(mesh_obj(f"cuff.{s}", v, f, M["fur"]), arm, f"fore.{s}")
             # legs

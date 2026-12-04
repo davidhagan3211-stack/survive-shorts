@@ -158,10 +158,21 @@ CATALOGUE.update({
                    "params": {}, "status": "built"},
     "look_hands": {"layer": "body", "desc": "Both mittens up in front of the face, in and out, turning: he can't see them (made for POV).",
                    "params": {}, "status": "built"},
+    "eat": {"layer": "body", "desc": "Spoon from the bowl to the mouth; p.stop freezes the last lift (something is wrong).",
+            "params": {"times": P("int", 1, "bites"), "stop": P("0..1", None, "freeze the last lift here")}, "status": "built"},
+    "swim": {"layer": "body", "desc": "Breaststroke through the air (zero-g).", "params": {"period": P("s", 0.9, "stroke")}, "status": "built"},
+    "hold_under": {"layer": "body", "desc": "Both hands at the hips gripping what's wedged under him (cushion), braced.", "params": {}, "status": "built"},
+    "brush_shoulder": {"layer": "body", "desc": "Smug: brushes the dust off his shoulder.", "params": {"times": P("int", 2, "brushes")}, "status": "built"},
+    "sit_chair": {"layer": "legs", "desc": "Sitting on a chair (pelvis at p.seat), feet on the floor.", "params": {"seat": P("m", 0.47, "seat height")}, "status": "built"},
+    "float": {"layer": "legs", "desc": "Weightless: pelvis follows a path, body tumbles (spin), legs dangle/kick.",
+              "params": {"path": P("[[t,x,y,z]]", None, "pelvis keys"), "spin": P("[[t,pitch,roll,yaw]]", None, "body turn"),
+                         "kick": P("0..1", 0.3, "swimming kicks"), "tuck": P("0..1", 0.15, "knees up")}, "status": "built"},
+    "land": {"layer": "legs", "desc": "Gravity returns: falls onto a seat on the floor (p.seat), rights itself, impact, settle.",
+             "params": {"seat": P("m", 0.26, "pelvis height when landed"), "at": P("xy", None, "landing point")}, "events": ["impact"], "status": "built"},
     "ask": {"layer": "body", "desc": "Open palm up and out with little beats on the stressed words (asking, explaining).",
             "params": {"hand": P("enum", "L", "L | R"), "beats": P("int", 3, "word beats")}, "status": "built"},
 })
-CATALOGUE["face"]["params"]["face"]["desc"] += " asleep unimpressed talking fear_collapse"
+CATALOGUE["face"]["params"]["face"]["desc"] += " asleep unimpressed talking fear_collapse disbelief wonder"
 CATALOGUE["reach"]["params"]["lean"] = P("rad", 0.0, "bend the spine toward a low target")
 CATALOGUE["sit"]["params"]["instant"] = P("bool", False, "already sitting for the whole span (a story opens on him seated)")
 
