@@ -2142,12 +2142,12 @@
    "reveals": "he gets a grip",
    "shot": {
     "type": "medium",
-    "az": 0,
-    "height": 1.75,
+    "az": 75,
+    "height": 1.25,
     "rel": true,
-    "dist": 1.5,
+    "dist": 1.8,
     "lens": 28,
-    "aim_dz": 0.2,
+    "aim_dz": 0.1,
     "t": [
      4.615,
      6.736
@@ -3169,19 +3169,13 @@
    "shows": "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
    "reveals": "the breakfast",
    "shot": {
-    "type": "fixed",
-    "pos": [
-     0.6,
-     -2.25,
-     0.95
-    ],
-    "look": [
-     1.45,
-     -1.0,
-     1.1
-    ],
-    "subject": "nina.head",
-    "lens": 26,
+    "type": "full",
+    "az": 15,
+    "height": 0.9,
+    "dist": 1.15,
+    "lens": 22,
+    "aim_dz": 0.4,
+    "on": "nina.head",
     "t": [
      29.701,
      32.023
@@ -3306,76 +3300,76 @@
   {
    "w": "What",
    "s": 0.128,
-   "e": 0.16,
+   "e": 0.187,
    "end": false,
    "comma": false
   },
   {
    "w": "happens",
-   "s": 0.22,
-   "e": 0.64,
+   "s": 0.261,
+   "e": 0.78,
    "end": false,
    "comma": false
   },
   {
    "w": "when",
-   "s": 0.672,
-   "e": 0.8,
+   "s": 0.809,
+   "e": 0.928,
    "end": false,
    "comma": false
   },
   {
    "w": "gravity",
-   "s": 0.88,
-   "e": 1.44,
+   "s": 1.002,
+   "e": 1.521,
    "end": false,
    "comma": false
   },
   {
    "w": "switches",
-   "s": 1.484,
-   "e": 1.84,
+   "s": 1.578,
+   "e": 2.039,
    "end": false,
    "comma": false
   },
   {
    "w": "off",
-   "s": 1.9,
-   "e": 2.08,
+   "s": 2.113,
+   "e": 2.335,
    "end": false,
    "comma": false
   },
   {
    "w": "mid-bite",
-   "s": 2.14,
-   "e": 2.859,
+   "s": 2.428,
+   "e": 3.224,
    "end": true,
    "comma": false
   },
   {
    "w": "Max",
-   "s": 3.178,
-   "e": 3.238,
+   "s": 3.284,
+   "e": 3.342,
    "end": false,
    "comma": false
   },
   {
    "w": "chased",
-   "s": 3.318,
-   "e": 3.799,
+   "s": 3.397,
+   "e": 3.728,
    "end": false,
    "comma": false
   },
   {
    "w": "his",
-   "s": 3.839,
-   "e": 3.958,
+   "s": 3.766,
+   "e": 3.882,
    "end": false,
    "comma": false
   },
   {
    "w": "cornflakes",
-   "s": 4.022,
+   "s": 3.944,
    "e": 4.758,
    "end": true,
    "comma": false
@@ -3383,181 +3377,181 @@
   {
    "w": "He",
    "s": 4.885,
-   "e": 5.065,
+   "e": 5.019,
    "end": false,
    "comma": false
   },
   {
    "w": "grabbed",
-   "s": 5.105,
-   "e": 5.385,
+   "s": 5.066,
+   "e": 5.395,
    "end": false,
    "comma": false
   },
   {
    "w": "the",
-   "s": 5.405,
-   "e": 5.465,
+   "s": 5.414,
+   "e": 5.47,
    "end": false,
    "comma": false
   },
   {
    "w": "table",
-   "s": 5.518,
-   "e": 5.785,
+   "s": 5.52,
+   "e": 5.771,
    "end": false,
    "comma": false
   },
   {
    "w": "to",
-   "s": 5.838,
-   "e": 5.945,
+   "s": 5.821,
+   "e": 5.922,
    "end": false,
    "comma": false
   },
   {
    "w": "steady",
-   "s": 5.979,
-   "e": 6.185,
+   "s": 5.965,
+   "e": 6.223,
    "end": false,
    "comma": false
   },
   {
    "w": "himself",
-   "s": 6.255,
+   "s": 6.298,
    "e": 6.933,
    "end": true,
    "comma": false
   },
   {
    "w": "The",
-   "s": 6.956,
-   "e": 6.971,
+   "s": 6.993,
+   "e": 7.008,
    "end": false,
    "comma": false
   },
   {
    "w": "table",
-   "s": 7.038,
-   "e": 7.371,
+   "s": 7.082,
+   "e": 7.452,
    "end": false,
    "comma": false
   },
   {
    "w": "had",
-   "s": 7.411,
-   "e": 7.531,
+   "s": 7.507,
+   "e": 7.674,
    "end": false,
    "comma": false
   },
   {
    "w": "other",
-   "s": 7.571,
-   "e": 7.771,
+   "s": 7.712,
+   "e": 7.896,
    "end": false,
    "comma": false
   },
   {
    "w": "plans",
-   "s": 7.864,
-   "e": 8.513,
+   "s": 8.008,
+   "e": 8.734,
    "end": true,
    "comma": false
   },
   {
    "w": "Then",
-   "s": 8.616,
-   "e": 8.648,
+   "s": 8.794,
+   "e": 8.809,
    "end": false,
    "comma": false
   },
   {
    "w": "the",
-   "s": 8.688,
-   "e": 8.808,
+   "s": 8.846,
+   "e": 8.957,
    "end": false,
    "comma": false
   },
   {
    "w": "frying",
-   "s": 8.854,
-   "e": 9.128,
+   "s": 9.021,
+   "e": 9.401,
    "end": false,
    "comma": false
   },
   {
    "w": "pan",
-   "s": 9.228,
-   "e": 9.528,
+   "s": 9.475,
+   "e": 9.698,
    "end": false,
    "comma": false
   },
   {
    "w": "came",
-   "s": 9.576,
-   "e": 9.768,
+   "s": 9.742,
+   "e": 9.92,
    "end": false,
    "comma": false
   },
   {
    "w": "for",
-   "s": 9.808,
-   "e": 9.928,
+   "s": 9.957,
+   "e": 10.068,
    "end": false,
    "comma": false
   },
   {
    "w": "him",
-   "s": 10.008,
-   "e": 10.439,
+   "s": 10.142,
+   "e": 10.5,
    "end": true,
    "comma": false
   },
   {
    "w": "It",
-   "s": 10.439,
-   "e": 10.613,
+   "s": 10.56,
+   "e": 10.724,
    "end": false,
    "comma": false
   },
   {
    "w": "missed",
-   "s": 10.693,
-   "e": 11.366,
+   "s": 10.798,
+   "e": 11.336,
    "end": false,
    "comma": true
   },
   {
    "w": "and",
-   "s": 11.372,
-   "e": 11.522,
+   "s": 11.356,
+   "e": 11.467,
    "end": false,
    "comma": false
   },
   {
    "w": "burst",
-   "s": 11.589,
-   "e": 11.922,
+   "s": 11.542,
+   "e": 11.914,
    "end": false,
    "comma": false
   },
   {
    "w": "the",
-   "s": 11.942,
-   "e": 12.002,
+   "s": 11.951,
+   "e": 12.063,
    "end": false,
    "comma": false
   },
   {
    "w": "cupboards",
-   "s": 12.062,
-   "e": 12.402,
+   "s": 12.1,
+   "e": 12.435,
    "end": false,
    "comma": false
   },
   {
    "w": "open",
-   "s": 12.482,
+   "s": 12.51,
    "e": 12.882,
    "end": true,
    "comma": false
@@ -3565,160 +3559,160 @@
   {
    "w": "Outside",
    "s": 13.392,
-   "e": 13.577,
+   "e": 13.653,
    "end": false,
    "comma": true
   },
   {
    "w": "a",
-   "s": 13.677,
-   "e": 13.777,
+   "s": 13.727,
+   "e": 13.801,
    "end": false,
    "comma": false
   },
   {
    "w": "jogger",
-   "s": 13.827,
-   "e": 14.057,
+   "s": 13.857,
+   "e": 14.172,
    "end": false,
    "comma": false
   },
   {
    "w": "refused",
-   "s": 14.117,
-   "e": 14.537,
+   "s": 14.227,
+   "e": 14.616,
    "end": false,
    "comma": false
   },
   {
    "w": "to",
-   "s": 14.564,
-   "e": 14.617,
+   "s": 14.641,
+   "e": 14.69,
    "end": false,
    "comma": false
   },
   {
    "w": "stop",
-   "s": 14.681,
-   "e": 14.937,
+   "s": 14.749,
+   "e": 14.986,
    "end": false,
    "comma": false
   },
   {
    "w": "jogging",
-   "s": 15.007,
-   "e": 15.664,
+   "s": 15.051,
+   "e": 15.683,
    "end": true,
    "comma": false
   },
   {
    "w": "Then",
    "s": 15.837,
-   "e": 15.88,
+   "e": 15.881,
    "end": false,
    "comma": false
   },
   {
    "w": "the",
-   "s": 15.92,
-   "e": 16.04,
+   "s": 15.902,
+   "e": 15.964,
    "end": false,
    "comma": false
   },
   {
    "w": "fridge",
-   "s": 16.109,
-   "e": 16.52,
+   "s": 16.023,
+   "e": 16.376,
    "end": false,
    "comma": false
   },
   {
    "w": "broke",
-   "s": 16.573,
-   "e": 16.84,
+   "s": 16.445,
+   "e": 16.789,
    "end": false,
    "comma": false
   },
   {
    "w": "free",
-   "s": 16.936,
-   "e": 17.501,
+   "s": 16.855,
+   "e": 17.201,
    "end": true,
    "comma": false
   },
   {
    "w": "Two",
    "s": 17.501,
-   "e": 17.768,
+   "e": 17.71,
    "end": false,
    "comma": false
   },
   {
    "w": "hundred",
-   "s": 17.818,
-   "e": 18.168,
+   "s": 17.752,
+   "e": 18.04,
    "end": false,
    "comma": false
   },
   {
    "w": "kilos",
-   "s": 18.268,
-   "e": 19.086,
+   "s": 18.143,
+   "e": 18.782,
    "end": false,
    "comma": true
   },
   {
    "w": "right",
-   "s": 19.086,
-   "e": 19.27,
+   "s": 18.852,
+   "e": 19.166,
    "end": false,
    "comma": false
   },
   {
    "w": "above",
-   "s": 19.323,
-   "e": 19.59,
+   "s": 19.207,
+   "e": 19.413,
    "end": false,
    "comma": false
   },
   {
    "w": "his",
-   "s": 19.63,
-   "e": 19.75,
+   "s": 19.455,
+   "e": 19.578,
    "end": false,
    "comma": false
   },
   {
    "w": "head",
-   "s": 19.814,
-   "e": 20.285,
+   "s": 19.661,
+   "e": 20.147,
    "end": true,
    "comma": false
   },
   {
    "w": "And",
    "s": 20.382,
-   "e": 20.442,
+   "e": 20.439,
    "end": false,
    "comma": false
   },
   {
    "w": "everything",
-   "s": 20.493,
-   "e": 21.002,
+   "s": 20.502,
+   "e": 21.128,
    "end": false,
    "comma": false
   },
   {
    "w": "started",
-   "s": 21.052,
-   "e": 21.402,
+   "s": 21.185,
+   "e": 21.587,
    "end": false,
    "comma": false
   },
   {
    "w": "sinking",
-   "s": 21.472,
+   "s": 21.644,
    "e": 22.122,
    "end": true,
    "comma": false
@@ -3726,126 +3720,126 @@
   {
    "w": "So",
    "s": 22.188,
-   "e": 22.374,
+   "e": 22.361,
    "end": false,
    "comma": false
   },
   {
    "w": "Max",
-   "s": 22.494,
-   "e": 22.854,
+   "s": 22.464,
+   "e": 22.774,
    "end": false,
    "comma": false
   },
   {
    "w": "swam",
-   "s": 22.987,
-   "e": 23.494,
+   "s": 22.828,
+   "e": 23.103,
    "end": false,
    "comma": false
   },
   {
    "w": "for",
-   "s": 23.534,
-   "e": 23.654,
+   "s": 23.145,
+   "e": 23.268,
    "end": false,
    "comma": false
   },
   {
    "w": "his",
-   "s": 23.694,
-   "e": 23.814,
+   "s": 23.31,
+   "e": 23.433,
    "end": false,
    "comma": false
   },
   {
    "w": "life",
-   "s": 23.91,
-   "e": 24.438,
+   "s": 23.532,
+   "e": 24.12,
    "end": true,
    "comma": false
   },
   {
    "w": "Gravity",
    "s": 24.762,
-   "e": 24.879,
+   "e": 24.878,
    "end": false,
    "comma": false
   },
   {
    "w": "came",
-   "s": 24.927,
-   "e": 25.119,
+   "s": 24.926,
+   "e": 25.116,
    "end": false,
    "comma": false
   },
   {
    "w": "back",
-   "s": 25.199,
-   "e": 25.519,
+   "s": 25.18,
+   "e": 25.434,
    "end": false,
    "comma": false
   },
   {
    "w": "all",
-   "s": 25.619,
-   "e": 25.919,
+   "s": 25.533,
+   "e": 25.83,
    "end": false,
    "comma": false
   },
   {
    "w": "at",
-   "s": 25.946,
-   "e": 25.999,
+   "s": 25.883,
+   "e": 25.989,
    "end": false,
    "comma": false
   },
   {
    "w": "once",
-   "s": 26.111,
+   "s": 26.1,
    "e": 26.716,
    "end": true,
    "comma": false
   },
   {
    "w": "The",
-   "s": 26.775,
-   "e": 26.79,
+   "s": 26.776,
+   "e": 26.791,
    "end": false,
    "comma": false
   },
   {
    "w": "fridge",
-   "s": 26.859,
-   "e": 27.27,
+   "s": 26.85,
+   "e": 27.204,
    "end": false,
    "comma": false
   },
   {
    "w": "missed",
-   "s": 27.339,
-   "e": 27.75,
+   "s": 27.239,
+   "e": 27.451,
    "end": false,
    "comma": false
   },
   {
    "w": "by",
-   "s": 27.803,
-   "e": 27.91,
+   "s": 27.506,
+   "e": 27.616,
    "end": false,
    "comma": false
   },
   {
    "w": "an",
-   "s": 27.963,
-   "e": 28.07,
+   "s": 27.671,
+   "e": 27.781,
    "end": false,
    "comma": false
   },
   {
    "w": "inch",
-   "s": 28.134,
-   "e": 28.584,
+   "s": 27.864,
+   "e": 28.366,
    "end": true,
    "comma": false
   },
@@ -3865,7 +3859,7 @@
   },
   {
    "w": "scratch",
-   "s": 28.96,
+   "s": 28.97,
    "e": 29.78,
    "end": true,
    "comma": false
@@ -3873,34 +3867,34 @@
   {
    "w": "Then",
    "s": 30.121,
-   "e": 30.153,
+   "e": 30.137,
    "end": false,
    "comma": false
   },
   {
    "w": "breakfast",
-   "s": 30.209,
-   "e": 30.713,
+   "s": 30.194,
+   "e": 30.703,
    "end": false,
    "comma": false
   },
   {
    "w": "came",
-   "s": 30.761,
-   "e": 30.953,
+   "s": 30.751,
+   "e": 30.945,
    "end": false,
    "comma": false
   },
   {
    "w": "back",
-   "s": 31.017,
-   "e": 31.273,
+   "s": 30.994,
+   "e": 31.188,
    "end": false,
    "comma": false
   },
   {
    "w": "too",
-   "s": 31.353,
+   "s": 31.289,
    "e": 31.673,
    "end": true,
    "comma": false

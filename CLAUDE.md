@@ -210,6 +210,11 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
      delivery (video, storyboard, QC report, animatic) -> metrics ledger. Runs to the end even if the Chromebook
      is off. Changed shots only: `-f resume_run=RUN_ID@FRAMES`; re-deliver without rendering:
      `-f resume_run=RUN_ID -f start_stage=notify -f telegram=true`.
+  3b. Re-voicing a rendered story (new narrator or take) reuses ALL footage: `fit_voice.py TAKE_DIR BOARD OUT
+     --max-late 0.2 --write-board` puts each new sentence where the board's sentence starts (tempo within -3/+8 %,
+     a long line may push the next one up to 0.2 s late), updating only the board's caption words; beats stay
+     identical. Then `studio-produce ... -f resume_run=RUN -f start_stage=assemble -f voice_run=NEW -f tighten=...
+     -f fit="--max-late 0.2"`.
   4. Never keep a local waiting loop (it is killed under memory pressure): check with one
      `gh run view RUN --json status,conclusion`, or let Telegram report. Download only the artifacts to read
      (`gh run download RUN -n qc`), into the scratchpad.

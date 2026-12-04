@@ -20,6 +20,7 @@ on:
       voice_run: {description: "studio-voice run id whose 'voice' take to mix in (blank = no narration)", default: ""}
       tighten: {description: "tighten_voice.py args, e.g. '--max 0.16 80:0.6' (blank = take as recorded)", default: ""}
       music_gain: {description: "Music bed level under the voice", default: "0.30"}
+      fit: {description: "fit_voice.py args: fit a re-voiced take onto the board's sentence timing (reuses footage), e.g. '--max-late 0.2'", default: ""}
   workflow_call:
     inputs:
       board: {type: string, default: "studio/boards/blizzard_max.json"}
@@ -36,6 +37,7 @@ on:
       voice_run: {type: string, default: ""}
       tighten: {type: string, default: ""}
       music_gain: {type: string, default: "0.30"}
+      fit: {type: string, default: ""}
 permissions:
   contents: read
   actions: read
@@ -298,17 +300,21 @@ jobs:
         env:
           TIGHTEN: ${{ inputs.tighten }}
           GAIN: ${{ inputs.music_gain }}
+          FIT: ${{ inputs.fit }}
         run: |
           set -euo pipefail
           [[ "$TIGHTEN" =~ ^[-0-9.:\ a-z]*$ ]] || { echo "::error::bad tighten args"; exit 1; }
           [[ "$GAIN" =~ ^[0-9.]+$ ]] || { echo "::error::bad music_gain"; exit 1; }
           pip install -q numpy
+          [[ "$FIT" =~ ^[-0-9.\ a-z]*$ ]] || { echo "::error::bad fit args"; exit 1; }
           if [ -n "$TIGHTEN" ]; then python3 studio/director/tighten_voice.py voice vt $TIGHTEN; else cp -r voice vt; fi
+          if [ -n "$FIT" ]; then python3 studio/director/fit_voice.py vt prod/board.json vf $FIT && rm -rf vt && mv vf vt; fi
           # The board was composed from a words.json: the take mixed here must match it word for word.
           python3 - <<'PY'
           import json, sys
           w = json.load(open("vt/words.json")); b = json.load(open("prod/board.json"))["words"]
-          if len(w) != len(b) or any(x["w"] != y["w"] for x, y in zip(w, b)):
+          n = lambda t: "".join(c for c in t.lower() if c.isalnum())
+          if len(w) != len(b) or any(n(x["w"]) != n(y["w"]) for x, y in zip(w, b)):
               sys.exit("::error::the voice take's words differ from the board's: wrong voice_run?")
           d = max(abs(x["s"] - y["s"]) for x, y in zip(w, b))
           print(f"voice/board sync: max word-start drift {d*1000:.0f} ms")

@@ -2123,12 +2123,12 @@
    "reveals": "he gets a grip",
    "shot": {
     "type": "medium",
-    "az": 0,
-    "height": 1.75,
+    "az": 75,
+    "height": 1.25,
     "rel": true,
-    "dist": 1.5,
+    "dist": 1.8,
     "lens": 28,
-    "aim_dz": 0.2
+    "aim_dz": 0.1
    },
    "do": [
     [
@@ -3045,19 +3045,13 @@
    "shows": "close: milk splats onto his head, the bowl lands upside down on top, cornflakes rain down",
    "reveals": "the breakfast",
    "shot": {
-    "type": "fixed",
-    "pos": [
-     0.6,
-     -2.25,
-     0.95
-    ],
-    "look": [
-     1.45,
-     -1.0,
-     1.1
-    ],
-    "subject": "nina.head",
-    "lens": 26
+    "type": "full",
+    "az": 15,
+    "height": 0.9,
+    "dist": 1.15,
+    "lens": 22,
+    "aim_dz": 0.4,
+    "on": "nina.head"
    },
    "do": [
     [
