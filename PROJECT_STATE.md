@@ -353,6 +353,13 @@ Known open items (not blocking):
   the bigger bowl floated through the scene-3 close, and FACES "unimpressed" (lidU 8) rendered as two white
   slits (pupils hidden). v3 (run 47271620444): red-orange bowl, exposure -0.4, cameras moved, lidU -10.
 - **Rule:** the punchline object must contrast with what is behind it (colour check against walls/ceiling/hat).
+- **Gravity v3 first launch (run 47271620444) crashed on every part:** `env` on the kitchen board entered the blizzard
+  sky block (`wn["fog"]`). Render-mode-only code is never exercised by the local animatic: any new board key that
+  render mode reads must be guarded per set. Relaunched as run 47279857750.
+- **Blizzard v10 (run 47272244840):** sunrise glow 0.8 too pink; the frontal last shot sat INSIDE the plow next to a
+  wheel (dark blobs). Validator: driver head/arm block = FAIL, camera inside the open cab = FAIL (a generic
+  "inside a bounding box" test was tried and dropped: false alarms on the dome-shaped drift/tent). v11: Max turns
+  away from the plow to give the camera his look; glow 0.35 (run 47276125242).
 
 **Gravity production lessons (2026-12-04).** Each item: the trap, then the rule.
 - A new leg act named `drop` collided with the existing body act `drop` (let go of a prop): the Performer called
