@@ -13,6 +13,8 @@ voice-samples/
 *.wav
 *.m4a
 free/stories/*/words.json
+studio/stories/*/words.json
+studio/stories/*/voice/
 # Google OAuth client file (bot/youtube_auth.py)
 client_secret*.json
 # bot scratch files

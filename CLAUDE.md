@@ -125,6 +125,14 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   10. Never expose Telegram or other secrets in logs or source control. Never purchase anything without asking.
   11. Order: 5-s demo approved -> 33-s blizzard story -> a completely different story (different set, different
       actions) to prove the engine is reusable.
+- **PERMANENT NARRATOR LOCK (user, 2026-12-04, applies to every production):** the approved narrator of our
+  previous videos is the channel's voice, and Max + this narrator are the channel's permanent identity. Never change
+  the provider (ElevenLabs), voice ID (`ELEVENLABS_VOICE_ID` secret = 8GmsjNWRZ3Rk8VmRpvBZ), model (`eleven_v3`),
+  settings (`free/voice.py` SETTINGS: stability 0.5, "Natural"), accent, pronunciation, tone, speaking style, audio
+  processing (`studio/director/finish.py`: voice x1.6, sound effects side-chain ducked, limiter 0.95) or delivery.
+  Per story, only pacing, emphasis and pauses change (punctuation, "...", v3 audio tags like [pause] [whispers]).
+  Never try alternative voices, models or settings unless the user specifically asks. Every narration take uses
+  `free/voice.py` unchanged (in Actions: `studio-voice.yml`).
 - **CREATIVE DIRECTION (user, 2026-12-04, permanent): read `studio/CREATIVE_DIRECTION.md` before writing any
   story, storyboard or spec.** Max is an entertainment brand for teens/young adults (our own identity, never a copy
   of Rick's Clips); his engine: his clever fix causes a bigger problem. Dry, serious third-person narrator; but/
