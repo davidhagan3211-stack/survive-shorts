@@ -10,6 +10,9 @@ on:
       telegram: {description: "Send the result line to Telegram", type: boolean, default: false}
 permissions:
   contents: read
+concurrency:
+  group: validate-${{ inputs.board }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -41,3 +44,12 @@ jobs:
           BOARD: ${{ inputs.board }}
         run: |
           python3 studio/ci/notify.py text "Validation $(basename "$BOARD" .json) - $(head -1 out/fails.txt)"
+      - name: Telegram on failure
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BOARD: ${{ inputs.board }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 studio/ci/notify.py text "Validation of $(basename "$BOARD" .json) FAILED to run - $URL"

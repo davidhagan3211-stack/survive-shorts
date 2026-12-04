@@ -211,6 +211,22 @@ materials and colours, the blizzard set (`studio/sk/world.py`), lighting, AgX Pu
   5. Before delivering to the user: read every QC scene sheet (qc artifact). Camera rule learned 2026-12-04:
      shot `height` is above the FLOOR; for a floating/raised Max use `"rel": true` (height above his feet) and
      az 0 (= in front of his face), or the close-ups look up his chin or through furniture.
+- **PIPELINE RELIABILITY (user, 2026-12-04, permanent):** a submitted cloud job must finish without the Chromebook.
+  - Before pushing any workflow change: `~/.local/bin/actionlint .github/workflows/*.yml` (0 errors). The
+    `workflow-lint.yml` gate re-checks every workflow change on GitHub and reports failures to Telegram. Lesson
+    (2026-12-04): an unquoted `: ` in a one-line `run:` made studio-validate.yml unparseable ("No jobs were
+    run"): write `run: |` blocks for anything with colons.
+  - Duplicates: studio-produce queues a second run of the same board + quality (`concurrency`); studio-validate
+    keeps the newest; studio-voice refuses to pay twice for the same plan.json + narrator within 14 days (it
+    names the earlier run to reuse as `voice_run`; `force=true` only with the user's OK).
+  - Retries: frames are re-tried inside each render job, then a refill job renders what is still missing;
+    Blender/apt downloads and Telegram sends retry. Checkpoints: every run keeps its frames 30 days, so
+    `resume_run=RUN[@FRAMES]` or `studio-restart.yml` (render | assemble | qc | notify) continues from them.
+  - Notifications: studio-produce's notify job always runs (success: video + storyboard + QC report + animatic;
+    failure: the failing stage + log excerpt); studio-validate and workflow-lint report failures to Telegram.
+  - Secrets only in GitHub secrets (never echoed). Artifacts of this public repo are visible to signed-in GitHub
+    users: they may hold our own frames, videos and narration, never keys.env, reference videos/frames or
+    transcripts of other creators. Free Actions minutes only (public repo, standard runners).
 - Rendering: no local Blender any more (`preview.sh` / local animatic = superseded by studio-validate.yml, see
   CLOUD-FIRST above); single-script renders on Actions:
   `gh workflow run studio.yml -f script=studio/render_board.py -f frames="1-N" -f parts=20 -f args="--board studio/boards/X.json [--res 0.34 --samples 10 --fast]"`

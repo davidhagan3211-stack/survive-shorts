@@ -10,8 +10,17 @@ on:
       story:
         description: "Story folder (studio/stories/<name>)"
         required: true
+      force:
+        description: "Record again even if this exact script already has a take (costs credits)"
+        type: boolean
+        default: false
+run-name: voice ${{ inputs.story }}
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: voice-${{ inputs.story }}
+  cancel-in-progress: false
 jobs:
   voice:
     runs-on: ubuntu-24.04
@@ -20,6 +29,24 @@ jobs:
       STORY: ${{ inputs.story }}
     steps:
       - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - name: Duplicate guard (a take of this exact plan.json + narrator from the last 14 days = no new credits)
+        if: ${{ !inputs.force }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$STORY" =~ ^studio/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
+          me=$(git rev-parse "HEAD:$STORY/plan.json")-$(git rev-parse HEAD:studio/narrator.json)
+          since=$(date -u -d '14 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/studio-voice.yml/runs?status=success&created=>$since&per_page=50" \
+            --jq '.workflow_runs[]|"\(.id) \(.head_sha) \(.display_title)"' | while read -r id sha title; do
+            [ "$title" = "voice $STORY" ] || continue
+            old=$(git rev-parse "$sha:$STORY/plan.json" 2>/dev/null)-$(git rev-parse "$sha:studio/narrator.json" 2>/dev/null) || continue
+            if [ "$old" = "$me" ]; then
+              echo "::error::run $id already recorded this exact script with this narrator: use voice_run=$id (or force=true to pay for a new take)"
+              exit 1
+            fi
+          done
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

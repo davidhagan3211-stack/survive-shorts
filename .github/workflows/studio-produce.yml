@@ -39,6 +39,10 @@ on:
 permissions:
   contents: read
   actions: read
+# Duplicate render prevention: one production per board + quality at a time; a second submission queues.
+concurrency:
+  group: produce-${{ inputs.board }}-${{ inputs.quality }}
+  cancel-in-progress: false
 
 jobs:
   plan:
