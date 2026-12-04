@@ -1,60 +1,77 @@
-# PROJECT_STATE: where the studio work stands (last updated 2026-12-03)
+# PROJECT_STATE: where the studio work stands (last updated 2026-12-04)
 
 Read this together with `CLAUDE.md`, which holds the permanent rules. This file records **state**: what exists,
 what was decided, what was tried and failed, and what comes next. A fresh session should continue from
 "NEXT STEPS" and **not** rebuild, redesign or re-tune anything listed here as done or approved.
 
 ---------------------------------------------------------------------------------------------------------------
-## 1. Where we are right now
+## 1. Where we are right now (2026-12-04)
 
-- **Current job:** the 33-s blizzard story starring **Max** (`studio/stories/blizzard_max/spec.json` ->
-  `studio/boards/blizzard_max.json`, 32.82 s, 985 frames, 17 beats, 12 narration sentences).
-- **Status:**
-  - The board passes `check_board.py` and the validator with **0 FAIL**.
-  - The validator now also checks line of sight, the flashlight beam pointing into the lens, and frozen poses.
-- **Low-res cloud preview v4:** GitHub Actions run **47182820397**:
-  - `studio.yml`, frames 1-985, 20 parts, `--res 0.34 --samples 10 --fast`.
-  - Earlier runs, which you can ignore:
-    - v1 = 47157841518: real frames, reviewed;
-    - v2 = 47170588730: crashed;
-    - v3 = 47178973467 and patch run 47180515080: cancelled.
-  - When it finishes, download the artifact `studio-result`. If the assemble job fails, download `frames-*` and
-    run `studio/director/assemble.py` locally (about 10 min).
-  - If some parts failed, rerun with `-f recover=47182820397`.
-  - **Then run the full QC review in section 2a before sending anything.**
-- **Narration:** the timing currently comes from the OLD take `free/stories/a_blizzard_with/` (vo.mp3 +
-  words.json, 31.24 s, 12 sentences).
-  - Those files are git-ignored and exist **only on this Chromebook**.
-  - That take says "Nina / she / her", so the captions are renamed at compile time with
-    `--rename "Nina=Max,Her=His,She=He,her=his"`. The audio itself still says Nina, so it is NOT usable for
-    the final video.
+Two productions are in flight. Neither has gone to the user yet: each preview is QC'd first (section 2a), then
+sent to Telegram for approval. **No full render and no new ElevenLabs voice take before the user approves.**
+
+### 1a. Blizzard v6 (Max): visual-storytelling upgrade, commit b1c0644
+- Spec `studio/stories/blizzard_max/spec.json` (23 beats, `story_standard`, 34.62 s) -> `boards/blizzard_max.json`.
+  `spec_v5.json` keeps the previous version. Edit `spec.json` directly (its old generator script is gone).
+- What changed (user's "FULL VIDEO REVIEW" request): tent shakes and collapses (poles bend), Max wakes, glove on the
+  red torch switch (extreme close-up), POV whiteout of his hands, digging + planting + securing the torch, three
+  synced flashes, a detailed right-hand-drive snowplow (cab, turning wheels, springs, blade, spray, opening driver's
+  window) revealed from a low angle, a believable sunrise (sun disc + dawn sky, exposure keyed down), and the
+  driver (Nina) stops, opens the window and asks for directions; Max's unimpressed reaction with a comic pause.
+- Animatic: **0 FAIL** (was 479), 271 WARN.
+- Low-res cloud preview: `studio-produce.yml` run **47238159268** (preview quality, 20 parts, telegram=false),
+  started 00:43 UTC. It is also the first test of the v6 render-mode code paths (never run locally: 2.7 GB RAM).
+- Voice: the only take is the OLD Nina take (`free/stories/a_blizzard_with/`, git-ignored, this Chromebook only),
+  used for timing/captions with `--rename "Nina=Max,Her=His,She=He,her=his"`. Not usable for the final.
+
+### 1b. Gravity (Max): "What If Gravity Disappeared for 5 Seconds?", commits 8c47fcf + 2eb50f4
+- First production under `studio/CREATIVE_DIRECTION.md` (the permanent creative standard). Idea bank with 30 ranked
+  ideas and the top 5 developed: `studio/stories/IDEAS.md`.
+- Story folder `studio/stories/gravity_max/`: `story.md` (title, hook, plot, motivations, arc, gate score 88/100,
+  assets, continuity), `narration.txt` (82 words, 14 sentences), `spec.json` (22 beats, `story_standard`, every
+  beat with all 10 story fields), `words_est.json` (ESTIMATED timing from `director/est_words.py`: no voice, no
+  credits; 4.0 syllables/s, calibrated on the blizzard take's 4.3).
+- Board `boards/gravity_max.json`: 43.87 s, `check_board.py` OK, animatic **0 FAIL** (44 continuity, 72 joint and
+  24 framing WARN).
+- Low-res cloud preview: run **47241141100** (preview, 20 parts, telegram=false), started 01:12 UTC. First test of
+  the kitchen render-mode code: kitchen meshes, clock keys, flakes + milk meshes, the floating neighbour rig.
+- Choreography (story time is stretched: the oven clock shows 08:14:00 -> 08:14:05 over ~30 s of slow motion):
+  breakfast -> gravity off at 1.9 s -> spoon floats out of his hand -> he floats up (superhero pose) -> swims over
+  the table -> his kick sends the table down and him into the ceiling (face down, 2.3 m) -> exterior: street floats
+  -> clock 08:14:04, he realises -> POV down -> grabs the floating cushion (glide_to his hand) -> flips upright, cushion
+  under him -> 08:14:05: the room crashes down while he hangs in the air and waves (cartoon hang) -> street crashes
+  (street gravity returns 2.4 s later: a cut-away overlap) -> he lands on the cushion, brushes his shoulder -> the
+  bowl, stuck to the ceiling, drops onto his head -> silence, one last cornflake lands on the bowl.
+
+### 1c. Autonomous production pipeline (GitHub Actions; guide `studio/ci/PIPELINE.md`)
+- `studio-produce.yml`: plan -> parallel render (in-job retry) -> frame verification -> refill of missing frames only
+  -> animatic pass + assemble (SFX, captions, storyboard) -> QC report -> Telegram (secrets only) -> metrics ledger
+  (branch `production-log`). `studio-restart.yml` restarts any stage from an earlier run.
+- **Tested:** T1 and T3 passed. T2 found a real bug (render jobs did not get `--board`; fixed in 89e6609) and
+  delivered the failure notice to Telegram. T2b, the fault-injection rerun (run 47226980687,
+  `test_sim="retry:5,6;lost:25"`): in-job retry re-rendered frames 5-6, refill rendered frame 25, assemble, qc and
+  notify all succeeded. The run shows "failure" only because the part that lost frame 25 exits 1 by design.
+- **Not yet confirmed** (GitHub API was returning 502): that T2b's Telegram message arrived, and that its metrics
+  record `refilled_frames`.
 
 ## 2. NEXT STEPS (in order)
 
-1. When run 47182820397 completes, do the QC review (2a). Fix anything it finds, re-render the affected frames
-   (`-f frames=a-b` + splice locally), and repeat until it is clean. Then copy into `test-videos/` (git-ignored):
-   `studio_blizzard_max_preview.mp4`, `_storyboard.png`, `_animatic.mp4`.
-2. Send them to Telegram:
-   - every message starts with "🧭 NEVER SOLVED";
-   - the credentials come from keys.env without printing them, the same way as the earlier deliveries.
-   Ask the user two things:
-   - (a) approve the storyboard and preview;
-   - (b) approve generating a **new Max voice take** with ElevenLabs in GitHub Actions. It uses ElevenLabs
-     credits, so ask before doing it. The script is the same 12 sentences with Nina->Max and she->he.
-3. **Wait for approval.** Do not start the full render or the voice before then.
-4. After approval:
-   - generate the voice in Actions from secrets (never commit the mp3 or words.json);
-   - recompile: `python3 studio/director/compose.py studio/stories/blizzard_max/spec.json <new words.json> studio/boards/blizzard_max.json`
-     with no `--rename`. `sentences_check` guards the sentence count;
-   - run `check_board.py` and `preview.sh` again (must still be 0 FAIL);
-   - full render: `gh workflow run studio.yml -f script=studio/render_board.py -f frames="1-985" -f parts=20 -f args="--board studio/boards/blizzard_max.json"`.
-     That is 1080x1920 and 30 fps by default (`--res 1`, `--samples 40`). The runner job limit is 350 min, so
-     if parts time out, recover with `-f recover=<run id>`;
-   - mix: `python3 studio/director/finish.py video.mp4 vo.mp3 final.mp4`;
-   - make the cover per the thumbnail rule (bold text, bright, phone-readable, Max visible);
-   - deliver on Telegram.
-5. Later, as the user ordered: a **completely different story** (different set, different actions) to prove the
-   engine is reusable. Build the set, props and outfits only for what that story needs.
+1. **Blizzard v6 preview (run 47238159268):** when it finishes, download `production` + `qc` (+ `frames-*` if
+   needed) and do the full QC in 2a, including the muted test (watch it with no sound). Fix what it finds,
+   re-render only the affected frames (`resume_run` / `frames`), repeat until clean.
+2. **Gravity preview (run 47241141100):** the same. Check especially: the kitchen reads (window + street visible,
+   clock legible in the inserts), floating props never intersect Max, the cushion is in his hand from the grab
+   and under him from S9, the bowl lands upside down on his head, the neighbour rig looks right, and no camera
+   sits inside a wall.
+3. Send each clean preview to Telegram with the storyboard and QC summary ("🧭 NEVER SOLVED" first; credentials
+   from keys.env without printing them, or `studio-restart.yml` stage=notify with telegram=true). Ask the user:
+   (a) approve the storyboard + preview; (b) approve a new Max voice take for each story (ElevenLabs credits).
+4. **Wait for approval.** After it: voice in Actions from secrets (never commit audio or words.json) -> recompile
+   with the real words.json (no `--rename`; `sentences_check` guards the count) -> check_board + animatic 0 FAIL
+   -> full render (`studio-produce.yml` quality=final) -> `finish.py` voice mix -> cover (thumbnail rule) ->
+   Telegram.
+5. Next stories from the idea bank: the time machine and gold-touch ideas reuse the kitchen and the zero-g/prop
+   systems.
 
 ### 2a. QC review of a rendered preview (user requirement, 2026-12-03: never rely on one frame per scene)
 1. `~/town-shorts/.venv/bin/python studio/director/qc.py FRAMES_DIR FRAMES_DIR/board.json QC_DIR` (about 30 s).
@@ -118,6 +135,9 @@ Known open items (not blocking):
 | `BOARD_GUIDE.md` | how to write a board (shots, actions, targets, anchors). |
 | `catalogue.json` | generated by `director/catalogue.py`: every action, face and macro with parameters and validation status. The checker and the renderer enforce it. |
 | `boards/` | `flashlight_v2.json` (approved 5-s demo), `library_reel_1.json`, `max_motion_test.json`, `blizzard_max.json`. |
+| `sk/kitchen.py` | kitchen + street set (2026-12-04): room 5.2 x 4.8 x 2.55 m (floor z 0, window in the back wall y=+2.4 looking at the street), counter + oven with a seven-segment `SevenSeg` clock, fridge, table, 2 chairs, cushion, bowl/spoon/box/carton/mug, street (road, houses, car, bins, bike). `build(coll, sc)` -> props, sizes, marks, bounds. |
+| `stories/gravity_max/` | gravity production (story.md, narration.txt, spec.json, words_est.json). |
+| `CREATIVE_DIRECTION.md`, `stories/IDEAS.md` | permanent creative standards; ranked idea bank. |
 | `stories/blizzard_max/spec.json` | the story source (beats timed to sentences + "acting" block + plow keys + env). Edit THIS, then recompile the board. |
 
 ### Director (`studio/director/`)
@@ -129,6 +149,8 @@ Known open items (not blocking):
 | `compose.py` | spec + words.json -> board. Times like `"S3"`, `"S3+0.4"`, `"S3e"`; `--rename`. |
 | `check_board.py` | story rules: roles; no static stretch; mute test; shots ≤3.0 s; an action starts in the last second. |
 | `qc.py` | QC on rendered frames: dense per-scene sheets, motion/brightness graph, flags (see 2a). |
+| `zerog.py` | rigid-body zero/changing gravity: gravity per region over time, float velocities/spins, impulses, attach, glide_to, drop_to (ballistic arc onto an anchor), pushers, sphere contacts, room-box walls, animated settling. |
+| `est_words.py` | estimated narration timing (no voice): text -> words.json. |
 | `validate.py` | per-frame numeric QC: joints, ground, continuity (snaps), framing, contacts. FAIL blocks rendering. |
 | `catalogue.py` | -> `studio/catalogue.json` (46 actions, 27 faces, macros). |
 | `macros.py`, `props.py`, `sound.py` | story macros (pick_up, look_around, celebrate, push, pull, trip_fall), props with physics, event SFX. |
@@ -278,6 +300,25 @@ Known open items (not blocking):
   - Don't build standalone tech demos: every piece of work now serves a publishable story.
   - Don't use the old Nina voice take for a Max final.
   - Don't spend money (assets, subscriptions, compute, ElevenLabs credits) without asking.
+
+**Gravity production lessons (2026-12-04).** Each item: the trap, then the rule.
+- A new leg act named `drop` collided with the existing body act `drop` (let go of a prop): the Performer called
+  the wrong function, and the catalogue entry silently overwrote the old one. **Check `BODY_ACTS`, `LEG_ACTS` and
+  `catalogue.py` for a name before adding an action.**
+- Arm targets in body acts are rest-pose points relative to the spine. Max's shoulders rest at z 1.13 and the
+  arm reaches about 0.47 m; targets written for shoulders at ~1.38 overreached (hands missed by 7-10 cm).
+- `look` assumes an upright body: on a face-down floating Max, "look at the floor" bent the neck 130-170°. Don't
+  use look acts while pitched past ~60°; the head already faces where the body points.
+- Camera `height` is above the floor, not relative to the subject: shots of Max at the ceiling need explicit
+  heights, and `dist`/`az` must keep the camera inside the room (the validator's line-of-sight check catches
+  walls).
+- A hand pose that starts with a very different orientation from the previous act flips the hand in one frame:
+  blend the orientation in with the act's own ramp (see `act_brush_shoulder`).
+- Zero-g: spin never decayed, so after 30 s a car had turned 53°, landed on a corner and snapped upright in 3
+  frames. Spin now has air drag, and settling is an animated tip-over that keeps the body on the floor.
+- Crash events must be handled by `sound.py` directly: CI builds the sound from the animatic pass's events, so
+  converting events only in render mode leaves the film silent.
+- A blizzard default leaked indoors: `sound.py` plays the wind bed unless the board sets `"storm": 0`.
 
 ## 7. User preferences and requirements (all binding)
 
