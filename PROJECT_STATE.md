@@ -348,6 +348,11 @@ Known open items (not blocking):
 - Open (check in v2): ceiling shots wash out a little (bright ceiling); the spoon-slip shot is partly behind the
   table edge.
 - **Rule:** after a twist/punchline, check the punchline object's size against Max's head and hands (chibi scale).
+- **v2 preview (run 47265602327):** street, clocks and occlusions fixed; but the white bowl vanished on the white
+  ceiling and read as a bobble on his cap, the kitchen washed out, the twist camera sat behind the fallen table,
+  the bigger bowl floated through the scene-3 close, and FACES "unimpressed" (lidU 8) rendered as two white
+  slits (pupils hidden). v3 (run 47271620444): red-orange bowl, exposure -0.4, cameras moved, lidU -10.
+- **Rule:** the punchline object must contrast with what is behind it (colour check against walls/ceiling/hat).
 
 **Gravity production lessons (2026-12-04).** Each item: the trap, then the rule.
 - A new leg act named `drop` collided with the existing body act `drop` (let go of a prop): the Performer called
