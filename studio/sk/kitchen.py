@@ -401,7 +401,7 @@ def _chaos(coll, M, props, sizes, street, X0, Y1):
             a += rr.uniform(-0.5, 0.5)
             p = p + Vector((math.cos(a), math.sin(a), 0)) * rr.uniform(0.12, 0.22)
             pts.append(p.copy())
-        v, f, _ = loft([(q, 0.012 * (1 - j / 5)) for j, q in enumerate(pts)], seg=4)
+        v, f, _ = loft([(q, 0.026 * (1 - j / 5)) for j, q in enumerate(pts)], seg=4)
         mesh_obj("k_crack_line", v, f, crm, coll=coll).parent = cr
     cr.scale = (1, 1, 0.2)
     for o in [cr] + list(cr.children):          # hidden until the renderer shows it (children do not inherit hide_render)
@@ -439,7 +439,8 @@ def _chaos(coll, M, props, sizes, street, X0, Y1):
     v, f, _ = loft([(Vector((0, 0, 0)), 0.03), (Vector((0, 0.12, 0.1)), 0.015)], seg=6)
     mesh_obj("dog_tail_m", v, f, fur, coll=coll).parent = tl
     out["dog_tail"] = tl
-    street2["dog"] = dog; sizes["dog"] = (0.15, 0.4, 0.25); out["dz"]["dog"] = 0.25
+    dog.scale = (1.6, 1.6, 1.6)                  # a big golden dog: readable through the window on a phone
+    street2["dog"] = dog; sizes["dog"] = (0.24, 0.64, 0.4); out["dz"]["dog"] = 0.4
     sizes.update({"bike2": (0.3, 0.85, 0.5), "bin3": (0.32, 0.39, 0.53)})
     out["dz"].update({"bike2": 0.5, "bin3": 0.53})
     props.update(street2); street.update(street2)

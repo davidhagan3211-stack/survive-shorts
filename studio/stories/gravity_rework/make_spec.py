@@ -26,7 +26,7 @@ FR_LAND = [1.5, -0.5, 0.36]         # lands ~8 cm behind his head (he flinches f
 FR_Q = [0, 90, 0]                    # door side down, long axis along x
 CEIL_BOWL = [1.5, -1.17, 2.47]
 CEIL_MILK = [1.58, -1.11, 2.42]
-WIN_DOG0, WIN_DOG1 = [-2.6, 3.05, 1.45], [2.7, 3.05, 1.65]
+WIN_DOG0, WIN_DOG1 = [-2.8, 3.2, 1.35], [2.9, 3.2, 1.5]
 
 # ---- S0 "At 8:14 on a Tuesday, gravity switched off."  (gravity goes at S0+0.6, under a second in)
 B(0.0, "hook", "medium across the table: Max, half asleep, lifts a spoonful; the cornflakes and milk rise out of the bowl",
@@ -38,7 +38,7 @@ B(0.0, "hook", "medium across the table: Max, half asleep, lifts a spoonful; the
      "spoon halfway, he stops and stares", "flakes and milk float up", "morning kitchen", "sleepy -> puzzled",
      "medium, push in", "crunch, then a rising shimmer", "Max seated, spoon in hand"))
 B("S0+1.7", "discovery", "close: cornflakes and milk droplets drift up past his face; his eyes follow them up",
-  "it's real", {"type": "close", "az": 25, "height": 1.2, "move": "push", "amount": 0.1},
+  "it's real", {"type": "close", "az": 70, "height": 1.0, "dist": 1.1, "lens": 30, "move": "push", "amount": 0.1},
   [[M, "look", "S0+1.8", None, {"at": [0.25, -0.2, 1.6]}], [M, "face", "S0+2.0", None, {"face": "wonder"}],
    [M, "jolt", "S0+2.6", "S0+3.1", {}]],
   st("gravity switched off.", "flakes tumble upward past his eyes, a wobbling milk blob", "(the event)",
@@ -142,7 +142,7 @@ B("S10-0.1", "turn", "tracking: Max swims frantically out from under the sinking
      "splashy air strokes", "Max clear of the fridge"))
 # ---- S11 "Everything came crashing down."
 B("S11-0.1", "payoff", "wide: gravity slams back: the table, chairs and appliances crash; plates shatter; Max drops onto his backside; the fridge still hangs",
-  "the crash", {"type": "fixed", "pos": [-1.9, -2.05, 1.5], "look": [1.0, -0.4, 0.9], "subject": "nina.head", "lens": 18, "shake_on": ["crash", "impact"]},
+  "the crash", {"type": "fixed", "pos": [-1.6, -2.15, 1.15], "look": [1.0, -0.4, 0.9], "subject": "nina.head", "lens": 18, "shake_on": ["crash", "impact"]},
   [[M, "face", "S11", None, {"face": "shock"}]],
   st("Everything came crashing down.", "everything falls at once; china shatters; Max lands on the floor", "(consequence)",
      "Max thumps down sitting", "plates break, chairs bounce and tip", "wreckage everywhere", "shock",
@@ -220,9 +220,9 @@ spec = {
             "chair_max": {"float": {"v": [-0.18, 0.05, 0.12], "w": [0.5, 0.2, 0.3], "at": "S3-0.1"}, "rest": "side"},
             "chair_far": {"float": {"v": [-0.03, 0.05, 0.14], "w": [-0.3, 0.4, 0.2]}, "rest": "side"},
             "cushion": {"float": {"v": [0.06, -0.04, 0.16], "w": [0.5, 0.8, 0.3]}},
-            "box": {"float": {"v": [0.04, 0.02, 0.18], "w": [0.6, 0.9, 0.5]}, "rest": "side"},
-            "carton": {"float": {"v": [-0.05, 0.03, 0.16], "w": [0.8, 0.3, 0.6]}, "rest": "side"},
-            "mug": {"float": {"v": [-0.03, 0.04, 0.14], "w": [1.0, 0.5, 0.8]}, "rest": "side"},
+            "box": {"float": {"v": [0.06, -0.08, 0.18], "w": [0.6, 0.9, 0.5]}, "rest": "side"},
+            "carton": {"float": {"v": [-0.05, -0.06, 0.16], "w": [0.8, 0.3, 0.6]}, "rest": "side"},
+            "mug": {"float": {"v": [-0.03, -0.05, 0.14], "w": [1.0, 0.5, 0.8]}, "rest": "side"},
             "spoon": {"float": {"v": [0.0, 0.0, 0.0], "w": [0, 0, 0]}},
             "bowl": {"float": {"v": [0.0, 0.0, 0.05], "w": [0.1, 0.2, 0.1]}},
             **{f"plate{i}": {"float": {"v": [0.7 + 0.08 * (i % 3), 0.1 * (i - 2.5), 0.08 + 0.05 * (i // 3)],

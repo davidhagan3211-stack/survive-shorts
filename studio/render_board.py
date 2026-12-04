@@ -1016,7 +1016,7 @@ if KS is not None:
             hits = [e for e in events if e["type"] in ("crash", "land_on") and e.get("who") == board["crack"]]   # drop_to lands with land_on
             if hits and not ANIMATIC:
                 cr = CH["crack"]; c0 = ZG_OUT[board["crack"]][hits[0]["f"]][0]
-                cr.location = (c0.x + 0.45, c0.y, 0.0)          # the fridge lands face down: the crack spreads from its edge
+                cr.location = (c0.x - 0.35, c0.y - 0.55, 0.0)   # spreads from the fridge's front edge across the open floor
                 for o in [cr] + list(cr.children):
                     o.hide_render = True; o.keyframe_insert("hide_render", frame=hits[0]["f"] - 1)
                     o.hide_render = False; o.keyframe_insert("hide_render", frame=hits[0]["f"])
