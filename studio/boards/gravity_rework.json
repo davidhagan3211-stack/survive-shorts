@@ -188,8 +188,10 @@
     ]
    ]
   },
-  "flakes": 36,
+  "flakes": 60,
+  "flake_scale": 2.2,
   "milk": true,
+  "milk_drops": 14,
   "pushers": [
    "nina.head",
    "nina.chest",
@@ -201,15 +203,16 @@
    "table": {
     "float": {
      "v": [
-      0.0,
-      0.0,
-      0.06
+      -0.12,
+      0.14,
+      0.07
      ],
      "w": [
       0.03,
       0.05,
       0.02
-     ]
+     ],
+     "at": 5.726
     },
     "rest": "up",
     "mass": 12
@@ -217,9 +220,9 @@
    "chair_max": {
     "float": {
      "v": [
-      0.1,
-      -0.15,
-      0.14
+      -0.18,
+      0.05,
+      0.12
      ],
      "w": [
       0.5,
@@ -335,96 +338,96 @@
    "plate0": {
     "float": {
      "v": [
-      0.35,
-      -0.15,
-      0.05
+      0.7,
+      -0.25,
+      0.08
      ],
      "w": [
       0.4,
       0.3,
       4.0
      ],
-     "at": 5.476
+     "at": 5.376
     },
     "rest": "free"
    },
    "plate1": {
     "float": {
      "v": [
-      0.39999999999999997,
-      -0.09,
-      0.05
+      0.7799999999999999,
+      -0.15000000000000002,
+      0.08
      ],
      "w": [
       0.4,
       0.3,
       5.0
      ],
-     "at": 5.546
+     "at": 5.436
     },
     "rest": "free"
    },
    "plate2": {
     "float": {
      "v": [
-      0.44999999999999996,
-      -0.03,
-      0.05
+      0.86,
+      -0.05,
+      0.08
      ],
      "w": [
       0.4,
       0.3,
       6.0
      ],
-     "at": 5.616
+     "at": 5.496
     },
     "rest": "free"
    },
    "plate3": {
     "float": {
      "v": [
-      0.35,
-      0.03,
-      0.08
+      0.7,
+      0.05,
+      0.13
      ],
      "w": [
       0.4,
       0.3,
       7.0
      ],
-     "at": 5.686
+     "at": 5.556
     },
     "rest": "free"
    },
    "plate4": {
     "float": {
      "v": [
-      0.39999999999999997,
-      0.09,
-      0.08
+      0.7799999999999999,
+      0.15000000000000002,
+      0.13
      ],
      "w": [
       0.4,
       0.3,
       8.0
      ],
-     "at": 5.756
+     "at": 5.616
     },
     "rest": "free"
    },
    "plate5": {
     "float": {
      "v": [
-      0.44999999999999996,
-      0.15,
-      0.08
+      0.86,
+      0.25,
+      0.13
      ],
      "w": [
       0.4,
       0.3,
       9.0
      ],
-     "at": 5.826
+     "at": 5.676
     },
     "rest": "free"
    },
@@ -1861,12 +1864,19 @@
    "shows": "medium: Max laughs, throws a superhero pose and does a somersault among the floating flakes",
    "reveals": "he loves it",
    "shot": {
-    "type": "full",
-    "az": 40,
-    "height": 1.3,
-    "dist": 2.5,
-    "move": "push",
-    "amount": 0.12,
+    "type": "fixed",
+    "pos": [
+     2.3,
+     0.95,
+     1.4
+    ],
+    "look": [
+     1.2,
+     -0.35,
+     1.2
+    ],
+    "subject": "nina.head",
+    "lens": 20,
     "t": [
      9.903,
      11.503
@@ -2203,14 +2213,14 @@
    "shot": {
     "type": "fixed",
     "pos": [
-     2.4,
-     -2.2,
-     2.0
+     -1.9,
+     -2.25,
+     1.1
     ],
     "look": [
-     0.9,
-     0.0,
-     1.15
+     1.2,
+     -0.3,
+     1.35
     ],
     "subject": "nina.head",
     "lens": 20,
@@ -2390,10 +2400,19 @@
    "shows": "wide: gravity slams back: the table, chairs and appliances crash; plates shatter; Max drops onto his backside; the fridge still hangs",
    "reveals": "the crash",
    "shot": {
-    "type": "wide",
-    "az": 200,
-    "height": 1.3,
-    "dist": 2.6,
+    "type": "fixed",
+    "pos": [
+     -1.9,
+     -2.05,
+     1.5
+    ],
+    "look": [
+     1.0,
+     -0.4,
+     0.9
+    ],
+    "subject": "nina.head",
+    "lens": 18,
     "shake_on": [
      "crash",
      "impact"

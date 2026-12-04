@@ -877,13 +877,14 @@ if KS is not None:
             c = bowl_c + Vector((math.cos(a_) * r_, math.sin(a_) * r_, 0.012 + rflake.uniform(0, 0.02)))
             fid = f"flake{i}"
             q = Euler((rflake.uniform(-0.5, 0.5), rflake.uniform(-0.5, 0.5), rflake.uniform(0, 6))).to_quaternion()
-            bodies[fid] = (c, (0.011, 0.009, 0.0025), q)
+            FS = ZS.get("flake_scale", 1.0)              # (2026-12-04) gravity_rework: 2.2 = readable on a phone
+            bodies[fid] = (c, (0.011 * FS, 0.009 * FS, 0.0025 * FS), q)
             ZS["bodies"].setdefault(fid, {"particle": True, "mass": 0.01, "rest": "free",
                                           "float": {"v": [rflake.uniform(-0.05, 0.05), rflake.uniform(-0.05, 0.05), rflake.uniform(0.08, 0.32)],
                                                     "w": [rflake.uniform(-4, 4), rflake.uniform(-4, 4), rflake.uniform(-3, 3)],
                                                     "at": ZS.get("flakes_at")}})
             if not ANIMATIC:
-                v_, f_ = uv_sphere(1, 8, 4, (0, 0, 0), (0.011, 0.009, 0.0025))
+                v_, f_ = uv_sphere(1, 8, 4, (0, 0, 0), (0.011 * FS, 0.009 * FS, 0.0025 * FS))
                 v_ = [p_ * (1 + 0.25 * n1(p_.x * 90 + i, p_.y * 90)) for p_ in v_]
                 objs[fid] = (mesh_obj(fid, v_, f_, flake_m, coll=C_SET), 0.0)
         if ZS.get("milk", True):
@@ -894,6 +895,22 @@ if KS is not None:
                 v_, f_ = uv_sphere(1, 20, 12, (0, 0, 0), (0.05, 0.05, 0.022))
                 mb = mesh_obj("milkblob", v_, f_, principled("milk_liquid", hexc("#fbfbf6"), 0.15, sss=0.6, sss_r=(1, 0.95, 0.85), coat=0.5), coll=C_SET)
                 objs["milkblob"] = (mb, 0.0)
+        # (2026-12-04) loose milk droplets ("milk_drops": n): wobbling spheres that leave the bowl with the flakes
+        rdrop = random.Random(17)
+        drop_m = None
+        for i in range(ZS.get("milk_drops", 0)):
+            did = f"milkdrop{i}"
+            r_ = rdrop.uniform(0.014, 0.03)
+            c = bowl_c + Vector((rdrop.uniform(-0.05, 0.05), rdrop.uniform(-0.05, 0.05), 0.02))
+            bodies[did] = (c, (r_, r_, r_), Quaternion())
+            ZS["bodies"].setdefault(did, {"particle": True, "mass": 0.01, "rest": "free",
+                                          "float": {"v": [rdrop.uniform(-0.08, 0.08), rdrop.uniform(-0.08, 0.08), rdrop.uniform(0.1, 0.3)],
+                                                    "w": [0, 0, 0], "at": ZS.get("milk_at")}})
+            if not ANIMATIC:
+                if drop_m is None:
+                    drop_m = principled("milk_drop", hexc("#fbfbf6"), 0.15, sss=0.6, sss_r=(1, 0.95, 0.85), coat=0.5)
+                v_, f_ = uv_sphere(1, 12, 8, (0, 0, 0), (r_, r_, r_))
+                objs[did] = (mesh_obj(did, v_, f_, drop_m, coll=C_SET), 0.0)
         # extras ride a simulated body (the neighbour floating down the street)
         for ex in board.get("extras", []):
             bodies[ex["body"]] = (Vector(ex["at"]), (0.3, 0.3, 0.8), Quaternion())
@@ -928,6 +945,7 @@ if KS is not None:
             if "milkblob" in objs:
                 mb = objs["milkblob"][0]
                 land = [e["f"] for e in sim.events if e["type"] == "crash" and e["who"] == "milkblob"]
+                splat = [e["f"] for e in sim.events if e["type"] == "land_on" and e["who"] == "milkblob"]   # (2026-12-04)
                 for f in range(1, N + 1):
                     c, q = ZG_OUT["milkblob"][f]
                     lifted = (c - bowl_c).length > 0.02
@@ -935,6 +953,8 @@ if KS is not None:
                     sz = (1.0 * w_, 1.0 / w_, 0.35) if not lifted else (w_, 1 / w_, 1.6)
                     if land and f >= land[0]:
                         sz = (2.6, 2.6, 0.12)
+                    if splat and f >= splat[0]:
+                        sz = (2.5, 2.5, 0.55)
                     mb.scale = sz; mb.keyframe_insert("scale", frame=f)
     # ---- (2026-12-04) chaos kitchen systems (board "kitchen": {"chaos": true}; gravity_rework)
     #   board "hinges": {object: [[t, deg], ...]}   doors swing (wall cupboards wcd0..5, fridge_door); eased between keys
@@ -996,8 +1016,9 @@ if KS is not None:
             if hits and not ANIMATIC:
                 cr = CH["crack"]; c0 = ZG_OUT[board["crack"]][hits[0]["f"]][0]
                 cr.location = (c0.x + 0.45, c0.y, 0.0)          # the fridge lands face down: the crack spreads from its edge
-                cr.keyframe_insert("hide_render", frame=hits[0]["f"] - 1)
-                cr.hide_render = False; cr.keyframe_insert("hide_render", frame=hits[0]["f"])
+                for o in [cr] + list(cr.children):
+                    o.hide_render = True; o.keyframe_insert("hide_render", frame=hits[0]["f"] - 1)
+                    o.hide_render = False; o.keyframe_insert("hide_render", frame=hits[0]["f"])
             if hits:
                 events.append(dict(f=hits[0]["f"], type="heavy_crash", who=board["crack"]))
         if CH.get("dog_legs") and "dog" in ZG_OUT and not ANIMATIC:

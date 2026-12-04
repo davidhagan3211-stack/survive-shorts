@@ -85,7 +85,7 @@ B("S5-0.1", "discovery", "exterior from across the road: a car rising, bins spil
      "exterior, slow zoom", "a car alarm, shouts", "street afloat"))
 # ---- S6 "Max decided this was the best day of his life."
 B("S6-0.15", "turn", "medium: Max laughs, throws a superhero pose and does a somersault among the floating flakes",
-  "he loves it", {"type": "full", "az": 40, "height": 1.3, "dist": 2.5, "move": "push", "amount": 0.12},
+  "he loves it", {"type": "fixed", "pos": [2.3, 0.95, 1.4], "look": [1.2, -0.35, 1.2], "subject": "nina.head", "lens": 20},
   [[M, "fists_up", "S6-0.1", "S6+1.3", {"blend": 10}], [M, "face", "S6-0.1", None, {"face": "joy"}]],
   st("Max decided this was the best day of his life.", "Max poses and somersaults, grinning", "he thinks it's brilliant",
      "superhero pose, a full flip", "flakes swirl round him", "kitchen still floating", "joy", "medium, push in",
@@ -122,7 +122,7 @@ B("S8+2.0", "suspense", "medium: palms pressed against the fridge, Max pushes; i
      "arms locked, straining", "the fridge sways", "kitchen", "strain", "medium", "a creak", "fridge over Max"))
 # ---- S9 "And everything was starting... to sink."
 B("S9-0.1", "suspense", "wide: everything begins to drift down: chairs, plates, the table; the fridge sinks towards him",
-  "gravity is coming back", {"type": "fixed", "pos": [2.4, -2.2, 2.0], "look": [0.9, 0.0, 1.15], "subject": "nina.head", "lens": 20},
+  "gravity is coming back", {"type": "fixed", "pos": [-1.9, -2.25, 1.1], "look": [1.2, -0.3, 1.35], "subject": "nina.head", "lens": 20},
   [[M, "look", "S9+0.2", None, {"at": [1.5, -0.5, 0.0]}], [M, "face", "S9+0.3", None, {"face": "shock"}],
    [M, "jolt", "S9+0.35", "S9+0.8", {}]],
   st("And everything was starting...", "every object sinks a little; the fridge drops towards his head", "(deadline)",
@@ -142,7 +142,7 @@ B("S10-0.1", "turn", "tracking: Max swims frantically out from under the sinking
      "splashy air strokes", "Max clear of the fridge"))
 # ---- S11 "Everything came crashing down."
 B("S11-0.1", "payoff", "wide: gravity slams back: the table, chairs and appliances crash; plates shatter; Max drops onto his backside; the fridge still hangs",
-  "the crash", {"type": "wide", "az": 200, "height": 1.3, "dist": 2.6, "shake_on": ["crash", "impact"]},
+  "the crash", {"type": "fixed", "pos": [-1.9, -2.05, 1.5], "look": [1.0, -0.4, 0.9], "subject": "nina.head", "lens": 18, "shake_on": ["crash", "impact"]},
   [[M, "face", "S11", None, {"face": "shock"}]],
   st("Everything came crashing down.", "everything falls at once; china shatters; Max lands on the floor", "(consequence)",
      "Max thumps down sitting", "plates break, chairs bounce and tip", "wreckage everywhere", "shock",
@@ -213,11 +213,11 @@ spec = {
     "crack": "fridge",
     "zerog": {
         "gravity": grav_room, "gravity_regions": {"street": grav_street},
-        "flakes": 36, "milk": True,
+        "flakes": 60, "flake_scale": 2.2, "milk": True, "milk_drops": 14,
         "pushers": ["nina.head", "nina.chest", "nina.pelvis", "nina.handR", "nina.handL"],
         "bodies": {
-            "table": {"float": {"v": [0.0, 0.0, 0.06], "w": [0.03, 0.05, 0.02]}, "rest": "up", "mass": 12},
-            "chair_max": {"float": {"v": [0.1, -0.15, 0.14], "w": [0.5, 0.2, 0.3], "at": "S3-0.1"}, "rest": "side"},
+            "table": {"float": {"v": [-0.12, 0.14, 0.07], "w": [0.03, 0.05, 0.02], "at": "S2+0.5"}, "rest": "up", "mass": 12},
+            "chair_max": {"float": {"v": [-0.18, 0.05, 0.12], "w": [0.5, 0.2, 0.3], "at": "S3-0.1"}, "rest": "side"},
             "chair_far": {"float": {"v": [-0.03, 0.05, 0.14], "w": [-0.3, 0.4, 0.2]}, "rest": "side"},
             "cushion": {"float": {"v": [0.06, -0.04, 0.16], "w": [0.5, 0.8, 0.3]}},
             "box": {"float": {"v": [0.04, 0.02, 0.18], "w": [0.6, 0.9, 0.5]}, "rest": "side"},
@@ -225,8 +225,8 @@ spec = {
             "mug": {"float": {"v": [-0.03, 0.04, 0.14], "w": [1.0, 0.5, 0.8]}, "rest": "side"},
             "spoon": {"float": {"v": [0.0, 0.0, 0.0], "w": [0, 0, 0]}},
             "bowl": {"float": {"v": [0.0, 0.0, 0.05], "w": [0.1, 0.2, 0.1]}},
-            **{f"plate{i}": {"float": {"v": [0.35 + 0.05 * (i % 3), 0.06 * (i - 2.5), 0.05 + 0.03 * (i // 3)],
-                                       "w": [0.4, 0.3, 4.0 + i], "at": f"S2+{0.25 + 0.07 * i:.2f}"}, "rest": "free"} for i in range(6)},
+            **{f"plate{i}": {"float": {"v": [0.7 + 0.08 * (i % 3), 0.1 * (i - 2.5), 0.08 + 0.05 * (i // 3)],
+                                       "w": [0.4, 0.3, 4.0 + i], "at": f"S2+{0.15 + 0.06 * i:.2f}"}, "rest": "free"} for i in range(6)},
             **{f"cup{i}": {"float": {"v": [0.3, 0.05 * (i - 1), 0.08], "w": [1.5, 0.8, 1.2], "at": f"S2+{0.5 + 0.1 * i:.2f}"},
                            "rest": "side"} for i in range(3)},
             "toaster": {"float": {"v": [0.12, 0.03, 0.2], "w": [0.5, 0.7, 0.3], "at": "S4-0.4"}, "rest": "side", "mass": 2},
