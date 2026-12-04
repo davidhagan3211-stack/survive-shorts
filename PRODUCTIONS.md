@@ -30,3 +30,4 @@
 | 2026-12-04 15:39 | gravity_v3_2 | preview | True | FAIL | 10.3 | 109 | 0 | 0 | 0.0 | 0.87 | 47364609981 |
 | 2026-12-04 16:06 | gravity_v3_3 | preview | True | FAIL | 13.4 | 72 | 0 | 0 | 0.0 | 0.58 | 47368692059 |
 | 2026-12-04 16:25 | gravity_v4_newvoice | preview | True | FAIL | 8.8 | 51 | 0 | 0 | 0.0 | 0.41 | 47373388750 |
+| 2026-12-04 19:14 | gravity_v4_newvoice | preview | True | FAIL | -0.0 | 2 | 0 | 0 | 0.0 | 0.02 | 47406006396 |
