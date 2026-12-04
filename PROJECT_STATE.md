@@ -411,6 +411,17 @@ the STATIC flags at 574 and 859 are slow drifts with the subject moving. Minor i
 fills the left third of the frame for about 1 s. It is readable, and it is fixable in the final render if the user asks.
 Clean: sent to Telegram for approval.
 
+**QC record: gravity reference demo (run 47334120199, frames 1-460 = 0-15.3 s, 2026-12-04).** Brian take
+(reference-style script, tightened with tighten_voice.py --max 0.16), pop captions, music.py bed, finish.py --music.
+Scene sheets 1-7 read: 0 FAIL in the demo window (whole-board FAILs are all in scenes 11-21, after 17 s; they need
+the full re-time). WARNs: arm snaps of 23-24 degrees f3-5/f188, chest partly hidden by the table. Seen in the
+pixels: the rising bowl covers Max's face from about 1.0-1.8 s; the jogger in the exterior is small at phone size
+(the "refused to stop jogging" gag reads weakly). Muted test: the captions carry the story; each shot shows a new
+object or event. Measured (analyse.py, same 15 s of v5): wpm 118 -> 173, loudness range 6.2 -> 1.2 LU, narration
+gaps 4 -> 2, **on-screen motion 5.1 -> 5.2 (target >= 7, reference 10.2): missed**, because the demo reuses the
+same animation. Next: more simultaneous motion per shot. Second-half word timings of this take are misaligned
+by v3 (bunched words after audio tags): re-align before the full re-time.
+
 **Gravity rework lessons (2026-12-04).**
 - Hiding an empty does not hide its children: `hide_render` must be keyed on every child mesh (floor crack).
 - A body that arrives by `drop_to` lands with a `land_on` event, not `crash`: anything keyed off the landing

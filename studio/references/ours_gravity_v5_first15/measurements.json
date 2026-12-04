@@ -1,0 +1,141 @@
+{
+ "id": "ours_gravity_v5_first15",
+ "date": "2026-12-04",
+ "meta": {
+  "title": "v5_first15.mp4",
+  "source": "/tmp/claude-1000/s/446865376388/scratchpad/demo/v5_first15.mp4"
+ },
+ "ours": true,
+ "duration_s": 15.4,
+ "size": "366x652",
+ "cuts": [
+  1.47,
+  2.37,
+  5.0,
+  7.2,
+  8.67,
+  11.23,
+  13.13,
+  14.7
+ ],
+ "shots": [
+  1.47,
+  0.9,
+  2.63,
+  2.2,
+  1.47,
+  2.56,
+  1.9,
+  1.57,
+  0.7
+ ],
+ "motion": [
+  3.93,
+  2.43,
+  4.66,
+  5.83,
+  5.65,
+  2.85,
+  1.7,
+  6.17,
+  4.09,
+  2.65,
+  1.84,
+  7.58,
+  4.82,
+  11.66,
+  10.28
+ ],
+ "audio": {
+  "loudness_db_per_half_second": [
+   -24.9,
+   -16.2,
+   -20.3,
+   -20.2,
+   -18.1,
+   -16.8,
+   -28.3,
+   -24.7,
+   -43.9,
+   -43.8,
+   -17.6,
+   -18.8,
+   -21.7,
+   -28.8,
+   -26.2,
+   -41.1,
+   -43.2,
+   -43.4,
+   -14.4,
+   -17.2,
+   -20.9,
+   -23.9,
+   -43.2,
+   -43.5,
+   -43.5,
+   -41.1,
+   -18.1,
+   -16.9,
+   -37.3,
+   -23.9
+  ],
+  "integrated_lufs": -16.0,
+  "loudness_range_lu": 6.2,
+  "floor_db_p5": -43.7,
+  "peak_db_p95": -16.5,
+  "pauses_over_0_25s": [],
+  "pause_total_s": 0,
+  "pitch": {
+   "median_hz": 110,
+   "range_semitones_p10_p90": 13.5
+  }
+ },
+ "text": {
+  "words": 29,
+  "speech_span_s": 14.79,
+  "wpm": 118,
+  "wpm_per_5s": [
+   108,
+   144,
+   96,
+   0
+  ],
+  "sentences": 5,
+  "words_per_sentence": 5.8,
+  "sentence_lengths": [
+   9,
+   8,
+   7,
+   3,
+   2
+  ],
+  "first_word_s": 0.35,
+  "words_in_first_3s": 7,
+  "word_gaps_over_0_3s": [
+   [
+    4.23,
+    1.08
+   ],
+   [
+    7.81,
+    0.99
+   ],
+   [
+    11.26,
+    1.98
+   ],
+   [
+    14.3,
+    0.38
+   ]
+  ],
+  "sentences_text": [
+   "At 8:14 on a Tuesday morning gravity switched off",
+   "Max noticed when his breakfast left without him",
+   "Naturally he assumed it was a superpower",
+   "He tried swimming",
+   "It went"
+  ]
+ },
+ "words_source": "file /tmp/claude-1000/s/446865376388/scratchpad/demo/v5_words15.json"
+}
