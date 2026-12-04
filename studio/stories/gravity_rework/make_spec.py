@@ -265,7 +265,7 @@ spec = {
         "pushers": ["nina.head", "nina.chest", "nina.pelvis", "nina.handR", "nina.handL"],
         "bodies": {
             "table": {"float": {"v": [-0.1, 0.26, 0.14], "w": [0.3, 0.12, -2.3], "at": "S3+0.1"}, "rest": "up", "mass": 12},
-            "chair_max": {"float": {"v": [0.45, -0.2, 0.18], "w": [1.6, 0.5, 1.0], "at": "S1+0.05"}, "rest": "side", "bounce": 0.45},
+            "chair_max": {"float": {"v": [0.45, -0.2, 0.18], "w": [1.1, 0.3, 0.6], "at": "S1+0.05"}, "rest": "side", "bounce": 0.45},
             "chair_far": {"float": {"v": [0.3, 0.45, 0.16], "w": [1.2, -0.8, 1.7], "at": "S3+0.35"}, "rest": "side", "bounce": 0.45},
             "cushion": {"float": {"v": [-0.25, 0.15, 0.12], "w": [1.5, 1.8, 0.9]}, "bounce": 0.6},
             # (mayhem) fruit lifts off the table with the cereal and keeps tumbling in the background; bounces on the crash
