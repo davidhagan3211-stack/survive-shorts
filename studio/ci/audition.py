@@ -19,8 +19,11 @@ for c in cfg["candidates"]:
         print(f"candidate {c['n']} ({c['name']}): HTTP {e.code} {e.read()[:300]!r}")
         takes.append(dict(c, file=None, error=e.code)); continue
     (out / name).write_bytes(data)
-    d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out / name)],
-                       capture_output=True, text=True).stdout.strip()
+    try:
+        d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out / name)],
+                           capture_output=True, text=True).stdout.strip()
+    except FileNotFoundError:                                  # no ffprobe on the runner: 128 kbit/s CBR
+        d = f"{len(data) * 8 / 128000:.2f}"
     print(f"candidate {c['n']} ({c['name']}): {name} {d} s")
     takes.append(dict(c, file=name, duration=float(d or 0)))
 json.dump(takes, open(out / "takes.json", "w"), indent=1)
