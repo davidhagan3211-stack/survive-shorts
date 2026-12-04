@@ -387,6 +387,22 @@ Known open items (not blocking):
   converting events only in render mode leaves the film silent.
 - A blizzard default leaked indoors: `sound.py` plays the wind bed unless the board sets `"storm": 0`.
 
+**QC record: gravity v5 preview (run 47298414276, 2026-12-04).** Low-res preview timed to the real locked-narrator
+take (paced with `pace_voice.py`, mixed `finish.py --voice-at 0.35`). The QC report shows 6 PASS, 16 WARN, 0 FAIL, all 1316 frames present.
+I read all 22 scene sheets. The muted test passes: every sentence has its visible event (clock flick, spoon floats, kitchen floats,
+superhero pose, swim, kick into the ceiling, street floats, clock 08:14:04/05, everything drops, cushion landing,
+bowl on his head). The flags are harmless: POP@118 is the spoon leaving frame, POP@1231 is the cut-in motion blur, and
+the STATIC flags at 574 and 859 are slow drifts with the subject moving. Minor issue: in scene 13 (f745-779) the brim of his cap
+fills the left third of the frame for about 1 s. It is readable, and it is fixable in the final render if the user asks.
+Clean: sent to Telegram for approval.
+
+**Tiny_max lessons (2026-12-04).**
+- A cast starting on a raised surface (45 m table) had its root at z 0: the first rise lerped the root from the floor
+  and the knees flipped 120° for 11 frames. `Legs` now starts the root on the ground under the start point when
+  that ground is above 1 m (low starts unchanged).
+- A character thrown by a mover must never pass through it: give the float path a key just ahead of the bumper
+  and one over the front edge before the apex (the validator catches it as "hidden behind vac_body").
+
 ## 7. User preferences and requirements (all binding)
 
 - **Money:** don't spend money or buy anything without approval. Ask before new voice takes (credits).
