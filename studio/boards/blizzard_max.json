@@ -1138,10 +1138,12 @@
    "reveals": "the beacon is set",
    "shot": {
     "type": "insert",
-    "az": -60,
-    "dist": 0.7,
-    "height": 0.75,
-    "lens": 40,
+    "on": "nina.torch",
+    "az": 100,
+    "dist": 0.95,
+    "height": 0.42,
+    "lens": 55,
+    "subject": "nina.torch",
     "move": "push",
     "amount": 0.1,
     "t": [
