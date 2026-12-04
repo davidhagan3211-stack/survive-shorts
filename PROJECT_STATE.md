@@ -20,8 +20,8 @@ sent to Telegram for approval. **No full render and no new ElevenLabs voice take
   driver (Nina) stops, opens the window and asks for directions; Max's unimpressed reaction with a comic pause.
 - Animatic: **0 FAIL** (was 479), 271 WARN.
 - v6 low-res preview (run 47238159268) rendered fine but failed QC (section 6). v7 fixes are in commit 30111c2
-  (animatic 0 FAIL); v7 preview = run **47245807556**, re-rendering only changed frames
-  (`resume_run=47238159268@126-160,318-360,440-1039`).
+  (animatic 0 FAIL); v7 preview = run 47245807556 (failed my QC: drift occlusion, section 6); v8 = run **47253981883**
+  (`resume_run=47245807556@240-1039`).
 - Voice: the only take is the OLD Nina take (`free/stories/a_blizzard_with/`, git-ignored, this Chromebook only),
   used for timing/captions with `--rename "Nina=Max,Her=His,She=He,her=his"`. Not usable for the final.
 
@@ -318,6 +318,14 @@ Known open items (not blocking):
   cab (`plow_open_cab`), glass is not an occluder, the shot validates `subject: driver`.
 - Ending pastel/washed: strong dawn sun through haze. Fix: `sun_energy` 1.5, end fog 0.12, exposure -0.7.
 - Re-rendering changed shots was not possible with resume (it only filled missing frames): `resume_run=ID@FRAMES`.
+- **v7 preview (run 47245807556): automatic QC 0 FAIL, but the flashes and the panic close-up were still hidden.**
+  Cause: the validator built the drift's per-frame transform from `bury_tent` with 2 values; the 3rd (size) made it
+  raise, so the drift was silently never an occluder. With it fixed: the dig spot, the planted torch and the POV
+  hands were all INSIDE the drift. v8: drift depth 0.8 (still covers the tent), POV `ahead` 0.36, close az 70, plus a
+  new check that fails a non-Max subject hidden by Max's own body. Proven by re-running the old v7 cameras: 157
+  FAIL frames, all matching what the render shows. v8 preview = run 47253981883 (re-renders 240-1039).
+- **Rule:** a validator check is only trusted after it FAILs a case known to be broken. Test new checks on a bad
+  board first.
 - **Rule:** shots whose subject is not Max must set `subject`; after a preview, read the full-size frames of every
   story-critical moment, not only the sheets.
 
