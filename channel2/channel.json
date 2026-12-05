@@ -19,7 +19,7 @@
   "images": "FLUX.2 klein 4B (Apache-2.0) with reference images; FLUX.1-schnell (Apache-2.0)"
  },
  "character_locked": {
-  "tag": "character-kit-v1",
+  "commit": "ae975cd", "tag": "character-kit-v1 (pending)",
   "sheet": "channel2/character/kit_master_sheet.jpg",
   "approved": "2026-12-05"
  }

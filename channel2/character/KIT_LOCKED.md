@@ -1,6 +1,6 @@
 # KIT IS LOCKED (user approval, 2026-12-05)
 
-Kit's identity is approved and frozen at git tag `character-kit-v1`. Do not redesign or "improve" him.
+Kit's identity is approved and frozen at commit `ae975cd` on branch `claude/keen-knuth-amfuv4` (tag `character-kit-v1` to be created when the branch is merged; this session may only push its branch). Do not redesign or "improve" him.
 
 Canonical references (never overwrite; add new files next to them instead):
 - `master_ref.png`: the master reference image (identity input for all reference-conditioned generation).
