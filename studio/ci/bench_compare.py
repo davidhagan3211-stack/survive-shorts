@@ -49,6 +49,17 @@ for b in B:
     mach = (b["gpu"] if gpu else f"{b['cores']}-core {b['cpu'][:28]}")
     L.append(f"| {b['variant']} | {mach} | {b['build_s'] or 0:.0f} s | {b['mean_s']:.2f} | x{sp:.2f} | {one:.0f} min | "
              f"{par:.0f} min ({k} {'pod' if gpu else 'jobs'}) | {cost} |")
+L += ["", "Paired speed (same machine, same frames, production settings vs variant): the reliable speed-up figure", "",
+      "| variant | machine | frames | production s/frame | variant s/frame | paired speed-up |", "|---|---|---|---|---|---|"]
+for b in B[1:]:
+    rp = os.path.join(b["dir"], "ref", "bench.json")
+    if not os.path.exists(rp):
+        continue
+    ref = json.load(open(rp))
+    common = sorted(set(ref["frames"]) & set(b["frames"]), key=int)
+    if common:
+        r_ = sum(ref["frames"][f] for f in common) / len(common); v_ = sum(b["frames"][f] for f in common) / len(common)
+        L.append(f"| {b['variant']} | {ref['cpu'][:30]} | {len(common)} | {r_:.2f} | {v_:.2f} | x{r_ / v_:.2f} |")
 L += ["", "Visual consistency against the baseline (same frames):", "",
       "| variant | frames compared | mean abs diff (0-255) | PSNR | worst frame |", "|---|---|---|---|---|"]
 for b in B[1:]:

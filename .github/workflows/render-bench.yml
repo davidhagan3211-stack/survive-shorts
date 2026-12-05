@@ -71,6 +71,12 @@ jobs:
             combo) X="--persistent --adaptive 0.05 --bounces 4";; eevee) X="--engine EEVEE";;
           esac
           bash studio/ci/bench.sh "$BOARD" "$FR" "bench_$V" "$V" "$QA $X"
+          # paired reference: the first 12 frames again with production settings ON THIS SAME MACHINE
+          # (GitHub hands out different CPUs, so speed-ups are only valid against a same-machine reference)
+          if [ "$V" != baseline ]; then
+            F0=${FR%%-*}; F0=${F0%%,*}
+            bash studio/ci/bench.sh "$BOARD" "$F0-$((F0 + 11))" "bench_$V/ref" ref "$QA"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "bench-${{ matrix.variant }}", path: "bench_${{ matrix.variant }}/", retention-days: 14}
