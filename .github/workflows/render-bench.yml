@@ -13,6 +13,9 @@ on:
       quality: {description: "preview | final", default: "preview"}
       cpu_variants: {description: "CPU variants: baseline persistent adaptive05 bounces4 combo eevee (comma list)", default: "baseline,persistent"}
       gpu: {description: "Also run the RunPod GPU variant (needs approval + RUNPOD_ENABLED)", type: boolean, default: false}
+      gpu_mode: {description: "preflight (checks only, creates nothing) | bench", default: "preflight"}
+      final_frames: {description: "Also time these frames at FINAL quality (CPU job + GPU), e.g. 600-605; blank = none", default: ""}
+      telegram: {description: "Send the GPU benchmark report to Telegram", type: boolean, default: true}
       gpu_approved_usd: {description: "USD the user approved for this GPU run (0 = none)", default: "0"}
       gpu_max_hourly: {description: "Refuse a GPU dearer than this (USD/h)", default: "0.60"}
       gpu_max_minutes: {description: "Hard pod lifetime (minutes)", default: "45"}
@@ -49,6 +52,7 @@ jobs:
 
   cpu:
     needs: plan
+    if: needs.plan.outputs.variants != '[]'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
@@ -81,14 +85,43 @@ jobs:
         if: always()
         with: {name: "bench-${{ matrix.variant }}", path: "bench_${{ matrix.variant }}/", retention-days: 14}
 
+  cpu_final:
+    needs: plan
+    if: inputs.final_frames != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/blender
+        timeout-minutes: 40
+      - name: Render final quality on the GitHub runner (the free backend)
+        env:
+          BOARD: ${{ inputs.board }}
+          FF: ${{ inputs.final_frames }}
+        run: |
+          [[ "$FF" =~ ^[0-9,-]+$ ]] || { echo "::error::bad final_frames"; exit 1; }
+          bash studio/ci/bench.sh "$BOARD" "$FF" bench_final final ""
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: bench-final, path: bench_final/, retention-days: 14}
+
   gpu:
     needs: plan
     if: inputs.gpu && vars.RUNPOD_ENABLED == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 70
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
+      - name: Preflight (no resources created)
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ inputs.gpu_approved_usd }}
+          MAXH: ${{ inputs.gpu_max_hourly }}
+          MAXM: ${{ inputs.gpu_max_minutes }}
+        run: python3 studio/ci/runpod_bench.py --preflight --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM"
       - name: GPU benchmark on RunPod (spending controls in runpod_bench.py)
+        if: inputs.gpu_mode == 'bench'
+        timeout-minutes: 55
         env:
           RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
           APPROVED: ${{ inputs.gpu_approved_usd }}
@@ -97,11 +130,13 @@ jobs:
           BOARD: ${{ inputs.board }}
           FR: ${{ inputs.frames }}
           QA: ${{ needs.plan.outputs.qargs }}
+          FF: ${{ inputs.final_frames }}
         run: |
           python3 studio/ci/runpod_bench.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
-            --sha "$GITHUB_SHA" --board "$BOARD" --frames "$FR" --args "$QA" --out bench_gpu
+            --sha "$GITHUB_SHA" --board "$BOARD" --frames "$FR" --final-frames "$FF" --args "$QA" --out bench_gpu
       - name: Reap any pod left behind (always)
-        if: always()
+        if: always() && inputs.gpu_mode == 'bench'
+        timeout-minutes: 5
         env:
           RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
         run: python3 studio/ci/runpod_bench.py --reap
@@ -110,8 +145,8 @@ jobs:
         with: {name: bench-gpu, path: bench_gpu/, retention-days: 14, if-no-files-found: ignore}
 
   compare:
-    needs: [plan, cpu, gpu]
-    if: always() && needs.cpu.result != 'cancelled'
+    needs: [plan, cpu, cpu_final, gpu]
+    if: always() && needs.cpu.result != 'cancelled' && (inputs.gpu_mode == 'bench' || needs.cpu.result == 'success')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -126,6 +161,20 @@ jobs:
           D=""; for v in baseline persistent adaptive05 bounces4 combo eevee gpu; do [ -f "res/bench-$v/bench.json" ] && D="$D res/bench-$v"; done
           P=""; [ -f res/bench-gpu/runpod.json ] && P="--price gpu=$(python3 -c "import json;print(json.load(open('res/bench-gpu/runpod.json'))['cost_per_hour'] or 0)")"
           python3 studio/ci/bench_compare.py "$BOARD" bench.md $D $P --parts 20
+          if [ -f res/bench-final/bench.json ] || [ -f res/bench-gpu/final/bench.json ]; then
+            DF=""; for d in res/bench-final res/bench-gpu/final; do [ -f "$d/bench.json" ] && DF="$DF $d"; done
+            { echo; echo "## FINAL QUALITY (1080x1920, 40 samples)"; } >> bench.md
+            python3 studio/ci/bench_compare.py "$BOARD" final.md $DF $P --parts 20 && cat final.md >> bench.md
+          fi
           cat bench.md >> "$GITHUB_STEP_SUMMARY"
+      - name: GPU report to Telegram
+        if: inputs.gpu && inputs.gpu_mode == 'bench' && inputs.telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 studio/ci/bench_report.py res > tg.txt && cat tg.txt
+          python3 studio/ci/notify.py text "$(cat tg.txt)"
       - uses: actions/upload-artifact@v4
         with: {name: bench-report, path: bench.md, retention-days: 30}

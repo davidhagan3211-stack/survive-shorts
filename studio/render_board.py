@@ -1592,6 +1592,10 @@ if _DEV in ("OPTIX", "CUDA"):
         cp_.compute_device_type = _DEV
         cp_.get_devices()
         _gpus = [d for d in cp_.devices if d.type == _DEV]
+        if not _gpus and _DEV == "OPTIX":                     # OptiX library missing: CUDA still uses the GPU
+            print("WARN OptiX not available, trying CUDA")
+            _DEV = "CUDA"; cp_.compute_device_type = _DEV; cp_.get_devices()
+            _gpus = [d for d in cp_.devices if d.type == _DEV]
         for d in cp_.devices:
             d.use = d.type == _DEV
         if _gpus:
