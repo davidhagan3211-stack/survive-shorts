@@ -9,7 +9,8 @@ Every message starts with the channel's prefix. Exit 0 even when Telegram is not
 import json, os, sys, uuid, subprocess, urllib.request, urllib.error
 from pathlib import Path
 
-PREFIX = "🧭 NEVER SOLVED\n"
+# Channel prefix: Never Solved by default; another channel sets CHANNEL_PREFIX (e.g. the second channel).
+PREFIX = os.environ.get("CHANNEL_PREFIX", "🧭 NEVER SOLVED") + "\n"
 TOKEN, CHAT = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
 
 

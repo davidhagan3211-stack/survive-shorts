@@ -1,0 +1,10 @@
+{
+ "_doc": "Second channel configuration (separate from Never Solved). Telegram: same bot, this prefix via CHANNEL_PREFIX for studio/ci/notify.py. Publishing stays disabled until the user approves the new YouTube channel.",
+ "name": "(working name - to be chosen by the user)",
+ "telegram_prefix": "🗝️ CHANNEL 2",
+ "publishing_enabled": false,
+ "narrator": null,
+ "format": {"aspect": "9:16", "width": 1080, "height": 1920, "fps": 30, "seconds": [30, 45]},
+ "character": "channel2/character/master_ref.png",
+ "art_models": {"images": "FLUX.2 klein 4B (Apache-2.0) with reference images; FLUX.1-schnell (Apache-2.0)"}
+}
