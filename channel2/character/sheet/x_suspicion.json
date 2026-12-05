@@ -1,0 +1,14 @@
+{
+ "id": "x_suspicion",
+ "prompt": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Close-up head and shoulders, exaggerated asymmetric cartoon facial expression, suspicious: one eyebrow lowered, eyes narrowed and glancing sideways, lips pressed together and pulled to one side. Plain light warm-grey background",
+ "seed": 211,
+ "w": 1024,
+ "h": 1024,
+ "model": "klein4b",
+ "refs": [
+  "channel2/character/master_ref.png"
+ ],
+ "steps": 4,
+ "seconds": 6029,
+ "exit": 0
+}

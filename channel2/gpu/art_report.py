@@ -1,0 +1,79 @@
+"""Summarise a channel-2 GPU artwork benchmark (output of runpod_art.py) into report.md + compare.jpg.
+python3 channel2/gpu/art_report.py gpu_art
+Per GPU: pod start-up, first image (includes the ~16 GB model download), steady per-image time (sampling, VAE decode,
+model load), $/image, and the cost of a batch of 20 / 50 / 100 images including start-up and model loading.
+compare.jpg puts the approved CPU sheet image next to each GPU's image of the same job (same seed/prompt/references)."""
+import json, pathlib, re, statistics, sys
+
+root = pathlib.Path(sys.argv[1])
+sheet = pathlib.Path("channel2/character/sheet")
+rows, md = [], ["# Channel-2 GPU artwork benchmark (FLUX.2 klein 4B, stable-diffusion.cpp CUDA)", ""]
+summ = json.loads((root / "summary.json").read_text()) if (root / "summary.json").exists() else {}
+if summ:
+    md += [f"Approved ${summ.get('approved_usd')}; spent by balance: ${summ.get('usd_by_balance')} "
+           f"(before ${summ.get('balance_before')}, after ${summ.get('balance_after')}).", ""]
+md += ["| GPU | $/h | result | start-up to running | first image (incl. model download) | per image (median) | sampling | VAE decode | model load | $/image | 20 images | 50 images | 100 images |",
+       "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+
+
+def num(pat, txt):
+    v = [float(x) for x in re.findall(pat, txt)]
+    return sum(v) if v else None
+
+
+for d in sorted(p for p in root.iterdir() if p.is_dir()):
+    rp = d / "runpod.json"
+    if not rp.exists():
+        continue
+    r = json.loads(rp.read_text()); gpu = r["gpu"]; price = r.get("cost_per_hour") or 0
+    jobs = []
+    status = (d / "status.txt").read_text() if (d / "status.txt").exists() else ""
+    order = re.findall(r"\+\d+s (\S+) rc=", status)                         # execution order (first = model download)
+    for jid in order:
+        j = d / f"{jid}.json"
+        if not j.exists():
+            continue
+        m = json.loads(j.read_text()); log = (d / "logs" / f"{m['id']}.log")
+        txt = log.read_text(errors="replace") if log.exists() else ""
+        jobs.append({"id": m["id"], "s": m["seconds"], "exit": m["exit"],
+                     "smp": num(r"sampling completed, taking ([0-9.]+)s", txt),
+                     "vae": num(r"computing vae decode graph completed, taking ([0-9.]+)s", txt),
+                     "load": num(r"loading tensors completed, taking ([0-9.]+)s", txt)})
+    ok = [j for j in jobs if j["exit"] == 0]
+    if not ok:
+        md.append(f"| {gpu} | {price} | {r['result']} | {r.get('startup_to_running_s')} | - | - | - | - | - | - | - | - | - |")
+        continue
+    first, rest = ok[0], ok[1:] or ok[:1]
+    med = statistics.median(j["s"] for j in rest)
+    f = lambda k: statistics.median(j[k] for j in rest if j[k] is not None) if any(j[k] is not None for j in rest) else None
+    boot = (r.get("startup_to_running_s") or 0) + first["s"] - med            # start-up + download, beyond one image
+    cost = lambda n: price * (boot + n * med) / 3600
+    mins = lambda n: (boot + n * med) / 60
+    md.append(f"| {gpu} | {price:.2f} | {r['result']} | {r.get('startup_to_running_s')} s | {first['s']} s | {med:.1f} s | "
+              f"{f('smp') or 0:.1f} s | {f('vae') or 0:.1f} s | {f('load') or 0:.1f} s | ${price * med / 3600:.4f} | "
+              f"${cost(20):.3f} ({mins(20):.0f} min) | ${cost(50):.3f} ({mins(50):.0f} min) | ${cost(100):.3f} ({mins(100):.0f} min) |")
+    rows.append((gpu, d, [j["id"] for j in ok]))
+md += ["", "Batch cost = $/h x (pod start-up + model download + N x per-image time). Per-image time includes reloading "
+       "the models for every image (sd-cli); a resident server (sd-server) would remove most of 'model load'.",
+       "Reference: the free CPU runners took 3,521-9,130 s per image (run 47505266628)."]
+(root / "report.md").write_text("\n".join(md) + "\n")
+print("\n".join(md))
+
+try:
+    from PIL import Image, ImageDraw
+except ImportError:
+    sys.exit(0)
+if rows:
+    ids = [i for i in ("v_front", "portrait", "x_fear", "p_run") if all(i in r[2] for r in rows)]
+    W, H = 300, 450
+    cols = 1 + len(rows)
+    S = Image.new("RGB", (W * cols, H * max(1, len(ids)) + 24), "white")
+    dr = ImageDraw.Draw(S)
+    for c, name in enumerate(["CPU (approved sheet)"] + [r[0] for r in rows]):
+        dr.text((c * W + 6, 6), name, fill="black")
+    for y, i in enumerate(ids):
+        srcs = [sheet / f"{i}.png"] + [r[1] / f"{i}.png" for r in rows]
+        for c, p in enumerate(srcs):
+            if p.exists():
+                im = Image.open(p).convert("RGB"); im.thumbnail((W, H)); S.paste(im, (c * W, 24 + y * H))
+    S.save(root / "compare.jpg", quality=88)

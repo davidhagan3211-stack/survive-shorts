@@ -1,7 +1,9 @@
 """Run one art job with stable-diffusion.cpp on a CPU runner.
 python3 gen_job.py JOBS.json JOB_ID SD_BIN MODELDIR OUTDIR
 Job keys: id, p (prompt with {style}/{char keys}), w, h, seed, model ("flux1" default | "klein4b"),
-refs (list of repo paths: reference images for identity/pose conditioning, klein4b only), steps."""
+refs (list of repo paths: reference images for identity/pose conditioning, klein4b only), steps.
+Env C2_DEVICE=gpu (RunPod pod with a CUDA build of sd.cpp): keep every model in VRAM (no --offload-to-cpu) and
+decode the VAE in one piece (no --vae-tiling). Unset = the CPU runner behaviour, unchanged."""
 import json, subprocess, sys, time, pathlib, urllib.request, os
 
 HF = "https://huggingface.co"
@@ -44,6 +46,7 @@ def models(kind, md):
         return ["--diffusion-model", n(dm), "--vae", n(vae), "--llm", n(te), "--offload-to-cpu"]
     raise SystemExit(f"unknown model {kind}")
 
+GPU = os.environ.get("C2_DEVICE", "") == "gpu"
 jobs_file, job_id, sd, md, out = sys.argv[1:6]
 d = json.load(open(jobs_file))
 job = next(j for j in d["jobs"] if j["id"] == job_id)
@@ -53,7 +56,11 @@ prompt = job["p"].format(**fill)
 outp = pathlib.Path(out); outp.mkdir(parents=True, exist_ok=True)
 cmd = [sd] + models(kind, md) + ["-p", prompt, "--cfg-scale", "1.0", "--sampling-method", "euler",
        "--steps", str(job.get("steps", 4)), "-W", str(job["w"]), "-H", str(job["h"]), "-s", str(job["seed"]),
-       "--vae-tiling", "-t", str(os.cpu_count() or 4), "-o", str(outp / f"{job_id}.png"), "-v"]
+       "-t", str(os.cpu_count() or 4), "-o", str(outp / f"{job_id}.png"), "-v"]
+if GPU:
+    cmd = [c for c in cmd if c != "--offload-to-cpu"]
+else:
+    cmd += ["--vae-tiling"]
 for r in job.get("refs", []):
     cmd += ["-r", r]
 t = time.time()

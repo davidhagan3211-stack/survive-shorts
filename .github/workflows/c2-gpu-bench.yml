@@ -1,0 +1,108 @@
+# Channel 2: GPU artwork benchmark (FLUX.2 klein 4B on RunPod). PREPARED, NOT ACTIVE.
+# The free "check" job runs on any dispatch (pulls the pinned sd.cpp CUDA image, verifies its CLI; no GPU, $0).
+# The paid "gpu" job runs only when ALL hold: (1) the user approved the exact amount, passed as approved_usd,
+# (2) mode = bench, (3) the repo variable RUNPOD_ENABLED is 'true', (4) the secret RUNPOD_API_KEY exists.
+# mode = preflight makes read-only RunPod API calls and creates nothing (still needs RUNPOD_ENABLED).
+# Spending controls: channel2/gpu/runpod_art.py + studio/ci/runpod_bench.py.
+name: c2-gpu-bench
+run-name: "c2 gpu ${{ inputs.mode }} ${{ inputs.gpus }}"
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "check (free, no RunPod) | preflight (read-only) | bench (paid, approved only)", default: "check"}
+      gpus: {description: "GPU types, run in order, one pod at a time", default: "NVIDIA GeForce RTX 4090,NVIDIA GeForce RTX 3090,NVIDIA RTX A5000"}
+      jobs_file: {description: "Art job file", default: "channel2/artgen/master_stage2.json"}
+      ids: {description: "Job ids (comma list, blank = all)", default: ""}
+      approved_usd: {description: "USD the user approved for this run (0 = none)", default: "0"}
+      max_hourly: {description: "Refuse a GPU dearer than this (USD/h)", default: "0.45"}
+      max_minutes: {description: "Hard lifetime of each pod (minutes)", default: "30"}
+      telegram: {description: "Send the report to Telegram", type: boolean, default: true}
+permissions:
+  contents: read
+concurrency:
+  group: c2-gpu-bench
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pull the pinned sd.cpp CUDA image and verify its CLI (free)
+        run: |
+          set -euo pipefail
+          IMG=$(python3 -c "import re;print(re.search(r'IMAGE = \"([^\"]+)\"', open('channel2/gpu/runpod_art.py').read()).group(1))")
+          echo "image: $IMG"
+          docker pull -q "$IMG"
+          docker image inspect "$IMG" --format 'size {{.Size}} bytes, created {{.Created}}'
+          docker run --rm --entrypoint /sd.cpp/bin/sd-cli "$IMG" --help > help.txt 2>&1 || true
+          head -5 help.txt
+          for f in --diffusion-model --vae --llm -r --ref-image --cfg-scale --sampling-method --steps --offload-to-cpu --vae-tiling; do
+            grep -q -- "$f" help.txt && echo "ok   $f" || echo "MISSING $f"
+          done
+          for f in --diffusion-model --llm --cfg-scale --sampling-method --steps --offload-to-cpu; do
+            grep -q -- "$f" help.txt || { echo "::error::sd-cli in the CUDA image lacks $f"; exit 1; }
+          done
+          grep -qE -- "(^|[ ,])-r[ ,]|--ref-image" help.txt || { echo "::error::sd-cli lacks reference images (-r)"; exit 1; }
+          docker run --rm --entrypoint bash "$IMG" -c 'ls /sd.cpp/bin; command -v curl python3 git || echo "(curl/python3/git not in the image: the pod installs them first)"'
+
+  gpu:
+    needs: check
+    if: inputs.mode != 'check' && vars.RUNPOD_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v5
+      - name: Preflight (no resources created)
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ inputs.approved_usd }}
+          MAXH: ${{ inputs.max_hourly }}
+          MAXM: ${{ inputs.max_minutes }}
+          GPUS: ${{ inputs.gpus }}
+        run: python3 channel2/gpu/runpod_art.py --preflight --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" --gpus "$GPUS"
+      - name: GPU artwork benchmark on RunPod (spending controls in runpod_art.py)
+        if: inputs.mode == 'bench'
+        timeout-minutes: 120
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ inputs.approved_usd }}
+          MAXH: ${{ inputs.max_hourly }}
+          MAXM: ${{ inputs.max_minutes }}
+          GPUS: ${{ inputs.gpus }}
+          JOBS: ${{ inputs.jobs_file }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          python3 channel2/gpu/runpod_art.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
+            --gpus "$GPUS" --jobs "$JOBS" --ids "$IDS" --sha "$GITHUB_SHA" --out gpu_art
+      - name: Reap any pod left behind (always)
+        if: always() && inputs.mode == 'bench'
+        timeout-minutes: 5
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: python3 studio/ci/runpod_bench.py --reap
+      - name: Report
+        if: always() && inputs.mode == 'bench'
+        run: |
+          pip install -q pillow || true
+          [ -d gpu_art ] && python3 channel2/gpu/art_report.py gpu_art | tee -a "$GITHUB_STEP_SUMMARY" || echo "no results"
+      - name: Telegram
+        if: always() && inputs.mode == 'bench' && inputs.telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -f gpu_art/summary.json ]; then
+            python3 -c "import json;s=json.load(open('gpu_art/summary.json'));print('GPU artwork benchmark: spent \$'+str(s['usd_by_balance'])+' of \$'+str(s['approved_usd'])+' approved');[print(p['gpu'],'-',p['result'],'-',p.get('pod_lifetime_min'),'min') for p in s['pods']]" > tg.txt
+          else
+            echo "GPU artwork benchmark did not produce a summary (see the run)" > tg.txt
+          fi
+          echo "$URL" >> tg.txt
+          python3 studio/ci/notify.py text "$(cat tg.txt)"
+          [ -f gpu_art/compare.jpg ] && python3 studio/ci/notify.py file photo gpu_art/compare.jpg "CPU sheet vs GPU, same seeds" || true
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.mode == 'bench'
+        with: {name: c2-gpu-art, path: gpu_art/, retention-days: 30, if-no-files-found: ignore}
