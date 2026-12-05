@@ -39,7 +39,10 @@ jobs:
           echo "image: $IMG"
           docker pull -q "$IMG"
           docker image inspect "$IMG" --format 'size {{.Size}} bytes, created {{.Created}}'
-          docker run --rm --entrypoint /sd.cpp/bin/sd-cli "$IMG" --help > help.txt 2>&1 || true
+          # sd-cli links libcuda.so.1 (the driver); a GPU-less runner borrows the image's CUDA compat/stub library
+          docker run --rm --entrypoint bash "$IMG" -c 'L=$(find / -name "libcuda.so*" -not -path "/proc/*" 2>/dev/null | head -1); echo "libcuda for the check: ${L:-none}" >&2
+            if [ -n "$L" ]; then mkdir -p /tmp/l && ln -sf "$L" /tmp/l/libcuda.so.1; export LD_LIBRARY_PATH=/tmp/l:${LD_LIBRARY_PATH:-}; fi
+            /sd.cpp/bin/sd-cli --help' > help.txt 2>&1 || true
           head -5 help.txt
           for f in --diffusion-model --vae --llm -r --ref-image --cfg-scale --sampling-method --steps --offload-to-cpu --vae-tiling; do
             grep -q -- "$f" help.txt && echo "ok   $f" || echo "MISSING $f"
