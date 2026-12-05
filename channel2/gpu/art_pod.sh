@@ -31,6 +31,7 @@ git clone -q "https://github.com/$NS_REPO.git" /work/repo && cd /work/repo && gi
 SD=/sd.cpp/bin/sd-cli; [ -x "$SD" ] || SD=/sd-cli
 st "gpu: $(nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | head -1)"
 st "sd.cpp: $($SD --version 2>&1 | head -1)"
+st "host: $(nproc) vCPU, RAM $(free -g | awk '/^Mem:/{print $2" GB total, "$7" GB available"}'), disk $(df -h /work | awk 'NR==2{print $4" free"}')"
 ( while true; do nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits | head -1; sleep 2; done ) > /work/out/gpu_util.csv &
 UTIL=$!
 IDS=$(python3 -c "

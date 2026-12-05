@@ -20,9 +20,9 @@ for avi in sorted(clips.rglob("*.avi")):
 # 2. the cut
 parts, t = [], 0.0
 for i, s in enumerate(cut["shots"]):
-    src = next(clips.rglob(f"{s['clip']}_t{s['take']}.avi"), None)
+    src = next(clips.rglob(f"{s['clip']}_t{s['take']}.avi"), None) or next(clips.rglob(f"{s['clip']}_t*.avi"), None)
     if src is None:
-        raise SystemExit(f"missing clip {s['clip']} take {s['take']}")
+        print(f"WARNING: no take of {s['clip']}: shot skipped"); continue
     p = out / f"part{i}.mp4"
     run("ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf",
         "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,tpad=stop_mode=clone:stop_duration=0.5,"
@@ -33,7 +33,9 @@ for i, s in enumerate(cut["shots"]):
 run("ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", out / "list.txt", "-c", "copy", out / "picture.mp4")
 
 # 3. sound: the shared event-driven synthesiser (studio/director/sound.py), a forest breeze bed + events
-ev = [{"f": int(round(e["t"] * 30)) + 1, "type": e["type"]} for e in cut.get("sfx", [])]
+ev = [{"f": int(round(e["t"] * 30)) + 1, "type": e["type"]} for e in cut.get("sfx", []) if e["t"] < t]
+if not parts:
+    raise SystemExit("no clips to assemble")
 (out / "events.json").write_text(json.dumps(ev))
 (out / "board.json").write_text(json.dumps({"duration": round(t, 3), "storm": cut.get("storm", 0.35)}))
 run(sys.executable, "studio/director/sound.py", out / "events.json", out / "board.json", out / "sfx.wav")

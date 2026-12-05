@@ -37,6 +37,8 @@ def run_one(a, gpu, out, bal0):
             "entrypoint": ["bash", "-c"],
             "cmd": ["export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq curl git python3 "
                     f">/dev/null && curl -fsSL --retry 3 {url} -o /art_pod.sh && bash /art_pod.sh"]}
+    if a.min_ram:
+        body["gpu"]["minRamPerGpu"] = a.min_ram          # system RAM (GB): Wan's offloaded experts live in host memory
     rep = {"gpu": gpu, "pod": None, "cost_per_hour": None, "result": "unknown"}
     t_create = time.time(); pid = None; t_running = None
     try:
@@ -121,6 +123,7 @@ def main():
     ap.add_argument("--ids", default="", help="comma list of job ids (blank = all)")
     ap.add_argument("--runner", default="channel2/artgen/gen_job.py", help="per-job script run in the pod")
     ap.add_argument("--key", default="jobs", help="list in the job file ('clips' for Phase B)")
+    ap.add_argument("--min-ram", type=int, default=0, help="minimum system RAM per GPU in GB (0 = RunPod default)")
     ap.add_argument("--disk", type=int, default=40, help="container disk GB (deleted with the pod)")
     ap.add_argument("--first-ok", action="store_true", help="stop after the first GPU type on which a pod actually ran; only 'no instances' moves to the next type")
     ap.add_argument("--sha"); ap.add_argument("--repo", default="davidhagan3211-stack/survive-shorts")
@@ -129,7 +132,7 @@ def main():
     if not rb.KEY:
         raise SystemExit("::error::RUNPOD_API_KEY is not set: the GPU benchmark is not activated")
     gpus = [g.strip() for g in a.gpus.split(",") if g.strip()]
-    worst = len(gpus) * a.max_hourly * a.max_minutes / 60
+    worst = round(len(gpus) * a.max_hourly * a.max_minutes / 60, 4)
     print(f"total worst case: {len(gpus)} GPU types x {a.max_hourly} $/h x {a.max_minutes} min = ${worst:.2f} "
           f"(approved ${a.approved_usd:.2f})")
     usable, fatal = [], []
@@ -158,7 +161,7 @@ def main():
     reports = []
     for g in usable:
         spent = bal0 - float(rb.balance().get("balanceAmount", bal0))
-        nxt = a.max_hourly * a.max_minutes / 60
+        nxt = round(a.max_hourly * a.max_minutes / 60, 4)
         if spent + nxt > a.approved_usd:
             print(f"::warning::stopping: spent ${spent:.3f} + next worst case ${nxt:.2f} > approved ${a.approved_usd:.2f}")
             break

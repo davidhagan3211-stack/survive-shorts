@@ -1,7 +1,7 @@
 # Channel 2, Phase B: image-to-video animation proof (Wan 2.2 I2V A14B on RunPod). PREPARED, NOT ACTIVE.
 # - "check" (free): resolves the exact model files on Hugging Face and refuses any non-Apache licence.
 # - "gpu" (PAID) runs once per user approval: a push that ADDS channel2/phaseB/approval.json, written only after the
-#   user approved the exact numbers. Hard ceilings enforced here whatever the file says: <= $2 total, <= $0.70/h,
+#   user approved the exact numbers. Hard ceilings enforced here whatever the file says: <= $3.75 total (user: £3), <= $0.70/h,
 #   <= 100 min per pod. One pod at a time; the first GPU type that completes ends the run. The approval file is
 #   deleted at the end (success or failure): paid deployment switches itself off.
 # - "assemble" (free): clips -> cut -> 30 fps -> 1080x1920 -> SFX -> MP4 + contact sheets -> Telegram.
@@ -58,8 +58,8 @@ jobs:
           cfg = dict(approved=float(a["approved_usd"]), maxh=float(a["max_hourly"]), maxm=int(a["max_minutes"]),
                      gpus=",".join(a["gpus"]), ids=",".join(a.get("ids", [])))
           n = len(cfg["gpus"].split(","))
-          ok = (0 < cfg["approved"] <= 2.0 and 0 < cfg["maxh"] <= 0.70 and 0 < cfg["maxm"] <= 100 and n <= 3
-                and n * cfg["maxh"] * cfg["maxm"] / 60 <= cfg["approved"])
+          ok = (0 < cfg["approved"] <= 3.75 and 0 < cfg["maxh"] <= 0.70 and 0 < cfg["maxm"] <= 100 and n <= 3
+                and round(n * cfg["maxh"] * cfg["maxm"] / 60, 4) <= cfg["approved"])
           print(f"approval: {cfg} -> {'RUN' if ok else 'REFUSED (above the ceilings)'}", file=sys.stderr)
           print(f"run={'true' if ok else 'false'}")
           for k, v in cfg.items():
@@ -95,7 +95,7 @@ jobs:
         run: |
           python3 channel2/gpu/runpod_art.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
             --gpus "$GPUS" --jobs channel2/phaseB/shots.json --key clips --runner channel2/phaseB/anim_job.py \
-            --ids "$IDS" --disk 90 --startup-minutes 25 --first-ok --sha "$GITHUB_SHA" --out anim_gpu
+            --ids "$IDS" --disk 90 --min-ram 48 --startup-minutes 25 --first-ok --sha "$GITHUB_SHA" --out anim_gpu
       - name: Reap any pod left behind (always)
         if: always()
         timeout-minutes: 5
