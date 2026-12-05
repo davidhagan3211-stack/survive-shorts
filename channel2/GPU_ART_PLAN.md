@@ -79,8 +79,8 @@ benchmark measures that model-load share, to decide whether it is worth it.
   - our API key never enters the pod.
 
   Telegram report with the 🗝️ CHANNEL 2 prefix.
-- **Free check already run:** the `check` job pulls the pinned CUDA image on a free runner and verifies sd-cli's
-  options (`-r`, `--llm`, etc.).
+- **Free check passed** (run 47527235821, $0): the pinned CUDA image (1.9 GB download, CUDA 12.6) pulls, its sd-cli
+  starts, and it has every option our jobs use (`--diffusion-model`, `--llm`, `-r`, `--cfg-scale`, `--steps`, ...).
 - **To run (after approval):**
   1. Set `RUNPOD_ENABLED=true`.
   2. Run `gh workflow run c2-gpu-bench.yml -f mode=bench -f approved_usd=1.00`.
