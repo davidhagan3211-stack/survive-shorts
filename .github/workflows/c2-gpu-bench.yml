@@ -5,8 +5,11 @@
 # mode = preflight makes read-only RunPod API calls and creates nothing (still needs RUNPOD_ENABLED).
 # Spending controls: channel2/gpu/runpod_art.py + studio/ci/runpod_bench.py.
 name: c2-gpu-bench
-run-name: "c2 gpu ${{ inputs.mode }} ${{ inputs.gpus }}"
+run-name: "c2 gpu ${{ inputs.mode || 'check' }} ${{ inputs.gpus }}"
 on:
+  push:                     # free check only (a dispatch needs the workflow on main, which stays untouched)
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/gpu/**", ".github/workflows/c2-gpu-bench.yml"]
   workflow_dispatch:
     inputs:
       mode: {description: "check (free, no RunPod) | preflight (read-only) | bench (paid, approved only)", default: "check"}
@@ -49,7 +52,7 @@ jobs:
 
   gpu:
     needs: check
-    if: inputs.mode != 'check' && vars.RUNPOD_ENABLED == 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.mode != 'check' && vars.RUNPOD_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 130
     steps:
