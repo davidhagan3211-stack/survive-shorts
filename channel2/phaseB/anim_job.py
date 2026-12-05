@@ -94,7 +94,7 @@ def main():
     if c.get("end"):
         cmd += ["--end-img", c["end"]]
     if c.get("offload", True):
-        cmd += ["--offload-to-cpu"]
+        cmd += ["--offload-to-cpu", "--mmap"]   # weights stream from the mapped files: no 45 GB of RAM needed
     t = time.time(); r = subprocess.run(cmd)
     meta = {k: c.get(k) for k in ("id", "start", "end", "prompt", "seed", "frames", "w", "h")}
     meta.update(seconds=round(time.time() - t), exit=r.returncode, models={k: v[1] for k, v in res.items()})

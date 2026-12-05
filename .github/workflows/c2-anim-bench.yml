@@ -95,7 +95,7 @@ jobs:
         run: |
           python3 channel2/gpu/runpod_art.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
             --gpus "$GPUS" --jobs channel2/phaseB/shots.json --key clips --runner channel2/phaseB/anim_job.py \
-            --ids "$IDS" --disk 90 --min-ram 48 --startup-minutes 25 --first-ok --sha "$GITHUB_SHA" --out anim_gpu
+            --ids "$IDS" --disk 90 --startup-minutes 25 --first-ok --sha "$GITHUB_SHA" --out anim_gpu
       - name: Reap any pod left behind (always)
         if: always()
         timeout-minutes: 5

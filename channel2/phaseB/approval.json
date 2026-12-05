@@ -1,0 +1,12 @@
+{
+ "_doc": "ONE-SHOT approval for the paid Phase B animation run. Written after the user's approval on 2026-12-05 ('I approve the starting keyframes and authorise the Phase B animation experiment. Maximum total expenditure $2 USD, maximum GPU price $0.40/hour and maximum runtime 100 minutes per GPU, including setup.'). The run deletes this file when it ends (success or failure). Budget raised by the user to £3 (2026-12-05, 'Up it to 3£'): capped at $3.75 (under £3 at any rate above $1.25/£). Per-GPU limits unchanged: $0.40/h, 100 min incl. setup. Retry 2026-12-05 of the same approved, never-run experiment: run 47549970317 created no pod ($0 spent; no instances with the 48 GB RAM filter). The filter is replaced by --mmap.",
+ "approved_usd": 3.75,
+ "max_hourly": 0.4,
+ "max_minutes": 100,
+ "gpus": [
+  "NVIDIA RTX A5000",
+  "NVIDIA GeForce RTX 3090",
+  "NVIDIA GeForce RTX 4090"
+ ],
+ "ids": []
+}
