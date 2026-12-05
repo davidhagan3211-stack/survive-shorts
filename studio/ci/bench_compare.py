@@ -51,7 +51,7 @@ for b in B:
              f"{par:.0f} min ({k} {'pod' if gpu else 'jobs'}) | {cost} |")
 L += ["", "Paired speed (same machine, same frames, production settings vs variant): the reliable speed-up figure", "",
       "| variant | machine | frames | production s/frame | variant s/frame | paired speed-up |", "|---|---|---|---|---|---|"]
-for b in B[1:]:
+for b in B:
     rp = os.path.join(b["dir"], "ref", "bench.json")
     if not os.path.exists(rp):
         continue
