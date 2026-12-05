@@ -1,4 +1,4 @@
-# Phase B: animation proof - $2 benchmark PREPARED, NOT ACTIVE (awaiting the user's approval)
+# Phase B: animation proof - DONE 2026-12-05 (run 47552421498, $0.31 spent of $3.75): results in proof_2026-12-05/README.md
 
 Goal: a playable 8-12 s cinematic shot sequence. Kit (locked) walks through the illustrated forest, notices the door,
 curiosity turns to confusion, reaches for the handle, the door opens onto light, strong reaction. 9:16,

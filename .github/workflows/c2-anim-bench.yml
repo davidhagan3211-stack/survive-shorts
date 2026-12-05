@@ -131,7 +131,7 @@ jobs:
         id: asm
         continue-on-error: true
         run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q numpy scipy
           python3 channel2/phaseB/assemble.py anim_gpu proof
       - name: Telegram
