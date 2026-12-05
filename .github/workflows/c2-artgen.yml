@@ -9,37 +9,51 @@ on:
   workflow_dispatch:
     inputs:
       jobs_file:
-        description: "job list"
-        default: "channel2/artgen/phaseA.json"
+        description: "job list (blank = the file named in channel2/artgen/CURRENT)"
+        default: ""
 permissions:
   contents: read
 concurrency:
   group: c2-artgen-${{ github.ref }}
   cancel-in-progress: true
-env:
-  JOBS_FILE: ${{ inputs.jobs_file || 'channel2/artgen/phaseA.json' }}
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     outputs:
       ids: ${{ steps.ids.outputs.ids }}
+      jobs_file: ${{ steps.ids.outputs.jobs_file }}
     steps:
       - uses: actions/checkout@v5
       - name: job ids
         id: ids
+        env:
+          IN_FILE: ${{ inputs.jobs_file }}
         run: |
+          JOBS_FILE="${IN_FILE:-$(cat channel2/artgen/CURRENT)}"
+          echo "JOBS_FILE=$JOBS_FILE" >> "$GITHUB_ENV"
+          echo "jobs_file=$JOBS_FILE" >> "$GITHUB_OUTPUT"
           echo "ids=$(python3 -c "import json;print(json.dumps([j['id'] for j in json.load(open('$JOBS_FILE'))['jobs']]))")" >> "$GITHUB_OUTPUT"
+      - name: pin stable-diffusion.cpp
+        id: pin
+        run: echo "sha=$(git ls-remote https://github.com/leejet/stable-diffusion.cpp HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: sdbin
+          key: sdcpp-cli-${{ steps.pin.outputs.sha }}
       - name: build stable-diffusion.cpp (CPU)
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          SHA: ${{ steps.pin.outputs.sha }}
         run: |
-          git clone --depth 1 --recursive https://github.com/leejet/stable-diffusion.cpp sdcpp
-          git -C sdcpp rev-parse HEAD | tee sd_commit.txt
+          git clone --recursive https://github.com/leejet/stable-diffusion.cpp sdcpp
+          git -C sdcpp checkout "$SHA" && git -C sdcpp submodule update --init --recursive
           cmake -S sdcpp -B sdcpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON
-          cmake --build sdcpp/build -j4 --config Release
-          mkdir -p sdbin
-          bin=$(find sdcpp/build/bin -maxdepth 1 -type f -executable \( -name sd -o -name sd-cli \) | head -1)
-          echo "binary: $bin"; cp "$bin" sdbin/sd; cp sd_commit.txt sdbin/
-          ./sdbin/sd --help | head -40
+          cmake --build sdcpp/build -j4 --config Release --target sd-cli
+          mkdir -p sdbin && cp sdcpp/build/bin/sd-cli sdbin/sd && echo "$SHA" > sdbin/sd_commit.txt
+      - name: check binary
+        run: ./sdbin/sd --help | grep -E -- "--llm|-r, --ref|--offload" || true
       - uses: actions/upload-artifact@v4
         with:
           name: sdbin
@@ -65,17 +79,9 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
           sudo fallocate -l 16G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
           df -h / ; free -g ; nproc
-      - name: download models (FLUX.1-schnell q8_0, CLIP-L, T5-XXL, VAE)
-        run: |
-          mkdir -p models
-          dl() { for u in "${@:2}"; do curl -fL --retry 5 --retry-delay 10 -o "models/$1" "$u" && return 0; done; return 1; }
-          dl flux1-schnell-q8_0.gguf https://huggingface.co/leejet/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-q8_0.gguf
-          dl clip_l.safetensors https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors
-          dl t5xxl_fp16.safetensors https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/t5xxl_fp16.safetensors
-          dl ae.safetensors https://huggingface.co/black-forest-labs/FLUX.1-schnell/resolve/main/ae.safetensors \
-             https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors
-          ls -la models
       - name: generate ${{ matrix.id }}
+        env:
+          JOBS_FILE: ${{ needs.build.outputs.jobs_file }}
         run: |
           chmod +x sdbin/sd
           python3 channel2/artgen/gen_job.py "$JOBS_FILE" "${{ matrix.id }}" sdbin/sd models out
