@@ -125,9 +125,9 @@ B("S9-0.1", "suspense", "wide: everything begins to drift down: chairs, plates, 
   st("And everything started sinking.", "every object sinks a little; the fridge drops towards his head", "(deadline)",
      "he glances at the floor", "objects sag", "kitchen", "realisation", "wide", "a groan of the house", "fridge sinking"))
 B("S9+1.0", "suspense", "close: he looks up at the fridge, then at us; pure panic",
-  "he has to go", {"type": "close", "az": 12, "height": 1.04, "rel": True, "dist": 1.0, "lens": 30, "aim_dz": 0.06, "move": "push", "amount": 0.08},
-  [[M, "look", "S9+0.95", None, {"at": [1.5, -2.3, 1.25]}], [M, "face", "S9+1.0", None, {"face": "panic"}],
-   [M, "look", "S9+1.35", None, {"at": [1.5, -0.3, 1.9]}], [M, "look", "S9+1.6", None, {"at": [1.5, -2.3, 1.25]}]],
+  "he has to go", {"type": "close", "az": 85, "height": 1.04, "rel": True, "dist": 1.0, "lens": 30, "aim_dz": 0.06, "move": "push", "amount": 0.08},
+  [[M, "look", "S9+0.95", None, {"at": [1.5, -0.3, 1.9]}], [M, "face", "S9+1.0", None, {"face": "panic"}],
+   [M, "look", "S9+1.3", None, {"at": [1.5, -2.3, 1.05]}]],
   st("(panic)", "his eyes flick up to the fridge and back", "survive", "a gulp", "-", "kitchen", "panic",
      "close", "silence", "fridge 40 cm lower"))
 # ---- S10 "Max swam for his life."
@@ -189,7 +189,7 @@ B("S14e+0.35", "twist", "close: he turns slowly to the camera, utterly unimpress
 FLOAT = {"path": [["S1+0.7", 0.3, -0.62, 0.45], ["S2+0.45", 0.3, -0.41, 0.25], ["S3+0.05", 0.3, -0.43, 0.33], ["S3+0.35", 0.32, -0.43, 0.3],
                   ["S3+0.95", -0.25, -0.78, 0.55], ["S4-0.08", -1.5, -0.5, 0.5], ["S4+0.15", -1.42, -0.52, 0.52],
                   ["S5+1.9", -1.35, -0.55, 0.55], ["S7+0.3", -0.2, -0.4, 0.72],
-                  ["S8+0.4", 1.5, -0.2, 0.82], ["S10-0.05", 1.52, -0.22, 0.78], ["S11-0.1", 1.5, -1.17, 0.74]],
+                  ["S8+0.4", 1.5, -0.2, 0.62], ["S10-0.05", 1.52, -0.22, 0.6], ["S11-0.1", 1.5, -1.17, 0.74]],
          "spin": [["S2+0.1", 0.0, 0.0, 0.0], ["S2+0.6", 0.6, 0.0, 0.0], ["S3+0.35", 0.6, 0.0, 0.0], ["S3+0.9", 0.35, -0.7, 0.8], ["S4-0.08", 0.0, -0.15, 1.571],
                   ["S4+0.3", 0.0, 0.0, 1.571], ["S6+0.4", 0.0, 0.0, 1.571], ["S7+0.4", 0.0, 0.0, 0.0], ["S9+1.6", 0.0, 0.0, 0.0],
                   ["S10+0.2", 1.25, 0.0, 3.1416], ["S11-0.6", 1.2, 0.0, 3.1416], ["S11-0.15", 0.3, 0.0, 3.1416]],
