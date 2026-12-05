@@ -1,0 +1,15 @@
+{
+ "_note": "Rates used by studio/ci/cost_dashboard.py. 'basis' says where each number comes from: verified = measured by us or read from our own bill; quoted = provider's published price (check before relying on it); estimate = assumption. Update when a real bill arrives.",
+ "usd_to_gbp": {"value": 0.79, "basis": "estimate"},
+ "github_actions_public_repo": {"usd_per_min": 0.0, "basis": "verified: standard runners are free for public repos"},
+ "github_actions_private_equiv": {"usd_per_min": 0.008, "basis": "quoted: what the same minutes would cost on a private repo (shown as 'notional')"},
+ "elevenlabs": {"credits_per_30s": 255, "usd_per_credit": null, "basis": "credits verified from our takes; usd_per_credit = monthly plan price / plan credits: fill in from the user's plan (unknown)"},
+ "gpu_usd_per_hour": {
+  "runpod_community_rtx3090": {"value": 0.22, "basis": "quoted (third-party snapshots, Nov 2026)"},
+  "runpod_community_rtx4090": {"value": 0.34, "basis": "quoted"},
+  "runpod_community_rtx5090": {"value": 0.69, "basis": "quoted"}
+ },
+ "gpu_relative_speed_optix": {"rtx3060": 0.2, "rtx3080": 0.38, "rtx3090": 0.46, "rtx4090": 1.0, "rtx5090": 1.39,
+  "basis": "quoted: Blender Open Data medians relative to the 4090 (3060 figure uncertain); not yet measured on our scenes"},
+ "channels": {"never_solved": {"boards": ["*"], "label": "Never Solved"}}
+}

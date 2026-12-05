@@ -11,7 +11,7 @@ on:
       board: {description: "Board JSON", default: "studio/boards/gravity_rework.json"}
       frames: {description: "Frames to benchmark", default: "600-659"}
       quality: {description: "preview | final", default: "preview"}
-      cpu_variants: {description: "CPU variants: baseline, persistent (comma list)", default: "baseline,persistent"}
+      cpu_variants: {description: "CPU variants: baseline persistent adaptive05 bounces4 combo eevee (comma list)", default: "baseline,persistent"}
       gpu: {description: "Also run the RunPod GPU variant (needs approval + RUNPOD_ENABLED)", type: boolean, default: false}
       gpu_approved_usd: {description: "USD the user approved for this GPU run (0 = none)", default: "0"}
       gpu_max_hourly: {description: "Refuse a GPU dearer than this (USD/h)", default: "0.60"}
@@ -43,7 +43,7 @@ jobs:
           [[ "$FR" =~ ^[0-9,-]+$ ]] || { echo "::error::bad frames"; exit 1; }
           case "$Q" in preview) QA="--res 0.34 --samples 10 --fast";; final) QA="";; *) echo "::error::quality"; exit 1;; esac
           out="["; sep=""
-          for v in ${V//,/ }; do case "$v" in baseline|persistent) out+="$sep\"$v\""; sep=",";; *) echo "::error::unknown variant $v"; exit 1;; esac; done
+          for v in ${V//,/ }; do case "$v" in baseline|persistent|adaptive05|bounces4|combo|eevee) out+="$sep\"$v\""; sep=",";; *) echo "::error::unknown variant $v"; exit 1;; esac; done
           echo "variants=$out]" >> "$GITHUB_OUTPUT"
           echo "qargs=$QA" >> "$GITHUB_OUTPUT"
 
@@ -66,7 +66,10 @@ jobs:
           QA: ${{ needs.plan.outputs.qargs }}
           V: ${{ matrix.variant }}
         run: |
-          X=""; [ "$V" = persistent ] && X="--persistent"
+          case "$V" in
+            baseline) X="";; persistent) X="--persistent";; adaptive05) X="--adaptive 0.05";; bounces4) X="--bounces 4";;
+            combo) X="--persistent --adaptive 0.05 --bounces 4";; eevee) X="--engine EEVEE";;
+          esac
           bash studio/ci/bench.sh "$BOARD" "$FR" "bench_$V" "$V" "$QA $X"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -114,7 +117,7 @@ jobs:
           BOARD: ${{ inputs.board }}
         run: |
           pip install -q pillow numpy
-          D=""; for v in baseline persistent gpu; do [ -f "res/bench-$v/bench.json" ] && D="$D res/bench-$v"; done
+          D=""; for v in baseline persistent adaptive05 bounces4 combo eevee gpu; do [ -f "res/bench-$v/bench.json" ] && D="$D res/bench-$v"; done
           P=""; [ -f res/bench-gpu/runpod.json ] && P="--price gpu=$(python3 -c "import json;print(json.load(open('res/bench-gpu/runpod.json'))['cost_per_hour'] or 0)")"
           python3 studio/ci/bench_compare.py "$BOARD" bench.md $D $P --parts 20
           cat bench.md >> "$GITHUB_STEP_SUMMARY"

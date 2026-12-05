@@ -1620,6 +1620,31 @@ sc.cycles.sample_clamp_indirect = 6
 sc.cycles.volume_step_rate = 4.0 if FAST else 2.0
 sc.cycles.volume_max_steps = 256
 r.use_motion_blur = True
+# (2026-12-04, additions) benchmark-only overrides, off by default (render-bench.yml compares them to the baseline):
+#   --adaptive T   adaptive-sampling noise threshold (production 0.02)
+#   --bounces N    total bounce cap (production 6); diffuse/glossy stay <= N
+#   --engine EEVEE Eevee instead of Cycles (style check: must look like the approved Cycles render)
+if arg("--adaptive", ""):
+    sc.cycles.adaptive_threshold = float(arg("--adaptive", "0.02")); print("PERF adaptive", sc.cycles.adaptive_threshold)
+if arg("--bounces", ""):
+    _nb = int(arg("--bounces", "6"))
+    sc.cycles.max_bounces = _nb
+    sc.cycles.diffuse_bounces = min(sc.cycles.diffuse_bounces, _nb); sc.cycles.glossy_bounces = min(sc.cycles.glossy_bounces, _nb)
+    sc.cycles.transmission_bounces = min(sc.cycles.transmission_bounces, _nb); print("PERF bounces", _nb)
+if arg("--engine", "").upper() == "EEVEE":
+    for _en in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+        try:
+            r.engine = _en; break
+        except TypeError:
+            continue
+    _ee = sc.eevee
+    for _k, _v in (("taa_render_samples", max(16, SAMPLES * 3)), ("use_raytracing", True), ("use_shadows", True),
+                   ("use_gtao", True), ("use_bloom", False)):
+        try:
+            setattr(_ee, _k, _v)
+        except (AttributeError, TypeError):
+            pass
+    print("PERF engine", r.engine)
 r.motion_blur_shutter = 0.5
 r.resolution_x, r.resolution_y = int(1080 * RES), int(1920 * RES)
 r.resolution_percentage = 100
