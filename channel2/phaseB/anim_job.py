@@ -90,7 +90,7 @@ def main():
            "--steps", str(c.get("low_steps", 2)), "--high-noise-steps", str(c.get("high_steps", 2)),
            "--flow-shift", str(c.get("flow_shift", 5.0)), "-W", str(c["w"]), "-H", str(c["h"]),
            "--video-frames", str(c["frames"]), "--fps", "16", "-s", str(c["seed"]),
-           "-o", str(out / f"{cid}.avi"), "-v"]
+           "--flash-attn", "on", "-o", str(out / f"{cid}.avi"), "-v"]
     if c.get("end"):
         cmd += ["--end-img", c["end"]]
     if c.get("offload", True):

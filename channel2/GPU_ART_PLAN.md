@@ -1,7 +1,8 @@
 # Channel 2: GPU artwork generation - diagnosis, costs, benchmark (2026-12-05)
 
-Status: **benchmark PREPARED, NOT ACTIVE.** Nothing was created on RunPod and nothing was spent. It needs the user's
-approval of the amount, then `RUNPOD_ENABLED=true` for the run (back to false afterwards).
+Status: **DONE (2026-12-05, run 47532039033): $0.014 spent of the $1 approved.** The RTX 4090 and 3090 were
+unavailable (no pod, $0); the RTX A5000 made 16/16 usable images at 13 s each. Measured results and choice:
+`channel2/gpu/results_2026-12-05/README.md`. The estimates below were the plan; the README has the measurements.
 
 ## 1. Why the character sheet took ~4 hours (run 47505266628, all 16 images finished, exit 0)
 

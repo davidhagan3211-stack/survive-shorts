@@ -91,6 +91,12 @@ def run_one(a, gpu, out, bal0):
         print(f"::error::{gpu}: deadline of {a.max_minutes} min reached: terminating")
         return rep
     finally:
+        if pid and rep["result"] != "ok" and t_running:                     # keep the paid work done so far
+            tgz = os.path.join(out, "partial.tar.gz")
+            if rb.fetch(f"https://{pid}-8000.proxy.runpod.net/{token}/partial.tar.gz", tgz, timeout=120):
+                with tarfile.open(tgz) as tf:
+                    tf.extractall(out, filter="data")
+                os.remove(tgz); rep["partial_saved"] = True; print("partial results saved")
         t_end = time.time()
         if pid:
             rb.terminate(pid)
@@ -116,7 +122,7 @@ def main():
     ap.add_argument("--runner", default="channel2/artgen/gen_job.py", help="per-job script run in the pod")
     ap.add_argument("--key", default="jobs", help="list in the job file ('clips' for Phase B)")
     ap.add_argument("--disk", type=int, default=40, help="container disk GB (deleted with the pod)")
-    ap.add_argument("--first-ok", action="store_true", help="stop after the first GPU type that completes (Phase B)")
+    ap.add_argument("--first-ok", action="store_true", help="stop after the first GPU type on which a pod actually ran; only 'no instances' moves to the next type")
     ap.add_argument("--sha"); ap.add_argument("--repo", default="davidhagan3211-stack/survive-shorts")
     ap.add_argument("--out", default="gpu_art")
     a = ap.parse_args()
@@ -168,7 +174,7 @@ def main():
             rep["usd_by_balance"] = None
         json.dump(rep, open(os.path.join(out, "runpod.json"), "w"), indent=1)
         reports.append(rep)
-        if a.first_ok and rep["result"] == "ok":
+        if a.first_ok and rep.get("pod"):          # a pod ran (done, deadline or failure): never retry on another card
             break
     time.sleep(20)
     try:

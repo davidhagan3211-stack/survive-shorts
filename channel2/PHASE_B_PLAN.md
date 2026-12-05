@@ -1,48 +1,68 @@
-# Phase B: animation proof of concept - PLAN (nothing paid runs before the user's final confirmation)
+# Phase B: animation proof - $2 benchmark PREPARED, NOT ACTIVE (awaiting the user's approval)
 
-User budget: up to **$2** of the existing RunPod balance ($25), one controlled experiment. No new credit, no
-subscriptions. The paid run needs the user's explicit "go" on the final numbers below.
+Goal: a playable 8-12 s cinematic shot sequence. Kit (locked) walks through the illustrated forest, notices the door,
+curiosity turns to confusion, reaches for the handle, the door opens onto light, strong reaction. 9:16,
+1080x1920, 30 fps, with sound.
 
-## The 8-12 s scene (9:16, 1080x1920, 30 fps)
-| # | time | shot | action (character + environment) | method A (AI image-to-video) | method B (layered 2D, free) |
-|---|---|---|---|---|---|
-| 1 | 0.0-2.6 | wide, low, tracking | Kit walks along the mossy golden forest path; leaves blow across; sun rays and dust drift | Wan I2V from keyframe | painted layers in 2.5D parallax + walk via pose frames + FX |
-| 2 | 2.6-4.2 | medium over-shoulder | he slows and stops; between two trees ahead: a lone wooden door | Wan I2V | 2.5D + FX |
-| 3 | 4.2-6.2 | close-up | curiosity turns into confusion (brow rises, head tilts, eyes narrow) | Wan I2V (face acting) | expression keyframes cross-blended + mesh warp |
-| 4 | 6.2-7.6 | insert | his hand reaches out and grips the handle | Wan I2V | cut-out arm + warp |
-| 5 | 7.6-10.5 | medium, door side | door swings open, warm light floods his face; strong reaction (recoil, eyes wide) | Wan I2V (first frame) | 2.5D light reveal + reaction keyframes |
+## Pipeline (built and checked for free)
+1. **Keyframes** (free, CPU, run 47532222729, in progress): one start frame per shot, 2 candidates each. FLUX.2 klein
+   4B conditioned on Kit's master image + the approved forest-door environment (E1_1). I pick the best by eye and copy
+   them to `channel2/phaseB/keyframes/` before the paid run.
+2. **Image-to-video** (the paid part): Wan 2.2 I2V A14B, run by the same pinned stable-diffusion.cpp CUDA image that
+   made the GPU artwork benchmark work. `channel2/phaseB/shots.json`: 5 shots x 2 takes; 720x1280, 49 frames (3 s at
+   16 fps) each, 4 steps (lightx2v distillation), flash attention, CPU offload of the inactive expert. Take 1 of every
+   shot runs first, and the finished clips are saved after every clip.
+3. **Assembly** (free, GitHub runner, `assemble.py` + `cut.json`): cut, 16 -> 30 fps motion interpolation,
+   1080x1920, sound (the shared synthesiser: forest breeze, footsteps, handle grab, door, light swell), MP4.
+   Plus a 30 fps MP4 and a contact sheet of every take -> Telegram (🗝️ CHANNEL 2). Re-cuts cost nothing.
 
-Keyframes (start frame of every shot) are made **free** on GitHub CPU runners with FLUX.2 klein 4B, conditioned on
-the approved master sheet (identity) and the approved environment (E1_1 golden forest with the door; E2_2 for light
-leaking). Sound: our SFX library (footsteps, leaves, wind, creak, light swell); no narration for this test.
+| shot | time | framing | action | start frame |
+|---|---|---|---|---|
+| 1 | 0.0-2.6 | wide, low, camera tracks back | Kit walks the mossy path; leaves blow across, sun rays, dust | kf1_walk |
+| 2 | 2.6-4.2 | over the shoulder | he slows and stops; the lone door ahead in a pool of light; push-in | kf2_notice |
+| 3 | 4.2-6.2 | close-up | curiosity turns into confusion (brow down, head tilt, squint) | kf3_curious |
+| 4 | 6.2-7.6 | insert | his hand closes around the iron ring handle | kf4_reach |
+| 5 | 7.6-10.5 | medium | door opens, golden light floods out, he recoils (wide eyes, arm up) | kf5_open |
 
-## Proposed paid experiment (to confirm)
-- **Model:** Wan 2.2 I2V-A14B (Apache-2.0) + lightx2v 4-step distillation LoRAs (Apache-2.0), diffusers.
-  Generation at 720x1280, 81 frames (5 s @16 fps, we keep the best 1.5-3 s), interpolated to 30 fps and upscaled to
-  1080x1920 for free on CPU afterwards.
-- **GPU, in order of preference (the job takes the first available at or under its price cap):**
-  1. L40S 48 GB (~$0.86/h community, quoted) - no offloading needed
-  2. RTX A6000 48 GB (~$0.49/h) / A40 48 GB (~$0.40/h) - slower, no offloading
-  3. RTX 5090 32 GB (~$0.69/h) - fp8 weights
-  4. RTX 4090 24 GB (~$0.34/h) - fp8 + CPU offload (slowest)
-  Live prices are checked by the existing preflight before anything is created; the job refuses a price above the cap.
-- **Setup:** pod start ~3-5 min, model download (~45 GB) ~5-10 min.
-- **Generation (estimate, to be measured):** ~2-4 min per clip on a 48 GB card with 4-step LoRAs; 5 shots x 3 takes =
-  15 clips = ~30-60 min. Usable clips expected: 1 per shot after drift QC (5 of 15).
-- **Total estimate:** ~45-75 min at <= $0.90/h = **~$0.70-1.15**. Storage: container disk only, deleted with the pod
-  (no network volume, no persistent storage charge).
-- **Hard limits:** max runtime **110 min**; price cap **$0.95/h**; worst case 110/60 x 0.95 = **$1.74 <= $2**.
-- **Safeguards (existing `studio/ci/runpod_bench.py` controls):** prepaid balance only (refuses postpaid), approved-$
-  cap and worst-case check before creating anything, exactly one pod, deadline, terminate in `finally`, a separate
-  `--reap` job `if: always()`, an in-pod self-terminate watchdog, balance read before/after for the real cost,
-  Telegram report. Clips saved to the GitHub artifact before the pod is terminated. Requires the user to set
-  `RUNPOD_ENABLED=true` (now off) for the run, and back to false afterwards.
+## The paid run, for approval
+- **Models (all Apache-2.0; licences checked automatically on every push and refused otherwise):**
+  - Wan 2.2 I2V A14B (Wan-AI; Q8_0 GGUF by QuantStack);
+  - lightx2v Wan2.2-Distill-Loras, I2V 4-step (high and low noise);
+  - UMT5-XXL text encoder (Q8_0);
+  - Wan 2.1 VAE.
+  - The download is about 38 GB.
+- **GPU:** RTX A5000 24 GB (**$0.16/h**, proven available and fastest per dollar in the artwork benchmark). If no
+  A5000 is free, then RTX 3090 ($0.22/h), then RTX 4090 ($0.34/h). Each type is tried once. **Once a pod has run,
+  no other card is tried.** Price cap **$0.40/h**.
+- **Setup (estimate from measurements):** pod running in ~20 s; packages + 38 GB download ~7-9 min. The artwork
+  run downloaded 16 GB in ~3 min.
+- **Generation (estimate, not yet measured):** ~5-9 min per 3-s clip at 720x1280 on an A5000; 10 clips =
+  **~50-90 min**. A 4090 would take about half the time.
+- **Expected usable clips:** at least one per shot is the goal; my estimate is 5-7 of 10. The first test shows whether
+  the clips hold Kit's identity (no morphing or flicker, believable hands).
+- **Expected cost:** ~60-100 min x $0.16/h = **~$0.16-0.27** (A5000), or ~$0.20-0.31 on a 4090. Storage: 90 GB
+  container disk, deleted with the pod; no volume, no persistent storage charge.
+- **Hard limits:** 100 min per pod and $0.40/h. Worst case for the single pod that runs: **$0.67**. The theoretical
+  worst case for all three card types (only if the first two could not even be created) is 3 x 0.40 x 100/60 =
+  **$2.00**, which is within the $2 approved. The gate refuses anything above $2, $0.70/h or 100 min.
+- **Safeguards:** all of the artwork benchmark's, which worked in practice:
+  - prepaid only, and the live price is checked before creating anything;
+  - one pod at a time, with a deadline;
+  - termination in `finally`, verified;
+  - a reaper step that always runs, plus an in-pod self-delete at 105 min;
+  - no volumes, and our key never enters the pod;
+  - the approval file is consumed at the end, so paid deployment switches itself off.
 
-## Comparison and QC
-Both methods are rendered for the same shots. Per shot: character drift vs the master sheet (face, hair, clothes,
-colours), flicker, hand anatomy, object persistence, motion quality, and time/cost. Clips that drift, morph, flicker,
-lose objects or break anatomy are rejected. Deliverable: the best cut as a playable MP4 on Telegram (when authorised),
-plus a side-by-side of A vs B and the measured numbers.
+  New for Phase B:
+  - partial results are saved if the deadline hits;
+  - a startup timeout (25 min);
+  - no retry on another card after a pod has run.
 
-Sources: lightx2v LoRA licence huggingface.co/lightx2v/Wan2.2-Distill-Loras; Wan 2.2 licences and VRAM
-(TECH_OPTIONS.md sources).
+## To run (after the user approves)
+Copy the chosen keyframes to `channel2/phaseB/keyframes/`, then push `channel2/phaseB/approval.json` (approved_usd 2.00,
+max_hourly 0.40, max_minutes 100, gpus A5000, 3090, 4090). `.github/workflows/c2-anim-bench.yml` does the rest and
+reports to Telegram.
+
+## Alternative kept in reserve (free, no GPU)
+Layered 2.5D: painted layers with parallax, light and particle FX, and expression keyframes cross-blended. It is used
+if Wan's clips drift, and for shots that need exact control.

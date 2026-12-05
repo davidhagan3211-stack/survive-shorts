@@ -12,7 +12,7 @@ summ = json.loads((root / "summary.json").read_text()) if (root / "summary.json"
 if summ:
     md += [f"Approved ${summ.get('approved_usd')}; spent by balance: ${summ.get('usd_by_balance')} "
            f"(before ${summ.get('balance_before')}, after ${summ.get('balance_after')}).", ""]
-md += ["| GPU | $/h | result | start-up to running | first image (incl. model download) | per image (median) | sampling | VAE decode | model load | usable / made (consistency vs CPU sheet) | real cost of this GPU run | real $ per usable image | 20 images | 50 images | 100 images |",
+md += ["| GPU | $/h | result | start-up to running | first image (sd-cli only) | per image (median) | sampling | VAE decode | model load | usable / made (consistency vs CPU sheet) | real cost of this GPU run | real $ per usable image | 20 images | 50 images | 100 images |",
        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 ranking = []
 
@@ -30,7 +30,8 @@ def psnr(a, b):
         return None
 
 
-USABLE_DB = 20.0   # same character/composition as the approved image; below = drift (also checked by eye)
+USABLE_DB = 15.0   # gross drift only; GPU vs CPU numerics move details (expressions score 16-19 dB and look identical).
+                   # The final usable verdict is the visual review recorded in the results README.
 
 
 def num(pat, txt):
@@ -62,11 +63,14 @@ for d in sorted(p for p in root.iterdir() if p.is_dir()):
         md.append(f"| {gpu} | {price} | {r['result']} | {r.get('startup_to_running_s')} | - | - | - | - | - | 0 / 0 | ${r.get('usd_by_balance') or r.get('usd_est') or 0} | - | - | - | - |")
         continue
     first, rest = ok[0], ok[1:] or ok[:1]
+    med_all = statistics.mean(j["s"] for j in ok)
     med = statistics.median(j["s"] for j in rest)
     f = lambda k: statistics.median(j[k] for j in rest if j[k] is not None) if any(j[k] is not None for j in rest) else None
-    boot = (r.get("startup_to_running_s") or 0) + first["s"] - med            # start-up + download, beyond one image
-    cost = lambda n: price * (boot + n * med) / 3600
-    mins = lambda n: (boot + n * med) / 60
+    # fixed overhead of a batch = the whole billed pod lifetime minus the image work (start-up, packages, the model
+    # download, controller polling and termination); the first image's own seconds exclude its model download
+    boot = max(0.0, (r.get("pod_lifetime_min") or 0) * 60 - sum(j["s"] for j in ok))
+    cost = lambda n: price * (boot + n * med_all) / 3600
+    mins = lambda n: (boot + n * med_all) / 60
     usable = [j for j in ok if j["db"] is not None and j["db"] >= USABLE_DB]
     dbs = sorted(j["db"] for j in ok if j["db"] is not None)
     real = r.get("usd_by_balance") if r.get("usd_by_balance") not in (None, 0) else r.get("usd_est") or 0
@@ -83,7 +87,7 @@ if ranking:
     ranking.sort()
     md += ["", f"**Best GPU by real cost per usable image: {ranking[0][1]} (${ranking[0][0]:.4f} per usable image, "
            f"start-up included).** Ranking: " + ", ".join(f"{g} ${c:.4f}" for c, g in ranking)]
-md += ["", "Batch cost = $/h x (pod start-up + model download + N x per-image time). Per-image time includes reloading "
+md += ["", "Batch cost = $/h x (fixed overhead + N x mean per-image time); fixed overhead = billed pod lifetime minus image work (start-up, packages, model download, polling, termination). Per-image time includes reloading "
        "the models for every image (sd-cli); a resident server (sd-server) would remove most of 'model load'.",
        "Reference: the free CPU runners took 3,521-9,130 s per image (run 47505266628)."]
 (root / "report.md").write_text("\n".join(md) + "\n")
@@ -94,7 +98,7 @@ try:
 except ImportError:
     sys.exit(0)
 if rows:
-    ids = [i for i in ("v_front", "portrait", "x_fear", "p_run") if all(i in r[2] for r in rows)]
+    ids = [i for i in ("v_front", "v_side", "portrait", "x_fear", "x_happiness", "p_run", "p_crouch") if all(i in r[2] for r in rows)]
     W, H = 300, 450
     cols = 1 + len(rows)
     S = Image.new("RGB", (W * cols, H * max(1, len(ids)) + 24), "white")

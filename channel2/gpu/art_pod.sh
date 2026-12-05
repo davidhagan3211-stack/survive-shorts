@@ -49,6 +49,8 @@ for id in $IDS; do
   smp=$(grep -oE "sampling completed, taking [0-9.]+" "/work/out/logs/$id.log" | grep -oE "[0-9.]+$" | tail -1)
   st "$id rc=$rc total=$(( $(date +%s) - t ))s sampling=${smp:-?}s"
   [ $rc = 0 ] || { tail -5 "/work/out/logs/$id.log" >> "$SRV/status.txt"; st "FAILED job $id"; exit 1; }
+  # checkpoint: everything finished so far, so a deadline never throws away paid work
+  cp "$SRV/status.txt" /work/out/status.txt; tar -czf "$SRV/partial.tmp" -C /work/out . && mv "$SRV/partial.tmp" "$SRV/partial.tar.gz"
 done
 kill $UTIL 2>/dev/null
 python3 - <<'PY' >> "$SRV/status.txt"
