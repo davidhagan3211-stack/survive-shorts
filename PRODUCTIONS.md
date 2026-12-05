@@ -36,3 +36,4 @@
 | 2026-12-04 23:27 | gravity_v5_mayhem | preview | True | FAIL | 29.1 | 249 | 0 | 0 | 0.0 | 1.99 | 47442331157 |
 | 2026-12-05 00:08 | gravity_v5_mayhem | preview | True | FAIL | 26.4 | 203 | 0 | 0 | 0.0 | 1.62 | 47448275180 |
 | 2026-12-05 00:34 | gravity_v5_mayhem_fix | preview | True | FAIL | 9.7 | 124 | 0 | 0 | 0.0 | 0.99 | 47453675086 |
+| 2026-12-05 00:50 | gravity_v5_mayhem_fix | preview | True | FAIL | 0.0 | 2 | 0 | 0 | 0.0 | 0.02 | 47457083031 |
