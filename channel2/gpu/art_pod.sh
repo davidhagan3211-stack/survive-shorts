@@ -2,6 +2,8 @@
 # Runs INSIDE a RunPod GPU pod for the channel-2 artwork benchmark (2026-12-05). Started by channel2/gpu/runpod_art.py.
 # Image: the official stable-diffusion.cpp CUDA build, pinned by digest (same engine as our CPU sheet, now on CUDA).
 # Env: NS_REPO NS_SHA NS_JOBS (job file) NS_IDS (comma list, blank = all) NS_TOKEN NS_MAXMIN (+ RunPod's pod vars).
+# Optional: NS_RUNNER (default channel2/artgen/gen_job.py; Phase B: channel2/phaseB/anim_job.py) and NS_KEY (the
+# list in the job file: "jobs" by default, "clips" for Phase B).
 # Serves progress/results on port 8000 ONLY under /<random token>/ (no listing). Holds no secrets of ours.
 # Aborts (status FAILED -> the controller terminates the pod) if sd.cpp does not run on the GPU.
 set -u
@@ -33,12 +35,12 @@ st "sd.cpp: $($SD --version 2>&1 | head -1)"
 UTIL=$!
 IDS=$(python3 -c "
 import json,os; d=json.load(open(os.environ['NS_JOBS'])); want=[x for x in os.environ.get('NS_IDS','').split(',') if x]
-print(' '.join(j['id'] for j in d['jobs'] if not want or j['id'] in want))")
+print(' '.join(j['id'] for j in d[os.environ.get('NS_KEY') or 'jobs'] if not want or j['id'] in want))")
 st "jobs: $IDS"
 FIRST=1
 for id in $IDS; do
   t=$(date +%s)
-  C2_DEVICE=gpu python3 channel2/artgen/gen_job.py "$NS_JOBS" "$id" "$SD" /models /work/out > "/work/out/logs/$id.log" 2>&1; rc=$?
+  C2_DEVICE=gpu python3 "${NS_RUNNER:-channel2/artgen/gen_job.py}" "$NS_JOBS" "$id" "$SD" /models /work/out > "/work/out/logs/$id.log" 2>&1; rc=$?
   if [ $FIRST = 1 ]; then
     FIRST=0
     # the first job also downloads the models; a CPU fallback would waste money and measure nothing

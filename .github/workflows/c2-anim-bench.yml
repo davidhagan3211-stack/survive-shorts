@@ -1,0 +1,157 @@
+# Channel 2, Phase B: image-to-video animation proof (Wan 2.2 I2V A14B on RunPod). PREPARED, NOT ACTIVE.
+# - "check" (free): resolves the exact model files on Hugging Face and refuses any non-Apache licence.
+# - "gpu" (PAID) runs once per user approval: a push that ADDS channel2/phaseB/approval.json, written only after the
+#   user approved the exact numbers. Hard ceilings enforced here whatever the file says: <= $2 total, <= $0.70/h,
+#   <= 100 min per pod. One pod at a time; the first GPU type that completes ends the run. The approval file is
+#   deleted at the end (success or failure): paid deployment switches itself off.
+# - "assemble" (free): clips -> cut -> 30 fps -> 1080x1920 -> SFX -> MP4 + contact sheets -> Telegram.
+name: c2-anim-bench
+run-name: "c2 anim ${{ github.sha }}"
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/phaseB/**", ".github/workflows/c2-anim-bench.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: c2-anim-bench
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Resolve model files and licences (free)
+        run: python3 channel2/phaseB/anim_job.py --resolve
+
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+      approved: ${{ steps.g.outputs.approved }}
+      maxh: ${{ steps.g.outputs.maxh }}
+      maxm: ${{ steps.g.outputs.maxm }}
+      gpus: ${{ steps.g.outputs.gpus }}
+      ids: ${{ steps.g.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - id: g
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess, sys
+          F = "channel2/phaseB/approval.json"
+          try:
+              added = subprocess.run(["git", "diff", "--name-status", "--diff-filter=A", os.environ.get("BEFORE", ""), "HEAD", "--", F],
+                                     capture_output=True, text=True, check=True).stdout.strip()
+          except Exception:
+              added = ""
+          if not added or not os.path.exists(F):
+              print("run=false"); print("no new approval in this push: free check only", file=sys.stderr); sys.exit(0)
+          a = json.load(open(F))
+          cfg = dict(approved=float(a["approved_usd"]), maxh=float(a["max_hourly"]), maxm=int(a["max_minutes"]),
+                     gpus=",".join(a["gpus"]), ids=",".join(a.get("ids", [])))
+          n = len(cfg["gpus"].split(","))
+          ok = (0 < cfg["approved"] <= 2.0 and 0 < cfg["maxh"] <= 0.70 and 0 < cfg["maxm"] <= 100 and n <= 3
+                and n * cfg["maxh"] * cfg["maxm"] / 60 <= cfg["approved"])
+          print(f"approval: {cfg} -> {'RUN' if ok else 'REFUSED (above the ceilings)'}", file=sys.stderr)
+          print(f"run={'true' if ok else 'false'}")
+          for k, v in cfg.items():
+              print(f"{k}={v}")
+          PY
+
+  gpu:
+    needs: [check, gate]
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    permissions:
+      contents: write          # only to delete the one-shot approval file at the end
+    steps:
+      - uses: actions/checkout@v5
+      - name: Preflight (no resources created)
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ needs.gate.outputs.approved }}
+          MAXH: ${{ needs.gate.outputs.maxh }}
+          MAXM: ${{ needs.gate.outputs.maxm }}
+          GPUS: ${{ needs.gate.outputs.gpus }}
+        run: python3 channel2/gpu/runpod_art.py --preflight --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" --gpus "$GPUS"
+      - name: Animation clips on RunPod (spending controls in runpod_art.py)
+        timeout-minutes: 310
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ needs.gate.outputs.approved }}
+          MAXH: ${{ needs.gate.outputs.maxh }}
+          MAXM: ${{ needs.gate.outputs.maxm }}
+          GPUS: ${{ needs.gate.outputs.gpus }}
+          IDS: ${{ needs.gate.outputs.ids }}
+        run: |
+          python3 channel2/gpu/runpod_art.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
+            --gpus "$GPUS" --jobs channel2/phaseB/shots.json --key clips --runner channel2/phaseB/anim_job.py \
+            --ids "$IDS" --disk 90 --startup-minutes 25 --first-ok --sha "$GITHUB_SHA" --out anim_gpu
+      - name: Reap any pod left behind (always)
+        if: always()
+        timeout-minutes: 5
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: python3 studio/ci/runpod_bench.py --reap
+      - name: Switch paid deployment off again (delete the one-shot approval, always)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git checkout -q -B "$GITHUB_REF_NAME" FETCH_HEAD
+            [ -f channel2/phaseB/approval.json ] || { echo "approval already removed"; break; }
+            git rm -q channel2/phaseB/approval.json && git commit -q -m "c2-anim-bench: approval used by run $GITHUB_RUN_ID (paid deployment off)" \
+              && git push -q origin "HEAD:$GITHUB_REF_NAME" && { echo "approval consumed"; break; }
+            sleep $((i * 10))
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: c2-anim-clips, path: anim_gpu/, retention-days: 30, if-no-files-found: ignore}
+
+  assemble:
+    needs: gpu
+    if: always() && needs.gpu.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {name: c2-anim-clips, path: anim_gpu}
+        continue-on-error: true
+      - name: Assemble the proof (free)
+        id: asm
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install -q numpy scipy
+          python3 channel2/phaseB/assemble.py anim_gpu proof
+      - name: Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          S=$(find anim_gpu -name summary.json | head -1)
+          if [ -n "$S" ]; then
+            python3 -c "import json,sys;s=json.load(open(sys.argv[1]));print('Phase B animation run: spent \$'+str(s['usd_by_balance'])+' of \$'+str(s['approved_usd'])+' approved (by balance)');[print('-',p['gpu'],p['result'],p.get('pod_lifetime_min'),'min, \$'+str(p.get('usd_by_balance'))) for p in s['pods']]" "$S" > tg.txt
+          else
+            echo "Phase B animation run produced no summary (see the run)." > tg.txt
+          fi
+          echo "Paid deployment switched off again (approval consumed). $URL" >> tg.txt
+          python3 studio/ci/notify.py text "$(cat tg.txt)"
+          [ -f proof/phaseB_proof.mp4 ] && python3 studio/ci/notify.py file video proof/phaseB_proof.mp4 "Phase B proof: Kit and the door (first cut, take 1 of each shot)" || true
+          for f in proof/takes/*_sheet.jpg; do [ -f "$f" ] && python3 studio/ci/notify.py file photo "$f" "$(basename "$f" _sheet.jpg)"; done || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: c2-anim-proof, path: proof/, retention-days: 30, if-no-files-found: ignore}

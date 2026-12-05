@@ -28,11 +28,12 @@ DEFAULT_GPUS = "NVIDIA GeForce RTX 4090,NVIDIA GeForce RTX 3090,NVIDIA RTX A5000
 def run_one(a, gpu, out, bal0):
     """One pod on one GPU type. Returns a report dict; never leaves a pod running."""
     token = secrets.token_hex(16)
-    url = f"https://raw.githubusercontent.com/{a.repo}/{a.sha}/channel2/gpu/art_pod.sh"
+    url = f"https://raw.githubusercontent.com/{a.repo}/{a.sha}/channel2/gpu/art_pod.sh"     # generic pod runner
     body = {"name": f"{rb.PREFIX}c2art-{os.environ.get('GITHUB_RUN_ID', 'local')}", "image": IMAGE,
-            "gpu": {"id": gpu, "count": 1}, "cloud": a.cloud, "disk": 40, "ports": ["8000/http"],
+            "gpu": {"id": gpu, "count": 1}, "cloud": a.cloud, "disk": a.disk, "ports": ["8000/http"],
             "env": {"NS_SHA": a.sha, "NS_REPO": a.repo, "NS_JOBS": a.jobs, "NS_IDS": a.ids, "NS_TOKEN": token,
-                    "NS_MAXMIN": str(a.max_minutes + 5), "NVIDIA_DRIVER_CAPABILITIES": "all"},
+                    "NS_MAXMIN": str(a.max_minutes + 5), "NVIDIA_DRIVER_CAPABILITIES": "all",
+                    "NS_RUNNER": a.runner, "NS_KEY": a.key},
             "entrypoint": ["bash", "-c"],
             "cmd": ["export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq curl git python3 "
                     f">/dev/null && curl -fsSL --retry 3 {url} -o /art_pod.sh && bash /art_pod.sh"]}
@@ -112,6 +113,10 @@ def main():
     ap.add_argument("--cloud", default="COMMUNITY", choices=["COMMUNITY", "SECURE"])
     ap.add_argument("--jobs", default="channel2/artgen/master_stage2.json")
     ap.add_argument("--ids", default="", help="comma list of job ids (blank = all)")
+    ap.add_argument("--runner", default="channel2/artgen/gen_job.py", help="per-job script run in the pod")
+    ap.add_argument("--key", default="jobs", help="list in the job file ('clips' for Phase B)")
+    ap.add_argument("--disk", type=int, default=40, help="container disk GB (deleted with the pod)")
+    ap.add_argument("--first-ok", action="store_true", help="stop after the first GPU type that completes (Phase B)")
     ap.add_argument("--sha"); ap.add_argument("--repo", default="davidhagan3211-stack/survive-shorts")
     ap.add_argument("--out", default="gpu_art")
     a = ap.parse_args()
@@ -163,6 +168,8 @@ def main():
             rep["usd_by_balance"] = None
         json.dump(rep, open(os.path.join(out, "runpod.json"), "w"), indent=1)
         reports.append(rep)
+        if a.first_ok and rep["result"] == "ok":
+            break
     time.sleep(20)
     try:
         bal1 = float(rb.balance().get("balanceAmount", 0))

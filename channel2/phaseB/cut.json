@@ -1,0 +1,82 @@
+{
+ "_doc": "Edit decision list for the 8-12 s proof (source clips at 16 fps; output 1080x1920 30 fps). take = which take of each shot; in/dur in seconds.",
+ "shots": [
+  {
+   "clip": "c1_walk",
+   "take": 1,
+   "in": 0.0,
+   "dur": 2.6
+  },
+  {
+   "clip": "c2_notice",
+   "take": 1,
+   "in": 0.3,
+   "dur": 1.6
+  },
+  {
+   "clip": "c3_confused",
+   "take": 1,
+   "in": 0.2,
+   "dur": 2.0
+  },
+  {
+   "clip": "c4_grip",
+   "take": 1,
+   "in": 0.6,
+   "dur": 1.4
+  },
+  {
+   "clip": "c5_open",
+   "take": 1,
+   "in": 0.0,
+   "dur": 2.9
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.25,
+   "type": "step"
+  },
+  {
+   "t": 0.75,
+   "type": "step"
+  },
+  {
+   "t": 1.25,
+   "type": "step"
+  },
+  {
+   "t": 1.75,
+   "type": "step"
+  },
+  {
+   "t": 2.25,
+   "type": "step"
+  },
+  {
+   "t": 3.4,
+   "type": "step"
+  },
+  {
+   "t": 4.2,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.9,
+   "type": "grab"
+  },
+  {
+   "t": 7.6,
+   "type": "scrape"
+  },
+  {
+   "t": 7.9,
+   "type": "flare"
+  },
+  {
+   "t": 8.3,
+   "type": "sting"
+  }
+ ],
+ "storm": 0.35
+}

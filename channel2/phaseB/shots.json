@@ -1,0 +1,74 @@
+{
+ "_doc": "Phase B image-to-video clips (Wan 2.2 I2V A14B Q8 + lightx2v 4-step LoRAs, sd.cpp CUDA). start = the chosen keyframe (copied to channel2/phaseB/keyframes/ after review); optional end = last-frame conditioning. 49 frames = 3.06 s at 16 fps; 2 takes per shot.",
+ "defaults": {
+  "w": 720,
+  "h": 1280,
+  "frames": 49,
+  "high_steps": 2,
+  "low_steps": 2,
+  "flow_shift": 5.0,
+  "offload": true
+ },
+ "clips": [
+  {
+   "id": "c1_walk_t1",
+   "start": "channel2/phaseB/keyframes/kf1_walk.png",
+   "prompt": "Kit walks steadily toward the camera along the mossy forest path, natural walking motion with weight, jacket, satchel and hair moving, golden leaves drift across in the wind, sun rays shimmer, the camera slowly tracks backward. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 500
+  },
+  {
+   "id": "c1_walk_t2",
+   "start": "channel2/phaseB/keyframes/kf1_walk.png",
+   "prompt": "Kit walks steadily toward the camera along the mossy forest path, natural walking motion with weight, jacket, satchel and hair moving, golden leaves drift across in the wind, sun rays shimmer, the camera slowly tracks backward. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 501
+  },
+  {
+   "id": "c2_notice_t1",
+   "start": "channel2/phaseB/keyframes/kf2_notice.png",
+   "prompt": "Kit slows down and stops on the path, his head lifts slightly as he notices the lone door ahead, moss and ferns sway in the breeze, dust drifts in the light, slow push-in toward the door. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 510
+  },
+  {
+   "id": "c2_notice_t2",
+   "start": "channel2/phaseB/keyframes/kf2_notice.png",
+   "prompt": "Kit slows down and stops on the path, his head lifts slightly as he notices the lone door ahead, moss and ferns sway in the breeze, dust drifts in the light, slow push-in toward the door. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 511
+  },
+  {
+   "id": "c3_confused_t1",
+   "start": "channel2/phaseB/keyframes/kf3_curious.png",
+   "prompt": "Close-up: Kit's curious expression slowly turns into confusion: one eyebrow lowers, the other rises, he tilts his head and squints, subtle breathing, leaves move softly behind him, static camera. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 520
+  },
+  {
+   "id": "c3_confused_t2",
+   "start": "channel2/phaseB/keyframes/kf3_curious.png",
+   "prompt": "Close-up: Kit's curious expression slowly turns into confusion: one eyebrow lowers, the other rises, he tilts his head and squints, subtle breathing, leaves move softly behind him, static camera. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 521
+  },
+  {
+   "id": "c4_grip_t1",
+   "start": "channel2/phaseB/keyframes/kf4_reach.png",
+   "prompt": "Kit's hand moves forward, closes around the iron ring handle and grips it firmly, five fingers wrapping naturally, the old wood creaks, static close-up camera. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 530
+  },
+  {
+   "id": "c4_grip_t2",
+   "start": "channel2/phaseB/keyframes/kf4_reach.png",
+   "prompt": "Kit's hand moves forward, closes around the iron ring handle and grips it firmly, five fingers wrapping naturally, the old wood creaks, static close-up camera. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 531
+  },
+  {
+   "id": "c5_open_t1",
+   "start": "channel2/phaseB/keyframes/kf5_open.png",
+   "prompt": "Kit pulls the door open, brilliant warm golden light floods out over him, he recoils with wide shocked eyes and open mouth, raising his arm against the glare, light rays and sparkling dust pour out, slow camera push-in. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 540
+  },
+  {
+   "id": "c5_open_t2",
+   "start": "channel2/phaseB/keyframes/kf5_open.png",
+   "prompt": "Kit pulls the door open, brilliant warm golden light floods out over him, he recoils with wide shocked eyes and open mouth, raising his arm against the glare, light rays and sparkling dust pour out, slow camera push-in. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
+   "seed": 541
+  }
+ ]
+}
