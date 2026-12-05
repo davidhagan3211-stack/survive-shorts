@@ -4,7 +4,23 @@
  "telegram_prefix": "🗝️ CHANNEL 2",
  "publishing_enabled": false,
  "narrator": null,
- "format": {"aspect": "9:16", "width": 1080, "height": 1920, "fps": 30, "seconds": [30, 45]},
+ "format": {
+  "aspect": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "seconds": [
+   30,
+   45
+  ]
+ },
  "character": "channel2/character/master_ref.png",
- "art_models": {"images": "FLUX.2 klein 4B (Apache-2.0) with reference images; FLUX.1-schnell (Apache-2.0)"}
+ "art_models": {
+  "images": "FLUX.2 klein 4B (Apache-2.0) with reference images; FLUX.1-schnell (Apache-2.0)"
+ },
+ "character_locked": {
+  "tag": "character-kit-v1",
+  "sheet": "channel2/character/kit_master_sheet.jpg",
+  "approved": "2026-12-05"
+ }
 }

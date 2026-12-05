@@ -12,8 +12,25 @@ summ = json.loads((root / "summary.json").read_text()) if (root / "summary.json"
 if summ:
     md += [f"Approved ${summ.get('approved_usd')}; spent by balance: ${summ.get('usd_by_balance')} "
            f"(before ${summ.get('balance_before')}, after ${summ.get('balance_after')}).", ""]
-md += ["| GPU | $/h | result | start-up to running | first image (incl. model download) | per image (median) | sampling | VAE decode | model load | $/image | 20 images | 50 images | 100 images |",
-       "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+md += ["| GPU | $/h | result | start-up to running | first image (incl. model download) | per image (median) | sampling | VAE decode | model load | usable / made (consistency vs CPU sheet) | real cost of this GPU run | real $ per usable image | 20 images | 50 images | 100 images |",
+       "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+ranking = []
+
+
+def psnr(a, b):
+    """Visual consistency with the approved CPU image of the same job: PSNR at 256 px (same seed/prompt/refs)."""
+    try:
+        from PIL import Image
+        import math
+        A = Image.open(a).convert("RGB").resize((256, 384)); B = Image.open(b).convert("RGB").resize((256, 384))
+        pa, pb = A.tobytes(), B.tobytes()
+        mse = sum((x - y) ** 2 for x, y in zip(pa, pb)) / len(pa)
+        return 99.0 if mse == 0 else 10 * math.log10(255 ** 2 / mse)
+    except Exception:
+        return None
+
+
+USABLE_DB = 20.0   # same character/composition as the approved image; below = drift (also checked by eye)
 
 
 def num(pat, txt):
@@ -38,10 +55,11 @@ for d in sorted(p for p in root.iterdir() if p.is_dir()):
         jobs.append({"id": m["id"], "s": m["seconds"], "exit": m["exit"],
                      "smp": num(r"sampling completed, taking ([0-9.]+)s", txt),
                      "vae": num(r"computing vae decode graph completed, taking ([0-9.]+)s", txt),
-                     "load": num(r"loading tensors completed, taking ([0-9.]+)s", txt)})
+                     "load": num(r"loading tensors completed, taking ([0-9.]+)s", txt),
+                     "db": psnr(sheet / f"{m['id']}.png", d / f"{m['id']}.png") if m["exit"] == 0 else None})
     ok = [j for j in jobs if j["exit"] == 0]
     if not ok:
-        md.append(f"| {gpu} | {price} | {r['result']} | {r.get('startup_to_running_s')} | - | - | - | - | - | - | - | - | - |")
+        md.append(f"| {gpu} | {price} | {r['result']} | {r.get('startup_to_running_s')} | - | - | - | - | - | 0 / 0 | ${r.get('usd_by_balance') or r.get('usd_est') or 0} | - | - | - | - |")
         continue
     first, rest = ok[0], ok[1:] or ok[:1]
     med = statistics.median(j["s"] for j in rest)
@@ -49,10 +67,22 @@ for d in sorted(p for p in root.iterdir() if p.is_dir()):
     boot = (r.get("startup_to_running_s") or 0) + first["s"] - med            # start-up + download, beyond one image
     cost = lambda n: price * (boot + n * med) / 3600
     mins = lambda n: (boot + n * med) / 60
+    usable = [j for j in ok if j["db"] is not None and j["db"] >= USABLE_DB]
+    dbs = sorted(j["db"] for j in ok if j["db"] is not None)
+    real = r.get("usd_by_balance") if r.get("usd_by_balance") not in (None, 0) else r.get("usd_est") or 0
+    per_usable = real / len(usable) if usable else None
+    if per_usable is not None:
+        ranking.append((per_usable, gpu))
     md.append(f"| {gpu} | {price:.2f} | {r['result']} | {r.get('startup_to_running_s')} s | {first['s']} s | {med:.1f} s | "
-              f"{f('smp') or 0:.1f} s | {f('vae') or 0:.1f} s | {f('load') or 0:.1f} s | ${price * med / 3600:.4f} | "
+              f"{f('smp') or 0:.1f} s | {f('vae') or 0:.1f} s | {f('load') or 0:.1f} s | "
+              f"{len(usable)} / {len(ok)} (PSNR median {statistics.median(dbs) if dbs else 0:.1f} dB) | ${real:.3f} | "
+              f"{'$%.4f' % per_usable if per_usable is not None else '-'} | "
               f"${cost(20):.3f} ({mins(20):.0f} min) | ${cost(50):.3f} ({mins(50):.0f} min) | ${cost(100):.3f} ({mins(100):.0f} min) |")
     rows.append((gpu, d, [j["id"] for j in ok]))
+if ranking:
+    ranking.sort()
+    md += ["", f"**Best GPU by real cost per usable image: {ranking[0][1]} (${ranking[0][0]:.4f} per usable image, "
+           f"start-up included).** Ranking: " + ", ".join(f"{g} ${c:.4f}" for c, g in ranking)]
 md += ["", "Batch cost = $/h x (pod start-up + model download + N x per-image time). Per-image time includes reloading "
        "the models for every image (sd-cli); a resident server (sd-server) would remove most of 'model load'.",
        "Reference: the free CPU runners took 3,521-9,130 s per image (run 47505266628)."]

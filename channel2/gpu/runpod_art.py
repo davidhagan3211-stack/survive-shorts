@@ -58,8 +58,11 @@ def run_one(a, gpu, out, bal0):
             return rep
         rep["cost_per_hour"] = float(cost)
         base = f"https://{pid}-8000.proxy.runpod.net/{token}"
-        deadline = t_create + a.max_minutes * 60; last = ""
+        deadline = t_create + a.max_minutes * 60; last = ""; seen = False
         while time.time() < deadline:
+            if not seen and time.time() - t_create > a.startup_minutes * 60:           # never pay for a pod that cannot start
+                rep["result"] = f"startup timeout: no progress from the pod after {a.startup_minutes} min"
+                print(f"::error::{gpu}: {rep['result']}"); return rep
             time.sleep(15)
             _, st = rb.call("GET", f"/pods/{pid}")
             if st.get("status") == "RUNNING" and t_running is None:
@@ -68,6 +71,7 @@ def run_one(a, gpu, out, bal0):
                 rep["result"] = f"pod status {st.get('status')}"; return rep
             prog = rb.fetch(f"{base}/status.txt", timeout=20)
             if prog:
+                seen = True
                 txt = prog.decode(errors="replace")
                 for ln in (txt[len(last):] if txt.startswith(last) else txt).strip().splitlines():
                     print("pod:", ln[:220])
@@ -102,6 +106,7 @@ def main():
     ap.add_argument("--approved-usd", type=float, default=0.0)
     ap.add_argument("--max-hourly", type=float, default=0.45)
     ap.add_argument("--max-minutes", type=int, default=30, help="hard lifetime of EACH pod")
+    ap.add_argument("--startup-minutes", type=int, default=15, help="terminate if the pod shows no progress by then")
     ap.add_argument("--max-balance", type=float, default=30.0)
     ap.add_argument("--gpus", default=DEFAULT_GPUS, help="comma list, run in this order, one pod at a time")
     ap.add_argument("--cloud", default="COMMUNITY", choices=["COMMUNITY", "SECURE"])
@@ -148,8 +153,16 @@ def main():
             break
         out = os.path.join(a.out, g.replace(" ", "_"))
         os.makedirs(out, exist_ok=True)
-        reports.append(run_one(a, g, out, bal0))
+        b_before = float(rb.balance().get("balanceAmount", 0))
+        rep = run_one(a, g, out, bal0)
         rb.reap()                                             # verified: no pod of ours remains before the next one
+        time.sleep(20)
+        try:                                                  # real billed cost of this GPU: everything, start-up included
+            rep["usd_by_balance"] = round(b_before - float(rb.balance().get("balanceAmount", 0)), 4)
+        except Exception:
+            rep["usd_by_balance"] = None
+        json.dump(rep, open(os.path.join(out, "runpod.json"), "w"), indent=1)
+        reports.append(rep)
     time.sleep(20)
     try:
         bal1 = float(rb.balance().get("balanceAmount", 0))
