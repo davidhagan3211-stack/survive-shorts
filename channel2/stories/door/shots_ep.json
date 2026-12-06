@@ -1,0 +1,279 @@
+{
+ "_doc": "Episode 001 clips (user approval 2026-12-06, episode GPU <= $2.00). Wan 2.2 I2V A14B + lightx2v, Phase B v2 settings; first+last frame wherever the state changes. Priority order: take 1 of every shot, then takes 2, then 3.",
+ "defaults": {
+  "w": 720,
+  "h": 1280,
+  "frames": 49,
+  "high_steps": 2,
+  "low_steps": 2,
+  "flow_shift": 5.0,
+  "offload": true
+ },
+ "clips": [
+  {
+   "id": "d1_t1",
+   "start": "channel2/stories/door/keyframes/d1_start.png",
+   "prompt": "Wide shot. A free-standing arched wooden door stands alone between two huge trees. The young man in the olive jacket takes one firm step towards it and stops dead, boots planted, head tilting back to look up at the door, eyebrows rising in curiosity. Leaves drift down, light rays shimmer through the canopy, ferns sway. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5000,
+   "end": "channel2/stories/door/keyframes/d1_end.png"
+  },
+  {
+   "id": "d2_t1",
+   "start": "channel2/stories/door/keyframes/d2_start.png",
+   "prompt": "The young man leans round the edge of the free-standing door, looks behind it, finds only forest, then turns his head back to the door with a puzzled frown, his hand sliding along the door's edge. Ferns and leaves sway in a light breeze. The door does not move. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5010
+  },
+  {
+   "id": "d3_t1",
+   "start": "channel2/stories/door/keyframes/d3_start.png",
+   "prompt": "Close insert of a hand on dark wooden planks. The open palm presses flat against the wood, then snaps back quickly as if the wood is hot. The thin line of warm light under the door pulses brighter, dust swirls in it. Only the hand, the sleeve and the door are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5020
+  },
+  {
+   "id": "d4_t1",
+   "start": "channel2/stories/door/keyframes/d4_start.png",
+   "prompt": "Gripping the black iron ring with his right hand, the young man braces his foot, leans back and pulls hard; the heavy wooden door swings towards him on its black iron hinges, a narrow glowing gap opening at its edge, dust drifting out of the gap. His face shows determination. The door keeps its shape and stays on its hinges. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5030,
+   "end": "channel2/stories/door/keyframes/d4_end.png"
+  },
+  {
+   "id": "d5_t1",
+   "start": "channel2/stories/door/keyframes/d5_start.png",
+   "prompt": "Over the shoulder of the young man: through the open forest doorway lies a dusty bedroom in cold grey light. He flinches, recoils half a step and grabs the door frame with his right hand, his shoulders rising in shock. Dust motes drift inside the room, forest light flickers on the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5040,
+   "end": "channel2/stories/door/keyframes/d5_end.png"
+  },
+  {
+   "id": "d6_t1",
+   "start": "channel2/stories/door/keyframes/d6_start.png",
+   "prompt": "Low close shot at floor level. A brown hiking boot steps over the threshold from the mossy forest floor onto the dusty floorboards and plants; a puff of grey dust bursts up around it and settles, leaving a clean footprint. Only the boot and the trouser hem are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5050
+  },
+  {
+   "id": "d7_t1",
+   "start": "channel2/stories/door/keyframes/d7_start.png",
+   "prompt": "The young man drags two fingers slowly across the dusty desk, leaving a dark clean stripe, then lifts his hand and stares at his grey fingertips, frowning in confusion. Dust motes swirl in the cold window light. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5060
+  },
+  {
+   "id": "d8_t1",
+   "start": "channel2/stories/door/keyframes/d8_start.png",
+   "prompt": "Close shot of a paper wall calendar covered in thick grey dust. A sleeve sweeps across the top panel of the calendar in one firm wipe, the dust falls away in a cloud, and the sleeve stops. Only the sleeve and the calendar are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5070
+  },
+  {
+   "id": "d9_t1",
+   "start": "channel2/stories/door/keyframes/d9_start.png",
+   "prompt": "In the dusty bedroom, the young man lifts the small picture frame he is holding up to his face and blows the dust off its glass in a puff of grey dust, his eyes narrowing in suspicion. The lamp, the bed and the room stay the same. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5080
+  },
+  {
+   "id": "d10_t1",
+   "start": "channel2/stories/door/keyframes/d10_start.png",
+   "prompt": "Close insert of two hands holding a small picture frame. A thumb wipes slowly across the dusty glass, clearing more of the photograph. The photograph inside the frame is a printed still image and does not move. The hands tremble slightly, dust motes drift. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5090
+  },
+  {
+   "id": "d10b_t1",
+   "start": "channel2/stories/door/keyframes/d10b_start.png",
+   "prompt": "Close insert of hands and chest. The left hand lifts the brass compass on its cord and holds it right beside the picture frame, trembling; the compass needle quivers. The photograph inside the frame is a still image and does not move. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5100
+  },
+  {
+   "id": "d11_t1",
+   "start": "channel2/stories/door/keyframes/d11_start.png",
+   "prompt": "The young man freezes, holding the picture frame to his chest; his head turns sharply towards the door on the right, his eyes widen in fear. Thin streams of dust trickle down from the ceiling in rhythm, as if someone heavy is walking below. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5110
+  },
+  {
+   "id": "d12_t1",
+   "start": "channel2/stories/door/keyframes/d12_start.png",
+   "prompt": "The young man backs away from the doorway, frightened; the falling picture frame drops to the floor and lands face up, its glass cracking; a small puff of dust rises from the floor. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5120
+  },
+  {
+   "id": "d13_t1",
+   "start": "channel2/stories/door/keyframes/d13_start.png",
+   "prompt": "In panic the young man runs across the dusty bedroom to the forest door in the left wall; as he reaches it, the door and the sunlight fade away into plain dusty wallpaper, and his palms slam flat against the wall where the door was. A burst of dust. The room stays the same. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5130,
+   "end": "channel2/stories/door/keyframes/d13_end.png"
+  },
+  {
+   "id": "d14_t1",
+   "start": "channel2/stories/door/keyframes/d14_start.png",
+   "prompt": "Close insert of two hands on old dusty wallpaper. The fingers slide and press frantically over the wallpaper, searching; a faint door-shaped outline under them fades away completely. Only the hands, the sleeves and the wall are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5140
+  },
+  {
+   "id": "d15_t1",
+   "start": "channel2/stories/door/keyframes/d15_start.png",
+   "prompt": "Seen from behind, the young man stands still in the dark bedroom facing the doorway; on the landing wall a man's long dark shadow climbs the stairs, rising higher step by step; the warm lamplight flickers; his shoulders tense. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5150,
+   "end": "channel2/stories/door/keyframes/d15_end.png"
+  },
+  {
+   "id": "d15b_t1",
+   "start": "channel2/stories/door/keyframes/d15b_start.png",
+   "prompt": "Close-up of the young man's face in warm light from the doorway: terror; his eyes widen, he takes one shaky step back, breathing hard, lips trembling. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5160
+  },
+  {
+   "id": "d16_t1",
+   "start": "channel2/stories/door/keyframes/d16_start.png",
+   "prompt": "The older man in the doorway lurches forward and grips the door frame with both hands, terrified, his eyes wide, his brows pinched with fear; he speaks urgently, his mouth opening and closing; dust swirls in the lamplight behind him on the stairs; the light flickers. The same older man in every frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5170
+  },
+  {
+   "id": "d1_t2",
+   "start": "channel2/stories/door/keyframes/d1_start.png",
+   "prompt": "Wide shot. A free-standing arched wooden door stands alone between two huge trees. The young man in the olive jacket takes one firm step towards it and stops dead, boots planted, head tilting back to look up at the door, eyebrows rising in curiosity. Leaves drift down, light rays shimmer through the canopy, ferns sway. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5180,
+   "end": "channel2/stories/door/keyframes/d1_end.png"
+  },
+  {
+   "id": "d2_t2",
+   "start": "channel2/stories/door/keyframes/d2_start.png",
+   "prompt": "The young man leans round the edge of the free-standing door, looks behind it, finds only forest, then turns his head back to the door with a puzzled frown, his hand sliding along the door's edge. Ferns and leaves sway in a light breeze. The door does not move. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5190
+  },
+  {
+   "id": "d3_t2",
+   "start": "channel2/stories/door/keyframes/d3_start.png",
+   "prompt": "Close insert of a hand on dark wooden planks. The open palm presses flat against the wood, then snaps back quickly as if the wood is hot. The thin line of warm light under the door pulses brighter, dust swirls in it. Only the hand, the sleeve and the door are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5200
+  },
+  {
+   "id": "d4_t2",
+   "start": "channel2/stories/door/keyframes/d4_start.png",
+   "prompt": "Gripping the black iron ring with his right hand, the young man braces his foot, leans back and pulls hard; the heavy wooden door swings towards him on its black iron hinges, a narrow glowing gap opening at its edge, dust drifting out of the gap. His face shows determination. The door keeps its shape and stays on its hinges. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5210,
+   "end": "channel2/stories/door/keyframes/d4_end.png"
+  },
+  {
+   "id": "d5_t2",
+   "start": "channel2/stories/door/keyframes/d5_start.png",
+   "prompt": "Over the shoulder of the young man: through the open forest doorway lies a dusty bedroom in cold grey light. He flinches, recoils half a step and grabs the door frame with his right hand, his shoulders rising in shock. Dust motes drift inside the room, forest light flickers on the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5220,
+   "end": "channel2/stories/door/keyframes/d5_end.png"
+  },
+  {
+   "id": "d6_t2",
+   "start": "channel2/stories/door/keyframes/d6_start.png",
+   "prompt": "Low close shot at floor level. A brown hiking boot steps over the threshold from the mossy forest floor onto the dusty floorboards and plants; a puff of grey dust bursts up around it and settles, leaving a clean footprint. Only the boot and the trouser hem are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5230
+  },
+  {
+   "id": "d7_t2",
+   "start": "channel2/stories/door/keyframes/d7_start.png",
+   "prompt": "The young man drags two fingers slowly across the dusty desk, leaving a dark clean stripe, then lifts his hand and stares at his grey fingertips, frowning in confusion. Dust motes swirl in the cold window light. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5240
+  },
+  {
+   "id": "d8_t2",
+   "start": "channel2/stories/door/keyframes/d8_start.png",
+   "prompt": "Close shot of a paper wall calendar covered in thick grey dust. A sleeve sweeps across the top panel of the calendar in one firm wipe, the dust falls away in a cloud, and the sleeve stops. Only the sleeve and the calendar are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5250
+  },
+  {
+   "id": "d9_t2",
+   "start": "channel2/stories/door/keyframes/d9_start.png",
+   "prompt": "In the dusty bedroom, the young man lifts the small picture frame he is holding up to his face and blows the dust off its glass in a puff of grey dust, his eyes narrowing in suspicion. The lamp, the bed and the room stay the same. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5260
+  },
+  {
+   "id": "d10_t2",
+   "start": "channel2/stories/door/keyframes/d10_start.png",
+   "prompt": "Close insert of two hands holding a small picture frame. A thumb wipes slowly across the dusty glass, clearing more of the photograph. The photograph inside the frame is a printed still image and does not move. The hands tremble slightly, dust motes drift. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5270
+  },
+  {
+   "id": "d10b_t2",
+   "start": "channel2/stories/door/keyframes/d10b_start.png",
+   "prompt": "Close insert of hands and chest. The left hand lifts the brass compass on its cord and holds it right beside the picture frame, trembling; the compass needle quivers. The photograph inside the frame is a still image and does not move. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5280
+  },
+  {
+   "id": "d11_t2",
+   "start": "channel2/stories/door/keyframes/d11_start.png",
+   "prompt": "The young man freezes, holding the picture frame to his chest; his head turns sharply towards the door on the right, his eyes widen in fear. Thin streams of dust trickle down from the ceiling in rhythm, as if someone heavy is walking below. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5290
+  },
+  {
+   "id": "d12_t2",
+   "start": "channel2/stories/door/keyframes/d12_start.png",
+   "prompt": "The young man backs away from the doorway, frightened; the falling picture frame drops to the floor and lands face up, its glass cracking; a small puff of dust rises from the floor. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5300
+  },
+  {
+   "id": "d13_t2",
+   "start": "channel2/stories/door/keyframes/d13_start.png",
+   "prompt": "In panic the young man runs across the dusty bedroom to the forest door in the left wall; as he reaches it, the door and the sunlight fade away into plain dusty wallpaper, and his palms slam flat against the wall where the door was. A burst of dust. The room stays the same. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5310,
+   "end": "channel2/stories/door/keyframes/d13_end.png"
+  },
+  {
+   "id": "d14_t2",
+   "start": "channel2/stories/door/keyframes/d14_start.png",
+   "prompt": "Close insert of two hands on old dusty wallpaper. The fingers slide and press frantically over the wallpaper, searching; a faint door-shaped outline under them fades away completely. Only the hands, the sleeves and the wall are in the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5320
+  },
+  {
+   "id": "d15_t2",
+   "start": "channel2/stories/door/keyframes/d15_start.png",
+   "prompt": "Seen from behind, the young man stands still in the dark bedroom facing the doorway; on the landing wall a man's long dark shadow climbs the stairs, rising higher step by step; the warm lamplight flickers; his shoulders tense. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5330,
+   "end": "channel2/stories/door/keyframes/d15_end.png"
+  },
+  {
+   "id": "d15b_t2",
+   "start": "channel2/stories/door/keyframes/d15b_start.png",
+   "prompt": "Close-up of the young man's face in warm light from the doorway: terror; his eyes widen, he takes one shaky step back, breathing hard, lips trembling. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5340
+  },
+  {
+   "id": "d16_t2",
+   "start": "channel2/stories/door/keyframes/d16_start.png",
+   "prompt": "The older man in the doorway lurches forward and grips the door frame with both hands, terrified, his eyes wide, his brows pinched with fear; he speaks urgently, his mouth opening and closing; dust swirls in the lamplight behind him on the stairs; the light flickers. The same older man in every frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5350
+  },
+  {
+   "id": "d4_t3",
+   "start": "channel2/stories/door/keyframes/d4_start.png",
+   "prompt": "Gripping the black iron ring with his right hand, the young man braces his foot, leans back and pulls hard; the heavy wooden door swings towards him on its black iron hinges, a narrow glowing gap opening at its edge, dust drifting out of the gap. His face shows determination. The door keeps its shape and stays on its hinges. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5360,
+   "end": "channel2/stories/door/keyframes/d4_end.png"
+  },
+  {
+   "id": "d5_t3",
+   "start": "channel2/stories/door/keyframes/d5_start.png",
+   "prompt": "Over the shoulder of the young man: through the open forest doorway lies a dusty bedroom in cold grey light. He flinches, recoils half a step and grabs the door frame with his right hand, his shoulders rising in shock. Dust motes drift inside the room, forest light flickers on the frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5370,
+   "end": "channel2/stories/door/keyframes/d5_end.png"
+  },
+  {
+   "id": "d9_t3",
+   "start": "channel2/stories/door/keyframes/d9_start.png",
+   "prompt": "In the dusty bedroom, the young man lifts the small picture frame he is holding up to his face and blows the dust off its glass in a puff of grey dust, his eyes narrowing in suspicion. The lamp, the bed and the room stay the same. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5380
+  },
+  {
+   "id": "d12_t3",
+   "start": "channel2/stories/door/keyframes/d12_start.png",
+   "prompt": "The young man backs away from the doorway, frightened; the falling picture frame drops to the floor and lands face up, its glass cracking; a small puff of dust rises from the floor. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5390
+  },
+  {
+   "id": "d13_t3",
+   "start": "channel2/stories/door/keyframes/d13_start.png",
+   "prompt": "In panic the young man runs across the dusty bedroom to the forest door in the left wall; as he reaches it, the door and the sunlight fade away into plain dusty wallpaper, and his palms slam flat against the wall where the door was. A burst of dust. The room stays the same. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5400,
+   "end": "channel2/stories/door/keyframes/d13_end.png"
+  },
+  {
+   "id": "d16_t3",
+   "start": "channel2/stories/door/keyframes/d16_start.png",
+   "prompt": "The older man in the doorway lurches forward and grips the door frame with both hands, terrified, his eyes wide, his brows pinched with fear; he speaks urgently, his mouth opening and closing; dust swirls in the lamplight behind him on the stairs; the light flickers. The same older man in every frame. Static camera. Hand-painted cinematic 2D illustration, rich colours, the same young man in every frame, natural motion.",
+   "seed": 5410
+  }
+ ]
+}
