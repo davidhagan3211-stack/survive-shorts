@@ -48,6 +48,9 @@ jobs:
       maxm: ${{ steps.g.outputs.maxm }}
       gpus: ${{ steps.g.outputs.gpus }}
       ids: ${{ steps.g.outputs.ids }}
+      shots: ${{ steps.g.outputs.shots }}
+      cut: ${{ steps.g.outputs.cut }}
+      reuse: ${{ steps.g.outputs.reuse }}
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 0}
@@ -68,7 +71,11 @@ jobs:
               print("run=false"); print("no new approval in this push: free check only", file=sys.stderr); sys.exit(0)
           a = json.load(open(F))
           cfg = dict(approved=float(a["approved_usd"]), maxh=float(a["max_hourly"]), maxm=int(a["max_minutes"]),
-                     gpus=",".join(a["gpus"]), ids=",".join(a.get("ids", [])))
+                     gpus=",".join(a["gpus"]), ids=",".join(a.get("ids", [])),
+                     shots=a.get("shots", "channel2/phaseB/shots.json"), cut=a.get("cut", "channel2/phaseB/cut.json"),
+                     reuse=str(a.get("reuse_run", "")))
+          if not (os.path.exists(cfg["shots"]) and os.path.exists(cfg["cut"]) and (cfg["reuse"] == "" or cfg["reuse"].isdigit())):
+              print("run=false"); print("approval names a missing shots/cut file", file=sys.stderr); sys.exit(0)
           n = len(cfg["gpus"].split(","))
           ok = (0 < cfg["approved"] <= 3.75 and 0 < cfg["maxh"] <= 0.70 and 0 < cfg["maxm"] <= 100 and n <= 3
                 and round(n * cfg["maxh"] * cfg["maxm"] / 60, 4) <= cfg["approved"])
@@ -104,9 +111,10 @@ jobs:
           MAXM: ${{ needs.gate.outputs.maxm }}
           GPUS: ${{ needs.gate.outputs.gpus }}
           IDS: ${{ needs.gate.outputs.ids }}
+          SHOTS: ${{ needs.gate.outputs.shots }}
         run: |
           python3 channel2/gpu/runpod_art.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
-            --gpus "$GPUS" --jobs channel2/phaseB/shots.json --key clips --runner channel2/phaseB/anim_job.py \
+            --gpus "$GPUS" --jobs "$SHOTS" --key clips --runner channel2/phaseB/anim_job.py \
             --ids "$IDS" --disk 90 --startup-minutes 25 --first-ok --sha "$GITHUB_SHA" --out anim_gpu
       - name: Reap any pod left behind (always)
         if: always()
@@ -130,24 +138,34 @@ jobs:
         with: {name: c2-anim-clips, path: anim_gpu/, retention-days: 30, if-no-files-found: ignore}
 
   assemble:
-    needs: gpu
+    needs: [gate, gpu]
     if: always() && needs.gpu.result != 'skipped'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read            # to download the clips of an earlier run that this cut reuses
     steps:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with: {name: c2-anim-clips, path: anim_gpu}
         continue-on-error: true
+      - uses: actions/download-artifact@v4
+        if: needs.gate.outputs.reuse != ''
+        with: {name: c2-anim-clips, path: anim_gpu/reused, run-id: "${{ needs.gate.outputs.reuse }}", github-token: "${{ github.token }}"}
+        continue-on-error: true
       - name: Assemble the proof (free)
         id: asm
         continue-on-error: true
+        env:
+          SHOTS: ${{ needs.gate.outputs.shots }}
+          CUT: ${{ needs.gate.outputs.cut }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           pip install -q numpy scipy "opencv-python-headless<5"
-          python3 channel2/qc/qc_clips.py anim_gpu "$(python3 -c "import json;print(json.load(open('channel2/phaseB/cut.json')).get('shots_file','channel2/phaseB/shots.json'))")" proof/qc
+          python3 channel2/qc/qc_clips.py anim_gpu "$SHOTS" proof/qc
           # automatic QC only: a pre-review cut (the visual review then writes review.json for the final cut)
-          python3 channel2/phaseB/assemble.py anim_gpu proof --qc proof/qc/qc.json --auto
+          python3 channel2/phaseB/assemble.py anim_gpu proof "$CUT" --qc proof/qc/qc.json --auto
       - name: Telegram
         if: always()
         env:
