@@ -1,16 +1,16 @@
 {
- "_doc": "Storyboard v2 (2026-12-06): timed to the final narration (Brian, voice run 47686383513, tightened to 35.67 s: --max 0.2 24:0.35 81:0.5 88:0.55). 17 shots; no shot exceeds a clip's 2.88 usable seconds. takes = Wan takes (0 = reused). v3: the user's ending: Older Kit appears terrified and says \"You weren't supposed to open that door.\" -> hard cut to black.",
+ "_doc": "Storyboard v2 (2026-12-06): timed to the final narration (Brian, voice run 47686383513, tightened to 35.67 s: --max 0.2 24:0.35 81:0.5 88:0.55). 17 shots; no shot exceeds a clip's 2.88 usable seconds. takes = Wan takes (0 = reused). v3: the user's ending: Older Kit appears terrified and says \"You weren't supposed to open that door.\" -> hard cut to black. v4 (user creative notes 2026-12-06): fast opening, door on frame 0, expression arc per shot, the door vanishes on camera in d13, composited calendar year, reuse every usable keyframe.",
  "duration": 39.3,
  "shots": [
   {
    "id": "d1",
    "t": [
     0.0,
-    2.9
+    2.4
    ],
    "line": 1,
    "camera": "Low wide, static, slight upward angle",
-   "visual": "A lone arched wooden door with iron hinges stands upright between two huge trees on a forest path. No wall, no house. Kit walks in from the left and stops dead, satchel swinging forward.",
+   "visual": "FRAME 0: the impossible door, alone between two trees, already filling the centre; Kit is already 3 m away, takes one step and stops dead, looking up. Title over the canopy for 1.5 s.",
    "action": "walk in -> sudden stop (weight forward, heel plants) -> stare up at the door",
    "environment": "leaves drifting, mist, shafts of light; the door casts a shadow",
    "sound": "forest ambience, steps, a low single-note drone",
@@ -19,12 +19,14 @@
     "end": "NEW: Kit stopped 2 m from the door, looking up"
    },
    "takes": 3,
-   "notes": "FRAME 0 = THUMBNAIL: the impossible door is the first thing seen. Title text 'YOU FOUND A DOOR THAT SHOULDN'T EXIST' over the top third for the first 1.5 s."
+   "notes": "FRAME 0 = THUMBNAIL: the impossible door is the first thing seen. Title text 'YOU FOUND A DOOR THAT SHOULDN'T EXIST' over the top third for the first 1.5 s.",
+   "expression": "curiosity",
+   "keyframe_source": "A d1_start_s2 (user) -> end: Kit stopped, staring up (edit)"
   },
   {
    "id": "d2",
    "t": [
-    2.9,
+    2.4,
     5.3
    ],
    "line": 2,
@@ -38,7 +40,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": "proves to a muted viewer: it's just a door"
+   "notes": "proves to a muted viewer: it's just a door",
+   "expression": "puzzled",
+   "keyframe_source": "C1 d2_start_s1 (door matched to d1)"
   },
   {
    "id": "d3",
@@ -57,7 +61,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": "hand-only insert: prompt without face words (Phase B lesson: inserts grow strangers)"
+   "notes": "hand-only insert: prompt without face words (Phase B lesson: inserts grow strangers)",
+   "expression": "startled curiosity",
+   "keyframe_source": "A d3_start_s1 (user)"
   },
   {
    "id": "d4",
@@ -76,7 +82,9 @@
     "end": "REUSE"
    },
    "takes": 2,
-   "notes": "reuse rt_t2 (reach, trimmed, QC clean). The door-open retake (run 47672510368) produced no clip (4090 pod hit its 45-min deadline before the first clip, $0.24), so 2 door-open takes from o_start -> o_end (the user's chosen end frame) go into the story's clip run."
+   "notes": "reuse rt_t2 (reach, trimmed, QC clean). The door-open retake (run 47672510368) produced no clip (4090 pod hit its 45-min deadline before the first clip, $0.24), so 2 door-open takes from o_start -> o_end (the user's chosen end frame) go into the story's clip run.",
+   "expression": "determination",
+   "keyframe_source": "B d4r_start -> B d4o_start (reach/grip, FLF); then d4o_start -> door ajar with light (edit) (open, FLF)"
   },
   {
    "id": "d5",
@@ -86,7 +94,7 @@
    ],
    "line": 5,
    "camera": "Over the shoulder from behind Kit, through the door frame",
-   "visual": "Through the open door: a teenager's bedroom (bed, posters, desk, window) in grey dust and cold blue-grey light, framed by forest. Kit's shoulders rise; he leans in.",
+   "visual": "Over Kit's shoulder: the door swings wide and instead of forest there is his own bedroom, cold and dusty. He recoils half a step and grabs the door frame. Music cuts out, a deep boom, the light shifts from warm forest to cold grey across his face.",
    "action": "freeze -> slow lean forward -> one hand on the door frame",
    "environment": "forest light behind, cold dusty light inside: two worlds in one frame",
    "sound": "music drops out, a sharp breath",
@@ -95,7 +103,9 @@
     "end": "NEW: same, Kit leaning in, hand on the frame"
    },
    "takes": 2,
-   "notes": "the key reveal: must read in a still"
+   "notes": "the key reveal: must read in a still",
+   "expression": "shock, awe",
+   "keyframe_source": "B d5_start (best seed) -> end: Kit grabs the door frame, recoiling (edit)"
   },
   {
    "id": "d6",
@@ -114,7 +124,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": null
+   "notes": null,
+   "expression": "wary",
+   "keyframe_source": "B d6_start_s2"
   },
   {
    "id": "d7",
@@ -133,7 +145,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": null
+   "notes": null,
+   "expression": "confusion",
+   "keyframe_source": "B d7_start (best seed)"
   },
   {
    "id": "d8",
@@ -152,7 +166,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": "year text is composited in assembly (free, exact): the image model is not trusted with text. Year = the video year + 20 (2046)."
+   "notes": "year text is composited in assembly (free, exact): the image model is not trusted with text. Year = the video year + 20 (2046).",
+   "expression": "disbelief",
+   "keyframe_source": "B d8_start_s1 + composited JUNE 2046 revealed by the wipe"
   },
   {
    "id": "d9",
@@ -171,7 +187,9 @@
     "end": "NEW: Kit holding the frame up, dust blown off"
    },
    "takes": 3,
-   "notes": "a grip on a prop: end frame pins the hand-object contact"
+   "notes": "a grip on a prop: end frame pins the hand-object contact",
+   "expression": "suspicion",
+   "keyframe_source": "REDO in Kit's bedroom (cold light) -> end: frame lifted, dust blown"
   },
   {
    "id": "d10",
@@ -190,7 +208,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": "needs an OLDER KIT reference (identity kept, age added) shown to the user before any video: not a redesign"
+   "notes": "needs an OLDER KIT reference (identity kept, age added) shown to the user before any video: not a redesign",
+   "expression": "dread",
+   "keyframe_source": "REDO with Older Kit s4"
   },
   {
    "id": "d10b",
@@ -209,7 +229,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": "hands-only prompt"
+   "notes": "hands-only prompt",
+   "expression": "dread, trembling",
+   "keyframe_source": "REDO with Older Kit s4"
   },
   {
    "id": "d11",
@@ -228,7 +250,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": null
+   "notes": null,
+   "expression": "fear (frozen)",
+   "keyframe_source": "B d11_start (best seed)"
   },
   {
    "id": "d12",
@@ -247,7 +271,9 @@
     "end": "NEW: frame on the floor cracked, Kit two steps back"
    },
    "takes": 3,
-   "notes": null
+   "notes": null,
+   "expression": "fear",
+   "keyframe_source": "REDO in Kit's bedroom -> end: frame on the floor, glass cracked"
   },
   {
    "id": "d13",
@@ -257,16 +283,18 @@
    ],
    "line": 12,
    "camera": "Medium wide, Kit's back to camera",
-   "visual": "Kit spins and lunges for where the door was: plain wallpaper. His palms slam the wall; a dust burst.",
+   "visual": "The bedroom wide with the forest door in the left wall (sunlight streaming in). Kit spins and runs at it; as he reaches it, the door and the forest light fade into plain dusty wallpaper; his palms slam the wall. Unmistakable: same framing, the door is there, then it isn't.",
    "action": "spin -> lunge -> slam",
    "environment": "dust explodes off the wall, a picture frame on the wall swings",
    "sound": "slam, music hit",
    "keyframes": {
-    "start": "NEW: Kit turning towards the wall where the door was",
-    "end": "NEW: palms flat on the wallpaper"
+    "start": "NEW (edit of set_bedroom_kit, Kit turning towards the door)",
+    "end": "NEW (same framing, no door, palms on the wall)"
    },
    "takes": 3,
-   "notes": "the door must be gone in BOTH frames"
+   "notes": "the door must be gone in BOTH frames",
+   "expression": "panic",
+   "keyframe_source": "REDO: Kit's bedroom WITH the forest door -> end: the SAME framing, the door gone, plain wallpaper (the door vanishes on camera)"
   },
   {
    "id": "d14",
@@ -285,7 +313,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": "outline fade done in compositing if the model can't (free)"
+   "notes": "outline fade done in compositing if the model can't (free)",
+   "expression": "panic, despair",
+   "keyframe_source": "B d14_start (best seed)"
   },
   {
    "id": "d15",
@@ -304,7 +334,9 @@
     "end": "NEW: shadow near the doorway, cowlick silhouette readable"
    },
    "takes": 3,
-   "notes": "the punchline must read with the sound off: the cowlick silhouette"
+   "notes": "the punchline must read with the sound off: the cowlick silhouette",
+   "expression": "terror",
+   "keyframe_source": "B d15_start -> end: the shadow near the top of the stairs (edit)"
   },
   {
    "id": "d15b",
@@ -323,7 +355,9 @@
     "end": null
    },
    "takes": 2,
-   "notes": null
+   "notes": null,
+   "expression": "terror",
+   "keyframe_source": "B d15b_start (best seed)"
   },
   {
    "id": "d16",
@@ -342,7 +376,9 @@
     "end": null
    },
    "takes": 3,
-   "notes": "user's twist (2026-12-06). Mouth moves while speaking; no lip-sync claim: medium shot, his line lands on the cut. Line timing ~2.3 s."
+   "notes": "user's twist (2026-12-06). Mouth moves while speaking; no lip-sync claim: medium shot, his line lands on the cut. Line timing ~2.3 s.",
+   "expression": "(Older Kit) terror",
+   "keyframe_source": "C1 d16_start_s2 (Older Kit on the landing)"
   }
  ]
 }
