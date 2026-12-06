@@ -8,6 +8,7 @@ Board key (from the spec, times resolved by compose.py):
   "music": {"bpm": 116, "cues": [[t, mood], ...]}     moods: playful | tense | hit | stop
     playful  bouncy major plucks + walking bass + soft hats (comedy, wonder)
     tense    low minor pulse on every 8th + a rising drone (danger, suspense)
+    mystery  slow D-minor pads, a sub drone and a sparse music-box motif (mystery, discovery; Channel 2, 2026-12-06)
     hit      one big low boom + cymbal swell, then silence until the next cue (the crash)
     stop     silence (a comic pause: the beat before a punchline)
 Without "music" the bed is playful from 0 to the end. Written 48 kHz mono 16-bit; finish.py ducks it under the voice.
@@ -53,6 +54,16 @@ def add(buf, at, s, g):
 # I-vi-IV-V in C (playful); i-VI in A minor (tense)
 PLAY = [(60, [72, 76, 79, 76]), (57, [72, 76, 81, 76]), (53, [72, 77, 81, 77]), (55, [71, 74, 79, 74])]
 TENSE = [(45, [57, 60, 64]), (41, [57, 60, 65])]
+# Dm - Bb - Gm - A (mystery); the music-box motif walks the D minor scale
+MYST = [(50, [62, 65, 69]), (46, [62, 65, 70]), (43, [62, 67, 70]), (45, [61, 64, 69])]
+MOTIF = [74, 77, 81, 79, 77, 76, 74, None, 81, 82, 81, 77, 76, None, 73, 74]
+
+
+def pad(notes, dur):
+    n = int(dur * SR); t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * NOTE(m) * t) + 0.6 * np.sin(2 * np.pi * NOTE(m) * 1.004 * t) for m in notes)
+    a = np.minimum(t / 0.8, 1.0) * np.minimum((dur - t) / 0.8, 1.0).clip(0, 1)
+    return s * a * (0.85 + 0.15 * np.sin(2 * np.pi * 0.25 * t))
 
 
 def render(dur, bpm, cues):
@@ -90,6 +101,19 @@ def render(dur, bpm, cues):
             boom = np.sin(2 * np.pi * (48 * np.exp(-tt * 1.5)) * tt) * np.exp(-tt / 0.55)
             crash = np.diff(rng.standard_normal(n), prepend=0) * np.exp(-tt / 0.7) * 0.25
             add(buf, t0, boom + crash, 0.55)
+        elif mood == "mystery":
+            bar = beat * 8; k = 0; t = t0
+            while t < t1 - 1e-6:
+                root, ch = MYST[k % 4]; d = min(bar + 0.8, t1 - t + 0.4)
+                add(buf, t, pad(ch, d), 0.05)
+                add(buf, t, pad([root - 12], d), 0.10)                  # sub drone
+                t += bar; k += 1
+            k = 0; t = t0 + beat
+            while t < t1 - 1e-6:                                        # music box, one note every 2 beats
+                m = MOTIF[k % len(MOTIF)]
+                if m is not None:
+                    add(buf, t, pluck(NOTE(m), 2.2, 0.9), 0.07)
+                t += beat * 2; k += 1
         # "stop": nothing
     # short fades at every cue so moods never click
     return buf[:int(dur * SR)]

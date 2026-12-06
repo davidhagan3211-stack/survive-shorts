@@ -390,6 +390,76 @@ for e in ev:
     elif ty == "creak":                                   # a cupboard door swings open
         tone(s, 300, 520, 0.35, 0.08, -0.3)
 
+# ---- additions 2026-12-06 (Channel 2, mystery): hinges, wooden steps on stairs, glass, a palm slam, heartbeat, booms
+#      and ambience beds: board "beds": [[t, "forest" | "room" | "none"], ...]
+def creak_long(s, dur=1.3, gain=0.22, pan=-0.1):
+    n = int(dur * SR); kk = np.arange(n) / SR
+    f = 180 + 140 * np.sin(2 * np.pi * 0.7 * kk) + 25 * rng.standard_normal(n).cumsum() / np.sqrt(np.arange(1, n + 1))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    rub = np.sign(np.sin(ph)) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 9 * kk)))
+    add(bandpass(rub, 150, 2400) * env(n, 0.05, dur * 0.6), s, gain, pan)
+
+
+def wood_step(s, gain=0.5, pan=0.0):
+    n = int(0.22 * SR); kk = np.arange(n) / SR
+    add(np.sin(2 * np.pi * 85 * kk) * env(n, 0.002, 0.06) * 1.4 + bandpass(noise(n), 200, 900) * env(n, 0.001, 0.04),
+        s, gain, pan)
+
+
+for e in ev:
+    s, ty = at(e["f"]), e["type"]
+    g = float(e.get("gain", 1.0))
+    if ty == "door_creak":
+        creak_long(s, float(e.get("dur", 1.4)), 0.24 * g)
+    elif ty == "latch":
+        clonk(s, 420, 0.7 * g); click(s + int(0.06 * SR), 0.4 * g)
+    elif ty == "wood_step":                              # footsteps downstairs: gain grows as they get closer
+        wood_step(s, 0.5 * g, float(e.get("pan", 0.3)))
+    elif ty == "stair_creak":
+        creak_long(s, 0.45, 0.12 * g, 0.3)
+    elif ty == "dust":
+        n = int(0.5 * SR); add(bandpass(noise(n), 300, 2500) * env(n, 0.03, 0.18), s, 0.18 * g)
+    elif ty == "glass":
+        clonk(s, 1900, 0.35 * g)
+        n = int(0.6 * SR); add(bandpass(noise(n), 2500, 9000) * env(n, 0.001, 0.15) * 1.6, s, 0.45 * g, 0.1)
+        for k in range(4):
+            click(s + int((0.05 + 0.06 * k) * SR), 0.2 * g)
+    elif ty == "slam":
+        impact(s, 1.6 * g)
+        n = int(0.3 * SR); add(bandpass(noise(n), 150, 1200) * env(n, 0.001, 0.08) * 1.5, s, 0.5 * g)
+    elif ty == "heartbeat":
+        for k, a in ((0, 1.0), (0.22, 0.7)):
+            n = int(0.25 * SR); kk = np.arange(n) / SR
+            add(np.sin(2 * np.pi * 55 * kk) * env(n, 0.004, 0.07), s + int(k * SR), 0.7 * a * g)
+    elif ty == "boom":
+        n = int(2.0 * SR); kk = np.arange(n) / SR
+        add(np.sin(2 * np.pi * (60 * np.exp(-kk * 1.2)) * kk) * env(n, 0.003, 0.7) * 1.5, s, 0.9 * g)
+    elif ty == "breath":
+        n = int(0.7 * SR); kk = np.arange(n) / SR
+        add(bandpass(noise(n), 500, 3000) * np.sin(np.pi * kk / 0.7) ** 2, s, 0.12 * g)
+    elif ty == "hum":
+        n = int(float(e.get("dur", 1.5)) * SR); kk = np.arange(n) / SR
+        add((np.sin(2 * np.pi * 110 * kk) + 0.5 * np.sin(2 * np.pi * 165 * kk)) * np.sin(np.pi * kk / kk[-1]) ** 2, s, 0.08 * g)
+BEDS = sorted(board.get("beds", []))
+for i, (b0, kind) in enumerate(BEDS):
+    b1 = BEDS[i + 1][0] if i + 1 < len(BEDS) else DUR
+    a, b = int(b0 * SR), min(N, int(b1 * SR))
+    if b <= a:
+        continue
+    n = b - a; kk = np.arange(n) / SR
+    fade = np.minimum(np.minimum(kk / 0.3, 1), np.minimum((kk[-1] - kk) / 0.3, 1))
+    if kind == "forest":                                  # leaves in a soft breeze + a few distant birds
+        x = bandpass(noise(n), 400, 3000) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.15 * kk)) * 0.10
+        for j in range(int(n / SR / 1.7)):
+            c = int(rng.uniform(0, max(1, n - 0.3 * SR))); m = int(0.12 * SR); q = np.arange(m) / SR
+            fb = rng.uniform(2800, 4200)
+            x[c:c + m] += np.sin(2 * np.pi * (fb + 900 * np.sin(2 * np.pi * 14 * q)) * q) * env(m, 0.005, 0.04)[:len(x[c:c + m])] * 0.05
+    elif kind == "room":                                  # dead-still room tone: a low hush
+        x = lowpass(noise(n), 300) * 0.05
+    else:
+        continue
+    L[a:b] += x * fade; R[a:b] += x * fade
+
 mix = np.stack([L, R], 1)
 mix *= 0.9 / max(1e-6, np.percentile(np.abs(mix), 99.95))
 mix = np.tanh(mix * 1.2) / np.tanh(1.2)

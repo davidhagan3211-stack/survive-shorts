@@ -1,0 +1,479 @@
+{
+ "_doc": "Episode 001 final cut (assemble_ep.py). Takes are set by the visual review; times follow Brian's tightened take.",
+ "shots": [
+  {
+   "clip": "d1",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    0.0,
+    2.4
+   ]
+  },
+  {
+   "clip": "d2",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    2.4,
+    5.3
+   ]
+  },
+  {
+   "clip": "d3",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    5.3,
+    7.8
+   ]
+  },
+  {
+   "clip": "d4",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    7.8,
+    9.4
+   ]
+  },
+  {
+   "clip": "d5",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    9.4,
+    11.4
+   ]
+  },
+  {
+   "clip": "d6",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    11.4,
+    13.3
+   ]
+  },
+  {
+   "clip": "d7",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    13.3,
+    15.5
+   ]
+  },
+  {
+   "clip": "d8",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    15.5,
+    18.6
+   ]
+  },
+  {
+   "clip": "d9",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    18.6,
+    21.2
+   ]
+  },
+  {
+   "clip": "d10",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    21.2,
+    23.4
+   ]
+  },
+  {
+   "clip": "d10b",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    23.4,
+    25.9
+   ]
+  },
+  {
+   "clip": "d11",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    25.9,
+    28.5
+   ]
+  },
+  {
+   "clip": "d12",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    28.5,
+    29.9
+   ]
+  },
+  {
+   "clip": "d13",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    29.9,
+    31.3
+   ]
+  },
+  {
+   "clip": "d14",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    31.3,
+    32.4
+   ]
+  },
+  {
+   "clip": "d15",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    32.4,
+    34.7
+   ]
+  },
+  {
+   "clip": "d15b",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    34.7,
+    35.9
+   ]
+  },
+  {
+   "clip": "d16",
+   "take": 1,
+   "in": 0.19,
+   "t": [
+    35.9,
+    39.4
+   ]
+  }
+ ],
+ "line_at": 36.0,
+ "line_words": [
+  {
+   "w": "YOU",
+   "s": 0.05,
+   "e": 0.3,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "WEREN'T",
+   "s": 0.3,
+   "e": 0.65,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "SUPPOSED",
+   "s": 0.65,
+   "e": 1.1,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "TO...",
+   "s": 1.1,
+   "e": 1.5,
+   "end": false,
+   "comma": true
+  },
+  {
+   "w": "OPEN",
+   "s": 1.9,
+   "e": 2.25,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "THAT",
+   "s": 2.25,
+   "e": 2.55,
+   "end": false,
+   "comma": false
+  },
+  {
+   "w": "DOOR",
+   "s": 2.55,
+   "e": 3.2,
+   "end": true,
+   "comma": false
+  }
+ ],
+ "black": 1.0,
+ "title": [
+  0.0,
+  1.7
+ ],
+ "calendar": {
+  "at": 16.6,
+  "until": 18.6,
+  "x": 529,
+  "y_month": 380,
+  "y_year": 520,
+  "rot": -5
+ },
+ "sfx": [
+  {
+   "t": 0.55,
+   "type": "step"
+  },
+  {
+   "t": 1.05,
+   "type": "step"
+  },
+  {
+   "t": 1.6,
+   "type": "step"
+  },
+  {
+   "t": 2.9,
+   "type": "touch"
+  },
+  {
+   "t": 5.4,
+   "type": "hum",
+   "dur": 2.2
+  },
+  {
+   "t": 6.55,
+   "type": "heartbeat"
+  },
+  {
+   "t": 6.6,
+   "type": "touch"
+  },
+  {
+   "t": 7.9,
+   "type": "latch"
+  },
+  {
+   "t": 8.15,
+   "type": "door_creak",
+   "dur": 1.4
+  },
+  {
+   "t": 9.45,
+   "type": "boom"
+  },
+  {
+   "t": 9.8,
+   "type": "breath"
+  },
+  {
+   "t": 11.85,
+   "type": "wood_step",
+   "gain": 0.6
+  },
+  {
+   "t": 11.9,
+   "type": "dust"
+  },
+  {
+   "t": 13.6,
+   "type": "dust",
+   "gain": 0.7
+  },
+  {
+   "t": 16.1,
+   "type": "dust"
+  },
+  {
+   "t": 16.6,
+   "type": "sting"
+  },
+  {
+   "t": 19.4,
+   "type": "breath"
+  },
+  {
+   "t": 19.7,
+   "type": "dust"
+  },
+  {
+   "t": 22.0,
+   "type": "heartbeat",
+   "gain": 0.8
+  },
+  {
+   "t": 23.8,
+   "type": "click"
+  },
+  {
+   "t": 24.5,
+   "type": "heartbeat"
+  },
+  {
+   "t": 26.0,
+   "type": "wood_step",
+   "gain": 0.35,
+   "pan": 0.4
+  },
+  {
+   "t": 26.1,
+   "type": "dust",
+   "gain": 0.6
+  },
+  {
+   "t": 26.7,
+   "type": "wood_step",
+   "gain": 0.45,
+   "pan": 0.4
+  },
+  {
+   "t": 27.0,
+   "type": "stair_creak",
+   "gain": 0.7
+  },
+  {
+   "t": 27.35,
+   "type": "wood_step",
+   "gain": 0.55,
+   "pan": 0.4
+  },
+  {
+   "t": 28.0,
+   "type": "wood_step",
+   "gain": 0.65,
+   "pan": 0.4
+  },
+  {
+   "t": 28.7,
+   "type": "wood_step",
+   "gain": 0.7,
+   "pan": 0.35
+  },
+  {
+   "t": 29.4,
+   "type": "glass"
+  },
+  {
+   "t": 30.9,
+   "type": "slam"
+  },
+  {
+   "t": 30.9,
+   "type": "boom",
+   "gain": 0.6
+  },
+  {
+   "t": 31.6,
+   "type": "heartbeat"
+  },
+  {
+   "t": 32.6,
+   "type": "stair_creak",
+   "gain": 0.9
+  },
+  {
+   "t": 33.0,
+   "type": "wood_step",
+   "gain": 0.8,
+   "pan": 0.3
+  },
+  {
+   "t": 33.6,
+   "type": "wood_step",
+   "gain": 0.9,
+   "pan": 0.3
+  },
+  {
+   "t": 34.0,
+   "type": "stair_creak"
+  },
+  {
+   "t": 34.3,
+   "type": "wood_step",
+   "gain": 1.0,
+   "pan": 0.25
+  },
+  {
+   "t": 34.95,
+   "type": "breath",
+   "gain": 1.3
+  },
+  {
+   "t": 35.3,
+   "type": "heartbeat",
+   "gain": 1.2
+  },
+  {
+   "t": 35.95,
+   "type": "slam",
+   "gain": 0.45
+  },
+  {
+   "t": 39.4,
+   "type": "boom",
+   "gain": 1.2
+  }
+ ],
+ "beds": [
+  [
+   0,
+   "forest"
+  ],
+  [
+   9.45,
+   "room"
+  ],
+  [
+   39.4,
+   "none"
+  ]
+ ],
+ "music": {
+  "bpm": 84,
+  "cues": [
+   [
+    0,
+    "mystery"
+   ],
+   [
+    9.45,
+    "hit"
+   ],
+   [
+    10.6,
+    "mystery"
+   ],
+   [
+    25.9,
+    "tense"
+   ],
+   [
+    29.9,
+    "hit"
+   ],
+   [
+    31.0,
+    "tense"
+   ],
+   [
+    35.9,
+    "stop"
+   ],
+   [
+    39.4,
+    "hit"
+   ]
+  ]
+ },
+ "music_gain": 0.32
+}
