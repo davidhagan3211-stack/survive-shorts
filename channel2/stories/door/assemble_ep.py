@@ -5,7 +5,9 @@ calendar year composited (ASS, never AI lettering) -> pop captions -> SFX (studi
 python3 channel2/stories/door/assemble_ep.py CLIPS_DIR VOICE_DIR LINE.mp3 OUT_DIR [final_cut.json]
 VOICE_DIR = the tightened narration (vo.mp3 + words.json, never committed). LINE.mp3 = Older Kit's line.
 final_cut.json: {"shots": [{"clip", "take", "in", "t": [start, end]}...], "line_at", "black", "sfx", "music", "beds"}
-A take shorter than its slot is slowed (<= 1.3x) rather than frozen."""
+A take shorter than its slot is slowed (<= 1.3x) rather than frozen. Optional per shot: "speed" (setpts factor, < 1 =
+faster), "grade" (an ffmpeg filter, e.g. "eq=saturation=1.1"; a top-level "grade" applies to every shot). The same take
+may appear twice (e.g. a reaction cut back after an insert)."""
 import json, pathlib, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[3]))
@@ -34,12 +36,13 @@ for i, s in enumerate(cut["shots"]):
         raise SystemExit(f"missing take {tid}")
     a = float(s.get("in", 0.19)); slot = round(s["t"][1] - s["t"][0], 3)
     avail = dur_of(src) - a
-    speed = min(max(slot / avail, 1.0), 1.3) if avail > 0 else 1.0
+    speed = float(s["speed"]) if "speed" in s else (min(max(slot / avail, 1.0), 1.3) if avail > 0 else 1.0)
     p = out / f"part{i:02d}.mp4"
     run("ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf",
         f"trim=start={a},setpts=(PTS-STARTPTS)*{speed:.4f},"
         "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,tpad=stop_mode=clone:stop_duration=1,"
-        f"trim=duration={slot},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1",
+        f"trim=duration={slot},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1"
+        + (f",{s.get('grade', cut.get('grade'))}" if s.get("grade", cut.get("grade")) else ""),
         "-an", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-r", FPS, p)
     parts.append(p)
     print(f"{tid}: slot {slot:.2f} s, take {avail:.2f} s usable, speed {speed:.2f}")
