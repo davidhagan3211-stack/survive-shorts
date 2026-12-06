@@ -1,0 +1,103 @@
+{
+ "_doc": "Phase B v2 start keyframes (free CPU, 2026-12-06). Kit (locked) via master_ref.png; the walk uses the approved forest E1, the door shots use the approved door frame (kf5_open, reduced). Stage 2 (end frames for first/last-frame conditioning) are edits of the chosen starts.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "w_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 701,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB/refs/env_E1_door.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Place him in the forest of image 2: the same giant mossy trees, ferns, winding path, golden light, same painted style. Wide static side view, camera at waist height: Kit walks from left to right along the mossy path, seen in three-quarter profile facing right, in the left third of the frame with open path ahead of him on the right; mid-stride: his left heel just planted forward, his right foot pushing off behind, right arm swinging forward and left arm back, the satchel swinging at his hip, weight on the front leg; his whole body visible from hair to boots, both boots on the path; a few leaves drifting. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  },
+  {
+   "id": "w_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 707,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB/refs/env_E1_door.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Place him in the forest of image 2: the same giant mossy trees, ferns, winding path, golden light, same painted style. Wide static side view, camera at waist height: Kit walks from left to right along the mossy path, seen in three-quarter profile facing right, in the left third of the frame with open path ahead of him on the right; mid-stride: his left heel just planted forward, his right foot pushing off behind, right arm swinging forward and left arm back, the satchel swinging at his hip, weight on the front leg; his whole body visible from hair to boots, both boots on the path; a few leaves drifting. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  },
+  {
+   "id": "r_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 711,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Place him at the same lone dark wooden arched door with the black iron ring handle from image 2, in the same forest, same painted style. Medium side shot at the door: Kit in profile facing right on the left half of the frame, his head, face, shoulders and chest clearly visible, looking at the handle with careful curiosity; his right arm extended forward, fingers open, a hand-width away from the black iron ring handle on the left side of the door; the door's iron hinges on its right edge; soft warm sunlight, ferns along the bottom. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  },
+  {
+   "id": "r_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 717,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Place him at the same lone dark wooden arched door with the black iron ring handle from image 2, in the same forest, same painted style. Medium side shot at the door: Kit in profile facing right on the left half of the frame, his head, face, shoulders and chest clearly visible, looking at the handle with careful curiosity; his right arm extended forward, fingers open, a hand-width away from the black iron ring handle on the left side of the door; the door's iron hinges on its right edge; soft warm sunlight, ferns along the bottom. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  },
+  {
+   "id": "o_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 721,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. The same lone dark wooden arched door with the black iron ring handle from image 2, closed, in the same forest, same painted style. Medium-wide three-quarter shot: Kit stands at the left side of the door, his whole body visible, his right hand gripping the black iron ring handle, knees slightly bent and his weight shifted back, about to pull the door towards himself; his face in three-quarter view clearly visible, focused and tense; the door's iron hinges on its right edge; a thin line of warm golden light glows along the door's edge; soft natural forest light, moss and ferns. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  },
+  {
+   "id": "o_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 727,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. The same lone dark wooden arched door with the black iron ring handle from image 2, closed, in the same forest, same painted style. Medium-wide three-quarter shot: Kit stands at the left side of the door, his whole body visible, his right hand gripping the black iron ring handle, knees slightly bent and his weight shifted back, about to pull the door towards himself; his face in three-quarter view clearly visible, focused and tense; the door's iron hinges on its right edge; a thin line of warm golden light glows along the door's edge; soft natural forest light, moss and ferns. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  },
+  {
+   "id": "x_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 731,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. The same forest as image 2, same painted style. Close-up of Kit's head and shoulders in three-quarter view facing right, the open doorway just off-screen to the right; soft warm golden light from the right falls across his face, which stays clearly readable and naturally exposed, no glare; expression of surprise turning into awe: eyebrows raised, eyes wide, lips slightly parted; softly blurred forest background with gentle sun rays. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  },
+  {
+   "id": "x_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 737,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. The same forest as image 2, same painted style. Close-up of Kit's head and shoulders in three-quarter view facing right, the open doorway just off-screen to the right; soft warm golden light from the right falls across his face, which stays clearly readable and naturally exposed, no glare; expression of surprise turning into awe: eyebrows raised, eyes wide, lips slightly parted; softly blurred forest background with gentle sun rays. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text."
+  }
+ ]
+}
