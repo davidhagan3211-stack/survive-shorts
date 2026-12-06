@@ -163,7 +163,7 @@ def analyse(path, qc):
 def sheet(path, res, out):
     """contact sheet, a frame every 6, red border from the first automatic FAIL"""
     fr = frames(path)
-    cut = int(res["clean_until"] * FPS)
+    cut = int(round(res["clean_until"] * FPS))   # round, not int: 3.06 s * 16 = 48.96 used to paint a clean last frame red
     tiles = []
     for i in range(0, len(fr), 6):
         t = cv2.resize(fr[i], (180, 320))
