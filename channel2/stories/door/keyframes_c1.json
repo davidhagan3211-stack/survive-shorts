@@ -1,0 +1,83 @@
+{
+ "_doc": "Door story keyframe batch C1 (user picks 2026-12-06: d1_s2, d2_s2, d3_s1, bedroom_s2, landing_s1, kit_older_s4; new ending with Older Kit). Kit's own bedroom (personal clues, the d1 door in the wall), d2 with the d1 door, Older Kit in the doorway. C2 = interiors from the chosen bedroom; D = end frames.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "set_bedroom_kit_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3200,
+   "refs": [
+    "channel2/stories/door/keyframes/set_bedroom.png",
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Edit image 1 and keep its exact layout, camera, window, bed, desk, cold blue-grey light and the thick grey dust everywhere. Make it clearly the bedroom of the young man in image 2: over the back of the desk chair hangs a burnt-orange hoodie exactly like his; a pair of brown leather hiking boots like his stands by the bed; on the wall a cork board pinned with hand-drawn maps, compass sketches and forest leaves; on the shelf a small framed childhood photo of a boy with the same spiky navy-blue hair and tall curled cowlick; a model plane. The door in the left wall becomes exactly the door of image 3: the same rounded arch top, the same dark vertical wooden planks, the same black iron strap hinges and the same black iron ring handle at the same height, standing open with the sunny forest outside. Everything still under grey dust. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "set_bedroom_kit_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3201,
+   "refs": [
+    "channel2/stories/door/keyframes/set_bedroom.png",
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Edit image 1 and keep its exact layout, camera, window, bed, desk, cold blue-grey light and the thick grey dust everywhere. Make it clearly the bedroom of the young man in image 2: over the back of the desk chair hangs a burnt-orange hoodie exactly like his; a pair of brown leather hiking boots like his stands by the bed; on the wall a cork board pinned with hand-drawn maps, compass sketches and forest leaves; on the shelf a small framed childhood photo of a boy with the same spiky navy-blue hair and tall curled cowlick; a model plane. The door in the left wall becomes exactly the door of image 3: the same rounded arch top, the same dark vertical wooden planks, the same black iron strap hinges and the same black iron ring handle at the same height, standing open with the sunny forest outside. Everything still under grey dust. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d2_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3202,
+   "refs": [
+    "channel2/stories/door/keyframes/d2_start_raw.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Edit image 1 and keep the exact framing, pose, forest and the young man unchanged. Change only the door: make it exactly the door of image 2: the same dark weathered vertical wooden planks, the same rounded arch top, the same black iron strap hinges and the same black iron ring handle, the same size relative to him. No pale wood, no silver hinges. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d2_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3203,
+   "refs": [
+    "channel2/stories/door/keyframes/d2_start_raw.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Edit image 1 and keep the exact framing, pose, forest and the young man unchanged. Change only the door: make it exactly the door of image 2: the same dark weathered vertical wooden planks, the same rounded arch top, the same black iron strap hinges and the same black iron ring handle, the same size relative to him. No pale wood, no silver hinges. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d16_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3204,
+   "refs": [
+    "channel2/stories/door/keyframes/kit_older.png",
+    "channel2/stories/door/keyframes/set_landing.png",
+    "channel2/character/master_ref.png"
+   ],
+   "p": "View from inside a dark dusty bedroom towards its open interior doorway onto the landing of image 2, warm lamplight from the stairs behind him: in the doorway stands the man from image 1 (exactly the same face, age, stubble, spiky navy-blue hair with the tall curled cowlick, worn olive-green jacket, burnt-orange hoodie, brass compass with cracked glass on his chest), one hand gripping the door frame, visibly terrified: eyes wide, brows raised and pinched together, mouth open as if speaking urgently, leaning forward towards the viewer. Rim light from behind, his face readable. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d16_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3205,
+   "refs": [
+    "channel2/stories/door/keyframes/kit_older.png",
+    "channel2/stories/door/keyframes/set_landing.png",
+    "channel2/character/master_ref.png"
+   ],
+   "p": "View from inside a dark dusty bedroom towards its open interior doorway onto the landing of image 2, warm lamplight from the stairs behind him: in the doorway stands the man from image 1 (exactly the same face, age, stubble, spiky navy-blue hair with the tall curled cowlick, worn olive-green jacket, burnt-orange hoodie, brass compass with cracked glass on his chest), one hand gripping the door frame, visibly terrified: eyes wide, brows raised and pinched together, mouth open as if speaking urgently, leaning forward towards the viewer. Rim light from behind, his face readable. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  }
+ ]
+}
