@@ -117,9 +117,47 @@ Shots (about 12 s; reused = no GPU cost):
   3. my frame-by-frame visual review (`review.json`);
   4. the final gated cut to Telegram.
 
-## Before the paid run (free, CPU)
-- **Stage 1 (running):** start keyframes for walk, reach, open and reaction, 2 seeds each
-  (`keyframes_start.json`).
-- **Stage 2:** end keyframes (walk end, grip end, door-open end), made as edits of the chosen start frames so the set
-  matches exactly.
-- I pick each frame by eye against Kit's locked sheet before anything is spent.
+## Does Wan 2.2 I2V A14B really use an end frame? (investigated 2026-12-06)
+Yes, through the same input the model already uses for the start frame.
+- **Mechanism.** Wan 2.2 I2V A14B takes its image condition as extra input channels: a mask plus the VAE latents of a
+  conditioning video.
+  - sd.cpp's Wan program (`src/api/templates/video_wan.dgl`) puts the start frame at frame 0 and the `--end-img` frame
+    at the last frame.
+  - It sets the mask on both, so the model is told to match both.
+  - This is the same mechanism Wan 2.1 FLF2V uses. It is not a prompt hint or a blend.
+- **Officially documented.** sd.cpp ships an official example, "Wan2.2 FLF2V 14B" (`docs/dgl/wan/wan2-2-first-last-frame-a14b.dgl`).
+  - It uses exactly our files: `Wan2.2-I2V-A14B-HighNoise/LowNoise-Q8_0.gguf`, umt5-xxl Q8_0 and the Wan 2.1 VAE.
+  - No extra model is needed; the CLIP-vision encoder is only for Wan 2.1.
+  - ComfyUI's "Wan 2.2 first-last frame" workflow uses the same I2V A14B models the same way.
+- **Pinned build.** `sd-cli --help` of our pinned CUDA image lists `--end-img <path>` (artifact sdcpp-docs, run
+  47641115790).
+- **Caveats:**
+  - Wan 2.2 was not released with a dedicated FLF model. End-frame matching works well when the two frames show the
+    same set and a plausible move between them, and less well for large changes. Hence end frames are edits of the
+    start frame, and moves are a few seconds.
+  - With the 4-step LoRA, the last few frames can snap to the end image. The QC's drift and boil checks catch a snap,
+    and the cut can end before the last frames.
+  - The pinned build is older than the source read here. The first clip of the run (`w_t1`) shows whether the end
+    frame is honoured: its last frame must match `w_end.png`. If not, the remaining pinned shots are still usable as
+    start-frame-only takes.
+
+## Before the paid video run
+- **Stage 1 (free CPU, running, run 47641609748):** start keyframes for walk, reach, open and reaction, 2 seeds each
+  (`keyframes_start.json`). I pick each by eye against Kit's locked sheet.
+- **Stage 2 (end keyframes): proposed on the RTX A5000**, not the CPU (`keyframes_end.json`).
+  - Walk end, grip end and door-open end, 2 seeds each = 6 images, each an edit of the chosen start.
+  - Time: 6 x ~17 s + ~5 min start-up = **~7 min**.
+  - **Expected cost ~$0.02** (list price $0.16/h; the benchmark was billed ~40 % below list, so likely ~$0.01).
+  - Approval asked: max **$0.20**, **$0.25/h**, **15 min**; GPUs A5000, then 3090, then A4500; first card that runs
+    only. The real worst case for the one pod is 0.25 x 15/60 = **$0.06**.
+  - The same on free CPU: $0 but ~1.5-2.5 h.
+
+## Total to complete the revised animation
+| step | expected | real worst case (one pod) |
+|---|---|---|
+| end keyframes, A5000 | ~$0.02 | $0.06 |
+| 15 video clips, 3090 | ~$0.30 | $0.67 |
+| QC, assembly, review, Telegram | $0 | $0 |
+| **total** | **~$0.32** | **$0.73** |
+
+The balance is ~$24.67, and nothing new is purchased.

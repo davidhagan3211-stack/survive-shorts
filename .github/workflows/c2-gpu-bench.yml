@@ -65,6 +65,7 @@ jobs:
       jobs: ${{ steps.g.outputs.jobs }}
       ids: ${{ steps.g.outputs.ids }}
       telegram: ${{ steps.g.outputs.telegram }}
+      first_ok: ${{ steps.g.outputs.first_ok }}
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 0}
@@ -102,12 +103,13 @@ jobs:
               a = json.load(open(F))
               cfg = dict(approved=float(a["approved_usd"]), maxh=float(a["max_hourly"]), maxm=int(a["max_minutes"]),
                          gpus=",".join(a["gpus"]), jobs=a["jobs_file"], ids=",".join(a.get("ids", [])),
-                         telegram=str(a.get("telegram", True)).lower())
+                         telegram=str(a.get("telegram", True)).lower(),
+                         first_ok=str(a.get("first_ok", False)).lower())
           else:
               if E.get("MODE") != "bench" or E.get("ENABLED") != "true":
                   out(run="false"); sys.exit(0)
               cfg = dict(approved=float(E["IN_APPROVED"]), maxh=float(E["IN_MAXH"]), maxm=int(E["IN_MAXM"]),
-                         gpus=E["IN_GPUS"], jobs=E["IN_JOBS"], ids=E["IN_IDS"], telegram=E["IN_TG"])
+                         gpus=E["IN_GPUS"], jobs=E["IN_JOBS"], ids=E["IN_IDS"], telegram=E["IN_TG"], first_ok="false")
           # hard ceilings, whatever the approval says (user, 2026-12-05)
           ok = 0 < cfg["approved"] <= 1.0 and 0 < cfg["maxh"] <= 0.45 and 0 < cfg["maxm"] <= 30 and len(cfg["gpus"].split(",")) <= 3
           print(f"approval: {cfg} -> {'RUN' if ok else 'REFUSED (above the ceilings)'}", file=sys.stderr)
@@ -141,9 +143,12 @@ jobs:
           GPUS: ${{ needs.gate.outputs.gpus }}
           JOBS: ${{ needs.gate.outputs.jobs }}
           IDS: ${{ needs.gate.outputs.ids }}
+          FIRST_OK: ${{ needs.gate.outputs.first_ok }}
         run: |
+          # production batches ("first_ok": true in the approval): the first GPU type that runs does the whole batch
+          F=(); [ "$FIRST_OK" = true ] && F=(--first-ok)
           python3 channel2/gpu/runpod_art.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
-            --gpus "$GPUS" --jobs "$JOBS" --ids "$IDS" --sha "$GITHUB_SHA" --out gpu_art
+            --gpus "$GPUS" --jobs "$JOBS" --ids "$IDS" --sha "$GITHUB_SHA" --out gpu_art "${F[@]}"
       - name: Reap any pod left behind (always)
         if: always()
         timeout-minutes: 5
@@ -192,6 +197,7 @@ jobs:
           fi
           echo "$URL" >> tg.txt
           python3 studio/ci/notify.py text "$(cat tg.txt)"
+          [ -f gpu_art/gallery.jpg ] && python3 studio/ci/notify.py file photo gpu_art/gallery.jpg "New images (for the visual review)" || true
           [ -f gpu_art/compare.jpg ] && python3 studio/ci/notify.py file photo gpu_art/compare.jpg "Approved CPU sheet vs each GPU (same seeds, prompts, references)" || true
           [ -f gpu_art/report.md ] && python3 studio/ci/notify.py file document gpu_art/report.md "Benchmark report" || true
       - uses: actions/upload-artifact@v4

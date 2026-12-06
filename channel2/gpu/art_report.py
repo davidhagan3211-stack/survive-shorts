@@ -71,7 +71,8 @@ for d in sorted(p for p in root.iterdir() if p.is_dir()):
     boot = max(0.0, (r.get("pod_lifetime_min") or 0) * 60 - sum(j["s"] for j in ok))
     cost = lambda n: price * (boot + n * med_all) / 3600
     mins = lambda n: (boot + n * med_all) / 60
-    usable = [j for j in ok if j["db"] is not None and j["db"] >= USABLE_DB]
+    # production batches (no approved CPU image of the same job): every finished image goes to the visual review
+    usable = [j for j in ok if (j["db"] is None and not (sheet / f"{j['id']}.png").exists()) or (j["db"] is not None and j["db"] >= USABLE_DB)]
     dbs = sorted(j["db"] for j in ok if j["db"] is not None)
     real = r.get("usd_by_balance") if r.get("usd_by_balance") not in (None, 0) else r.get("usd_est") or 0
     per_usable = real / len(usable) if usable else None
@@ -111,3 +112,14 @@ if rows:
             if p.exists():
                 im = Image.open(p).convert("RGB"); im.thumbnail((W, H)); S.paste(im, (c * W, 24 + y * H))
     S.save(root / "compare.jpg", quality=88)
+    # production batches: a contact sheet of every new image (labelled), for the visual review
+    imgs = [(i, r[1] / f"{i}.png") for r in rows for i in r[2] if not (sheet / f"{i}.png").exists()]
+    if imgs:
+        G = Image.new("RGB", (W * min(4, len(imgs)), (H + 20) * ((len(imgs) + 3) // 4)), "white")
+        g = ImageDraw.Draw(G)
+        for k, (i, pth) in enumerate(imgs):
+            x, y = (k % 4) * W, (k // 4) * (H + 20)
+            if pth.exists():
+                im = Image.open(pth).convert("RGB"); im.thumbnail((W, H)); G.paste(im, (x, y + 20))
+            g.text((x + 6, y + 4), i, fill="black")
+        G.save(root / "gallery.jpg", quality=88)
