@@ -1,6 +1,6 @@
 {
- "_doc": "Storyboard v2 (2026-12-06): timed to the final narration (Brian, voice run 47686383513, tightened to 35.67 s: --max 0.2 24:0.35 81:0.5 88:0.55). 17 shots; no shot exceeds a clip's 2.88 usable seconds. takes = Wan takes (0 = reused).",
- "duration": 36.0,
+ "_doc": "Storyboard v2 (2026-12-06): timed to the final narration (Brian, voice run 47686383513, tightened to 35.67 s: --max 0.2 24:0.35 81:0.5 88:0.55). 17 shots; no shot exceeds a clip's 2.88 usable seconds. takes = Wan takes (0 = reused). v3: the user's ending: Older Kit appears terrified and says \"You weren't supposed to open that door.\" -> hard cut to black.",
+ "duration": 39.3,
  "shots": [
   {
    "id": "d1",
@@ -310,20 +310,39 @@
    "id": "d15b",
    "t": [
     34.7,
-    36.0
+    35.9
    ],
    "line": 14,
    "camera": "Close-up, Kit's face, then cut to black",
-   "visual": "Kit's face lit by the landing light: realisation, eyes wide, a breath. Cut to black right after 'yours'.",
-   "action": "eyes widen -> breath -> black",
+   "visual": "Kit's face lit by the landing light: realisation, eyes wide, he takes one step back. No cut to black yet.",
+   "action": "eyes widen -> breath -> step back",
    "environment": "light from the doorway flickers",
-   "sound": "footsteps stop, breath, sting, silence",
+   "sound": "the steps stop at the top of the stairs",
    "keyframes": {
     "start": "NEW: Kit close-up, frightened, lit from the doorway",
     "end": null
    },
    "takes": 2,
    "notes": null
+  },
+  {
+   "id": "d16",
+   "t": [
+    35.9,
+    38.9
+   ],
+   "line": 15,
+   "camera": "Medium, from inside the bedroom towards the landing doorway (Kit's POV), static",
+   "visual": "Older Kit (user pick kit_older_s4, ~20 years older, same face, cowlick, jacket and cracked compass) lurches into the doorway, grips the frame, visibly terrified, and speaks urgently. HARD CUT TO BLACK right after 'door'.",
+   "action": "lurch into the doorway -> grip the frame -> lean in, speak -> cut",
+   "environment": "lamplight behind him, dust swirling in the doorway",
+   "sound": "his line (in-character voice), a breath, then a hard cut to silence + a low sting",
+   "keyframes": {
+    "start": "NEW: Older Kit terrified in the doorway (batch C1)",
+    "end": null
+   },
+   "takes": 3,
+   "notes": "user's twist (2026-12-06). Mouth moves while speaking; no lip-sync claim: medium shot, his line lands on the cut. Line timing ~2.3 s."
   }
  ]
 }
