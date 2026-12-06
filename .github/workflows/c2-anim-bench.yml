@@ -25,6 +25,18 @@ jobs:
       - uses: actions/checkout@v5
       - name: Resolve model files and licences (free)
         run: python3 channel2/phaseB/anim_job.py --resolve
+      - name: sd-cli video options + sd.cpp Wan docs of the pinned image (free, for planning)
+        run: |
+          set -uo pipefail
+          IMG=$(python3 -c "import re;print(re.search(r'IMAGE = \"([^\"]+)\"', open('channel2/gpu/runpod_art.py').read()).group(1))")
+          mkdir -p sdcpp && docker pull -q "$IMG" >/dev/null
+          docker run --rm --entrypoint bash "$IMG" -c 'L=$(find / -name "libcuda.so*" -not -path "/proc/*" 2>/dev/null | head -1)
+            if [ -n "$L" ]; then mkdir -p /tmp/l && ln -sf "$L" /tmp/l/libcuda.so.1; export LD_LIBRARY_PATH=/tmp/l:${LD_LIBRARY_PATH:-}; fi
+            /sd.cpp/bin/sd-cli --help; ls /sd.cpp/bin' > sdcpp/help.txt 2>&1 || true
+          for d in wan.md lora.md; do curl -fsSL -o "sdcpp/$d" "https://raw.githubusercontent.com/leejet/stable-diffusion.cpp/master/docs/$d" || true; done
+          grep -iE "high-noise|end-img|negative|vace|control|ref|moe|frames|flow|cfg|guidance|slg|skip|scheduler|easycache|cache" sdcpp/help.txt || true
+      - uses: actions/upload-artifact@v4
+        with: {name: sdcpp-docs, path: sdcpp/, retention-days: 30, if-no-files-found: ignore}
 
   gate:
     runs-on: ubuntu-24.04
@@ -132,8 +144,10 @@ jobs:
         continue-on-error: true
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          pip install -q numpy scipy
-          python3 channel2/phaseB/assemble.py anim_gpu proof
+          pip install -q numpy scipy "opencv-python-headless<5"
+          python3 channel2/qc/qc_clips.py anim_gpu "$(python3 -c "import json;print(json.load(open('channel2/phaseB/cut.json')).get('shots_file','channel2/phaseB/shots.json'))")" proof/qc
+          # automatic QC only: a pre-review cut (the visual review then writes review.json for the final cut)
+          python3 channel2/phaseB/assemble.py anim_gpu proof --qc proof/qc/qc.json --auto
       - name: Telegram
         if: always()
         env:
@@ -150,8 +164,9 @@ jobs:
           fi
           echo "Paid deployment switched off again (approval consumed). $URL" >> tg.txt
           python3 studio/ci/notify.py text "$(cat tg.txt)"
-          [ -f proof/phaseB_proof.mp4 ] && python3 studio/ci/notify.py file video proof/phaseB_proof.mp4 "Phase B proof: Kit and the door (first cut, take 1 of each shot)" || true
-          for f in proof/takes/*_sheet.jpg; do [ -f "$f" ] && python3 studio/ci/notify.py file photo "$f" "$(basename "$f" _sheet.jpg)"; done || true
+          [ -f proof/qc/qc.md ] && python3 studio/ci/notify.py file document proof/qc/qc.md "Automatic QC of every take (clean_until = first automatic FAIL)" || true
+          [ -f proof/phaseB_proof_PRE-REVIEW.mp4 ] && python3 studio/ci/notify.py file video proof/phaseB_proof_PRE-REVIEW.mp4 "Phase B proof, PRE-REVIEW cut (automatic QC only; the visual review follows)" || true
+          for f in proof/qc/*_qc.jpg; do [ -f "$f" ] && python3 studio/ci/notify.py file photo "$f" "$(basename "$f" _qc.jpg) (green = passes the automatic QC, red = rejected)"; done || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: c2-anim-proof, path: proof/, retention-days: 30, if-no-files-found: ignore}

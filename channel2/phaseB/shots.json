@@ -20,7 +20,17 @@
    "id": "c2_notice_t1",
    "start": "channel2/phaseB/keyframes/kf2_notice.png",
    "prompt": "Kit slows down and stops on the path, his head lifts slightly as he notices the lone door ahead, moss and ferns sway in the breeze, dust drifts in the light, slow push-in toward the door. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
-   "seed": 510
+   "seed": 510,
+   "qc": {
+    "track": {
+     "door": [
+      330,
+      660,
+      150,
+      230
+     ]
+    }
+   }
   },
   {
    "id": "c3_confused_t1",
@@ -32,7 +42,10 @@
    "id": "c4_grip_t1",
    "start": "channel2/phaseB/keyframes/kf4_reach.png",
    "prompt": "Kit's hand moves forward, closes around the iron ring handle and grips it firmly, five fingers wrapping naturally, the old wood creaks, static close-up camera. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
-   "seed": 530
+   "seed": 530,
+   "qc": {
+    "no_face": true
+   }
   },
   {
    "id": "c5_open_t1",
@@ -50,7 +63,17 @@
    "id": "c2_notice_t2",
    "start": "channel2/phaseB/keyframes/kf2_notice.png",
    "prompt": "Kit slows down and stops on the path, his head lifts slightly as he notices the lone door ahead, moss and ferns sway in the breeze, dust drifts in the light, slow push-in toward the door. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
-   "seed": 511
+   "seed": 511,
+   "qc": {
+    "track": {
+     "door": [
+      330,
+      660,
+      150,
+      230
+     ]
+    }
+   }
   },
   {
    "id": "c3_confused_t2",
@@ -62,7 +85,10 @@
    "id": "c4_grip_t2",
    "start": "channel2/phaseB/keyframes/kf4_reach.png",
    "prompt": "Kit's hand moves forward, closes around the iron ring handle and grips it firmly, five fingers wrapping naturally, the old wood creaks, static close-up camera. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
-   "seed": 531
+   "seed": 531,
+   "qc": {
+    "no_face": true
+   }
   },
   {
    "id": "c5_open_t2",
@@ -80,7 +106,17 @@
    "id": "c2_notice_t3",
    "start": "channel2/phaseB/keyframes/kf2_notice.png",
    "prompt": "Kit slows down and stops on the path, his head lifts slightly as he notices the lone door ahead, moss and ferns sway in the breeze, dust drifts in the light, slow push-in toward the door. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
-   "seed": 512
+   "seed": 512,
+   "qc": {
+    "track": {
+     "door": [
+      330,
+      660,
+      150,
+      230
+     ]
+    }
+   }
   },
   {
    "id": "c3_confused_t3",
@@ -92,7 +128,10 @@
    "id": "c4_grip_t3",
    "start": "channel2/phaseB/keyframes/kf4_reach.png",
    "prompt": "Kit's hand moves forward, closes around the iron ring handle and grips it firmly, five fingers wrapping naturally, the old wood creaks, static close-up camera. Smooth natural motion, the same character throughout, consistent face, hair and clothes, hand-painted cinematic 2D illustration style, no morphing, no flicker.",
-   "seed": 532
+   "seed": 532,
+   "qc": {
+    "no_face": true
+   }
   },
   {
    "id": "c5_open_t3",

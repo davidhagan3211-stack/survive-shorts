@@ -1,0 +1,287 @@
+{
+ "c1_walk_t1": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 3.06,
+  "fails": {},
+  "flags": [],
+  "peaks": {
+   "novel": 3.09,
+   "glare_rise": 0.68,
+   "drift": 0.27,
+   "overexposed": 0.039,
+   "flicker": 0.42,
+   "boil": 13.11,
+   "boil_median": 9.3,
+   "camera": 1.8
+  }
+ },
+ "c1_walk_t2": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 3.06,
+  "fails": {},
+  "flags": [],
+  "peaks": {
+   "novel": 3.01,
+   "glare_rise": 0.19,
+   "drift": 0.289,
+   "overexposed": 0.034,
+   "flicker": 0.63,
+   "boil": 14.28,
+   "boil_median": 11.01,
+   "camera": 2.4
+  }
+ },
+ "c1_walk_t3": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 2.44,
+  "fails": {
+   "novel colours (character substitution / clothing change)": 2.44
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 4.96,
+   "glare_rise": 0.47,
+   "drift": 0.317,
+   "overexposed": 0.034,
+   "flicker": 0.45,
+   "boil": 13.36,
+   "boil_median": 10.89,
+   "camera": 2.2
+  }
+ },
+ "c2_notice_t1": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 1.69,
+  "fails": {
+   "track lost: door (object disappears)": 1.69
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 1.3,
+   "glare_rise": 1.95,
+   "drift": 0.235,
+   "overexposed": 0.033,
+   "flicker": 0.37,
+   "boil": 12.19,
+   "boil_median": 7.66,
+   "camera": 1.1,
+   "track_door_min": 0.67
+  }
+ },
+ "c2_notice_t2": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 1.69,
+  "fails": {
+   "track lost: door (object disappears)": 1.69
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 1.06,
+   "glare_rise": 0.65,
+   "drift": 0.236,
+   "overexposed": 0.033,
+   "flicker": 0.34,
+   "boil": 13.55,
+   "boil_median": 8.25,
+   "camera": 1.3,
+   "track_door_min": 0.74
+  }
+ },
+ "c2_notice_t3": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 3.06,
+  "fails": {},
+  "flags": [],
+  "peaks": {
+   "novel": 2.63,
+   "glare_rise": 0.62,
+   "drift": 0.231,
+   "overexposed": 0.031,
+   "flicker": 0.19,
+   "boil": 11.79,
+   "boil_median": 8.38,
+   "camera": 1.8,
+   "track_door_min": 0.77
+  }
+ },
+ "c3_confused_t1": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 3.06,
+  "fails": {},
+  "flags": [],
+  "peaks": {
+   "novel": 1.37,
+   "glare_rise": 0.53,
+   "drift": 0.067,
+   "overexposed": 0.005,
+   "flicker": 0.14,
+   "boil": 6.48,
+   "boil_median": 3.07,
+   "camera": 0.3
+  }
+ },
+ "c3_confused_t2": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 3.06,
+  "fails": {},
+  "flags": [],
+  "peaks": {
+   "novel": 1.67,
+   "glare_rise": 0.26,
+   "drift": 0.073,
+   "overexposed": 0.004,
+   "flicker": 0.17,
+   "boil": 7.99,
+   "boil_median": 4.22,
+   "camera": 0.5
+  }
+ },
+ "c3_confused_t3": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 3.06,
+  "fails": {},
+  "flags": [],
+  "peaks": {
+   "novel": 1.45,
+   "glare_rise": 0.41,
+   "drift": 0.069,
+   "overexposed": 0.005,
+   "flicker": 0.2,
+   "boil": 6.56,
+   "boil_median": 2.98,
+   "camera": 0.3
+  }
+ },
+ "c4_grip_t1": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 0.56,
+  "fails": {
+   "novel colours (character substitution / clothing change)": 0.56
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 11.61,
+   "glare_rise": 0.71,
+   "drift": 0.428,
+   "overexposed": 0.002,
+   "flicker": 0.59,
+   "boil": 12.34,
+   "boil_median": 6.14,
+   "camera": 0.2,
+   "faces_frames": 0
+  }
+ },
+ "c4_grip_t2": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 0.25,
+  "fails": {
+   "novel colours (character substitution / clothing change)": 0.25,
+   "drift (morphing / set change)": 0.38
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 8.38,
+   "glare_rise": 0.77,
+   "drift": 0.412,
+   "overexposed": 0.001,
+   "flicker": 0.56,
+   "boil": 13.18,
+   "boil_median": 5.88,
+   "camera": 0.5,
+   "faces_frames": 1
+  }
+ },
+ "c4_grip_t3": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 0.0,
+  "fails": {
+   "novel colours (character substitution / clothing change)": 0.0,
+   "drift (morphing / set change)": 0.44,
+   "face_intrusion (a face appears in a no-face insert)": 1.5
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 15.53,
+   "glare_rise": 0.15,
+   "drift": 0.459,
+   "overexposed": 0.001,
+   "flicker": 0.53,
+   "boil": 13.68,
+   "boil_median": 6.44,
+   "camera": 1.1,
+   "faces_frames": 26
+  }
+ },
+ "c5_open_t1": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 0.81,
+  "fails": {
+   "drift (morphing / set change)": 0.81,
+   "glare (light floods the frame / hides the subject)": 1.31
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 1.15,
+   "glare_rise": 16.22,
+   "drift": 0.612,
+   "overexposed": 0.076,
+   "flicker": 0.87,
+   "boil": 18.34,
+   "boil_median": 11.13,
+   "camera": 4.1
+  }
+ },
+ "c5_open_t2": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 1.31,
+  "fails": {
+   "glare (light floods the frame / hides the subject)": 1.31,
+   "drift (morphing / set change)": 1.44
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 1.67,
+   "glare_rise": 12.73,
+   "drift": 0.593,
+   "overexposed": 0.055,
+   "flicker": 1.36,
+   "boil": 14.12,
+   "boil_median": 9.06,
+   "camera": 1.1
+  }
+ },
+ "c5_open_t3": {
+  "frames": 49,
+  "seconds": 3.06,
+  "clean_until": 0.31,
+  "fails": {
+   "drift (morphing / set change)": 0.31,
+   "glare (light floods the frame / hides the subject)": 1.12
+  },
+  "flags": [],
+  "peaks": {
+   "novel": 1.97,
+   "glare_rise": 14.68,
+   "drift": 0.582,
+   "overexposed": 0.079,
+   "flicker": 1.3,
+   "boil": 19.69,
+   "boil_median": 11.6,
+   "camera": 2.0
+  }
+ }
+}
