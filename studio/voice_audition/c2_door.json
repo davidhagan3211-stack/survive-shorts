@@ -1,0 +1,14 @@
+{
+ "_doc": "Channel 2 narrator audition (user request 2026-12-06), PREPARED, NOT RUN: costs ElevenLabs credits, runs only after the user approves the figure (~700 credits for all three). Same text, model and settings for a fair comparison. ElevenLabs premade voices (no library purchase). Never Solved's narrator (rU18Fk3uSDhmg5Xh41o4) is deliberately excluded: Channel 2 gets its own voice. Run: gh workflow run studio-audition.yml -f config=studio/voice_audition/c2_door.json",
+ "model": "eleven_v3",
+ "settings": {"stability": 0.5},
+ "text": "[mysterious] There's a door in the middle of the forest. [whispers] No walls. No house. [curious] Just... a door. [intrigued] And the wood is warm. [tense] You pull it open... [stunned] and you're looking into your own bedroom.",
+ "candidates": [
+  {"n": 1, "label": "Mysterious with a grin", "name": "Callum", "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "why": "husky, intimate, a little mischievous: suspense that still sounds like a person telling you a secret"},
+  {"n": 2, "label": "Energetic young storyteller", "name": "Liam", "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+   "why": "bright, quick, natural; the most 'Shorts' energy without shouting"},
+  {"n": 3, "label": "Velvet British mystery (female)", "name": "Lily", "voice_id": "pFZP5JQG7iQjIQuC4Bku",
+   "why": "warm, controlled, eerie in second person; a distinct identity for the channel"}
+ ]
+}

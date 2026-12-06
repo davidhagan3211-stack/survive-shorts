@@ -1,0 +1,291 @@
+{
+ "_doc": "Storyboard draft 1 (2026-12-06, for approval). line = SCRIPT.md row. Times follow the estimated narration; they are re-fitted to the real voice take before any clip is generated. takes = Wan takes to generate (0 = reused).",
+ "duration": 34.6,
+ "shots": [
+  {
+   "id": "d1",
+   "t": [
+    0.0,
+    2.4
+   ],
+   "line": 1,
+   "camera": "Low wide, static, slight upward angle",
+   "visual": "A lone arched wooden door with iron hinges stands upright between two huge trees on a forest path. No wall, no house. Kit walks in from the left and stops dead, satchel swinging forward.",
+   "action": "walk in -> sudden stop (weight forward, heel plants) -> stare up at the door",
+   "environment": "leaves drifting, mist, shafts of light; the door casts a shadow",
+   "sound": "forest ambience, steps, a low single-note drone",
+   "keyframes": {
+    "start": "NEW: door alone, Kit at the left edge mid-step",
+    "end": "NEW: Kit stopped 2 m from the door, looking up"
+   },
+   "takes": 3,
+   "notes": "FRAME 0 = THUMBNAIL: the impossible door is the first thing seen. Title text 'YOU FOUND A DOOR THAT SHOULDN'T EXIST' over the top third for the first 1.5 s."
+  },
+  {
+   "id": "d2",
+   "t": [
+    2.4,
+    4.6
+   ],
+   "line": 2,
+   "camera": "Medium, camera behind the door looking back at Kit",
+   "visual": "Kit leans round the edge of the door: behind it there is only forest, the door's back is bare planks. He looks through the empty space, then back at the door.",
+   "action": "lean out -> look behind -> head snaps back to the door, eyebrows knit",
+   "environment": "ferns sway; nothing behind the door",
+   "sound": "creak of leather, breeze",
+   "keyframes": {
+    "start": "NEW: back of the door, Kit peering round its edge",
+    "end": null
+   },
+   "takes": 2,
+   "notes": "proves to a muted viewer: it's just a door"
+  },
+  {
+   "id": "d3",
+   "t": [
+    4.6,
+    6.2
+   ],
+   "line": 3,
+   "camera": "Insert, hand and wood only (no face)",
+   "visual": "Kit's palm presses flat on the dark wood; a thread of warm light glows under the door; he snaps his hand back.",
+   "action": "reach -> touch -> flinch back",
+   "environment": "dust stirs at the threshold in the light",
+   "sound": "soft hum from behind the door, a heartbeat thump",
+   "keyframes": {
+    "start": "NEW: palm on the wood, light thread under the door",
+    "end": null
+   },
+   "takes": 2,
+   "notes": "hand-only insert: prompt without face words (Phase B lesson: inserts grow strangers)"
+  },
+  {
+   "id": "d4",
+   "t": [
+    6.2,
+    8.0
+   ],
+   "line": 4,
+   "camera": "Medium side, static (REUSE Phase B v2 framing)",
+   "visual": "Kit grips the black iron ring and pulls: the door creaks open, the gap glowing.",
+   "action": "grip -> lean back and pull -> door gives",
+   "environment": "light leaks out, dust motes",
+   "sound": "heavy latch clunk, long creak",
+   "keyframes": {
+    "start": "REUSE keyframes/r_start.png + o_start.png + o_end.png",
+    "end": "REUSE"
+   },
+   "takes": 0,
+   "notes": "reuse rt_t2 (reach, trimmed) and the best take of the door-open retake (run 47672510368) if they match the establishing door; else 2 new takes from the same keyframes"
+  },
+  {
+   "id": "d5",
+   "t": [
+    8.0,
+    10.6
+   ],
+   "line": 5,
+   "camera": "Over the shoulder from behind Kit, through the door frame",
+   "visual": "Through the open door: a teenager's bedroom (bed, posters, desk, window) in grey dust and cold blue-grey light, framed by forest. Kit's shoulders rise; he leans in.",
+   "action": "freeze -> slow lean forward -> one hand on the door frame",
+   "environment": "forest light behind, cold dusty light inside: two worlds in one frame",
+   "sound": "music drops out, a sharp breath",
+   "keyframes": {
+    "start": "NEW: OTS through the door into the bedroom",
+    "end": "NEW: same, Kit leaning in, hand on the frame"
+   },
+   "takes": 2,
+   "notes": "the key reveal: must read in a still"
+  },
+  {
+   "id": "d6",
+   "t": [
+    10.6,
+    12.4
+   ],
+   "line": 6,
+   "camera": "Low insert at floor level",
+   "visual": "Kit's boot steps over the threshold from moss onto the bedroom floorboards: it sinks into thick dust, a puff rises, a clean footprint is left.",
+   "action": "step -> plant -> dust puff",
+   "environment": "dust cloud, footprint stays (continuity)",
+   "sound": "boot on wood, dust whump",
+   "keyframes": {
+    "start": "NEW: boot over the threshold, moss on one side, dusty boards on the other",
+    "end": null
+   },
+   "takes": 2,
+   "notes": null
+  },
+  {
+   "id": "d7",
+   "t": [
+    12.4,
+    14.2
+   ],
+   "line": 6,
+   "camera": "Medium close, side",
+   "visual": "Kit drags two fingers along the desk: a dark stripe through the grey dust; he looks at his grey fingertips; a poster of a rocket (his) hangs faded above the desk.",
+   "action": "reach -> drag -> look at fingers",
+   "environment": "motes swirl in the window light",
+   "sound": "dry scrape",
+   "keyframes": {
+    "start": "NEW: Kit's fingers on the dusty desk",
+    "end": null
+   },
+   "takes": 2,
+   "notes": null
+  },
+  {
+   "id": "d8",
+   "t": [
+    14.2,
+    17.4
+   ],
+   "line": 7,
+   "camera": "Insert, wall calendar, static",
+   "visual": "Kit's sleeve wipes the dust off a calendar: JUNE, and the year twenty years ahead. He stops wiping.",
+   "action": "wipe -> reveal -> hand stops",
+   "environment": "dust falls off the page",
+   "sound": "cloth swipe, music sting",
+   "keyframes": {
+    "start": "NEW: calendar in dust, sleeve entering",
+    "end": null
+   },
+   "takes": 2,
+   "notes": "year text is composited in assembly (free, exact): the image model is not trusted with text. Year = the video year + 20 (2046)."
+  },
+  {
+   "id": "d9",
+   "t": [
+    17.4,
+    20.0
+   ],
+   "line": 8,
+   "camera": "Medium, bedside",
+   "visual": "Kit lifts a dusty framed photo from the bedside table and blows the dust off.",
+   "action": "pick up -> blow -> dust cloud -> look",
+   "environment": "dust cloud in the lamp light, the photo's empty dust shape left on the table",
+   "sound": "puff, glass tap",
+   "keyframes": {
+    "start": "NEW: Kit reaching for the frame",
+    "end": "NEW: Kit holding the frame up, dust blown off"
+   },
+   "takes": 3,
+   "notes": "a grip on a prop: end frame pins the hand-object contact"
+  },
+  {
+   "id": "d10",
+   "t": [
+    20.0,
+    22.6
+   ],
+   "line": 9,
+   "camera": "Insert of the photo, slow natural drift (no zoom)",
+   "visual": "The photo: Kit at ~37, stubble, tired eyes, the same cowlick, the same brass compass on his chest, its glass cracked.",
+   "action": "still photo; Kit's thumb wipes the glass; then Kit's own hand grabs his compass in frame",
+   "environment": "his compass (whole) next to the photo's (cracked)",
+   "sound": "low swell",
+   "keyframes": {
+    "start": "NEW: photo in Kit's hand + his compass beside it",
+    "end": null
+   },
+   "takes": 2,
+   "notes": "needs an OLDER KIT reference (identity kept, age added) shown to the user before any video: not a redesign"
+  },
+  {
+   "id": "d11",
+   "t": [
+    22.6,
+    25.0
+   ],
+   "line": 10,
+   "camera": "Close-up, Kit's face; then insert of the bedroom doorway",
+   "visual": "Kit's head snaps towards the bedroom door. Dust trickles from the ceiling with each thud. Beyond the door: a dark landing, the top of a staircase.",
+   "action": "freeze -> head turn -> eyes wide",
+   "environment": "dust falling in rhythm with the steps",
+   "sound": "three heavy footsteps from below, getting louder",
+   "keyframes": {
+    "start": "NEW: Kit close-up, photo in hand, looking right",
+    "end": null
+   },
+   "takes": 2,
+   "notes": null
+  },
+  {
+   "id": "d12",
+   "t": [
+    25.0,
+    27.2
+   ],
+   "line": 11,
+   "camera": "Medium, Kit backs away",
+   "visual": "A voice; Kit steps back, the frame slips from his fingers and hits the floor, the glass cracks.",
+   "action": "flinch -> step back -> drop -> crack",
+   "environment": "dust jumps from the floor, the cracked frame stays on the floor (continuity)",
+   "sound": "a muffled voice calling 'Kit?', glass crack",
+   "keyframes": {
+    "start": "NEW: Kit backing away, frame in hand",
+    "end": "NEW: frame on the floor cracked, Kit two steps back"
+   },
+   "takes": 3,
+   "notes": null
+  },
+  {
+   "id": "d13",
+   "t": [
+    27.2,
+    29.4
+   ],
+   "line": 12,
+   "camera": "Medium wide, Kit's back to camera",
+   "visual": "Kit spins and lunges for where the door was: plain wallpaper. His palms slam the wall; a dust burst.",
+   "action": "spin -> lunge -> slam",
+   "environment": "dust explodes off the wall, a picture frame on the wall swings",
+   "sound": "slam, music hit",
+   "keyframes": {
+    "start": "NEW: Kit turning towards the wall where the door was",
+    "end": "NEW: palms flat on the wallpaper"
+   },
+   "takes": 3,
+   "notes": "the door must be gone in BOTH frames"
+  },
+  {
+   "id": "d14",
+   "t": [
+    29.4,
+    30.6
+   ],
+   "line": 13,
+   "camera": "Close, his hands on the wallpaper",
+   "visual": "His fingers search the wallpaper; a faint door-shaped outline fades away under them.",
+   "action": "fingers press -> slide -> stop",
+   "environment": "outline fading",
+   "sound": "silence",
+   "keyframes": {
+    "start": "NEW: hands on wallpaper with a faint door outline",
+    "end": null
+   },
+   "takes": 2,
+   "notes": "outline fade done in compositing if the model can't (free)"
+  },
+  {
+   "id": "d15",
+   "t": [
+    30.6,
+    34.6
+   ],
+   "line": 14,
+   "camera": "Over Kit's shoulder towards the bedroom door; hold",
+   "visual": "Light on the landing; a shadow climbs the wall towards the door: a man's silhouette with the same tall cowlick, a compass swinging on its chest. Kit, frozen, in the foreground. Cut to black on 'yours'.",
+   "action": "shadow grows -> Kit's breath -> cut",
+   "environment": "shadow on the wall, dust in the light",
+   "sound": "steps stop, one breath, sting, black",
+   "keyframes": {
+    "start": "NEW: Kit from behind facing the doorway, shadow low on the wall",
+    "end": "NEW: shadow near the doorway, cowlick silhouette readable"
+   },
+   "takes": 3,
+   "notes": "the punchline must read with the sound off: the cowlick silhouette"
+  }
+ ]
+}
