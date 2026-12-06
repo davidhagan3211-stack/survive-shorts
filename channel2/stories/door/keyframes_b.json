@@ -1,0 +1,415 @@
+{
+ "_doc": "Door story keyframe batch B (user-approved budget): interior and remaining start frames from the chosen sets (batch A: d1_s2, d3_s1, bedroom_s1, landing_s1), d2 redone side-on, new reach/grip on the d1 door, a younger Older Kit option. d10/d10b use kit_older_s1 provisionally (user picks Older Kit).",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "d2_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3100,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Wide shot from the SIDE of the same free-standing arched wooden door from image 2, standing alone on its stone threshold in the same forest: we see the door edge-on, a thin dark slab, and clearly nothing behind it but the path, ferns and trees. the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) has stepped round to the back of the door and peers at its plain plank back, puzzled, one hand raised towards it. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d2_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3101,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Wide shot from the SIDE of the same free-standing arched wooden door from image 2, standing alone on its stone threshold in the same forest: we see the door edge-on, a thin dark slab, and clearly nothing behind it but the path, ferns and trees. the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) has stepped round to the back of the door and peers at its plain plank back, puzzled, one hand raised towards it. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d4r_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3102,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Medium side shot at the same arched wooden door from image 2 in the same forest: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) stands at the left facing the door, his right arm reaching towards its black iron ring handle, fingers open a few centimetres from the ring, eyes on the handle, determined; a thin line of warm golden light under the door. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d4r_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3103,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Medium side shot at the same arched wooden door from image 2 in the same forest: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) stands at the left facing the door, his right arm reaching towards its black iron ring handle, fingers open a few centimetres from the ring, eyes on the handle, determined; a thin line of warm golden light under the door. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d4o_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3104,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Medium side shot at the same arched wooden door from image 2 in the same forest: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) stands at the left, his right hand firmly gripping the black iron ring handle, leaning back slightly to pull, the door still closed; a thin line of warm golden light under the door. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d4o_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3105,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Medium side shot at the same arched wooden door from image 2 in the same forest: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) stands at the left, his right hand firmly gripping the black iron ring handle, leaning back slightly to pull, the door still closed; a thin line of warm golden light under the door. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d5_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3106,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Over-the-shoulder view from behind the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions): he stands in the forest of image 3 in front of the arched wooden door, which is wide open; through the doorway we see the inside of the dusty bedroom of image 2 (bed, rocket poster, desk, window, cold blue-grey light) instead of forest. Warm forest light around the door frame, cold grey light inside. His back, satchel and the back of his head with the cowlick fill the lower left of the frame. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d5_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3107,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png",
+    "channel2/stories/door/keyframes/d1_start.png"
+   ],
+   "p": "Over-the-shoulder view from behind the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions): he stands in the forest of image 3 in front of the arched wooden door, which is wide open; through the doorway we see the inside of the dusty bedroom of image 2 (bed, rocket poster, desk, window, cold blue-grey light) instead of forest. Warm forest light around the door frame, cold grey light inside. His back, satchel and the back of his head with the cowlick fill the lower left of the frame. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d6_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3108,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Low insert at floor level, no face, no person above the knee: a brown leather hiking boot and the hem of dark grey cargo trousers stepping over a wooden threshold: on the near side moss and fallen leaves, on the far side bedroom floorboards under a thick layer of grey dust; the boot about to land in the dust. Cold grey light from the room of image 2. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d6_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3109,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Low insert at floor level, no face, no person above the knee: a brown leather hiking boot and the hem of dark grey cargo trousers stepping over a wooden threshold: on the near side moss and fallen leaves, on the far side bedroom floorboards under a thick layer of grey dust; the boot about to land in the dust. Cold grey light from the room of image 2. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d7_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3110,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium close side shot inside the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) drags two fingers of his right hand across the top of his dusty desk, leaving a dark clean stripe in the thick grey dust, frowning at it; the faded rocket poster above the desk; dust motes in the cold window light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d7_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3111,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium close side shot inside the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) drags two fingers of his right hand across the top of his dusty desk, leaving a dark clean stripe in the thick grey dust, frowning at it; the faded rocket poster above the desk; dust motes in the cold window light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d8_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3112,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Insert close-up, fully in frame: a paper wall calendar hanging on the dusty bedroom wall of image 2, with a large plain top panel and a faint date grid, all covered in thick grey dust so nothing on it can be read; an olive-green jacket sleeve with a burnt-orange hoodie cuff enters from the right edge, about to wipe it. No face. No readable text, no numbers. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d8_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3113,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Insert close-up, fully in frame: a paper wall calendar hanging on the dusty bedroom wall of image 2, with a large plain top panel and a faint date grid, all covered in thick grey dust so nothing on it can be read; an olive-green jacket sleeve with a burnt-orange hoodie cuff enters from the right edge, about to wipe it. No face. No readable text, no numbers. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d9_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3114,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium shot by the bed in the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) reaches with his right hand towards a small dusty wooden picture frame standing on the bedside table next to a lamp, his eyes fixed on it, curious and uneasy. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d9_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3115,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium shot by the bed in the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) reaches with his right hand towards a small dusty wooden picture frame standing on the bedside table next to a lamp, his eyes fixed on it, curious and uneasy. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d10_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3116,
+   "refs": [
+    "channel2/stories/door/keyframes/kit_older.png",
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Close insert: two hands holding a small wooden picture frame with glass, olive-green jacket cuffs over burnt-orange hoodie cuffs at the wrists; inside the frame a photograph of the man from image 1 (exactly the same face, hair, stubble, jacket and the brass compass with cracked glass); a light film of dust on the glass with one clean streak wiped across it. Cold window light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d10_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3117,
+   "refs": [
+    "channel2/stories/door/keyframes/kit_older.png",
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Close insert: two hands holding a small wooden picture frame with glass, olive-green jacket cuffs over burnt-orange hoodie cuffs at the wrists; inside the frame a photograph of the man from image 1 (exactly the same face, hair, stubble, jacket and the brass compass with cracked glass); a light film of dust on the glass with one clean streak wiped across it. Cold window light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d10b_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3118,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/kit_older.png"
+   ],
+   "p": "Close insert, hands and chest only, no face: a young man's left hand holds up the brass compass on a leather cord from his chest (whole, unbroken glass, like image 1) right beside a small wooden picture frame in his right hand; in the photo the same compass is visible with cracked glass; olive-green jacket and burnt-orange hoodie; dust motes in cold light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d10b_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3119,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/kit_older.png"
+   ],
+   "p": "Close insert, hands and chest only, no face: a young man's left hand holds up the brass compass on a leather cord from his chest (whole, unbroken glass, like image 1) right beside a small wooden picture frame in his right hand; in the photo the same compass is visible with cracked glass; olive-green jacket and burnt-orange hoodie; dust motes in cold light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d11_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3120,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Close-up in the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions), holding a small picture frame against his chest, his head turned sharply to the right towards the bedroom's interior door, eyes wide, frozen, listening; thin streams of dust trickling down from the ceiling in the cold light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d11_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3121,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Close-up in the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions), holding a small picture frame against his chest, his head turned sharply to the right towards the bedroom's interior door, eyes wide, frozen, listening; thin streams of dust trickling down from the ceiling in the cold light. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d12_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3122,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium shot in the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) backs away one step from the bedroom's interior doorway on the right, frightened, a small picture frame slipping from his loosened fingers; warm lamplight spilling through that doorway. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d12_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3123,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium shot in the dusty bedroom of image 2: the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) backs away one step from the bedroom's interior doorway on the right, frightened, a small picture frame slipping from his loosened fingers; warm lamplight spilling through that doorway. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d13_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3124,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium wide shot from behind the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) in the dusty bedroom of image 2: he spins towards the left wall where the arched forest door was, but THERE IS NO DOOR any more: only the same plain dusty wallpaper and a small picture frame on the wall; he lunges towards the wall with both hands out. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d13_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3125,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Medium wide shot from behind the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) in the dusty bedroom of image 2: he spins towards the left wall where the arched forest door was, but THERE IS NO DOOR any more: only the same plain dusty wallpaper and a small picture frame on the wall; he lunges towards the wall with both hands out. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d14_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3126,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Close insert, no face: two hands with olive-green jacket cuffs over burnt-orange hoodie cuffs pressed flat on dusty old wallpaper, fingers spread, searching; a very faint arched door-shaped outline barely visible in the wallpaper under them. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d14_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3127,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_bedroom.png"
+   ],
+   "p": "Close insert, no face: two hands with olive-green jacket cuffs over burnt-orange hoodie cuffs pressed flat on dusty old wallpaper, fingers spread, searching; a very faint arched door-shaped outline barely visible in the wallpaper under them. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d15_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3128,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_landing.png"
+   ],
+   "p": "Over-the-shoulder shot from behind the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions), standing in the dark dusty bedroom facing its open interior doorway onto the landing of image 2; warm lamplight rising from downstairs; on the landing wall the long dark shadow of a man climbing the stairs, still low on the wall. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d15_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3129,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_landing.png"
+   ],
+   "p": "Over-the-shoulder shot from behind the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions), standing in the dark dusty bedroom facing its open interior doorway onto the landing of image 2; warm lamplight rising from downstairs; on the landing wall the long dark shadow of a man climbing the stairs, still low on the wall. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d15b_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3130,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_landing.png"
+   ],
+   "p": "Close-up of the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions), his face lit by warm orange light from a doorway on the right, the rest of the room dark; eyes wide, lips parted, terrified realisation, holding his breath. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "d15b_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3131,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/stories/door/keyframes/set_landing.png"
+   ],
+   "p": "Close-up of the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions), his face lit by warm orange light from a doorway on the right, the rest of the room dark; eyes wide, lips parted, terrified realisation, holding his breath. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "kit_older_y_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3132,
+   "refs": [
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Head-and-shoulders portrait of the young man from image 1 about fifteen years older, around 34: the same face structure, eyes, nose and ears, still clearly the same person; only light lines at the eyes, short dark stubble, no grey hair, the same spiky navy-blue hair with the tall curled cowlick; a worn olive-green field jacket over a burnt-orange hoodie, the same brass compass on a leather cord with its glass cracked. He looks straight at the viewer with a serious, sad half-smile. Plain warm painted background. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  },
+  {
+   "id": "kit_older_y_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3133,
+   "refs": [
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Head-and-shoulders portrait of the young man from image 1 about fifteen years older, around 34: the same face structure, eyes, nose and ears, still clearly the same person; only light lines at the eyes, short dark stubble, no grey hair, the same spiky navy-blue hair with the tall curled cowlick; a worn olive-green field jacket over a burnt-orange hoodie, the same brass compass on a leather cord with its glass cracked. He looks straight at the viewer with a serious, sad half-smile. Plain warm painted background. Same hand-painted cinematic 2D style, rich colours, no text, no letters."
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "_doc": "Door story keyframe batch B, 34 images (keyframe cap $0.25; batch A spent $0.029). Worst 3 x 0.25 x 25/60 = $0.31 > cap, so 2 GPU types: 2 x 0.25 x 25/60 = $0.21 -> keyframes worst total $0.24.",
+ "approved_usd": 0.21,
+ "max_hourly": 0.25,
+ "max_minutes": 25,
+ "gpus": [
+  "NVIDIA RTX A5000",
+  "NVIDIA RTX A4500"
+ ],
+ "jobs_file": "channel2/stories/door/keyframes_b.json",
+ "first_ok": true,
+ "telegram": true
+}
