@@ -59,6 +59,12 @@ credits, one take. The 3 MP3s go to Telegram.
 - **QC gates:** automatic QC (`qc_clips.py`) plus a frame-by-frame visual review (`review.json`), then a mute
   viewing of the whole film. I reject morphing, substitution, vanishing objects, clothing changes and bad anatomy.
 
+## Limits applied (channel2/GENERATION_NOTES.md)
+- Every change of state (door opens, photo lifted, frame dropped, the door gone from the wall) has a first AND last
+  frame; travel and facial acting are start-only; 3 frames trimmed from every take; insert prompts have no face words;
+  soft directional light in the reveal; lettering composited; clip pods get a 100-min deadline and >= 15 clips so
+  the ~10-15-min model download is paid once.
+
 ## Cost and time (realistic, from measured runs)
 | item | estimate | cap I'd ask you to approve |
 |---|---|---|
