@@ -26,7 +26,7 @@
   {
    "id": "r_t1",
    "start": "channel2/phaseB2/keyframes/r_start.png",
-   "end": "channel2/phaseB2/keyframes/r_end.png",
+   "end": "channel2/phaseB2/keyframes/o_start.png",
    "prompt": "Static medium side shot. The young man at the left reaches his right arm forward to the black iron ring handle of the dark wooden door, his fingers curl around the iron ring one by one and grip it firmly, his wrist tightens, his eyes stay on the handle. Only he and the door are in the frame. Moss and ferns sway gently. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
    "seed": 821
   },
@@ -77,7 +77,7 @@
   {
    "id": "r_t2",
    "start": "channel2/phaseB2/keyframes/r_start.png",
-   "end": "channel2/phaseB2/keyframes/r_end.png",
+   "end": "channel2/phaseB2/keyframes/o_start.png",
    "prompt": "Static medium side shot. The young man at the left reaches his right arm forward to the black iron ring handle of the dark wooden door, his fingers curl around the iron ring one by one and grip it firmly, his wrist tightens, his eyes stay on the handle. Only he and the door are in the frame. Moss and ferns sway gently. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
    "seed": 822
   },
@@ -104,7 +104,7 @@
   {
    "id": "r_t3",
    "start": "channel2/phaseB2/keyframes/r_start.png",
-   "end": "channel2/phaseB2/keyframes/r_end.png",
+   "end": "channel2/phaseB2/keyframes/o_start.png",
    "prompt": "Static medium side shot. The young man at the left reaches his right arm forward to the black iron ring handle of the dark wooden door, his fingers curl around the iron ring one by one and grip it firmly, his wrist tightens, his eyes stay on the handle. Only he and the door are in the frame. Moss and ferns sway gently. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
    "seed": 823
   },

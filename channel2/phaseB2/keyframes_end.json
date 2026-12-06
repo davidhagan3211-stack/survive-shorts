@@ -1,37 +1,105 @@
 {
- "_doc": "Phase B v2 stage 2: END keyframes for first/last-frame video conditioning (sd-cli --end-img). Each is an EDIT of the chosen start frame (image 1, copied to keyframes/<shot>_start.png after the visual pick), with Kit's locked master as image 2, so set, door, light and framing match the start exactly. Proposed for the RTX A5000 (c2-gpu-bench, ~17 s per image with two references); runnable on free CPU too (~1.5-2.5 h).",
+ "_doc": "Phase B v2 stage 2 (RunPod RTX A5000, approved 2026-12-06): edits of the chosen start frames, Kit's locked master as image 2. Chosen starts: w_start = w_start_s2, o_start = o_start_s1 (CPU run 47641609748). The reach shot is built backwards from o_start: r_start = o_start with the hand a moment before the grip, and o_start itself is the reach's END frame, so reach, grip and open share one door and one framing. x_start_raw (x_start_s1) gets the approved dark door in its background.",
  "style": "",
  "chars": {},
  "jobs": [
   {
-   "id": "w_end_s1", "model": "klein4b", "w": 720, "h": 1280, "seed": 1701,
-   "refs": ["channel2/phaseB2/keyframes/w_start.png", "channel2/character/master_ref.png"],
+   "id": "w_end_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1701,
+   "refs": [
+    "channel2/phaseB2/keyframes/w_start.png",
+    "channel2/character/master_ref.png"
+   ],
    "p": "Edit image 1 and keep everything else identical: the same forest, the same trees, ferns, path, light, camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel, dark grey cargo trousers, brown boots, same proportions and size in frame). Change only his position and stride: he has walked further along the path to the right and is now just right of the frame's centre, about a third of the frame width further than in image 1, still in three-quarter profile facing right; mid-stride on the OTHER foot: his right heel just planted forward, his left foot pushing off behind, left arm swinging forward and right arm back, the satchel swinging; his whole body visible, both boots on the path. Same hand-painted cinematic style, no text."
   },
   {
-   "id": "w_end_s2", "model": "klein4b", "w": 720, "h": 1280, "seed": 1707,
-   "refs": ["channel2/phaseB2/keyframes/w_start.png", "channel2/character/master_ref.png"],
+   "id": "w_end_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1707,
+   "refs": [
+    "channel2/phaseB2/keyframes/w_start.png",
+    "channel2/character/master_ref.png"
+   ],
    "p": "Edit image 1 and keep everything else identical: the same forest, the same trees, ferns, path, light, camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel, dark grey cargo trousers, brown boots, same proportions and size in frame). Change only his position and stride: he has walked further along the path to the right and is now just right of the frame's centre, about a third of the frame width further than in image 1, still in three-quarter profile facing right; mid-stride on the OTHER foot: his right heel just planted forward, his left foot pushing off behind, left arm swinging forward and right arm back, the satchel swinging; his whole body visible, both boots on the path. Same hand-painted cinematic style, no text."
   },
   {
-   "id": "r_end_s1", "model": "klein4b", "w": 720, "h": 1280, "seed": 1721,
-   "refs": ["channel2/phaseB2/keyframes/r_start.png", "channel2/character/master_ref.png"],
-   "p": "Edit image 1 and keep everything else identical: the same door, the same black iron ring handle in the same place, the same hinges, forest, light, camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket, burnt-orange hoodie, same proportions), his head and face in the same place. Change only his right hand: it has reached the handle and his fingers are now curled around the black iron ring, gripping it firmly, a natural hand with four fingers and a thumb; his eyes on the handle, lips pressed in concentration. Same hand-painted cinematic style, no text."
-  },
-  {
-   "id": "r_end_s2", "model": "klein4b", "w": 720, "h": 1280, "seed": 1727,
-   "refs": ["channel2/phaseB2/keyframes/r_start.png", "channel2/character/master_ref.png"],
-   "p": "Edit image 1 and keep everything else identical: the same door, the same black iron ring handle in the same place, the same hinges, forest, light, camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket, burnt-orange hoodie, same proportions), his head and face in the same place. Change only his right hand: it has reached the handle and his fingers are now curled around the black iron ring, gripping it firmly, a natural hand with four fingers and a thumb; his eyes on the handle, lips pressed in concentration. Same hand-painted cinematic style, no text."
-  },
-  {
-   "id": "o_end_s1", "model": "klein4b", "w": 720, "h": 1280, "seed": 1731,
-   "refs": ["channel2/phaseB2/keyframes/o_start.png", "channel2/character/master_ref.png"],
+   "id": "o_end_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1731,
+   "refs": [
+    "channel2/phaseB2/keyframes/o_start.png",
+    "channel2/character/master_ref.png"
+   ],
    "p": "Edit image 1 and keep everything else identical: the same forest, the same arched wooden door with the same black iron ring handle and iron hinges on its right edge, the same camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket, burnt-orange hoodie, brass compass, satchel, cargo trousers, brown boots, same proportions). Change only this: the door has swung open towards him on its right-edge hinges, now about half open, its edge and thickness visible, his right hand still holding the iron ring with his arm pulled back; he has stepped back one step, his eyebrows raised and eyes wide in surprise, his face clearly visible and naturally lit; soft warm golden light comes through the opening and falls on the ground and gently on his front, no glare, no white flood, the doorway glow is soft and the scene stays readable. Same hand-painted cinematic style, no text."
   },
   {
-   "id": "o_end_s2", "model": "klein4b", "w": 720, "h": 1280, "seed": 1737,
-   "refs": ["channel2/phaseB2/keyframes/o_start.png", "channel2/character/master_ref.png"],
+   "id": "o_end_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1737,
+   "refs": [
+    "channel2/phaseB2/keyframes/o_start.png",
+    "channel2/character/master_ref.png"
+   ],
    "p": "Edit image 1 and keep everything else identical: the same forest, the same arched wooden door with the same black iron ring handle and iron hinges on its right edge, the same camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket, burnt-orange hoodie, brass compass, satchel, cargo trousers, brown boots, same proportions). Change only this: the door has swung open towards him on its right-edge hinges, now about half open, its edge and thickness visible, his right hand still holding the iron ring with his arm pulled back; he has stepped back one step, his eyebrows raised and eyes wide in surprise, his face clearly visible and naturally lit; soft warm golden light comes through the opening and falls on the ground and gently on his front, no glare, no white flood, the doorway glow is soft and the scene stays readable. Same hand-painted cinematic style, no text."
+  },
+  {
+   "id": "r_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1721,
+   "refs": [
+    "channel2/phaseB2/keyframes/o_start.png",
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Edit image 1 and keep everything else identical: the same forest, the same closed arched wooden door, the same black iron ring handle and hinges in the same places, the same light, camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass, leather satchel, dark grey cargo trousers, brown boots, same proportions), his head and face in the same place. Change only this: a moment earlier, before he grips: he stands more upright with his weight centred, his right arm reaching forward with the hand open and relaxed, fingers slightly curled, a hand-width short of the black iron ring, not touching it; his face curious and careful, eyes on the handle. One right hand only, natural anatomy, four fingers and a thumb. Same hand-painted cinematic style, no text."
+  },
+  {
+   "id": "r_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1722,
+   "refs": [
+    "channel2/phaseB2/keyframes/o_start.png",
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Edit image 1 and keep everything else identical: the same forest, the same closed arched wooden door, the same black iron ring handle and hinges in the same places, the same light, camera position and framing, and the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass, leather satchel, dark grey cargo trousers, brown boots, same proportions), his head and face in the same place. Change only this: a moment earlier, before he grips: he stands more upright with his weight centred, his right arm reaching forward with the hand open and relaxed, fingers slightly curled, a hand-width short of the black iron ring, not touching it; his face curious and careful, eyes on the handle. One right hand only, natural anatomy, four fingers and a thumb. Same hand-painted cinematic style, no text."
+  },
+  {
+   "id": "x_start_s3",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1741,
+   "refs": [
+    "channel2/phaseB2/keyframes/x_start_raw.png",
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Edit image 1 and keep everything else identical: the same close-up of the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass, leather satchel, dark grey cargo trousers, brown boots, same proportions), the same face, expression of awe, pose, framing and soft warm light on his face. Change only the softly blurred door at the right edge of the frame: it becomes the dark weathered wooden arched door with black iron fittings from image 3, standing half open, a soft warm golden glow coming from its opening, gently lighting his face, no glare, his face stays clearly readable. Same hand-painted cinematic style, no text."
+  },
+  {
+   "id": "x_start_s4",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 1742,
+   "refs": [
+    "channel2/phaseB2/keyframes/x_start_raw.png",
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Edit image 1 and keep everything else identical: the same close-up of the same young man from image 2 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass, leather satchel, dark grey cargo trousers, brown boots, same proportions), the same face, expression of awe, pose, framing and soft warm light on his face. Change only the softly blurred door at the right edge of the frame: it becomes the dark weathered wooden arched door with black iron fittings from image 3, standing half open, a soft warm golden glow coming from its opening, gently lighting his face, no glare, his face stays clearly readable. Same hand-painted cinematic style, no text."
   }
  ]
 }
