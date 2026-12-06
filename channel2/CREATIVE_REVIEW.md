@@ -1,5 +1,8 @@
 # Creative direction review (2026-12-06): where Channel 2 drifted from the reference, and the correction
 
+> **Historical (2026-12-06):** the master creative guide is now `CREATIVE_GUIDE.md` (entertainment-first). This file is kept as a record; where it conflicts, the guide wins.
+
+
 Asked by the user before Episode 001's final assembly. Sources compared:
 - the user's reference video, read at 1 frame/s and 2 frames/s;
 - the 18 reference stills;

@@ -1,5 +1,8 @@
 # Second channel, Phase A: artwork results (2026-12-05) - awaiting the user's artistic approval
 
+> **Historical (2026-12-06):** the master creative guide is now `CREATIVE_GUIDE.md` (entertainment-first). This file is kept as a record; where it conflicts, the guide wins.
+
+
 Boards: `channel2/phaseA/character_A.jpg`, `character_B.jpg`, `character_C.jpg`, `environments.jpg`,
 `vector_vs_ai.jpg`, `vector_kit_sheet.jpg`; single images `raw_*.jpg`. All artwork is ours (original designs, prompts
 in `artgen/phaseA.json`); no reference material is in the repo.

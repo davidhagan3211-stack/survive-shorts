@@ -1,5 +1,8 @@
 # Channel 2 production split: GPU for generation, free runners for everything else (2026-12-06, PROPOSED)
 
+> **Historical (2026-12-06):** the master creative guide is now `CREATIVE_GUIDE.md` (entertainment-first). This file is kept as a record; where it conflicts, the guide wins.
+
+
 This needs no new infrastructure: it uses the two RunPod workflows that already exist, each with its spending controls
 and its one-time approval file.
 

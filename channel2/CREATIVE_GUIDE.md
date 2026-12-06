@@ -1,0 +1,245 @@
+# Channel 2 master creative guide: entertainment-first storytelling (user directive, 2026-12-06, permanent)
+
+This guide governs every Channel 2 production from now on. It merges the user's Master Creative Directive with what
+we learned from both creative references (`references/REFERENCE_ANALYSIS.md`) and from Episode 001's failure
+(`stories/door/FAILURE_ANALYSIS.md`).
+
+Earlier specifications are kept as history and are not deleted: `ART_DIRECTION.md`, `CREATIVE_REVIEW.md`,
+`PHASE_A.md`, `PHASE_B_PLAN.md`, `PRODUCTION_PIPELINE.md`. Where they conflict with this guide, this guide wins.
+
+**Priority order: story first, entertainment second, visual execution third, technical complexity last.**
+We do not sell animation quality. We sell an experience worth finishing. The story is the product; animation is
+one tool for delivering it.
+
+## 1. What every video must do
+
+- Make the viewer feel several of these:
+  - curiosity, excitement, suspense or surprise;
+  - amusement, anticipation or wonder;
+  - concern for Kit;
+  - satisfaction at the end.
+- Keep a live question in the viewer's head at every moment, such as:
+  - What happens next?
+  - How is that possible?
+  - How will he get out?
+- When nobody wants the next sentence, we have lost them.
+- Every second earns its place.
+
+## 2. Story selection gate (before anything is generated)
+
+Pitch at least 5 to 10 concepts, compare them critically, and develop only the strongest. Every concept answers
+all of these in writing:
+1. What makes it immediately interesting?
+2. Why would someone stop scrolling?
+3. What question does the viewer want answered?
+4. What is unusual?
+5. What actually happens, beat by beat?
+6. How does it develop?
+7. What surprises?
+8. What is the payoff?
+9. Is it still entertaining with simple illustrations?
+10. Would someone really watch to the end?
+
+Rules:
+- Reject weak concepts before spending money.
+- No cosmetic remakes of earlier stories.
+- Vary the category from episode to episode (list in section 10) and the tone (funny, adventurous, wondrous,
+  unsettling, moving).
+- Not every episode is dark.
+- Fiction is clearly fiction. Factual or historical content must be accurate and labelled as fact.
+
+## 3. Story architecture (flexible, not a template)
+
+- **Hook.** An unusual situation in the very first frame and words.
+- **Development.** Kit decides and acts.
+- **Escalation.** Complications, discoveries, consequences, each bigger than the last.
+- **Payoff.** The central question is answered, or a satisfying, surprising truth arrives.
+- **Button.** Optional: a last small joke or sting after the payoff (a "rule of three" gag, a callback).
+
+Rules:
+- Structures may vary: progression (survival / building), escalating experiments, a rule discovered and then
+  exploited, a mystery solved.
+- **Endings must reward.** No unresolved cliffhanger just to seem deep (Episode 001's ending is the example not to
+  repeat). A twist is fine only after the main question is answered.
+- Kit wins through a **clever, visible trick** whenever the story allows. The trick is set up earlier: plant it
+  and pay it off.
+
+## 4. Opening (the first 2 seconds)
+
+- Frame 0 shows the unusual thing already happening. The first spoken sentence states the premise in plain words,
+  e.g. "Every time you sneeze, you teleport."
+- Never open with:
+  - logos or channel intros;
+  - establishing scenery;
+  - walking;
+  - a character waiting for the narration.
+- Start as late as possible in the event.
+- Starting in the middle of the action, then jumping back, is allowed: reference 1 opens on its payoff image.
+
+## 5. Retention: meaningful progression
+
+- Something meaningful changes **about every 1–3 s**:
+  - new information, a new action or a consequence;
+  - an obstacle, an environment change or a reaction;
+  - progress, or an answer that opens a new question.
+- Fast cutting is not progress. A long shot is right when it builds suspense or helps understanding.
+- **Answer questions as you go** (each answer opens the next question). Don't hoard everything for the last second.
+- Use **patterns**: a repeated mechanic (sneeze → poof → new place; doors open → new world) teaches the viewer the
+  rule in 3 s. Then each repeat only needs one new detail, and breaking the pattern becomes the surprise.
+
+## 6. Visual storytelling
+
+- **Mute test before every approval.** Without sound the viewer can tell:
+  - who Kit is and what is happening;
+  - what he wants and what he does;
+  - what changes and how it ends.
+- The picture shows the action. The narration adds meaning, humour and the information pictures can't carry.
+  - Never: "Kit builds a shelter" over a shot of him standing by trees.
+  - Instead: gather → tie → cover → shelter as the rain starts (four poses are enough).
+- Density: every shot has a purpose (task, interaction, discovery, reaction, cause → effect, before/after).
+- Delete any shot that only re-shows known information.
+- Signs, counters and diagrams carry information instantly. They are composited text, never AI lettering. Examples:
+  - a "DAY 3" badge;
+  - a thought bubble showing where he is thinking of going;
+  - a map with a dotted path.
+- **Comic sound words** ("POOF!", "DING!", "SPLAT!") and **impact frames** are allowed. Keep them to 1 or 2 per beat.
+
+## 7. Limited animation: pick the cheapest technique that fully tells the moment
+
+| technique | use it for | cost |
+|---|---|---|
+| still illustration (one pose) | reveals, scale, a situation that reads at once | 1 keyframe (~$0.001) |
+| pose-to-pose swap (2–4 stills, same set) | actions in stages: dig → find → lift | 1 keyframe each |
+| push-in / pull-back / pan / parallax (free, composited) | reveal what is outside the frame, build tension, scale | free |
+| expression change (same framing, new face) | reactions and comic timing | 1 keyframe |
+| reaction cut | the consequence of every reveal | 1 keyframe |
+| impact frame (flash, speed lines, shake ≤ 4 frames) | sneezes, hits, landings | free |
+| particles / overlays (smoke, snow, sparkles, sound words) | life, weather, comedy | free |
+| counters, maps, thought bubbles, signs | time jumps, rules, plans | free |
+| montage or time-lapse (3–6 quick stills) | progress, repetition | 1 keyframe per still |
+| image-to-video (Wan) | only where real motion changes the experience: falling, escaping, breaking, transforming, a physical reveal | ~$0.02/clip and 5 min of GPU |
+
+- Shot length follows its purpose: 0.5 s, 1 s, 3 s or longer.
+- Video clips are the exception, not the default. Plan ≤ 25 % of screen time as AI video unless the story needs more.
+
+## 8. Kit (identity locked, performance free)
+
+- Identity stays: navy hair with the curled cowlick, orange hoodie, olive field jacket, compass necklace, his face
+  (`character/master_ref.png`).
+- **Performance is exaggerated but believable.** Name the emotion and its physical cues in prompts, never "subtle":
+  - confusion, curiosity, excitement, fear, frustration, relief;
+  - determination, embarrassment, satisfaction, surprise;
+  - deadpan looks to camera for comedy.
+- Kit **decides and acts**. His actions cause consequences. He is never a tourist walking between pictures.
+- Recurring mannerisms, built up across episodes:
+  - the sceptical one-eyebrow look to camera;
+  - the cowlick reacting (droops, springs, freezes);
+  - the compass as a lucky charm.
+- Secondary characters, animals and creatures are welcome when they improve the story. Keep them simple and
+  readable, and show them partially (hands, back) if consistency would cost too much.
+
+## 9. Look, camera, captions, sound
+
+- **Look.** Illustrated cartoon with:
+  - rich colour and expressive faces;
+  - detailed but readable environments;
+  - clear silhouettes and distinct locations;
+  - warm/cool variety across the episode.
+- Never:
+  - darkness that hides the subject;
+  - photorealism or generic AI fantasy;
+  - repeated poses or empty faces.
+- **Camera by purpose:**
+  - wide = situation and scale; medium = action; close = information; reaction = consequence;
+  - POV = immersion; overhead = geography and progress; extreme close = the extraordinary detail.
+  - Never the same medium "Kit standing and looking" twice in a row.
+  - A repeated composition is allowed only as a deliberate pattern (the elevator doors).
+- **Captions.** Readable pop captions in the safe area, one emphasis colour. The art stays the star.
+- **Narration:**
+  - a person telling an amazing story, conversational;
+  - mixed sentence lengths, no stock dramatic phrases, no repeating what the picture shows;
+  - second person when it puts the viewer inside, otherwise whatever fits.
+  - Voice: the approved Channel 2 narrator (`narrator.json`), no new voice services.
+- **Sound:**
+  - a soundscape per story (not one suspense bed for everything);
+  - object sounds on visible events, comedic timing, deliberate silence.
+  - Original or licensed only (`studio/director/sound.py`, `music.py`).
+
+## 10. Categories (rotate them)
+
+survival, impossible situations, strange discoveries, journeys, hidden places, historical adventures (factual and
+labelled), unexplained phenomena, experiments, transformations, extreme environments, what-ifs, clever
+problem-solving, time travel, lost civilisations, creatures, humorous adventures, extraordinary human experiences.
+
+## 11. Production order (each step a gate; paid steps need the user's approval)
+
+1. **Concepts.** 5–10 concepts answering section 2. Score them, pick and justify. Free.
+2. **Script.** Read aloud at 165–180 wpm. Every line makes you want the next one. Free.
+3. **Storyboard.** Every shot lists:
+   - time and narration;
+   - visible action and the **new information** it adds;
+   - emotional purpose, Kit's expression, environment, camera, SFX;
+   - assets and **technique** (section 7);
+   - why the shot is necessary and what it adds to viewer interest.
+   - Remove every shot that adds nothing. Free.
+4. **Animatic (free).** Placeholder frames (CPU artgen, sketches or existing Kit keyframes), estimated narration
+   timing (`studio/director/est_words.py`), sound words, basic moves and the full cut.
+   - If the animatic is boring, confusing or flat: fix the story, shots and script. **No paid generation from a
+     failing animatic.**
+5. **Creative score + viewer-interest audit** (section 12) on the animatic, with a target of 85/100. Then send the
+   animatic to the user for approval.
+6. **Paid assets** (approved budget only): Kit keyframes (FLUX.2 klein edits), then the narration take
+   (ElevenLabs), then the few video clips the storyboard reserves.
+7. **Assembly.** Free: stills + moves + clips, captions, SFX and music.
+8. **Second audit on the real cut** (score + second-by-second audit + mute test).
+   - Technical QC (`qc/qc_clips.py`) checks defects only. It never decides whether something is good.
+9. Deliver to Telegram with the actual cost, time and an honest assessment. **No automatic publishing.**
+
+## 12. Creative quality control (internal judgement, not a prediction)
+
+| criterion | points |
+|---|---|
+| story concept | 15 |
+| opening hook | 15 |
+| continuous viewer interest | 20 |
+| visual storytelling and clarity | 15 |
+| entertainment and emotional engagement | 15 |
+| ending and payoff | 10 |
+| artwork and brand identity | 5 |
+| narration and sound design | 5 |
+
+- The target is 85. A weak concept, hook or interest score can't be bought back with artwork.
+- Name the exact seconds where interest may drop.
+- Never present an internal score as an audience metric or a viral prediction.
+- **Second-by-second viewer-interest audit.** For every second, ask:
+  - What is happening, and why should the viewer care?
+  - What do they want to know next?
+  - Has this shot already delivered its information? Could it be shorter?
+  - Could it show a more interesting action?
+  - Is it repetitive? Is Kit passive?
+  - Is the narration doing work the picture should do?
+  - Does the ending reward the viewer?
+- Cut, shorten or replace whatever fails. **Runtime follows the story** (typically 30–60 s; never stretched,
+  never crushed).
+
+## 13. Efficiency and safety (unchanged)
+
+- Reuse what works: Kit's assets, FLUX.2 klein keyframes, the RunPod workflows and their spending controls, voice,
+  captions, sound/music, assembly, Telegram, cost tracking, technical QC, channel isolation.
+- Spend on video only where motion improves the experience. Never cut a genuinely entertaining sequence just to
+  save cents.
+- Never:
+  - purchases, subscriptions or budget increases;
+  - persistent GPU instances;
+  - unapproved paid runs;
+  - automatic publishing, or merges outside the development branch.
+- Report estimated and actual cost honestly.
+
+## 14. Learning from real viewers (after publication)
+
+- Read the data:
+  - viewed vs swiped away, retention curve, average view duration and percentage viewed;
+  - completion, rewatches, engagement, subscriber conversion, comments;
+  - performance per category.
+- Treat internal scores as hypotheses. No big decision from one video.
+- Record findings in `LEARNINGS.md` (created with the first published episode).

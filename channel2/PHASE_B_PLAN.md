@@ -1,5 +1,8 @@
 # Phase B: animation proof - DONE 2026-12-05 (run 47552421498, $0.31 spent of $3.75): results in proof_2026-12-05/README.md
 
+> **Historical (2026-12-06):** the master creative guide is now `CREATIVE_GUIDE.md` (entertainment-first). This file is kept as a record; where it conflicts, the guide wins.
+
+
 Goal: a playable 8-12 s cinematic shot sequence. Kit (locked) walks through the illustrated forest, notices the door,
 curiosity turns to confusion, reaches for the handle, the door opens onto light, strong reaction. 9:16,
 1080x1920, 30 fps, with sound.

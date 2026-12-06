@@ -1,5 +1,8 @@
 # Second channel: art direction notes from the user (record of decisions)
 
+> **Historical (2026-12-06):** the master creative guide is now `CREATIVE_GUIDE.md` (entertainment-first). This file is kept as a record; where it conflicts, the guide wins.
+
+
 ## 2026-12-05 "What I want instead" (user feedback, after the reference analysis)
 1. Character: more personality, natural shapes, organic outlines, detailed shading (not geometric clip-art).
 2. Environment: significantly more detail, vegetation, depth and texture (dense painted forests, not flat shapes).

@@ -1,5 +1,7 @@
 # Channel 2 generation notes: what works, what doesn't (from Phase B and Phase B v2, 2026-12-05/06)
 
+> Since 2026-12-06 (`CREATIVE_GUIDE.md` section 7): stills, pose swaps and composited moves are the default; Wan clips only where real motion changes the experience. These notes still apply to the clips and keyframes we do make.
+
 ## Best settings so far
 - **Keyframes:** FLUX.2 klein 4B on an RTX A5000 (`c2-gpu-bench.yml`, `first_ok`), 720x1280. References: Kit's
   master and the scene's start frame. 2 seeds, picked by eye. ~16 s per image with 2-3 references, ~$0.002 per image.

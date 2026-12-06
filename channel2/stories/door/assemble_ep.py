@@ -40,10 +40,10 @@ for i, s in enumerate(cut["shots"]):
     p = out / f"part{i:02d}.mp4"
     run("ffmpeg", "-loglevel", "error", "-y", "-i", src, "-vf",
         f"trim=start={a},setpts=(PTS-STARTPTS)*{speed:.4f},"
-        "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,tpad=stop_mode=clone:stop_duration=1,"
+        "minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1,fps=30,tpad=stop_mode=clone:stop_duration=2,"
         f"trim=duration={slot},setpts=PTS-STARTPTS,scale=1080:1920:flags=lanczos,setsar=1"
         + (f",{s.get('grade', cut.get('grade'))}" if s.get("grade", cut.get("grade")) else ""),
-        "-an", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-r", FPS, p)
+        "-an", "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-r", FPS, "-frames:v", round(slot * FPS), p)
     parts.append(p)
     print(f"{tid}: slot {slot:.2f} s, take {avail:.2f} s usable, speed {speed:.2f}")
 end = cut["shots"][-1]["t"][1]
@@ -72,6 +72,16 @@ c = cut["calendar"]                                  # the year appears where th
 ev.append(f"Dialogue: 1,{ts(c['at'])},{ts(c['until'])},M,{{\\pos({c['x']},{c['y_month']})\\frz{c['rot']}\\fad(220,0)}}JUNE")
 ev.append(f"Dialogue: 1,{ts(c['at'] + 0.12)},{ts(c['until'])},Y,{{\\pos({c['x']},{c['y_year']})\\frz{c['rot']}\\fad(260,0)}}2046")
 ass = ass.rstrip("\n") + "\n" + "\n".join(ev) + "\n"
+lines = []
+for ln in ass.split("\n"):                          # clip every caption to the last picture frame (hard cut to black)
+    if ln.startswith("Dialogue:"):
+        f = ln.split(",", 3); hms = lambda x: sum(float(v) * m for v, m in zip(x.split(":"), (3600, 60, 1)))
+        if hms(f[1]) >= end:
+            continue
+        if hms(f[2]) > end:
+            f[2] = ts(end); ln = ",".join(f)
+    lines.append(ln)
+ass = "\n".join(lines)
 (out / "captions.ass").write_text(ass)
 fonts = pathlib.Path(__file__).resolve().parents[3] / "assets" / "fonts"
 run("ffmpeg", "-loglevel", "error", "-y", "-i", out / "picture.mp4", "-vf",
