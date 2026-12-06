@@ -1,0 +1,10 @@
+{
+ "_doc": "User approval 2026-12-06: 'I approve both steps, subject to a combined maximum expenditure of $3 USD.' Step 2 = Phase B v2 video clips (15, Wan 2.2 I2V A14B). Step 1 spent $0.051; step 2 cap $2.00; combined <= $2.06 <= $3. Real worst case for the one pod that runs: 0.40 x 100/60 = $0.67.",
+ "approved_usd": 2.00,
+ "max_hourly": 0.40,
+ "max_minutes": 100,
+ "gpus": ["NVIDIA GeForce RTX 3090", "NVIDIA GeForce RTX 4090", "NVIDIA RTX A5000"],
+ "shots": "channel2/phaseB2/shots.json",
+ "cut": "channel2/phaseB2/cut.json",
+ "reuse_run": "47552421498"
+}
