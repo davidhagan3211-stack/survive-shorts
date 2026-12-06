@@ -1,0 +1,119 @@
+{
+ "_doc": "Phase B v2 clips (PROPOSED, not approved): Wan 2.2 I2V A14B + lightx2v; first/last-frame conditioning (--end-img) for walk, reach and open; the suspicion close-up continues from the last frame of the approved c3 take 3. Prompts describe only what is visible (no names, no 'face/hair' words in shots without a face). Order: take 1 of every shot, then the 3+3-step A/B variants, then takes 2 and 3.",
+ "defaults": {
+  "w": 720,
+  "h": 1280,
+  "frames": 49,
+  "high_steps": 2,
+  "low_steps": 2,
+  "flow_shift": 5.0,
+  "offload": true
+ },
+ "clips": [
+  {
+   "id": "w_t1",
+   "start": "channel2/phaseB2/keyframes/w_start.png",
+   "end": "channel2/phaseB2/keyframes/w_end.png",
+   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 801
+  },
+  {
+   "id": "s_t1",
+   "start": "channel2/phaseB2/keyframes/s_suspicion_start.png",
+   "prompt": "Close-up, static camera. The young man's eyes narrow in suspicion, his gaze moves down to the right towards something off-screen, he blinks slowly once, his eyebrows draw together, he leans his head slightly forward and tilts it, his lips press together, then his eyebrows lift a little in decision and he takes a small breath. Hair strands move in the breeze, leaves sway softly behind him. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 811
+  },
+  {
+   "id": "r_t1",
+   "start": "channel2/phaseB2/keyframes/r_start.png",
+   "end": "channel2/phaseB2/keyframes/r_end.png",
+   "prompt": "Static medium side shot. The young man at the left reaches his right arm forward to the black iron ring handle of the dark wooden door, his fingers curl around the iron ring one by one and grip it firmly, his wrist tightens, his eyes stay on the handle. Only he and the door are in the frame. Moss and ferns sway gently. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 821
+  },
+  {
+   "id": "o_t1",
+   "start": "channel2/phaseB2/keyframes/o_start.png",
+   "end": "channel2/phaseB2/keyframes/o_end.png",
+   "prompt": "Static medium-wide shot. Gripping the iron ring handle, the young man leans back and pulls; the heavy wooden door swings slowly open towards him, turning on its iron hinges at its right edge; soft warm light spreads from the widening gap across the ground and onto him; he takes a step back, his eyebrows rise and his eyes widen in surprise, his face stays clearly visible and naturally lit. Leaves stir in the air from the door. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 831
+  },
+  {
+   "id": "x_t1",
+   "start": "channel2/phaseB2/keyframes/x_start.png",
+   "prompt": "Close-up, static camera. Soft warm light from the right on the young man's face; his surprise turns into awe: his eyes widen and shine, he blinks once, his eyebrows rise, his lips part, he breathes in and leans back slightly. The light flickers gently and stays soft, his face always clearly readable. Hair moves in a soft breeze. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 841
+  },
+  {
+   "id": "w_steps33",
+   "start": "channel2/phaseB2/keyframes/w_start.png",
+   "end": "channel2/phaseB2/keyframes/w_end.png",
+   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 900,
+   "high_steps": 3,
+   "low_steps": 3
+  },
+  {
+   "id": "o_steps33",
+   "start": "channel2/phaseB2/keyframes/o_start.png",
+   "end": "channel2/phaseB2/keyframes/o_end.png",
+   "prompt": "Static medium-wide shot. Gripping the iron ring handle, the young man leans back and pulls; the heavy wooden door swings slowly open towards him, turning on its iron hinges at its right edge; soft warm light spreads from the widening gap across the ground and onto him; he takes a step back, his eyebrows rise and his eyes widen in surprise, his face stays clearly visible and naturally lit. Leaves stir in the air from the door. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 901,
+   "high_steps": 3,
+   "low_steps": 3
+  },
+  {
+   "id": "w_t2",
+   "start": "channel2/phaseB2/keyframes/w_start.png",
+   "end": "channel2/phaseB2/keyframes/w_end.png",
+   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 802
+  },
+  {
+   "id": "s_t2",
+   "start": "channel2/phaseB2/keyframes/s_suspicion_start.png",
+   "prompt": "Close-up, static camera. The young man's eyes narrow in suspicion, his gaze moves down to the right towards something off-screen, he blinks slowly once, his eyebrows draw together, he leans his head slightly forward and tilts it, his lips press together, then his eyebrows lift a little in decision and he takes a small breath. Hair strands move in the breeze, leaves sway softly behind him. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 812
+  },
+  {
+   "id": "r_t2",
+   "start": "channel2/phaseB2/keyframes/r_start.png",
+   "end": "channel2/phaseB2/keyframes/r_end.png",
+   "prompt": "Static medium side shot. The young man at the left reaches his right arm forward to the black iron ring handle of the dark wooden door, his fingers curl around the iron ring one by one and grip it firmly, his wrist tightens, his eyes stay on the handle. Only he and the door are in the frame. Moss and ferns sway gently. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 822
+  },
+  {
+   "id": "o_t2",
+   "start": "channel2/phaseB2/keyframes/o_start.png",
+   "end": "channel2/phaseB2/keyframes/o_end.png",
+   "prompt": "Static medium-wide shot. Gripping the iron ring handle, the young man leans back and pulls; the heavy wooden door swings slowly open towards him, turning on its iron hinges at its right edge; soft warm light spreads from the widening gap across the ground and onto him; he takes a step back, his eyebrows rise and his eyes widen in surprise, his face stays clearly visible and naturally lit. Leaves stir in the air from the door. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 832
+  },
+  {
+   "id": "x_t2",
+   "start": "channel2/phaseB2/keyframes/x_start.png",
+   "prompt": "Close-up, static camera. Soft warm light from the right on the young man's face; his surprise turns into awe: his eyes widen and shine, he blinks once, his eyebrows rise, his lips part, he breathes in and leans back slightly. The light flickers gently and stays soft, his face always clearly readable. Hair moves in a soft breeze. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 842
+  },
+  {
+   "id": "w_t3",
+   "start": "channel2/phaseB2/keyframes/w_start.png",
+   "end": "channel2/phaseB2/keyframes/w_end.png",
+   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 803
+  },
+  {
+   "id": "r_t3",
+   "start": "channel2/phaseB2/keyframes/r_start.png",
+   "end": "channel2/phaseB2/keyframes/r_end.png",
+   "prompt": "Static medium side shot. The young man at the left reaches his right arm forward to the black iron ring handle of the dark wooden door, his fingers curl around the iron ring one by one and grip it firmly, his wrist tightens, his eyes stay on the handle. Only he and the door are in the frame. Moss and ferns sway gently. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 823
+  },
+  {
+   "id": "o_t3",
+   "start": "channel2/phaseB2/keyframes/o_start.png",
+   "end": "channel2/phaseB2/keyframes/o_end.png",
+   "prompt": "Static medium-wide shot. Gripping the iron ring handle, the young man leans back and pulls; the heavy wooden door swings slowly open towards him, turning on its iron hinges at its right edge; soft warm light spreads from the widening gap across the ground and onto him; he takes a step back, his eyebrows rise and his eyes widen in surprise, his face stays clearly visible and naturally lit. Leaves stir in the air from the door. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 833
+  }
+ ]
+}
