@@ -75,8 +75,8 @@
     "start": "REUSE keyframes/r_start.png + o_start.png + o_end.png",
     "end": "REUSE"
    },
-   "takes": 0,
-   "notes": "reuse rt_t2 (reach, trimmed) and the best take of the door-open retake (run 47672510368) if they match the establishing door; else 2 new takes from the same keyframes"
+   "takes": 2,
+   "notes": "reuse rt_t2 (reach, trimmed, QC clean). The door-open retake (run 47672510368) produced no clip (4090 pod hit its 45-min deadline before the first clip, $0.24), so 2 door-open takes from o_start -> o_end (the user's chosen end frame) go into the story's clip run."
   },
   {
    "id": "d5",

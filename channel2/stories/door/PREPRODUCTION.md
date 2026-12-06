@@ -63,7 +63,7 @@ credits, one take. The 3 MP3s go to Telegram.
 | item | estimate | cap I'd ask you to approve |
 |---|---|---|
 | keyframes: ~50 images in 2-3 A5000 batches (measured ~$0.013 per 8-image batch) | $0.05-0.10 | $0.25 |
-| clips: 33 takes + ~8 retakes (measured $0.026 per clip on a 3090) in 2-3 pods of <= 100 min | $0.90-1.15 | $1.75 |
+| clips: 35 takes + ~8 retakes (measured $0.026 per clip on a 3090) in 2-3 pods of <= 100 min | $0.90-1.15 | $1.75 |
 | ElevenLabs: auditions ~700 + final ~560 credits | credits only | no purchase |
 | assembly, QC, music, SFX, captions, Telegram | free runners | $0 |
 | **total** | **~$1.00-1.25** | **$2.00 maximum** |
