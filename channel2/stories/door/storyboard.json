@@ -1,12 +1,12 @@
 {
- "_doc": "Storyboard draft 1 (2026-12-06, for approval). line = SCRIPT.md row. Times follow the estimated narration; they are re-fitted to the real voice take before any clip is generated. takes = Wan takes to generate (0 = reused).",
- "duration": 34.6,
+ "_doc": "Storyboard v2 (2026-12-06): timed to the final narration (Brian, voice run 47686383513, tightened to 35.67 s: --max 0.2 24:0.35 81:0.5 88:0.55). 17 shots; no shot exceeds a clip's 2.88 usable seconds. takes = Wan takes (0 = reused).",
+ "duration": 36.0,
  "shots": [
   {
    "id": "d1",
    "t": [
     0.0,
-    2.4
+    2.9
    ],
    "line": 1,
    "camera": "Low wide, static, slight upward angle",
@@ -24,8 +24,8 @@
   {
    "id": "d2",
    "t": [
-    2.4,
-    4.6
+    2.9,
+    5.3
    ],
    "line": 2,
    "camera": "Medium, camera behind the door looking back at Kit",
@@ -43,8 +43,8 @@
   {
    "id": "d3",
    "t": [
-    4.6,
-    6.2
+    5.3,
+    7.8
    ],
    "line": 3,
    "camera": "Insert, hand and wood only (no face)",
@@ -62,8 +62,8 @@
   {
    "id": "d4",
    "t": [
-    6.2,
-    8.0
+    7.8,
+    9.4
    ],
    "line": 4,
    "camera": "Medium side, static (REUSE Phase B v2 framing)",
@@ -81,8 +81,8 @@
   {
    "id": "d5",
    "t": [
-    8.0,
-    10.6
+    9.4,
+    11.4
    ],
    "line": 5,
    "camera": "Over the shoulder from behind Kit, through the door frame",
@@ -100,8 +100,8 @@
   {
    "id": "d6",
    "t": [
-    10.6,
-    12.4
+    11.4,
+    13.3
    ],
    "line": 6,
    "camera": "Low insert at floor level",
@@ -119,8 +119,8 @@
   {
    "id": "d7",
    "t": [
-    12.4,
-    14.2
+    13.3,
+    15.5
    ],
    "line": 6,
    "camera": "Medium close, side",
@@ -138,8 +138,8 @@
   {
    "id": "d8",
    "t": [
-    14.2,
-    17.4
+    15.5,
+    18.6
    ],
    "line": 7,
    "camera": "Insert, wall calendar, static",
@@ -157,8 +157,8 @@
   {
    "id": "d9",
    "t": [
-    17.4,
-    20.0
+    18.6,
+    21.2
    ],
    "line": 8,
    "camera": "Medium, bedside",
@@ -176,12 +176,12 @@
   {
    "id": "d10",
    "t": [
-    20.0,
-    22.6
+    21.2,
+    23.4
    ],
    "line": 9,
    "camera": "Insert of the photo, slow natural drift (no zoom)",
-   "visual": "The photo: Kit at ~37, stubble, tired eyes, the same cowlick, the same brass compass on his chest, its glass cracked.",
+   "visual": "The photo in Kit's hands: Kit at ~37, stubble, tired eyes, the same cowlick (approved Older Kit), the brass compass on his chest with cracked glass; Kit's thumb wipes dust off the glass.",
    "action": "still photo; Kit's thumb wipes the glass; then Kit's own hand grabs his compass in frame",
    "environment": "his compass (whole) next to the photo's (cracked)",
    "sound": "low swell",
@@ -193,10 +193,29 @@
    "notes": "needs an OLDER KIT reference (identity kept, age added) shown to the user before any video: not a redesign"
   },
   {
+   "id": "d10b",
+   "t": [
+    23.4,
+    25.9
+   ],
+   "line": 9,
+   "camera": "Close insert, hands only",
+   "visual": "Kit's free hand lifts his own brass compass from his chest and holds it beside the photo: the same compass, his whole, the photo's cracked.",
+   "action": "hand rises -> lifts compass -> holds it next to the photo, a tremble",
+   "environment": "dust motes in the window light",
+   "sound": "soft metallic tick of the compass, low swell",
+   "keyframes": {
+    "start": "NEW: Kit's hand lifting his compass beside the photo frame",
+    "end": null
+   },
+   "takes": 2,
+   "notes": "hands-only prompt"
+  },
+  {
    "id": "d11",
    "t": [
-    22.6,
-    25.0
+    25.9,
+    28.5
    ],
    "line": 10,
    "camera": "Close-up, Kit's face; then insert of the bedroom doorway",
@@ -214,8 +233,8 @@
   {
    "id": "d12",
    "t": [
-    25.0,
-    27.2
+    28.5,
+    29.9
    ],
    "line": 11,
    "camera": "Medium, Kit backs away",
@@ -233,8 +252,8 @@
   {
    "id": "d13",
    "t": [
-    27.2,
-    29.4
+    29.9,
+    31.3
    ],
    "line": 12,
    "camera": "Medium wide, Kit's back to camera",
@@ -252,8 +271,8 @@
   {
    "id": "d14",
    "t": [
-    29.4,
-    30.6
+    31.3,
+    32.4
    ],
    "line": 13,
    "camera": "Close, his hands on the wallpaper",
@@ -271,12 +290,12 @@
   {
    "id": "d15",
    "t": [
-    30.6,
-    34.6
+    32.4,
+    34.7
    ],
    "line": 14,
    "camera": "Over Kit's shoulder towards the bedroom door; hold",
-   "visual": "Light on the landing; a shadow climbs the wall towards the door: a man's silhouette with the same tall cowlick, a compass swinging on its chest. Kit, frozen, in the foreground. Cut to black on 'yours'.",
+   "visual": "Over Kit's shoulder towards the bedroom doorway: warm light on the landing; a shadow climbs the wall: a man's silhouette with the same tall cowlick, a compass swinging on its chest.",
    "action": "shadow grows -> Kit's breath -> cut",
    "environment": "shadow on the wall, dust in the light",
    "sound": "steps stop, one breath, sting, black",
@@ -286,6 +305,25 @@
    },
    "takes": 3,
    "notes": "the punchline must read with the sound off: the cowlick silhouette"
+  },
+  {
+   "id": "d15b",
+   "t": [
+    34.7,
+    36.0
+   ],
+   "line": 14,
+   "camera": "Close-up, Kit's face, then cut to black",
+   "visual": "Kit's face lit by the landing light: realisation, eyes wide, a breath. Cut to black right after 'yours'.",
+   "action": "eyes widen -> breath -> black",
+   "environment": "light from the doorway flickers",
+   "sound": "footsteps stop, breath, sting, silence",
+   "keyframes": {
+    "start": "NEW: Kit close-up, frightened, lit from the doorway",
+    "end": null
+   },
+   "takes": 2,
+   "notes": null
   }
  ]
 }
