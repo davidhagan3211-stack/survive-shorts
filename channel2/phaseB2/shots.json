@@ -14,7 +14,7 @@
    "id": "w_t1",
    "start": "channel2/phaseB2/keyframes/w_start.png",
    "end": "channel2/phaseB2/keyframes/w_end.png",
-   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "prompt": "Static wide shot. The young man in the olive jacket walks with slow, careful steps from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
    "seed": 801
   },
   {
@@ -47,7 +47,7 @@
    "id": "w_steps33",
    "start": "channel2/phaseB2/keyframes/w_start.png",
    "end": "channel2/phaseB2/keyframes/w_end.png",
-   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "prompt": "Static wide shot. The young man in the olive jacket walks with slow, careful steps from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
    "seed": 900,
    "high_steps": 3,
    "low_steps": 3
@@ -65,7 +65,7 @@
    "id": "w_t2",
    "start": "channel2/phaseB2/keyframes/w_start.png",
    "end": "channel2/phaseB2/keyframes/w_end.png",
-   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "prompt": "Static wide shot. The young man in the olive jacket walks with slow, careful steps from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
    "seed": 802
   },
   {
@@ -97,8 +97,7 @@
   {
    "id": "w_t3",
    "start": "channel2/phaseB2/keyframes/w_start.png",
-   "end": "channel2/phaseB2/keyframes/w_end.png",
-   "prompt": "Static wide shot. The young man in the olive jacket walks from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "prompt": "Static wide shot. The young man in the olive jacket walks with slow, careful steps from left to right along the forest path with real forward progress: alternating steps, each boot planting firmly on the ground, heel then toe, his weight shifting from leg to leg, arms swinging opposite to his legs, shoulders turning slightly with each step, hair bouncing, jacket hem and the leather satchel swinging at his hip. Leaves and branches sway in a gentle wind, a few leaves fall, ferns and grass move softly, dust motes float in the sun rays, dappled light and shadows shift slowly. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
    "seed": 803
   },
   {
