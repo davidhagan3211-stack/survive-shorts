@@ -1,0 +1,175 @@
+{
+ "_doc": "Door story keyframe batch A (user approval 2026-12-06: keyframes + clips <= $2.00): forest start frames d1-d3, bedroom and landing set references, Older Kit (age variant of the locked design, for the user's approval). Batch B = interior start frames from the chosen sets; batch C = end frames.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "d1_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3000,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png",
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "Low wide shot from a slightly low angle of a forest path in the same forest and painting style as image 3. In the centre, a single tall arched dark wooden door with black iron hinge straps and a black iron ring handle, like image 2, stands upright ON ITS OWN on a mossy stone threshold between two huge trees: no wall, no house, no building, forest visible on both sides of the door and above it. The young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) enters from the left side of the frame mid-step, his body turned towards the door, looking up at it with a puzzled frown. Mist, shafts of warm light, a few falling leaves. The top quarter of the frame is calm canopy and light, leaving room for a title. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "d1_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3001,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png",
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "Low wide shot from a slightly low angle of a forest path in the same forest and painting style as image 3. In the centre, a single tall arched dark wooden door with black iron hinge straps and a black iron ring handle, like image 2, stands upright ON ITS OWN on a mossy stone threshold between two huge trees: no wall, no house, no building, forest visible on both sides of the door and above it. The young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) enters from the left side of the frame mid-step, his body turned towards the door, looking up at it with a puzzled frown. Mist, shafts of warm light, a few falling leaves. The top quarter of the frame is calm canopy and light, leaving room for a title. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "d2_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3002,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png",
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "Medium shot from BEHIND the free-standing door of image 2 in the forest of image 3: the plain plank back of the door fills the right half of the frame, its iron hinge straps visible; the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) leans round the left edge of the door, his left hand on the door's edge, peering behind it with a puzzled frown and raised eyebrows. Nothing is attached to the door: only forest, ferns and the path around and behind it. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "d2_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3003,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png",
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "Medium shot from BEHIND the free-standing door of image 2 in the forest of image 3: the plain plank back of the door fills the right half of the frame, its iron hinge straps visible; the young man from image 1 (identical face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves, burnt-orange hoodie, brass compass on a leather cord, leather satchel, dark grey cargo trousers, brown boots, same proportions) leans round the left edge of the door, his left hand on the door's edge, peering behind it with a puzzled frown and raised eyebrows. Nothing is attached to the door: only forest, ferns and the path around and behind it. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "d3_start_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3004,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png",
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "Close insert, only a right hand and dark wood, no face, no head: an open palm with fingers spread pressed flat on the dark weathered wooden planks of the door from image 2, just below its black iron ring handle; at the wrist the rolled cuff of an olive-green jacket sleeve over a burnt-orange hoodie cuff, like image 1; at the bottom of the frame a thin line of warm golden light glows from the gap under the door, dust floating in it; moss on the stone threshold. Same painting style as image 3. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "d3_start_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3005,
+   "refs": [
+    "channel2/character/master_ref.png",
+    "channel2/phaseB2/refs/door_ref.png",
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "Close insert, only a right hand and dark wood, no face, no head: an open palm with fingers spread pressed flat on the dark weathered wooden planks of the door from image 2, just below its black iron ring handle; at the wrist the rolled cuff of an olive-green jacket sleeve over a burnt-orange hoodie cuff, like image 1; at the bottom of the frame a thin line of warm golden light glows from the gap under the door, dust floating in it; moss on the stone threshold. Same painting style as image 3. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "set_bedroom_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3006,
+   "refs": [
+    "channel2/phaseB2/keyframes/w_start.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Wide shot of a teenage boy's bedroom that has been abandoned for twenty years: a single bed with a rumpled quilt, a desk under a window, a faded rocket poster and a map pinned on the wall, a paper wall calendar beside the desk, a bedside table with a lamp and a small framed photo, a wooden chair, shelves with books and a model plane. Everything under a thick grey layer of dust, cobwebs in the corners, cold blue-grey daylight through a dirty window, dust motes in the light. In the left wall, the arched dark wooden door with the black iron ring from image 2 stands half open, showing a sunny green forest outside. The same hand-painted cinematic style as image 1, the colours muted by dust, no people. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "set_bedroom_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3007,
+   "refs": [
+    "channel2/phaseB2/keyframes/w_start.png",
+    "channel2/phaseB2/refs/door_ref.png"
+   ],
+   "p": "Wide shot of a teenage boy's bedroom that has been abandoned for twenty years: a single bed with a rumpled quilt, a desk under a window, a faded rocket poster and a map pinned on the wall, a paper wall calendar beside the desk, a bedside table with a lamp and a small framed photo, a wooden chair, shelves with books and a model plane. Everything under a thick grey layer of dust, cobwebs in the corners, cold blue-grey daylight through a dirty window, dust motes in the light. In the left wall, the arched dark wooden door with the black iron ring from image 2 stands half open, showing a sunny green forest outside. The same hand-painted cinematic style as image 1, the colours muted by dust, no people. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "set_landing_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3008,
+   "refs": [
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "View from inside a dusty, dim bedroom through its open interior doorway onto a dark upstairs landing of an old house: old patterned wallpaper, two framed pictures, the top of a wooden staircase going down on the right; warm orange lamplight rising from downstairs throws long shadows up the landing wall; dust in the air. The same hand-painted cinematic style as image 1, no people. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "set_landing_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3009,
+   "refs": [
+    "channel2/phaseB2/keyframes/w_start.png"
+   ],
+   "p": "View from inside a dusty, dim bedroom through its open interior doorway onto a dark upstairs landing of an old house: old patterned wallpaper, two framed pictures, the top of a wooden staircase going down on the right; warm orange lamplight rising from downstairs throws long shadows up the landing wall; dust in the air. The same hand-painted cinematic style as image 1, no people. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "kit_older_s1",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3010,
+   "refs": [
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Head-and-shoulders portrait of the young man from image 1 twenty years older, about 37 years old: the same face structure, eyes, nose and ears, the same spiky navy-blue hair with the tall curled cowlick, a few grey strands at the temples, short stubble, tired eyes with faint lines; a worn, patched olive-green field jacket over a burnt-orange hoodie, the same brass compass on a leather cord on his chest, its glass cracked. He looks straight at the viewer with a serious, sad half-smile. Plain warm painted background. The same hand-painted cinematic 2D style as image 1. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "kit_older_s2",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3011,
+   "refs": [
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Head-and-shoulders portrait of the young man from image 1 twenty years older, about 37 years old: the same face structure, eyes, nose and ears, the same spiky navy-blue hair with the tall curled cowlick, a few grey strands at the temples, short stubble, tired eyes with faint lines; a worn, patched olive-green field jacket over a burnt-orange hoodie, the same brass compass on a leather cord on his chest, its glass cracked. He looks straight at the viewer with a serious, sad half-smile. Plain warm painted background. The same hand-painted cinematic 2D style as image 1. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "kit_older_s3",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3012,
+   "refs": [
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Head-and-shoulders portrait of the young man from image 1 twenty years older, about 37 years old: the same face structure, eyes, nose and ears, the same spiky navy-blue hair with the tall curled cowlick, a few grey strands at the temples, short stubble, tired eyes with faint lines; a worn, patched olive-green field jacket over a burnt-orange hoodie, the same brass compass on a leather cord on his chest, its glass cracked. He looks straight at the viewer with a serious, sad half-smile. Plain warm painted background. The same hand-painted cinematic 2D style as image 1. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  },
+  {
+   "id": "kit_older_s4",
+   "model": "klein4b",
+   "w": 720,
+   "h": 1280,
+   "seed": 3013,
+   "refs": [
+    "channel2/character/master_ref.png"
+   ],
+   "p": "Head-and-shoulders portrait of the young man from image 1 twenty years older, about 37 years old: the same face structure, eyes, nose and ears, the same spiky navy-blue hair with the tall curled cowlick, a few grey strands at the temples, short stubble, tired eyes with faint lines; a worn, patched olive-green field jacket over a burnt-orange hoodie, the same brass compass on a leather cord on his chest, its glass cracked. He looks straight at the viewer with a serious, sad half-smile. Plain warm painted background. The same hand-painted cinematic 2D style as image 1. Hand-painted cinematic 2D illustration, rich colours, no text, no letters."
+  }
+ ]
+}
