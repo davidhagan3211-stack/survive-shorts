@@ -1,0 +1,27 @@
+{
+ "_doc": "Episode 001 clip run 2 (user approval 2026-12-06, episode GPU <= $2.00; spent $0.444). Missing takes 1 (d14, d15, d15b, d16), 3 takes of the ending, retakes of d2 (static), d5 (spin), d8 (sleeve fades), d12 (walks out), d15. Worst 2 x 0.30 x 100/60 = $1.00 -> episode worst $1.44.",
+ "approved_usd": 1.0,
+ "max_hourly": 0.3,
+ "max_minutes": 100,
+ "gpus": [
+  "NVIDIA GeForce RTX 3090",
+  "NVIDIA RTX A5000"
+ ],
+ "ids": [
+  "d16_t1",
+  "d14_t1",
+  "d15_t1",
+  "d15b_t1",
+  "d5_t2",
+  "d16_t2",
+  "d2_t2",
+  "d12_t2",
+  "d8_t2",
+  "d16_t3",
+  "d5_t3",
+  "d15_t2"
+ ],
+ "shots": "channel2/stories/door/shots_ep.json",
+ "cut": "channel2/stories/door/cut_ep.json",
+ "reuse_run": "47695823348"
+}
