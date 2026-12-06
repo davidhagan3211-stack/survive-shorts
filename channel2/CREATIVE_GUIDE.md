@@ -13,6 +13,7 @@ one tool for delivering it.
 
 ## 1. What every video must do
 
+- One-minute stories (section 3).
 - Make the viewer feel several of these:
   - curiosity, excitement, suspense or surprise;
   - amusement, anticipation or wonder;
@@ -48,7 +49,38 @@ Rules:
 - Not every episode is dark.
 - Fiction is clearly fiction. Factual or historical content must be accurate and labelled as fact.
 
-## 3. Story architecture (flexible, not a template)
+## 3. Runtime and story architecture (60-second standard, user 2026-12-07, permanent)
+
+**Every Channel 2 video:**
+- ideal runtime **60 s**; acceptable **55–65 s**;
+- **140–175 words** of narration, leaving room for SFX, reactions and dramatic pauses;
+- **30–45 meaningful visual beats**;
+- continuous progression for the whole minute; a complete, satisfying story with a strong ending.
+
+**More story, not slower storytelling.**
+- Never stretch a shorter story. A minute needs more events:
+  - extra situations and unexpected consequences;
+  - clever problem-solving, visual humour and new developments.
+- Every few seconds the viewer gets a new reason to keep watching. Curiosity runs the whole minute, not just the
+  hook and the twist.
+- Use as many illustrations as the story needs. Limited animation is fine; limited storytelling is not.
+- Never reduce artistic detail, environmental variety or expressiveness to save time.
+
+**The ideal 60-second shape** (a guide, not a rigid template):
+
+| time | part | job |
+|---|---|---|
+| 0–3 s | irresistible hook | the extraordinary situation, at once |
+| 3–12 s | discovery | establish the situation through entertaining actions |
+| 12–30 s | adventure and progression | new places, discoveries, humour, consequences |
+| 30–45 s | escalation | rising danger, complications, suspense |
+| 45–55 s | climax and resolution | a satisfying outcome that answers the central question |
+| 55–60 s | final surprise | a memorable reveal, joke or twist |
+
+Timing: estimate at the approved narrator's real pace (Episode 001: 98 words in 35.7 s tightened, ~0.36 s a word)
+with `studio/director/est_words.py` or the same arithmetic. Re-time from the actual take.
+
+### Story architecture (flexible)
 
 - **Hook.** An unusual situation in the very first frame and words.
 - **Development.** Kit decides and acts.
@@ -173,9 +205,9 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
 
 ## 11. Production order (each step a gate; paid steps need the user's approval)
 
-1. **Concepts.** 5–10 concepts answering section 2. Score them, pick and justify. Free.
-2. **Script.** Read aloud at 165–180 wpm. Every line makes you want the next one. Free.
-3. **Storyboard.** Every shot lists:
+1. **Concepts.** 5–10 concepts answering section 2, each with enough events for a full minute. Score them, pick and justify. Free.
+2. **Script.** 140–175 words for 55–65 s (section 3), read aloud at the narrator's pace. Every line makes you want the next one. Free.
+3. **Storyboard.** 30–45 beats. Every shot lists:
    - time and narration;
    - visible action and the **new information** it adds;
    - emotional purpose, Kit's expression, environment, camera, SFX;
@@ -219,8 +251,8 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
   - Is it repetitive? Is Kit passive?
   - Is the narration doing work the picture should do?
   - Does the ending reward the viewer?
-- Cut, shorten or replace whatever fails. **Runtime follows the story** (typically 30–60 s; never stretched,
-  never crushed).
+- Cut, shorten or replace whatever fails. The runtime target is **60 s (55–65 s)**, section 3. Fill it with more
+  story, never padding. A beat that fails the audit is replaced by a better event, not by a longer shot.
 
 ## 13. Efficiency and safety (unchanged)
 
