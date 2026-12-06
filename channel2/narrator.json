@@ -1,0 +1,9 @@
+{
+ "_doc": "Channel 2's narrator (user pick 2026-12-06 from 7 auditions: candidate 4). Separate from Never Solved (studio/narrator.json). Read by studio-voice.yml with -f narrator=channel2/narrator.json. Never substitute another voice without the user's approval.",
+ "provider": "ElevenLabs",
+ "name": "Brian (premade)",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "model": "eleven_v3",
+ "settings": {"stability": 0.5},
+ "delivery": "Deep, cinematic, mysterious second-person storyteller: quiet intrigue on the hook, whispers for clues, rising urgency in danger, a held beat before the twist. Never shouting, never slow documentary."
+}

@@ -3,7 +3,7 @@
  "name": "(working name - to be chosen by the user)",
  "telegram_prefix": "🗝️ CHANNEL 2",
  "publishing_enabled": false,
- "narrator": null,
+ "narrator": "channel2/narrator.json (Brian, nPczCjzI2devNBz1zQrb, user pick 2026-12-06)",
  "format": {
   "aspect": "9:16",
   "width": 1080,
@@ -19,7 +19,8 @@
   "images": "FLUX.2 klein 4B (Apache-2.0) with reference images; FLUX.1-schnell (Apache-2.0)"
  },
  "character_locked": {
-  "commit": "ae975cd", "tag": "character-kit-v1 (pending)",
+  "commit": "ae975cd",
+  "tag": "character-kit-v1 (pending)",
   "sheet": "channel2/character/kit_master_sheet.jpg",
   "approved": "2026-12-05"
  }
