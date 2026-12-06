@@ -1,4 +1,0 @@
-{"_doc": "Phase B v2 door-open retake (within the user's 2026-12-06 approval: revised clips, combined <= $3; spent so far $0.051 + $0.388). All 4 start-only door takes of run 47661633081 rejected (identity drift, satchel lost, door stays shut); these 3 takes use the user's chosen end frame o_end_s4. Worst case 2 x 0.40 x 45/60 = $0.60 -> combined worst $1.04.",
- "approved_usd": 0.60, "max_hourly": 0.40, "max_minutes": 45,
- "gpus": ["NVIDIA GeForce RTX 3090", "NVIDIA GeForce RTX 4090"],
- "shots": "channel2/phaseB2/shots_open.json", "cut": "channel2/phaseB2/cut.json", "reuse_run": "47661633081"}
