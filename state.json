@@ -337,7 +337,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -433,14 +433,17 @@
       [
        1796682698,
        "script v1 + budget approved"
+      ],
+      [
+       1796682700,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null
     }
    },
-   "queue": [
-    "ep12"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep12",
    "last_ideas_date": "2026-12-07",
    "counter": 12,
    "ledger": [],
