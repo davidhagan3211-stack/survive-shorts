@@ -455,10 +455,11 @@ def shaft_hero(t):
         (T["quick"], dict(y=300, face="worried", look=(0.3, 0.6)), "io"),
         (T["kick"], dict(y=380, face="scared"), "io"),
         (T["three"] - 0.3, dict(y=900, face="scared", look=(0.0, -0.9)), "in"),
-        (T["three"] + 0.8, dict(y=1300, face="surprised", look=(0.9, 0.2)), "io"),
-        (T["socks"], dict(y=1420, face="surprised", look=(-0.6, 0.3)), "io"),
-        (T["phone"], dict(y=1520, face="neutral", look=(0.2, 0.8)), "io"),
-        (T["ten"], dict(y=1650, face="surprised", look=(0.6, 0.4)), "io"),
+        (T["three"] + 1.2, dict(y=1250, face="surprised", look=(0.9, 0.2)), "io"),
+        (T["lost"] + 0.6, dict(y=1450, face="surprised", look=(-0.8, 0.4)), "lin"),
+        (T["socks"], dict(y=1600, face="surprised", look=(0.6, -0.3)), "io"),
+        (T["phone"], dict(y=1700, face="neutral", look=(0.2, 0.8)), "io"),
+        (T["ten"], dict(y=1800, face="surprised", look=(0.6, 0.4)), "io"),
         (T["alone"], dict(y=4050, face="worried", look=(0.6, 0.2)), "io"),
         (T["alone"] + 0.25, dict(face="shock", look=(1.0, 0.0)), "snap"),
         (T["gary"] + 0.6, dict(face="surprised", look=(1.0, 0.0)), "io"),
@@ -475,6 +476,8 @@ def shaft_hero(t):
     q.update(tread(t, amp, 1.8 if T["kick"] < t < T["three"] else 1.0))
     if T["pit"] < t:                                         # rising: arms up, legs dangle
         q.update(hf=(190, -250), hb=(-190, -250), ff=(26, 212), fb=(-26, 212), open_f=True, open_b=True)
+    if T["remember"] + 0.5 <= t < T["shake"]:                # the idea: a hand goes up
+        q.update(hf=(150, -300), open_f=False)
     if T["ret"] <= t < T["phone"] - 0.1:                     # holds the retainer up: ew
         q.update(hf=(150, -170), face="annoyed", look=(0.9, -0.3))
     q["blink"] = blink(t, 1.3) if q.get("face") not in ("shock", "scared") else 0
@@ -485,7 +488,8 @@ def shaft_hero(t):
 def gary_pose(t):
     keys = [(T["alone"], dict(y=4080, x=GARY_X + 60, face="neutral", look=(-1, 0)), "lin"),
             (T["gary"] + 0.3, dict(face="happy", hf=(230, -230), look=(-1, 0)), "io"),            # waves
-            (T["since"], dict(face="neutral", hf=(60, 30)), "io"),
+            (T["since"], dict(face="neutral", hf=(60, 30), hb=(-280, -160), look=(1, -0.2)), "io"),     # points at his day count
+            (T["remember"], dict(hb=(-60, 30), look=(-1, 0)), "io"),
             (T["book"], dict(face="thinking", look=(-0.8, 0.6)), "io"),
             (T["pit"], dict(y=4080, face="surprised", look=(0, -1)), "lin"),
             (T["faster"], dict(y=2100, face="happy", look=(0, -1), x=GARY_X - 40), "in"),
@@ -592,7 +596,7 @@ def shot_phone(t):
         q = shaft_shot(t, cam, depth_a=lambda y: 60, phone=ph,
                        lights=[(cam.S((HX + 200, p["y"] + 120))[0] * SS, cam.S((HX + 200, p["y"] + 120))[1] * SS, 500, 0.6)])
         return q, dict(sfx=[(T["phone"] + 0.1, "buzz")])
-    return screen_insert(t, "MUM", ["2,048 missed calls"], ring=True), {}
+    return screen_insert(t, "MUM", ["2,048", "missed calls"], ring=True), {}
 
 
 def screen_insert(t, title, lines, ring=False, button=None, done=None, tap_at=None):
@@ -609,7 +613,7 @@ def screen_insert(t, title, lines, ring=False, button=None, done=None, tap_at=No
     d.rounded_rectangle((x0 - 14, y0 - 14, x1 + 14, y1 + 14), radius=70, fill=rig.INK)
     d.rounded_rectangle((x0, y0, x1, y1), radius=60, fill=(30, 30, 38))
     d.rounded_rectangle((x0 + 30, y0 + 70, x1 - 30, y1 - 70), radius=36, fill=(236, 244, 255))
-    panel_text(fr, (x0 + 50, y0 + 140, x1 - 50, y0 + 520), [(title, 96), *[(l, 44, (90, 96, 110)) for l in lines]], bg=None)
+    panel_text(fr, (x0 + 50, y0 + 140, x1 - 50, y0 + 620), [(title, 110), *[(l, 66, (90, 96, 110)) for l in lines]], bg=None)
     if ring:
         for j, (cx, col) in enumerate(((x0 + 160, (230, 60, 70)), (x1 - 160, (60, 180, 90)))):
             d.ellipse((cx - 70, y1 - 330, cx + 70, y1 - 190), fill=col, outline=rig.INK, width=6)
