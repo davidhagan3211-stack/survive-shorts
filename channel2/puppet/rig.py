@@ -407,6 +407,18 @@ def _head(pen, J, p, t):
         for k in (0.3, 0.6):
             pen.cap([Hd((-30 + 30 * k, -104 - 126 * k)), Hd((40 - 40 * k, -112 - 118 * k))], 8, b2, outline=False)
         pen.ell(*Hd((0, -236)), 14, 14, b2)
+    if ST.get("pilot_cap"):                         # (2026-12-07, plane story) peaked cap: crown, band, badge, brim
+        a, b2 = ST["pilot_cap"]
+        pen.poly([Hd(q) for q in bez((-84, -50), (-60, -150), (40, -140)) + bez((40, -140), (110, -120), (96, -62))], a)
+        pen.poly([Hd(q) for q in ((-82, -54), (96, -66), (94, -46), (-80, -34))], (30, 30, 36), ow=4)
+        pen.poly([Hd(q) for q in ((60, -52), (140, -48), (132, -30), (58, -38))], (24, 24, 30), ow=4)
+        pen.ell(*Hd((30, -98)), 14, 11, b2, ow=3)
+    if p.get("o2mask"):                             # (2026-12-07) yellow oxygen cup over nose + mouth, elastic to the ear
+        pen.curve([Hd(q) for q in bez((40, 36), (-10, -10), (-58, 14))], 5, (230, 230, 220))
+        pen.poly([Hd(q) for q in ellipse_pts(52, 40, 40, 36)], (250, 205, 40), ow=5)
+        pen.poly([Hd(q) for q in ellipse_pts(60, 40, 18, 15)], (225, 170, 20), outline=False)
+        if p.get("o2tube", True):
+            pen.curve([Hd(q) for q in bez((60, 74), (70, 150), (40, 260))], 6, (240, 240, 235))
 
 
 # ---------------------------------------------------------------- public

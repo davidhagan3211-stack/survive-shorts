@@ -481,6 +481,30 @@ for e in ev:
     elif ty == "hum":
         n = int(float(e.get("dur", 1.5)) * SR); kk = np.arange(n) / SR
         add((np.sin(2 * np.pi * 110 * kk) + 0.5 * np.sin(2 * np.pi * 165 * kk)) * np.sin(np.pi * kk / kk[-1]) ** 2, s, 0.08 * g)
+# ---- additions 2026-12-07 (Channel 2, plane window): a record scratch, a balloon squeak, oxygen masks dropping, tyres
+#      touching down; beds "cabin" (engine drone), "gale" (decompression roar), "high_wind", "cold_cabin", "cockpit",
+#      "apron", "terminal"
+for e in ev:
+    s, ty = at(e["f"]), e["type"]
+    g = float(e.get("gain", 1.0))
+    if ty == "scratch":                                   # a vinyl record scratch: two fast pitch swoops of noise
+        for k, (f0, f1) in enumerate(((900, 2600), (2400, 700))):
+            n = int(0.16 * SR); kk = np.arange(n) / SR
+            car = np.sin(2 * np.pi * (f0 + (f1 - f0) * kk / kk[-1]) * kk)
+            add(bandpass(noise(n), 600, 5000) * (0.5 + 0.5 * car) * env(n, 0.005, 0.06) * 1.4, s + int(k * 0.15 * SR), 0.45 * g)
+    elif ty == "inflate":                                 # a rubbery balloon squeak, rising
+        tone(s, 260, 620, 0.5, 0.09 * g, 0.0)
+        tone(s + int(0.05 * SR), 390, 900, 0.4, 0.05 * g, 0.1)
+    elif ty == "masks":                                   # panels pop open down the cabin: a ripple of clacks + rattles
+        for k in range(9):
+            clonk(s + int(k * 0.07 * SR), 700 + 60 * (k % 3), 0.35 * g)
+            click(s + int((k * 0.07 + 0.03) * SR), 0.25 * g)
+    elif ty == "touchdown":                               # tyres meet the runway: two chirps + a rumble
+        for k in (0, 0.18):
+            n = int(0.18 * SR); add(bandpass(noise(n), 1200, 5000) * env(n, 0.002, 0.08) * 1.4, s + int(k * SR), 0.4 * g)
+        n = int(2.0 * SR); add(lowpass(noise(n), 150) * env(n, 0.05, 0.9) * 2.0, s, 0.5 * g)
+
+
 BEDS = sorted(board.get("beds", []))
 for i, (b0, kind) in enumerate(BEDS):
     b1 = BEDS[i + 1][0] if i + 1 < len(BEDS) else DUR
@@ -529,6 +553,21 @@ for i, (b0, kind) in enumerate(BEDS):
         x = bandpass(noise(n), 250, 2200) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.5 * kk)) * 0.09
     elif kind == "frozen":                                # time stopped: near silence, a faint high ring
         x = np.sin(2 * np.pi * 3100 * kk) * 0.006 + lowpass(noise(n), 200) * 0.015
+    elif kind == "cabin":                                 # (2026-12-07) a cruising airliner: low engine drone + air hiss
+        x = lowpass(noise(n), 180) * 0.35 + bandpass(noise(n), 800, 3000) * 0.025 + np.sin(2 * np.pi * 96 * kk) * 0.006
+    elif kind == "gale":                                  # decompression: a huge roar of air through the hole
+        x = (lowpass(noise(n), 400) * 0.9 + bandpass(noise(n), 600, 4000) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.7 * kk) ** 2) * 0.12)
+        x *= np.clip(1.4 - kk / max(1.0, kk[-1]) * 0.7, 0.4, 1.0)
+    elif kind == "high_wind":                             # outside the plane: a steady rushing wind
+        x = bandpass(noise(n), 200, 2200) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.2 * kk)) * 0.12
+    elif kind == "cold_cabin":                            # after the rush: wind whistling at the hole + the drone
+        x = lowpass(noise(n), 180) * 0.25 + bandpass(noise(n), 1500, 4000) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.3 * kk) ** 2) * 0.03
+    elif kind == "cockpit":                               # the flight deck: fans, a faint warning tone
+        x = lowpass(noise(n), 300) * 0.2 + bandpass(noise(n), 1000, 3000) * 0.02
+    elif kind == "apron":                                 # on the ground: idling engines far off, a light breeze
+        x = lowpass(noise(n), 250) * 0.18 + bandpass(noise(n), 300, 1500) * 0.03
+    elif kind == "terminal":                              # a gate lounge: soft crowd murmur
+        x = bandpass(noise(n), 250, 2200) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.4 * kk)) * 0.06
     else:
         continue
     L[a:b] += x * fade; R[a:b] += x * fade
