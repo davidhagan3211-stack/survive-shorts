@@ -1,0 +1,79 @@
+{
+ "_doc": "Submarine rescue story ep12 (2026-12-07): background plates (FREE CPU). The hero, partner, subs, ROV, rope, hatch, ships, helicopter, divers, gauge, CO2 puffs, bubbles, water effects and the record sign are drawn by channel2/puppet code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_seabed",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9400,
+   "p": "A dark empty seabed 480 metres down seen from just above the silt: soft grey-brown sediment with ripples and small rocks, a few pale sea cucumbers and a drifting fish, deep blue-black water above fading to nothing, faint shafts of far-off blue light, eerie and lonely. Nothing artificial on the seabed. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sphere_cabin",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9410,
+   "p": "The empty cramped interior of a tiny two-person submarine: a round glass acrylic sphere viewed from inside, two small seats, a panel of dials, switches and a small round fan vent, a dim green gauge glowing, cables and a handle, deep blue-black water pressing against the glass outside, cosy but claustrophobic. Nobody inside. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_water_column",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9420,
+   "p": "Looking down through the open ocean water column on the way to the deep: bright turquoise at the top, darkening to navy and then black at the bottom, rising bubbles and drifting plankton, a few silver fish far away, shafts of light fading with depth. Nothing else. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sea_hoist",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9430,
+   "p": "An overcast grey-blue open sea on a windy morning seen from a low angle: choppy waves, whitecaps, heavy clouds, a clear empty horizon, flat light, an empty stretch of water with room in the middle for a ship and a lifting crane to be added later. No ship, no boat. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_night_search",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9440,
+   "p": "A dark night sea seen from above like a moody painted map: black water with silver moonlight streaks, a dramatic cloudy sky with a bright moon, white wave crests, a faint far-off lighthouse glow on the horizon, calm and tense. No ships, no boats, no helicopter. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_murk_deep",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9450,
+   "p": "Dark murky deep water with drifting sediment clouds and soft particles of marine snow, a faint dim glow in the middle distance as if from distant lights, the silty seabed barely visible at the bottom, cold blue-green tones, mysterious and tense. Nothing artificial. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_ascent",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9460,
+   "p": "Rising through the ocean toward the surface: deep blue water brightening to turquoise and gold near the top, rays of sunlight, a shimmering mirror-like underside of the waves above, streams of tiny bubbles and a few small fish, hopeful and glowing. Nothing artificial. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sunset_sea",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9470,
+   "p": "A calm open sea at sunset seen from just above the water: a huge orange and pink sky, gentle rolling swell with golden glints, a low sun on the horizon, long warm reflections, hopeful relief. Empty water, no ship, no boat. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_ship_deck",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9480,
+   "p": "The empty wide steel deck of a research ship at golden sunset: orange railings, coiled ropes, a small yellow crane, life rings, wet planks and warm light, an open sea behind the rail, a blank flat wall panel without writing, cheerful and celebratory. Nobody on deck. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}
