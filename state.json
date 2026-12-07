@@ -250,11 +250,11 @@
     "blob": "cQu5_xwNzc29Cv45tagOJcS4fQv1WRIbYJmaHLq4LzLrofeZ4KqgFcsXr4BnTsO9BVKzK2Gh10G24Nhv5LvwozXc9NnFP9bOoOwvUDqspLSNrCnpCPUbj1heXZiBJ4U_PBB7MABjHLzl1Sjg9uuzEQEupOx-73K1ByW8V1CpBGGaqktL0A8DTLTMUZdw9_jN_xyKmkAJDv8RiR4"
    },
    "test_video_id": "kHivuP9J7Rw",
-   "private_test_ok": true,
-   "public_check": "locked"
+   "private_test_ok": true
   }
  },
  "migrations": [
-  "json-fix-1"
+  "json-fix-1",
+  "visibility-404-1"
  ]
 }
