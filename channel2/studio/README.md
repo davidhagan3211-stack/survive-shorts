@@ -1,25 +1,29 @@
 # Telegram content studio (Channel 2: Minute Mayhem)
 
-Run the channel from your phone with plain replies, the same way as the Roblox story bot. Administration is
-automatic; the creative and money decisions stay yours.
+Minute Mayhem runs by itself, like the Roblox story bot: two videos a day, seven days a week. Telegram gives you
+updates and optional control; nothing needs you daily.
 
 ```
-09:00 UK: 5 ideas, top-rated first
-  reply 1-5 | "new" (5 fresh ones) | "skip" (no video today) | your own idea ("What if ...")
-  no reply in 60 min = #1 is made (auto-pick; switch it off in /settings), only within the monthly caps
--> research + script (Claude Code) -> production (plates, Joey, film, captions, sound, overlay, QC): no approval
-   needed inside the caps; over the cap it stops and asks
--> the finished video in Telegram (title, description, runtime, credits used)
-   reply "post" | "schedule 6pm" | "redo" | "reject" | or describe the changes
--> YouTube (MinuteMayhemTV) + the link; analytics after 24 h, 72 h, 7 days
+per slot (UK): ideas 09:00 -> public 12:00     ideas 14:00 -> public 19:00
+  5 ideas, top-rated first (the 2:00 pm list avoids the morning's topic)
+  reply 1-5 | "new" (5 fresh ones) | "skip" (no video this slot) | your own idea ("What if ...")
+  no reply in 60 min = #1 is made (auto-pick; switch it off in /settings)
+-> credit check (the monthly cap AND the real ElevenLabs balance; too few = slot skipped, you're told)
+-> research + script (Claude Code) -> production (plates, Joey, film, captions, sound, overlay, QC): unchanged
+-> quality gate (gate.py): technical checks + an independent Claude fact and creative review (>= 75/100)
+   pass -> PUBLIC upload at the slot's time (a late video goes up when ready) -> the video + link + title,
+           description and credits in Telegram -> analytics after 24 h, 72 h, 7 days
+   fail -> NOT published; one picture-only correction (no new narration, no credits) -> gate again
+           -> still failing: it waits for you: "post" | "schedule 6pm" | "redo" | "reject" | or describe changes
 ```
 
-Visible commands: /ideas /status /queue /drafts /analytics /pause /resume /settings. Advanced controls are in
-/settings: idea time, auto-pick, "ask me before producing" (script approval), caps, spending, scheduled videos,
-test mode, cancel, YouTube connection and tests.
+Visible commands: /status /pause /resume /analytics /costs /settings. /pause stops everything automatic (ideas,
+auto-picks, productions, uploads). /settings has the times, auto-pick, auto-publish, "ask me before producing",
+the credit cap, ideas now, queue, drafts, scheduled videos, test mode, cancel and the YouTube connection.
 
 The production method is unchanged: `c2-studio-produce.yml` (Claude Code writes the story with the creative guide,
-one Joey take, free plates, `film.py`, overlay, QC) exactly as for the plane and cruise videos.
+one Joey take, free plates, `film.py`, overlay, QC) exactly as for the plane and cruise videos. Only `gate.py` was
+added after it.
 
 ## Parts
 
@@ -31,9 +35,11 @@ one Joey take, free plates, `film.py`, overlay, QC) exactly as for the plane and
 | `listen.py` | The always-on loop (GitHub Actions `c2-studio-bot.yml`, ~5 h 45 min per run, then hands over to a fresh run). |
 | `ai.py`, `prompts/` | Ideas and scripts by Claude Code with web research (your existing Claude plan). |
 | `produce.py`, `mockmeta.py`, `cli.py` | Production helpers; `c2-studio-produce.yml` runs the production. |
+| `gate.py`, `prompts/gate.md` | The quality gate before any automatic upload (technical checks + independent fact/creative review). |
+| `credits.py` | The real ElevenLabs balance (`c2-credits.yml` at each slot; again right before the paid take). |
 | `youtube.py`, `webauth.py`, `docs/oauth/` | YouTube Data/Analytics APIs; the iPhone connection (OAuth web flow, encrypted hand-over, sealed login); `c2-studio-publish.yml` uploads and reports. `youtube_auth.py` = old Chromebook sign-in. |
 | `channels.json` | One entry per channel. Each channel has its own YouTube login, narrator, guide, history, queue, budget, schedule and analytics. Only Channel 2 is active. |
-| `test_bot.py` | Offline end-to-end tests (fake Telegram, mock AI, no spending): `python3 channel2/studio/test_bot.py`. |
+| `test_bot.py`, `test_gate.py` | Offline end-to-end tests (fake Telegram, mock AI, no spending): `python3 channel2/studio/test_bot.py`. |
 
 ## Safety (built in, tested in `test_bot.py`)
 
@@ -45,18 +51,21 @@ one Joey take, free plates, `film.py`, overlay, QC) exactly as for the plane and
     message's button, can't start a second production, upload or payment.
   - At most one production runs at a time (workflow concurrency group as well).
 - **Money:**
-  - Nothing paid starts without **Approve + produce**. The estimate (ElevenLabs credits, $) is on the button.
-  - Monthly caps (`channels.json` budget, changeable in /settings) are checked before every production. Over the
-    cap, it waits and tells you.
-  - A revision reuses the approved voice take. If your changes need new narration, it stops and asks.
+  - Monthly caps (`channels.json`: 10,000 ElevenLabs credits, $0 cash) are checked before a pick, after the
+    script and before every production; the real ElevenLabs balance (shared with the stickman bot) is read at each
+    slot and right before the paid take. Not enough = the slot is skipped and you're told. The bot never raises a
+    cap, buys credits or upgrades anything.
+  - A revision (and the automatic correction) reuses the voice take. If changes need new narration, it stops and
+    asks.
 - **Publishing:**
-  - Nothing goes to YouTube without **Approve + publish** and a confirmation.
-  - Every new version needs a fresh approval; earlier versions are kept.
-  - Public API publishing stays OFF until a private test upload worked and you switch it on.
-- **Test mode (default ON):**
-  - Productions are mock runs that deliver the existing cruise video, so you can try every button for free.
-  - Uploading a test-mode video is refused.
-  - Switch to real productions in /settings.
+  - Automatic public uploads (your standing authorisation, 2026-12-07) happen only for real productions whose
+    quality gate passed, on the confirmed channel, with public publishing switched on. `youtube.py` refuses an
+    automatic upload without a passed gate (defence in depth). Never mock videos, test cards or the cruise video.
+  - One upload per version: state checks plus a hidden tag (episode, version, file fingerprint); a failed upload
+    retries once by itself.
+  - Two videos never get the same publish time; earlier versions are kept.
+- **Test mode:** productions are mock runs delivering the existing cruise video; they are never uploaded. Off since
+  2026-12-07 (real productions).
 
 ## Hosting: why GitHub Actions, and its limits
 

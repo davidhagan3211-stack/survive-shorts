@@ -120,13 +120,13 @@ def test_flow():
     assert len(s.store.load()["jobs"]) == 1
     run_jobs(s)
     text, rows = tg.last()
-    assert "Today's video ideas" in text and rows is None and "60 minutes" in text
+    assert "of today: ideas" in text and rows is None and "60 minutes" in text
     first = text.split("\n1. ")[1].split("\n")[0]
     assert first.startswith("Test idea") and first.endswith(".5: What if the Moon vanished?")   # score 85 = #1
     # "new" -> a fresh list; the old one is closed (a late "1" can't pick from it)
     msg(s, "new")
     run_jobs(s)
-    assert "Today's video ideas" in tg.last()[0]
+    assert "of today: ideas" in tg.last()[0]
     c = s.ch(s.store.load())
     assert c["batches"][-2]["closed"] == "new" and not c["batches"][-1].get("closed")
     # "2" picks; a double "2" does nothing more
@@ -178,11 +178,11 @@ def test_auto_pick_skip_custom_schedule():
     s.busy = lambda: busy[0]
     s.tick()
     run_jobs(s)
-    assert not any("Today's video ideas" in t for t, _ in tg.sent)
+    assert not any("of today: ideas" in t for t, _ in tg.sent)
     clock.t += 1800
     busy[0] = False
     s.tick()
-    assert "Today's video ideas" in tg.last()[0]
+    assert "of today: ideas" in tg.last()[0]
     clock.t += 3500
     s.tick()
     assert not s.ch(s.store.load())["episodes"]                     # not yet 60 minutes since sending
@@ -198,7 +198,7 @@ def test_auto_pick_skip_custom_schedule():
     s.tick()
     run_jobs(s)
     msg(s, "skip")
-    assert "no video today" in tg.last()[0]
+    assert "no video for this slot" in tg.last()[0]
     clock.t += 7200
     s.tick()
     assert len(s.ch(s.store.load())["episodes"]) == 1
@@ -220,13 +220,14 @@ def test_auto_pick_skip_custom_schedule():
     clock.t += 3700
     s.tick()
     assert "monthly cap" in tg.last()[0] and len(s.ch(s.store.load())["episodes"]) == 1
-    # a custom idea by ordinary message; over the cap -> a budget decision instead of production
+    # a custom idea by ordinary message; over the cap -> skipped (never a budget increase by itself), kept in drafts
     msg(s, "What if you were stuck in a lift for a week?")
     run_jobs(s)
     c = s.ch(s.store.load())
     e = [x for x in c["episodes"].values() if "lift" in c["ideas"][x["idea"]]["title"]][0]
-    assert e["status"] == "script_ready" and "Budget decision" in tg.last()[0]
+    assert e["status"] == "saved" and "Skipped" in tg.last()[0] and "Nothing was spent" in tg.last()[0]
     s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("credit_budget", 100000))
+    tap(s, f"e:open:{e['id']}")                                     # the user may still make it later
     msg(s, "approve")
     assert ep_of(s, e["id"])["status"] in ("queued", "producing")
     # short unclear text with nothing waiting -> help, not a production
@@ -252,27 +253,28 @@ def test_queue_budget_pause_schedule():
     s, tg, disp, clock = setup(approval=True)
     clock.t = datetime(2026, 12, 8, 7, 0, tzinfo=UK).timestamp()
     eids = []
-    for k in range(3):
+    for k in range(4):
         msg(s, "/custom")
         msg(s, f"What if test {k}?")
         run_jobs(s)
         eids.append(sorted(s.ch(s.store.load())["episodes"], key=lambda x: int(x[2:]))[-1])
     msg(s, "/pause")
-    for k in range(3):
+    for k in range(4):
         tap(s, f"sc:ok:{eids[k]}:1")
     assert not [d for d in disp if d[0] == "c2-studio-produce.yml"]
     c = s.ch(s.store.load())
     assert c["queue"] == eids
     tap(s, f"q:top:{eids[2]}")
     tap(s, f"q:rm:{eids[1]}")
-    assert s.ch(s.store.load())["queue"] == [eids[2], eids[0]]
-    # budget: cap below the estimate -> waits with one warning
+    tap(s, f"q:top:{eids[3]}")
+    assert s.ch(s.store.load())["queue"] == [eids[3], eids[2], eids[0]]
+    # budget: cap below the estimate -> that production is skipped (kept in drafts), the user is told
     def cap(st):
         s.ch(st)["settings"]["credit_budget"] = 10
     s.store.transact(cap)
     msg(s, "/resume")
     assert not [d for d in disp if d[0] == "c2-studio-produce.yml"]
-    assert sum("⏸" in t for t, _ in tg.sent) == 1
+    assert sum("⏭ Skipped" in t for t, _ in tg.sent) == 1 and ep_of(s, eids[3])["status"] == "saved"
     s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("credit_budget", 100000))
     s.tick()
     prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
@@ -527,7 +529,173 @@ def test_iphone_connect():
     print("iphone connect ok")
 
 
+PASS = {"pass": True, "facts_ok": True, "fact_problems": [], "creative_score": 82, "creative_problems": [],
+        "technical_problems": [], "fix_notes": "", "summary": "Facts check out; strong hook; score 82."}
+
+
+def real_setup():
+    s, tg, disp, clock = setup()
+    s.store.transact(lambda st: s.ch(st).update(youtube_channel={"id": "UCmm", "title": "MinuteMayhemTV"}))
+    s.store.transact(lambda st: s.ch(st)["settings"].update(public_allowed=True, test_mode=False))
+    return s, tg, disp, clock
+
+
+def at(clock, h, m=0, day=8):
+    clock.t = datetime(2026, 12, day, h, m, tzinfo=UK).timestamp()
+
+
+def produce(s, eid, gate, clock=None, path="v.mp4"):
+    """What c2-studio-produce.yml reports at the end."""
+    s.video_ready(eid, {"title": "T", "description": "D", "hashtags": ["#shorts"], "duration": 61,
+                        "telegram_path": path, "gate": gate}, 0 if ep_of(s, eid)["videos"] else 790)
+
+
+def test_two_slots_autopublish():
+    """Fully automatic (user, 2026-12-07): two slots a day, auto-pick, quality gate, automatic public upload at
+    12:00 / 19:00 (late = when ready), one picture-only correction on a failed gate, never a mock video."""
+    s, tg, disp, clock = real_setup()
+    at(clock, 8, 59)
+    s.tick()
+    assert not s.store.load()["jobs"]
+    at(clock, 9, 0)
+    s.tick()
+    s.tick()
+    jobs = list(s.store.load()["jobs"].values())
+    assert len(jobs) == 1 and jobs[0]["slot"] == 0 and jobs[0]["date"] == "2026-12-08"
+    assert ("c2-credits.yml", {}) in disp                                    # the real balance, at each slot
+    run_jobs(s)
+    assert "Video 1 of today" in tg.last()[0] and "12:00" in tg.last()[0]
+    # nobody answers: the top-rated idea after 60 minutes, production starts by itself (real mode)
+    at(clock, 10, 1)
+    s.tick()
+    run_jobs(s)
+    c = s.ch(s.store.load())
+    e1 = next(iter(c["episodes"].values()))
+    assert e1["slot"] == 0 and datetime.fromtimestamp(e1["slot_target"], UK).hour == 12
+    prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
+    assert len(prods) == 1 and prods[0][1]["mode"] == "real"
+    # finished at 11:20 and passed the gate: scheduled public for 12:00, no "post" needed
+    at(clock, 11, 20)
+    produce(s, e1["id"], PASS)
+    ups = [d for d in disp if d[0] == "c2-studio-publish.yml"]
+    assert len(ups) == 1 and ups[0][1]["action"] == "schedule"
+    assert datetime.fromtimestamp(int(ups[0][1]["publish_at"]), UK).strftime("%H:%M") == "12:00"
+    e = ep_of(s, e1["id"])
+    assert e["status"] == "uploading" and e["approvals"][-1]["auto"] is True and "passed the quality" in tg.last()[0]
+    assert not tg.files                                         # the video is sent with the link, after the upload
+    s.published(e1["id"], "yt1", "private", publish_at=int(ups[0][1]["publish_at"]), video_path="/tmp/v.mp4")
+    s.published(e1["id"], "yt1", "private", publish_at=int(ups[0][1]["publish_at"]), video_path="/tmp/v.mp4")
+    assert tg.files == [("video", "/tmp/v.mp4")] and "goes public at" in tg.last()[0]
+    assert "TITLE: T" in tg.last()[0] and "790" in tg.last()[0]
+    at(clock, 12, 1)
+    s.tick()
+    s.tick()
+    assert sum("Now public" in t for t, _ in tg.sent) == 1 and ep_of(s, e1["id"])["status"] == "published"
+    # 14:00: the second slot; its ideas are told to differ from today's first video
+    at(clock, 14, 0)
+    s.tick()
+    j2 = [j for j in s.store.load()["jobs"].values() if j.get("slot") == 1][0]
+    assert e1["title"] in j2["note"]
+    run_jobs(s)
+    assert "Video 2 of today" in tg.last()[0] and "19:00" in tg.last()[0]
+    msg(s, "3")
+    run_jobs(s)
+    e2 = [e for e in s.ch(s.store.load())["episodes"].values() if e["slot"] == 1][0]
+    # the gate fails: NOT published; one picture-only correction (same narration, no credits) starts by itself
+    at(clock, 17, 0)
+    bad = dict(PASS, **{"pass": False, "creative_score": 61, "creative_problems": ["8-12 s: static wide shot"],
+                       "fix_notes": "Replace the static wide at 8-12 s with a tracking shot."})
+    produce(s, e2["id"], bad)
+    e = ep_of(s, e2["id"])
+    prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
+    assert e["status"] == "producing" and e["revision"]["auto"] and "tracking shot" in e["revision"]["notes"]
+    assert prods[-1][1] == {"ep": e2["id"], "version": "2", "mode": "real"} and "NOT published" in tg.last()[0]
+    assert len([d for d in disp if d[0] == "c2-studio-publish.yml"]) == 1
+    # the corrected version passes at 19:40 (late): public now, when ready
+    at(clock, 19, 40)
+    produce(s, e2["id"], PASS)
+    up = [d for d in disp if d[0] == "c2-studio-publish.yml"][-1][1]
+    assert up == {"ep": e2["id"], "version": "2", "action": "publish"}
+    # an upload failure retries once by itself, then waits for the user
+    s.publish_failed(e2["id"], "HTTPError 503")
+    assert [d for d in disp if d[0] == "c2-studio-publish.yml"][-1][1]["action"] == "publish"
+    s.publish_failed(e2["id"], "HTTPError 503")
+    assert ep_of(s, e2["id"])["status"] == "review" and "nothing was published" in tg.last()[0]
+    ups_of = lambda: [d for d in disp if d[0] == "c2-studio-publish.yml" and d[1]["action"] in ("publish", "schedule")]
+    n_up = len(ups_of())
+    # next day: the bot was down until 14:30 -> the 09:00 slot is skipped, never made late; 14:00 runs
+    at(clock, 14, 30, day=9)
+    s.tick()
+    jobs = [j for j in s.store.load()["jobs"].values() if j.get("date") == "2026-12-09"]
+    assert [j["slot"] for j in jobs] == [1]
+    run_jobs(s)
+    # a second gate failure after the correction, and a gate that couldn't run: never published, user told
+    msg(s, "1")
+    run_jobs(s)
+    e3 = [e for e in s.ch(s.store.load())["episodes"].values() if e.get("slot") == 1 and e["id"] != e2["id"]][0]
+    s.store.transact(lambda st: s.ch(st)["episodes"][e3["id"]].update(auto_fixed=True))
+    produce(s, e3["id"], bad)
+    assert ep_of(s, e3["id"])["status"] == "review" and "after one automatic correction" in tg.last()[0]
+    assert len(ups_of()) == n_up
+    # pause: no ideas at the slot time, nothing auto-picked, finished videos wait
+    msg(s, "/pause")
+    at(clock, 9, 5, day=10)
+    s.tick()
+    assert not [j for j in s.store.load()["jobs"].values() if j.get("date") == "2026-12-10"]
+    msg(s, "/resume")
+    assert [j for j in s.store.load()["jobs"].values() if j.get("date") == "2026-12-10"]
+    print("two slots / auto-publish / gate ok")
+
+
+def test_credits_and_mock():
+    s, tg, disp, clock = real_setup()
+    # the real ElevenLabs balance is too low (the stickman bot shares the account): the slot is skipped
+    at(clock, 9, 0)
+    s.balance({"remaining": 300, "limit": 30000})
+    s.tick()
+    run_jobs(s)
+    at(clock, 10, 1)
+    s.tick()
+    assert not s.ch(s.store.load())["episodes"] and "ElevenLabs account has 300" in tg.last()[0]
+    # enough again; the production's own check before the paid take finds too few: skipped, nothing booked
+    s.balance({"remaining": 30000, "limit": 30000})
+    msg(s, "What if the Sun went out for a minute?")
+    run_jobs(s)
+    eid = next(iter(s.ch(s.store.load())["episodes"]))
+    assert ep_of(s, eid)["status"] == "producing"
+    s.no_credits(eid, "the ElevenLabs account has 200 credits left")
+    c = s.ch(s.store.load())
+    assert ep_of(s, eid)["status"] == "saved" and not c["active"] and not c["ledger"] and "Skipped" in tg.last()[0]
+    # test mode: a mock video is never published, even with a passed gate
+    s.store.transact(lambda st: s.ch(st)["settings"].update(test_mode=True))
+    tap(s, f"e:open:{eid}")
+    msg(s, "approve")
+    produce(s, eid, PASS)
+    assert ep_of(s, eid)["status"] == "review" and not [d for d in disp if d[0] == "c2-studio-publish.yml"]
+    # auto-publish off: it waits for "post"
+    s.store.transact(lambda st: s.ch(st)["settings"].update(test_mode=False, auto_publish=False))
+    # publish times never collide: two finished videos for the same slot get 12:00 and 19:00
+    s2, tg2, disp2, clock2 = real_setup()
+    at(clock2, 8, 0)
+    def two(st):
+        c = s2.ch(st)
+        for k, eid in enumerate(("ep1", "ep2")):
+            c["episodes"][eid] = {"id": eid, "status": "uploading" if k == 0 else "producing", "slot": 0,
+                                  "slot_target": s2.slot_time(c, 0, "2026-12-08"), "youtube": {}, "videos": [],
+                                  "publish_target": s2.slot_time(c, 0, "2026-12-08") if k == 0 else None}
+    s2.store.transact(two)
+    c = s2.ch(s2.store.load())
+    assert datetime.fromtimestamp(s2.publish_time(c, "ep2"), UK).hour == 19
+    from bot import parse_slots
+    assert parse_slots("09:00 12:00 14:00 19:00") == [{"ideas": "09:00", "publish": "12:00"},
+                                                       {"ideas": "14:00", "publish": "19:00"}]
+    assert parse_slots("09:00 09:30") is None and parse_slots("14:00 19:00 09:00 12:00") is None
+    print("credits / mock / times ok")
+
+
 if __name__ == "__main__":
+    test_two_slots_autopublish()
+    test_credits_and_mock()
     test_auto_pick_skip_custom_schedule()
     test_iphone_connect()
     test_youtube_connection()

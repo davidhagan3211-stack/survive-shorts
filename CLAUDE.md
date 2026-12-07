@@ -37,9 +37,7 @@ GitHub Pages callback `docs/oauth/` -> encrypted hand-over via ntfy.sh -> `webau
 `C2_YT_WEB_CLIENT_ID/_SECRET` in the Never Solved Google project; refresh token sealed in the studio state; codes and
 tokens never in Telegram). Guide: `channel2/studio/YOUTUBE_SETUP.md`. The
 channel id is confirmed by the user in Telegram and stored in the studio state; Never Solved is refused.
-Simplified to the Roblox bot's way (user, 2026-12-07): 9am ideas, plain replies (1-5 / new / skip / own idea; no reply in 60 min = top-rated if auto-pick is on), no script approval within the monthly caps (over the cap it asks), finished video -> reply post / schedule 6pm / redo / reject / changes; nothing goes to YouTube without that reply. Production method unchanged. Test mode (mock productions) is ON
-until the user switches it off. Plane v2 + cruise = the approved baseline; the user publishes the cruise video
-personally (never re-upload it). Tests: `python3 channel2/studio/test_bot.py`.
+**Fully automatic, two videos a day (user, 2026-12-07, later; replaces the reply-to-post flow):** ideas at 09:00 and 14:00 UK (1-5 / new / skip / own idea; no reply in 60 min = top-rated idea), research + script + production with no approvals inside the monthly caps (10,000 ElevenLabs credits, $0; the real ElevenLabs balance is checked by `credits.py` before the paid take; too few = the slot is skipped and the user told; the bot never raises a cap), then the quality gate `gate.py` (technical checks + an independent Claude fact/creative review, score >= 75), then a PUBLIC upload at 12:00 / 19:00 (late = when ready) and the video + link in Telegram. Gate fail = one picture-only correction, then it waits for the user (post / schedule / redo / reject / changes). Never mock videos or test cards. Commands: /status /pause /resume /analytics /costs /settings. Production method unchanged. Test mode is OFF (real productions). Plane v2 + cruise = the approved baseline; the user publishes the cruise video personally (never re-upload it). Tests: `python3 channel2/studio/test_bot.py`.
 
 ## Studio (3D) engine: the approved look is LOCKED (user decision, 2026-12-03)
 

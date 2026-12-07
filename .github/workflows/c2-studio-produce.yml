@@ -1,7 +1,9 @@
-# Telegram studio: one production, started by the studio bot after the user's "Approve and produce" (never by
-# itself). mode=mock (test mode): reports the stages and delivers the existing cruise video, spends nothing.
-# mode=real: Claude Code writes the story folder -> one Joey take (ElevenLabs credits, approved) -> free plates
-# (c2-artgen) -> Claude Code builds film.py, renders on this runner, reviews, delivers the video to Telegram.
+# Telegram studio: one production, started by the studio bot (a picked idea within the monthly limits; the user's
+# standing authorisation, 2026-12-07). mode=mock (test mode): reports the stages and delivers the existing cruise
+# video, spends nothing, never published. mode=real: Claude Code writes the story folder -> the real ElevenLabs
+# balance is checked (too few credits = the slot is skipped, nothing spent) -> one Joey take -> free plates
+# (c2-artgen) -> Claude Code builds film.py, renders on this runner, reviews -> the quality gate (technical checks +
+# an independent fact and creative review, gate.py) -> the studio publishes it only if the gate passed.
 name: c2-studio-produce
 run-name: studio produce ${{ inputs.ep }} v${{ inputs.version }} (${{ inputs.mode }})
 on:
@@ -109,6 +111,14 @@ jobs:
           git add "channel2/stories/$SLUG" "channel2/artgen/${SLUG}_plates.json"
           git commit -qm "studio $EP: story folder for $SLUG" || true
           for i in 1 2 3; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - name: Enough ElevenLabs credits? (too few = skip the slot, nothing spent)
+        if: steps.w.outputs.revision == 'false'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SLUG: ${{ steps.w.outputs.slug }}
+        run: |
+          set -euo pipefail
+          python3 channel2/studio/credits.py check "$(python3 channel2/studio/produce.py credits "$SLUG")" --ep "$EP"
       - name: One narrator take (Joey; first version only)
         if: steps.w.outputs.revision == 'false'
         env:
@@ -183,6 +193,12 @@ jobs:
           python3 channel2/studio/produce.py film-prompt "$EP" "$SLUG" "$PWD/voice" "$PWD/plates_raw" "$PWD/out" > prompt.md
           claude -p "$(cat prompt.md)" --dangerously-skip-permissions --max-turns 600 --output-format text | tail -5
           python3 channel2/studio/produce.py check-film out
+      - name: Quality gate (technical checks + independent fact and creative review; decides auto-publishing)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          python3 channel2/studio/gate.py "$EP" "$SLUG" out voice | tail -40 || true
+          test -s out/gate.json || echo '{"pass": false, "error": "the quality gate crashed"}' > out/gate.json
       - name: Commit film code (never voice or renders)
         run: |
           git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com
@@ -195,12 +211,12 @@ jobs:
           name: studio-video-${{ inputs.ep }}-v${{ inputs.version }}
           path: out/
           retention-days: 90
-      - name: Deliver to Telegram for approval
+      - name: Deliver to the studio (publishes automatically only if the gate passed)
         run: |
           set -euo pipefail
           CREDITS=$(test "${{ needs.write.outputs.revision }}" = true && echo 0 || python3 channel2/studio/produce.py credits "$SLUG")
           python3 channel2/studio/produce.py finish-meta out/meta.json "${{ github.run_id }}" "studio-video-$EP-v$VER"
-          python3 channel2/studio/cli.py video-ready "$EP" --video out/video.mp4 --meta out/meta.json --credits "$CREDITS"
+          python3 channel2/studio/cli.py video-ready "$EP" --video out/video.mp4 --meta out/meta.json --credits "$CREDITS" --gate out/gate.json
 
   report-failure:
     needs: [write, plates, film]

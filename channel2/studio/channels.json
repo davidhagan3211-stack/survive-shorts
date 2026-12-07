@@ -12,7 +12,7 @@
     "secret_prefix": "C2_YT",
     "default_privacy": "private",
     "public_allowed": false,
-    "_public_allowed_doc": "false until a private test upload is confirmed AND the Google project may publish publicly (unaudited API projects are locked to private). Then the user flips it.",
+    "_public_allowed_doc": "Default for a fresh state: false until the private test and the unlisted visibility test pass and the user switches it on (both passed and it was switched on 2026-12-07; stored in the studio state). With it on, the user authorised automatic public publishing of routine videos that pass the quality gate (2026-12-07).",
     "category_id": "27",
     "made_for_kids": false,
     "contains_synthetic_media": false,
@@ -38,19 +38,40 @@
     "cruise_overboard: What would happen if you fell off a cruise ship at night?"
    ],
    "schedule": {
-    "ideas_time": "09:00",
+    "slots": [
+     {
+      "ideas": "09:00",
+      "publish": "12:00"
+     },
+     {
+      "ideas": "14:00",
+      "publish": "19:00"
+     }
+    ],
+    "_doc": "Two videos a day, seven days a week (user, 2026-12-07): 5 ideas at each idea time, 60 min to reply (else the top-rated idea), public at the publish time if the video passed the quality gate; a late video goes public when ready.",
     "tz": "Europe/London",
     "ideas_enabled": true
    },
    "budget": {
     "monthly_usd": 0,
     "monthly_elevenlabs_credits": 10000,
-    "_doc": "Hard caps: production never starts if the month's spend plus the estimate would pass them; it asks you instead. USD 0 = nothing paid without a new approval."
+    "_doc": "Hard caps: no production starts if the month's spend plus the estimate would pass them, nor if the real ElevenLabs balance is too low; the slot is skipped and the user is told. The bot never raises a cap or buys credits. USD 0 = nothing paid."
    },
    "cost_model": {
     "elevenlabs_credits_per_char": 1.0,
     "retake_margin": 1.0,
     "_doc": "eleven_v3 bills about 1 credit per character of text. Plates (free CPU generator), rendering (free GitHub Actions minutes, public repo) and Claude (your existing subscription token) cost no extra money."
+   },
+   "quality_gate": {
+    "min_creative_score": 75,
+    "duration_s": [
+     45,
+     80
+    ],
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "_doc": "A video is published automatically only if every technical check passes and an independent Claude review finds no factual problem and scores it at least min_creative_score (channel2/studio/gate.py)."
    }
   }
  }

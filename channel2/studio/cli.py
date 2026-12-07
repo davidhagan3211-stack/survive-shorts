@@ -3,6 +3,8 @@
     python3 channel2/studio/cli.py progress EP STAGE
     python3 channel2/studio/cli.py video-ready EP --video PATH --meta META.json --credits N
     python3 channel2/studio/cli.py failed EP "why"
+    python3 channel2/studio/cli.py nocredits EP "why"    the real ElevenLabs balance is too low: skip, tell the user
+    python3 channel2/studio/cli.py balance - BALANCE.json record the ElevenLabs balance (credits.py)
     python3 channel2/studio/cli.py show EP          print the episode record (JSON)
 """
 import argparse
@@ -51,6 +53,7 @@ def main():
     ap.add_argument("arg", nargs="?", default="")
     ap.add_argument("--video")
     ap.add_argument("--meta")
+    ap.add_argument("--gate")
     ap.add_argument("--credits", type=int, default=0)
     ap.add_argument("--usd", type=float, default=0.0)
     a = ap.parse_args()
@@ -61,9 +64,16 @@ def main():
         meta = json.loads(Path(a.meta).read_text()) if a.meta else {}
         meta.setdefault("duration", duration(a.video))
         meta["telegram_path"] = a.video
+        if a.gate:
+            meta["gate"] = json.loads(Path(a.gate).read_text()) if Path(a.gate).exists() else {
+                "pass": False, "error": "the quality gate wrote no report"}
         s.video_ready(a.ep, meta, a.credits, a.usd)
     elif a.cmd == "failed":
         s.production_failed(a.ep, a.arg, run_url() or "", os.environ.get("GITHUB_RUN_ID", ""))
+    elif a.cmd == "nocredits":
+        s.no_credits(a.ep, a.arg)
+    elif a.cmd == "balance":
+        s.balance(json.loads(Path(a.arg).read_text()))
     elif a.cmd == "notify-fail":
         def clear(st):
             c = s.ch(st)

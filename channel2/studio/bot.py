@@ -1,9 +1,13 @@
-"""The Telegram content studio: run the channel from the phone with plain replies, like the Roblox story bot.
+"""The Telegram content studio: Minute Mayhem runs by itself, like the Roblox story bot; Telegram is for updates and
+optional control.
 
-Daily (user, 2026-12-07): 5 scored ideas at the set time -> reply 1-5, "new", "skip" or send your own idea (no reply
-in 60 min = the top-rated idea, if auto-pick is on and it fits the monthly limits) -> research + script (no approval
-needed within the limits) -> production -> the finished video -> reply "post", "schedule 6pm", "redo", "reject" or
-describe changes. It only asks when there's a real problem, a creative decision or a budget increase.
+Fully automatic (user, 2026-12-07, later): TWO videos a day, seven days a week. Each daily slot: 5 ranked ideas at
+its idea time (09:00 and 14:00 UK) -> reply 1-5, "new", "skip" or send your own idea; no reply in 60 min = the
+top-rated idea -> research + script -> production (the approved plane/cruise method, unchanged) -> automatic quality
+gate (technical checks + an independent fact and creative review) -> PUBLIC upload at the slot's time (12:00 and
+19:00 UK; a late video goes up when ready) -> the playable video + link in Telegram. The user explicitly authorised
+automatic public publishing of routine videos within the limits. A video that fails the gate is never published:
+one picture-only correction (no new narration, no credits), then it waits for the user.
 
 Pure logic, no network of its own: it is given a store (store.py), a Telegram client (tg.py), an AI runner
 (ai.py) and a dispatcher (starts GitHub workflows). The listener (listen.py) feeds it updates and clock ticks;
@@ -14,9 +18,11 @@ Safety rules built in (user, 2026-12-07):
 - Every update is processed once (update ids remembered); every button names the episode AND version it acts on and
   only works while the episode is in the state that button belongs to, so a double tap or an old button can never
   start a second production, upload or payment.
-- Paid work (one narrator take) starts only inside the monthly caps you set; anything above them waits for you.
-  Nothing goes to YouTube without your "post"/"schedule" for that exact version; earlier versions are kept.
-- One active production at a time; budget caps from channels.json are checked before a production starts.
+- Paid work (one narrator take) starts only inside the monthly credit cap (10,000 ElevenLabs credits, $0 cash) and
+  only if the ElevenLabs account really has the credits; otherwise the slot is skipped and the user is told. The bot
+  never raises a limit by itself.
+- Automatic uploads only for real productions whose quality gate passed, never mock videos, test cards or
+  unfinished work; one active production at a time; one upload per version (tag + state checks).
 """
 import json
 import re
@@ -29,14 +35,14 @@ ROOT = Path(__file__).resolve().parents[2]
 CFG = json.loads((Path(__file__).parent / "channels.json").read_text())
 UK = ZoneInfo("Europe/London")
 
-COMMANDS = [          # the visible menu (user, 2026-12-07); /start /help /cancel /costs /schedule /review still work
-    ("ideas", "5 new video ideas"), ("status", "What's happening now"), ("queue", "Upcoming productions"),
-    ("drafts", "Saved ideas and videos"), ("analytics", "Channel performance"), ("pause", "Pause production"),
-    ("resume", "Resume production"), ("settings", "Limits, schedule, YouTube, advanced"),
+COMMANDS = [          # the visible menu (user, 2026-12-07, later); /ideas /queue /drafts /schedule /help still work
+    ("status", "What's happening now"), ("pause", "Pause automatic production and publishing"),
+    ("resume", "Resume automatic operation"), ("analytics", "Channel performance"),
+    ("costs", "Credits and spending"), ("settings", "Schedule, limits, YouTube, advanced"),
 ]
-REPLY_HELP = ('Reply in plain words: 1-5 to pick an idea, "new" for 5 fresh ones, "skip" for no video today, or send '
-              'your own idea ("What if ..."). For a finished video: "post", "schedule 6pm", "redo", "reject", or '
-              'describe the changes.')
+REPLY_HELP = ('Reply in plain words: 1-5 to pick an idea, "new" for 5 fresh ones, "skip" to skip this video, or send '
+              'your own idea ("What if ..."). Finished videos that pass the checks publish themselves. For a video '
+              'held back for you: "post", "schedule 6pm", "redo", "reject", or describe the changes.')
 REDO_NOTE = ("Redo: make a better version. Fix the weakest moments you can find (QC notes, pacing, clarity, mute "
              "test, visuals timed to the voice); keep the approved story, narrator, hero and style.")
 PICKS = {"1", "2", "3", "4", "5"}
@@ -77,12 +83,70 @@ class Studio:
         if key in c["settings"]:
             return c["settings"][key]
         sch = self.cfg["schedule"]
-        defaults = {"ideas_time": sch["ideas_time"], "ideas_enabled": sch["ideas_enabled"],
+        defaults = {"slots": sch["slots"], "ideas_enabled": sch["ideas_enabled"],
                     "public_allowed": self.cfg["youtube"]["public_allowed"],
                     "credit_budget": self.cfg["budget"]["monthly_elevenlabs_credits"],
                     "usd_budget": self.cfg["budget"]["monthly_usd"], "test_mode": True,
-                    "auto_pick": True, "script_approval": False}
+                    "auto_pick": True, "script_approval": False, "auto_publish": True}
         return defaults[key]
+
+    # ------------------------------------------------------------------ the two daily slots
+    def slot_time(self, c, k, date, key="publish"):
+        """Timestamp of slot k's idea or publish time on a date ("YYYY-MM-DD", UK)."""
+        slots = self.setting(c, "slots")
+        if k is None or k >= len(slots):
+            return None
+        hh, mm = map(int, slots[k][key].split(":"))
+        d = datetime.strptime(date, "%Y-%m-%d")
+        return int(datetime(d.year, d.month, d.day, hh, mm, tzinfo=UK).timestamp())
+
+    def publish_time(self, c, eid):
+        """When a finished video goes public: its slot's time if that is still ahead and free; a late video goes up
+        now (None); a video without a slot, or whose slot another video holds, takes the next free publish time.
+        Never two videos at the same time."""
+        e = c["episodes"][eid]
+        soon = self.clock() + 900
+        taken = {x.get("publish_target") for x in c["episodes"].values()
+                 if x["id"] != eid and x["status"] in ("uploading", "scheduled") and x.get("publish_target")}
+        pref = e.get("slot_target")
+        if pref and pref not in taken:
+            return pref if pref > soon else None
+        start = now_uk(self.clock)
+        cands = sorted(t for d in range(4) for k in range(len(self.setting(c, "slots")))
+                       for t in [self.slot_time(c, k, (start + timedelta(days=d)).strftime("%Y-%m-%d"))]
+                       if t > max(soon, pref or 0) and t not in taken)
+        return cands[0] if cands else None
+
+    def credits_short(self, c, need):
+        """Why `need` credits can't be spent now (the monthly cap or the real ElevenLabs balance), or None."""
+        spent, cap = self.month_credits(c), self.setting(c, "credit_budget")
+        if cap is not None and spent + need > cap:
+            return (f"~{need:,} credits would pass the monthly cap ({spent:,} of {cap:,} used this month; the bot "
+                    f"never raises it by itself)")
+        el = c.get("elevenlabs") or {}
+        if el.get("remaining") is not None and el.get("at", 0) > self.clock() - 12 * 3600 and el["remaining"] < need:
+            return (f"the ElevenLabs account has {el['remaining']:,} credits left and this needs ~{need:,} (the "
+                    f"stickman bot uses the same account)")
+        return None
+
+    def today_note(self, c):
+        """Ideas for the second slot must differ from the day's first video."""
+        today = now_uk(self.clock).strftime("%Y-%m-%d")
+        titles = [e["title"] for e in c["episodes"].values()
+                  if datetime.fromtimestamp(e.get("created", 0), UK).strftime("%Y-%m-%d") == today
+                  and e["status"] not in ("rejected", "cancelled")]
+        return ("Today's other video is: " + "; ".join(titles) + ". Make all 5 clearly different topics (different "
+                "setting, kind of danger and kind of science).") if titles else ""
+
+    def next_slot_text(self, c):
+        now = self.clock()
+        for d in range(2):
+            day = (now_uk(self.clock) + timedelta(days=d)).strftime("%Y-%m-%d")
+            for k in range(len(self.setting(c, "slots"))):
+                t = self.slot_time(c, k, day, "ideas")
+                if t > now:
+                    return fmt_t(t)
+        return ""
 
     def month_credits(self, c):
         month = now_uk(self.clock).strftime("%Y-%m")
@@ -225,6 +289,13 @@ class Studio:
             c["ideas"][iid] = {"id": iid, "title": text[:120], "hook": "", "concept": "Your own idea.",
                                "why": "", "visuals": "", "cost": "", "status": "offered", "own": True,
                                "created": int(self.clock())}
+            b = open_batch(c)
+            if b:                                  # your idea takes this slot's place (like the Roblox bot)
+                b["closed"] = "own idea"
+                for i in b["ids"]:
+                    if c["ideas"][i]["status"] == "offered":
+                        c["ideas"][i]["status"] = "skipped"
+                c["ideas"][iid].update(slot=b.get("slot"), date=b.get("date"))
             return iid
         iid = self.txn(f, "studio: custom idea")
         return self.select_idea(iid, "your own idea")
@@ -251,19 +322,21 @@ class Studio:
                 for i in b["ids"]:
                     if c["ideas"][i]["status"] == "offered":
                         c["ideas"][i]["status"] = "skipped"
-        self.txn(f, "studio: new ideas")
-        self.request_ideas("new")
+                return b.get("slot"), b.get("date")
+            return None, None
+        slot, date = self.txn(f, "studio: new ideas")
+        self.request_ideas("new", slot=slot, date=date)
 
     def skip_today(self):
         def f(st, c, out):
-            c["last_ideas_date"] = now_uk(self.clock).strftime("%Y-%m-%d")
             b = open_batch(c)
             if b:
                 b["closed"] = "skip"
                 for i in b["ids"]:
                     if c["ideas"][i]["status"] == "offered":
                         c["ideas"][i]["status"] = "skipped"
-            out.append(("send", "OK, no video today. 👍 /ideas whenever you want some.", None))
+            nxt = self.next_slot_text(c)
+            out.append(("send", "OK, no video for this slot. 👍" + (f" Next ideas: {nxt}." if nxt else ""), None))
         self.txn(f, "studio: skip today")
 
     def post_now(self, eid, v, private=False):
@@ -312,9 +385,10 @@ class Studio:
 
     def cmd_help(self, _):
         txt = "\n".join(f"/{c} - {d}" for c, d in COMMANDS) + "\n\n" + REPLY_HELP
-        txt += ("\n\nHow it works: 5 ideas every morning -> you pick (or the top one after 60 min) -> research, "
-                "script and production run by themselves within your monthly limits -> the finished video here "
-                "-> you post, schedule, redo, reject or describe changes. Nothing goes to YouTube without you.")
+        txt += ("\n\nHow it works: two videos a day. 5 ideas at each idea time -> you pick (or the top one after "
+                "60 min) -> research, script and production run by themselves within your monthly limits -> "
+                "quality and fact checks -> public on YouTube at the slot's time, and the video + link come here. "
+                "A video that fails the checks is never published. /pause stops everything automatic.")
         self.flush([("send", txt, MENU)])
 
     def cmd_ideas(self, _):
@@ -355,7 +429,17 @@ class Studio:
         lines.append(f"Queue: {len(c['queue'])}")
         for e in c["episodes"].values():
             if e["status"] in ("review", "script_ready", "uploading", "scheduled", "publish_confirm"):
-                lines.append(f"- {e['title']}: {e['status']}")
+                extra = (f" (public at {fmt_t(e['youtube']['publish_at'])})" if e["status"] == "scheduled" and
+                         e["youtube"].get("publish_at") else "")
+                lines.append(f"- {e['title']}: {e['status']}{extra}")
+        today = now_uk(self.clock).strftime("%Y-%m-%d")
+        lines.append("\nToday's slots (UK):")
+        for k, sl in enumerate(self.setting(c, "slots")):
+            ep = next((e for e in c["episodes"].values() if e.get("slot") == k and
+                       datetime.fromtimestamp(e.get("created", 0), UK).strftime("%Y-%m-%d") == today), None)
+            state = (f"{ep['title']} ({ep['status']})" if ep else
+                     "ideas sent / done" if c.get("slots_done", {}).get(str(k)) == today else "waiting")
+            lines.append(f"{k + 1}. ideas {sl['ideas']}, public {sl['publish']}: {state}")
         self.flush([("send", "\n".join(lines), MENU)])
 
     def cmd_review(self, _):
@@ -429,27 +513,45 @@ class Studio:
         for mo in months[-6:]:
             lines.append(f"{mo}: {sum(x.get('credits', 0) for x in led if x['month'] == mo):,} credits, "
                          f"${sum(x.get('usd', 0) for x in led if x['month'] == mo):.2f}")
+        el = c.get("elevenlabs") or {}
+        if el.get("remaining") is not None:
+            lines.append(f"ElevenLabs account (shared with the stickman bot): {el['remaining']:,} of "
+                         f"{el.get('limit', 0):,} credits left" + (f", resets {fmt_t(el['reset'])}" if el.get("reset")
+                                                                   else "") + f" (checked {fmt_t(el['at'])})")
+        elif el.get("error"):
+            lines.append(f"ElevenLabs balance: not readable ({el['error'][:120]}); the monthly cap still applies.")
+        takes = [x["credits"] for x in led if x.get("credits")]
+        per = int(sum(takes) / len(takes)) if takes else 800
+        left = max(0, self.setting(c, "credit_budget") - m_cr)
+        lines.append(f"A video takes ~{per:,} credits: {left // per} more fit in this month's cap. Two a day for a "
+                     f"month (~60 videos) needs ~{per * 60:,} credits.")
         lines.append("Free: plates (CPU generator), rendering (GitHub Actions, public repo), Claude (your plan).")
-        self.flush([("send", "\n".join(lines), MENU)])
+        self.flush([("send", "\n".join(lines), [[("🔄 Check ElevenLabs balance", "s:bal")]])])
 
     def cmd_settings(self, _):
         c = self.ch(self.store.load())
         on = self.setting(c, "ideas_enabled")
         pub = self.setting(c, "public_allowed")
+        slots = ", ".join(f"ideas {x['ideas']} -> public {x['publish']}" for x in self.setting(c, "slots"))
         txt = (f"Settings ({self.cfg['name']})\n"
-               f"Daily ideas: {'on' if on else 'off'} at {self.setting(c, 'ideas_time')} UK time\n"
+               f"Daily videos: {'on' if on else 'off'}: {slots} (UK time)\n"
                f"Monthly caps: {self.setting(c, 'credit_budget'):,} ElevenLabs credits, ${self.setting(c, 'usd_budget')}\n"
                f"Public publishing through the API: {'allowed' if pub else 'off (private uploads only)'}\n"
                f"YouTube: {yt_line(c)}\n"
                f"Test mode: {'ON (productions are mock runs on an existing video: nothing spent, nothing uploaded)' if self.setting(c, 'test_mode') else 'off (real productions)'}")
         auto, appr = self.setting(c, "auto_pick"), self.setting(c, "script_approval")
-        txt += (f"\nAuto-pick after 60 min: {'on' if auto else 'off'}\n"
+        apub = self.setting(c, "auto_publish")
+        txt += (f"\nAuto-publish after the checks: {'on' if apub else 'off (every video waits for your post)'}"
+                f"\nAuto-pick after 60 min: {'on' if auto else 'off'}\n"
                 f"Script approval before production: {'on' if appr else 'off (straight on within the caps)'}\n"
                 f"Credits used this month: {self.month_credits(c):,}")
-        rows = [[("🕘 Change idea time", "s:time"), (("🔕 Ideas off" if on else "🔔 Ideas on"), "s:ideas")],
+        rows = [[("🕘 Change times", "s:time"), (("🔕 Daily videos off" if on else "🔔 Daily videos on"), "s:ideas")],
                 [(("🤖 Auto-pick: turn off" if auto else "🤖 Auto-pick: turn on"), "s:auto"),
-                 (("📝 Script OK: turn off" if appr else "📝 Ask me before producing"), "s:appr")],
-                [("💷 Change credit cap", "s:cap"), ("💷 Spending", "m:costs"), ("🕒 Scheduled", "m:schedule")],
+                 (("🌍 Auto-publish: turn off" if apub else "🌍 Auto-publish: turn on"), "s:autopub")],
+                [(("📝 Script OK: turn off" if appr else "📝 Ask me before producing"), "s:appr"),
+                 ("💡 Ideas now", "m:ideas")],
+                [("📋 Queue", "m:queue"), ("🗂 Drafts", "m:drafts"), ("🕒 Scheduled", "m:schedule")],
+                [("💷 Change credit cap", "s:cap"), ("💷 Spending", "m:costs")],
                 [(("🎬 Real productions" if self.setting(c, "test_mode") else "🧪 Test mode"), "s:test"),
                  ("✖ Cancel a production", "m:cancel")],
                 [("📱 Connect YouTube", "y:connect"), ("🔗 Check connection", "y:check")]]
@@ -463,14 +565,17 @@ class Studio:
     def cmd_pause(self, _):
         def f(st, c, out):
             c["paused"] = True
-            out.append(("send", "Production paused. Nothing new starts; a production already running finishes its "
-                                "current render and then waits. /resume to continue.", MENU))
+            out.append(("send", "⏸ Paused: no idea lists, auto-picks, productions or automatic uploads start. A "
+                                "production already running finishes, and its video waits for you. /resume to "
+                                "continue.", MENU))
         self.txn(f, "studio: pause")
 
     def cmd_resume(self, _):
         def f(st, c, out):
             c["paused"] = False
-            out.append(("send", "Production resumed.", MENU))
+            nxt = self.next_slot_text(c)
+            out.append(("send", "▶ Resumed: automatic ideas, production and publishing are back on." +
+                        (f" Next ideas: {nxt}." if nxt else ""), MENU))
         self.txn(f, "studio: resume")
         self.tick()
 
@@ -513,15 +618,16 @@ class Studio:
                                             "(UK time).", None)])
             return self.schedule(pend["ep"], pend["v"], ts)
         if kind == "ideas_time":
-            m = re.fullmatch(r"(\d{1,2})[:.](\d{2})", text)
-            if not m or int(m[1]) > 23 or int(m[2]) > 59:
-                return self.flush([("send", "Please send a time like 09:00.", None)])
-            hhmm = f"{int(m[1]):02d}:{m[2]}"
+            slots = parse_slots(text)
+            if not slots:
+                return self.flush([("send", "Please send pairs of times in order, idea time then publish time "
+                                            "(at least 2 hours later), e.g.: 09:00 12:00 14:00 19:00", None)])
 
             def f(st, c, out):
-                c["settings"]["ideas_time"] = hhmm
-                out.append(("send", f"Daily ideas now arrive at {hhmm} UK time.", MENU))
-            return self.txn(f, "studio: idea time")
+                c["settings"]["slots"] = slots
+                out.append(("send", "Daily videos: " + ", ".join(f"ideas {x['ideas']} -> public {x['publish']}"
+                                                                 for x in slots) + " (UK time).", MENU))
+            return self.txn(f, "studio: slot times")
         if kind == "cap":
             if not text.replace(",", "").isdigit():
                 return self.flush([("send", "Please send a whole number of credits, e.g. 10000.", None)])
@@ -555,14 +661,15 @@ class Studio:
             return self.ep_button(k, p[1], p[2], int(p[3]), msg_id)
 
     # --- ideas
-    def request_ideas(self, reason="asked", note=""):
+    def request_ideas(self, reason="asked", note="", slot=None, date=None):
         def f(st, c, out):
             if any(j["kind"] == "ideas" and j["status"] in ("queued", "running") for j in st["jobs"].values()):
                 out.append(("send", "Already thinking of ideas, they'll arrive in a few minutes.", None))
                 return
             jid = f"ideas-{int(self.clock())}-{len(st['jobs'])}"
-            st["jobs"][jid] = {"id": jid, "kind": "ideas", "status": "queued", "reason": reason, "note": note,
-                               "created": int(self.clock())}
+            st["jobs"][jid] = {"id": jid, "kind": "ideas", "status": "queued", "reason": reason,
+                               "note": note or self.today_note(c), "created": int(self.clock()),
+                               "slot": slot, "date": date}
             if reason != "daily":
                 out.append(("send", "Researching fresh ideas (about 3-6 minutes)...", None))
         self.txn(f, "studio: ideas job")
@@ -611,21 +718,29 @@ class Studio:
             eid = self.next_id(c, "ep")
             c["episodes"][eid] = {"id": eid, "idea": iid, "title": i["title"], "status": "researching",
                                   "scripts": [], "videos": [], "approvals": [], "youtube": {}, "analytics": {},
-                                  "created": int(self.clock()), "notes": []}
+                                  "created": int(self.clock()), "notes": [], "slot": i.get("slot"),
+                                  "slot_target": self.slot_time(c, i.get("slot"), i.get("date") or "1970-01-01")}
             self.event(c["episodes"][eid], "idea selected")
             jid = f"script-{eid}-1"
             st["jobs"][jid] = {"id": jid, "kind": "script", "ep": eid, "status": "queued", "notes": "",
                                "created": int(self.clock())}
             auto = not self.setting(c, "script_approval")
+            tgt = c["episodes"][eid]["slot_target"]
+            when = (f" It goes public at {fmt_t(tgt)[-5:]} if it passes the checks" if tgt and
+                    self.setting(c, "auto_publish") else "")
             out.append(("send", f"✅ Making \"{i['title']}\" ({how}).\nResearching and writing it now" +
-                        (", then straight into production within your monthly limits. The finished video comes "
-                         "here (about 2 hours)." if auto else "; the script comes here for your OK first."), None))
+                        (f", then straight into production within your monthly limits.{when}." if auto else
+                         "; the script comes here for your OK first."), None))
         self.txn(f, "studio: select idea")
 
     def settings_button(self, act):
         if act == "time":
             self.store.transact(lambda st: st.__setitem__("pending_input", {"kind": "ideas_time"}), "studio: wait")
-            return self.flush([("send", "Send the new daily time for ideas, e.g. 08:30 (UK time).", None)])
+            return self.flush([("send", "Send the idea time and the publish time of each daily video (UK time), in "
+                                        "order, e.g.: 09:00 12:00 14:00 19:00", None)])
+        if act == "bal":
+            return self.flush([("dispatch", "c2-credits.yml", {}),
+                               ("send", "Checking the ElevenLabs balance (about a minute)...", None)])
         if act == "cap":
             self.store.transact(lambda st: st.__setitem__("pending_input", {"kind": "cap"}), "studio: wait")
             return self.flush([("send", "Send the monthly ElevenLabs credit cap, e.g. 10000.", None)])
@@ -637,6 +752,8 @@ class Studio:
                 c["settings"]["test_mode"] = not self.setting(c, "test_mode")
             if act == "auto":
                 c["settings"]["auto_pick"] = not self.setting(c, "auto_pick")
+            if act == "autopub":
+                c["settings"]["auto_publish"] = not self.setting(c, "auto_publish")
             if act == "appr":
                 c["settings"]["script_approval"] = not self.setting(c, "script_approval")
             if act == "pub":
@@ -1029,13 +1146,16 @@ class Studio:
                     ("send", "Fetching numbers from YouTube...", None)])
 
     # ------------------------------------------------------------------ messages
-    def ideas_msg(self, ideas, auto):
-        lines = ["🎬 Today's video ideas\n"]
+    def ideas_msg(self, ideas, auto, slot=None, publish_at=None):
+        head = (f"🎬 Video {slot + 1} of today: ideas" + (f" (goes public at {fmt_t(publish_at)[-5:]})" if publish_at
+                                                         else "") if slot is not None else "🎬 Video ideas")
+        lines = [head + "\n"]
         for n, i in enumerate(ideas, 1):
             lines.append(f"{n}. {i['title']}\n    {i.get('hook', '')}")
         lines.append("\nReply 1-5 to pick, \"new\" for fresh ideas, or \"skip\" for no video. Or send your own idea.")
-        lines.append("No reply in 60 minutes = I produce the top-rated idea (#1), within your monthly limits." if auto
-                     else "Auto-pick is off: nothing is made until you reply.")
+        lines.append("No reply in 60 minutes = I make the top-rated idea (#1) and publish it when it passes the "
+                     "checks, within your monthly limits." if auto else
+                     "Auto-pick is off: nothing is made until you reply.")
         return "\n".join(lines), None
 
     def script_msg(self, e):
@@ -1078,17 +1198,16 @@ class Studio:
                 return errs
             j["status"] = "done"
             ids = []
+            slot, date = j.get("slot"), j.get("date")
             for i in sorted(ideas[:5], key=lambda i: -int(i.get("score", 0))):     # #1 = the top-rated idea
                 iid = self.next_id(c, "i")
-                c["ideas"][iid] = dict(i, id=iid, status="offered", created=int(self.clock()))
+                c["ideas"][iid] = dict(i, id=iid, status="offered", created=int(self.clock()), slot=slot, date=date)
                 ids.append(iid)
             for b in c["batches"]:                     # only the newest list is open
                 if not b.get("closed"):
                     b["closed"] = "replaced"
             c["batches"].append({"id": jid, "ids": ids, "at": int(self.clock()), "reason": j.get("reason"),
-                                 "sent_at": None})
-            if j.get("reason") == "daily":
-                c["last_ideas_date"] = now_uk(self.clock).strftime("%Y-%m-%d")
+                                 "sent_at": None, "slot": slot, "date": date})
             self.send_batch(c, out)
         errs = self.txn(f, "studio: ideas ready")
         if errs:
@@ -1101,7 +1220,9 @@ class Studio:
         if not b or b.get("closed") or b.get("sent_at") is not None or "sent_at" not in b or self.busy():
             return
         b["sent_at"] = int(self.clock())
-        txt, rows = self.ideas_msg([c["ideas"][i] for i in b["ids"]], self.setting(c, "auto_pick"))
+        tgt = self.slot_time(c, b.get("slot"), b.get("date") or "1970-01-01")
+        txt, rows = self.ideas_msg([c["ideas"][i] for i in b["ids"]], self.setting(c, "auto_pick"),
+                                   slot=b.get("slot"), publish_at=tgt)
         out.append(("send", txt, rows))
 
     def script_ready(self, jid, script):
@@ -1127,14 +1248,14 @@ class Studio:
             self.event(e, f"script v{v} ready")
             spent, cap = self.month_credits(c), self.setting(c, "credit_budget")
             need = script["cost"]["credits"]
+            short = self.credits_short(c, need)
             if self.setting(c, "script_approval"):
                 out.append(("send",) + self.script_msg(e))
-            elif cap is not None and spent + need > cap:      # a budget increase is the user's decision
-                txt, rows = self.script_msg(e)
-                out.append(("send", f"💷 Budget decision needed: \"{e['title']}\" needs ~{need:,} credits, but "
-                                    f"{spent:,} of your {cap:,} monthly credits are used. Raise the cap in "
-                                    f"/settings and reply \"approve\", or wait for next month (it's in /drafts).\n\n"
-                                    + txt, rows))
+            elif short:                        # not enough credits: skip, never raise a limit by itself
+                e["status"] = "saved"
+                self.event(e, f"skipped: {short}")
+                out.append(("send", f"⏭ Skipped \"{e['title']}\": {short}. Nothing was spent and nothing will be "
+                                    f"published for this slot. The script is kept in /drafts.", None))
             else:                                             # within the pre-approved limits: straight on
                 e["approvals"].append({"kind": "script+budget", "version": v, "at": int(self.clock()), "auto": True,
                                        "credits": need, "usd": script["cost"]["usd"]})
@@ -1251,10 +1372,57 @@ class Studio:
             if book or usd_spent:
                 c["ledger"].append({"ep": eid, "month": month, "credits": book, "usd": usd_spent,
                                     "item": f"video v{len(e['videos'])}", "at": int(self.clock())})
-            self.event(e, f"video v{len(e['videos'])} ready")
+            v = len(e["videos"])
+            self.event(e, f"video v{v} ready")
+            gate = video.get("gate") or {}
+            auto = (self.setting(c, "auto_publish") and not video.get("mock") and not self.setting(c, "test_mode")
+                    and c.get("youtube_channel") and self.setting(c, "public_allowed"))
+            if auto and gate.get("pass") and not c["paused"]:
+                # the user's standing authorisation (2026-12-07): routine videos that pass the gate go public
+                at = self.publish_time(c, eid)
+                kind = "schedule" if at else "publish"
+                e["approvals"].append({"kind": kind, "version": v, "at": int(self.clock()), "auto": True,
+                                       "by": "standing authorisation (user, 2026-12-07)", "gate": gate.get("summary", ""),
+                                       **({"publish_at": at} if at else {})})
+                e["status"] = "uploading"
+                e["publish_target"] = at
+                if at:
+                    e["youtube"]["publish_at"] = at
+                self.event(e, f"v{v} passed the quality gate: auto-{kind}")
+                inputs = {"ep": eid, "version": str(v), "action": kind}
+                if at:
+                    inputs["publish_at"] = str(at)
+                out.append(("dispatch", "c2-studio-publish.yml", inputs))
+                out.append(("send", f"✅ \"{e['title']}\" passed the quality and fact checks"
+                                    f"{' (' + gate['summary'][:200] + ')' if gate.get('summary') else ''}. Uploading "
+                                    f"to {c['youtube_channel']['title']}: " +
+                            (f"public at {fmt_t(at)} UK." if at else "public now.") +
+                            " The video and link follow.", None))
+                return
+            if auto and not gate.get("pass") and not c["paused"] and not e.get("auto_fixed") and gate.get("fix_notes") \
+                    and not gate.get("error"):
+                # one targeted correction, pictures only (same narration, no credits), then the gate again
+                e["auto_fixed"] = True
+                e["status"] = "queued"
+                e["revision"] = {"of": v, "notes": "Automatic correction after the quality gate (pictures, timing "
+                                                   "and metadata only; keep the approved narration): " +
+                                                   gate["fix_notes"], "auto": True}
+                e["notes"].append({"for": f"video v{v}", "text": "quality gate: " + gate["fix_notes"]})
+                c["queue"].insert(0, eid)
+                self.event(e, f"v{v} failed the quality gate: automatic correction queued")
+                out.append(("send", f"🔧 \"{e['title']}\" didn't pass the checks yet, so it is NOT published:\n"
+                                    + gate_lines(gate) + "\nMaking one corrected version now (no new narration, no "
+                                    "credits).", None))
+                return
             txt, rows = self.video_msg(e)
+            if auto and not gate.get("pass"):
+                txt = ("⚠ NOT published: it didn't pass the quality checks" +
+                       (" after one automatic correction" if e.get("auto_fixed") else "") + ".\n" +
+                       gate_lines(gate) + "\n\n" + txt)
+            elif auto and c["paused"]:
+                txt = "⏸ Automatic publishing is paused, so this one waits for you.\n\n" + txt
             if video.get("telegram_path"):
-                out.append(("file", "video", video["telegram_path"], f"{e['title']} v{len(e['videos'])}", None))
+                out.append(("file", "video", video["telegram_path"], f"{e['title']} v{v}", None))
             out.append(("send", txt, rows))
         self.txn(f, f"studio: {eid} video ready")
         self.tick()
@@ -1290,6 +1458,27 @@ class Studio:
         self.txn(f, f"studio: {eid} failed")
         self.tick()
 
+    def no_credits(self, eid, why):
+        """The production workflow found too few ElevenLabs credits before paying for the take: skip, tell."""
+        def f(st, c, out):
+            e = c["episodes"].get(eid)
+            if not e or e["status"] != "producing":
+                return
+            e["status"] = "saved"
+            c["active"] = None
+            self.event(e, f"skipped, not enough ElevenLabs credits: {why[:200]}")
+            out.append(("send", f"⏭ Skipped \"{e['title']}\": {why[:300]}. Nothing was spent and nothing will be "
+                                f"published for it. It's kept in /drafts; the bot never buys credits or raises a "
+                                f"limit by itself.", None))
+        self.txn(f, f"studio: {eid} no credits")
+        self.tick()
+
+    def balance(self, info):
+        """The real ElevenLabs balance (c2-credits.yml / the production's credit check)."""
+        def f(st, c, out):
+            c["elevenlabs"] = dict(info, at=int(self.clock()))
+        self.txn(f, "studio: elevenlabs balance")
+
     def revision_blocked(self, eid, why):
         def f(st, c, out):
             e = c["episodes"].get(eid)
@@ -1307,11 +1496,13 @@ class Studio:
         self.txn(f, f"studio: {eid} revision blocked")
         self.tick()
 
-    def published(self, eid, video_id, privacy, publish_at=None, note=""):
+    def published(self, eid, video_id, privacy, publish_at=None, note="", video_path=None):
         def f(st, c, out):
             e = c["episodes"].get(eid)
             if not e:
                 return
+            if e["youtube"].get("video_id") == video_id and e["status"] in ("published", "scheduled"):
+                return                                  # a repeated report: never announce twice
             e["youtube"].update({"video_id": video_id, "privacy": privacy, "uploaded_at": int(self.clock())})
             if publish_at:
                 e["youtube"]["publish_at"] = publish_at
@@ -1324,16 +1515,40 @@ class Studio:
             self.event(e, f"youtube {e['status']} {video_id}")
             link = f"https://youtube.com/shorts/{video_id}"
             txt = {"published": f"✅ Published: {e['title']}\n{link}",
-                   "scheduled": f"🕒 Scheduled for {fmt_t(publish_at)} UK: {e['title']}\n{link} (private until then)",
+                   "scheduled": f"🕒 Uploaded; goes public at {fmt_t(publish_at)} UK: {e['title']}\n{link} (private "
+                                f"until then)",
                    "uploaded_private": f"🔒 Uploaded as PRIVATE: {e['title']}\n{link}\nPublish it in YouTube "
                                        f"Studio when you're ready."}[e["status"]]
-            out.append(("send", txt + (f"\n{note}" if note else ""), MENU))
+            vid = e["videos"][-1] if e["videos"] else {}
+            info = (f"\n\nTITLE: {vid.get('title', e['title'])}\n\nDESCRIPTION:\n{vid.get('description', '')}\n"
+                    f"{' '.join(vid.get('hashtags', []))}\n\nDuration: {vid.get('duration', 0):.0f} s · Cost: "
+                    f"{vid.get('cost_text', '-')} · This month: {self.month_credits(c):,}/"
+                    f"{self.setting(c, 'credit_budget'):,} credits")
+            if (vid.get("gate") or {}).get("summary"):
+                info += f"\nChecks: {vid['gate']['summary'][:300]}"
+            if video_path:
+                out.append(("file", "video", video_path, f"{e['title']}\n{link}", None))
+            out.append(("send", txt + info + (f"\n{note}" if note else ""), MENU))
         self.txn(f, f"studio: {eid} on youtube")
 
     def publish_failed(self, eid, why):
         def f(st, c, out):
             e = c["episodes"].get(eid)
             if not e or e["status"] != "uploading":
+                return
+            last = e["approvals"][-1] if e["approvals"] else {}
+            if last.get("auto") and not e.get("upload_retried") and "refus" not in why:
+                e["upload_retried"] = True          # one automatic retry (the tag check prevents a 2nd copy)
+                self.event(e, f"upload failed, retrying once: {why[:200]}")
+                inputs = {"ep": eid, "version": str(last["version"]), "action": last["kind"]}
+                if last.get("publish_at"):
+                    if last["publish_at"] < self.clock() + 900:
+                        inputs["action"] = "publish"
+                        e["approvals"].append(dict(last, kind="publish", at=int(self.clock())))
+                    else:
+                        inputs["publish_at"] = str(last["publish_at"])
+                out.append(("dispatch", "c2-studio-publish.yml", inputs))
+                out.append(("send", f"⚠ Upload of {e['title']} failed ({why[:200]}); trying once more.", None))
                 return
             e["status"] = "review"
             self.event(e, f"upload failed: {why[:200]}")
@@ -1354,73 +1569,83 @@ class Studio:
 
     # ------------------------------------------------------------------ clock
     def tick(self):
-        """Daily ideas, the 60-minute auto-pick, starting the next production, analytics reports. Safe to call
-        often."""
+        """The two daily slots (ideas, the 60-minute auto-pick), starting the next production, scheduled videos
+        going public, analytics reports. Safe to call often."""
         def f(st, c, out):
             now = now_uk(self.clock)
-            self.send_batch(c, out)                    # a list held back while the stickman bot was listening
+            paused = c["paused"]
+            if not paused:
+                self.send_batch(c, out)                # a list held back while the stickman bot was listening
             b = open_batch(c)
-            if b and b.get("sent_at") and self.clock() >= b["sent_at"] + 3600:
+            if b and b.get("sent_at") and self.clock() >= b["sent_at"] + 3600 and not paused:
                 if not self.setting(c, "auto_pick"):
                     b["closed"] = "no reply (auto-pick off)"
                 else:
                     top = c["ideas"][b["ids"][0]]
                     m = re.search(r"([\d,]{3,})\s*(?:ElevenLabs\s*)?credits", top.get("cost", ""))
                     need = int(m[1].replace(",", "")) if m else 1000
-                    spent, cap = self.month_credits(c), self.setting(c, "credit_budget")
-                    if cap is not None and spent + need > cap:
-                        b["closed"] = "no reply (over the monthly limit)"
-                        out.append(("send", f"No reply in 60 minutes, but \"{top['title']}\" (~{need:,} credits) "
-                                            f"would pass your monthly cap ({spent:,}/{cap:,} used), so nothing was "
-                                            f"started. Raise it in /settings or reply 1-5 later with /ideas.", None))
+                    short = self.credits_short(c, need)
+                    if short:
+                        b["closed"] = "no reply (not enough credits)"
+                        out.append(("send", f"⏭ No video for this slot: \"{top['title']}\" needs ~{need:,} "
+                                            f"credits and {short}. Nothing was started or spent.", None))
                     else:
                         b["closed"] = "no reply: top-rated"
                         for i in b["ids"][1:]:
                             if c["ideas"][i]["status"] == "offered":
                                 c["ideas"][i]["status"] = "skipped"
                         pick.append(b["ids"][0])
+            # the daily slots: ideas at each slot's time; a slot whose time passed while a later one is also due
+            # (the bot was down) is skipped rather than made late
             today = now.strftime("%Y-%m-%d")
-            hh, mm = map(int, self.setting(c, "ideas_time").split(":"))
-            if (self.setting(c, "ideas_enabled") and c["last_ideas_date"] != today
-                    and (now.hour, now.minute) >= (hh, mm)
-                    and not any(j["kind"] == "ideas" and j.get("reason") == "daily" and
-                                j["created"] > self.clock() - 20 * 3600 for j in st["jobs"].values())):
+            done = c.setdefault("slots_done", {})
+            slots = self.setting(c, "slots")
+            for k in range(len(slots)):
+                if done.get(str(k)) == today or self.clock() < self.slot_time(c, k, today, "ideas"):
+                    continue
+                if any(self.clock() >= self.slot_time(c, j, today, "ideas") for j in range(k + 1, len(slots))):
+                    done[str(k)] = today
+                    continue
+                if paused or not self.setting(c, "ideas_enabled"):
+                    continue
+                done[str(k)] = today
+                c["last_ideas_date"] = today
                 jid = f"ideas-{int(self.clock())}-{len(st['jobs'])}"
                 st["jobs"][jid] = {"id": jid, "kind": "ideas", "status": "queued", "reason": "daily",
-                                   "created": int(self.clock())}
-            over = False
-            if not c["paused"] and not c["active"] and c["queue"]:
+                                   "created": int(self.clock()), "slot": k, "date": today,
+                                   "note": self.today_note(c)}
+                if not self.setting(c, "test_mode"):
+                    out.append(("dispatch", "c2-credits.yml", {}))     # the real ElevenLabs balance, free
+            if not paused and not c["active"] and c["queue"]:
                 eid = c["queue"][0]
                 e = c["episodes"][eid]
                 s = e["scripts"][-1]
-                month = now.strftime("%Y-%m")
-                spent = sum(x.get("credits", 0) for x in c["ledger"] if x["month"] == month)
                 need = 0 if e.get("revision") and not e["revision"].get("revoice") else s["cost"]["credits"]
-                cap = self.setting(c, "credit_budget")
-                over = cap is not None and spent + need > cap
-                if over and not e.get("budget_warned"):
-                    e["budget_warned"] = True
-                    out.append(("send", f"⏸ {e['title']} waits: this month {spent:,} credits used, it needs "
-                                        f"~{need:,} and the cap is {cap:,}. Raise the cap in /settings or wait "
-                                        f"for next month.", None))
-            if not c["paused"] and not c["active"] and c["queue"] and not over:
-                eid = c["queue"][0]
-                e = c["episodes"][eid]
-                e.pop("budget_warned", None)
-                c["queue"].pop(0)
-                c["active"] = eid
-                e["status"] = "producing"
-                e["stage"] = None
-                v = len(e["videos"]) + 1
-                self.event(e, f"production v{v} dispatched")
-                inputs = {"ep": eid, "version": str(v), "mode": "mock" if self.setting(c, "test_mode") else "real"}
-                if e.get("resume_run") and inputs["mode"] == "real":
-                    inputs["resume_run"] = e["resume_run"]
-                out.append(("dispatch", "c2-studio-produce.yml", inputs))
+                short = self.credits_short(c, need) if need and not e.get("take_ledgered") else None
+                if short:                                  # skip it: never wait for, or raise, a limit by itself
+                    c["queue"].pop(0)
+                    e["status"] = "saved"
+                    self.event(e, f"skipped before production: {short}")
+                    out.append(("send", f"⏭ Skipped \"{e['title']}\": {short}. Nothing was spent or published. "
+                                        f"It's kept in /drafts.", None))
+                else:
+                    c["queue"].pop(0)
+                    c["active"] = eid
+                    e["status"] = "producing"
+                    e["stage"] = None
+                    v = len(e["videos"]) + 1
+                    self.event(e, f"production v{v} dispatched")
+                    inputs = {"ep": eid, "version": str(v),
+                              "mode": "mock" if self.setting(c, "test_mode") else "real"}
+                    if e.get("resume_run") and inputs["mode"] == "real":
+                        inputs["resume_run"] = e["resume_run"]
+                    out.append(("dispatch", "c2-studio-produce.yml", inputs))
             for e in c["episodes"].values():
                 if e["status"] == "scheduled" and e["youtube"].get("publish_at", 9e18) <= self.clock():
                     e["status"] = "published"
                     e["youtube"]["published_at"] = e["youtube"]["publish_at"]
+                    out.append(("send", f"🌍 Now public: {e['title']}\nhttps://youtube.com/shorts/"
+                                        f"{e['youtube']['video_id']}", None))
                 pub = e["youtube"].get("published_at")
                 if e["status"] == "published" and pub:
                     for label, hrs in (("24 hours", 24), ("72 hours", 72), ("7 days", 168)):
@@ -1459,6 +1684,17 @@ def looks_like_idea(text):
     return bool(IDEA_START.match(text))
 
 
+def gate_lines(g):
+    """The quality gate's findings, short."""
+    if g.get("error"):
+        return f"- the checks could not run: {g['error'][:300]}"
+    probs = [f"- {x}" for x in (g.get("technical_problems") or []) + (g.get("fact_problems") or []) +
+             (g.get("creative_problems") or [])][:8]
+    if "creative_score" in g:
+        probs.append(f"- creative score {g['creative_score']}/100 (needs {g.get('min_score', 75)})")
+    return "\n".join(probs) or "- no report from the checks"
+
+
 def yt_line(c):
     ch = c.get("youtube_channel")
     if not ch:
@@ -1478,6 +1714,18 @@ def fmt_stats(s):
     if s.get("unavailable"):
         parts.append(f"(not available: {', '.join(s['unavailable'])})")
     return ", ".join(parts) or "no data yet"
+
+
+def parse_slots(text):
+    """ "09:00 12:00 14:00 19:00" -> [{"ideas": "09:00", "publish": "12:00"}, ...]; None if unreadable."""
+    ts = re.findall(r"\b(\d{1,2})[:.](\d{2})\b", text)
+    if not ts or len(ts) % 2 or len(ts) > 8 or any(int(h) > 23 or int(m) > 59 for h, m in ts):
+        return None
+    mins = [int(h) * 60 + int(m) for h, m in ts]
+    if any(mins[i + 1] - mins[i] < 120 for i in range(0, len(mins), 2)) or mins != sorted(mins):
+        return None
+    hm = [f"{int(h):02d}:{m}" for h, m in ts]
+    return [{"ideas": hm[i], "publish": hm[i + 1]} for i in range(0, len(hm), 2)]
 
 
 def parse_when(text, clock):

@@ -385,6 +385,8 @@ def main():
             approvals = [a for a in e["approvals"] if a["version"] == v and a["kind"] in ("publish", "schedule")]
             if not approvals:
                 raise YTError(f"no approval recorded for v{v}: refusing")
+            if approvals[-1].get("auto") and not (vid_meta.get("gate") or {}).get("pass"):
+                raise YTError(f"automatic upload refused: v{v} has no passed quality gate")
             if action in ("publish", "schedule") and not s.setting(s.ch(s.store.load()), "public_allowed"):
                 raise YTError("public publishing through the API is switched off (/settings)")
             path = Path(os.environ.get("VIDEO_FILE", ""))
@@ -419,7 +421,8 @@ def main():
                 note += (f"\n⚠ We asked for public, but YouTube reports '{real_priv}'"
                          f"{' (rejection: ' + st['rejection'] + ')' if st.get('rejection') else ''}. "
                          f"Check it in YouTube Studio.")
-            s.published(eid, vid, real_priv, publish_at if action == "schedule" else None, note)
+            s.published(eid, vid, real_priv, publish_at if action == "schedule" else None, note,
+                        video_path=str(path) if path.is_file() and path.stat().st_size < 49 * 2 ** 20 else None)
         except Exception as ex:
             s.publish_failed(eid, f"{type(ex).__name__}: {ex}")
             raise

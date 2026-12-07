@@ -41,7 +41,7 @@ one tool for delivering it.
   11. Every factual claim verified against reliable sources, listed in the episode's SCRIPT_STORYBOARD.md and in the delivery message.
   12. About 60 s.
   Preserve the approved hero, narrator (Joey), visual identity, production method (`channel2/stories/<ep>/film.py` per episode on the shared puppet/sea/plane prop libraries + free plates) and storytelling approach. Never return to slideshows, expensive full-animation generation or generic fully automated creative production.
-- **Telegram content studio (user, 2026-12-07):** the user runs the channel from Telegram (`channel2/studio/`, README there). Ideas, scripts, production and publication each need the user's button approval; nothing paid or public happens without it.
+- **Telegram content studio, fully automatic (user, 2026-12-07, later; replaces the earlier approval rule):** Minute Mayhem runs by itself, two videos a day (ideas 09:00 and 14:00 UK, public 12:00 and 19:00; a late video goes up when ready). The user replies 1-5 / new / skip / own idea, or the top-rated idea is made after 60 minutes. Research, script, production (this exact method, unchanged) and a public upload follow automatically within the monthly limits (10,000 ElevenLabs credits, $0 cash; never raised by the bot). The user explicitly authorised automatic public publishing of routine videos, but only after the quality gate (`channel2/studio/gate.py`: technical checks + an independent fact and creative review, score >= 75) passes; a failing video gets one picture-only correction, then waits for the user. Never mock videos, test cards or unfinished work. Quality before quantity: a slot without enough credits or a passing video is skipped, never filled with a weaker video. README in `channel2/studio/`.
 
 ## 1. What every video must do
 
@@ -262,7 +262,7 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
 7. **Assembly.** Free: stills + moves + clips, captions, SFX and music.
 8. **Second audit on the real cut** (score + second-by-second audit + mute test).
    - Technical QC (`qc/qc_clips.py`) checks defects only. It never decides whether something is good.
-9. Deliver to Telegram with the actual cost, time and an honest assessment. **No automatic publishing.**
+9. Deliver to Telegram with the actual cost, time and an honest assessment. Automatic publishing only through the studio's quality gate (section 0, Telegram content studio).
 
 ## 12. Creative quality control (internal judgement, not a prediction)
 

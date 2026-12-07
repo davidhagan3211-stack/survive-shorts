@@ -1,0 +1,178 @@
+"""The quality gate between a finished production and an automatic public upload (user, 2026-12-07: "Once a video
+passes factual, creative and technical checks, automatically upload and publish it. If a video fails quality or
+factual checks, do not publish it").
+
+    python3 channel2/studio/gate.py EP SLUG OUT_DIR VOICE_DIR      -> OUT_DIR/gate.json
+
+1. Technical checks (ffprobe/ffmpeg, no judgement): 1080x1920, ~30 fps, duration 45-80 s, an audio track that is
+   not silent, no black stretch over 1.5 s, the like + subscribe overlay in film.py, title/description/hashtags,
+   no mock or test video.
+2. An independent review by Claude Code (a fresh session that did not make the film): reads the approved script and
+   its sources, the narration's words, the film code and the review sheet of real frames; checks every factual
+   claim (web where needed) and scores the film against the creative guide. Structured output only.
+pass = every technical check passes AND no factual problem AND creative score >= min_creative_score.
+If the review can't run (Claude unavailable), the gate FAILS: an unchecked video is never published.
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+CFG = json.loads((HERE / "channels.json").read_text())["channels"]["c2"]["quality_gate"]
+
+REVIEW_SCHEMA = {
+    "type": "object",
+    "required": ["facts_ok", "fact_problems", "creative_score", "creative_problems", "fix_notes", "summary"],
+    "properties": {
+        "facts_ok": {"type": "boolean"},
+        "fact_problems": {"type": "array", "items": {"type": "string"}},
+        "creative_score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "creative_problems": {"type": "array", "items": {"type": "string"}},
+        "fix_notes": {"type": "string"},
+        "summary": {"type": "string", "maxLength": 400},
+    }}
+
+
+def probe(video):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+                        "stream=codec_type,width,height,avg_frame_rate:format=duration", "-of", "json", str(video)],
+                       capture_output=True, text=True)
+    return json.loads(r.stdout or "{}")
+
+
+def ffmpeg_filter(video, args):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(video)] + args + ["-f", "null", "-"],
+                       capture_output=True, text=True)
+    return r.stderr
+
+
+def technical(out, slug, info=None, filt=None):
+    """Defects only; never a judgement of quality. `info`/`filt` are injectable for tests."""
+    video = Path(out) / "video.mp4"
+    probs = []
+    if not video.exists():
+        return ["video.mp4 is missing"]
+    d = info if info is not None else probe(video)
+    vs = [s for s in d.get("streams", []) if s.get("codec_type") == "video"]
+    aus = [s for s in d.get("streams", []) if s.get("codec_type") == "audio"]
+    if not vs:
+        return ["no video stream"]
+    v = vs[0]
+    if (v.get("width"), v.get("height")) != (CFG["width"], CFG["height"]):
+        probs.append(f"resolution {v.get('width')}x{v.get('height')}, needs {CFG['width']}x{CFG['height']}")
+    try:
+        n, dd = map(float, v.get("avg_frame_rate", "0/1").split("/"))
+        fps = n / dd if dd else 0
+    except ValueError:
+        fps = 0
+    if abs(fps - CFG["fps"]) > 0.6:
+        probs.append(f"{fps:.2f} fps, needs {CFG['fps']}")
+    dur = float(d.get("format", {}).get("duration", 0) or 0)
+    lo, hi = CFG["duration_s"]
+    if not lo <= dur <= hi:
+        probs.append(f"duration {dur:.1f} s, needs {lo}-{hi} s (about 60)")
+    filt = filt or (lambda args: ffmpeg_filter(video, args))
+    if not aus:
+        probs.append("no audio track")
+    else:
+        m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", filt(["-af", "volumedetect", "-vn"]))
+        if not m or float(m[1]) < -35:
+            probs.append(f"the sound is near-silent (mean volume {m[1] if m else '?'} dB)")
+    blacks = [float(x) for x in re.findall(r"black_duration:([\d.]+)", filt(["-vf", "blackdetect=d=0.5:pix_th=0.06",
+                                                                              "-an"]))]
+    if blacks and max(blacks) > 1.5:
+        probs.append(f"a black stretch of {max(blacks):.1f} s")
+    film = ROOT / "channel2/stories" / slug / "film.py"
+    if not film.exists() or "subscribe" not in film.read_text():
+        probs.append("the like + subscribe overlay (channel2/overlay/subscribe.py) is not in film.py")
+    try:
+        meta = json.loads((Path(out) / "meta.json").read_text())
+    except (OSError, ValueError):
+        meta = {}
+    for k in ("title", "description", "hashtags"):
+        if not meta.get(k):
+            probs.append(f"meta.json has no {k}")
+    if meta.get("mock") or "cruise_overboard" in json.dumps(meta.get("ref", {})):
+        probs.append("this is a test-mode video")
+    if len(meta.get("title", "")) > 100:
+        probs.append("the title is over 100 characters")
+    return probs
+
+
+def review_prompt(e, slug, out, voice):
+    s = e["scripts"][-1]
+    p = (HERE / "prompts/gate.md").read_text()
+    words = ""
+    try:
+        wl = json.loads((Path(voice) / "words.json").read_text())
+        wl = wl.get("words", []) if isinstance(wl, dict) else wl
+        words = " ".join(f"{w.get('w', '')}" + (f" [{w['s']:.1f}s]" if w.get("end") else "") for w in wl)
+    except (OSError, ValueError, AttributeError):
+        pass
+    for k, v in {"{TITLE}": e["title"], "{SLUG}": slug, "{OUT}": str(out),
+                 "{NARRATION}": s.get("narration", ""), "{SPOKEN}": words or "(not available)",
+                 "{SOURCES}": json.dumps(s.get("sources", []), ensure_ascii=False, indent=1),
+                 "{NOTES}": json.dumps(e.get("notes", [])[-3:], ensure_ascii=False),
+                 "{MIN}": str(CFG["min_creative_score"])}.items():
+        p = p.replace(k, v)
+    return p
+
+
+def check_review(r):
+    errs = []
+    if not isinstance(r, dict):
+        return ["not an object"]
+    for k in REVIEW_SCHEMA["required"]:
+        if k not in r:
+            errs.append(f"missing {k}")
+    if not errs and not isinstance(r["creative_score"], int):
+        errs.append("creative_score must be an integer")
+    if not errs and not r["facts_ok"] and not r["fact_problems"]:
+        errs.append("facts_ok is false but no fact_problems are listed")
+    return errs
+
+
+def decide(tech, review, min_score=None):
+    min_score = CFG["min_creative_score"] if min_score is None else min_score
+    g = {"technical_problems": tech, "min_score": min_score}
+    if review.get("error"):
+        g.update(error=review["error"], **{"pass": False})
+        return g
+    g.update({k: review[k] for k in REVIEW_SCHEMA["required"]})
+    if g["facts_ok"] and g["fact_problems"]:
+        g["facts_ok"] = False
+    if review["creative_score"] < min_score and not review["creative_problems"]:
+        g["creative_problems"] = [f"scored below {min_score}"]
+    g["pass"] = bool(not tech and g["facts_ok"] and review["creative_score"] >= min_score)
+    if tech and not g["fix_notes"]:
+        g["fix_notes"] = "Fix these technical problems: " + "; ".join(tech)
+    elif tech:
+        g["fix_notes"] = "Fix these technical problems: " + "; ".join(tech) + ". " + g["fix_notes"]
+    return g
+
+
+def main():
+    eid, slug, out, voice = sys.argv[1:5]
+    from produce import episode
+    from ai import AIError, ClaudeAI
+    e = episode(eid)
+    tech = technical(out, slug)
+    try:
+        ai = ClaudeAI(max_turns=60, timeout=2400)
+        ai.RESEARCH_TOOLS = "Read,Glob,Grep,WebFetch,WebSearch"
+        review = ai.run(f"gate-{eid}", review_prompt(e, slug, out, voice), REVIEW_SCHEMA, check_review)
+    except AIError as ex:
+        review = {"error": f"the independent review failed: {ex}"[:400]}
+    except Exception as ex:
+        review = {"error": f"the independent review could not run: {type(ex).__name__}: {ex}"[:400]}
+    g = decide(tech, review)
+    (Path(out) / "gate.json").write_text(json.dumps(g, indent=1, ensure_ascii=False))
+    print(json.dumps(g, indent=1, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
