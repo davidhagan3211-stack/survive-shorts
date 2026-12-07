@@ -112,6 +112,14 @@
    "note": "Today's other video is: What if a meteorite crashed through your roof?; What if your submarine sank and nobody could reach you?. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "owner": "47949196582",
    "started": 1796687869
+  },
+  "script-ep19-1": {
+   "id": "script-ep19-1",
+   "kind": "script",
+   "ep": "ep19",
+   "status": "queued",
+   "notes": "",
+   "created": 1796687924
   }
  },
  "channels": {
@@ -310,7 +318,7 @@
      "why": "",
      "visuals": "",
      "cost": "",
-     "status": "offered",
+     "status": "selected",
      "own": true,
      "created": 1796687923,
      "slot": 1,
@@ -608,6 +616,27 @@
      "failures": 0,
      "resume_run": "47935008070",
      "take_ledgered": true
+    },
+    "ep19": {
+     "id": "ep19",
+     "idea": "i18",
+     "title": "What if your your legs doubled in size every step",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796687924,
+     "notes": [],
+     "slot": 1,
+     "slot_target": 1796670000,
+     "history": [
+      [
+       1796687924,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [
@@ -615,7 +644,7 @@
    ],
    "active": "ep12",
    "last_ideas_date": "2026-12-07",
-   "counter": 18,
+   "counter": 19,
    "ledger": [
     {
      "ep": "ep12",
