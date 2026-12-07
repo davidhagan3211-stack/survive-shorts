@@ -11,6 +11,20 @@ Earlier specifications are kept as history and are not deleted: `ART_DIRECTION.m
 We do not sell animation quality. We sell an experience worth finishing. The story is the product; animation is
 one tool for delivering it.
 
+## 0. Permanent production requirements (user, 2026-12-07; these override anything below)
+
+- **Format:** complete, narrated, entertaining what-if stories in the style of the references (Oddball Films / R2 + R1). Never silent technical demos.
+- **Method:** the controllable 2D cut-out hero (`channel2/puppet/`) acting inside illustrated sets with interactive props drawn in code. Never the slideshow of separate AI pictures with zooms.
+- **Order:** premise -> narration script -> one Brian take -> visuals built around the natural narration. The pictures follow the voice, never the reverse.
+- **Narrator:** Brian (`channel2/narrator.json`) at **0.90x** speed, **135-150 wpm** over the whole take, pauses included. Natural emphasis, emotional variation and pauses; a confident person telling a fascinating story. Never rushed. Never tighten away natural pauses, never speed the voice up to fit pictures.
+- **Length:** about 60 s, about 120-140 words. Shorten the script rather than cram it. Give discoveries, jokes and reactions time to register.
+- **Story:** the premise lands in the first seconds, through narration and picture together. Every action has a clear purpose and consequence, in a logical cause-and-effect chain. Curiosity, humour, excitement and real progression. The viewer always knows what is happening, why, and wants to know what happens next.
+- **Not substitutes for content:** random accidents, exaggerated expressions and sound words.
+- **Picture and words:** each sentence's visual lands on the words that describe it.
+- **Environments:** physically interactive and logically consistent. The hero belongs in the set: shared light and grade, contact shadows, objects in front of and behind him.
+- **Sound:** subtle music under the voice; a few selective, satisfying sound effects on moments that matter. **No repetitive footsteps**, no constant effects.
+- **Money:** no paid expenditure without the user's approval.
+
 ## 1. What every video must do
 
 - One-minute stories (section 3).

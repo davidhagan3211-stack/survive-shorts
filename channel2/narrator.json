@@ -4,6 +4,10 @@
  "name": "Brian (premade)",
  "voice_id": "nPczCjzI2devNBz1zQrb",
  "model": "eleven_v3",
- "settings": {"stability": 0.5},
- "delivery": "Deep, cinematic, mysterious second-person storyteller: quiet intrigue on the hook, whispers for clues, rising urgency in danger, a held beat before the twist. Never shouting, never slow documentary."
+ "settings": {
+  "stability": 0.5,
+  "speed": 0.9
+ },
+ "delivery": "A confident person telling a fascinating story: personality, emphasis on the key word, emotional variation (curiosity on the hook, disbelief on discoveries, tension in danger, dry deadpan on jokes) and natural pauses before reveals and punchlines. Never rushed, never an AI reading a script as fast as possible.",
+ "pace": "PERMANENT (user, 2026-12-07): 135-150 words per minute measured over the whole take, pauses included. Brian is slowed to 0.90x (ElevenLabs speed setting; if the model ignores it, slow the take with ffmpeg atempo, never below 0.85). Never tighten Channel 2 takes to remove natural pauses, never speed narration up to fit pictures: the pictures are timed to the voice."
 }

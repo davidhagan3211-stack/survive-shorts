@@ -27,6 +27,8 @@ in frame, time badges count one clear direction. Reference plan: `free/stories/s
 Engine changes: never change a plan's meaning silently; old published stories (sandstorm_string, ice_floe_phone)
 don't pass the new rules and don't need to.
 
+**Channel 2** (separate channel, `channel2/`): permanent production rules in `channel2/CREATIVE_GUIDE.md` section 0 (narrated what-if stories, the cut-out hero, Brian at 0.90x / 135-150 wpm, visuals timed to the voice, selective sound, no footsteps).
+
 ## Studio (3D) engine: the approved look is LOCKED (user decision, 2026-12-03)
 
 `studio/` = Blender 4.5 + Cycles, rendered on GitHub Actions (`.github/workflows/studio.yml`, up to 20 runners;

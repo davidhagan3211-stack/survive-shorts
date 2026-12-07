@@ -16,6 +16,8 @@ C = dict(skin=(222, 164, 112), skin_dk=(190, 128, 84), hair=(58, 32, 22), hair_h
          pants_dk=(32, 38, 62), boot=(178, 122, 60), boot_dk=(120, 78, 34), sole=(70, 44, 22), pack=(139, 90, 44),
          pack_dk=(104, 64, 28), roll=(154, 138, 82), cord=(224, 106, 34), brass=(208, 168, 74), white=(255, 250, 240),
          mouth=(110, 26, 32), tongue=(224, 96, 112), teeth=(255, 255, 250))
+BASE = dict(C)
+ST = {}                                          # the current style's flags (set by draw)
 THIGH, SHIN, UPPER, FORE = 112, 104, 88, 82
 HIP_H = 248                                     # hip height above the ground (ankle 212 + boot 36)
 HS = 1.32                                      # head scale: the big cartoon head of the sheet                                    # hip height above the ground when standing straight
@@ -180,7 +182,7 @@ def _arm(pen, J, side, front, open_hand):
     col = C["hoodie"] if front else C["hoodie_dk"]
     pen.cap([sh, el, wr], 46, col)
     du = (el[0] - sh[0], el[1] - sh[1]); dl = math.hypot(*du) or 1; du = (du[0] / dl, du[1] / dl); nv = (-du[1], du[0])
-    for t0 in (0.42, 0.66):                                # the two mustard bands across the upper sleeve
+    for t0 in ((0.42, 0.66) if ST.get("stripes", True) else ()):     # the two mustard bands across the upper sleeve
         c0 = (lerp(sh[0], el[0], t0), lerp(sh[1], el[1], t0))
         band = [add(c0, (nv[0] * k * 23 + du[0] * j * 6, nv[1] * k * 23 + du[1] * j * 6)) for k, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         pen.poly(band, C["stripe"] if front else (200, 136, 24), outline=False)
@@ -203,6 +205,12 @@ def _torso(pen, J, front_items=True):
     def L(q):
         return add(H, rot(q, lean))
     # backpack + bedroll behind the body
+    if ST.get("pack", True):
+        _pack(pen, L, lean)
+    _body(pen, L, lean)
+
+
+def _pack(pen, L, lean):
     pack = bez((-60, -150), (-120, -160), (-122, -90)) + bez((-122, -90), (-124, -30), (-70, -26)) + [(-50, -30), (-50, -150)]
     pen.poly([L(q) for q in pack], C["pack"])
     pen.poly([L(q) for q in bez((-62, -148), (-118, -150), (-114, -104)) + [(-62, -100)]], C["pack_dk"], ow=4)   # flap
@@ -212,6 +220,9 @@ def _torso(pen, J, front_items=True):
     pen.poly(roll, C["roll"])
     pen.ell(*L((-126, -176)), 8, 16, (120, 108, 62), a=lean, ow=4)
     pen.cap([L((-96, -192)), L((-96, -160))], 6, C["pack_dk"], outline=False)
+
+
+def _body(pen, L, lean):
     # hood behind the neck
     pen.ell(*L((-30, -166)), 40, 24, C["hoodie_dk"], a=lean)
     body = ([(-62, -136)] + bez((-62, -136), (-44, -166), (0, -164)) + bez((0, -164), (48, -166), (66, -132))
@@ -220,13 +231,18 @@ def _torso(pen, J, front_items=True):
     pen.cap([L((-68, 16)), L((74, 16))], 18, C["hoodie_dk"], outline=False)         # hem band
     pen.poly([L(q) for q in ((-34, -44), (40, -44), (54, 6), (-46, 6))], C["hoodie"], ow=4)   # kangaroo pocket
     # strap over the front shoulder, cord + compass
-    pen.cap([L((40, -160)), L((52, -50))], 14, C["pack"])
-    pen.cap([L((-40, -160)), L((-50, -52))], 14, C["pack_dk"])
-    pen.curve([L((-14, -162)), L((6, -104))], 4, C["cord"])
-    pen.curve([L((22, -164)), L((10, -104))], 4, C["cord"])
-    cx, cy = L((8, -88))
-    pen.ell(cx, cy, 19, 19, C["brass"]); pen.ell(cx, cy, 12, 12, C["white"], ow=3)
-    pen.curve([(cx - 1, cy + 8), (cx + 2, cy - 8)], 3, (200, 40, 40))
+    if ST.get("pack", True):
+        pen.cap([L((40, -160)), L((52, -50))], 14, C["pack"])
+        pen.cap([L((-40, -160)), L((-50, -52))], 14, C["pack_dk"])
+    if ST.get("compass", True):
+        pen.curve([L((-14, -162)), L((6, -104))], 4, C["cord"])
+        pen.curve([L((22, -164)), L((10, -104))], 4, C["cord"])
+        cx, cy = L((8, -88))
+        pen.ell(cx, cy, 19, 19, C["brass"]); pen.ell(cx, cy, 12, 12, C["white"], ow=3)
+        pen.curve([(cx - 1, cy + 8), (cx + 2, cy - 8)], 3, (200, 40, 40))
+    if ST.get("badge"):
+        cx, cy = L((14, -96))
+        pen.ell(cx, cy, 26, 26, (250, 200, 40)); pen.ell(cx, cy, 18, 18, (255, 236, 120), ow=3)
     # neck
     n0 = L((6, -160)); pen.cap([n0, add(n0, rot((0, -22), lean))], 34, C["skin_dk"])
 
@@ -243,6 +259,12 @@ def _hair_back(pen, Hd):
         side = (math.cos(r + 1.57) * 26, math.sin(r + 1.57) * 26)
         curls.append(pen.P([Hd(q) for q in bez(add(base, side), add(tip, (side[0] * 1.2, side[1] * 1.2)), tip, 5)
                              + bez(tip, add(base, (side[0] * 0.2, side[1] * 0.2)), add(base, (-side[0], -side[1])), 5)]))
+    hs = ST.get("hair_scale", 1.0)
+    if hs != 1.0:
+        blobs = [(x * (0.6 + 0.4 * hs), (y + 14) * hs - 14, r * hs) for x, y, r in blobs]
+        curls = curls if hs >= 1 else []
+    if ST.get("ponytail"):
+        blobs = blobs + [(-110, 20, 30), (-128, 50, 24)]
     pts = pen.P([Hd(b[:2]) for b in blobs])
     o = pen.ow
     for q in curls:
@@ -255,11 +277,13 @@ def _hair_back(pen, Hd):
     for (x, y), b in zip(pts, blobs):
         r = b[2] * HS * pen.s
         pen.d.ellipse((x - r, y - r, x + r, y + r), fill=C["hair"])
-    for t in ((-80, -40, -66, -76), (-30, -112, 4, -118), (40, -108, 70, -88)):     # a few lighter curls
+    for t in ((-80, -40, -66, -76), (-30, -112, 4, -118), (40, -108, 70, -88)) if ST.get("hair_hl", True) else ():
         pen.curve(bez(Hd(t[:2]), Hd(((t[0] + t[2]) / 2 - 6, (t[1] + t[3]) / 2 - 10)), Hd(t[2:]), 6), 5, C["hair_hl"])
 
 
 def _hair_front(pen, Hd):
+    if not ST.get("fringe", True):
+        return
     # fringe: curly tufts hanging over the forehead (base on the hairline, tip curling down)
     tufts = [((-70, -64), (-30, -84), (-52, -36)), ((-36, -80), (6, -92), (-6, -48)), ((-2, -88), (40, -90), (34, -52)),
              ((32, -84), (76, -72), (70, -38)), ((-84, -30), (-60, -70), (-72, -6))]
@@ -364,10 +388,25 @@ def _head(pen, J, p, t):
         tilt = tilt if k == 1 else -tilt                                             # mirror the inner end
         a = (cx - w / 2, -58 + lift + tilt * 0.5); b = (cx + w / 2, -58 + lift - tilt * 0.5)
         pen.cap([Hd(a), Hd(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 4)), Hd(b)], 13, INK, outline=False)
+    if ST.get("beard"):
+        bc = ST["beard"]
+        shape = bez((-58, 10), (-70, 120), (10, 132)) + bez((10, 132), (96, 122), (86, 18)) + bez((86, 18), (40, 86), (-58, 10))
+        pen.poly([Hd(q) for q in shape], bc)
+        pen.poly([Hd(q) for q in bez((0, 40), (34, 22), (70, 40)) + bez((70, 40), (36, 52), (0, 40))], bc, ow=4)   # moustache
     _mouth(pen, Hd, p.get("mouth") or face["mouth"], t)
     if face.get("sweat"):
         pen.poly([Hd(q) for q in [(-44, -40), (-36, -20), (-44, -12), (-52, -20)]], (150, 210, 255), ow=4)
     _hair_front(pen, Hd)
+    if ST.get("headlamp"):
+        pen.cap([Hd((-86, -40)), Hd((0, -76)), Hd((88, -44))], 14, (40, 40, 44), outline=False)
+        pen.poly([Hd(q) for q in ((52, -82), (92, -70), (90, -40), (50, -50))], (90, 90, 96), ow=4)
+        pen.ell(*Hd((88, -58)), 9, 13, (255, 246, 190) if ST.get("lamp_on", True) else (120, 120, 110), ow=3)
+    if ST.get("party_hat"):
+        a, b2 = ST["party_hat"]
+        pen.poly([Hd(q) for q in ((-30, -104), (40, -112), (0, -230))], a)
+        for k in (0.3, 0.6):
+            pen.cap([Hd((-30 + 30 * k, -104 - 126 * k)), Hd((40 - 40 * k, -112 - 118 * k))], 8, b2, outline=False)
+        pen.ell(*Hd((0, -236)), 14, 14, b2)
 
 
 # ---------------------------------------------------------------- public
@@ -383,6 +422,16 @@ def make_T(p, s, T_world):
 
 def draw(img, p, T_world, s, cam_scale, t=0.0):
     """Draw the hero. s = world units per puppet unit, cam_scale = image pixels per world unit."""
+    global C, ST
+    style = p.get("style") or {}
+    C = dict(BASE, **style.get("colors", {})); ST = style
+    try:
+        return _draw(img, p, T_world, s, cam_scale, t)
+    finally:
+        C = dict(BASE); ST = {}
+
+
+def _draw(img, p, T_world, s, cam_scale, t):
     T = make_T(p, s, T_world)
     pen = Pen(img, T, s * cam_scale)
     J = solve(p); J["_T"] = T
