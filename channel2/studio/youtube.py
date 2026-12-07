@@ -38,7 +38,8 @@ def http(url, data=None, headers=None, method=None, timeout=120):
             body = r.read()
             return r.status, dict(r.headers), (json.loads(body) if body.strip()[:1] in (b"{", b"[") else body)
     except urllib.error.HTTPError as e:
-        raise YTError(f"{url.split('?')[0].split('/')[-1]}: HTTP {e.code} {e.read()[:400]!r}") from None
+        body = e.read().decode("utf-8", "replace")
+        raise YTError(f"{method or ('POST' if data else 'GET')} {url.split('?')[0]}: HTTP {e.code} {body}") from None
 
 
 class YouTube:
@@ -233,6 +234,42 @@ def main():
         print(f"login channel: {me['title']} ({me['id']}), analytics: {me['analytics']}")
         s.youtube_checked(me)
         return
+    if cmd == "diagnose":                                # read-only (+ a no-op that keeps the video private)
+        c = s.ch(s.store.load())
+        yt = YouTube(vault=c.get("youtube_vault"))
+        me = yt.guard(c.get("youtube_channel"))
+        tok = yt.auth["Authorization"].split()[1]
+        _, _, info = http("https://oauth2.googleapis.com/tokeninfo?access_token=" + tok)
+        proj = lambda cid: (cid or "?").split("-")[0]
+        print(f"login: {me['title']} {me['id']}; scopes: {info.get('scope')}")
+        print(f"Google project number of the Minute Mayhem client: {proj(info.get('aud'))}")
+        print(f"Google project number of the Never Solved client:   {proj(os.environ.get('YT_CLIENT_ID'))}")
+        vid = args[0] if args else c.get("test_video_id")
+        _, _, v = http(f"https://www.googleapis.com/youtube/v3/videos?part=id,snippet,status,processingDetails,"
+                       f"contentDetails&id={vid}", headers=yt.auth)
+        print("videos.list:", json.dumps(v, indent=1))
+        items = v.get("items") or []
+        if items:
+            print(f"belongs to MinuteMayhemTV: {items[0]['snippet']['channelId'] == me['id']}")
+        _, _, ch = http("https://www.googleapis.com/youtube/v3/channels?part=contentDetails,status&mine=true",
+                        headers=yt.auth)
+        print("channel status:", json.dumps(ch["items"][0].get("status"), indent=1))
+        up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        _, _, pl = http(f"https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails,status"
+                        f"&maxResults=50&playlistId={up}", headers=yt.auth)
+        print("uploads playlist:", json.dumps(pl.get("items"), indent=1))
+        for name, st in (("no-op update (private, all status fields)", {
+                              "privacyStatus": "private", "selfDeclaredMadeForKids": yt.cfg["made_for_kids"],
+                              "containsSyntheticMedia": yt.cfg["contains_synthetic_media"]}),
+                         ("no-op update (private, privacyStatus only)", {"privacyStatus": "private"})):
+            try:
+                _, _, r = http("https://www.googleapis.com/youtube/v3/videos?part=status", method="PUT",
+                               data=json.dumps({"id": vid, "status": st}).encode(),
+                               headers=dict(yt.auth, **{"Content-Type": "application/json"}))
+                print(f"{name}: OK -> {json.dumps(r.get('status'))}")
+            except YTError as e:
+                print(f"{name}: FAILED -> {e}")
+        return
     if cmd == "verify":                                  # silent pre-flight: no upload, no Telegram message
         c = s.ch(s.store.load())
         vault = c.get("youtube_vault")
@@ -294,7 +331,8 @@ def main():
             st = yt.status(vid)
             result = "ok" if st["privacy"] == "unlisted" else "locked"
         except YTError as e:
-            result, st = "locked", {"privacy": f"refused: {str(e)[:120]}"}
+            print(f"visibility change refused: {e}")
+            result, st = "locked", {"privacy": f"refused: {str(e)[:600]}"}
         try:
             yt.set_status(vid, "private")               # the test card goes back to private either way
         except YTError:

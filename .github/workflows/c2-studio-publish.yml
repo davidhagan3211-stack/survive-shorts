@@ -12,7 +12,7 @@ on:
     inputs:
       ep: {description: "episode id or -", required: true}
       version: {description: "video version", default: "0"}
-      action: {description: "private | publish | schedule | unschedule | analytics[:label] | whoami | test-private | check-public | verify", required: true}
+      action: {description: "private | publish | schedule | unschedule | analytics[:label] | whoami | test-private | check-public | verify | diagnose", required: true}
       publish_at: {description: "epoch seconds (schedule)", default: ""}
 permissions:
   contents: write
@@ -40,6 +40,7 @@ jobs:
       ACTION: ${{ inputs.action }}
       AT: ${{ inputs.publish_at }}
       GH_TOKEN: ${{ github.token }}
+      NS_CLIENT_ID: ${{ inputs.action == 'diagnose' && secrets.YT_CLIENT_ID || '' }}   # project number only
     steps:
       - uses: actions/checkout@v5
       - name: Crypto library (opens the sealed iPhone login)
@@ -85,6 +86,7 @@ jobs:
             check-public) python3 channel2/studio/youtube.py check-public ;;
             test-private) python3 channel2/studio/youtube.py test-private test.mp4 ;;
             verify) python3 channel2/studio/youtube.py verify ;;
+            diagnose) YT_CLIENT_ID="$NS_CLIENT_ID" python3 channel2/studio/youtube.py diagnose ;;
             *) echo "::error::unknown action"; exit 1 ;;
           esac
       - name: Tell the studio if the upload failed before YouTube answered
