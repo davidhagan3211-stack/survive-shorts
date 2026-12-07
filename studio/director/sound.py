@@ -512,6 +512,23 @@ for i, (b0, kind) in enumerate(BEDS):
         x = lowpass(noise(n), 400) * 0.04
         for j in range(int(n / SR)):
             c = int(j * SR); m = int(0.02 * SR); x[c:c + m] += bandpass(noise(m), 2000, 6000) * 0.04
+    elif kind == "storm":                                 # (2026-12-07) rain hiss + gusting wind + slow wave surges
+        x = (bandpass(noise(n), 1500, 7000) * 0.07 + bandpass(noise(n), 150, 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.17 * kk) ** 2) * 0.12
+             + lowpass(noise(n), 200) * (0.4 + 0.6 * np.clip(np.sin(2 * np.pi * 0.11 * kk), 0, 1) ** 3) * 0.6)
+    elif kind == "lamp_room":                             # the storm through glass: muffled wind, rain on the panes
+        x = lowpass(noise(n), 600) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.2 * kk) ** 2) * 0.10 + bandpass(noise(n), 2500, 6000) * 0.025
+    elif kind == "mine":                                  # a runaway cart: rail clatter at speed + cave rumble
+        x = lowpass(noise(n), 150) * 0.5 + bandpass(noise(n), 300, 1500) * 0.04
+        for j in range(int(n / SR / 0.16)):
+            c = int(j * 0.16 * SR); m = int(0.03 * SR)
+            if c + m < n:
+                x[c:c + m] += bandpass(noise(m), 800, 4000) * env(m, 0.002, 0.02)[:m] * 0.12
+    elif kind == "canyon":                                # dry wind in the open
+        x = bandpass(noise(n), 250, 1800) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.12 * kk)) * 0.06
+    elif kind == "market":                                # a busy street: crowd murmur and bustle
+        x = bandpass(noise(n), 250, 2200) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.5 * kk)) * 0.09
+    elif kind == "frozen":                                # time stopped: near silence, a faint high ring
+        x = np.sin(2 * np.pi * 3100 * kk) * 0.006 + lowpass(noise(n), 200) * 0.015
     else:
         continue
     L[a:b] += x * fade; R[a:b] += x * fade

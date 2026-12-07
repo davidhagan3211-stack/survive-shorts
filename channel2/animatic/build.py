@@ -99,7 +99,8 @@ for i, s in enumerate(shots):
     vf = (f"scale=1440:2560:force_original_aspect_ratio=increase,crop=1440:2560,"
           f"zoompan=z='{z}':x='{cx}':y='{cy}':d={N}:s={W}x{H}:fps={FPS},setsar=1")
     for fo in s.get("flashes", []):
-        vf += f",eq=brightness=0.55:contrast=0.7:enable='between(t,{fo},{fo + 0.07})+between(t,{fo + 0.16},{fo + 0.21})'"
+        vf += (f",eq=brightness=0.2:contrast=0.92:saturation=0.7:enable='between(t,{fo},{fo + 0.06})+between(t,{fo + 0.14},{fo + 0.19})'"
+               f",colorbalance=bs=0.15:bm=0.08:enable='between(t,{fo},{fo + 0.19})'")
     if s.get("glow"):
         r_, g_, b_, a_ = s["glow"]
         vf += (f",colorchannelmixer=rr={1 + a_ * r_}:gg={1 + a_ * g_ - a_ * 0.5}:bb={1 + a_ * b_ - a_ * 0.5}"
