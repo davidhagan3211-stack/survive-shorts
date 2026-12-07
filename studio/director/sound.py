@@ -504,6 +504,35 @@ for e in ev:
             n = int(0.18 * SR); add(bandpass(noise(n), 1200, 5000) * env(n, 0.002, 0.08) * 1.4, s + int(k * SR), 0.4 * g)
         n = int(2.0 * SR); add(lowpass(noise(n), 150) * env(n, 0.05, 0.9) * 2.0, s, 0.5 * g)
 
+# ---- additions 2026-12-07 (Channel 2, cruise overboard): a big splash, a bubble burst, a ship's alarm horn, a rescue
+#      boat passing, a helicopter; beds "ocean_night" (waves + wind), "underwater" (muffled rumble), "deck_party"
+#      (crowd + a muffled four-on-the-floor beat), "bridge" (instrument hum), "sea_dawn" (calm swell + gulls)
+for e in ev:
+    s, ty = at(e["f"]), e["type"]
+    g = float(e.get("gain", 1.0))
+    if ty == "splash":                                    # a body into the sea: a deep thump, a sheet of spray, drips
+        impact(s, 1.4 * g)
+        n = int(1.1 * SR); add(bandpass(noise(n), 400, 6000) * env(n, 0.005, 0.35) * 1.8, s, 0.6 * g)
+        for k in range(7):
+            n2 = int(0.05 * SR); add(bandpass(noise(n2), 1500, 5000) * env(n2, 0.002, 0.02), s + int((0.4 + 0.11 * k) * SR), 0.15 * g, (k % 3 - 1) * 0.3)
+    elif ty == "bubbles":                                 # a burst of rising bubbles: quick pitch-up blips
+        for k in range(14):
+            f0 = float(rng.uniform(300, 900))
+            tone(s + int(k * 0.045 * SR + rng.uniform(0, 0.02) * SR), f0, f0 * 2.2, 0.06, 0.05 * g, float(rng.uniform(-0.4, 0.4)))
+    elif ty == "horn":                                    # a ship's alarm: three short blasts
+        for k in range(3):
+            n = int(0.42 * SR); kk = np.arange(n) / SR
+            x = np.sign(np.sin(2 * np.pi * 180 * kk)) * 0.5 + np.sin(2 * np.pi * 360 * kk) * 0.3
+            add(lowpass(x, 1800) * env(n, 0.02, 0.25), s + int(k * 0.55 * SR), 0.22 * g)
+    elif ty == "boat":                                    # an outboard approaching: a buzzing engine swelling up
+        n = int(2.2 * SR); kk = np.arange(n) / SR
+        x = lowpass(np.sign(np.sin(2 * np.pi * (70 + 10 * kk) * kk)) + 0.3 * noise(n), 900)
+        add(x * np.clip(kk / 1.6, 0, 1) ** 2 * env(n, 0.3, 1.5), s, 0.18 * g)
+    elif ty == "heli":                                    # a helicopter: rotor thump at ~11 Hz under a turbine whine
+        n = int(3.0 * SR); kk = np.arange(n) / SR
+        x = lowpass(noise(n), 300) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 11 * kk))) + np.sin(2 * np.pi * 1900 * kk) * 0.02
+        add(x * np.sin(np.pi * kk / kk[-1]), s, 0.5 * g)
+
 
 BEDS = sorted(board.get("beds", []))
 for i, (b0, kind) in enumerate(BEDS):
@@ -568,6 +597,25 @@ for i, (b0, kind) in enumerate(BEDS):
         x = lowpass(noise(n), 250) * 0.18 + bandpass(noise(n), 300, 1500) * 0.03
     elif kind == "terminal":                              # a gate lounge: soft crowd murmur
         x = bandpass(noise(n), 250, 2200) * (0.8 + 0.2 * np.sin(2 * np.pi * 0.4 * kk)) * 0.06
+    elif kind == "ocean_night":                           # (2026-12-07) open sea at night: slow wave washes + wind
+        x = (bandpass(noise(n), 200, 1800) * (0.35 + 0.65 * np.clip(np.sin(2 * np.pi * 0.16 * kk), 0, 1) ** 2) * 0.16
+             + bandpass(noise(n), 300, 2000) * 0.03)
+    elif kind == "underwater":                            # muffled, close, pressure: low rumble only
+        x = lowpass(noise(n), 160) * 0.5
+    elif kind == "deck_party":                            # crowd murmur + a muffled dance beat
+        x = bandpass(noise(n), 300, 2000) * 0.06
+        for j in range(int(n / SR / 0.5)):
+            c = int(j * 0.5 * SR); m = int(0.12 * SR)
+            if c + m < n:
+                q = np.arange(m) / SR; x[c:c + m] += np.sin(2 * np.pi * 58 * q) * env(m, 0.003, 0.05)[:m] * 0.25
+    elif kind == "bridge":                                # instruments humming, a faint fan
+        x = lowpass(noise(n), 250) * 0.12 + np.sin(2 * np.pi * 60 * kk) * 0.01
+    elif kind == "sea_dawn":                              # a calm swell + a couple of distant gulls
+        x = bandpass(noise(n), 200, 1500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.12 * kk) ** 2) * 0.08
+        for j in range(2):
+            c = int(rng.uniform(0.2, 0.7) * n); m = int(0.35 * SR); q = np.arange(m) / SR
+            if c + m < n:
+                x[c:c + m] += np.sin(2 * np.pi * (1500 + 600 * np.sin(2 * np.pi * 6 * q)) * q) * env(m, 0.02, 0.15)[:m] * 0.02
     else:
         continue
     L[a:b] += x * fade; R[a:b] += x * fade
