@@ -539,7 +539,7 @@ def cabin_scene(t, cam, blast=0.0, fog=0.0, masks=0.0, react=0.0, wind=0.0, shak
         # this row's seat cushions / armrests in front of the passengers' legs
         for cx in (lx, rx):
             w = 300 * s
-            d.rounded_rectangle((*cam.T((cx - w, floor - 200 * s)), *cam.T((cx + w, floor - 40 * s))), radius=30 * s * k,
+            d.rounded_rectangle((*cam.T((cx - w, floor - 350 * s)), *cam.T((cx + w, floor - 40 * s))), radius=30 * s * k,
                                 fill=pp.SEAT_DK, outline=INK, width=max(1, int(4 * s * k)))
     if extra:
         extra(lay, ImageDraw.Draw(lay), cam)
