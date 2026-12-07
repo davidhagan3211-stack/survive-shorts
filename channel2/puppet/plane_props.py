@@ -153,7 +153,8 @@ def wall_window(d, T, k, cx, cy, w=170, h=240, state=0.0, crack=0.0, sky_t=0.0, 
                     u = ln * j / 4
                     pts.append((cx + w * 0.05 + math.cos(a0 + 0.3 * (h01(i * 5 + j, 79) - 0.5)) * w * 0.48 * u,
                                 cy - h * 0.1 + math.sin(a0 + 0.3 * (h01(i * 5 + j, 80) - 0.5)) * h * 0.46 * u))
-                d.line([T(p) for p in pts], fill=(255, 255, 255), width=max(1, int(4 * k)))
+                d.line([T(p) for p in pts], fill=(40, 60, 90), width=max(2, int(10 * k)))
+                d.line([T(p) for p in pts], fill=(255, 255, 255), width=max(1, int(5 * k)))
     else:
         _poly(d, T, glass, (16, 22, 40), k, ow=4)
         for i in range(14):                                                 # torn shards on the rim

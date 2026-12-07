@@ -294,7 +294,7 @@ def shot_open(t):
             hp = rig.world_point(hero, HERO_S, (hero["hf"][0] + 40, hero["hf"][1]))
             pp.cup(d, cam.T, cam.k, hp[0] - 20, hp[1] - 30, s=0.9)
         debris_stream(tb, n=10, seed=3, dur=1.1)(d, cam, tt)
-    fr, J = seat_scene(t, cam, hero, kid, win_state=1.0 if burst else 0.0, crack=seg(t, 0.4, tb - 0.1, "in") * 1.0,
+    fr, J = seat_scene(t, cam, hero, kid, win_state=1.0 if burst else 0.0, crack=0.15 + 0.85 * seg(t, 0.3, tb - 0.1, "lin"),
                        debris=cupd, fog=0.55 * seg(t, tb, tb + 0.3) * (1 - 0.3 * seg(t, tb + 0.5, tb + 1.5)), shake=sh)
     if burst and t < tb + 0.12:
         fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, 190)))
@@ -305,7 +305,8 @@ def shot_open(t):
 # ------------------------------------------------------------------ shot 2: Hollywood freeze ("Would you get sucked out?")
 def shot_hollywood(t):
     t0 = T["would"]
-    cam = Cam(900, 1860, 760)
+    z = seg(t, t0, T["twist"], "lin")                                      # a slow push-in on the frozen frame
+    cam = Cam(900 + 20 * z, 1860 - 30 * z, 760 - 110 * z)
     lift = seg(t, t0, t0 + 0.35, "out")
     hero = seat_pose(t, face="shock", look=(-1, -0.2), mouth="scream", x=HX + 140 * lift, y=CUSH - 20 - 120 * lift, rot=-26 * lift,
                      hf=(140, -240), hb=(-200, -200), open_f=True, open_b=True, ff=(170, 60), fb=(60, 170), blink=0)
@@ -387,7 +388,7 @@ def shot_pushes(t):
     else:
         for j in range(3):
             arrow(d, (cx + R - 60, cy - 120 + j * 60), (cx + R + 40 + 90 * push, cy - 160 + j * 80), (40, 150, 90), w=20)
-        panel_text(fr, (160, 1560, 920, 1690), [("IT PUSHES", 76, (255, 255, 255))], bg=(40, 150, 90))
+        panel_text(fr, (160, 1380, 920, 1510), [("IT PUSHES", 76, (255, 255, 255))], bg=(40, 150, 90))
     panel_text(fr, (140, 170, 940, 300), [("AIR DOESN'T SUCK...", 60)], bg=(255, 250, 240))
     # the hero pops up from the bottom and shoves the crowd of air
     hp = seg(t, t0 + 0.4, t0 + 0.9, "back")
@@ -425,7 +426,7 @@ def shot_balloon(t):
         panel_text(fr, (560, 1250 - 80 * u, 1010, 1470 - 80 * u), [("OUTSIDE", 56), ("35,000 ft", 46, (90, 96, 110)), ("−54 °C", 64, (40, 110, 200))],
                    bg=(235, 245, 255))
     if t > T["thinner"] - 0.3:
-        panel_text(fr, (180, 1640, 900, 1760), [("AIR 3× THINNER", 60, (255, 255, 255))], bg=(40, 110, 200))
+        panel_text(fr, (180, 1690, 900, 1810), [("AIR 3× THINNER", 60, (255, 255, 255))], bg=(40, 110, 200))
     return fr, dict(sfx=[(T["balloon"] - 0.1, "inflate")])
 
 
@@ -472,7 +473,7 @@ def shot_panes(t):
         panel_text(fr, (cx - 150, cy + 320, cx + 150, cy + 400), [(nm, 44, (255, 255, 255) if nm == "BACKUP" else INK)],
                    bg=(40, 150, 90) if nm == "BACKUP" else (255, 250, 240))
     if spread > 0.8:
-        panel_text(fr, (130, 1580, 950, 1720), [("EITHER PANE HOLDS ALONE", 52, (255, 255, 255))], bg=(40, 110, 200))
+        panel_text(fr, (130, 1690, 950, 1830), [("EITHER PANE HOLDS ALONE", 52, (255, 255, 255))], bg=(40, 110, 200))
         # the hero's finger pokes the tiny hole
         cx, cy = 500 + 210, 960 + 110
         u = seg(t, t0 + 0.8, t0 + 1.2) - seg(t, t0 + 1.5, t0 + 1.8)
@@ -687,9 +688,9 @@ def shot_masks_close(t):
     on = seg(t, T["think"] - 0.1, T["think"] + 0.5)
     put = t > T["think"] + 0.3
     help_kid = seg(t, T["think"] + 0.9, T["think"] + 1.6)
-    reach = (100, -360) if not put else (lerp(40, 260, help_kid), lerp(-200, -80, help_kid))
+    reach = (100, -360) if not put else (lerp(120, 260, help_kid), lerp(-60, 0, help_kid))
     hero = seat_pose(t, face="determined" if put else "dizzy",
-                     look=(-0.8, -0.3) if not put else (-1, 0.2), hf=reach, hb=(60, -120) if not put else (0, 30),
+                     look=(-0.8, -0.3) if not put else (-1, 0.2), hf=(70, 40) if not put else reach, hb=reach if not put else (0, 30),
                      open_f=True, o2mask=put, lean=10 + 10 * help_kid)
     kid = kid_pose(t, face="scared" if help_kid < 0.8 else "happy", look=(0.6, -0.3), o2mask=help_kid >= 0.95, o2tube=False)
     blur = 6 * (1 - on) if t < T["think"] + 0.4 else 0
@@ -703,7 +704,7 @@ def shot_masks_close(t):
         fr.alpha_composite(dark)
         left = max(0, 30 - (t - T["masks"]) * 3.5)
         panel_text(fr, (300, 140, 780, 290), [(f"0:{int(left):02d}", 96, (255, 255, 255))], bg=(200, 40, 50))
-        panel_text(fr, (180, 1580, 900, 1700), [("15-30 s TO ACT", 58)], bg=(255, 250, 235))
+        panel_text(fr, (180, 1390, 900, 1510), [("15-30 s TO ACT", 58)], bg=(255, 250, 235))
     else:
         panel_text(fr, (200, 140, 880, 280), [("YOUR MASK FIRST", 64, (255, 255, 255))], bg=(40, 150, 90))
     return fr, dict(sfx=[(T["think"] + 0.3, "mask_on")])
@@ -751,7 +752,7 @@ def shot_descent(t):
     alt = int(lerp(28000, 10000, seg(t, t0 - 0.3, T["breathe"], "out")) // 100 * 100)
     badge(fr, f"{alt:,} FT", x=60, y=140)
     if t > T["breathe"] - 0.1:
-        panel_text(fr, (190, 1580, 890, 1720), [("BREATHABLE AIR!", 60, (255, 255, 255))], bg=(40, 150, 90))
+        panel_text(fr, (190, 1380, 890, 1520), [("BREATHABLE AIR!", 60, (255, 255, 255))], bg=(40, 150, 90))
     return fr, {}
 
 
