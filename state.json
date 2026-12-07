@@ -86,7 +86,7 @@
    "id": "script-ep12-1",
    "kind": "script",
    "ep": "ep12",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796682526,
    "owner": "47927756760",
@@ -336,8 +336,76 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "researching",
-     "scripts": [],
+     "status": "script_ready",
+     "scripts": [
+      {
+       "title": "What if your submarine sank and nobody could reach you?",
+       "narration": "Your tiny submarine is lying on the seabed, 480 metres down. Your air is running out. Would you survive? It begins with a rope. Lifting the sub, the tow line yanks a hatch open. Water floods in. You sink. You're upside down in the dark. No diver can reach you. So you save every breath. You lie still. You ration the air fan. Carbon dioxide builds. You get drowsy. Headaches. Above, ships race toward you. One rescue sub's rope slips free. Another leaks. A third breaks down. Then a sub hooks a line to yours. A robot adds another. Slowly, you rise. After more than three days, you break the surface with minutes of oxygen left. Then the hatch won't open. Half an hour. At last, fresh air. You survived the deepest submarine rescue ever. Next time, check the hatch.",
+       "voice_text": "[tense] Your tiny submarine is lying on the seabed, 480 metres down. [urgent] Your air is running out. [curious] Would you survive? [serious] It begins with a rope. Lifting the sub, the tow line yanks a hatch open. [alarmed] Water floods in. You sink. [whispers] You're upside down in the dark. [ominous] No diver can reach you. [calm] So you save every breath. You lie still. You ration the air fan. [tense] Carbon dioxide builds. [weary] You get drowsy. Headaches. [hopeful] Above, ships race toward you. [frustrated] One rescue sub's rope slips free. Another leaks. A third breaks down. [excited] Then a sub hooks a line to yours. A robot adds another. [softly] Slowly, you rise. [tense] After more than three days, you break the surface with minutes of oxygen left. [urgent] Then the hatch won't open. [pause] Half an hour. [relieved] At last, fresh air. [impressed] You survived the deepest submarine rescue ever. [deadpan] Next time, check the hatch.",
+       "plan": [
+        "0-3 s | Hero in the cramped glass sphere, seen in cutaway on the dark seabed, 480 m written in the water as a painted depth marker; the like/subscribe overlay pops in at ~1 s at the top | 'Your tiny submarine ... 480 metres down'",
+        "3-6 s | Close-up on a dim oxygen gauge, its needle ticking down, the hero's worried face lit green by it | 'Your air is running out. Would you survive?'",
+        "6-9 s | Surface wide shot: the tiny sub being hoisted on a rope behind a support ship, the tow line snagging the rear hatch | 'It begins with a rope'",
+        "9-12 s | Cutaway: the tow line yanks the hatch open, a jet of water floods the rear sphere, the sub tips over | 'yanks a hatch open. Water floods in'",
+        "12-15 s | Falling-through-the-water shot: the sub tumbles down past fish and darkening blue, hero clinging to a handle, bubbles streaming | 'You sink'",
+        "15-18 s | Low shot on the seabed: the sub lies almost upside down in silt, one small light on, the hero hanging in his seat | 'upside down in the dark'",
+        "18-21 s | Wide painted ocean: the tiny glowing sub far below, a diver silhouette small and stopped high above, with pressure-dark water between | 'No diver can reach you'",
+        "21-26 s | Interior two-shot: the hero and his partner lie still, hero reaches out and turns the air fan down, a hand dimming the gauge | 'save every breath. You lie still. You ration the air fan'",
+        "26-30 s | Close-up on the hero: eyelids heavy, hand to his head, tiny painted CO2 puffs drifting through the cabin and clouding the glass | 'Carbon dioxide builds. You get drowsy. Headaches'",
+        "30-33 s | Cut to surface: ships crossing a map-like sea at night, searchlights sweeping, one helicopter overhead | 'Above, ships race toward you'",
+        "33-38 s | Three quick rescue-sub shots: a rope slipping off a manipulator arm; a sub with a small stream of leaking bubbles; a cable robot sparking and its lights going out | 'rope slips free. Another leaks. A third breaks down'",
+        "38-42 s | Murk parts: a rescue sub's lights glow in the dark, its arm hooks a rope onto the sub; hero looks up through the glass with huge eyes | 'a sub hooks a line to yours'",
+        "42-45 s | Second wide: the cable robot lights up and clips a second line to the tow rope, both ropes pulling taut upward | 'A robot adds another. Slowly, you rise'",
+        "45-50 s | Ascending shot: sub rising through lightening blue water, tick of the oxygen gauge almost on the red, then the sub bobbing on the waves at sunset | 'After more than three days ... minutes of oxygen left'",
+        "50-54 s | Close-up on the hero's hands spinning the hatch wheel, nothing; the partner joins; divers outside knock on the hull; the clock on a painted watch ticking | 'the hatch won't open. Half an hour'",
+        "54-58 s | Hatch swings open, sunlight pours in, hero takes a huge gasp of fresh air and slumps with a grin; crew cheer on the deck | 'At last, fresh air'",
+        "58-61 s | Wide hero shot on deck: wrapped in a blanket, a painted sign shows the record, then he glances back at the hatch with a deadpan look | 'deepest submarine rescue ever. Next time, check the hatch'"
+       ],
+       "sources": [
+        {
+         "claim": "Pisces III trapped at 480 m in the Celtic Sea, 150 miles off Ireland; the tow line fouled and opened the aft sphere hatch, flooding it; the sub sank to the seabed",
+         "url": "https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman"
+        },
+        {
+         "claim": "Crew ran the CO2 rebreather fan less often to save oxygen, causing lethargy and drowsiness; cold, severe headaches; running low on oxygen and lithium hydroxide",
+         "url": "https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman"
+        },
+        {
+         "claim": "Rescue attempts: a Pisces rope slipped from its arm, Pisces II leaked, US Navy CURV-III had an electrical fault; Pisces II then attached a tow rope and CURV-III a second; lift to the surface on 1 September 1973; hatch took nearly 30 minutes to open; only about 12 minutes of oxygen left",
+         "url": "https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman"
+        },
+        {
+         "claim": "Deepest underwater rescue ever achieved (Pisces III, 480 m, trapped for 76 hours per Guinness; sources vary 76 to 84 hours, so the script says more than three days)",
+         "url": "https://www.guinnessworldrecords.com/world-records/67811-deepest-rescue-underwater"
+        },
+        {
+         "claim": "Pisces III 1973 rescue overview and later coverage of the deep-sea rescue success",
+         "url": "https://www.npr.org/2023/06/20/1183249112/missing-titanic-submarine-rescue-pisces-iii"
+        },
+        {
+         "claim": "Remaining oxygen reported differently (12 vs 20 minutes), so the script says only 'minutes'",
+         "url": "https://pressreader.com/canada/national-post-latest-edition/20200316/281659667113513"
+        }
+       ],
+       "youtube_title": "What if your submarine sank 480 m down? #shorts",
+       "youtube_description": "In 1973 the two-person sub Pisces III sank to the bottom of the Celtic Sea at 480 m, with its crew running low on oxygen. After more than three days, rescue subs hooked it and hauled it up in the deepest submarine rescue ever. Would you survive? Sources: https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman https://www.guinnessworldrecords.com/world-records/67811-deepest-rescue-underwater https://www.npr.org/2023/06/20/1183249112/missing-titanic-submarine-rescue-pisces-iii",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#submarine",
+        "#survival",
+        "#truestory"
+       ],
+       "words": 140,
+       "seconds": 59,
+       "cost": {
+        "credits": 785,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~785 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1796682668
+      }
+     ],
      "videos": [],
      "approvals": [],
      "youtube": {},
@@ -348,6 +416,10 @@
       [
        1796682526,
        "idea selected"
+      ],
+      [
+       1796682668,
+       "script v1 ready"
       ]
      ]
     }
