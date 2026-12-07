@@ -1,0 +1,223 @@
+{
+ "_doc": "Style demos stage 2: keyframes edited from the stage-1 plates + Kit's locked reference (FREE CPU).",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "lh1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8200,
+   "refs": [
+    "channel2/stories/demos/plates/P_lh_ext.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Wide shot. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours is small in the lower part of the frame, halfway up the wet stone steps at the base of the dark lighthouse, soaked by rain and spray, gripping the rail with one hand and pointing out to sea with the other at the cargo ship's lights heading for the rocks. A wave explodes beside him. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "lh2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8201,
+   "refs": [
+    "channel2/stories/demos/plates/P_lh_lamp.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Low angle from the floor. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours is pushing up through a trapdoor in the floor of the lamp room, rain dripping from his hair, breathing hard, staring up at the huge dark unlit lens that towers over him. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "lh3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8202,
+   "refs": [
+    "channel2/stories/demos/plates/P_lh_lamp.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Close-up. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours snaps a red emergency flare alight with both hands; it bursts into blazing red light and sparks, lighting his determined face red from below, the dark lens and brass gears behind him. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "lh4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8203,
+   "refs": [
+    "channel2/stories/demos/plates/P_lh_lamp.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Medium shot. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours has climbed onto the brass mechanism and is holding the blazing red flare inside the centre of the giant glass lens; the whole lens glows deep red and throws a powerful red beam out through the windows into the storm; he shields his eyes with his other arm. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "lh5",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8204,
+   "refs": [
+    "channel2/stories/demos/plates/P_lh_ext.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Wide shot from the sea. A huge red beam of light blazes from the top of the lighthouse across the stormy sea and lights up the jagged rocks; the cargo ship is turning hard away from the rocks, churning a white wake. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "lh6",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8205,
+   "refs": [
+    "channel2/stories/demos/plates/P_lh_ext.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "The red beam lights the waves near the ship and reveals an enormous dark scaly sea creature rising out of the water, its huge glowing eye fixed on the lighthouse; the ship is tiny beside it; rain and red light. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "lh7",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8206,
+   "refs": [
+    "channel2/stories/demos/plates/P_lh_lamp.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Close-up of the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours in the red-lit lamp room, slowly lowering the flare, eyes wide and frozen with dread, looking out of the window toward the sea. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mn1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8207,
+   "refs": [
+    "channel2/stories/demos/plates/P_mine.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Low angle, the track running toward the camera. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours rides a runaway wooden mine cart racing straight at us down the rails, hair blown back, gripping the rim with both hands, sparks spraying from the wheels, lanterns streaking past. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mn2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8208,
+   "refs": [
+    "channel2/stories/demos/plates/P_mine.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Medium shot from beside the track. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours leans far out of the speeding mine cart, stretching a pickaxe toward the rusty iron lever beside the track just ahead; his teeth are clenched, his backpack flapping. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mn4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8209,
+   "refs": [
+    "channel2/stories/demos/plates/P_mine.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Wide shot. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours's mine cart swerves onto the left branch toward the bright daylight exit, tilting on two wheels, while the broken bridge and black chasm of the right branch flash past; dust and sparks. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mn5",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8210,
+   "refs": [
+    "channel2/stories/demos/plates/P_shop.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "The mine cart with the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours bursts out of the dark tunnel and smashes through the gift shop porch: souvenir mugs, postcards and plush toy donkeys fly everywhere, the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours is thrown up out of the cart with flailing arms, tourists dive aside. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mn6",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8211,
+   "refs": [
+    "channel2/stories/demos/plates/P_shop.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Aftermath, medium shot. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours sits dazed in a heap of plush toy donkeys and postcards inside the wrecked gift shop, a souvenir cowboy hat on his head; a furious shopkeeper stands over him holding out a long receipt; tourists take photos. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mk1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8212,
+   "refs": [
+    "channel2/stories/demos/plates/P_market.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Medium-wide shot. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours walks slowly into the frozen market street looking around in disbelief; a pigeon hangs motionless in mid-air right in front of his face; frozen shoppers around him. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mk2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8213,
+   "refs": [
+    "channel2/stories/demos/plates/P_market.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Close-up. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours's finger pokes the frozen arc of poured tea hanging in the air above the cup; it wobbles like jelly; his face behind it amazed. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mk3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8214,
+   "refs": [
+    "channel2/stories/demos/plates/P_market.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Wide shot. In the foreground the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours is seen from behind, small, looking up the street at a thief frozen mid-leap over a fruit stall clutching a stolen red purse, a furious merchant frozen mid-shout pointing at the thief, a city guard frozen mid-run. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mk4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8215,
+   "refs": [
+    "channel2/stories/demos/plates/P_market.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Medium shot. the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours carefully pulls the red purse out of the frozen thief's hand with a smug grin, the thief hanging mid-leap in the air above the fruit stall. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mk5",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8216,
+   "refs": [
+    "channel2/stories/demos/plates/P_market.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Time restarts: everything moves at once. Pigeons burst into flight around the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours, apples rain down, tea splashes, the thief lands and sprints off empty-handed; the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours still holds the red purse up, startled; motion blur. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  },
+  {
+   "id": "mk6",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 8217,
+   "refs": [
+    "channel2/stories/demos/plates/P_market.png",
+    "channel2/character/hero/master_ref_448.png"
+   ],
+   "p": "Medium close shot. The furious merchant and the city guard grab the cartoon boy from the second reference image, exactly as drawn there: big messy curly dark-brown hair, huge round white eyes with small dark pupils, thick dark brows, warm tan skin, teal hoodie with mustard-yellow sleeve stripes, brass compass on an orange cord, brown backpack with a rolled bedroll, baggy dark navy cargo trousers, chunky tan-brown hiking boots, bold black outlines and flat cel colours by both arms; he holds up the red purse with a weak awkward smile; in the background the real thief waves goodbye from a rooftop. Keep the exact place from the first reference image: same architecture, layout, props, palette and lighting. The boy keeps his bold-outline cartoon look while the world around him stays richly painted; he is lit by the scene's own light and casts shadows in it, so he clearly belongs in this world. Hand-painted 2D cartoon storybook style, muted natural palette, painterly textures, cinematic composition, vertical 9:16 frame, no text, no lettering."
+  }
+ ]
+}
