@@ -62,7 +62,7 @@ jobs:
           if [ -n "$ART" ]; then gh run download "$RUN" -n "$ART" -D vid && echo "VIDEO_FILE=$PWD/vid/video.mp4" >> "$GITHUB_ENV"
           else echo "VIDEO_FILE=$PWD/$REPO" >> "$GITHUB_ENV"; fi
       - name: Make the 4-second private test card
-        if: inputs.action == 'test-private' || inputs.action == 'verify'
+        if: inputs.action == 'test-private' || inputs.action == 'verify' || inputs.action == 'check-public'
         run: |
           set -euo pipefail
           # fresh package index first: a stale one 404s on the mirror (the 2026-12-07 test-private failure)
@@ -83,7 +83,7 @@ jobs:
             analytics) python3 channel2/studio/youtube.py analytics "$EP" now ;;
             analytics:*) python3 channel2/studio/youtube.py analytics "$EP" "${ACTION#analytics:}" ;;
             whoami) python3 channel2/studio/youtube.py whoami ;;
-            check-public) python3 channel2/studio/youtube.py check-public ;;
+            check-public) python3 channel2/studio/youtube.py check-public test.mp4 ;;
             test-private) python3 channel2/studio/youtube.py test-private test.mp4 ;;
             verify) python3 channel2/studio/youtube.py verify ;;
             diagnose) YT_CLIENT_ID="$NS_CLIENT_ID" python3 channel2/studio/youtube.py diagnose ;;

@@ -110,13 +110,18 @@ GitHub stores secrets encrypted and never shows them again, not even to the bot'
 1. **/settings** → **🔒 Private test upload** → **Yes**.
    - The bot uploads a 4-second test card as **PRIVATE** and reports YouTube's status.
    - It runs once only. The cruise video is never used.
-2. Optional: **/settings** → **🔍 Check public permission** → **Yes**.
-   - The test card goes **unlisted** for a moment, then back to private.
-   - This tells you whether YouTube lets our Google project publish, or locks API uploads to private.
-   - Projects that haven't passed Google's free API audit are locked to private.
-3. Only after both checks pass can you tap **🌍 Allow public publishing**. It stays off until you do.
-   - **If uploads are locked to private:** you still approve every video in Telegram. The studio uploads it
-     privately, and you press Publish (or Schedule) in the YouTube Studio app.
+2. **/settings** → **🔍 Unlisted visibility test** → **Yes**.
+   - The bot uploads a **new** 4-second card as **unlisted**: never listed or searchable, only reachable by its
+     link.
+   - The visibility is set in the upload itself, the same way the working Roblox and Never Solved bots publish.
+   - It reads back what YouTube recorded, then sets the card to private.
+   - Pressing it again reuses the same card.
+   - Google ended the old "unverified projects are locked to private" rule on 2 November 2026 (YouTube API
+     revision history), so no audit is needed.
+3. Only after both tests pass can you tap **🌍 Allow public publishing**. It stays off until you do.
+   - Please don't delete a test card while a test is running.
+   - The first visibility check (7 December) failed with "video not found" because the private card had already
+     been removed from the channel.
 
 ## Where the login is kept, and what is enforced
 

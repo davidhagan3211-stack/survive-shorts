@@ -319,38 +319,54 @@ def main():
                            ("\nNext (optional): /settings -> Check public permission." if ok else "")), None)])
         return
     if cmd == "check-public":
+        # Visibility test, the way the working Roblox / Never Solved bots publish: the privacy is set IN the upload
+        # (videos.insert), never by changing an older video. Uploads a NEW 4-second card as UNLISTED (link-only,
+        # never listed or searchable), reads back what YouTube recorded, then sets the card to private.
         c = s.ch(s.store.load())
-        yt = YouTube(vault=s.ch(s.store.load()).get("youtube_vault"))
-        yt.guard(c.get("youtube_channel"))
-        vid = c.get("test_video_id")
-        if not vid:
-            raise YTError("no private test video yet")
+        yt = YouTube(vault=c.get("youtube_vault"))
+        me = yt.guard(c.get("youtube_channel"))
+        tag = "studio-unlisted-test"
+        lines, result, vid = [], "failed", None
         try:
-            yt.set_status(vid, "unlisted")
-            time.sleep(5)
-            st = yt.status(vid)
-            result = "ok" if st["privacy"] == "unlisted" else "locked"
+            vid = yt.find_by_tag(tag)                       # a repeated press reuses the card, never a 2nd upload
+            if vid:
+                lines.append(f"reusing the earlier unlisted test card {vid}")
+            else:
+                vid = yt.upload(args[0], "Studio visibility test (unlisted, safe to delete)",
+                                "Unlisted test of the Minute Mayhem Telegram studio's publishing path.", [tag],
+                                "unlisted")
+            for _ in range(30):
+                st = yt.status(vid)
+                if st["upload"] in ("processed", "rejected", "failed"):
+                    break
+                time.sleep(10)
+            lines.append(f"YouTube recorded: upload {st['upload']}, processing {st['processing']}, privacy "
+                         f"{st['privacy']}" + (f", rejection {st['rejection']}" if st["rejection"] else ""))
+            if st["privacy"] == "unlisted" and st["upload"] == "processed":
+                result = "ok"
         except YTError as e:
-            print(f"visibility change refused: {e}")
-            result, st = "locked", {"privacy": f"refused: {str(e)[:600]}"}
-        try:
-            yt.set_status(vid, "private")               # the test card goes back to private either way
-        except YTError:
-            pass
+            print(f"visibility test failed: {e}")
+            lines.append(f"YouTube answered: {str(e)[:900]}")
+        if vid:
+            try:                                            # tidy up: the card goes private afterwards
+                yt.set_status(vid, "private")
+                lines.append(f"then set back to private: {yt.status(vid)['privacy']}")
+            except YTError as e:
+                print(f"set private failed: {e}")
+                lines.append(f"setting it back to private failed: {str(e)[:400]}")
+        print("\n".join(lines))
 
         def rec(stt):
             cc = s.ch(stt)
             cc["public_check"] = result
+            cc["unlisted_test_video_id"] = vid
             cc.pop("pubcheck_job", None)
         s.store.transact(rec, "studio: public check")
-        msg = ("✅ YouTube accepted a visibility change from our Google project (the test card was unlisted, then "
-               "set back to private). Public publishing can now be switched on in /settings; it stays OFF until "
-               "you do." if result == "ok" else
-               f"🔒 YouTube kept the test card private ({st['privacy']}). Our Google project is probably not "
-               "audited, so API uploads stay PRIVATE: you approve in Telegram, the studio uploads privately, and you "
-               "press Publish (or Schedule) in YouTube Studio. To lift it, Google's YouTube API audit form "
-               "(free; it takes days to weeks).")
-        s.flush([("send", msg, None)])
+        head = (f"✅ Visibility test PASSED on {me['title']}: an unlisted upload was accepted and kept unlisted by "
+                f"YouTube (https://youtu.be/{vid}). Public publishing can now be switched on in /settings; it stays "
+                f"OFF until you press it." if result == "ok" else
+                f"⚠ Visibility test did not pass on {me['title']}. Nothing was published.")
+        s.flush([("send", head + "\n" + "\n".join(lines), None)])
         return
     if cmd == "publish":
         eid, v, action = args[0], int(args[1]), args[2]
@@ -400,8 +416,9 @@ def main():
                 raise YTError(f"YouTube {st['upload']} the video: {st['rejection']}")
             real_priv = st["privacy"] or privacy
             if action == "publish" and real_priv != "public":
-                note += ("\n⚠ YouTube kept it PRIVATE: the Google API project is probably unaudited (API uploads "
-                         "are locked to private until Google's audit). Publish it in YouTube Studio.")
+                note += (f"\n⚠ We asked for public, but YouTube reports '{real_priv}'"
+                         f"{' (rejection: ' + st['rejection'] + ')' if st.get('rejection') else ''}. "
+                         f"Check it in YouTube Studio.")
             s.published(eid, vid, real_priv, publish_at if action == "schedule" else None, note)
         except Exception as ex:
             s.publish_failed(eid, f"{type(ex).__name__}: {ex}")

@@ -88,6 +88,17 @@ def migrate(studio):
                     resumed.append(e["title"])
         return resumed
     resumed = studio.store.transact(f, "studio: migration json-fix-1")
+
+    def g(st):                 # the old visibility check misread a deleted test video (404) as an audit lock
+        done = st.setdefault("migrations", [])
+        if "visibility-404-1" in done:
+            return
+        done.append("visibility-404-1")
+        for c in st["channels"].values():
+            if c.get("public_check") == "locked":
+                c.pop("public_check", None)
+                c.pop("pubcheck_job", None)
+    studio.store.transact(g, "studio: migration visibility-404-1")
     for t in resumed or []:
         studio.flush([("send", f"🔧 Script bug fix deployed (structured output + validation + repair). Your "
                                f"selection was kept: writing the script for \"{t}\" again now (a few minutes); it "

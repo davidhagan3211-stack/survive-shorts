@@ -100,15 +100,19 @@ def main():
     assert "PASSED" in sent[-1][1] and f.uploads == 1 and f.videos["v1"]["privacy"] == "private"
     run(f, ["test-private", "x.mp4"], state)
     assert f.uploads == 1
-    # public check, unlocked project -> ok, card back to private
-    sent = run(f, ["check-public"], state)
-    assert "accepted" in sent[-1][1] and f.videos["v1"]["privacy"] == "private"
-    assert json.loads(Path(state).read_text())["channels"]["c2"]["public_check"] == "ok"
-    # locked project -> locked
+    # visibility test = a NEW upload with privacy set in the upload (the Roblox bot's method); card ends private
+    del f.videos["v1"]                                   # the private test card was deleted in YouTube Studio
+    sent = run(f, ["check-public", "x.mp4"], state)
+    assert "PASSED" in sent[-1][1] and f.uploads == 2 and f.videos["v2"]["tags"] == ["studio-unlisted-test"]
+    assert "privacy unlisted" in sent[-1][1] and f.videos["v2"]["privacy"] == "private"
+    st = json.loads(Path(state).read_text())["channels"]["c2"]
+    assert st["public_check"] == "ok" and st["unlisted_test_video_id"] == "v2"
+    sent = run(f, ["check-public", "x.mp4"], state)     # pressed again: reuses the card, no second upload
+    assert f.uploads == 2 and "reusing" in sent[-1][1]
+    # a channel where YouTube doesn't keep the requested privacy -> not passed, YouTube's answer shown
     fl = FakeYT(locked=True)
-    fl.videos["v1"] = {"tags": ["studio-private-test"], "privacy": "private"}
-    sent = run(fl, ["check-public"], state)
-    assert "kept the test card private" in sent[-1][1]
+    sent = run(fl, ["check-public", "x.mp4"], state)
+    assert "did not pass" in sent[-1][1] and "privacy private" in sent[-1][1] and "audit" not in sent[-1][1]
     # duplicate detection by hidden tag
     fd = FakeYT()
     fd.videos["v9"] = {"tags": ["shorts", "studio-ep6-v1-abc"], "privacy": "private"}

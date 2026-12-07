@@ -305,7 +305,7 @@ class Studio:
         if c.get("youtube_channel"):
             rows.append([("🔒 Private test upload", "y:test")])
         if c.get("private_test_ok"):
-            rows.append([("🔍 Check public permission (unlisted test)", "y:pubcheck")])
+            rows.append([("🔍 Unlisted visibility test", "y:pubcheck")])
             rows.append([(("🔒 Private uploads only" if pub else "🌍 Allow public publishing"), "s:pub")])
         rows.append([("🏠 Menu", "m:start")])
         self.flush([("send", txt, rows)])
@@ -556,8 +556,8 @@ class Studio:
             if act == "pubcheck" and not c.get("private_test_ok"):
                 return self.flush([("send", "Do the private test upload first.", None)])
             what = ("upload a 4-second test card as PRIVATE (only you can see it)" if act == "test" else
-                    "switch the private test card to UNLISTED (not listed or searchable, only reachable by link) "
-                    "to see whether YouTube lets our Google project make videos visible")
+                    "upload a NEW 4-second test card as UNLISTED (never listed or searchable, only reachable by its "
+                    "link), check that YouTube kept it unlisted, then set it to private. Nothing goes public")
             return self.flush([("send", f"Approve: {what} on {c['youtube_channel']['title']}? No cost.",
                                 [[("✅ Yes", f"y:{act}go"), ("No", "m:settings")]])])
         if act in ("testgo", "pubcheckgo"):
@@ -1217,7 +1217,7 @@ def yt_line(c):
         return "not connected yet"
     steps = [f"{ch['title']} ({ch['id']})", "private test ✅" if c.get("private_test_ok") else "private test pending"]
     pc = c.get("public_check")
-    steps.append({"ok": "public permission ✅", "locked": "API uploads locked to private (unaudited project)"}.get(
+    steps.append({"ok": "public permission ✅", "failed": "visibility test failed (see /settings)"}.get(
         pc, "public permission not checked"))
     return ", ".join(steps)
 
