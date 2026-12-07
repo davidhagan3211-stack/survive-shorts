@@ -8,9 +8,11 @@
   "ideas-1796673195": {
    "id": "ideas-1796673195",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
-   "created": 1796673195
+   "created": 1796673195,
+   "owner": "47904628030",
+   "started": 1796673202
   }
  },
  "channels": {
