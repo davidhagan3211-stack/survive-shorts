@@ -1,5 +1,11 @@
 # "Every Time You Sneeze, You Teleport" (recommended proof of concept; v2, the 60-second standard)
 
+> **2026-12-07: v3 is the current script** (26 lines, ~62 s): `animatic_lines.json` + `animatic_beats.json`,
+> free animatic `animatic_v3.mp4` (placeholder art + placeholder voice). Rules: you land where you picture;
+> whatever touches you comes along (the pencil, then the penguin). Ending: home, Mum, the news, then a final
+> sneeze into the wedding's first dance. v2 below is kept for reference.
+
+
 v1 (40 s) is in git history. v2 is not a stretched v1. It adds new events:
 - the hotel pool;
 - the wedding guests filming;
