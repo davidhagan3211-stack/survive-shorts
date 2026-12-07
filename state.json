@@ -117,12 +117,12 @@
    "id": "script-ep19-1",
    "kind": "script",
    "ep": "ep19",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796687924,
    "owner": "47949196582",
    "started": 1796687946,
-   "tries": 1,
+   "tries": 2,
    "error": "no JSON object in the answer; Claude stopped early (success)",
    "draft": "You've hit your 5-hour limit · resets 1:20am (UTC)"
   }
@@ -634,7 +634,7 @@
      "id": "ep19",
      "idea": "i18",
      "title": "What if your your legs doubled in size every step",
-     "status": "researching",
+     "status": "script_failed",
      "scripts": [],
      "videos": [],
      "approvals": [],
@@ -648,8 +648,13 @@
       [
        1796687924,
        "idea selected"
+      ],
+      [
+       1796687954,
+       "script job failed: no JSON object in the answer; Claude stopped early (success)"
       ]
-     ]
+     ],
+     "failed_job": "script-ep19-1"
     }
    },
    "queue": [
