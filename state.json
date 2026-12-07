@@ -20,12 +20,13 @@
    "id": "script-ep6-1",
    "kind": "script",
    "ep": "ep6",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796673310,
    "owner": "47904628030",
    "started": 1796673392,
-   "tries": 1
+   "tries": 2,
+   "error": "JSONDecodeError: Expecting ':' delimiter: line 25 column 459 (char 5379)"
   }
  },
  "channels": {
@@ -108,7 +109,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "researching",
+     "status": "saved",
      "scripts": [],
      "videos": [],
      "approvals": [],
