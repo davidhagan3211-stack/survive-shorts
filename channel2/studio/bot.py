@@ -226,7 +226,7 @@ class Studio:
     def cmd_drafts(self, _):
         c = self.ch(self.store.load())
         saved = [i for i in c["ideas"].values() if i["status"] == "saved"]
-        eps = [e for e in c["episodes"].values() if e["status"] in ("saved", "draft")]
+        eps = [e for e in c["episodes"].values() if e["status"] in ("saved", "draft", "script_failed")]
         if not saved and not eps:
             return self.flush([("send", "No saved ideas, scripts or draft videos.", MENU)])
         rows, lines = [], ["Saved for later:"]
@@ -234,7 +234,7 @@ class Studio:
             lines.append(f"💡 {i['title']}")
             rows.append([(f"▶ {i['title'][:28]}", f"i:sel:{i['id']}"), ("✖", f"i:drop:{i['id']}")])
         for e in eps:
-            kind = "🎬 draft video" if e["status"] == "draft" else "📝 script"
+            kind = {"draft": "🎬 draft video", "script_failed": "⚠ script failed (Retry)"}.get(e["status"], "📝 script")
             lines.append(f"{kind}: {e['title']}")
             rows.append([(f"▶ {e['title'][:28]}", f"e:open:{e['id']}"), ("✖", f"e:drop:{e['id']}")])
         self.flush([("send", "\n".join(lines), rows + [[("🏠 Menu", "m:start")]])])
@@ -536,10 +536,14 @@ class Studio:
         self.tick()
 
     def episode_button(self, act, eid):
+        if act == "retry":
+            return self.retry_script(eid)
         if act == "open":
             e = self.ch(self.store.load())["episodes"].get(eid)
             if not e:
                 return
+            if e["status"] == "script_failed" or (e["status"] == "saved" and not e["scripts"]):
+                return self.retry_script(eid)
             if e["status"] == "draft":
                 return self.flush([("send",) + self.video_msg(e, draft=True)])
             if e["status"] == "saved":
@@ -548,17 +552,11 @@ class Studio:
                     if ee["status"] == "saved" and ee["scripts"]:
                         ee["status"] = "script_ready"
                         out.append(("send",) + self.script_msg(ee))
-                    elif ee["status"] == "saved":                   # the script never got written: try again
-                        ee["status"] = "researching"
-                        jid = f"script-{eid}-1-{int(self.clock())}"
-                        st["jobs"][jid] = {"id": jid, "kind": "script", "ep": eid, "status": "queued", "notes": "",
-                                           "created": int(self.clock())}
-                        out.append(("send", f"Trying again: {ee['title']} (about 5-10 minutes)...", None))
                 return self.txn(f, "studio: reopen script")
         if act == "drop":
             def f(st, c, out):
                 e = c["episodes"].get(eid)
-                if e and e["status"] in ("saved", "draft"):
+                if e and e["status"] in ("saved", "draft", "script_failed"):
                     e["status"] = "rejected"
                     self.event(e, "dropped from drafts")
                     out.append(("send", "Removed from drafts (records kept).", None))
@@ -799,6 +797,10 @@ class Studio:
             j = st["jobs"].get(jid)
             if not j or j["status"] == "done":
                 return
+            from ai import check_ideas
+            errs = check_ideas({"ideas": ideas})
+            if errs:
+                return errs
             j["status"] = "done"
             ids = []
             for i in ideas[:5]:
@@ -810,7 +812,9 @@ class Studio:
                 c["last_ideas_date"] = now_uk(self.clock).strftime("%Y-%m-%d")
             txt, rows = self.ideas_msg([c["ideas"][i] for i in ids])
             out.append(("send", txt, rows))
-        self.txn(f, "studio: ideas ready")
+        errs = self.txn(f, "studio: ideas ready")
+        if errs:
+            self.job_failed(jid, "invalid ideas: " + "; ".join(errs), json.dumps({"ideas": ideas}, ensure_ascii=False))
 
     def script_ready(self, jid, script):
         def f(st, c, out):
@@ -821,6 +825,11 @@ class Studio:
             e = c["episodes"][j["ep"]]
             if e["status"] != "researching":
                 return
+            from ai import check_script
+            errs = check_script(script)
+            if errs:                                   # never pass an invalid script on (defence in depth)
+                j["status"] = "running"
+                return errs
             script["cost"] = self.estimate(script)
             script["created"] = int(self.clock())
             e["scripts"].append(script)
@@ -828,26 +837,65 @@ class Studio:
             e["status"] = "script_ready"
             self.event(e, f"script v{len(e['scripts'])} ready")
             out.append(("send",) + self.script_msg(e))
-        self.txn(f, "studio: script ready")
+        errs = self.txn(f, "studio: script ready")
+        if errs:
+            self.job_failed(jid, "invalid script: " + "; ".join(errs), json.dumps(script, ensure_ascii=False))
 
-    def job_failed(self, jid, why):
+    def job_failed(self, jid, why, draft=None):
+        """A failed ideas/script job: the first failure retries once FROM THE DRAFT (no new research); the second
+        parks the episode as script_failed (idea and draft kept) with a Retry button. Never a paid step."""
         def f(st, c, out):
             j = st["jobs"].get(jid)
             if not j or j["status"] == "done":
                 return
             j["tries"] = j.get("tries", 0) + 1
+            j["error"] = why[:400]
+            if draft:
+                j["draft"] = draft[:60000]
             if j["tries"] < 2:
                 j["status"] = "queued"
                 return
             j["status"] = "done"
-            j["error"] = why[:300]
             if j.get("ep"):
                 e = c["episodes"][j["ep"]]
                 if e["status"] == "researching":
-                    e["status"] = "script_ready" if e["scripts"] else "saved"
-            retry = [[("🔁 Try again", f"e:open:{j['ep']}")]] if j.get("ep") else [[("🔁 Try again", "m:ideas")]]
-            out.append(("send", f"⚠ {j['kind']} failed twice: {why[:300]}\nNothing was spent.", retry + MENU))
+                    e["status"] = "script_ready" if e["scripts"] else "script_failed"
+                    e["failed_job"] = jid
+                    self.event(e, f"script job failed: {why[:150]}")
+                retry = [[("🔁 Retry", f"e:retry:{j['ep']}")]]
+                what = f"The script for \"{e['title']}\" could not be completed"
+            else:
+                retry = [[("🔁 Retry", "m:ideas")]]
+                what = "The ideas could not be completed"
+            kept = " The draft is kept: Retry continues from it." if j.get("draft") else ""
+            out.append(("send", f"⚠ {what}. Your selection is saved.{kept}\nReason: {why[:300]}\nNothing was "
+                                f"spent and nothing was produced.", retry + MENU))
         self.txn(f, "studio: job failed")
+
+    def retry_script(self, eid):
+        def f(st, c, out):
+            e = c["episodes"].get(eid)
+            if not e:
+                return
+            if any(j["kind"] == "script" and j.get("ep") == eid and j["status"] in ("queued", "running")
+                   for j in st["jobs"].values()):
+                out.append(("send", f"Already working on the script for {e['title']}.", None))
+                return
+            if e["status"] not in ("script_failed", "saved") or e["scripts"]:
+                out.append(("send", f"Nothing to retry for {e['title']} ({e['status']}).", None))
+                return
+            old = st["jobs"].get(e.get("failed_job") or "", {})
+            e["status"] = "researching"
+            jid = f"script-{eid}-r{int(self.clock())}"
+            st["jobs"][jid] = {"id": jid, "kind": "script", "ep": eid, "status": "queued",
+                               "notes": old.get("notes", ""), "created": int(self.clock())}
+            if old.get("draft") and not old.get("draft_failed"):
+                st["jobs"][jid]["draft"] = old["draft"]
+                old["draft_failed"] = True          # if this repair fails too, the next Retry researches afresh
+            self.event(e, "script retry")
+            out.append(("send", f"Retrying the script for {e['title']}" +
+                        (" from the saved draft" if st["jobs"][jid].get("draft") else "") + " (a few minutes)...", None))
+        self.txn(f, "studio: retry script")
 
     def estimate(self, script):
         text = re.sub(r"\[[^\]]*\]", "", script.get("voice_text") or script.get("narration", ""))

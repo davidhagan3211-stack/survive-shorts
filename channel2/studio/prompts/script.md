@@ -24,6 +24,8 @@ Do this:
    which words it lands on". Use our method: the cut-out hero acting in painted sets, diagrams inside the scene,
    no slides or boxes, varied camera angles, secondary characters, the like/subscribe overlay at ~1 s.
 
-JSON format: {"title": "", "narration": "plain text", "voice_text": "with [tags]",
-"plan": ["shot 1 ...", ...], "sources": [{"claim": "", "url": ""}, ...],
-"youtube_title": "", "youtube_description": "", "hashtags": ["#shorts", ...]}
+Return the final answer in the structured output format you are given (the CLI checks it against a schema):
+title, narration (plain text, 125-140 words), voice_text (exactly the narration's words with [tags] added, nothing
+else changed), plan (12-18 shot strings), sources (list of {claim, url}), youtube_title (<= 70 characters),
+youtube_description (2-4 sentences, then the source URLs), hashtags (4-6, each starting with #, #shorts first).
+Quotation marks inside the narration are fine: the structured output handles escaping. Do not write any files.

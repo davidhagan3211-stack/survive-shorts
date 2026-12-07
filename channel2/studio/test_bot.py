@@ -196,8 +196,6 @@ def test_queue_budget_pause_schedule():
         eids.append(sorted(s.ch(s.store.load())["episodes"], key=lambda x: int(x[2:]))[-1])
     msg(s, "/pause")
     for k in range(3):
-        st = s.store.load()
-
         tap(s, f"sc:ok:{eids[k]}:1")
     assert not [d for d in disp if d[0] == "c2-studio-produce.yml"]
     c = s.ch(s.store.load())
@@ -250,20 +248,41 @@ def test_queue_budget_pause_schedule():
 
 
 def test_script_failure_retry():
+    """The meteorite incident: the script fails twice -> the idea and draft are kept, a Retry button appears, a retry
+    continues from the draft, double taps make one job, nothing is dispatched (no spending) until approval."""
     s, tg, disp, clock = setup()
     msg(s, "/custom")
-    msg(s, "What if retry?")
+    msg(s, "What if a meteorite crashed through your roof?")
     st = s.store.load()
     jid = next(iter(st["jobs"]))
-    s.job_failed(jid, "x")
-    s.job_failed(jid, "JSONDecodeError")
-    eid = next(iter(s.ch(s.store.load())["episodes"]))
-    assert ep_of(s, eid)["status"] == "saved" and "failed twice" in tg.last()[0]
-    tap(s, tg.data("🔁 Try again"))
-    assert ep_of(s, eid)["status"] == "researching"
+    eid = next(iter(s.ch(st)["episodes"]))
+    s.job_failed(jid, "malformed JSON: Expecting ':' delimiter", draft='{"title": "draft one"')
+    j = s.store.load()["jobs"][jid]
+    assert j["status"] == "queued" and j["draft"].startswith('{"title"')      # retried from the draft
+    s.job_failed(jid, "malformed JSON again", draft='{"title": "draft two"')
+    e = ep_of(s, eid)
+    assert e["status"] == "script_failed" and e["idea"] in s.ch(s.store.load())["ideas"]
+    text = tg.last()[0]
+    assert "Your selection is saved" in text and "Nothing was spent" in text and "Retry continues" in text
+    retry = tg.data("🔁 Retry")
+    msg(s, "/drafts")
+    assert "script failed" in tg.last()[0]
+    tap(s, retry)
+    tap(s, retry)                                                             # double tap
+    jobs = [j for j in s.store.load()["jobs"].values() if j["status"] == "queued"]
+    assert len(jobs) == 1 and jobs[0]["draft"] == '{"title": "draft two"', jobs
+    # invalid output is never passed on: a bad script goes back to repair, not to the user
+    bad = MockAI().script({"title": "x"}, e)
+    bad["voice_text"] = "[x] other words entirely"
+    s.script_ready(jobs[0]["id"], bad)
+    assert ep_of(s, eid)["status"] == "researching" and s.store.load()["jobs"][jobs[0]["id"]]["status"] == "queued"
     run_jobs(s)
-    assert ep_of(s, eid)["status"] == "script_ready"
-    print("retry ok")
+    e = ep_of(s, eid)
+    assert e["status"] == "script_ready" and len(e["scripts"]) == 1
+    assert not disp                                                           # nothing started before approval
+    tap(s, tg.data("✅ Approve"))
+    assert [d[0] for d in disp] == ["c2-studio-produce.yml"] and disp[0][1]["mode"] == "mock"
+    print("failure/retry ok")
 
 
 if __name__ == "__main__":

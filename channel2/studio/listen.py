@@ -18,7 +18,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import gh  # noqa: E402
 import tg as tgmod  # noqa: E402
-from ai import ClaudeAI, MockAI  # noqa: E402
+from ai import AIError, ClaudeAI, MockAI  # noqa: E402
 from bot import COMMANDS, Studio  # noqa: E402
 from store import GitStore  # noqa: E402
 
@@ -50,17 +50,48 @@ def worker(studio, ai, stop):
             c = studio.ch(studio.store.load())
             try:
                 if job["kind"] == "ideas":
-                    studio.ideas_ready(jid, ai.ideas(c, studio.cfg, job.get("note", "")))
+                    studio.ideas_ready(jid, ai.ideas(c, studio.cfg, job.get("note", ""), draft=job.get("draft")))
                 elif job["kind"] == "script":
                     e = c["episodes"][job["ep"]]
                     studio.script_ready(jid, ai.script(c["ideas"].get(e["idea"], {"title": e["title"]}), e,
-                                                       job.get("notes", "")))
+                                                       job.get("notes", ""), draft=job.get("draft")))
+            except AIError as ex:
+                print(f"{jid}: {ex}")
+                studio.job_failed(jid, str(ex), ex.draft)
             except Exception as ex:
                 traceback.print_exc()
                 studio.job_failed(jid, f"{type(ex).__name__}: {ex}")
         except Exception:
             traceback.print_exc()
             stop.wait(20)
+
+
+def migrate(studio):
+    """One-time fixes of state written by older code (each runs once, recorded in state['migrations'])."""
+    def f(st):
+        done = st.setdefault("migrations", [])
+        if "json-fix-1" in done:
+            return []
+        done.append("json-fix-1")
+        resumed = []
+        for c in st["channels"].values():
+            for e in c["episodes"].values():
+                failed = [j for j in st["jobs"].values() if j.get("ep") == e["id"] and j["kind"] == "script"
+                          and "JSONDecodeError" in (j.get("error") or "")]
+                if e["status"] == "saved" and not e["scripts"] and failed:
+                    # victim of the hand-written-JSON bug: resume it once with the fixed code (no spending)
+                    e["status"] = "researching"
+                    jid = f"script-{e['id']}-fix"
+                    st["jobs"][jid] = {"id": jid, "kind": "script", "ep": e["id"], "status": "queued", "notes": "",
+                                       "created": int(time.time())}
+                    e.setdefault("history", []).append([int(time.time()), "resumed after the JSON fix"])
+                    resumed.append(e["title"])
+        return resumed
+    resumed = studio.store.transact(f, "studio: migration json-fix-1")
+    for t in resumed or []:
+        studio.flush([("send", f"🔧 Script bug fix deployed (structured output + validation + repair). Your "
+                               f"selection was kept: writing the script for \"{t}\" again now (a few minutes); it "
+                               f"arrives here for your approval. Nothing is spent until you approve.", None)])
 
 
 def main():
@@ -80,7 +111,9 @@ def main():
     except Exception as e:
         print(f"setMyCommands: {e}")
     stop = threading.Event()
-    threading.Thread(target=worker, args=(studio, MockAI() if a.mock_ai else ClaudeAI(), stop), daemon=True).start()
+    migrate(studio)
+    ai = MockAI() if a.mock_ai else ClaudeAI(debug=lambda name, text: store.save_debug(f"{RUN}-{name}", text))
+    threading.Thread(target=worker, args=(studio, ai, stop), daemon=True).start()
 
     if os.environ.get("GITHUB_EVENT_NAME") == "push":          # new code deployed: one short hello
         try:

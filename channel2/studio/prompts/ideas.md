@@ -20,4 +20,5 @@ concept (2-3 sentences: what happens), why (why a viewer stays for the whole min
 shots/sets/props), cost (estimate: "~N ElevenLabs credits (one take, ~130 words ≈ N characters), $0 cash";
 plates, rendering and Claude cost nothing extra).
 
-JSON format: {"ideas": [{"title": "", "hook": "", "concept": "", "why": "", "visuals": "", "cost": ""}, ...]}
+Return the final answer in the structured output format you are given: {"ideas": [5 objects with title, hook,
+concept, why, visuals, cost]}. Do not write any files.

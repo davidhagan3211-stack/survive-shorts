@@ -1,16 +1,209 @@
 """Ideas and scripts, written by Claude Code (the CLAUDE_CODE_OAUTH_TOKEN the daily bot already uses: your existing
-plan, no extra charge) with web research. Each call runs `claude -p` on a prompt from prompts/ and reads back one
-JSON file it writes. MockAI returns canned results for tests and dry runs."""
+plan, no extra charge) with web research.
+
+Structured output, never hand-written JSON files (fix of 2026-12-07: scripts failed with "JSONDecodeError:
+Expecting ':' delimiter" because Claude wrote the JSON file itself and a quote inside the narration/sources broke
+it). Now:
+1. `claude -p --output-format json --json-schema SCHEMA`: the CLI returns the answer as `structured_output`,
+   validated against the schema by the CLI itself; no escaping is left to the model.
+2. Whatever comes back is parsed defensively (`parse_json_text`: markdown fences, prose around the object, raw
+   control characters, trailing commas, truncation detection) and validated again here (`validate`) before it
+   reaches the bot. Nothing unvalidated goes to the next stage.
+3. Controlled repair: an invalid/malformed/truncated answer gets at most two REPAIR passes that keep the content
+   (research, sources, wording) and fix only the format or the listed problems. No new research.
+4. If it still fails, AIError carries the best draft; the job keeps it, and the next attempt starts from that draft
+   (repair first), so research is not thrown away.
+5. Every raw answer is saved through `debug(name, text)` (the listener stores them on the studio-state branch under
+   debug/) so failures can be inspected.
+MockAI returns canned results for tests and dry runs."""
 import json
 import os
+import re
 import subprocess
-import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 
+IDEA = {"type": "object", "required": ["title", "hook", "concept", "why", "visuals", "cost"],
+        "properties": {"title": {"type": "string", "minLength": 8, "maxLength": 100},
+                       "hook": {"type": "string", "minLength": 8}, "concept": {"type": "string", "minLength": 20},
+                       "why": {"type": "string", "minLength": 10}, "visuals": {"type": "string", "minLength": 10},
+                       "cost": {"type": "string", "minLength": 3}}}
+IDEAS_SCHEMA = {"type": "object", "required": ["ideas"],
+                "properties": {"ideas": {"type": "array", "minItems": 5, "maxItems": 5, "items": IDEA}}}
+SCRIPT_SCHEMA = {
+    "type": "object",
+    "required": ["title", "narration", "voice_text", "plan", "sources", "youtube_title", "youtube_description",
+                 "hashtags"],
+    "properties": {
+        "title": {"type": "string", "minLength": 8, "maxLength": 100},
+        "narration": {"type": "string", "minLength": 400},
+        "voice_text": {"type": "string", "minLength": 400},
+        "plan": {"type": "array", "minItems": 8, "maxItems": 24, "items": {"type": "string", "minLength": 10}},
+        "sources": {"type": "array", "minItems": 3, "items": {
+            "type": "object", "required": ["claim", "url"],
+            "properties": {"claim": {"type": "string", "minLength": 3},
+                           "url": {"type": "string", "pattern": "^https?://"}}}},
+        "youtube_title": {"type": "string", "minLength": 8, "maxLength": 100},
+        "youtube_description": {"type": "string", "minLength": 20},
+        "hashtags": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#"}},
+    }}
+WORDS = (110, 160)              # narration words: ~60 s at Joey's 135-150 wpm (creative guide: 120-140)
 
+
+class AIError(Exception):
+    def __init__(self, msg, draft=None):
+        super().__init__(msg)
+        self.draft = draft
+
+
+class Truncated(ValueError):
+    pass
+
+
+# ------------------------------------------------------------------ parsing and validation (pure, tested)
+def _balance(s):
+    """Depth of unclosed {[ and whether a string is left open (ignoring brackets inside strings)."""
+    depth, in_str, esc = 0, False, False
+    for ch in s:
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        elif ch == '"':
+            in_str = True
+        elif ch in "{[":
+            depth += 1
+        elif ch in "}]":
+            depth -= 1
+    return depth, in_str
+
+
+def parse_json_text(text):
+    """Text that should hold one JSON value -> the value. Handles markdown fences, prose before/after, a BOM, raw
+    newlines/tabs inside strings and trailing commas. Raises Truncated for a cut-off answer, ValueError otherwise."""
+    if not isinstance(text, str):
+        return text
+    t = text.strip().lstrip("﻿")
+    m = re.search(r"```(?:json)?\s*(.*?)(?:```|$)", t, re.S)
+    if m and "{" in m.group(1):
+        t = m.group(1).strip()
+    starts = [i for i in (t.find("{"), t.find("[")) if i >= 0]
+    if not starts:
+        raise ValueError("no JSON object in the answer")
+    t = t[min(starts):]
+    candidates = [t]
+    end = max(t.rfind("}"), t.rfind("]"))
+    if 0 < end < len(t) - 1:
+        candidates.append(t[:end + 1])                 # prose after the object
+    last = None
+    for c in candidates:
+        for strict in (True, False):                   # strict=False accepts raw control characters in strings
+            try:
+                return json.loads(c, strict=strict)
+            except json.JSONDecodeError as e:
+                last = e
+        try:
+            return json.loads(re.sub(r",\s*([}\]])", r"\1", c), strict=False)   # trailing commas
+        except json.JSONDecodeError:
+            pass
+    # cut off = the parser ran out of text (error at the very end) while brackets are still open
+    depth, open_str = _balance(t)
+    try:
+        json.loads(t, strict=False)
+        full = None
+    except json.JSONDecodeError as e:
+        full = e
+    at_end = full is not None and (full.pos >= len(t.rstrip()) - 1 or full.msg.startswith("Unterminated string"))
+    if at_end and (depth > 0 or open_str):
+        raise Truncated(f"the answer is cut off ({depth} unclosed brackets{', open string' if open_str else ''})")
+    err = full or last
+    raise ValueError(f"malformed JSON: {err.msg} at line {err.lineno} column {err.colno}" if err else
+                     "malformed JSON")
+
+
+def validate(obj, schema, path="$"):
+    """Small JSON-Schema subset (type, required, properties, items, min/maxItems, min/maxLength, pattern).
+    Returns a list of problems; empty = valid."""
+    errs = []
+    typ = schema.get("type")
+    py = {"object": dict, "array": list, "string": str}.get(typ)
+    if py and not isinstance(obj, py):
+        return [f"{path} should be {typ}, got {type(obj).__name__}"]
+    if typ == "object":
+        for k in schema.get("required", []):
+            if k not in obj or obj[k] in (None, "", []):
+                errs.append(f"{path}.{k} is missing")
+        for k, sub in schema.get("properties", {}).items():
+            if k in obj and obj[k] not in (None, "", []):
+                errs += validate(obj[k], sub, f"{path}.{k}")
+    elif typ == "array":
+        if len(obj) < schema.get("minItems", 0):
+            errs.append(f"{path} has {len(obj)} items, needs at least {schema['minItems']}")
+        if len(obj) > schema.get("maxItems", 10 ** 9):
+            errs.append(f"{path} has {len(obj)} items, at most {schema['maxItems']}")
+        for i, it in enumerate(obj):
+            errs += validate(it, schema.get("items", {}), f"{path}[{i}]")
+    elif typ == "string":
+        if len(obj.strip()) < schema.get("minLength", 0):
+            errs.append(f"{path} is too short")
+        if len(obj) > schema.get("maxLength", 10 ** 9):
+            errs.append(f"{path} is longer than {schema['maxLength']} characters")
+        if schema.get("pattern") and not re.search(schema["pattern"], obj):
+            errs.append(f"{path} does not match {schema['pattern']}")
+    return errs
+
+
+def check_script(s):
+    errs = validate(s, SCRIPT_SCHEMA)
+    if errs:
+        return errs
+    n = len(s["narration"].split())
+    if not WORDS[0] <= n <= WORDS[1]:
+        errs.append(f"$.narration has {n} words, needs {WORDS[0]}-{WORDS[1]} (about 60 s)")
+    plain = lambda x: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\[[^\]]*\]", " ", x.lower())).split()
+    a, b = plain(s["narration"]), plain(s["voice_text"])
+    if a != b:
+        diff = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+        errs.append(f"$.voice_text must be the narration's exact words plus [tags] (first difference at word "
+                    f"{diff}: {' '.join(a[diff:diff + 4])!r} vs {' '.join(b[diff:diff + 4])!r})")
+    return errs
+
+
+def check_ideas(res):
+    errs = validate(res, IDEAS_SCHEMA)
+    if not errs:
+        titles = [i["title"].strip().lower() for i in res["ideas"]]
+        if len(set(titles)) < len(titles):
+            errs.append("$.ideas has duplicate titles")
+    return errs
+
+
+def envelope(stdout):
+    """`claude -p --output-format json` prints one JSON object; the answer is `structured_output` (schema mode)
+    or `result` (text). Returns (answer, problem)."""
+    try:
+        env = json.loads(stdout.strip().splitlines()[-1]) if stdout.strip() else None
+    except (json.JSONDecodeError, IndexError):
+        try:
+            env = json.loads(stdout)
+        except json.JSONDecodeError:
+            return stdout, "the CLI printed no JSON envelope"
+    if not isinstance(env, dict):
+        return stdout, "unexpected CLI output"
+    if env.get("structured_output") is not None:
+        return env["structured_output"], None
+    sub = env.get("subtype", "")
+    if env.get("is_error") or sub.startswith("error"):
+        return env.get("result") or "", f"Claude stopped early ({sub or 'error'})"
+    return env.get("result") or "", None
+
+
+# ------------------------------------------------------------------ history for the idea prompt
 def history(c, cfg):
     """Topics already produced, offered, rejected or saved, plus what performed: never repeat, learn from data."""
     made = list(cfg.get("history_extra", []))
@@ -36,73 +229,91 @@ def history(c, cfg):
     return "\n".join(lines)
 
 
+# ------------------------------------------------------------------ the runner
 class ClaudeAI:
-    def __init__(self, max_turns=60, timeout=1500):
+    RESEARCH_TOOLS = "WebSearch,WebFetch,Read,Glob,Grep"
+
+    def __init__(self, max_turns=80, timeout=1500, debug=None, runner=None):
         self.max_turns, self.timeout = max_turns, timeout
+        self.debug = debug or (lambda name, text: None)
+        self.runner = runner or self._claude            # injectable for tests
 
-    def _claude(self, prompt, tools):
-        return subprocess.run(["claude", "-p", prompt, "--max-turns", str(self.max_turns), "--allowedTools", tools,
-                               "--output-format", "text"], cwd=ROOT, capture_output=True, text=True,
-                              timeout=self.timeout, env=dict(os.environ))
+    def _claude(self, prompt, schema, tools, max_turns):
+        r = subprocess.run(["claude", "-p", prompt, "--output-format", "json", "--json-schema", json.dumps(schema),
+                            "--max-turns", str(max_turns), "--allowedTools", tools],
+                           cwd=ROOT, capture_output=True, text=True, timeout=self.timeout, env=dict(os.environ))
+        return r.stdout or r.stderr[-2000:]
 
-    def _run(self, prompt, tools="WebSearch,WebFetch,Read,Write,Bash(python3 -m json.tool:*)"):
-        with tempfile.TemporaryDirectory() as d:
-            out = Path(d) / "result.json"
-            full = (prompt + f"\n\nWrite the result as strict JSON (escape every double quote inside strings as \\\" "
-                    f"and newlines as \\n) to this exact file: {out}\nThen check it with: python3 -m json.tool {out} "
-                    f"> /dev/null and fix it until that prints no error. Then reply DONE.")
-            r = self._claude(full, tools)
-            if not out.exists():
-                raise RuntimeError(f"Claude wrote no result (exit {r.returncode}): {r.stdout[-300:]}")
-            try:
-                return json.loads(out.read_text())
-            except json.JSONDecodeError as e:          # one repair pass, same content
-                self._claude(f"The file {out} should be strict JSON but fails to parse ({e}). Rewrite it as valid "
-                             f"JSON with exactly the same content (escape quotes and newlines inside strings). "
-                             f"Check with python3 -m json.tool {out}. Reply DONE.",
-                             "Read,Write,Bash(python3 -m json.tool:*)")
-                return json.loads(out.read_text())
+    def _attempt(self, name, prompt, schema, check, tools, turns):
+        raw = self.runner(prompt, schema, tools, turns)
+        self.debug(name, raw if isinstance(raw, str) else json.dumps(raw))
+        ans, problem = envelope(raw) if isinstance(raw, str) else (raw, None)
+        text = ans if isinstance(ans, str) else json.dumps(ans, ensure_ascii=False)
+        try:
+            obj = parse_json_text(ans)
+        except Truncated as e:
+            return None, text, [f"{e}" + (f"; {problem}" if problem else "")]
+        except ValueError as e:
+            return None, text, [f"{e}" + (f"; {problem}" if problem else "")]
+        errs = check(obj)
+        return (obj, text, errs) if errs else (obj, text, [])
 
-    def ideas(self, c, cfg, note=""):
+    def run(self, tag, prompt, schema, check, draft=None, repairs=2):
+        """Generate (unless a draft is given), then up to `repairs` content-keeping repair passes."""
+        if draft:
+            obj, text, errs = None, draft, ["continuing from the saved draft of the previous attempt"]
+        else:
+            obj, text, errs = self._attempt(f"{tag}-gen", prompt, schema, check, self.RESEARCH_TOOLS, self.max_turns)
+            if not errs:
+                return obj
+        for n in range(1, repairs + 1):
+            fix = ("Below is a draft answer for this task. It was rejected for these problems:\n- "
+                   + "\n- ".join(errs) +
+                   "\n\nReturn the corrected, COMPLETE answer in the required structured format. Keep the draft's "
+                   "content, facts, sources and wording wherever they are fine: fix only the problems listed (format, "
+                   "missing or cut-off parts, length, fields). If the draft is cut off, complete it consistently. Do "
+                   "not start the research again.\n\nTHE TASK:\n" + prompt[:6000] + "\n\nTHE DRAFT:\n" + text[:30000])
+            obj, text2, errs = self._attempt(f"{tag}-repair{n}", fix, schema, check, "Read", 12)
+            text = text2 or text
+            if not errs:
+                return obj
+        raise AIError("; ".join(errs)[:400], draft=text[:60000])
+
+    def ideas(self, c, cfg, note="", draft=None):
         p = (HERE / "prompts/ideas.md").read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")
-        res = self._run(p)
-        ideas = res["ideas"] if isinstance(res, dict) else res
-        need = ("title", "hook", "concept", "why", "visuals", "cost")
-        ideas = [i for i in ideas if all(i.get(k) for k in need)]
-        if len(ideas) < 5:
-            raise RuntimeError(f"only {len(ideas)} complete ideas")
-        return ideas[:5]
+        return self.run("ideas", p, IDEAS_SCHEMA, check_ideas, draft)["ideas"]
 
-    def script(self, idea, episode, notes=""):
+    def script(self, idea, episode, notes="", draft=None):
         prev = episode["scripts"][-1] if episode["scripts"] else None
         p = (HERE / "prompts/script.md").read_text()
         p = p.replace("{IDEA}", json.dumps(idea, ensure_ascii=False, indent=1))
         p = p.replace("{PREVIOUS}", json.dumps(prev, ensure_ascii=False, indent=1) if prev else "none")
         p = p.replace("{NOTES}", notes or "none")
-        s = self._run(p)
-        for k in ("title", "narration", "voice_text", "plan", "sources"):
-            if not s.get(k):
-                raise RuntimeError(f"script misses {k}")
+        s = self.run(f"script-{episode['id']}", p, SCRIPT_SCHEMA, check_script, draft)
         s["words"] = len(s["narration"].split())
-        s["seconds"] = round(s["words"] / 140 * 60)
+        s["seconds"] = round(s["words"] / 142 * 60)
         return s
 
 
 class MockAI:
-    """Deterministic stand-in (tests, dry runs): no network, no Claude."""
+    """Deterministic stand-in (tests, dry runs): no network, no Claude. Its output passes the same validation."""
     n = 0
 
-    def ideas(self, c, cfg, note=""):
+    def ideas(self, c, cfg, note="", draft=None):
         MockAI.n += 1
         return [{"title": f"Test idea {MockAI.n}.{k}: What if the Moon vanished?", "hook": "Tonight the Moon is gone.",
-                 "concept": "Tides, nights and animals change.", "why": "Every 10 s a new consequence.",
-                 "visuals": "Empty sky, beached boats, confused owls.", "cost": "~800 credits, $0"}
+                 "concept": "Tides, nights and animals change in surprising ways.", "why": "A new consequence every "
+                 "few seconds.", "visuals": "Empty sky, beached boats, confused owls.", "cost": "~800 credits, $0"}
                 for k in range(1, 6)]
 
-    def script(self, idea, episode, notes=""):
+    def script(self, idea, episode, notes="", draft=None):
         v = len(episode["scripts"]) + 1
-        nar = (f"(test script v{v}) Imagine looking up and the Moon is simply gone. " + "Word " * 120).strip()
-        return {"title": idea["title"], "narration": nar, "voice_text": nar,
-                "plan": ["Hook: the empty sky", "Tides stop", "Payoff"],
-                "sources": [{"claim": "Tides", "url": "https://oceanservice.noaa.gov/facts/moon-tide.html"}],
+        nar = (f"Test script version {v}. Imagine looking up and the Moon is simply gone. " +
+               "Then the tides fall quiet and the night grows darker than ever before. " * 10).strip()
+        return {"title": idea["title"], "narration": nar, "voice_text": "[curious] " + nar,
+                "plan": [f"Shot {k}: the hero reacts to change number {k}" for k in range(1, 11)],
+                "sources": [{"claim": f"Fact {k}", "url": "https://oceanservice.noaa.gov/facts/moon-tide.html"}
+                            for k in range(3)],
+                "youtube_title": idea["title"][:90], "youtube_description": "A test description for the studio.",
+                "hashtags": ["#shorts", "#whatif"],
                 "words": len(nar.split()), "seconds": 60, "notes_used": notes}

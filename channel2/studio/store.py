@@ -34,6 +34,11 @@ class FileStore:
     def load(self):
         return json.loads(self.path.read_text()) if self.path.exists() else empty_state()
 
+    def save_debug(self, name, text):
+        p = self.path.parent / "debug" / f"{name}.txt"
+        p.parent.mkdir(exist_ok=True)
+        p.write_text(text)
+
     def transact(self, fn, msg="studio"):
         st = self.load()
         before = copy.deepcopy(st)
@@ -98,6 +103,20 @@ class GitStore:
         self._sync()
         p = self.dir / "state.json"
         return json.loads(p.read_text()) if p.exists() else empty_state()
+
+    def save_debug(self, name, text):
+        """Keep a raw AI answer for inspection (debug/<name>.txt on the state branch; our own content, no secrets)."""
+        name = "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in name)[:120]
+        for attempt in range(5):
+            self._sync()
+            p = self.dir / "debug" / f"{name}.txt"
+            p.parent.mkdir(exist_ok=True)
+            p.write_text(text[:300000])
+            self._git("add", str(p))
+            self._git("commit", "-q", "-m", f"debug {name}", check=False)
+            if self._git("push", "-q", "origin", f"HEAD:{BRANCH}", check=False).returncode == 0:
+                return
+            time.sleep(1 + attempt)
 
     def transact(self, fn, msg="studio"):
         for attempt in range(8):
