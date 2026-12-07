@@ -20,11 +20,11 @@
    "id": "script-ep6-1",
    "kind": "script",
    "ep": "ep6",
-   "status": "queued",
+   "status": "running",
    "notes": "",
    "created": 1796673310,
    "owner": "47904628030",
-   "started": 1796673317,
+   "started": 1796673392,
    "tries": 1
   }
  },
