@@ -337,7 +337,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "script_ready",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -408,7 +408,15 @@
       }
      ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1796682698,
+       "credits": 785,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1796682526,
@@ -421,11 +429,17 @@
       [
        1796682668,
        "script v1 ready"
+      ],
+      [
+       1796682698,
+       "script v1 + budget approved"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep12"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-07",
    "counter": 12,
