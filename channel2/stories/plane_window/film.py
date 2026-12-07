@@ -110,8 +110,14 @@ def plate(name):
     return _PL[name]
 
 
+# a set's world -> plate: plate px (at 2x) = (world - (ox, oy)) / sc. The seat set uses the wall plate at 0.6 so its
+# painted window matches the puppet's scale; the right-hand painted window sits exactly on WIN.
+PLATE_XF = {"P_wall": (396, 1068, 0.6)}
+
+
 def bg(name, cam, blur=0.0, shake=(0, 0)):
-    c = clamp_cam(Cam(cam.cx + shake[0], cam.cy + shake[1], cam.vw))
+    ox, oy, sc = PLATE_XF.get(name, (0, 0, 1.0))
+    c = clamp_cam(Cam((cam.cx + shake[0] - ox) / sc, (cam.cy + shake[1] - oy) / sc, cam.vw / sc))
     im = plate(name).resize((OW, OH), Image.BILINEAR, box=(c.x0, c.y0, c.x0 + c.vw, c.y0 + c.vh))
     return (im.filter(ImageFilter.GaussianBlur(blur)) if blur else im).convert("RGBA")
 
@@ -186,7 +192,7 @@ COPILOT = dict(PILOT, colors=dict(PILOT["colors"], skin=(246, 214, 184), skin_dk
 FLOORW = 2560
 HX = 900                     # hero hip x
 WIN = (1170, 1770)           # the broken window (world)
-KX = 470                     # kid neighbour (aisle side, nearer the camera)
+KX = 560                     # kid neighbour (aisle side, nearer the camera)
 CUSH = FLOORW - 175
 
 
@@ -212,11 +218,11 @@ def seat_scene(t, cam, hero, kid=None, win_state=0.0, crack=0.0, masks=0.0, hero
     fr = bg("P_wall", cam, blur=blur, shake=shake)
     lay, d = layer()
     k = cam.k
-    pp.wall_window(d, cam.T, k, *WIN, w=200, h=280, state=win_state, crack=crack, sky_t=t, frost=frost)
-    pp.overhead_bin(d, cam.T, k, 200, 1500, 1240, open_panel=min(1, masks * 3), mask_drop=0 if hero_mask else masks,
+    pp.wall_window(d, cam.T, k, *WIN, w=140, h=270, state=win_state, crack=crack, sky_t=t, frost=frost)
+    pp.overhead_bin(d, cam.T, k, 380, 1340, 1500, open_panel=min(1, masks * 3), mask_drop=0 if hero_mask else masks,
                     mask_x=HX - 60, sway=12 * math.sin(t * 3))
     if kid is not None and masks > 0 and not kid_mask:
-        pp.overhead_bin(d, cam.T, k, 200, 200, 1240, open_panel=min(1, masks * 3), mask_drop=masks, mask_x=KX - 40,
+        pp.overhead_bin(d, cam.T, k, 380, 380, 1500, open_panel=min(1, masks * 3), mask_drop=masks, mask_x=KX - 40,
                         sway=10 * math.sin(t * 3 + 1))
     pp.seat_side(d, cam.T, k, HX + 40, FLOORW, facing=-1, part="back")
     J, _ = puppet(lay, cam, hero, HERO_S, t)
@@ -272,7 +278,7 @@ def debris_stream(t0, n=16, seed=1, target=WIN, src=(150, 1500, 1700, 2500), dur
 # ------------------------------------------------------------------ shot 1: the cold open (0 -> "Would you")
 def shot_open(t):
     tb = T["breaks"]
-    cam = cam_keys(t, [(0, 820, 1880, 1250, "lin"), (tb - 0.1, 900, 1840, 1050, "io"), (tb + 0.4, 960, 1820, 1150, "out")])
+    cam = cam_keys(t, [(0, 860, 1890, 800, "lin"), (tb - 0.1, 920, 1860, 700, "io"), (tb + 0.4, 880, 1890, 800, "out")])
     burst = t >= tb
     sh = shake_xy(t, 14 * max(0, 1 - (t - tb) * 0.8)) if burst else (0, 0)
     sip = seg(t, 0.2, 1.0) - seg(t, 1.4, 2.0)
@@ -299,7 +305,7 @@ def shot_open(t):
 # ------------------------------------------------------------------ shot 2: Hollywood freeze ("Would you get sucked out?")
 def shot_hollywood(t):
     t0 = T["would"]
-    cam = Cam(960, 1800, 1150)
+    cam = Cam(900, 1860, 760)
     lift = seg(t, t0, t0 + 0.35, "out")
     hero = seat_pose(t, face="shock", look=(-1, -0.2), mouth="scream", x=HX + 140 * lift, y=CUSH - 20 - 120 * lift, rot=-26 * lift,
                      hf=(140, -240), hb=(-200, -200), open_f=True, open_b=True, ff=(170, 60), fb=(60, 170), blink=0)
@@ -355,7 +361,7 @@ def air_dots(d, cx, cy, R, n, t, inside=True, seed=0, push=0.0, gap=None):
 def shot_pushes(t):
     t0 = T["twist"]
     if t < t0 + 0.35:                                   # rewind wipe: scanlines over the burst
-        fr, _ = seat_scene(t, Cam(960, 1800, 1150), seat_pose(t), None, win_state=0.0)
+        fr, _ = seat_scene(t, Cam(900, 1860, 760), seat_pose(t), None, win_state=0.0)
         d = ImageDraw.Draw(fr)
         for j in range(0, OH, 12):
             d.line((0, j + int(t * 900) % 12, OW, j + int(t * 900) % 12), fill=(255, 255, 255, 60), width=3)
@@ -480,67 +486,68 @@ def shot_panes(t):
     return fr, dict(sfx=[(t0 + 0.1, "whoosh")])
 
 
-# ================================================================== CABIN set (the aisle) ===================
-# plate P_cabin: the aisle seen from the front. Passengers sit in code-drawn seat rows laid over the plate.
-VP = (768, 1250)             # vanishing point of the aisle (world, plate at 2x)
-ROWS = [  # (depth 0 = nearest .. 1 = far)
-    0.0, 0.22, 0.42, 0.6, 0.75,
-]
+# ================================================================== CABIN set (looking down the aisle) ======
+# plate P_cabin: seat backs face us (we stand at the back, looking forward). Passengers = the backs of their heads above
+# the seat backs (+ hands, hats, mask straps). SEATS: (x, seat-top y, seat width) in world px, near rows first.
+SEATS = [(60, 1300, 130), (270, 1258, 300), (440, 1246, 200), (545, 1242, 130), (612, 1240, 90), (652, 1240, 62),
+         (1476, 1300, 130), (1300, 1258, 300), (1122, 1246, 200), (1022, 1242, 130), (952, 1240, 90), (912, 1240, 62)]
+CWIN = (1310, 1188)          # the broken window in the cabin view (the right wall's second window)
 
 
-def row_geo(z):
-    """Screen-world geometry of a seat row at depth z: scale, floor y, left/right block centres."""
-    s = lerp(1.0, 0.32, z)
-    floor = lerp(2700, 1560, z)
-    half = lerp(560, 190, z)
-    return s, floor, VP[0] - half, VP[0] + half
+def bin_y(x):
+    """The bottom edge of the overhead bins (where the oxygen masks drop from)."""
+    return 800 + 0.44 * (x if x < 768 else 1536 - x)
 
 
-def cabin_people(i, side):
-    return adult_style(i * 2 + side)
+def passenger(lay, cam, x, top, w, st, t, idx, wind=0.0, react=0.0, masked=False, hat=False, cap=210, fc=None, pose=None):
+    """A passenger's head and shoulders in profile above the seat back (the rig, clipped at the seat top)."""
+    w = min(w, cap)
+    sc = 0.78 * w / 200.0
+    hole_side = 1 if CWIN[0] > x else -1
+    if fc is None:
+        fc = (1 if idx % 2 else -1) if react < 0.5 else hole_side
+    pl = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+    lean = wind * 16 * hole_side * fc + (6 * math.sin(t * 8 + idx) * react)
+    up = react > 0.5 and idx % 3 != 1
+    hf = (150, -250 + 30 * math.sin(t * 9 + idx)) if up else (80, 20)
+    hb = (110, -220) if up and idx % 2 else (-30, 30)
+    face = "neutral" if react < 0.5 else ("shock", "scared", "surprised", "worried")[idx % 4]
+    if masked:
+        face = "worried" if idx % 2 else "determined"
+    q = base(x=x, y=top - 0.41 * w + 261 * sc, facing=fc, style=st, face=face, look=(1, -0.1) if react > 0.5 else (0.3, 0.1),
+             lean=lean, hf=hf, hb=hb, open_f=up, open_b=up, blink=blink(t, idx * 0.37), o2mask=masked)
+    if pose:
+        q.update(pose)
+    J, _ = puppet(pl, cam, q, sc, t)
+    if hat:
+        hp = rig.world_point(q, sc, J["C"])
+        pp.hat(ImageDraw.Draw(pl), cam.T, cam.k, hp[0], hp[1] - 120 * sc, ang=0, s=sc * 1.3)
+    clip = cam.T((0, top + 0.06 * w))[1]
+    ImageDraw.Draw(pl).rectangle((0, clip, pl.width, pl.height), fill=(0, 0, 0, 0))
+    lay.alpha_composite(pl)
 
 
-def cabin_scene(t, cam, blast=0.0, fog=0.0, masks=0.0, react=0.0, wind=0.0, shake=(0, 0), hole_row=1, extra=None, masks_on=0.0):
+def cabin_scene(t, cam, fog=0.0, masks=0.0, react=0.0, wind=0.0, shake=(0, 0), extra=None, masks_on=0.0, hats=False, pre=None):
     fr = bg("P_cabin", cam, shake=shake)
     lay, d = layer()
     k = cam.k
-    for ri in range(len(ROWS) - 1, -1, -1):
-        z = ROWS[ri]
-        s, floor, lx, rx = row_geo(z)
-        for side, cx in ((0, lx), (1, rx)):
-            # seat back (facing us) with headrest cover
-            w = 300 * s
-            d.rounded_rectangle((*cam.T((cx - w, floor - 560 * s)), *cam.T((cx + w, floor - 120 * s))), radius=40 * s * k,
-                                fill=pp.SEAT, outline=INK, width=max(1, int(5 * s * k)))
-            for j in (-1, 1):
-                hx = cx + j * w * 0.5
-                d.rounded_rectangle((*cam.T((hx - w * 0.38, floor - 560 * s)), *cam.T((hx + w * 0.38, floor - 470 * s))), radius=14 * s * k,
-                                    fill=(240, 240, 236), outline=INK, width=max(1, int(3 * s * k)))
-            # two passengers per block, seen from the front (3/4 puppets), reacting
-            for j in (-1, 1):
-                idx = ri * 4 + side * 2 + (j + 1) // 2
-                if (ri, side, j) in ((0, 1, 1),):           # the hero's seat is near-right, window side
-                    continue
-                px = cx + j * w * 0.5
-                fc = -1 if px > VP[0] else 1
-                lean = wind * (12 + 6 * h01(idx, 2)) * (1 if (WIN_ROW_SIDE == 1) else -1)
-                face = "neutral" if react < 0.5 else ("shock", "scared", "surprised", "worried")[idx % 4]
-                hands = (90, -60) if react < 0.5 else ((150, -230) if idx % 3 == 0 else (60, 40))
-                q = base(x=px, y=floor - 330 * s, facing=fc, style=cabin_people(idx, side), face=face,
-                         look=(0.8 * fc, 0.1) if react < 0.5 else (1 if WIN_ROW_SIDE else -1, -0.1), lean=lean,
-                         hf=hands, hb=(-40, 40), open_f=react > 0.5, blink=blink(t, idx * 0.37), o2mask=masks_on > h01(idx, 9))
-                puppet(lay, cam, q, 0.62 * s, t)
-                d = ImageDraw.Draw(lay)
-                if masks > 0 and masks_on <= h01(idx, 9):
-                    top = (px, floor - 1020 * s)
-                    drop = seg(masks, 0.05 + 0.6 * (1 - z) * 0.5, 0.45 + 0.6 * (1 - z) * 0.5, "out")
-                    if drop > 0:
-                        pp.mask_hanging(d, cam.T, k, top, 420 * s * drop, sway=10 * math.sin(t * 3 + idx) * s, s=s)
-        # this row's seat cushions / armrests in front of the passengers' legs
-        for cx in (lx, rx):
-            w = 300 * s
-            d.rounded_rectangle((*cam.T((cx - w, floor - 350 * s)), *cam.T((cx + w, floor - 40 * s))), radius=30 * s * k,
-                                fill=pp.SEAT_DK, outline=INK, width=max(1, int(4 * s * k)))
+    if pre:
+        pre(lay, d, cam)
+    order = sorted(range(len(SEATS)), key=lambda i: SEATS[i][2])                   # far (narrow) first
+    for i in order:
+        x, top, w = SEATS[i]
+        if i == 7:                                                                 # leaves the broken window in view
+            continue
+        r = w * 0.42
+        on = masks_on > h01(i, 9)
+        passenger(lay, cam, x, top, w, adult_style(i * 3 + 1), t, i, wind=wind, react=react, masked=on, hat=hats and i == 2)
+        d = ImageDraw.Draw(lay)
+        if masks > 0 and not on:                                                    # the yellow cups drop row by row
+            drop = seg(masks, 0.08 * (5 - (i % 6)) * 0.5, 0.35 + 0.08 * (5 - (i % 6)) * 0.5, "out")
+            if drop > 0:
+                ln = (top - r * 1.6 - bin_y(x)) * drop
+                bob = math.sin(drop * 12) * r * 0.3 * (1 - drop) + math.sin(t * 3 + i) * r * 0.08
+                pp.mask_hanging(d, cam.T, k, (x - w * 0.15, bin_y(x)), max(1, ln), sway=bob, s=w / 300)
     if extra:
         extra(lay, ImageDraw.Draw(lay), cam)
     flatten(fr, lay)
@@ -549,27 +556,25 @@ def cabin_scene(t, cam, blast=0.0, fog=0.0, masks=0.0, react=0.0, wind=0.0, shak
     return fr
 
 
-WIN_ROW_SIDE = 1             # the broken window is on the right wall, nearest row
-CWIN = (1420, 1900)          # the broken window in the cabin view (world)
-
-
 def shot_cabin_blast(t):
     t0, tb = T["both"], T["blasts"]
-    cam = cam_keys(t, [(t0, 768, 1700, 1536, "lin"), (tb, 800, 1720, 1450, "io"), (T["cups"], 820, 1760, 1400, "io"),
-                       (T["wont"], 860, 1780, 1300, "io")])
+    cam = cam_keys(t, [(t0, 768, 1350, 1250, "lin"), (tb, 800, 1330, 1150, "io"), (T["cups"], 880, 1300, 1050, "io"),
+                       (T["wont"], 940, 1280, 980, "io")])
     blast = t >= tb
     sh = shake_xy(t, 18 * max(0, 1 - (t - tb) * 0.5)) if blast else shake_xy(t, 3)
 
-    def ex(lay, d, cam):
+    def win(lay, d, cam):
         cr = seg(t, t0 + 0.3, tb - 0.1, "in")
-        pp.wall_window(d, cam.T, cam.k, *CWIN, w=150, h=210, state=1.0 if blast else 0.0, crack=cr * 1.0, frost=1.0 if blast else 0)
+        pp.wall_window(d, cam.T, cam.k, *CWIN, w=95, h=180, state=1.0 if blast else 0.0, crack=cr * 1.0, frost=1.0 if blast else 0)
+
+    def ex(lay, d, cam):
         if blast:
-            debris_stream(T["cups"] - 0.4, n=22, seed=7, target=CWIN, src=(200, 1400, 1500, 2500), dur=1.4)(d, cam, t)
-            if t < T["cups"] + 2.5:                                   # a hat whips off a passenger
-                u = seg(t, tb + 0.2, tb + 1.2, "in")
-                pp.hat(d, cam.T, cam.k, lerp(500, CWIN[0], u), lerp(1500, CWIN[1], u) - math.sin(u * 3.1) * 200, ang=u * 500, s=0.8 - 0.4 * u)
+            debris_stream(tb + 0.15, n=26, seed=7, target=CWIN, src=(250, 1250, 1300, 2300), dur=1.5)(d, cam, t)
+            if t < tb + 1.6:                                          # a hat whips off a passenger
+                u = seg(t, tb + 0.2, tb + 1.4, "in")
+                pp.hat(d, cam.T, cam.k, lerp(440, CWIN[0], u), lerp(1140, CWIN[1], u) - math.sin(u * 3.1) * 220, ang=u * 500, s=0.7 - 0.4 * u)
     fr = cabin_scene(t, cam, fog=0.6 * seg(t, tb, tb + 0.4) * (1 - 0.35 * seg(t, tb + 1.5, T["wont"])), react=1.0 if blast else 0.0,
-                     wind=1.0 if blast else 0.0, shake=sh, extra=ex)
+                     wind=1.0 if blast else 0.0, shake=sh, extra=ex, hats=t < tb + 0.2, pre=win)
     if blast and t < tb + 0.1:
         fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, 200)))
     return fr, dict(sfx=[(t0 + 0.4, "glass_tick"), (tb, "blowout")])
@@ -598,7 +603,7 @@ def shot_size(t):
 
 def shot_pull(t):
     t0 = T["but"]
-    cam = cam_keys(t, [(t0, 940, 1840, 1100, "lin"), (T["belt"], 1000, 1840, 1000, "io")])
+    cam = cam_keys(t, [(t0, 880, 1890, 780, "lin"), (T["belt"], 920, 1900, 700, "io")])
     pull = seg(t, T["pull"] - 0.2, T["pull"] + 0.5, "out")
     hero = seat_pose(t, face="scared" if pull > 0.3 else "shock", look=(-1, 0.2), x=HX + 70 * pull + 6 * math.sin(t * 30) * pull,
                      lean=-24 * pull, rot=-8 * pull, hf=(150, 60), hb=(60, 70), open_f=False, open_b=False, mouth="grit" if pull > 0.5 else None)
@@ -642,7 +647,7 @@ def o2_bar(fr, level, x=90, y=520):
 
 def shot_over(t):
     t0 = T["seconds"]
-    cam = cam_keys(t, [(t0, 900, 1820, 1200, "lin"), (T["danger"], 920, 1820, 1050, "io"), (T["masks"], 960, 1800, 950, "io")])
+    cam = cam_keys(t, [(t0, 880, 1880, 800, "lin"), (T["danger"], 900, 1880, 740, "io"), (T["masks"], 910, 1870, 700, "io")])
     calm = seg(t, t0, T["over"] + 0.4)
     worry = t > T["danger"]
     hero = seat_pose(t, face="worried" if worry else "sad",
@@ -667,22 +672,22 @@ def shot_over(t):
 # ------------------------------------------------------------------ shot 9: masks drop
 def shot_masks_wide(t):
     t0 = T["masks"]
-    cam = cam_keys(t, [(t0, 768, 1600, 1536, "lin"), (T["under"], 768, 1500, 1350, "io")])
+    cam = cam_keys(t, [(t0, 768, 1330, 1200, "lin"), (T["under"], 800, 1300, 1000, "io")])
 
     def ex(lay, d, cam):
-        pp.wall_window(d, cam.T, cam.k, *CWIN, w=150, h=210, state=1.0, frost=1.0)
-    fr = cabin_scene(t, cam, masks=seg(t, t0 - 0.05, t0 + 1.4, "lin"), react=1.0, fog=0.08, extra=ex,
+        pp.wall_window(d, cam.T, cam.k, *CWIN, w=95, h=180, state=1.0, frost=1.0)
+    fr = cabin_scene(t, cam, masks=seg(t, t0 - 0.05, t0 + 1.4, "lin"), react=1.0, fog=0.08, pre=ex,
                      masks_on=seg(t, t0 + 1.0, T["under"] + 0.5) * 1.1)
     return fr, dict(sfx=[(t0, "masks")])
 
 
 def shot_masks_close(t):
     t0 = T["under"]
-    cam = cam_keys(t, [(t0, 900, 1760, 1000, "lin"), (T["pilots"], 860, 1800, 1150, "io")])
+    cam = cam_keys(t, [(t0, 880, 1860, 720, "lin"), (T["pilots"], 870, 1880, 800, "io")])
     on = seg(t, T["think"] - 0.1, T["think"] + 0.5)
     put = t > T["think"] + 0.3
     help_kid = seg(t, T["think"] + 0.9, T["think"] + 1.6)
-    reach = (110, -320) if not put else (lerp(40, 260, help_kid), lerp(-200, -80, help_kid))
+    reach = (100, -360) if not put else (lerp(40, 260, help_kid), lerp(-200, -80, help_kid))
     hero = seat_pose(t, face="determined" if put else "dizzy",
                      look=(-0.8, -0.3) if not put else (-1, 0.2), hf=reach, hb=(60, -120) if not put else (0, 30),
                      open_f=True, o2mask=put, lean=10 + 10 * help_kid)
@@ -705,42 +710,26 @@ def shot_masks_close(t):
 
 
 # ------------------------------------------------------------------ shot 10: the cockpit, then the descent
-def pilot_seated(x, floor, s, style, t, **kw):
-    q = base(x=x, y=floor - 195 * s / 1.15, facing=1, rot=-2, lean=6, ff=(118, 150), fb=(104, 154), style=style, face="determined")
-    q.update(kw)
-    return q
-
-
 def shot_cockpit(t):
+    """The painted flight deck from behind the seats: both pilots' heads above their seat backs, facing the centre."""
     t0 = T["pilots"]
-    cam = cam_keys(t, [(t0, 860, 2020, 1150, "lin"), (T["ten"], 900, 2060, 1000, "io")])
-    sh = shake_xy(t, 4)
-    fr = bg("P_cockpit", cam, shake=sh, blur=2)
-    lay, d = layer()
-    k = cam.k
-    on = t > t0 + 0.4
     dive = seg(t, T["headdown"], T["headdown"] + 0.8)
-    grab = seg(t, t0, t0 + 0.4)                                    # the quick-don mask: up from the side, onto the face
-    # the far pilot (first officer), then the near one (captain), each in a side-view seat with a yoke
-    for who, x, floor, sc, st, ph in (("fo", 980, 2330, 0.9, COPILOT, 1.1), ("cap", 560, 2470, 1.08, PILOT, 0.2)):
-        pp.seat_side(d, cam.T, k, x - 40 * sc, floor, facing=1, part="back")
-        yoke_x = x + 270 * sc
-        d.line([cam.T((yoke_x + 20 * sc, floor)), cam.T((yoke_x, floor - 330 * sc + 60 * dive * sc))], fill=(60, 60, 68), width=max(2, int(26 * sc * k)))
-        hand = (230, -80 + 50 * dive) if on else (lerp(120, 40, grab), lerp(-60, -330, grab))
-        q = pilot_seated(x, floor, sc, st, t, look=(1, 0.25 + 0.2 * dive), hf=hand, hb=(220, -70 + 50 * dive), lean=8 + 8 * dive,
-                         o2mask=on, o2tube=False, blink=blink(t, ph), open_f=not on)
-        puppet(lay, cam, q, sc, t)
-        d = ImageDraw.Draw(lay)
-        h = cam.T((yoke_x, floor - 330 * sc + 60 * dive * sc)); r = 40 * sc * k
-        d.rounded_rectangle((h[0] - r * 0.4, h[1] - r, h[0] + r * 0.4, h[1] + r), radius=r * 0.3, fill=(40, 40, 46), outline=INK,
-                            width=max(1, int(4 * k)))
-        pp.seat_side(d, cam.T, k, x - 40 * sc, floor, facing=1, part="front")
-    # the instrument panel ahead of them
-    pp._poly(d, cam.T, [(1240, 1700), (1700, 1640), (1700, 2700), (1300, 2700)], (44, 46, 54), k)
-    for j, yy in enumerate((1780, 1980, 2180)):
-        c = (60, 160, 230) if j == 0 else (30, 40, 36)
-        pp._poly(d, cam.T, [(1300, yy), (1460, yy - 10), (1460, yy + 150), (1300, yy + 160)], c, k, ow=3)
+    cam = cam_keys(t, [(t0, 768, 1250, 1350, "lin"), (T["ten"], 768, 1300, 1200, "io")])
+    sh = shake_xy(t, 4 + 4 * dive)
+    fr = bg("P_cockpit", cam, shake=sh)
+    lay, d = layer()
+    on = t > t0 + 0.45
+    grab = seg(t, t0, t0 + 0.45)
+    for who, x, fc, st, ph in (("cap", 300, 1, PILOT, 0.2), ("fo", 1240, -1, COPILOT, 1.1)):
+        hand = (lerp(160, 70, grab), lerp(-120, -330, grab)) if not on else (220, -120 + 80 * dive)
+        pose = dict(face="determined", look=(1, 0.3 + 0.3 * dive), hf=hand, hb=(200, -100 + 80 * dive), open_f=not on, lean=6 + 10 * dive)
+        passenger(lay, cam, x, 1330, 380, st, t, int(ph * 10), masked=on, cap=400, fc=fc, pose=pose)
     flatten(fr, lay)
+    if dive > 0:                                                           # nose down: the whole view pitches
+        fr = fr.rotate(-4 * dive, resample=Image.BICUBIC, center=(OW / 2, OH / 2))
+        z = 1 + 0.08 * dive
+        fr = fr.resize((int(OW * z), int(OH * z)), Image.BICUBIC).crop((int(OW * (z - 1) / 2), int(OH * (z - 1) / 2),
+                                                                         int(OW * (z - 1) / 2) + OW, int(OH * (z - 1) / 2) + OH))
     alt = int(lerp(35000, 10000, seg(t, T["headdown"], T["ten"] + 0.5, "io")) // 100 * 100)
     panel_text(fr, (250, 330, 830, 520), [("ALTITUDE", 40, (160, 220, 160)), (f"{alt:,} ft", 84, (120, 255, 140))], bg=(16, 22, 18),
                border=(80, 90, 80))
@@ -748,9 +737,7 @@ def shot_cockpit(t):
         panel_text(fr, (190, 140, 890, 260), [("PILOTS: MASKS ON FIRST", 48)], bg=(255, 250, 235))
     elif t >= T["headdown"] + 0.3:
         panel_text(fr, (190, 140, 890, 260), [("NOSE DOWN: DIVE!", 56, (255, 255, 255))], bg=(200, 40, 50))
-    if dive > 0:
-        fr = fr.rotate(-5 * dive, resample=Image.BICUBIC, center=(OW / 2, OH / 2)).convert("RGBA") if False else fr
-    return fr, dict(sfx=[(t0 + 0.1, "chime"), (t0 + 0.4, "mask_on")])
+    return fr, dict(sfx=[(t0 + 0.1, "chime"), (t0 + 0.45, "mask_on")])
 
 
 def shot_descent(t):
@@ -769,26 +756,36 @@ def shot_descent(t):
 
 
 # ------------------------------------------------------------------ shot 11: lands safely
+def runway_y(x):
+    """The painted runway's centre line (world), receding to the left."""
+    return 1245 + 0.39 * (x - 264)
+
+
 def shot_land(t):
     t0 = T["flies"]
-    cam = cam_keys(t, [(t0, 768, 1800, 1536, "lin"), (T["sono"], 900, 1880, 1300, "io")])
+    cam = cam_keys(t, [(t0, 768, 1390, 1450, "lin"), (T["sono"], 700, 1380, 1250, "io")])
     fr = bg("P_runway", cam)
     lay, d = layer()
-    pp.fire_truck(d, cam.T, cam.k, 1250, RUNWAY_Y - 70, s=0.42, t=t, facing=-1)       # waiting by the runway, lights on
-    pp.fire_truck(d, cam.T, cam.k, 980, RUNWAY_Y - 60, s=0.42, t=t + 0.3, facing=-1)
-    u = seg(t, t0, T["lands"] + 0.4, "out")
-    x = lerp(-700, 900, u); y = lerp(1550, RUNWAY_Y, seg(t, t0, T["lands"] + 0.2, "io"))
-    touched = t > T["lands"] + 0.2
-    pp.airliner(d, cam.T, cam.k, x=x, y=y - 180, L=1500, tilt=-5 * (1 - u) if not touched else 0, gear=True, hole=8)
-    if touched and t < T["lands"] + 1.4:                    # tyre smoke puff
-        v = t - T["lands"] - 0.2
+    td = T["lands"] + 0.2
+    pp.fire_truck(d, cam.T, cam.k, 230, 1400, s=0.28, t=t, facing=1)          # waiting beside the runway, lights on
+    pp.fire_truck(d, cam.T, cam.k, 420, 1440, s=0.3, t=t + 0.3, facing=1)
+    if t < td:
+        u = seg(t, t0, td, "lin"); x = lerp(1850, 1050, u); h = 420 * (1 - u) ** 1.5
+    else:
+        u = seg(t, td, T["sono"], "out"); x = lerp(1050, 560, u); h = 0
+    yl = runway_y(x); L = 2.2 * (yl - 1100)
+    yc = yl - 0.12 * L - h
+    T_m = lambda p: cam.T((2 * x - p[0], p[1]))                                # mirrored: nose to the left, down the runway
+    pp.airliner(d, T_m, cam.k, x=x, y=yc, L=L, tilt=4 * min(1, h / 200), gear=True, hole=8)
+    if t >= td and t < td + 1.4:                                             # tyre smoke puffs at the wheels
+        v = t - td
         for j in range(5):
-            c = cam.T((x + 100 - 160 * v * (1 + j * 0.3), RUNWAY_Y - 20 - 30 * j * v)); r = (40 + 110 * v) * cam.k
+            c = cam.T((x + 0.1 * L + 120 * v * (1 + j * 0.3), yl - 20 - 30 * j * v)); r = (30 + 90 * v) * cam.k * L / 1000
             d.ellipse((c[0] - r, c[1] - r * 0.6, c[0] + r, c[1] + r * 0.6), fill=(235, 235, 235))
     flatten(fr, lay, tint=(1.0, 0.97, 0.92))
-    if touched:
+    if t >= td:
         panel_text(fr, (230, 150, 850, 280), [("LANDED SAFELY", 66, (255, 255, 255))], bg=(40, 150, 90))
-    return fr, dict(sfx=[(T["lands"] + 0.2, "touchdown")])
+    return fr, dict(sfx=[(td, "touchdown")])
 
 
 RUNWAY_Y = 2250
@@ -807,6 +804,7 @@ def shot_stairs(t):
     fr = bg("P_runway", cam, blur=5)
     lay, d = layer()
     pp.airliner(d, cam.T, cam.k, x=300, y=1480, L=2600, gear=False)
+    pp._poly(d, cam.T, [(ST_X - 40, ST_TOP - 330), (ST_X + 130, ST_TOP - 330), (ST_X + 130, ST_TOP), (ST_X - 40, ST_TOP)], (40, 44, 56), cam.k)
     pp.airstairs(d, cam.T, cam.k, ST_X, ST_TOP, ST_BOT)
     step = seg(t, t0, T["story"], "lin")
     s = 1.0
