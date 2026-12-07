@@ -72,10 +72,12 @@
   "ideas-1796682403": {
    "id": "ideas-1796682403",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "asked",
    "note": "",
-   "created": 1796682403
+   "created": 1796682403,
+   "owner": "47927756760",
+   "started": 1796682412
   }
  },
  "channels": {
