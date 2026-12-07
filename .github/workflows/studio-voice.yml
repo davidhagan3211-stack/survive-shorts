@@ -40,7 +40,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$STORY" =~ ^(studio|channel2)/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
-          [[ "$NARRATOR" =~ ^(studio|channel2)/narrator\.json$ ]] || { echo "::error::bad narrator path"; exit 1; }
+          [[ "$NARRATOR" =~ ^(studio|channel2)/narrator(_[a-z0-9]+)?\.json$ ]] || { echo "::error::bad narrator path"; exit 1; }
           me=$(git rev-parse "HEAD:$STORY/plan.json")-$(git rev-parse "HEAD:$NARRATOR")
           since=$(date -u -d '14 days ago' +%Y-%m-%dT%H:%M:%SZ)
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/studio-voice.yml/runs?status=success&created=>$since&per_page=50" \
@@ -60,7 +60,7 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           [[ "$STORY" =~ ^(studio|channel2)/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
-          [[ "$NARRATOR" =~ ^(studio|channel2)/narrator\.json$ ]] || { echo "::error::bad narrator path"; exit 1; }
+          [[ "$NARRATOR" =~ ^(studio|channel2)/narrator(_[a-z0-9]+)?\.json$ ]] || { echo "::error::bad narrator path"; exit 1; }
           export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('$NARRATOR'))['voice_id'])")
           ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('$NARRATOR'))['settings']))")
           export ELEVENLABS_SETTINGS
