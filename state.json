@@ -35,9 +35,11 @@
    "id": "script-ep6-fix",
    "kind": "script",
    "ep": "ep6",
-   "status": "queued",
+   "status": "running",
    "notes": "",
-   "created": 1796674051
+   "created": 1796674051,
+   "owner": "47907471164",
+   "started": 1796674053
   }
  },
  "channels": {
