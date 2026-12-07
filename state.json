@@ -241,7 +241,7 @@
      "cost": "~850 ElevenLabs credits (one take, ~150 words ≈ 850 characters), $0 cash",
      "score": 92,
      "id": "i13",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796687915,
      "slot": 1,
      "date": "2026-12-07"
@@ -255,7 +255,7 @@
      "cost": "~850 ElevenLabs credits (one take, ~150 words ≈ 850 characters), $0 cash",
      "score": 88,
      "id": "i14",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796687915,
      "slot": 1,
      "date": "2026-12-07"
@@ -269,7 +269,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
      "score": 84,
      "id": "i15",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796687915,
      "slot": 1,
      "date": "2026-12-07"
@@ -283,7 +283,7 @@
      "cost": "~850 ElevenLabs credits (one take, ~150 words ≈ 850 characters), $0 cash",
      "score": 79,
      "id": "i16",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796687915,
      "slot": 1,
      "date": "2026-12-07"
@@ -297,8 +297,22 @@
      "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
      "score": 68,
      "id": "i17",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796687915,
+     "slot": 1,
+     "date": "2026-12-07"
+    },
+    "i18": {
+     "id": "i18",
+     "title": "What if your your legs doubled in size every step",
+     "hook": "",
+     "concept": "Your own idea.",
+     "why": "",
+     "visuals": "",
+     "cost": "",
+     "status": "offered",
+     "own": true,
+     "created": 1796687923,
      "slot": 1,
      "date": "2026-12-07"
     }
@@ -343,7 +357,8 @@
      "reason": "daily",
      "sent_at": 1796687916,
      "slot": 1,
-     "date": "2026-12-07"
+     "date": "2026-12-07",
+     "closed": "own idea"
     }
    ],
    "episodes": {
@@ -600,7 +615,7 @@
    ],
    "active": "ep12",
    "last_ideas_date": "2026-12-07",
-   "counter": 17,
+   "counter": 18,
    "ledger": [
     {
      "ep": "ep12",
