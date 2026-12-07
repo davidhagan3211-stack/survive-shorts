@@ -1,3 +1,6 @@
+> **RETIRED from active production (user, 2026-12-07).** Replaced by the new protagonist
+> (`hero/HERO_LOCKED.md`). Kit's assets stay here unchanged, for history.
+
 # KIT IS LOCKED (user approval, 2026-12-05)
 
 Kit's identity is approved and frozen at commit `ae975cd` on branch `claude/keen-knuth-amfuv4` (tag `character-kit-v1` to be created when the branch is merged; this session may only push its branch). Do not redesign or "improve" him.

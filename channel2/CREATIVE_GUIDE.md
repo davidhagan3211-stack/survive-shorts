@@ -17,7 +17,7 @@ one tool for delivering it.
 - Make the viewer feel several of these:
   - curiosity, excitement, suspense or surprise;
   - amusement, anticipation or wonder;
-  - concern for Kit;
+  - concern for the hero;
   - satisfaction at the end.
 - Keep a live question in the viewer's head at every moment, such as:
   - What happens next?
@@ -83,7 +83,7 @@ with `studio/director/est_words.py` or the same arithmetic. Re-time from the act
 ### Story architecture (flexible)
 
 - **Hook.** An unusual situation in the very first frame and words.
-- **Development.** Kit decides and acts.
+- **Development.** The hero decides and acts.
 - **Escalation.** Complications, discoveries, consequences, each bigger than the last.
 - **Payoff.** The central question is answered, or a satisfying, surprising truth arrives.
 - **Button.** Optional: a last small joke or sting after the payoff (a "rule of three" gag, a callback).
@@ -93,7 +93,7 @@ Rules:
   exploited, a mystery solved.
 - **Endings must reward.** No unresolved cliffhanger just to seem deep (Episode 001's ending is the example not to
   repeat). A twist is fine only after the main question is answered.
-- Kit wins through a **clever, visible trick** whenever the story allows. The trick is set up earlier: plant it
+- The hero wins through a **clever, visible trick** whenever the story allows. The trick is set up earlier: plant it
   and pay it off.
 
 ## 4. Opening (the first 2 seconds)
@@ -122,11 +122,11 @@ Rules:
 ## 6. Visual storytelling
 
 - **Mute test before every approval.** Without sound the viewer can tell:
-  - who Kit is and what is happening;
+  - who the hero is and what is happening;
   - what he wants and what he does;
   - what changes and how it ends.
 - The picture shows the action. The narration adds meaning, humour and the information pictures can't carry.
-  - Never: "Kit builds a shelter" over a shot of him standing by trees.
+  - Never: "the hero builds a shelter" over a shot of him standing by trees.
   - Instead: gather → tie → cover → shelter as the rain starts (four poses are enough).
 - Density: every shot has a purpose (task, interaction, discovery, reaction, cause → effect, before/after).
 - Delete any shot that only re-shows known information.
@@ -154,23 +154,28 @@ Rules:
 - Shot length follows its purpose: 0.5 s, 1 s, 3 s or longer.
 - Video clips are the exception, not the default. Plan ≤ 25 % of screen time as AI video unless the story needs more.
 
-## 8. Kit (identity locked, performance free)
+## 8. The hero (identity locked 2026-12-07, performance free)
 
-- Identity stays: navy hair with the curled cowlick, orange hoodie, olive field jacket, compass necklace, his face
-  (`character/master_ref.png`).
-- **Performance is exaggerated but believable.** Name the emotion and its physical cues in prompts, never "subtle":
-  - confusion, curiosity, excitement, fear, frustration, relief;
-  - determination, embarrassment, satisfaction, surprise;
-  - deadpan looks to camera for comedy.
-- Kit **decides and acts**. His actions cause consequences. He is never a tourist walking between pictures.
-- Recurring mannerisms, built up across episodes:
-  - the sceptical one-eyebrow look to camera;
-  - the cowlick reacting (droops, springs, freezes);
-  - the compass as a lucky charm.
+- **Identity:** the user's sheet, `character/hero/HERO_LOCKED.md` (it replaces Kit, now retired). Never redesign him.
+- **His exaggerated cartoon faces are the point.** Big eyes and mouth, readable at phone size; name the emotion and
+  its physical cues in prompts, never "subtle". Deadpan looks to camera for comedy.
+- He **decides and acts**: his actions cause consequences. He is never a tourist walking between pictures.
 - Secondary characters, animals and creatures are welcome when they improve the story. Keep them simple and
-  readable, and show them partially (hands, back) if consistency would cost too much.
+  readable.
 
 ## 9. Look, camera, captions, sound
+
+- **Visual direction (user, 2026-12-07): the expressive cartoon hero inside the rich, atmospheric environments of
+  the original reference (R1), told with the second reference's (R2) visual storytelling.**
+  - Environments like R1: painted, layered (dark foreground framing, detailed middle, hazy distance), one strong
+    light source, muted natural palette, lived-in details; the weather and time of day tell the story.
+  - **The hero belongs in the place:** lit by its light, casting shadows, touching things, often small in a wide
+    shot. Never a centred portrait in front of a backdrop.
+  - **Continuity:** each location is painted once as a plate; every shot there is an edit of that plate
+    (`artgen` refs: plate + hero), so the place stays the same and changes only when the story changes it.
+  - Varied shot sizes from R1 (wide with a small figure, medium with hands on objects, extreme close-up face),
+    R2-style moves along one set, cause -> effect -> reaction, consequences spreading to other people.
+  - A fast image change is not storytelling: every new shot shows a new event.
 
 - **Look.** Illustrated cartoon with:
   - rich colour and expressive faces;
@@ -184,7 +189,7 @@ Rules:
 - **Camera by purpose:**
   - wide = situation and scale; medium = action; close = information; reaction = consequence;
   - POV = immersion; overhead = geography and progress; extreme close = the extraordinary detail.
-  - Never the same medium "Kit standing and looking" twice in a row.
+  - Never the same medium "the hero standing and looking" twice in a row.
   - A repeated composition is allowed only as a deliberate pattern (the elevator doors).
 - **Captions.** Readable pop captions in the safe area, one emphasis colour. The art stays the star.
 - **Narration:**
@@ -210,17 +215,17 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
 3. **Storyboard.** 30–45 beats. Every shot lists:
    - time and narration;
    - visible action and the **new information** it adds;
-   - emotional purpose, Kit's expression, environment, camera, SFX;
+   - emotional purpose, the hero's expression, environment, camera, SFX;
    - assets and **technique** (section 7);
    - why the shot is necessary and what it adds to viewer interest.
    - Remove every shot that adds nothing. Free.
-4. **Animatic (free).** Placeholder frames (CPU artgen, sketches or existing Kit keyframes), estimated narration
+4. **Animatic (free).** Placeholder frames (CPU artgen, sketches or existing keyframes), estimated narration
    timing (`studio/director/est_words.py`), sound words, basic moves and the full cut.
    - If the animatic is boring, confusing or flat: fix the story, shots and script. **No paid generation from a
      failing animatic.**
 5. **Creative score + viewer-interest audit** (section 12) on the animatic, with a target of 85/100. Then send the
    animatic to the user for approval.
-6. **Paid assets** (approved budget only): Kit keyframes (FLUX.2 klein edits), then the narration take
+6. **Paid assets** (approved budget only): hero keyframes (FLUX.2 klein edits), then the narration take
    (ElevenLabs), then the few video clips the storyboard reserves.
 7. **Assembly.** Free: stills + moves + clips, captions, SFX and music.
 8. **Second audit on the real cut** (score + second-by-second audit + mute test).
@@ -248,7 +253,7 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
   - What do they want to know next?
   - Has this shot already delivered its information? Could it be shorter?
   - Could it show a more interesting action?
-  - Is it repetitive? Is Kit passive?
+  - Is it repetitive? Is the hero passive?
   - Is the narration doing work the picture should do?
   - Does the ending reward the viewer?
 - Cut, shorten or replace whatever fails. The runtime target is **60 s (55–70 s)**, section 3. Fill it with more
@@ -256,7 +261,7 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
 
 ## 13. Efficiency and safety (unchanged)
 
-- Reuse what works: Kit's assets, FLUX.2 klein keyframes, the RunPod workflows and their spending controls, voice,
+- Reuse what works: the hero's assets, FLUX.2 klein keyframes, the RunPod workflows and their spending controls, voice,
   captions, sound/music, assembly, Telegram, cost tracking, technical QC, channel isolation.
 - Spend on video only where motion improves the experience. Never cut a genuinely entertaining sequence just to
   save cents.
