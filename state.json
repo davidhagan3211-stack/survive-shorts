@@ -15,6 +15,14 @@
    "created": 1796673195,
    "owner": "47904628030",
    "started": 1796673202
+  },
+  "script-ep6-1": {
+   "id": "script-ep6-1",
+   "kind": "script",
+   "ep": "ep6",
+   "status": "queued",
+   "notes": "",
+   "created": 1796673310
   }
  },
  "channels": {
@@ -41,7 +49,7 @@
      "visuals": "Cosy 1950s living room, a smoke trail across the sky, the ceiling hole and radio smash, a bruise reveal, a tug of war over a glowing rock between landlady, police and a scientist, newspaper spin-ins, a courthouse finale.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i2",
-     "status": "offered",
+     "status": "selected",
      "created": 1796673253
     },
     "i3": {
@@ -92,11 +100,31 @@
      "reason": "daily"
     }
    ],
-   "episodes": {},
+   "episodes": {
+    "ep6": {
+     "id": "ep6",
+     "idea": "i2",
+     "title": "What if a meteorite crashed through your roof?",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796673310,
+     "notes": [],
+     "history": [
+      [
+       1796673310,
+       "idea selected"
+      ]
+     ]
+    }
+   },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-07",
-   "counter": 5,
+   "counter": 6,
    "ledger": []
   }
  }
