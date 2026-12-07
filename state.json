@@ -337,7 +337,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -453,6 +453,10 @@
       [
        1796683932,
        "resumed after the plates fix (story + take reused)"
+      ],
+      [
+       1796683934,
+       "production v1 dispatched"
       ]
      ],
      "stage": null,
@@ -464,10 +468,8 @@
      "take_ledgered": true
     }
    },
-   "queue": [
-    "ep12"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep12",
    "last_ideas_date": "2026-12-07",
    "counter": 12,
    "ledger": [
