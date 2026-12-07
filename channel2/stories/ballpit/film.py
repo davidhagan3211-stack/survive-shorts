@@ -630,7 +630,7 @@ def screen_insert(t, title, lines, ring=False, button=None, done=None, tap_at=No
         d.rounded_rectangle((x0 + 70, y1 - 360, x1 - 70, y1 - 220), radius=40, fill=col, outline=rig.INK, width=6)
         panel_text(fr, (x0 + 70, y1 - 360, x1 - 70, y1 - 220), [(done if pressed else button, 54, (255, 255, 255))], bg=None)
         if tap_at is not None:                                # his thumb comes in and taps
-            u = seg(t, tap_at - 0.5, tap_at, "io") - seg(t, tap_at + 0.15, tap_at + 0.6, "io") * 0.6
+            u = seg(t, tap_at - 0.5, tap_at, "io") - seg(t, tap_at + 0.12, tap_at + 0.45, "io")
             tx, ty = lerp(x1 + 220, (x0 + x1) / 2 + 60, u), lerp(y1 + 260, y1 - 250, u)
             d.ellipse((tx - 95, ty - 70, tx + 95, ty + 120), fill=rig.INK)
             d.ellipse((tx - 85, ty - 60, tx + 85, ty + 110), fill=rig.C["skin"])
