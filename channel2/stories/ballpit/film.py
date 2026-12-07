@@ -488,8 +488,9 @@ def shaft_hero(t):
 def gary_pose(t):
     keys = [(T["alone"], dict(y=4080, x=GARY_X + 60, face="neutral", look=(-1, 0)), "lin"),
             (T["gary"] + 0.3, dict(face="happy", hf=(230, -230), look=(-1, 0)), "io"),            # waves
-            (T["since"], dict(face="neutral", hf=(60, 30), hb=(-280, -160), look=(1, -0.2)), "io"),     # points at his day count
-            (T["remember"], dict(hb=(-60, 30), look=(-1, 0)), "io"),
+            (T["since"], dict(face="neutral", hf=(290, -380), hb=(-60, 30), look=(0.7, -0.8)), "io"),     # points at his day count
+            (T["remember"] - 0.35, dict(), "io"),                                          # holds the point
+            (T["remember"] + 0.2, dict(hf=(60, 30), look=(-1, 0)), "io"),
             (T["book"], dict(face="thinking", look=(-0.8, 0.6)), "io"),
             (T["pit"], dict(y=4080, face="surprised", look=(0, -1)), "lin"),
             (T["faster"], dict(y=2100, face="happy", look=(0, -1), x=GARY_X - 40), "in"),
@@ -501,14 +502,18 @@ def gary_pose(t):
     if T["pit"] < t:
         q.update(hb=(-230, -220), ff=(26, 212), fb=(-26, 212), open_f=True, open_b=True)
         q["hf"] = (230, -220) if t < T["faster"] + 0.5 else (240, -170)
-    q.update(tread(t, 0.4)) if t < T["pit"] else None
+    if t < T["pit"]:
+        tr = tread(t, 0.4)
+        if T["since"] - 0.3 <= t < T["remember"]:            # the pointing arm stays on the sign
+            tr.pop("hf")
+        q.update(tr)
     if T["gary"] + 0.3 < t < T["since"]:
         q["hf"] = (230, -230 + 40 * math.sin(t * 14))
     q.update(style=props.gary_style(), facing=-1, blink=blink(t, 0.2))
     return base(q)
 
 
-def shaft_shot(t, cam, sign=None, lights=None, jig=0.0, show_gary=False, phone=None, socks=None, extra=None, depth_a=None):
+def shaft_shot(t, cam, sign=None, lights=None, jig=0.0, show_gary=False, phone=None, socks=None, extra=None, depth_a=None, top=None):
     frame = shaft_bg(cam, t, jig)
     lay = Image.new("RGBA", frame.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     lost_things(d, cam, t, skip=(socks or ()))
@@ -523,6 +528,8 @@ def shaft_shot(t, cam, sign=None, lights=None, jig=0.0, show_gary=False, phone=N
         puppet(lay, cam, g, 1.12, t)
         bodies.append((g["x"], g["y"] - 180, 360)); faces.append((g["x"] - 20, g["y"] - 360, 200))
     front_balls(ImageDraw.Draw(lay), cam, t, bodies, jig=jig, density=0.16, faces=faces)
+    if top:
+        top(lay, ImageDraw.Draw(lay), cam)
     if phone:
         phone(lay, cam, p, J)
     frame.alpha_composite(lay)
@@ -658,7 +665,7 @@ def shot_dark(t):
 
 def gary_extra(lay, d, cam):
     """Gary's camp: a pizza-box sign counting his days, a sock hammock."""
-    x, y = GARY_X + 230, 4080 - 420
+    x, y = GARY_X - 230, 4080 - 820
     p0, p1 = cam.T((x - 120, y - 80)), cam.T((x + 120, y + 80))
     box = (int(p0[0]), int(p0[1]), int(p1[0]), int(p1[1]))
     hgt = box[3] - box[1]
@@ -670,7 +677,7 @@ def shot_gary(t):
     p = shaft_hero(t)
     cam = cam_keys(t, [(T["gary"], HX + 220, p["y"] - 160, 1100, "lin"), (T["remember"], HX + 260, p["y"] - 200, 1000, "io")])
     lights = [(OW * SS * 0.55, OH * SS * 0.42, 1700, 1.0)]
-    fr = shaft_shot(t, cam, sign=10, show_gary=True, lights=lights, depth_a=lambda y: 225, extra=gary_extra)
+    fr = shaft_shot(t, cam, show_gary=True, lights=lights, depth_a=lambda y: 225, top=gary_extra)
     return fr, {}
 
 
