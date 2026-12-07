@@ -815,10 +815,10 @@ def shot_stare(t):
     props.cake_table(d, cam.T, cam.k, *TABLE, 420, slice_gone=True)
     pit_back(d, cam, t, jig=4 if t > T["jumpin"] + 0.5 else 0)
     # the hero sits on the rim, Gary beside him with cake
-    hero = base({}, x=PIT_X1 + 10, y=FLOOR - 60 - 44, rot=-4, ff=(212, 40), fb=(196, 58), hf=(60, 10), hb=(-90, 60),
+    hero = base({}, x=PIT_X1 - 170, y=FLOOR - 60 - 44, rot=-4, ff=(212, 40), fb=(196, 58), hf=(60, 10), hb=(-90, 60),
                 face="neutral" if t < T["jumpin"] else ("surprised" if t < T["jumpin"] + 1.2 else "neutral"),
                 look=(-1, 0.1) if t < T["jumpin"] + 1.4 else (1, -0.1), facing=-1, blink=blink(t, 0.3))
-    gary = base({}, x=TABLE[0] - 300, y=TABLE[1] - rig.HIP_H, style=props.gary_style(), facing=-1,
+    gary = base({}, x=TABLE[0] - 450, y=TABLE[1] - rig.HIP_H, style=props.gary_style(), facing=-1,
                 face="chew" if t < T["jumpin"] + 1.6 else "neutral", mouth="chew" if int(t * 5) % 2 else "MBP", hf=(90, -200),
                 look=(-1, 0.2) if t < T["jumpin"] + 1.4 else (-1, 0.0), blink=blink(t, 0.9))
     if t > T["jumpin"] + 1.6:                                  # Gary shrugs at him and takes another bite
