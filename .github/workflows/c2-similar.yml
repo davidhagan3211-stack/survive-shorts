@@ -1,0 +1,42 @@
+# Find ElevenLabs library voices similar to an audition take (user request 2026-12-07: "5 samples similar to voice 3").
+# Free: the similar-voices search uses no characters. Reads the mp3 from an earlier studio-audition run's artifact.
+# Run: gh workflow run c2-similar.yml -f run=47819922865 -f file=03_voice_c.mp3
+name: c2-similar
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "studio-audition run id holding the sample"
+        required: true
+      file:
+        description: "mp3 inside its audition artifact"
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  similar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      RUN: ${{ inputs.run }}
+      FILE: ${{ inputs.file }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::bad run"; exit 1; }
+          [[ "$FILE" =~ ^[a-z0-9_]+\.mp3$ ]] || { echo "::error::bad file"; exit 1; }
+          gh run download "$RUN" -n audition -D sample
+      - name: Similar voices (key from the secrets; never printed)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 studio/ci/similar_voices.py "sample/$FILE" similar.json 15 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: similar
+          path: similar.json
+          retention-days: 7
