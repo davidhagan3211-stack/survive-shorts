@@ -35,7 +35,7 @@
    "id": "script-ep6-fix",
    "kind": "script",
    "ep": "ep6",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796674051,
    "owner": "47907471164",
@@ -122,8 +122,74 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "researching",
-     "scripts": [],
+     "status": "script_ready",
+     "scripts": [
+      {
+       "title": "What if a meteorite crashed through your roof?",
+       "narration": "In 1954, a rock from space fell through a living room ceiling in Alabama. Ann Hodges was napping on her couch. The rock smashed into a radio, bounced, and hit her hip. She woke up in the dust, bruised and baffled. She became the first person known to be injured by a meteorite. The police chief came first. Then the Air Force took the rock away to identify it. Then her landlady, Birdie Guy, sued, saying the rock belonged to the property owner. Ann had survived a hit from outer space. Now she was fighting over it. Before the case reached trial, they settled. The landlady gave up her claim for five hundred dollars. Ann got to keep the rock. Hit by the sky. Sued over a rock. Next time, check who owns the roof.",
+       "voice_text": "[curious] In 1954, a rock from space fell through a living room ceiling in Alabama. [calm] Ann Hodges was napping on her couch. [urgent] The rock smashed into a radio, bounced, and hit her hip. [dazed] She woke up in the dust, bruised and baffled. [impressed] She became the first person known to be injured by a meteorite. [amused] The police chief came first. Then the Air Force took the rock away to identify it. [incredulous] Then her landlady, Birdie Guy, sued, saying the rock belonged to the property owner. [deadpan] Ann had survived a hit from outer space. Now she was fighting over it. [thoughtful] Before the case reached trial, they settled. The landlady gave up her claim for five hundred dollars. [warm] Ann got to keep the rock. [deadpan] Hit by the sky. Sued over a rock. [wry] Next time, check who owns the roof.",
+       "plan": [
+        "0-3 s | Night sky over a small Alabama town, a glowing smoke trail slashes across it; the like/subscribe overlay pops in at ~1 s (top strip) | 'a rock from space'",
+        "3-6 s | Roof cross-section: the rock punches through the shingles, plaster and dust burst, a 1950s living room revealed below; low camera looking up at the hole | 'fell through a living room ceiling in Alabama'",
+        "6-9 s | Cosy room, wide shot: cut-out hero (Ann) asleep under a quilt on the couch, console radio beside her, clock ticking; slow push-in | 'Ann Hodges was napping on her couch'",
+        "9-12 s | Fast side angle, slow-motion beat: rock hits the radio (cracks, tubes pop), ricochets, strikes her hip; a dotted impact path is drawn inside the scene | 'smashed into a radio, bounced, and hit her hip'",
+        "12-15 s | Close-up: she sits up in drifting plaster dust, hair full of it, eyes wide, blinking at the hole; the rock smoking on the rug | 'woke up in the dust, bruised and baffled'",
+        "15-19 s | She lifts her blouse: a purple bruise glows with a soft highlight; a flashbulb pops from a photographer in the doorway; a magazine-style frame spins in on the wall, painted into the scene | 'first person known to be injured by a meteorite'",
+        "19-22 s | Front door bursts open: a police chief in a hat strides in, other townsfolk crowd at the window and peek through; hero sits stunned on the couch | 'The police chief came first'",
+        "22-26 s | Air Force officers in a jeep arrive, carry the rock out in a crate; neighbours watch from the porch; camera tracks the crate across the lawn | 'the Air Force took the rock away to identify it'",
+        "26-31 s | Landlady (Birdie Guy) storms in with a rolled paper, jabs a finger at the ceiling hole and then at the ground; a painted sign on the house reads 'her property'; over-the-shoulder shot of the hero shrugging | 'her landlady, Birdie Guy, sued ... belonged to the property owner'",
+        "31-35 s | Comic tug of war, wide: landlady, police chief, a scientist with a magnifier and the hero all pull on a glowing rock; the hero's face goes from shock to disbelief | 'survived a hit from outer space. Now she was fighting over it'",
+        "35-39 s | Quick newspaper spin-ins stitched onto the courthouse wall (headline shapes only), then the courthouse steps; the pulling stops as both sides shake hands outside | 'Before the case reached trial, they settled'",
+        "39-44 s | Landlady counts out five bills into the hero's open hand, then releases her grip on the rock; a '$500' coin burst lands in a drawn hand; the scientist deflates | 'gave up her claim for five hundred dollars'",
+        "44-48 s | Warm close-up: the hero hugs the rock on the couch, finally smiling, soft rim light from the window; camera pulls back to show the patched ceiling | 'Ann got to keep the rock'",
+        "48-54 s | Triple punch: sky with a glowing rock, then a courtroom gavel, then the hero flat on the couch with the rock on her lap; quick cuts matching each short sentence | 'Hit by the sky. Sued over a rock.'",
+        "54-60 s | Final gag: hero looks up through the hole at the stars, then pulls a rental contract from a drawer, squinting at it; roof sign flips to 'WHO OWNS THE ROOF?'; a tiny star streaks past; cut to black | 'check who owns the roof'"
+       ],
+       "sources": [
+        {
+         "claim": "Meteorite fell Nov 30, 1954 near Sylacauga, Alabama; Hodges fragment about 3.86 kg (8.5 lb); broke into pieces in the atmosphere; fragment is at the Alabama Museum of Natural History",
+         "url": "https://en.wikipedia.org/wiki/Sylacauga_(meteorite)"
+        },
+        {
+         "claim": "Came through the ceiling while Ann napped on the couch, hit a console radio, then her hip; swollen but no serious damage; Life photographed her bruise; police chief and mayor responded; Air Force intelligence identified it; landlady Birdie Guy sued claiming landowners own meteorites; settled before trial; Ann Hodges described as the first person known to be injured by a meteorite",
+         "url": "https://encyclopediaofalabama.org/article/hodges-meteorite-strike-sylacauga-aerolite/"
+        },
+        {
+         "claim": "Landlady claimed the rock; $500 settlement let Hodges keep the meteorite",
+         "url": "https://www.smithsonianmag.com/smithsonian-institution/1954-extraterrestrial-bruiser-shocked-alabama-woman-180973646/"
+        },
+        {
+         "claim": "Hodges napping, rock bounced off radio and hit her; bruise and aftermath, donation to the university museum",
+         "url": "https://beacons.museums.ua.edu/?p=299"
+        },
+        {
+         "claim": "Settlement and legal dispute overview (University of Alabama news)",
+         "url": "https://news.ua.edu/?p=10987"
+        },
+        {
+         "claim": "National Geographic coverage of Ann Hodges as the only known person hit by a meteorite",
+         "url": "https://www.nationalgeographic.com/science/article/130220-russia-meteorite-ann-hodges-science-space-hit"
+        }
+       ],
+       "youtube_title": "What if a meteorite crashed through your roof? (True Story)",
+       "youtube_description": "In 1954 a rock from space fell through a living room ceiling in Sylacauga, Alabama, and hit a napping woman, Ann Hodges. Then the police, the Air Force and her landlady all wanted the rock. This is the real story, simplified and animated. Sources: https://encyclopediaofalabama.org/article/hodges-meteorite-strike-sylacauga-aerolite/ https://www.smithsonianmag.com/smithsonian-institution/1954-extraterrestrial-bruiser-shocked-alabama-woman-180973646/ https://en.wikipedia.org/wiki/Sylacauga_(meteorite) https://beacons.museums.ua.edu/?p=299 https://news.ua.edu/?p=10987",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#meteorite",
+        "#truestory",
+        "#history"
+       ],
+       "words": 135,
+       "seconds": 57,
+       "cost": {
+        "credits": 726,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~726 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1796674114
+      }
+     ],
      "videos": [],
      "approvals": [],
      "youtube": {},
@@ -138,6 +204,10 @@
       [
        1796674051,
        "resumed after the JSON fix"
+      ],
+      [
+       1796674114,
+       "script v1 ready"
       ]
      ]
     }
