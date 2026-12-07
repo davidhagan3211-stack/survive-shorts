@@ -249,7 +249,25 @@ def test_queue_budget_pause_schedule():
     print("queue/budget/pause/schedule ok")
 
 
+def test_script_failure_retry():
+    s, tg, disp, clock = setup()
+    msg(s, "/custom")
+    msg(s, "What if retry?")
+    st = s.store.load()
+    jid = next(iter(st["jobs"]))
+    s.job_failed(jid, "x")
+    s.job_failed(jid, "JSONDecodeError")
+    eid = next(iter(s.ch(s.store.load())["episodes"]))
+    assert ep_of(s, eid)["status"] == "saved" and "failed twice" in tg.last()[0]
+    tap(s, tg.data("🔁 Try again"))
+    assert ep_of(s, eid)["status"] == "researching"
+    run_jobs(s)
+    assert ep_of(s, eid)["status"] == "script_ready"
+    print("retry ok")
+
+
 if __name__ == "__main__":
+    test_script_failure_retry()
     test_flow()
     test_queue_budget_pause_schedule()
     print("ALL OK")

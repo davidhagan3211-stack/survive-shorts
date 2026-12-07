@@ -40,16 +40,28 @@ class ClaudeAI:
     def __init__(self, max_turns=60, timeout=1500):
         self.max_turns, self.timeout = max_turns, timeout
 
-    def _run(self, prompt, tools="WebSearch,WebFetch,Read,Write"):
+    def _claude(self, prompt, tools):
+        return subprocess.run(["claude", "-p", prompt, "--max-turns", str(self.max_turns), "--allowedTools", tools,
+                               "--output-format", "text"], cwd=ROOT, capture_output=True, text=True,
+                              timeout=self.timeout, env=dict(os.environ))
+
+    def _run(self, prompt, tools="WebSearch,WebFetch,Read,Write,Bash(python3 -m json.tool:*)"):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "result.json"
-            full = prompt + f"\n\nWrite the result as JSON to this exact file: {out}\nThen reply DONE."
-            r = subprocess.run(["claude", "-p", full, "--max-turns", str(self.max_turns), "--allowedTools", tools,
-                                "--output-format", "text"], cwd=ROOT, capture_output=True, text=True,
-                               timeout=self.timeout, env=dict(os.environ))
+            full = (prompt + f"\n\nWrite the result as strict JSON (escape every double quote inside strings as \\\" "
+                    f"and newlines as \\n) to this exact file: {out}\nThen check it with: python3 -m json.tool {out} "
+                    f"> /dev/null and fix it until that prints no error. Then reply DONE.")
+            r = self._claude(full, tools)
             if not out.exists():
                 raise RuntimeError(f"Claude wrote no result (exit {r.returncode}): {r.stdout[-300:]}")
-            return json.loads(out.read_text())
+            try:
+                return json.loads(out.read_text())
+            except json.JSONDecodeError as e:          # one repair pass, same content
+                self._claude(f"The file {out} should be strict JSON but fails to parse ({e}). Rewrite it as valid "
+                             f"JSON with exactly the same content (escape quotes and newlines inside strings). "
+                             f"Check with python3 -m json.tool {out}. Reply DONE.",
+                             "Read,Write,Bash(python3 -m json.tool:*)")
+                return json.loads(out.read_text())
 
     def ideas(self, c, cfg, note=""):
         p = (HERE / "prompts/ideas.md").read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")

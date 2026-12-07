@@ -548,6 +548,12 @@ class Studio:
                     if ee["status"] == "saved" and ee["scripts"]:
                         ee["status"] = "script_ready"
                         out.append(("send",) + self.script_msg(ee))
+                    elif ee["status"] == "saved":                   # the script never got written: try again
+                        ee["status"] = "researching"
+                        jid = f"script-{eid}-1-{int(self.clock())}"
+                        st["jobs"][jid] = {"id": jid, "kind": "script", "ep": eid, "status": "queued", "notes": "",
+                                           "created": int(self.clock())}
+                        out.append(("send", f"Trying again: {ee['title']} (about 5-10 minutes)...", None))
                 return self.txn(f, "studio: reopen script")
         if act == "drop":
             def f(st, c, out):
@@ -839,8 +845,8 @@ class Studio:
                 e = c["episodes"][j["ep"]]
                 if e["status"] == "researching":
                     e["status"] = "script_ready" if e["scripts"] else "saved"
-            out.append(("send", f"⚠ {j['kind']} failed twice: {why[:300]}\nNothing was spent. Try again from "
-                                f"/ideas or /drafts.", MENU))
+            retry = [[("🔁 Try again", f"e:open:{j['ep']}")]] if j.get("ep") else [[("🔁 Try again", "m:ideas")]]
+            out.append(("send", f"⚠ {j['kind']} failed twice: {why[:300]}\nNothing was spent.", retry + MENU))
         self.txn(f, "studio: job failed")
 
     def estimate(self, script):
