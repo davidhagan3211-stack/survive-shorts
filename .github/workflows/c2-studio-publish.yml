@@ -1,0 +1,77 @@
+# Telegram studio: YouTube uploads and analytics, started only by the studio bot after the user's explicit button
+# (publish / schedule / private upload) or on the analytics timetable. Official YouTube Data + Analytics APIs, OAuth
+# (C2_YT_* secrets). Refuses: unconfirmed channel id, a different channel, a version without a recorded approval,
+# public publishing while it is switched off, and any test-mode (cruise) video.
+name: c2-studio-publish
+run-name: studio ${{ inputs.action }} ${{ inputs.ep }} v${{ inputs.version }}
+on:
+  push:                   # registration only; jobs skip on push
+    branches: [claude/keen-knuth-amfuv4]
+    paths: [".github/workflows/c2-studio-publish.yml"]
+  workflow_dispatch:
+    inputs:
+      ep: {description: "episode id or -", required: true}
+      version: {description: "video version", default: "0"}
+      action: {description: "private | publish | schedule | unschedule | analytics[:label] | test-private | whoami", required: true}
+      publish_at: {description: "epoch seconds (schedule)", default: ""}
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: c2-studio-publish-${{ inputs.ep }}     # never two uploads of one episode at once
+  cancel-in-progress: false
+jobs:
+  youtube:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+      C2_YT_CLIENT_ID: ${{ secrets.C2_YT_CLIENT_ID }}
+      C2_YT_CLIENT_SECRET: ${{ secrets.C2_YT_CLIENT_SECRET }}
+      C2_YT_REFRESH_TOKEN: ${{ secrets.C2_YT_REFRESH_TOKEN }}
+      EP: ${{ inputs.ep }}
+      VER: ${{ inputs.version }}
+      ACTION: ${{ inputs.action }}
+      AT: ${{ inputs.publish_at }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the approved video
+        if: inputs.action == 'private' || inputs.action == 'publish' || inputs.action == 'schedule'
+        run: |
+          set -euo pipefail
+          [[ "$EP" =~ ^ep[0-9]+$ && "$VER" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
+          python3 - <<'PY' > ref.txt
+          import json, os, sys
+          sys.path.insert(0, "channel2/studio")
+          from produce import episode
+          v = episode(os.environ["EP"])["videos"][int(os.environ["VER"]) - 1]
+          r = v.get("ref", {})
+          print(r.get("run_id", ""), r.get("artifact", ""), r.get("repo_path", ""))
+          PY
+          read -r RUN ART REPO < ref.txt || true
+          if [ -n "$ART" ]; then gh run download "$RUN" -n "$ART" -D vid && echo "VIDEO_FILE=$PWD/vid/video.mp4" >> "$GITHUB_ENV"
+          else echo "VIDEO_FILE=$PWD/$REPO" >> "$GITHUB_ENV"; fi
+      - name: YouTube
+        run: |
+          set -euo pipefail
+          case "$ACTION" in
+            private|publish|schedule|unschedule) python3 channel2/studio/youtube.py publish "$EP" "$VER" "$ACTION" "$AT" ;;
+            analytics) python3 channel2/studio/youtube.py analytics "$EP" now ;;
+            analytics:*) python3 channel2/studio/youtube.py analytics "$EP" "${ACTION#analytics:}" ;;
+            whoami) python3 channel2/studio/youtube.py whoami ;;
+            test-private)
+              sudo apt-get install -y -qq ffmpeg >/dev/null
+              ffmpeg -v error -f lavfi -i "color=c=0x1d2a44:s=1080x1920:d=4" -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
+                -vf "drawtext=text='studio test upload':fontcolor=white:fontsize=72:x=(w-text_w)/2:y=(h-text_h)/2" \
+                -c:v libx264 -c:a aac test.mp4
+              python3 channel2/studio/youtube.py test-private test.mp4 ;;
+            *) echo "::error::unknown action"; exit 1 ;;
+          esac
+      - name: Tell the studio if the upload failed before YouTube answered
+        if: failure() && (inputs.action == 'private' || inputs.action == 'publish' || inputs.action == 'schedule')
+        run: python3 channel2/studio/cli.py upload-failed "$EP" "publish workflow failed (see the run log)" || true

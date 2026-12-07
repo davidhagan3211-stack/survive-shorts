@@ -26,6 +26,22 @@ one tool for delivering it.
 - **Money:** no paid expenditure without the user's approval.
 - **Baseline and incremental improvement (user, 2026-12-07):** the plane-window v2 video is the production baseline (user score about 7/10). Every next video is a little better than the last, not a rebuild: read `channel2/BASELINE.md` (the review, the 12-point focus list, the score log) before writing any episode, and check the list before delivery.
 - **Like + subscribe overlay (user, 2026-12-07, every video):** the last assembly step runs `channel2/overlay/subscribe.py IN OUT --start 1.0`. A small animated overlay near the top, inside the Shorts safe area (strip y 210-510 of 1920, centred): it pops in at about 1 s, a cursor clicks the like button (turns blue), then SUBSCRIBE (turns into a dark SUBSCRIBED with a tick), and it slides away by about 3.9 s. Two quiet clicks only. **Never a spoken call to action**, never full screen, never pause the story; the narration, animation and captions run normally underneath. Pure code, no generation cost. Look modelled on the user's reference (`Storytelling_Reference.mov`, 0-1.6 s). If the opening has something vital in that strip, move it with `--y` rather than dropping the overlay.
+- **Approved production baseline (user, 2026-12-07, later): the plane-window v2 AND cruise-overboard videos.** The user publishes the cruise video personally: never regenerate, modify or re-upload it. We are now in regular production.
+- **Permanent incremental improvements (user, 2026-12-07, every future episode, a little more each time; never a rebuild of the system):**
+  1. No visible rectangular background seams or compositing edges (feather or mask every inserted layer, no hard-edged boxes).
+  2. Character integration: contact shadows, shared light direction and grade, rim light from practicals, interaction with the set (water lines, occlusion, objects in front of him).
+  3. More facial expressiveness and entertaining body language.
+  4. Varied, purposeful camera angles; never the same composition twice in a row; no unnecessary static shots.
+  5. Consistent artistic quality across characters, vehicles, objects and environments (props drawn to the plates' level of detail).
+  6. Environmental activity where it fits (background characters, moving water/lights/weather).
+  7. Scientific explanations shown inside the scene, never as presentation slides.
+  8. A stronger opening hook and final payoff each time; meaningful story progression across the whole minute.
+  9. Natural narration with pauses (Joey, 135-150 wpm); no rushed speech; no repetitive footsteps.
+  10. The like + subscribe overlay at ~1 s, no spoken CTA.
+  11. Every factual claim verified against reliable sources, listed in the episode's SCRIPT_STORYBOARD.md and in the delivery message.
+  12. About 60 s.
+  Preserve the approved hero, narrator (Joey), visual identity, production method (`channel2/stories/<ep>/film.py` per episode on the shared puppet/sea/plane prop libraries + free plates) and storytelling approach. Never return to slideshows, expensive full-animation generation or generic fully automated creative production.
+- **Telegram content studio (user, 2026-12-07):** the user runs the channel from Telegram (`channel2/studio/`, README there). Ideas, scripts, production and publication each need the user's button approval; nothing paid or public happens without it.
 
 ## 1. What every video must do
 

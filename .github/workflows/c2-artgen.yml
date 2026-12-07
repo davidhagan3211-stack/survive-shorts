@@ -11,6 +11,11 @@ on:
       jobs_file:
         description: "job list (blank = the file named in channel2/artgen/CURRENT)"
         default: ""
+  workflow_call:          # the Telegram studio's production (c2-studio-produce.yml) paints its plates with this
+    inputs:
+      jobs_file:
+        type: string
+        default: ""
 permissions:
   contents: read
 concurrency:

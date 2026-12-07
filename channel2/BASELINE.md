@@ -52,3 +52,7 @@ Change a few things per video, keep what works, and record the user's score for 
 |---|---|---|---|
 | plane_window v1 | 2026-12-07 | - | first cut-out episode with painted plates |
 | plane_window v2 | 2026-12-07 | 7/10 (70/100) | fact correction, expressiveness, shadows, fewer boxes, subscribe overlay |
+
+## Baseline update (user, 2026-12-07)
+
+The plane-window v2 and cruise-overboard videos together are the approved production baseline. The user publishes the cruise video personally (do not regenerate, modify or re-upload it). Permanent improvement list: `CREATIVE_GUIDE.md` section 0.

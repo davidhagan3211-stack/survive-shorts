@@ -29,6 +29,13 @@ don't pass the new rules and don't need to.
 
 **Channel 2** (separate channel, `channel2/`): permanent production rules in `channel2/CREATIVE_GUIDE.md` section 0 (narrated what-if stories, the cut-out hero, narrator voice mUfWEBhcigm8YlCDbmGP "Joey" (user pick 2026-12-07, replaces Brian and Alex) at 0.90x / 135-150 wpm, visuals timed to the voice, selective sound, no footsteps, and on every video the like + subscribe overlay `channel2/overlay/subscribe.py` at ~1 s, never a spoken CTA). Baseline = plane_window v2 (user score ~7/10); improve incrementally per `channel2/BASELINE.md`.
 
+**Telegram content studio** (user, 2026-12-07): `channel2/studio/` (README there). The listener runs in
+`c2-studio-bot.yml` (self-chaining, state on the `studio-state` branch), production in `c2-studio-produce.yml`, and
+YouTube in `c2-studio-publish.yml` (Channel 2's own `C2_YT_*` login, channel id confirmed in `channels.json`).
+Every idea, script, budget, production and publication is the user's button. Test mode (mock productions) is ON
+until the user switches it off. Plane v2 + cruise = the approved baseline; the user publishes the cruise video
+personally (never re-upload it). Tests: `python3 channel2/studio/test_bot.py`.
+
 ## Studio (3D) engine: the approved look is LOCKED (user decision, 2026-12-03)
 
 `studio/` = Blender 4.5 + Cycles, rendered on GitHub Actions (`.github/workflows/studio.yml`, up to 20 runners;

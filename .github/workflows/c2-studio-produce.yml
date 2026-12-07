@@ -1,0 +1,192 @@
+# Telegram studio: one production, started by the studio bot after the user's "Approve and produce" (never by
+# itself). mode=mock (test mode): reports the stages and delivers the existing cruise video, spends nothing.
+# mode=real: Claude Code writes the story folder -> one Joey take (ElevenLabs credits, approved) -> free plates
+# (c2-artgen) -> Claude Code builds film.py, renders on this runner, reviews, delivers the video to Telegram.
+name: c2-studio-produce
+run-name: studio produce ${{ inputs.ep }} v${{ inputs.version }} (${{ inputs.mode }})
+on:
+  push:                   # registration only (a dispatch needs the workflow to have run once); jobs skip on push
+    branches: [claude/keen-knuth-amfuv4]
+    paths: [".github/workflows/c2-studio-produce.yml"]
+  workflow_dispatch:
+    inputs:
+      ep: {description: "episode id", required: true}
+      version: {description: "video version", required: true}
+      mode: {description: "mock | real", default: "mock"}
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: c2-studio-produce          # one active production at a time; never two paid jobs in parallel
+  cancel-in-progress: false
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+  EP: ${{ inputs.ep }}
+  VER: ${{ inputs.version }}
+jobs:
+  mock:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'mock'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Mock production (no spending, existing video)
+        run: |
+          set -euo pipefail
+          [[ "$EP" =~ ^ep[0-9]+$ ]] || { echo "::error::bad episode id"; exit 1; }
+          python3 channel2/studio/cli.py progress "$EP" started
+          sleep 20
+          python3 channel2/studio/cli.py progress "$EP" assets
+          sleep 20
+          python3 channel2/studio/cli.py progress "$EP" assembly
+          mkdir -p out
+          cp channel2/stories/cruise_overboard/cruise_overboard.mp4 out/video.mp4
+          python3 channel2/studio/mockmeta.py "$EP" "$VER" "${{ github.run_id }}" > out/meta.json
+          python3 channel2/studio/cli.py video-ready "$EP" --video out/video.mp4 --meta out/meta.json --credits 0
+      - name: Report a failure
+        if: failure()
+        run: python3 channel2/studio/cli.py failed "$EP" "mock production step failed" || true
+
+  write:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'real'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      slug: ${{ steps.w.outputs.slug }}
+      revoice: ${{ steps.w.outputs.revoice }}
+      revision: ${{ steps.w.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Story folder, storyboard, plate list (Claude Code)
+        id: w
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          [[ "$EP" =~ ^ep[0-9]+$ ]] || { echo "::error::bad episode id"; exit 1; }
+          python3 channel2/studio/cli.py progress "$EP" started
+          python3 channel2/studio/produce.py write-prompt "$EP" > prompt.md
+          SLUG=$(python3 channel2/studio/produce.py slug "$EP")
+          REVISION=$(test -d "channel2/stories/$SLUG" && echo true || echo false)
+          claude -p "$(cat prompt.md)" --dangerously-skip-permissions --max-turns 200 --output-format text | tail -5
+          python3 channel2/studio/produce.py check-write "$SLUG"
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "revision=$REVISION" >> "$GITHUB_OUTPUT"
+          echo "revoice=$(test -f channel2/stories/$SLUG/needs_revoice.txt && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Commit the story folder (never voice files)
+        env:
+          SLUG: ${{ steps.w.outputs.slug }}
+        run: |
+          git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com
+          git add "channel2/stories/$SLUG" "channel2/artgen/${SLUG}_plates.json"
+          git commit -qm "studio $EP: story folder for $SLUG" || true
+          for i in 1 2 3; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - name: One narrator take (Joey; first version only)
+        if: steps.w.outputs.revision == 'false'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SLUG: ${{ steps.w.outputs.slug }}
+        run: |
+          set -euo pipefail
+          export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
+          ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('channel2/narrator.json'))['settings']))")
+          export ELEVENLABS_SETTINGS
+          python free/voice.py "channel2/stories/$SLUG"
+          mkdir -p voice && cp "channel2/stories/$SLUG/vo.mp3" "channel2/stories/$SLUG/words.json" voice/
+      - name: Stop if the requested changes need new narration (a new take needs the user's OK)
+        if: steps.w.outputs.revoice == 'true'
+        env:
+          SLUG: ${{ steps.w.outputs.slug }}
+        run: |
+          python3 channel2/studio/cli.py revoice "$EP" "$(head -c 600 channel2/stories/$SLUG/needs_revoice.txt)"
+          exit 1
+      - name: Voice of the previous version (revisions reuse it)
+        if: steps.w.outputs.revision == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN=$(python3 channel2/studio/produce.py voice-run "$EP")
+          gh run download "$RUN" -n studio-voice -D voice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-voice
+          path: voice/
+          retention-days: 90
+
+  plates:
+    needs: write
+    if: needs.write.outputs.revision == 'false'
+    uses: ./.github/workflows/c2-artgen.yml
+    with:
+      jobs_file: channel2/artgen/${{ needs.write.outputs.slug }}_plates.json
+
+  film:
+    needs: [write, plates]
+    if: always() && needs.write.result == 'success' && (needs.plates.result == 'success' || needs.plates.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      SLUG: ${{ needs.write.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ github.ref_name }}"}
+      - run: git pull -q --no-rebase origin "$GITHUB_REF_NAME"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q pillow numpy
+          npm install -g @anthropic-ai/claude-code
+      - uses: actions/download-artifact@v4
+        with: {name: studio-voice, path: voice}
+      - uses: actions/download-artifact@v4
+        if: needs.plates.result == 'success'
+        with: {pattern: "c2-art-*", path: plates_raw, merge-multiple: true}
+      - name: Assets ready
+        run: python3 channel2/studio/cli.py progress "$EP" assets
+      - name: Film, render, review (Claude Code)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python3 channel2/studio/produce.py film-prompt "$EP" "$SLUG" "$PWD/voice" "$PWD/plates_raw" "$PWD/out" > prompt.md
+          claude -p "$(cat prompt.md)" --dangerously-skip-permissions --max-turns 600 --output-format text | tail -5
+          python3 channel2/studio/produce.py check-film out
+      - name: Commit film code (never voice or renders)
+        run: |
+          git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com
+          git add channel2/stories/"$SLUG"/*.py channel2/stories/"$SLUG"/*.md channel2/stories/"$SLUG"/plates channel2/puppet studio/director 2>/dev/null || true
+          git reset -q -- '*.mp3' '*words.json' || true
+          git commit -qm "studio $EP v$VER: film for $SLUG" || true
+          for i in 1 2 3; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-video-${{ inputs.ep }}-v${{ inputs.version }}
+          path: out/
+          retention-days: 90
+      - name: Deliver to Telegram for approval
+        run: |
+          set -euo pipefail
+          CREDITS=$(test "${{ needs.write.outputs.revision }}" = true && echo 0 || python3 channel2/studio/produce.py credits "$SLUG")
+          python3 channel2/studio/produce.py finish-meta out/meta.json "${{ github.run_id }}" "studio-video-$EP-v$VER"
+          python3 channel2/studio/cli.py video-ready "$EP" --video out/video.mp4 --meta out/meta.json --credits "$CREDITS"
+
+  report-failure:
+    needs: [write, plates, film]
+    if: always() && github.event_name == 'workflow_dispatch' && inputs.mode == 'real' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Tell the studio (it retries once, then parks the episode in drafts)
+        run: python3 channel2/studio/cli.py failed "$EP" "write=${{ needs.write.result }} plates=${{ needs.plates.result }} film=${{ needs.film.result }}"

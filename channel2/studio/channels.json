@@ -1,0 +1,34 @@
+{
+ "_doc": "Telegram content studio: one entry per faceless channel, each fully independent (YouTube login, narrator, look, creative guide, topic history, queue, budget, schedule, analytics). Only 'c2' is active. A new channel = a new entry + its own secrets prefix; never shares another channel's login or history.",
+ "default": "c2",
+ "channels": {
+  "c2": {
+   "name": "Channel 2",
+   "telegram_prefix": "🗝️ CHANNEL 2",
+   "active": true,
+   "youtube": {
+    "channel_id": null,
+    "_channel_id_doc": "Filled in after the user confirms the channel shown by channel2/studio/youtube_auth.py. Uploads are refused while it is null or when the login's channel differs.",
+    "secret_prefix": "C2_YT",
+    "default_privacy": "private",
+    "public_allowed": false,
+    "_public_allowed_doc": "false until a private test upload is confirmed AND the Google project may publish publicly (unaudited API projects are locked to private). Then the user flips it.",
+    "category_id": "27",
+    "made_for_kids": false,
+    "contains_synthetic_media": false,
+    "_synthetic_doc": "Stylised cartoon animation with a synthetic narrator voice is not 'realistic altered/synthetic content' under YouTube's disclosure rules; set true for any episode that shows realistic people/events that did not happen.",
+    "default_hashtags": ["#shorts", "#whatif", "#survival", "#science"]
+   },
+   "narrator": "channel2/narrator.json",
+   "creative_guide": "channel2/CREATIVE_GUIDE.md",
+   "baseline": "channel2/BASELINE.md",
+   "stories_dir": "channel2/stories",
+   "history_extra": ["plane_window: What if a plane window broke mid-flight?", "cruise_overboard: What would happen if you fell off a cruise ship at night?"],
+   "schedule": {"ideas_time": "09:00", "tz": "Europe/London", "ideas_enabled": true},
+   "budget": {"monthly_usd": 0, "monthly_elevenlabs_credits": 10000,
+              "_doc": "Hard caps: production never starts if the month's spend plus the estimate would pass them; it asks you instead. USD 0 = nothing paid without a new approval."},
+   "cost_model": {"elevenlabs_credits_per_char": 1.0, "retake_margin": 1.0,
+                  "_doc": "eleven_v3 bills about 1 credit per character of text. Plates (free CPU generator), rendering (free GitHub Actions minutes, public repo) and Claude (your existing subscription token) cost no extra money."}
+  }
+ }
+}

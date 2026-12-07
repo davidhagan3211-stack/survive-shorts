@@ -1,0 +1,128 @@
+"""The studio's always-on part: reads Telegram, runs the clock, works through the job list.
+
+Runs inside .github/workflows/c2-studio-bot.yml for up to ~5 h 45 min, then starts its own successor (a GitHub
+Actions job may run 6 h at most), so it stays up without any server. State lives on the studio-state branch, so a
+restart loses nothing; jobs that were running when a listener stopped are started again.
+
+    python3 channel2/studio/listen.py [--minutes 345] [--mock-ai] [--no-chain]
+"""
+import argparse
+import os
+import sys
+import threading
+import time
+import traceback
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE))
+import gh  # noqa: E402
+import tg as tgmod  # noqa: E402
+from ai import ClaudeAI, MockAI  # noqa: E402
+from bot import COMMANDS, Studio  # noqa: E402
+from store import GitStore  # noqa: E402
+
+RUN = os.environ.get("GITHUB_RUN_ID", "local")
+
+
+def worker(studio, ai, stop):
+    """One job at a time: ideas and scripts (Claude + web research, a few minutes each)."""
+    while not stop.is_set():
+        try:
+            st = studio.store.load()
+            jobs = sorted((j for j in st["jobs"].values()
+                           if j["status"] == "queued" or (j["status"] == "running" and j.get("owner") != RUN)),
+                          key=lambda j: j["created"])
+            if not jobs:
+                stop.wait(10)
+                continue
+            jid = jobs[0]["id"]
+
+            def claim(s):
+                j = s["jobs"][jid]
+                if j["status"] == "done" or (j["status"] == "running" and j.get("owner") == RUN):
+                    return None
+                j["status"], j["owner"], j["started"] = "running", RUN, int(time.time())
+                return dict(j)
+            job = studio.store.transact(claim, f"studio: run {jid}")
+            if not job:
+                continue
+            c = studio.ch(studio.store.load())
+            try:
+                if job["kind"] == "ideas":
+                    studio.ideas_ready(jid, ai.ideas(c, studio.cfg, job.get("note", "")))
+                elif job["kind"] == "script":
+                    e = c["episodes"][job["ep"]]
+                    studio.script_ready(jid, ai.script(c["ideas"].get(e["idea"], {"title": e["title"]}), e,
+                                                       job.get("notes", "")))
+            except Exception as ex:
+                traceback.print_exc()
+                studio.job_failed(jid, f"{type(ex).__name__}: {ex}")
+        except Exception:
+            traceback.print_exc()
+            stop.wait(20)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--minutes", type=float, default=345)
+    ap.add_argument("--mock-ai", action="store_true")
+    ap.add_argument("--no-chain", action="store_true")
+    a = ap.parse_args()
+    admin = os.environ.get("STUDIO_ADMIN_ID") or os.environ.get("TELEGRAM_CHAT_ID")
+    if not admin or not tgmod.token():
+        sys.exit("Telegram is not configured (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secrets).")
+    tg = tgmod.Telegram()
+    store = GitStore(Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "studio-state")
+    studio = Studio(store, tg, admin, dispatch=gh.dispatch)
+    try:
+        tg.set_commands(COMMANDS)
+    except Exception as e:
+        print(f"setMyCommands: {e}")
+    stop = threading.Event()
+    threading.Thread(target=worker, args=(studio, MockAI() if a.mock_ai else ClaudeAI(), stop), daemon=True).start()
+
+    if os.environ.get("GITHUB_EVENT_NAME") == "push":          # new code deployed: one short hello
+        try:
+            studio.flush([("send", "🟢 Studio bot updated and online. Tap /start for the menu.", None)])
+        except Exception as e:
+            print(f"hello failed: {e}")
+    end = time.time() + a.minutes * 60
+    offset, paused_note, last_tick = None, False, 0
+    print(f"studio listener up (shared bot token: {tgmod.shared_token()})")
+    while time.time() < end:
+        try:
+            if tgmod.shared_token() and gh.stickman_pick_running():
+                if not paused_note:
+                    print("stickman bot is waiting for a reply: not reading Telegram for now")
+                    paused_note = True
+                time.sleep(30)
+            else:
+                paused_note = False
+                for u in tg.updates(offset, wait=20):
+                    offset = u["update_id"] + 1
+                    try:
+                        studio.handle(u)
+                    except Exception:
+                        traceback.print_exc()
+            if time.time() - last_tick > 30:
+                last_tick = time.time()
+                studio.tick()
+        except tgmod.TelegramError as e:
+            print(f"telegram: {e}")
+            time.sleep(30 if e.code == 409 else 5)       # 409 = someone else is reading this bot right now
+        except Exception:
+            traceback.print_exc()
+            time.sleep(10)
+    if offset:
+        try:
+            tg.call("getUpdates", offset=offset, timeout=0)   # confirm what we handled
+        except Exception:
+            pass
+    stop.set()
+    if not a.no_chain:
+        gh.dispatch("c2-studio-bot.yml", {"minutes": str(a.minutes)})
+
+
+if __name__ == "__main__":
+    main()
