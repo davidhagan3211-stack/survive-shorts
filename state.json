@@ -247,7 +247,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "script_ready",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if a meteorite crashed through your roof?",
@@ -316,7 +316,15 @@
       }
      ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1796686131,
+       "credits": 726,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1796673310,
@@ -333,6 +341,10 @@
       [
        1796674114,
        "script v1 ready"
+      ],
+      [
+       1796686131,
+       "script v1 + budget approved"
       ]
      ]
     },
@@ -475,7 +487,9 @@
      "take_ledgered": true
     }
    },
-   "queue": [],
+   "queue": [
+    "ep6"
+   ],
    "active": "ep12",
    "last_ideas_date": "2026-12-07",
    "counter": 12,
