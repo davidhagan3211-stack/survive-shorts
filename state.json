@@ -9,7 +9,7 @@
   "ideas-1796673195": {
    "id": "ideas-1796673195",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796673195,
    "owner": "47904628030",
@@ -20,13 +20,82 @@
   "c2": {
    "paused": false,
    "settings": {},
-   "ideas": {},
-   "batches": [],
+   "ideas": {
+    "i1": {
+     "title": "What if you got stuck in quicksand?",
+     "hook": "You step onto a gleaming riverbank, and the ground grabs your foot.",
+     "concept": "Our hero sinks to the waist and panics, then learns the surprising truth: quicksand is denser than a human body, so you float and cannot be swallowed. The real danger is the grip: freeing one foot takes a force comparable to lifting a medium car (Khaldoun et al., Nature 2005), plus a rising tide on coastal flats. The fix is to lean back, wiggle slowly to let water seep in, and float free.",
+     "why": "A movie myth gets flipped on its head, and viewers wait to see whether the wiggle-and-float trick really frees him. The tide gives a ticking clock.",
+     "visuals": "Glittering riverbank plate, a stuck foot with a car-lift comparison gag (a tiny crane tries to lift a car), grains liquefying as he wiggles, a vulture and a passing hiker reacting, the tide creeping in, a final float-out on his back.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "id": "i1",
+     "status": "offered",
+     "created": 1796673253
+    },
+    "i2": {
+     "title": "What if a meteorite crashed through your roof?",
+     "hook": "In 1954, a rock from space fell through a living room ceiling and hit a sleeping woman.",
+     "concept": "We re-live the real 1954 Sylacauga, Alabama event: a space rock breaks through the roof, bounces off a radio and bruises a napping woman's hip, the only well-documented human meteorite strike. Our hero plays her role, then the chase begins: the landlady claims the rock, neighbours, police and scientists all want it, and the dispute ends in a $500 settlement.",
+     "why": "A true, bizarre event with odds viewers are curious about, followed by a comic custody battle over a rock from space.",
+     "visuals": "Cosy 1950s living room, a smoke trail across the sky, the ceiling hole and radio smash, a bruise reveal, a tug of war over a glowing rock between landlady, police and a scientist, newspaper spin-ins, a courthouse finale.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "id": "i2",
+     "status": "offered",
+     "created": 1796673253
+    },
+    "i3": {
+     "title": "What if you were caught in an avalanche?",
+     "hook": "The snow cracks, and a whole mountain slides toward you at the speed of a car.",
+     "concept": "Our hero skis straight into a slab avalanche. Flowing snow acts like a granular fluid, so bigger objects rise to the top (inverse segregation, the Brazil nut effect), which is why avalanche airbag backpacks work. He pulls the handle and rides on top, then the clock ticks as the snow sets like concrete and a buried friend relies on a transceiver and a fast rescue (airbags reduce, not remove, the risk).",
+     "why": "Raw speed, a counterintuitive trick (get bigger to stay on top), a buddy on a ticking clock, and a quick safety lesson.",
+     "visuals": "Cracking slab line across a slope, a tumbling hero among snow blocks, a balloon pack inflating, a cutaway of grains with nuts and beans sorting, beeping transceiver search, shovelling rescue.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "id": "i3",
+     "status": "offered",
+     "created": 1796673253
+    },
+    "i4": {
+     "title": "What if the Sun suddenly vanished?",
+     "hook": "The Sun just disappeared, and for the next eight minutes, nobody would know.",
+     "concept": "Our hero is at a picnic as the Sun blinks out, yet everything stays bright and Earth keeps circling, because light and gravity's effects both travel at light speed and take about 8 minutes 20 seconds to arrive. Then the sky goes dark just as Earth stops curving and flies off in a straight line, the Moon goes black, and the planet slowly freezes under starlight.",
+     "why": "An eight-minute countdown of blissful ignorance turns into a sudden cosmic snap, with a comic 'what do you do with your last minutes' angle.",
+     "visuals": "Split view of the Sun and Earth with a light beam crawling across, the hero finishing lunch with a countdown timer, a sudden blackout, the Moon switching off, Earth sliding off its orbit in a long shot, ice forming on the picnic.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "id": "i4",
+     "status": "offered",
+     "created": 1796673253
+    },
+    "i5": {
+     "title": "What if lightning struck your car?",
+     "hook": "A bolt hits your car at 30,000 degrees, and you are sitting right inside it.",
+     "concept": "Mid-storm, a bolt strikes our hero's car. The metal shell guides the current around the passengers into the ground (a Faraday-cage effect, per the US National Weather Service), so the cabin is largely safe, and rubber tires are not the reason. He is startled but fine, with blown electronics and wrecked tires, while his friend outside leaning on the car learns why that is a mistake.",
+     "why": "Everyone has heard 'it's the tires'. The twist that this is a myth, plus a vivid visible bolt journey, keeps people hooked.",
+     "visuals": "Rain-lashed highway, the bolt route glowing around the car body like a shell, hair standing up, dashboard going wild, tires smoking, a friend leaning outside, a rubber tire wrongly crowned, then crossed out.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "id": "i5",
+     "status": "offered",
+     "created": 1796673253
+    }
+   },
+   "batches": [
+    {
+     "id": "ideas-1796673195",
+     "ids": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+     ],
+     "at": 1796673253,
+     "reason": "daily"
+    }
+   ],
    "episodes": {},
    "queue": [],
    "active": null,
-   "last_ideas_date": null,
-   "counter": 0,
+   "last_ideas_date": "2026-12-07",
+   "counter": 5,
    "ledger": []
   }
  }
