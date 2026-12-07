@@ -15,8 +15,8 @@ one tool for delivering it.
 
 - **Format:** complete, narrated, entertaining what-if stories in the style of the references (Oddball Films / R2 + R1). Never silent technical demos.
 - **Method:** the controllable 2D cut-out hero (`channel2/puppet/`) acting inside illustrated sets with interactive props drawn in code. Never the slideshow of separate AI pictures with zooms.
-- **Order:** premise -> narration script -> one Brian take -> visuals built around the natural narration. The pictures follow the voice, never the reverse.
-- **Narrator:** Brian (`channel2/narrator.json`) at **0.90x** speed, **135-150 wpm** over the whole take, pauses included. Natural emphasis, emotional variation and pauses; a confident person telling a fascinating story. Never rushed. Never tighten away natural pauses, never speed the voice up to fit pictures.
+- **Order:** premise -> narration script -> one narrator take -> visuals built around the natural narration. The pictures follow the voice, never the reverse.
+- **Narrator:** ElevenLabs voice `yl2ZDV1MzN4HbQJbMihG` (`channel2/narrator.json`, user pick 2026-12-07; Brian retired) at **0.90x** speed, **135-150 wpm** over the whole take, pauses included. Natural emphasis, emotional variation and pauses; a confident person telling a fascinating story. Never rushed. Never tighten away natural pauses, never speed the voice up to fit pictures.
 - **Length:** about 60 s, about 120-140 words. Shorten the script rather than cram it. Give discoveries, jokes and reactions time to register.
 - **Story:** the premise lands in the first seconds, through narration and picture together. Every action has a clear purpose and consequence, in a logical cause-and-effect chain. Curiosity, humour, excitement and real progression. The viewer always knows what is happening, why, and wants to know what happens next.
 - **Not substitutes for content:** random accidents, exaggerated expressions and sound words.
