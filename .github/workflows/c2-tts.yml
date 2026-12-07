@@ -4,7 +4,7 @@ name: c2-tts
 on:
   push:
     branches: ["claude/keen-knuth-amfuv4"]
-    paths: ["channel2/stories/*/animatic_lines.json"]
+    paths: ["channel2/stories/*/animatic_lines.json", "channel2/stories/TTS_CURRENT"]
   workflow_dispatch:
     inputs:
       lines:
@@ -34,10 +34,12 @@ jobs:
           curl -fsSL --retry 5 -o voice.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/${{ inputs.voice || 'en/en_US/ryan/high/en_US-ryan-high' }}.onnx.json"
       - name: synthesise
         env:
-          LINES: ${{ inputs.lines || 'channel2/stories/sneeze/animatic_lines.json' }}
+          IN_LINES: ${{ inputs.lines }}
           SCALE: ${{ inputs.length_scale || '0.92' }}
         run: |
           mkdir -p tts
+          LINES="${IN_LINES:-$(cat channel2/stories/TTS_CURRENT 2>/dev/null || echo channel2/stories/sneeze/animatic_lines.json)}"
+          export LINES; echo "lines: $LINES"
           python3 - <<'PY'
           import json, os, subprocess, wave
           d = json.load(open(os.environ["LINES"])); out = {}
