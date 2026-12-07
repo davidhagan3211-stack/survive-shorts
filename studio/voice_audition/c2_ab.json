@@ -1,5 +1,5 @@
 {
- "_doc": "Channel 2 narrator audition round 3 (user request 2026-12-07): Voice A vs Voice B, the exact same ~15 s script (the ballpit opening), eleven_v3, stability 0.5, speed 0.90. Raw voice only: no music, no effects. Neither is selected until the user picks. Run: gh workflow run studio-audition.yml -f config=studio/voice_audition/c2_ab.json -f telegram=c2 Voice C added on the user's request (2026-12-07): run with -f only=3.",
+ "_doc": "Channel 2 narrator audition round 3 (user request 2026-12-07): Voice A vs Voice B, the exact same ~15 s script (the ballpit opening), eleven_v3, stability 0.5, speed 0.90. Raw voice only: no music, no effects. Neither is selected until the user picks. Run: gh workflow run studio-audition.yml -f config=studio/voice_audition/c2_ab.json -f telegram=c2 Voice C added on the user's request (2026-12-07): run with -f only=3. Round 4 (user, 2026-12-07: '5 samples similar to voice 3'): candidates 4-8 from ElevenLabs' similar-voices search on voice 3 (Alex, yl2ZDV1MzN4HbQJbMihG); run with -f only=4,5,6,7,8. rU18Fk3uSDhmg5Xh41o4 (Never Solved's narrator) excluded on purpose.",
  "model": "eleven_v3",
  "settings": {
   "stability": 0.5,
@@ -24,6 +24,36 @@
    "label": "Voice C",
    "name": "yl2ZDV1MzN4HbQJbMihG",
    "voice_id": "yl2ZDV1MzN4HbQJbMihG"
+  },
+  {
+   "n": 4,
+   "label": "Brooks - Bright and Affable",
+   "name": "sUzXYdokj3o9QQ91yPRF",
+   "voice_id": "sUzXYdokj3o9QQ91yPRF"
+  },
+  {
+   "n": 5,
+   "label": "Dave - Expressive and Vibrant",
+   "name": "cVQu9bCKpvg5qUDOzQ2M",
+   "voice_id": "cVQu9bCKpvg5qUDOzQ2M"
+  },
+  {
+   "n": 6,
+   "label": "Haven Sands - energetic, sarcastic",
+   "name": "x8xv0H8Ako6Iw3cKXLoC",
+   "voice_id": "x8xv0H8Ako6Iw3cKXLoC"
+  },
+  {
+   "n": 7,
+   "label": "Joey - Upbeat",
+   "name": "mUfWEBhcigm8YlCDbmGP",
+   "voice_id": "mUfWEBhcigm8YlCDbmGP"
+  },
+  {
+   "n": 8,
+   "label": "Greg Murphy - Cheerful and Energetic",
+   "name": "iCu4f6UP4eRodVkjjmtE",
+   "voice_id": "iCu4f6UP4eRodVkjjmtE"
   }
  ]
 }
