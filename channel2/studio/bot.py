@@ -1053,8 +1053,10 @@ class Studio:
             e.pop("revision", None)
             c["active"] = None
             month = now_uk(self.clock).strftime("%Y-%m")
-            if credits_spent or usd_spent:
-                c["ledger"].append({"ep": eid, "month": month, "credits": credits_spent, "usd": usd_spent,
+            e.pop("resume_run", None)
+            book = 0 if e.pop("take_ledgered", None) else credits_spent   # booked when an earlier try failed
+            if book or usd_spent:
+                c["ledger"].append({"ep": eid, "month": month, "credits": book, "usd": usd_spent,
                                     "item": f"video v{len(e['videos'])}", "at": int(self.clock())})
             self.event(e, f"video v{len(e['videos'])} ready")
             txt, rows = self.video_msg(e)
@@ -1064,13 +1066,23 @@ class Studio:
         self.txn(f, f"studio: {eid} video ready")
         self.tick()
 
-    def production_failed(self, eid, why, run_url=""):
+    def production_failed(self, eid, why, run_url="", run_id=""):
         def f(st, c, out):
             e = c["episodes"].get(eid)
             if not e or e["status"] != "producing":
                 return
             e["status"] = "queued"
             e["failures"] = e.get("failures", 0) + 1
+            if "write=success" in why and run_id:
+                # the story folder and the (paid) voice take exist: a retry resumes from them, never pays twice
+                e["resume_run"] = str(run_id)
+                first = not e.get("revision")
+                if first and not e.get("take_ledgered"):
+                    credits = e["scripts"][-1]["cost"]["credits"]
+                    c["ledger"].append({"ep": eid, "month": now_uk(self.clock).strftime("%Y-%m"),
+                                        "credits": credits, "usd": 0.0, "at": int(self.clock()),
+                                        "item": f"voice take (production run {run_id})"})
+                    e["take_ledgered"] = True
             c["active"] = None
             self.event(e, f"production failed: {why[:200]}")
             if e["failures"] >= 2:
@@ -1186,9 +1198,10 @@ class Studio:
                 e["stage"] = None
                 v = len(e["videos"]) + 1
                 self.event(e, f"production v{v} dispatched")
-                out.append(("dispatch", "c2-studio-produce.yml",
-                            {"ep": eid, "version": str(v),
-                             "mode": "mock" if self.setting(c, "test_mode") else "real"}))
+                inputs = {"ep": eid, "version": str(v), "mode": "mock" if self.setting(c, "test_mode") else "real"}
+                if e.get("resume_run") and inputs["mode"] == "real":
+                    inputs["resume_run"] = e["resume_run"]
+                out.append(("dispatch", "c2-studio-produce.yml", inputs))
             for e in c["episodes"].values():
                 if e["status"] == "scheduled" and e["youtube"].get("publish_at", 9e18) <= self.clock():
                     e["status"] = "published"

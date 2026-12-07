@@ -63,7 +63,7 @@ def main():
         meta["telegram_path"] = a.video
         s.video_ready(a.ep, meta, a.credits, a.usd)
     elif a.cmd == "failed":
-        s.production_failed(a.ep, a.arg, run_url() or "")
+        s.production_failed(a.ep, a.arg, run_url() or "", os.environ.get("GITHUB_RUN_ID", ""))
     elif a.cmd == "notify-fail":
         def clear(st):
             c = s.ch(st)

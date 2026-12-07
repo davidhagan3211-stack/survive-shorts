@@ -30,6 +30,8 @@ jobs:
       jobs_file: ${{ steps.ids.outputs.jobs_file }}
     steps:
       - uses: actions/checkout@v5
+        with:   # called by a production: its write job pushed the plate list AFTER the run started -> branch head
+          ref: ${{ inputs.jobs_file != '' && github.ref_name || '' }}
       - name: job ids
         id: ids
         env:
@@ -75,6 +77,8 @@ jobs:
         id: ${{ fromJSON(needs.build.outputs.ids) }}
     steps:
       - uses: actions/checkout@v5
+        with:   # called by a production: its write job pushed the plate list AFTER the run started -> branch head
+          ref: ${{ inputs.jobs_file != '' && github.ref_name || '' }}
       - uses: actions/download-artifact@v4
         with:
           name: sdbin

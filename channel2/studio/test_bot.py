@@ -224,11 +224,27 @@ def test_queue_budget_pause_schedule():
     tap(s, f"x:yes:{eids[2]}")
     prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
     assert len(prods) == 2 and prods[1][1]["ep"] == eids[0]
-    # failure: retry once, then parked
-    s.production_failed(eids[0], "boom")
-    assert ep_of(s, eids[0])["status"] == "producing"           # retried immediately (queue head)
-    s.production_failed(eids[0], "boom again")
-    assert ep_of(s, eids[0])["status"] == "saved"
+    # failure after the paid take (write=success): the retry resumes from that run; the take is booked once
+    s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("test_mode", False))
+    led0 = len(s.ch(s.store.load())["ledger"])
+    s.production_failed(eids[0], "write=success plates=failure film=skipped", "url", "4711")
+    e0 = ep_of(s, eids[0])
+    prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
+    assert e0["status"] == "producing" and prods[-1][1]["resume_run"] == "4711" and prods[-1][1]["mode"] == "real"
+    led = s.ch(s.store.load())["ledger"]
+    assert len(led) == led0 + 1 and led[-1]["credits"] == e0["scripts"][-1]["cost"]["credits"]
+    # a failure in the writing stage (nothing paid) retries from scratch; the second failure parks it
+    s.production_failed(eids[0], "write=failure plates=skipped film=skipped", "url", "4712")
+    assert ep_of(s, eids[0])["status"] == "saved" and len(s.ch(s.store.load())["ledger"]) == led0 + 1
+    def again(st):                                                         # the resumed run delivers
+        c = s.ch(st)
+        c["episodes"][eids[0]].update(status="producing")
+        c["active"] = eids[0]
+    s.store.transact(again)
+    s.video_ready(eids[0], {"title": "t"}, 785)
+    assert len(s.ch(s.store.load())["ledger"]) == led0 + 1 and "take_ledgered" not in ep_of(s, eids[0])
+    s.store.transact(lambda st: s.ch(st)["episodes"][eids[0]].update(status="saved", videos=[]))
+    s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("test_mode", True))
     # scheduling is refused while public publishing is off
     s.store.transact(lambda st: s.ch(st)["episodes"][eids[0]].update(status="review", videos=[{"title": "x"}]))
     tap(s, f"v:at{int(clock.t) + 86400}:{eids[0]}:1")

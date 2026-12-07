@@ -99,6 +99,33 @@ def migrate(studio):
                 c.pop("public_check", None)
                 c.pop("pubcheck_job", None)
     studio.store.transact(g, "studio: migration visibility-404-1")
+
+    def h(st):                 # ep12's retry never started (the failure job couldn't dispatch): resume it once
+        done = st.setdefault("migrations", [])
+        if "plates-ref-1" in done:
+            return None
+        done.append("plates-ref-1")
+        c = st["channels"].get("c2") or {}
+        e = c.get("episodes", {}).get("ep12")
+        if not e or e["status"] != "producing" or e.get("videos") or c.get("active") != "ep12":
+            return None
+        e.update(status="queued", failures=0, resume_run="47935008070")
+        if not e.get("take_ledgered"):
+            c["ledger"].append({"ep": "ep12", "month": time.strftime("%Y-%m"), "at": int(time.time()), "usd": 0.0,
+                                "credits": e["scripts"][-1]["cost"]["credits"],
+                                "item": "voice take (production run 47935008070)"})
+            e["take_ledgered"] = True
+        c["active"] = None
+        c["queue"].insert(0, "ep12")
+        e.setdefault("history", []).append([int(time.time()), "resumed after the plates fix (story + take reused)"])
+        return e["title"]
+    t = studio.store.transact(h, "studio: migration plates-ref-1")
+    if t:
+        studio.flush([("send", f"🔧 Fixed: the plate painter couldn't see the plate list (it read the code from "
+                               f"before your story was written). Resuming \"{t}\" now from where it stopped: same "
+                               f"approved story, same voice take (no new credits). Plates take about an hour on the free "
+                               f"runners, then the film.", None)])
+        studio.tick()
     for t in resumed or []:
         studio.flush([("send", f"🔧 Script bug fix deployed (structured output + validation + repair). Your "
                                f"selection was kept: writing the script for \"{t}\" again now (a few minutes); it "

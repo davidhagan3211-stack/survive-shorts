@@ -13,9 +13,10 @@ on:
       ep: {description: "episode id", required: true}
       version: {description: "video version", required: true}
       mode: {description: "mock | real", default: "mock"}
+      resume_run: {description: "retry: a failed run whose write stage finished (reuse its story folder + paid voice take)", default: ""}
 permissions:
   contents: write
-  actions: read
+  actions: write          # the failure report re-queues the episode and starts its one retry
 concurrency:
   group: c2-studio-produce          # one active production at a time; never two paid jobs in parallel
   cancel-in-progress: false
@@ -26,6 +27,7 @@ env:
   STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
   EP: ${{ inputs.ep }}
   VER: ${{ inputs.version }}
+  RESUME: ${{ inputs.resume_run }}
 jobs:
   mock:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'mock'
@@ -55,17 +57,35 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     outputs:
-      slug: ${{ steps.w.outputs.slug }}
-      revoice: ${{ steps.w.outputs.revoice }}
-      revision: ${{ steps.w.outputs.revision }}
+      slug: ${{ steps.w.outputs.slug || steps.r.outputs.slug }}
+      revoice: ${{ steps.w.outputs.revoice || 'false' }}
+      revision: ${{ steps.w.outputs.revision || 'false' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Claude Code
+        if: inputs.resume_run == ''
         run: npm install -g @anthropic-ai/claude-code
+      - name: Resume from the failed run (approved story folder + paid voice take reused; nothing re-written or re-paid)
+        id: r
+        if: inputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$EP" =~ ^ep[0-9]+$ && "$RESUME" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
+          git pull -q --no-rebase origin "$GITHUB_REF_NAME"
+          python3 channel2/studio/cli.py progress "$EP" started
+          SLUG=$(python3 channel2/studio/produce.py slug "$EP")
+          python3 channel2/studio/produce.py check-write "$SLUG"
+          test -f "channel2/artgen/${SLUG}_plates.json"
+          gh run download "$RESUME" -n studio-voice -D voice
+          test -s voice/vo.mp3 && test -s voice/words.json
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
       - name: Story folder, storyboard, plate list (Claude Code)
         id: w
+        if: inputs.resume_run == ''
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
@@ -81,6 +101,7 @@ jobs:
           echo "revision=$REVISION" >> "$GITHUB_OUTPUT"
           echo "revoice=$(test -f channel2/stories/$SLUG/needs_revoice.txt && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - name: Commit the story folder (never voice files)
+        if: inputs.resume_run == ''
         env:
           SLUG: ${{ steps.w.outputs.slug }}
         run: |
