@@ -117,3 +117,23 @@ returns in shot 12.
 - [Mental Floss on the breather hole](https://www.mentalfloss.com/transportation/planes-airports/why-do-airplane-windows-have-tiny-holes)
 - [Southwest 1380 (2018): window broken by engine debris, masks, emergency landing in Philadelphia](https://fortune.com/2018/04/17/southwest-airlines-flight-1380-emergency-landing/)
 - [Cabin pressurisation overview](https://www.Wikipedia.org/wiki/Cabin_pressure)
+
+## v2 correction (2026-12-07, at the user's request)
+
+v1 said "You won't fit through" and "So no, you won't get sucked out", and showed "LANDED SAFELY". That was
+misleading, so v2 changes only those lines (one new Joey take from existing credits):
+
+> And people? The rush can pull someone partway out. It has happened, and it can be deadly. Seatbelt on.
+> ... Planes that lose a window usually make it down. So, would you get sucked out? Buckled in, it's very unlikely.
+
+| claim | the fact behind it |
+|---|---|
+| "The rush can pull someone partway out. It has happened" | Southwest 1380 (17 April 2018): engine debris broke a cabin window; a passenger was partially pulled out of it and died (NTSB AAR-19/03). British Airways 5390 (10 June 1990): a cockpit windscreen blew out at about 17,300 ft and the captain was partially drawn out; the crew held on to him and he survived (AAIB 1/92). |
+| "Seatbelt on" | Belted occupants are held in their seats; both cases show that being near an opening when unrestrained is the danger. |
+| "Usually make it down" / "very unlikely" | Both aircraft above landed; no guarantee is made on screen or in the narration. |
+
+v2 sources: [NTSB press release on Southwest 1380](https://ntsb.gov/news/press-releases/Pages/NR20191119.aspx),
+[NTSB report AAR-19/03](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1903.pdf),
+[Flight Safety Foundation summary](https://flightsafety.org/blade-fatigue-crack-cited-in-2018-fatal-depressurization/),
+[SKYbrary: BA11 en route, Didcot, 1990](https://skybrary.aero/index.php/accidents-and-incidents/ba11-en-route-didcot-uk-1990),
+[ASN record for G-BJRT](https://aviation-safety.net/wikibase/326018).

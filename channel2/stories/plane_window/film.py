@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "channel2/puppet"))
 import rig, props                                                   # noqa: E402
 import plane_props as pp                                            # noqa: E402
 from props import h01, panel_text, font, shade                      # noqa: E402
-from actions import STAND, keyed, ease, blink                       # noqa: E402
+from actions import STAND, keyed, ease, blink, to_local, walk                       # noqa: E402
 
 FPS, OW, OH, SS = 30, 1080, 1920, 2
 ARGS = sys.argv[1:]
@@ -48,13 +48,15 @@ T = dict(
     breaks=at("breaks"), would=at("Would you get"), sucked=at("sucked out"), twist=at("Here's the twist"),
     doesnt=at("air doesn't suck"), pushes=at("It pushes"), cabin=at("The cabin is"), balloon=at("balloon"),
     outside=at("Outside"), thinner=at("thinner"), every=at("Every window"), tonne=at("half a tonne"),
-    backup=at("with a backup"), both=at("If both fail"), blasts=at("blasts out"), cups=at("Cups and napkins"),
-    hole=at("at the hole"), wont=at("You won't fit"), but=at("But the rush"), pull=at("pull you"),
-    belt=at("Seatbelt on"), seconds=at("In seconds"), over=at("it's over"), danger=at("The real danger"),
-    theair=at("The air", after=at("The real danger") + 0.5), masks=at("Masks drop"), uphere=at("Up here"),
+    backup=at("plus a backup"), both=at("If both fail"), blasts=at("blasts out"), cups=at("Cups and napkins"),
+    hole=at("at the hole"), people=at("And people"), rush=at("The rush can"), pull=at("pull someone"),
+    happened=at("It has happened"), deadly=at("deadly"),
+    belt=at("Seatbelt on"), seconds=at("In seconds"), over=at("it's over"), danger=at("The next danger"),
+    theair=at("The air", after=at("The next danger") + 0.5), masks=at("Masks drop"),
     under=at("under half a minute"), think=at("think straight"), pilots=at("The pilots"), headdown=at("head down fast"),
-    ten=at("ten thousand feet"), breathe=at("breathe"), flies=at("The plane flies"), lands=at("lands safely"),
-    sono=at("So no"), sucked2=at("sucked out", after=at("So no")), just=at("Just a cold"), story=at("great story"),
+    ten=at("ten thousand feet"), breathe=at("breathe"), flies=at("Planes that lose"), lands=at("make it down"),
+    sono=at("So would you"), sucked2=at("sucked out", after=at("So would you")), buckled=at("Buckled in"),
+    just=at("Just a cold"), story=at("one wild story"),
     end=WORDS[-1]["e"],
 )
 
@@ -127,9 +129,15 @@ def layer():
     return lay, ImageDraw.Draw(lay)
 
 
-def flatten(frame, lay, tint=(0.99, 0.96, 0.92)):
+def flatten(frame, lay, tint=(0.99, 0.96, 0.92), shadow=0.32, sdir=(10, 16)):
+    """Composite the drawn layer: a soft drop shadow first (so puppets and props sit in the painted set), then the
+    layer itself, colour-matched to the plate's light with `tint`."""
     small = lay.resize((OW, OH), Image.LANCZOS)
     r, g, b, a = small.split()
+    if shadow > 0:
+        sh = Image.new("RGBA", (OW, OH), (20, 18, 30, 0))
+        sh.putalpha(a.point(lambda v: int(v * shadow)).filter(ImageFilter.GaussianBlur(9)))
+        frame.alpha_composite(sh, (sdir[0], sdir[1]))
     small = Image.merge("RGBA", (r.point(lambda v: int(v * tint[0])), g.point(lambda v: int(v * tint[1])),
                                  b.point(lambda v: int(v * tint[2])), a))
     frame.alpha_composite(small)
@@ -137,7 +145,39 @@ def flatten(frame, lay, tint=(0.99, 0.96, 0.92)):
 
 
 def puppet(lay, cam, p, s, t):
-    return rig.draw(lay, p, cam.T, s, cam.k, t)
+    """Draw a puppet, ~15-20 % livelier than v1: a touch more lean and an idle head sway / tilt that never stops."""
+    q = dict(p)
+    q["lean"] = q.get("lean", 0.0) * 1.18
+    q["head"] = q.get("head", 0.0) + 4.0 * math.sin(t * 1.9 + q.get("x", 0) * 0.013) + 2.0 * math.sin(t * 3.7 + 1.3)
+    return rig.draw(lay, q, cam.T, s, cam.k, t)
+
+
+def danger(fr, t, amount):
+    """Emergency light: a red pulse + darker edges (decompression beats)."""
+    if amount <= 0:
+        return fr
+    pulse = 0.5 + 0.5 * math.sin(t * 2 * math.pi * 1.6)
+    fr.alpha_composite(Image.new("RGBA", fr.size, (200, 20, 30, int(45 * amount * pulse))))
+    v = Image.new("L", fr.size, 0)
+    ImageDraw.Draw(v).ellipse((-OW * 0.2, -OH * 0.1, OW * 1.2, OH * 1.1), fill=255)
+    dark = Image.new("RGBA", fr.size, (8, 6, 16, 255))
+    dark.putalpha(ImageChops.invert(v.filter(ImageFilter.GaussianBlur(160))).point(lambda x: int(x * 0.55 * amount)))
+    fr.alpha_composite(dark)
+    return fr
+
+
+def iris(fa, fb, u, centre):
+    """Transition: fb opens out of fa in a growing circle at `centre` (screen px), u 0..1."""
+    if u <= 0:
+        return fa
+    if u >= 1:
+        return fb
+    m = Image.new("L", (OW, OH), 0)
+    r = ease(u, "in") * 2300
+    ImageDraw.Draw(m).ellipse((centre[0] - r, centre[1] - r, centre[0] + r, centre[1] + r), fill=255)
+    out = fa.copy(); out.paste(fb, (0, 0), m.filter(ImageFilter.GaussianBlur(6)))
+    ImageDraw.Draw(out).ellipse((centre[0] - r, centre[1] - r, centre[0] + r, centre[1] + r), outline=(255, 255, 255), width=10)
+    return out
 
 
 def base(p=None, **kw):
@@ -212,12 +252,36 @@ def kid_pose(t, **kw):
     return q
 
 
+PAINTED_WINDOWS = [(573, 1779, 93, 153), (864, 1773, 78, 135)]      # the plate's other two windows (seat world)
+
+
+def window_clouds(lay, cam, t):
+    """Cloud puffs drifting past the painted windows (the plane is moving), clipped to each pane."""
+    k = cam.k
+    for wi, (cx, cy, rx, ry) in enumerate(PAINTED_WINDOWS):
+        a = cam.T((cx - rx, cy - ry)); b = cam.T((cx + rx, cy + ry))
+        w, h = int(b[0] - a[0]), int(b[1] - a[1])
+        if w < 4 or h < 4 or b[0] < 0 or a[0] > lay.width or b[1] < 0 or a[1] > lay.height:
+            continue
+        tile = Image.new("RGBA", (w, h), (0, 0, 0, 0)); td = ImageDraw.Draw(tile)
+        for j in range(4):
+            u = ((t * 0.22 + h01(j, wi + 40)) % 1.0)
+            x = (u * 1.6 - 0.3) * w; y = (0.25 + 0.55 * h01(j, wi + 41)) * h; r = (0.16 + 0.12 * h01(j, wi + 42)) * w
+            for q in range(3):
+                td.ellipse((x + (q - 1) * r * 0.8 - r * 0.7, y - r * (0.5 + 0.2 * q % 2), x + (q - 1) * r * 0.8 + r * 0.7, y + r * 0.4),
+                           fill=(255, 255, 255, 215))
+        m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).ellipse((w * 0.06, h * 0.05, w * 0.94, h * 0.95), fill=255)
+        tile.putalpha(ImageChops.multiply(tile.split()[3], m))
+        lay.alpha_composite(tile, (int(a[0]), int(a[1])))
+
+
 def seat_scene(t, cam, hero, kid=None, win_state=0.0, crack=0.0, masks=0.0, hero_mask=False, kid_mask=False,
                debris=None, fog=0.0, frost=0.0, belt_tight=0.0, shake=(0, 0), extra=None, breath=0.0, blur=0.0):
     """The window-seat set at time t: wall plate, bins + masks, window, seats, kid, hero, flying things, fog."""
     fr = bg("P_wall", cam, blur=blur, shake=shake)
     lay, d = layer()
     k = cam.k
+    window_clouds(lay, cam, t)
     pp.wall_window(d, cam.T, k, *WIN, w=140, h=270, state=win_state, crack=crack, sky_t=t, frost=frost)
     pp.overhead_bin(d, cam.T, k, 380, 1340, 1500, open_panel=min(1, masks * 3), mask_drop=0 if hero_mask else masks,
                     mask_x=HX - 60, sway=12 * math.sin(t * 3))
@@ -277,29 +341,41 @@ def debris_stream(t0, n=16, seed=1, target=WIN, src=(150, 1500, 1700, 2500), dur
 
 # ------------------------------------------------------------------ shot 1: the cold open (0 -> "Would you")
 def shot_open(t):
+    """v2 hook: frame 0 is already tight on a cracking window with his worried face; the kid points; a punch-in on
+    the burst with a flash, the emergency red and everything loose flying at the hole."""
     tb = T["breaks"]
-    cam = cam_keys(t, [(0, 860, 1890, 800, "lin"), (tb - 0.1, 920, 1860, 700, "io"), (tb + 0.4, 880, 1890, 800, "out")])
+    cam = cam_keys(t, [(0, 1020, 1900, 560, "lin"), (1.5, 1035, 1885, 520, "lin"), (2.1, 910, 1880, 740, "io"),
+                       (tb - 0.05, 930, 1870, 700, "lin"), (tb + 0.15, 990, 1840, 580, "out"), (tb + 0.9, 900, 1880, 780, "io")])
     burst = t >= tb
-    sh = shake_xy(t, 14 * max(0, 1 - (t - tb) * 0.8)) if burst else (0, 0)
-    sip = seg(t, 0.2, 1.0) - seg(t, 1.4, 2.0)
-    look = (1, -0.1) if t > 1.9 else (0.3, 0.1)
-    face = "neutral" if t < 1.9 else ("thinking" if t < tb else "shock")
-    hero = seat_pose(t, face=face, look=look, hf=(lerp(80, 120, sip), lerp(10, -210, sip)) if not burst else (60, -260),
-                     hb=(-30, 30) if not burst else (-90, -230), open_f=burst, open_b=burst,
-                     lean=6 if not burst else -16, x=HX if not burst else HX + 30 * seg(t, tb, tb + 0.3))
-    kid = kid_pose(t, face="happy" if not burst else "shock", look=(0.4, 0.2) if not burst else (-1, -0.3))
+    sh = shake_xy(t, 16 * max(0, 1 - (t - tb) * 0.8)) if burst else shake_xy(t, 1.5 * seg(t, 1.0, tb))
+    tremble = 6 * math.sin(t * 38) * seg(t, 0.3, tb)
+    if not burst:
+        hero = seat_pose(t, face="worried" if t < 2.1 else "scared", look=(1, -0.35), hf=(130 + tremble, -150), hb=(-30, 30),
+                         lean=lerp(2, 12, seg(t, 1.6, 2.6)), head=-8 * seg(t, 1.6, 2.4))
+    else:
+        hero = seat_pose(t, face="shock", mouth="scream", look=(1, -0.2), hf=(60, -260), hb=(-90, -230), open_f=True, open_b=True,
+                         lean=-22, x=HX + 40 * seg(t, tb, tb + 0.3), head=10)
+    point = seg(t, 1.6, 2.1, "back")
+    if not burst:
+        kid = kid_pose(t, facing=1 if t > 1.5 else -1, face="happy" if t < 1.5 else "surprised", look=(1, -0.4),
+                       hf=(lerp(70, 190, point), lerp(0, -260, point)), open_f=point < 0.5, lean=6 * point)
+    else:
+        kid = kid_pose(t, facing=1, face="shock", look=(1, -0.3), hf=(150, -200), hb=(120, -230), open_f=True, open_b=True, lean=-10)
 
     def cupd(d, cam, tt):
         if not burst:
             hp = rig.world_point(hero, HERO_S, (hero["hf"][0] + 40, hero["hf"][1]))
             pp.cup(d, cam.T, cam.k, hp[0] - 20, hp[1] - 30, s=0.9)
-        debris_stream(tb, n=10, seed=3, dur=1.1)(d, cam, tt)
-    fr, J = seat_scene(t, cam, hero, kid, win_state=1.0 if burst else 0.0, crack=0.15 + 0.85 * seg(t, 0.3, tb - 0.1, "lin"),
-                       debris=cupd, fog=0.55 * seg(t, tb, tb + 0.3) * (1 - 0.3 * seg(t, tb + 0.5, tb + 1.5)), shake=sh)
+        debris_stream(tb, n=14, seed=3, dur=1.1, src=(450, 1300, 1700, 2400))(d, cam, tt)
+    fr, J = seat_scene(t, cam, hero, kid, win_state=1.0 if burst else 0.0, crack=0.25 + 0.75 * seg(t, 0.0, tb - 0.1, "lin"),
+                       debris=cupd, fog=0.6 * seg(t, tb, tb + 0.3) * (1 - 0.3 * seg(t, tb + 0.5, tb + 1.5)), shake=sh)
+    if burst:
+        danger(fr, t, seg(t, tb, tb + 0.2))
     if burst and t < tb + 0.12:
-        fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, 190)))
+        fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, 200)))
     badge(fr, "35,000 FT", x=60, y=140)
-    return fr, dict(sfx=[(0.5, "creak"), (1.9, "glass_tick"), (tb, "blowout")])
+    return fr, dict(sfx=[(0.05, "glass_tick"), (0.9, "glass_tick"), (1.7, "glass_tick"), (2.5, "glass_tick"), (tb, "blowout"),
+                         (tb + 0.35, "gasp")])
 
 
 # ------------------------------------------------------------------ shot 2: Hollywood freeze ("Would you get sucked out?")
@@ -323,13 +399,19 @@ def shot_hollywood(t):
 CARD = (246, 236, 214)
 
 
-def card_bg():
-    fr = Image.new("RGBA", (OW, OH), CARD + (255,))
+def card_bg(plate_name=None, cam=None, wash=0.55, blur=5):
+    """Diagram backdrop. v2: drawn over the real (blurred, washed) environment instead of a blank card, so the
+    explanation stays inside the plane's world."""
+    if plate_name:
+        fr = bg(plate_name, cam, blur=blur)
+        fr.alpha_composite(Image.new("RGBA", fr.size, CARD + (int(255 * wash),)))
+    else:
+        fr = Image.new("RGBA", (OW, OH), CARD + (255,))
     d = ImageDraw.Draw(fr)
     for i in range(0, OW, 60):                          # faint blueprint grid
-        d.line((i, 0, i, OH), fill=(236, 224, 200), width=2)
+        d.line((i, 0, i, OH), fill=(236, 224, 200, 90), width=2)
     for j in range(0, OH, 60):
-        d.line((0, j, OW, j), fill=(236, 224, 200), width=2)
+        d.line((0, j, OW, j), fill=(236, 224, 200, 90), width=2)
     return fr, d
 
 
@@ -359,46 +441,67 @@ def air_dots(d, cx, cy, R, n, t, inside=True, seed=0, push=0.0, gap=None):
         d.ellipse((x - 14, y - 14, x + 14, y + 14), fill=(60, 140, 220) if inside else (150, 190, 230), outline=INK, width=3)
 
 
-def shot_pushes(t):
+def rewind_frame(t):
+    fr, _ = seat_scene(t, Cam(900, 1860, 760), seat_pose(t, look=(1, -0.2), face="thinking"), kid_pose(t), win_state=0.0)
+    d = ImageDraw.Draw(fr)
+    for j in range(0, OH, 12):
+        d.line((0, j + int(t * 900) % 12, OW, j + int(t * 900) % 12), fill=(255, 255, 255, 60), width=3)
+    panel_text(fr, (720, 120, 1020, 230), [("<< REWIND", 44)], bg=(255, 255, 255))
+    return fr
+
+
+def push_card(t):
+    """The fuselage in cross-section, floating in the real sky: crowded air inside, thin air outside; the hero
+    stands on the cabin floor and shoves the air out of the gap."""
     t0 = T["twist"]
-    if t < t0 + 0.35:                                   # rewind wipe: scanlines over the burst
-        fr, _ = seat_scene(t, Cam(900, 1860, 760), seat_pose(t), None, win_state=0.0)
-        d = ImageDraw.Draw(fr)
-        for j in range(0, OH, 12):
-            d.line((0, j + int(t * 900) % 12, OW, j + int(t * 900) % 12), fill=(255, 255, 255, 60), width=3)
-        panel_text(fr, (720, 120, 1020, 230), [("<< REWIND", 44)], bg=(255, 255, 255))
-        return fr, dict(sfx=[(t0, "rewind")])
-    fr, d = card_bg()
-    cx, cy, R = 600, 1000, 300
-    d.ellipse((cx - R - 16, cy - R - 16, cx + R + 16, cy + R + 16), fill=INK)
-    d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(232, 240, 246))
+    fr, d = card_bg("P_sky", Cam(768, 1300, 1300), wash=0.2, blur=3)
+    cx, cy, R = 560, 1000, 320
+    d.ellipse((cx - R - 30, cy - R - 30, cx + R + 30, cy + R + 30), fill=INK)
+    d.ellipse((cx - R - 22, cy - R - 22, cx + R + 22, cy + R + 22), fill=(246, 246, 242))          # the fuselage skin
+    d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=(236, 240, 246))
+    for a in (-0.35, 0.35):                                                                        # its windows
+        wx, wy = cx + math.cos(math.pi + a) * (R + 11), cy + math.sin(math.pi + a) * (R + 11)
+        d.ellipse((wx - 10, wy - 16, wx + 10, wy + 16), fill=(120, 180, 235), outline=INK, width=3)
     d.rectangle((cx - R + 40, cy + 120, cx + R - 40, cy + 150), fill=(170, 160, 150))     # cabin floor
     push = seg(t, T["pushes"] - 0.1, T["pushes"] + 0.8)
-    gap = (cx + R, cy - 60)
+    gap = (cx + R + 10, cy - 60)
     if push > 0:
-        d.ellipse((gap[0] - 40, gap[1] - 60, gap[0] + 40, gap[1] + 60), fill=CARD)
+        d.ellipse((gap[0] - 45, gap[1] - 64, gap[0] + 45, gap[1] + 64), fill=(120, 170, 230))
     air_dots(d, cx, cy, R, 120, t, True, 3, push, gap)
-    air_dots(d, cx, cy, R, 26, t, False, 9)
+    air_dots(d, cx, cy, R, 22, t, False, 9)
     if t < T["pushes"]:                                 # the myth: SUCK arrows pointing in, crossed out
-        arrow(d, (cx + R + 170, cy - 60), (cx + R + 20, cy - 60), (200, 60, 60))
-        panel_text(fr, (cx + R - 150, cy - 230, cx + R + 160, cy - 140), [("SUCK?", 50, (200, 60, 60))], bg=(255, 250, 240))
+        arrow(d, (cx + R + 190, cy - 60), (cx + R + 40, cy - 60), (200, 60, 60))
+        panel_text(fr, (cx + R - 120, cy - 250, cx + R + 180, cy - 160), [("SUCK?", 50, (200, 60, 60))], bg=(255, 250, 240))
         if t > T["doesnt"] + 0.3:
-            d.line((cx + R - 10, cy - 200, cx + R + 160, cy + 60), fill=(200, 30, 40), width=22)
-            d.line((cx + R - 10, cy + 60, cx + R + 160, cy - 200), fill=(200, 30, 40), width=22)
+            d.line((cx + R, cy - 200, cx + R + 170, cy + 60), fill=(200, 30, 40), width=22)
+            d.line((cx + R, cy + 60, cx + R + 170, cy - 200), fill=(200, 30, 40), width=22)
     else:
         for j in range(3):
-            arrow(d, (cx + R - 60, cy - 120 + j * 60), (cx + R + 40 + 90 * push, cy - 160 + j * 80), (40, 150, 90), w=20)
+            arrow(d, (cx + R - 50, cy - 120 + j * 60), (cx + R + 60 + 90 * push, cy - 160 + j * 80), (40, 150, 90), w=20)
         panel_text(fr, (160, 1380, 920, 1510), [("IT PUSHES", 76, (255, 255, 255))], bg=(40, 150, 90))
-    panel_text(fr, (140, 170, 940, 300), [("AIR DOESN'T SUCK...", 60)], bg=(255, 250, 240))
-    # the hero pops up from the bottom and shoves the crowd of air
-    hp = seg(t, t0 + 0.4, t0 + 0.9, "back")
-    hero = base(x=150, y=lerp(OH + 300, 1330, hp), facing=1, face="determined" if push == 0 else "happy", style=HERO_ST,
-                hf=(200, -130 - 30 * push), hb=(180, -90), open_f=True, open_b=True, lean=10, blink=blink(t, 0.3),
-                look=(1, -0.3))
+    # the hero, small, on the cabin floor: braces, then shoves the crowd of air towards the gap
+    hp = seg(t, t0 + 0.5, t0 + 0.9, "back")
+    s_h = 0.42
+    shove = push * (0.5 + 0.5 * abs(math.sin(t * 6)))
+    hero = base(x=cx - 120 + 60 * push, y=cy + 120 - rig.HIP_H * s_h + 400 * (1 - hp), facing=1,
+                face="determined" if push == 0 else "happy", style=HERO_ST, hf=(170 + 40 * shove, -150), hb=(150 + 40 * shove, -100),
+                open_f=True, open_b=True, lean=14 + 10 * shove, ff=(60, 212), fb=(-60, 212), blink=blink(t, 0.3), look=(1, -0.2))
     lay = Image.new("RGBA", (OW, OH), (0, 0, 0, 0))
-    rig.draw(lay, hero, lambda w: w, 0.72, 1.0, t)
+    rig.draw(lay, hero, lambda w: w, s_h, 1.0, t)
+    m = Image.new("L", (OW, OH), 0)                                                   # keep him inside the cabin
+    ImageDraw.Draw(m).ellipse((cx - R, cy - R, cx + R, cy + R), fill=255)
+    lay.putalpha(ImageChops.multiply(lay.split()[3], m))
     fr.alpha_composite(lay)
-    return fr, dict(sfx=[(T["pushes"], "whoosh")])
+    return fr
+
+
+def shot_pushes(t):
+    t0 = T["twist"]
+    if t < t0 + 0.35:                                   # rewind wipe: scanlines over the intact window
+        return rewind_frame(t), dict(sfx=[(t0, "rewind")])
+    if t < t0 + 0.7:                                    # iris out of the window into the cross-section
+        return iris(rewind_frame(t), push_card(t), (t - t0 - 0.35) / 0.35, (924, 831)), {}
+    return push_card(t), dict(sfx=[(T["pushes"], "whoosh")])
 
 
 # ------------------------------------------------------------------ shot 4: the plane in the sky, pumped like a balloon
@@ -419,14 +522,12 @@ def shot_balloon(t):
     cam = cam_keys(t, [(t0, 760, 1500, 1500, "lin"), (T["outside"], 700, 1450, 1500, "io"), (T["every"], 640, 1400, 1300, "io")])
     sw = 0.22 * seg(t, T["balloon"] - 0.3, T["balloon"] + 0.5, "back") * (1 + 0.1 * math.sin(t * 9))
     fr = sky_scene(t, cam, dict(x=780, y=1500, L=1250, swell=sw), scroll=t * 400)
-    if t > T["balloon"] - 0.2:
-        badge(fr, "CABIN", "feels like 8,000 ft", x=90, y=420, col=(220, 240, 255))
     if t > T["outside"]:
         u = seg(t, T["outside"], T["outside"] + 0.4, "back")
-        panel_text(fr, (560, 1250 - 80 * u, 1010, 1470 - 80 * u), [("OUTSIDE", 56), ("35,000 ft", 46, (90, 96, 110)), ("−54 °C", 64, (40, 110, 200))],
-                   bg=(235, 245, 255))
-    if t > T["thinner"] - 0.3:
-        panel_text(fr, (180, 1690, 900, 1810), [("AIR 3× THINNER", 60, (255, 255, 255))], bg=(40, 110, 200))
+        lines = [("OUTSIDE", 56), ("−54 °C", 64, (40, 110, 200))]
+        if t > T["thinner"] - 0.3:
+            lines.append(("air 3× thinner", 46, (90, 96, 110)))
+        panel_text(fr, (560, 1250 - 80 * u, 1010, 1470 - 80 * u + (50 if len(lines) > 2 else 0)), lines, bg=(235, 245, 255))
     return fr, dict(sfx=[(T["balloon"] - 0.1, "inflate")])
 
 
@@ -451,15 +552,13 @@ def shot_piano(t):
     fr.alpha_composite(lay)
     if t > T["tonne"]:
         panel_text(fr, (190, 160, 890, 360), [("HALF A TONNE", 70), ("on every window", 40, (90, 96, 110))], bg=(255, 250, 240))
-        panel_text(fr, (330, 1750, 750, 1860), [("IT HOLDS!", 60, (255, 255, 255))], bg=(40, 150, 90))
     return fr, dict(sfx=[(T["tonne"] + 0.1, "thud")])
 
 
-def shot_panes(t):
+def panes_card(t):
     t0 = T["backup"]
-    fr, d = card_bg()
-    panel_text(fr, (140, 170, 940, 300), [("EVERY WINDOW", 64)], bg=(255, 250, 240))
-    spread = seg(t, t0, t0 + 0.6, "back")
+    fr, d = card_bg("P_wall", Cam(860, 1880, 800), wash=0.5, blur=6)
+    spread = seg(t, t0 + 0.2, t0 + 0.8, "back")
     labels = []
     names = [("OUTER", (150, 200, 240)), ("BACKUP", (120, 210, 160)), ("INNER", (230, 230, 220))]
     for j, (nm, col) in enumerate(names):
@@ -473,7 +572,6 @@ def shot_panes(t):
         panel_text(fr, (cx - 150, cy + 320, cx + 150, cy + 400), [(nm, 44, (255, 255, 255) if nm == "BACKUP" else INK)],
                    bg=(40, 150, 90) if nm == "BACKUP" else (255, 250, 240))
     if spread > 0.8:
-        panel_text(fr, (130, 1690, 950, 1830), [("EITHER PANE HOLDS ALONE", 52, (255, 255, 255))], bg=(40, 110, 200))
         # the hero's finger pokes the tiny hole
         cx, cy = 500 + 210, 960 + 110
         u = seg(t, t0 + 0.8, t0 + 1.2) - seg(t, t0 + 1.5, t0 + 1.8)
@@ -482,9 +580,14 @@ def shot_panes(t):
         d.line((sx, sy, fx + 70, fy + 40), fill=INK, width=96); d.line((sx, sy, fx + 70, fy + 40), fill=rig.BASE["hoodie"], width=80)
         d.ellipse((fx + 20, fy - 10, fx + 120, fy + 90), fill=INK); d.ellipse((fx + 28, fy - 2, fx + 112, fy + 82), fill=rig.BASE["skin"])
         d.line((fx + 50, fy + 30, fx, fy), fill=INK, width=34); d.line((fx + 50, fy + 30, fx, fy), fill=rig.BASE["skin"], width=22)
-        if u > 0.9:
-            panel_text(fr, (cx - 380, cy + 420, cx - 80, cy + 510), [("(that's normal!)", 34)], bg=(255, 250, 240))
-    return fr, dict(sfx=[(t0 + 0.1, "whoosh")])
+    return fr
+
+
+def shot_panes(t):
+    t0 = T["backup"]
+    if t < t0 + 0.35:                                   # the window of the piano shot opens into the three panes
+        return iris(shot_piano(t)[0], panes_card(t), (t - t0) / 0.35, (540, 1060)), dict(sfx=[(t0 + 0.1, "whoosh")])
+    return panes_card(t), {}
 
 
 # ================================================================== CABIN set (looking down the aisle) ======
@@ -560,7 +663,7 @@ def cabin_scene(t, cam, fog=0.0, masks=0.0, react=0.0, wind=0.0, shake=(0, 0), e
 def shot_cabin_blast(t):
     t0, tb = T["both"], T["blasts"]
     cam = cam_keys(t, [(t0, 768, 1350, 1250, "lin"), (tb, 800, 1330, 1150, "io"), (T["cups"], 880, 1300, 1050, "io"),
-                       (T["wont"], 940, 1280, 980, "io")])
+                       (T["hole"], 1120, 1240, 720, "io"), (T["people"], 1150, 1230, 660, "lin")])
     blast = t >= tb
     sh = shake_xy(t, 18 * max(0, 1 - (t - tb) * 0.5)) if blast else shake_xy(t, 3)
 
@@ -574,44 +677,54 @@ def shot_cabin_blast(t):
             if t < tb + 1.6:                                          # a hat whips off a passenger
                 u = seg(t, tb + 0.2, tb + 1.4, "in")
                 pp.hat(d, cam.T, cam.k, lerp(440, CWIN[0], u), lerp(1140, CWIN[1], u) - math.sin(u * 3.1) * 220, ang=u * 500, s=0.7 - 0.4 * u)
-    fr = cabin_scene(t, cam, fog=0.6 * seg(t, tb, tb + 0.4) * (1 - 0.35 * seg(t, tb + 1.5, T["wont"])), react=1.0 if blast else 0.0,
+    fr = cabin_scene(t, cam, fog=0.6 * seg(t, tb, tb + 0.4) * (1 - 0.35 * seg(t, tb + 1.5, T["people"])), react=1.0 if blast else 0.0,
                      wind=1.0 if blast else 0.0, shake=sh, extra=ex, hats=t < tb + 0.2, pre=win)
+    if blast:
+        danger(fr, t, 0.85 * seg(t, tb, tb + 0.3))
+        if h01(int(t * 12), 5) > 0.8:                                      # the cabin lights stutter
+            fr.alpha_composite(Image.new("RGBA", fr.size, (0, 0, 10, 90)))
     if blast and t < tb + 0.1:
         fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, 200)))
-    return fr, dict(sfx=[(t0 + 0.4, "glass_tick"), (tb, "blowout")])
+    return fr, dict(sfx=[(t0 + 0.4, "glass_tick"), (tb, "blowout"), (tb + 0.3, "gasp")])
 
 
-# ------------------------------------------------------------------ shot 7: you won't fit, the rush, the belt
-def shot_size(t):
-    fr, d = card_bg()
-    panel_text(fr, (140, 170, 940, 300), [("WILL YOU FIT?", 64)], bg=(255, 250, 240))
-    # the window outline at the same scale as the hero's silhouette
-    wx, wy = 330, 1000
-    d.ellipse((wx - 130, wy - 180, wx + 130, wy + 180), outline=INK, width=12)
-    panel_text(fr, (wx - 160, wy + 210, wx + 160, wy + 290), [("window", 40)], bg=None)
-    lay = Image.new("RGBA", (OW, OH), (0, 0, 0, 0))
-    hero = base(x=720, y=1360 - rig.HIP_H * 1.3, facing=-1, face="neutral", blink=0, style=HERO_ST)
-    rig.draw(lay, hero, lambda w: w, 1.3, 1.0, t)
-    a = lay.split()[3]
-    sil = Image.new("RGBA", (OW, OH), (40, 50, 70, 255)); sil.putalpha(a.point(lambda v: int(v * 0.85)))
-    fr.alpha_composite(sil)
-    if t > T["wont"] + 0.5:
-        d = ImageDraw.Draw(fr)
-        d.line((520, 700, 920, 1400), fill=(200, 30, 40), width=26)
-        d.line((520, 1400, 920, 700), fill=(200, 30, 40), width=26)
-    return fr, {}
+# ------------------------------------------------------------------ shot 7: "And people? The rush can pull someone partway out."
+def live(q):
+    """The pose exactly as puppet() draws it (for hand targets)."""
+    q = dict(q); q["lean"] = q.get("lean", 0.0) * 1.18
+    return q
 
 
 def shot_pull(t):
-    t0 = T["but"]
-    cam = cam_keys(t, [(t0, 880, 1890, 780, "lin"), (T["belt"], 920, 1900, 700, "io")])
-    pull = seg(t, T["pull"] - 0.2, T["pull"] + 0.5, "out")
-    hero = seat_pose(t, face="scared" if pull > 0.3 else "shock", look=(-1, 0.2), x=HX + 70 * pull + 6 * math.sin(t * 30) * pull,
-                     lean=-24 * pull, rot=-8 * pull, hf=(150, 60), hb=(60, 70), open_f=False, open_b=False, mouth="grit" if pull > 0.5 else None)
-    kid = kid_pose(t, face="scared", look=(-1, -0.2), hf=(120, 60), hb=(40, 50), lean=-10 * pull)
-    fr, J = seat_scene(t, cam, hero, kid, win_state=1.0, frost=1.0, fog=0.3, belt_tight=pull,
-                       debris=debris_stream(t0 - 0.2, n=8, seed=11, dur=1.3), shake=shake_xy(t, 6))
-    return fr, dict(sfx=[(T["pull"], "whoosh")])
+    """v2 (fact fix): the rush drags him towards the hole: half out of his seat, the belt bites, the kid grabs his
+    hand and hauls. Nobody goes through the window on screen; the badge says it has really happened."""
+    t0 = T["people"]
+    cam = cam_keys(t, [(t0, 880, 1890, 780, "lin"), (T["rush"], 870, 1880, 720, "io"), (T["pull"], 930, 1860, 640, "io"),
+                       (T["happened"], 880, 1880, 760, "io")])
+    pull = seg(t, T["rush"], T["pull"] + 0.4, "out")
+    jerk = 10 * math.sin(t * 31) * pull
+    hero = seat_pose(t, face="scared" if pull < 0.5 else "shock", mouth="grit" if pull > 0.5 else None, look=(-1, 0.1),
+                     x=HX + 90 * pull + jerk, y=CUSH - 20 - 60 * pull, lean=-30 * pull, rot=-10 * pull,
+                     hf=(lerp(80, 190, pull), lerp(10, -40, pull)), hb=(-60, -40 - 120 * pull), open_f=True, open_b=True,
+                     head=-12 * pull)
+    Jh = rig.solve(live(hero))
+    hand = rig.world_point(live(hero), HERO_S, Jh["Wf"])
+    grab = seg(t, T["rush"] + 0.3, T["pull"] + 0.2, "out")
+    kx = KX + 140 * grab
+    kid = kid_pose(t, facing=1, x=kx, face="scared" if grab < 0.9 else "determined", look=(1, -0.1), lean=lerp(4, -16, grab),
+                   open_f=grab < 0.9, open_b=grab < 0.9)
+    ks = HERO_S * 0.8
+    tgt = to_local(live(kid), ks, hand)
+    tgt = (lerp(70, tgt[0], grab), lerp(0, tgt[1], grab))
+    kid["hf"] = tgt; kid["hb"] = (tgt[0] - 20, tgt[1] + 14)
+    fr, J = seat_scene(t, cam, hero, kid, win_state=1.0, frost=1.0, fog=0.32, belt_tight=pull,
+                       debris=debris_stream(t0 - 0.2, n=10, seed=11, dur=1.2), shake=shake_xy(t, 6 + 4 * pull))
+    danger(fr, t, 0.7)
+    if t > T["happened"] - 0.1:
+        u = seg(t, T["happened"] - 0.1, T["happened"] + 0.3, "out")
+        panel_text(fr, (150, 140 - 60 * (1 - u), 930, 300 - 60 * (1 - u)), [("IT HAS HAPPENED", 58, (255, 255, 255)),
+                   ("1990 · 2018", 40, (255, 210, 210))], bg=(40, 30, 40), border=(200, 40, 50))
+    return fr, dict(sfx=[(T["rush"], "whoosh"), (T["pull"], "strain"), (T["happened"], "heartbeat")])
 
 
 def shot_belt(t):
@@ -648,13 +761,16 @@ def o2_bar(fr, level, x=90, y=520):
 
 def shot_over(t):
     t0 = T["seconds"]
-    cam = cam_keys(t, [(t0, 880, 1880, 800, "lin"), (T["danger"], 900, 1880, 740, "io"), (T["masks"], 910, 1870, 700, "io")])
+    cam = cam_keys(t, [(t0, 880, 1880, 800, "lin"), (T["danger"] - 0.15, 890, 1880, 760, "io"), (T["danger"] + 0.1, 880, 2010, 480, "out"),
+                       (T["masks"], 885, 2020, 440, "lin")])
     calm = seg(t, t0, T["over"] + 0.4)
     worry = t > T["danger"]
     hero = seat_pose(t, face="worried" if worry else "sad",
                      look=(0.3, -0.4) if not worry else (-0.6, -0.2), lean=lerp(-14, 4, calm), hf=(80, 20), hb=(-20, 30),
                      mouth="O" if worry else None)
-    kid = kid_pose(t, face="neutral", look=(0.6, 0.0))
+    relief = seg(t, T["over"], T["over"] + 0.5) - seg(t, T["danger"] - 0.3, T["danger"])
+    kid = kid_pose(t, face="happy" if relief > 0.5 else "worried" if worry else "neutral", look=(1, -0.1) if worry else (0.6, 0.0),
+                   facing=1 if worry else -1, lean=-8 * relief)
 
     def falling(d, cam, tt):                              # napkins drift down as the rush stops
         for i in range(8):
@@ -679,7 +795,7 @@ def shot_masks_wide(t):
         pp.wall_window(d, cam.T, cam.k, *CWIN, w=95, h=180, state=1.0, frost=1.0)
     fr = cabin_scene(t, cam, masks=seg(t, t0 - 0.05, t0 + 1.4, "lin"), react=1.0, fog=0.08, pre=ex,
                      masks_on=seg(t, t0 + 1.0, T["under"] + 0.5) * 1.1)
-    return fr, dict(sfx=[(t0, "masks")])
+    return fr, dict(sfx=[(t0 - 0.1, "alarm"), (t0, "masks")])
 
 
 def shot_masks_close(t):
@@ -704,7 +820,6 @@ def shot_masks_close(t):
         fr.alpha_composite(dark)
         left = max(0, 30 - (t - T["masks"]) * 3.5)
         panel_text(fr, (300, 140, 780, 290), [(f"0:{int(left):02d}", 96, (255, 255, 255))], bg=(200, 40, 50))
-        panel_text(fr, (180, 1390, 900, 1510), [("15-30 s TO ACT", 58)], bg=(255, 250, 235))
     else:
         panel_text(fr, (200, 140, 880, 280), [("YOUR MASK FIRST", 64, (255, 255, 255))], bg=(40, 150, 90))
     return fr, dict(sfx=[(T["think"] + 0.3, "mask_on")])
@@ -734,10 +849,13 @@ def shot_cockpit(t):
     alt = int(lerp(35000, 10000, seg(t, T["headdown"], T["ten"] + 0.5, "io")) // 100 * 100)
     panel_text(fr, (250, 330, 830, 520), [("ALTITUDE", 40, (160, 220, 160)), (f"{alt:,} ft", 84, (120, 255, 140))], bg=(16, 22, 18),
                border=(80, 90, 80))
-    if t > t0 + 0.2 and t < T["headdown"] + 0.3:
-        panel_text(fr, (190, 140, 890, 260), [("PILOTS: MASKS ON FIRST", 48)], bg=(255, 250, 235))
-    elif t >= T["headdown"] + 0.3:
-        panel_text(fr, (190, 140, 890, 260), [("NOSE DOWN: DIVE!", 56, (255, 255, 255))], bg=(200, 40, 50))
+    if int(t * 3) % 2 == 0:                                                   # master warning
+        dd = ImageDraw.Draw(fr)
+        for cxw in (330, 750):
+            dd.ellipse((cxw - 34, 610, cxw + 34, 678), fill=(255, 50, 40), outline=INK, width=5)
+            glow = Image.new("RGBA", fr.size, (0, 0, 0, 0))
+            ImageDraw.Draw(glow).ellipse((cxw - 110, 534, cxw + 110, 754), fill=(255, 60, 40, 90))
+            fr.alpha_composite(glow.filter(ImageFilter.GaussianBlur(30)))
     return fr, dict(sfx=[(t0 + 0.1, "chime"), (t0 + 0.45, "mask_on")])
 
 
@@ -751,9 +869,20 @@ def shot_descent(t):
     fr = sky_scene(t, cam, dict(x=760, y=1300 + 200 * u, L=1100, tilt=10, hole=8), scroll=t * 500, down=1400 * u, cloud_y=2000)
     alt = int(lerp(28000, 10000, seg(t, t0 - 0.3, T["breathe"], "out")) // 100 * 100)
     badge(fr, f"{alt:,} FT", x=60, y=140)
-    if t > T["breathe"] - 0.1:
-        panel_text(fr, (190, 1380, 890, 1520), [("BREATHABLE AIR!", 60, (255, 255, 255))], bg=(40, 150, 90))
     return fr, {}
+
+
+def shot_breathe(t):
+    """'...where you can breathe': back in the row, he lowers the mask and takes a huge breath; the kid copies him."""
+    t0 = T["breathe"]
+    cam = cam_keys(t, [(t0, 880, 1950, 600, "lin"), (T["flies"], 870, 1930, 680, "io")])
+    off = seg(t, t0 + 0.1, t0 + 0.6, "out")
+    hero = seat_pose(t, face="joy" if off > 0.6 else "determined", look=(-1, 0.1), hf=(lerp(40, 160, off), lerp(-300, -120, off)),
+                     hb=(-60, 20), open_f=True, o2mask=off < 0.4, lean=lerp(8, -10, off), head=lerp(0, -14, off), sy=1 + 0.05 * off)
+    kid = kid_pose(t, facing=1, face="joy" if off > 0.6 else "happy", look=(1, -0.2), o2mask=off < 0.7, o2tube=False, lean=-6 * off)
+    fr, J = seat_scene(t, cam, hero, kid, win_state=1.0, frost=0.6, masks=1.0, hero_mask=True, kid_mask=True, fog=0.03,
+                       breath=0.8 * off)
+    return fr, dict(sfx=[(t0 + 0.3, "hush")])
 
 
 # ------------------------------------------------------------------ shot 11: lands safely
@@ -784,8 +913,6 @@ def shot_land(t):
             c = cam.T((x + 0.1 * L + 120 * v * (1 + j * 0.3), yl - 20 - 30 * j * v)); r = (30 + 90 * v) * cam.k * L / 1000
             d.ellipse((c[0] - r, c[1] - r * 0.6, c[0] + r, c[1] + r * 0.6), fill=(235, 235, 235))
     flatten(fr, lay, tint=(1.0, 0.97, 0.92))
-    if t >= td:
-        panel_text(fr, (230, 150, 850, 280), [("LANDED SAFELY", 66, (255, 255, 255))], bg=(40, 150, 90))
     return fr, dict(sfx=[(td, "touchdown")])
 
 
@@ -825,10 +952,10 @@ def shot_stairs(t):
     hp = rig.world_point(hero, s, J["Wf"])
     pp.cup(d, cam.T, cam.k, hp[0] - 20, hp[1] - 30, s=0.5)
     flatten(fr, lay)
-    if t > T["sucked2"] - 0.2 and t < T["just"]:
-        panel_text(fr, (170, 150, 910, 290), [("SUCKED OUT? NO", 72, (255, 255, 255))], bg=(200, 40, 50))
-    if t > T["just"]:
-        panel_text(fr, (170, 150, 910, 290), [("JUST COLD + LOUD", 72, (255, 255, 255))], bg=(40, 110, 200))
+    if t > T["buckled"] - 0.1:
+        u = seg(t, T["buckled"] - 0.1, T["buckled"] + 0.3, "back")
+        panel_text(fr, (150, 150 - 60 * (1 - u), 930, 300 - 60 * (1 - u)), [("BUCKLED IN?", 64, (255, 255, 255)), ("very unlikely", 44, (210, 235, 255))],
+                   bg=(40, 110, 200))
     return fr, {}
 
 
@@ -838,6 +965,14 @@ def shot_story(t):
     cam = cam_keys(t, [(t0, 768, 1900, 1400, "lin"), (DUR, 768, 1880, 1300, "io")])
     fr = bg("P_terminal", cam)
     lay, d = layer()
+    ff, fb, bob, sw, sp = walk(t)                                               # a traveller passes behind, case in tow
+    px = 1500 - (t - t0) * sp * 0.5
+    trav = base(x=px, y=2150 - rig.HIP_H * 0.5 + bob * 0.5, facing=-1, style=adult_style(9), ff=ff, fb=fb, hb=(-80, 60),
+                hf=(40 * sw, 30), face="neutral", look=(1, 0), blink=blink(t, 0.9))
+    puppet(lay, cam, trav, 0.5, t)
+    hb_w = rig.world_point(live(trav), 0.5, rig.solve(live(trav))["Wb"])
+    dd = ImageDraw.Draw(lay)
+    pp._poly(dd, cam.T, [(hb_w[0] + 10, hb_w[1] + 20), (hb_w[0] + 90, hb_w[1] + 20), (hb_w[0] + 90, 2150), (hb_w[0] + 10, 2150)], (80, 90, 140), cam.k)
     g = math.sin((t - t0) * 5)
     hero = base(x=900, y=2380 - rig.HIP_H * 1.0, facing=-1, face="happy" if g > 0 else "joy", look=(-1, -0.1),
                 hf=(160, -240 - 60 * g), hb=(120, -180 + 60 * g), open_f=True, open_b=True, blink=blink(t, 0.4),
@@ -848,13 +983,17 @@ def shot_story(t):
     d = ImageDraw.Draw(lay)
     pp.blanket(d, cam.T, cam.k, neck, t=t, part="front", facing=-1)
     for i, x in enumerate((260, 470, 620)):
+        late = (t - t0) > 0.5 + 0.35 * i
         q = base(x=x, y=2420 - rig.HIP_H * (0.8 if i != 1 else 0.6), facing=1, style=adult_style(i + 3) if i != 1 else kid_style(),
-                 face="surprised" if (t - t0) > 0.8 else "happy", look=(1, -0.2), lean=10, blink=blink(t, i * 0.5))
+                 face=("surprised", "joy", "shock")[i] if late else "happy", look=(1, -0.2), lean=10 + (8 if late and i == 2 else 0),
+                 blink=blink(t, i * 0.5), hf=(120, -230) if late and i == 1 else (46, 30), open_f=late and i == 1)
+        if late and i == 1:
+            q["y"] -= 40 * abs(math.sin((t - t0) * 9))                          # the kid bounces
         puppet(lay, cam, q, 0.8 if i != 1 else 0.6, t)
     flatten(fr, lay)
     if t > T["end"] + 0.6:
         u = seg(t, T["end"] + 0.6, T["end"] + 1.1, "back")
-        panel_text(fr, (120, 1300 - 80 * u, 960, 1560 - 80 * u), [("SUCKED OUT?  NO", 64, (200, 40, 50)), ("MASK + SEATBELT  YES", 64, (40, 150, 90))],
+        panel_text(fr, (120, 1300 - 80 * u, 960, 1560 - 80 * u), [("SEATBELT ON", 70, (40, 110, 200)), ("YOUR MASK FIRST", 70, (40, 150, 90))],
                    bg=(255, 250, 240))
     return fr, {}
 
@@ -862,9 +1001,9 @@ def shot_story(t):
 # ------------------------------------------------------------------ the edit
 SHOTS = [
     (0, shot_open), (T["would"], shot_hollywood), (T["twist"], shot_pushes), (T["cabin"], shot_balloon),
-    (T["every"], shot_piano), (T["backup"], shot_panes), (T["both"], shot_cabin_blast), (T["wont"], shot_size),
-    (T["but"], shot_pull), (T["belt"], shot_belt), (T["seconds"], shot_over), (T["masks"], shot_masks_wide),
-    (T["under"], shot_masks_close), (T["pilots"], shot_cockpit), (T["ten"], shot_descent), (T["flies"], shot_land),
+    (T["every"], shot_piano), (T["backup"], shot_panes), (T["both"], shot_cabin_blast),
+    (T["people"], shot_pull), (T["belt"], shot_belt), (T["seconds"], shot_over), (T["masks"], shot_masks_wide),
+    (T["under"], shot_masks_close), (T["pilots"], shot_cockpit), (T["ten"], shot_descent), (T["breathe"], shot_breathe), (T["flies"], shot_land),
     (T["sono"], shot_stairs), (T["story"] - 0.05, shot_story),
 ]
 
@@ -911,11 +1050,12 @@ def collect_sfx():
     ev = []
     for k, (start, fn) in enumerate(SHOTS):
         end = SHOTS[k + 1][0] if k + 1 < len(SHOTS) else DUR
-        r = fn(min(end - 0.01, start + 0.5))
-        info = r[1] if isinstance(r, tuple) else {}
-        for (ts, kind) in info.get("sfx", []):
-            if start <= ts < end:
-                ev.append((ts, kind))
+        for dt in (0.05, 0.5, 1.0, 2.0):
+            r = fn(min(end - 0.01, start + dt))
+            info = r[1] if isinstance(r, tuple) else {}
+            for (ts, kind) in info.get("sfx", []):
+                if start <= ts < end:
+                    ev.append((round(ts, 3), kind))
     return sorted(set(ev))
 
 
@@ -924,7 +1064,8 @@ SFX_MAP = {"creak": [("hum", {"dur": 2.0, "gain": 0.6})], "glass_tick": [("glass
            "scratch": [("scratch", {})], "rewind": [("whoosh", {})], "whoosh": [("whoosh", {})], "inflate": [("inflate", {})],
            "thud": [("thud", {"strength": 1.0})], "belt": [("click", {}), ("latch", {})], "hush": [("breath", {"gain": 1.2})],
            "masks": [("masks", {})], "mask_on": [("breath", {"gain": 1.0})], "chime": [("chime", {})],
-           "touchdown": [("touchdown", {})]}
+           "touchdown": [("touchdown", {})], "gasp": [("gasp", {})], "strain": [("thud", {"strength": 0.6}), ("whoosh", {})],
+           "heartbeat": [("heartbeat", {})], "alarm": [("chime", {})]}
 
 
 def main():
@@ -948,7 +1089,7 @@ def main():
             ev.append(dict(f=int(ts * FPS) + 1, type=typ, **extra))
     (OUT / "events.json").write_text(json.dumps(ev))
     beds = [[0, "cabin"], [T["breaks"], "gale"], [T["twist"], "none"], [T["cabin"], "high_wind"], [T["both"], "cabin"],
-            [T["blasts"], "gale"], [T["wont"], "none"], [T["but"], "gale"], [T["seconds"], "cold_cabin"], [T["pilots"], "cockpit"],
+            [T["blasts"], "gale"], [T["seconds"], "cold_cabin"], [T["pilots"], "cockpit"],
             [T["ten"], "high_wind"], [T["flies"], "none"], [T["sono"], "apron"], [T["story"] - 0.05, "terminal"]]
     (OUT / "board.json").write_text(json.dumps({"duration": round(DUR, 3), "storm": 0, "beds": beds,
                                                 "music": {"bpm": 92, "cues": [[0, "mystery"], [T["breaks"], "hit"], [T["twist"], "playful"],
