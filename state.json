@@ -4,6 +4,27 @@
   720024933
  ],
  "pending_input": null,
- "jobs": {},
- "channels": {}
+ "jobs": {
+  "ideas-1796673195": {
+   "id": "ideas-1796673195",
+   "kind": "ideas",
+   "status": "queued",
+   "reason": "daily",
+   "created": 1796673195
+  }
+ },
+ "channels": {
+  "c2": {
+   "paused": false,
+   "settings": {},
+   "ideas": {},
+   "batches": [],
+   "episodes": {},
+   "queue": [],
+   "active": null,
+   "last_ideas_date": null,
+   "counter": 0,
+   "ledger": []
+  }
+ }
 }
