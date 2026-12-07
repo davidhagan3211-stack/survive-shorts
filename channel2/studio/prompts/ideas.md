@@ -18,7 +18,9 @@ Extra request from the user: {NOTE}
 For each idea give: title (a viewer-facing question, max 70 characters), hook (the first spoken sentence),
 concept (2-3 sentences: what happens), why (why a viewer stays for the whole minute), visuals (the most interesting
 shots/sets/props), cost (estimate: "~N ElevenLabs credits (one take, ~130 words ≈ N characters), $0 cash";
-plates, rendering and Claude cost nothing extra).
+plates, rendering and Claude cost nothing extra), score (0-100: your honest rating with the creative guide's story
+quality gate: hook, curiosity, escalation, payoff, factual core, visual potential; spread the scores, the top one is
+made automatically if the user doesn't answer).
 
 Return the final answer in the structured output format you are given: {"ideas": [5 objects with title, hook,
-concept, why, visuals, cost]}. Do not write any files.
+concept, why, visuals, cost, score]}. Do not write any files.

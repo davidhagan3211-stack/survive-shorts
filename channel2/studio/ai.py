@@ -25,11 +25,12 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ROOT = HERE.parents[1]
 
-IDEA = {"type": "object", "required": ["title", "hook", "concept", "why", "visuals", "cost"],
+IDEA = {"type": "object", "required": ["title", "hook", "concept", "why", "visuals", "cost", "score"],
         "properties": {"title": {"type": "string", "minLength": 8, "maxLength": 100},
                        "hook": {"type": "string", "minLength": 8}, "concept": {"type": "string", "minLength": 20},
                        "why": {"type": "string", "minLength": 10}, "visuals": {"type": "string", "minLength": 10},
-                       "cost": {"type": "string", "minLength": 3}}}
+                       "cost": {"type": "string", "minLength": 3},
+                       "score": {"type": "integer", "minimum": 0, "maximum": 100}}}
 IDEAS_SCHEMA = {"type": "object", "required": ["ideas"],
                 "properties": {"ideas": {"type": "array", "minItems": 5, "maxItems": 5, "items": IDEA}}}
 SCRIPT_SCHEMA = {
@@ -303,8 +304,8 @@ class MockAI:
         MockAI.n += 1
         return [{"title": f"Test idea {MockAI.n}.{k}: What if the Moon vanished?", "hook": "Tonight the Moon is gone.",
                  "concept": "Tides, nights and animals change in surprising ways.", "why": "A new consequence every "
-                 "few seconds.", "visuals": "Empty sky, beached boats, confused owls.", "cost": "~800 credits, $0"}
-                for k in range(1, 6)]
+                 "few seconds.", "visuals": "Empty sky, beached boats, confused owls.", "cost": "~800 credits, $0",
+                 "score": 60 + 5 * k} for k in range(1, 6)]
 
     def script(self, idea, episode, notes="", draft=None):
         v = len(episode["scripts"]) + 1

@@ -53,13 +53,15 @@ class Clock:
         return self.t
 
 
-def setup():
+def setup(approval=False):
     d = tempfile.mkdtemp()
     tg = FakeTG()
     disp = []
     clock = Clock(datetime(2026, 12, 8, 8, 0, tzinfo=UK))
     s = Studio(FileStore(Path(d) / "state.json"), tg, ADMIN, dispatch=lambda w, i: disp.append((w, i)), clock=clock,
                log=lambda *a: None)
+    if approval:                                       # the optional "ask me before producing" mode
+        s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("script_approval", True))
     return s, tg, disp, clock
 
 
@@ -100,17 +102,16 @@ def ep_of(s, eid="ep6"):
 
 
 def test_flow():
+    """The simplified daily workflow (user, 2026-12-07), Roblox-bot style: plain replies, no script approval."""
     s, tg, disp, clock = setup()
-    # unauthorised users get nothing
-    msg(s, "/start", frm="999")
+    msg(s, "/start", frm="999")                                     # unauthorised users get nothing
     assert not tg.sent
     msg(s, "/start")
-    assert "Main menu" in tg.last()[0] and tg.last()[0].startswith("🗝️ CHANNEL 2")
-    # duplicate update ids are ignored
+    assert "Main menu" in tg.last()[0] and tg.last()[0].startswith("🗝️ CHANNEL 2") and "1-5" in tg.last()[0]
     n = len(tg.sent)
-    s.handle({"update_id": uid[0], "message": {"from": {"id": 111}, "text": "/start"}})
+    s.handle({"update_id": uid[0], "message": {"from": {"id": 111}, "text": "/start"}})   # duplicate update id
     assert len(tg.sent) == n
-    # daily ideas only from the configured time
+    # 09:00: five ideas, top-rated first, plain text, no buttons
     s.tick()
     assert not s.store.load()["jobs"]
     clock.t = datetime(2026, 12, 8, 9, 0, 30, tzinfo=UK).timestamp()
@@ -119,80 +120,136 @@ def test_flow():
     assert len(s.store.load()["jobs"]) == 1
     run_jobs(s)
     text, rows = tg.last()
-    assert "Today's 5 video ideas" in text and len(rows[0]) == 5
-    s.tick()                                                  # not again today
-    assert len(s.store.load()["jobs"]) == 1
-    # save idea 2, select idea 1 (double tap = one episode)
-    tap(s, tg.data("💾 2"))
-    sel = tg.data("▶ 1", back=2)
-    tap(s, sel)
-    tap(s, sel)
+    assert "Today's video ideas" in text and rows is None and "60 minutes" in text
+    first = text.split("\n1. ")[1].split("\n")[0]
+    assert first.startswith("Test idea") and first.endswith(".5: What if the Moon vanished?")   # score 85 = #1
+    # "new" -> a fresh list; the old one is closed (a late "1" can't pick from it)
+    msg(s, "new")
+    run_jobs(s)
+    assert "Today's video ideas" in tg.last()[0]
     c = s.ch(s.store.load())
-    assert len(c["episodes"]) == 1 and "Already working" in tg.last()[0]
-    run_jobs(s)
-    text, rows = tg.last()
-    assert text.startswith("🗝️ CHANNEL 2\nSCRIPT v1") and "COST ESTIMATE" in text and "SOURCES" in text
+    assert c["batches"][-2]["closed"] == "new" and not c["batches"][-1].get("closed")
+    # "2" picks; a double "2" does nothing more
+    msg(s, "2")
+    msg(s, "2")
+    c = s.ch(s.store.load())
+    assert len(c["episodes"]) == 1 and "No idea list is open" in tg.last()[0]
     eid = next(iter(c["episodes"]))
-    # request changes -> v2; the v1 buttons stop working
-    old_ok = tg.data("✅ Approve")
-    tap(s, tg.data("✍ Request changes"))
-    msg(s, "Make the hook scarier")
+    # research + script run by themselves and production starts within the limits (no approval message)
     run_jobs(s)
-    e = ep_of(s, eid)
-    assert len(e["scripts"]) == 2 and e["scripts"][-1]["notes_used"] == "Make the hook scarier"
-    new_ok = tg.data("✅ Approve")
-    tap(s, old_ok)
-    assert ep_of(s, eid)["status"] == "script_ready" and "no longer waiting" in tg.last()[0]
-    # approve twice (double tap) -> exactly one production dispatched
-    tap(s, new_ok)
-    tap(s, new_ok)
     prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
     assert len(prods) == 1 and prods[0][1] == {"ep": eid, "version": "1", "mode": "mock"}, prods
-    assert ep_of(s, eid)["status"] == "producing"
-    # stage messages, once each
+    assert "Script done" in tg.last()[0] and ep_of(s, eid)["status"] == "producing"
+    assert ep_of(s, eid)["approvals"][-1]["auto"] is True
     for stg in ("started", "started", "assets", "assembly"):
         s.progress(eid, stg)
     assert sum("Production started" in t for t, _ in tg.sent) == 1
     s.video_ready(eid, {"title": "T", "description": "D", "hashtags": ["#shorts"], "duration": 60.4,
-                        "telegram_path": "x.mp4", "mock": True}, 0)
-    assert tg.files[-1] == ("video", "x.mp4") and "VIDEO v1" in tg.last()[0]
-    v1_pub = tg.data("✅ Approve + publish")
-    # revision -> v2, old publish button refused, v1 kept
-    tap(s, tg.data("✍ Request changes"))
-    msg(s, "Brighter ending")
-    assert ep_of(s, eid)["status"] == "producing"
-    assert [d for d in disp if d[0] == "c2-studio-produce.yml"][-1][1]["version"] == "2"
-    s.video_ready(eid, {"title": "T2", "description": "D", "hashtags": [], "duration": 60.0}, 0)
-    tap(s, v1_pub)
-    assert "older version" in tg.last()[0]
-    e = ep_of(s, eid)
-    assert len(e["videos"]) == 2 and e["status"] == "review"
-    # edit title
-    tap(s, tg.data("📝 Edit title", back=2))
-    msg(s, "A better title")
-    assert ep_of(s, eid)["videos"][-1]["title"] == "A better title"
-    # publish: refused until the channel is confirmed
-    pub_btn = tg.data("✅ Approve + publish")
-    tap(s, pub_btn)
-    assert "not connected" in tg.last()[0] and ep_of(s, eid)["status"] == "review"
-    s.store.transact(lambda st: s.ch(st).__setitem__("youtube_channel", {"id": "UCmm", "title": "Minute Mayhem"}))
-    # publish: confirmation, then private (public publishing is off by default); double confirm = one upload
-    tap(s, pub_btn)
-    assert "Minute Mayhem" not in tg.last()[0] or True
-    assert "PRIVATE" in tg.last()[0]
-    yes = tg.data("✅ Yes")
-    tap(s, yes)
-    tap(s, yes)
+                        "telegram_path": "x.mp4"}, 785)
+    text = tg.last()[0]
+    assert tg.files[-1] == ("video", "x.mp4") and "Video finished" in text and "785" in text and '"post"' in text
+    # natural-language changes -> v2 (v1 kept); "redo" works the same way
+    msg(s, "Make the ending brighter and the title punchier")
+    assert ep_of(s, eid)["status"] == "producing" and ep_of(s, eid)["revision"]["notes"].startswith("Make the")
+    s.video_ready(eid, {"title": "T2", "description": "D", "hashtags": [], "duration": 59.0}, 0)
+    assert "version 2" in tg.last()[0]
+    # "post": refused until the channel is connected, then public needs the switch, "post private" works
+    msg(s, "post")
+    assert "isn't connected" in tg.last()[0] and ep_of(s, eid)["status"] == "review"
+    s.store.transact(lambda st: s.ch(st).__setitem__("youtube_channel", {"id": "UCmm", "title": "MinuteMayhemTV"}))
+    msg(s, "post")
+    assert "switched off" in tg.last()[0] and not [d for d in disp if d[0] == "c2-studio-publish.yml"]
+    s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("public_allowed", True))
+    msg(s, "post")
+    msg(s, "post")                                                  # twice = one upload
     ups = [d for d in disp if d[0] == "c2-studio-publish.yml"]
-    assert len(ups) == 1 and ups[0][1]["action"] == "private" and ups[0][1]["version"] == "2"
-    assert any(a["kind"] == "publish" and a["version"] == 2 for a in ep_of(s, eid)["approvals"])
-    s.published(eid, "abc123", "private")
-    assert ep_of(s, eid)["status"] == "uploaded_private" and "youtube.com/shorts/abc123" in tg.last()[0]
+    assert len(ups) == 1 and ups[0][1] == {"ep": eid, "version": "2", "action": "publish"}
+    assert "No finished video is waiting" in tg.last()[0]
+    s.published(eid, "abc123", "public")
+    assert "youtube.com/shorts/abc123" in tg.last()[0]
     print("flow ok")
 
 
-def test_queue_budget_pause_schedule():
+def test_auto_pick_skip_custom_schedule():
     s, tg, disp, clock = setup()
+    clock.t = datetime(2026, 12, 8, 9, 0, 30, tzinfo=UK).timestamp()
+    # the stickman bot is reading the shared bot: the list waits, the 60 minutes start when it's sent
+    busy = [True]
+    s.busy = lambda: busy[0]
+    s.tick()
+    run_jobs(s)
+    assert not any("Today's video ideas" in t for t, _ in tg.sent)
+    clock.t += 1800
+    busy[0] = False
+    s.tick()
+    assert "Today's video ideas" in tg.last()[0]
+    clock.t += 3500
+    s.tick()
+    assert not s.ch(s.store.load())["episodes"]                     # not yet 60 minutes since sending
+    clock.t += 200
+    s.tick()
+    c = s.ch(s.store.load())
+    e = next(iter(c["episodes"].values()))
+    assert ".5: What if" in e["title"] and "top-rated" in tg.last()[0]
+    s.tick()
+    assert len(s.ch(s.store.load())["episodes"]) == 1
+    # next day: "skip" -> nothing; auto-pick off -> nothing after 60 min
+    clock.t += 86400
+    s.tick()
+    run_jobs(s)
+    msg(s, "skip")
+    assert "no video today" in tg.last()[0]
+    clock.t += 7200
+    s.tick()
+    assert len(s.ch(s.store.load())["episodes"]) == 1
+    tap(s, "s:auto")
+    assert s.setting(s.ch(s.store.load()), "auto_pick") is False
+    clock.t += 86400
+    s.tick()
+    run_jobs(s)
+    assert "Auto-pick is off" in tg.last()[0]
+    clock.t += 7200
+    s.tick()
+    assert len(s.ch(s.store.load())["episodes"]) == 1
+    # over the monthly cap: no auto-production, the user is told
+    tap(s, "s:auto")
+    s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("credit_budget", 100))
+    clock.t += 86400
+    s.tick()
+    run_jobs(s)
+    clock.t += 3700
+    s.tick()
+    assert "monthly cap" in tg.last()[0] and len(s.ch(s.store.load())["episodes"]) == 1
+    # a custom idea by ordinary message; over the cap -> a budget decision instead of production
+    msg(s, "What if you were stuck in a lift for a week?")
+    run_jobs(s)
+    c = s.ch(s.store.load())
+    e = [x for x in c["episodes"].values() if "lift" in c["ideas"][x["idea"]]["title"]][0]
+    assert e["status"] == "script_ready" and "Budget decision" in tg.last()[0]
+    s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("credit_budget", 100000))
+    msg(s, "approve")
+    assert ep_of(s, e["id"])["status"] in ("queued", "producing")
+    # short unclear text with nothing waiting -> help, not a production
+    n = len(s.ch(s.store.load())["episodes"])
+    msg(s, "hmm ok")
+    assert "Reply in plain words" in tg.last()[0] and len(s.ch(s.store.load())["episodes"]) == n
+    # schedule 6pm (public on), reject
+    s.store.transact(lambda st: s.ch(st).update(youtube_channel={"id": "UCmm", "title": "MinuteMayhemTV"}))
+    s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("public_allowed", True))
+    first = next(iter(s.ch(s.store.load())["episodes"]))
+    s.store.transact(lambda st: s.ch(st)["episodes"][first].update(status="producing"))
+    s.video_ready(first, {"title": "A", "description": "D", "hashtags": [], "duration": 60}, 785)
+    msg(s, "schedule 6pm")
+    sch = [d for d in disp if d[0] == "c2-studio-publish.yml"][-1][1]
+    assert sch["action"] == "schedule" and datetime.fromtimestamp(int(sch["publish_at"]), UK).hour == 18
+    s.store.transact(lambda st: s.ch(st)["episodes"][first].update(status="review"))
+    msg(s, "reject")
+    assert ep_of(s, first)["status"] == "rejected"
+    print("auto-pick/skip/custom/schedule ok")
+
+
+def test_queue_budget_pause_schedule():
+    s, tg, disp, clock = setup(approval=True)
     clock.t = datetime(2026, 12, 8, 7, 0, tzinfo=UK).timestamp()
     eids = []
     for k in range(3):
@@ -272,7 +329,7 @@ def test_queue_budget_pause_schedule():
 def test_script_failure_retry():
     """The meteorite incident: the script fails twice -> the idea and draft are kept, a Retry button appears, a retry
     continues from the draft, double taps make one job, nothing is dispatched (no spending) until approval."""
-    s, tg, disp, clock = setup()
+    s, tg, disp, clock = setup(approval=True)
     msg(s, "/custom")
     msg(s, "What if a meteorite crashed through your roof?")
     st = s.store.load()
@@ -471,6 +528,7 @@ def test_iphone_connect():
 
 
 if __name__ == "__main__":
+    test_auto_pick_skip_custom_schedule()
     test_iphone_connect()
     test_youtube_connection()
     test_script_failure_retry()

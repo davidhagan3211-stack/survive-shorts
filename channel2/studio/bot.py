@@ -1,4 +1,9 @@
-"""The Telegram content studio: every decision of the channel from the phone, creative approval kept by the user.
+"""The Telegram content studio: run the channel from the phone with plain replies, like the Roblox story bot.
+
+Daily (user, 2026-12-07): 5 scored ideas at the set time -> reply 1-5, "new", "skip" or send your own idea (no reply
+in 60 min = the top-rated idea, if auto-pick is on and it fits the monthly limits) -> research + script (no approval
+needed within the limits) -> production -> the finished video -> reply "post", "schedule 6pm", "redo", "reject" or
+describe changes. It only asks when there's a real problem, a creative decision or a budget increase.
 
 Pure logic, no network of its own: it is given a store (store.py), a Telegram client (tg.py), an AI runner
 (ai.py) and a dispatcher (starts GitHub workflows). The listener (listen.py) feeds it updates and clock ticks;
@@ -9,8 +14,8 @@ Safety rules built in (user, 2026-12-07):
 - Every update is processed once (update ids remembered); every button names the episode AND version it acts on and
   only works while the episode is in the state that button belongs to, so a double tap or an old button can never
   start a second production, upload or payment.
-- Nothing paid starts without "Approve and produce" (the cost is on the button); nothing goes public without
-  "Approve and publish" + a confirmation; a revised video needs a fresh approval; earlier versions are kept.
+- Paid work (one narrator take) starts only inside the monthly caps you set; anything above them waits for you.
+  Nothing goes to YouTube without your "post"/"schedule" for that exact version; earlier versions are kept.
 - One active production at a time; budget caps from channels.json are checked before a production starts.
 """
 import json
@@ -24,14 +29,17 @@ ROOT = Path(__file__).resolve().parents[2]
 CFG = json.loads((Path(__file__).parent / "channels.json").read_text())
 UK = ZoneInfo("Europe/London")
 
-COMMANDS = [
-    ("start", "Main menu"), ("ideas", "Generate video ideas"), ("custom", "Submit my own topic"),
-    ("queue", "View upcoming productions"), ("status", "Current production status"),
-    ("review", "Videos awaiting approval"), ("drafts", "Saved videos and concepts"),
-    ("schedule", "Upcoming publications"), ("analytics", "Channel performance"), ("costs", "Production expenditure"),
-    ("settings", "Studio preferences"), ("pause", "Pause production"), ("resume", "Resume production"),
-    ("cancel", "Cancel a selected production"), ("help", "Available controls"),
+COMMANDS = [          # the visible menu (user, 2026-12-07); /start /help /cancel /costs /schedule /review still work
+    ("ideas", "5 new video ideas"), ("status", "What's happening now"), ("queue", "Upcoming productions"),
+    ("drafts", "Saved ideas and videos"), ("analytics", "Channel performance"), ("pause", "Pause production"),
+    ("resume", "Resume production"), ("settings", "Limits, schedule, YouTube, advanced"),
 ]
+REPLY_HELP = ('Reply in plain words: 1-5 to pick an idea, "new" for 5 fresh ones, "skip" for no video today, or send '
+              'your own idea ("What if ..."). For a finished video: "post", "schedule 6pm", "redo", "reject", or '
+              'describe the changes.')
+REDO_NOTE = ("Redo: make a better version. Fix the weakest moments you can find (QC notes, pacing, clarity, mute "
+             "test, visuals timed to the voice); keep the approved story, narrator, hero and style.")
+PICKS = {"1", "2", "3", "4", "5"}
 
 STAGES = {"started": "Production started", "assets": "Assets prepared", "assembly": "Assembly underway",
           "ready": "Video ready"}
@@ -55,6 +63,7 @@ class Studio:
         self.cfg = CFG["channels"][self.cid]
         self.prefix = self.cfg["telegram_prefix"]
         self.connector = None        # webauth.Connector inside the listener (iPhone YouTube connection)
+        self.busy = lambda: False    # listener: True while the stickman bot reads the shared bot's replies
 
     # ------------------------------------------------------------------ state helpers
     def ch(self, st):
@@ -71,8 +80,13 @@ class Studio:
         defaults = {"ideas_time": sch["ideas_time"], "ideas_enabled": sch["ideas_enabled"],
                     "public_allowed": self.cfg["youtube"]["public_allowed"],
                     "credit_budget": self.cfg["budget"]["monthly_elevenlabs_credits"],
-                    "usd_budget": self.cfg["budget"]["monthly_usd"], "test_mode": True}
+                    "usd_budget": self.cfg["budget"]["monthly_usd"], "test_mode": True,
+                    "auto_pick": True, "script_approval": False}
         return defaults[key]
+
+    def month_credits(self, c):
+        month = now_uk(self.clock).strftime("%Y-%m")
+        return sum(x.get("credits", 0) for x in c["ledger"] if x["month"] == month)
 
     def next_id(self, c, kind):
         c["counter"] += 1
@@ -153,7 +167,136 @@ class Studio:
         pend = self.store.load().get("pending_input")
         if pend:
             return self.on_input(pend, text)
-        self.cmd_start("")
+        self.on_reply(text)
+
+    # ------------------------------------------------------------------ plain replies (the Roblox bot's way)
+    def on_reply(self, text):
+        t = text.strip().lower().strip(" .!#'\"")
+        c = self.ch(self.store.load())
+        batch = open_batch(c)
+        if t in ("menu", "help", "start", "hi", "hello", "?"):
+            return self.cmd_start("")
+        if t in PICKS:
+            if not batch:
+                return self.flush([("send", "No idea list is open right now. /ideas for 5 new ones.", None)])
+            n = int(t)
+            if n > len(batch["ids"]):
+                return self.flush([("send", f"Reply 1-{len(batch['ids'])}, \"new\" or \"skip\".", None)])
+            return self.pick(batch["id"], batch["ids"][n - 1], f"you picked #{n}")
+        if t in ("new", "more", "new ideas"):
+            return self.new_ideas()
+        if t in ("skip", "no video", "skip today"):
+            return self.skip_today()
+        ready = [e for e in c["episodes"].values() if e["status"] == "script_ready"]
+        if ready and t in ("approve", "go", "yes", "produce", "ok"):
+            e = max(ready, key=lambda e: e["scripts"][-1].get("created", 0))
+            return self.script_button("ok", e["id"], len(e["scripts"]), None)
+        e = reviewing(c)
+        word = t.split()[0] if t else ""
+        if e:
+            v = len(e["videos"])
+            if t in ("post", "publish", "post it", "post now"):
+                return self.post_now(e["id"], v)
+            if t in ("post private", "upload private", "private"):
+                return self.post_now(e["id"], v, private=True)
+            if word == "schedule":
+                ts = parse_when(t[len("schedule"):], self.clock)
+                if not ts:
+                    return self.flush([("send", 'I couldn\'t read that time. Try "schedule 6pm", "schedule tomorrow '
+                                                '9am" or "schedule 2026-12-24 18:00" (UK time).', None)])
+                return self.schedule(e["id"], v, ts)
+            if t in ("redo", "redo it", "again"):
+                return self.request_changes(e["id"], v, REDO_NOTE, "video_changes")
+            if t in ("reject", "discard", "delete", "bin it"):
+                return self.video_button("rej", e["id"], v, None)
+        elif t in ("post", "publish", "redo", "reject") or word == "schedule":
+            return self.flush([("send", "No finished video is waiting for a decision. /status shows what's going on.",
+                                None)])
+        if looks_like_idea(text) or not e:
+            if len(t.split()) < 3 and not looks_like_idea(text):
+                return self.flush([("send", REPLY_HELP, None)])
+            return self.custom_idea(re.sub(r"(?i)^\s*idea\s*:\s*", "", text.strip()))
+        self.flush([("send", f"✍ Changes for \"{e['title']}\": {text[:200]}", None)])
+        return self.request_changes(e["id"], len(e["videos"]), text, "video_changes")
+
+    def custom_idea(self, text):
+        def f(st, c, out):
+            iid = self.next_id(c, "i")
+            c["ideas"][iid] = {"id": iid, "title": text[:120], "hook": "", "concept": "Your own idea.",
+                               "why": "", "visuals": "", "cost": "", "status": "offered", "own": True,
+                               "created": int(self.clock())}
+            return iid
+        iid = self.txn(f, "studio: custom idea")
+        return self.select_idea(iid, "your own idea")
+
+    def pick(self, bid, iid, how):
+        def f(st, c, out):
+            b = next((b for b in reversed(c["batches"]) if b["id"] == bid), None)
+            if not b or b.get("closed"):
+                out.append(("send", "That idea list is already handled.", None))
+                return False
+            b["closed"] = how
+            for i in b["ids"]:
+                if i != iid and c["ideas"][i]["status"] == "offered":
+                    c["ideas"][i]["status"] = "skipped"
+            return True
+        if self.txn(f, "studio: pick"):
+            self.select_idea(iid, how)
+
+    def new_ideas(self):
+        def f(st, c, out):
+            b = open_batch(c)
+            if b:
+                b["closed"] = "new"
+                for i in b["ids"]:
+                    if c["ideas"][i]["status"] == "offered":
+                        c["ideas"][i]["status"] = "skipped"
+        self.txn(f, "studio: new ideas")
+        self.request_ideas("new")
+
+    def skip_today(self):
+        def f(st, c, out):
+            c["last_ideas_date"] = now_uk(self.clock).strftime("%Y-%m-%d")
+            b = open_batch(c)
+            if b:
+                b["closed"] = "skip"
+                for i in b["ids"]:
+                    if c["ideas"][i]["status"] == "offered":
+                        c["ideas"][i]["status"] = "skipped"
+            out.append(("send", "OK, no video today. 👍 /ideas whenever you want some.", None))
+        self.txn(f, "studio: skip today")
+
+    def post_now(self, eid, v, private=False):
+        """The user's "post" for this exact version is the publish approval (no second confirmation)."""
+        def f(st, c, out):
+            e = c["episodes"].get(eid)
+            if not e or len(e["videos"]) != v or e["status"] not in ("review", "draft", "publish_confirm"):
+                out.append(("send", "That video isn't waiting to be posted.", None))
+                return
+            vid = e["videos"][-1]
+            if vid.get("mock"):
+                out.append(("send", "That's a test-mode video (the cruise video you publish yourself): not uploaded.",
+                            None))
+                return
+            if not c.get("youtube_channel"):
+                out.append(("send", "YouTube isn't connected: /settings -> 📱 Connect YouTube.", None))
+                return
+            public = self.setting(c, "public_allowed") and not private
+            if not public and not private:
+                out.append(("send", "Public posting is switched off: /settings -> 🔍 Unlisted visibility test, then "
+                                    "🌍 Allow public publishing. Or reply \"post private\" to upload it privately.",
+                            None))
+                return
+            e["approvals"].append({"kind": "publish", "version": v, "at": int(self.clock()),
+                                   "privacy": "public" if public else "private"})
+            e["status"] = "uploading"
+            self.event(e, f"posted v{v} ({'public' if public else 'private'})")
+            out.append(("dispatch", "c2-studio-publish.yml",
+                        {"ep": eid, "version": str(v), "action": "publish" if public else "private"}))
+            out.append(("send", f"📤 Uploading \"{vid.get('title', e['title'])}\" to "
+                                f"{c['youtube_channel']['title']} ({'public' if public else 'private'}). "
+                                f"I'll send the link.", None))
+        self.txn(f, "studio: post")
 
     def cmd_start(self, _):
         st = self.store.load()
@@ -161,16 +304,17 @@ class Studio:
         n_rev = sum(1 for e in c["episodes"].values() if e["status"] == "review")
         n_scr = sum(1 for e in c["episodes"].values() if e["status"] == "script_ready")
         act = c["episodes"].get(c["active"]) if c["active"] else None
-        lines = [f"Main menu{'  (production PAUSED)' if c['paused'] else ''}",
-                 f"Producing: {act['title']} ({act.get('stage', '')})" if act else "Producing: nothing",
-                 f"Queue: {len(c['queue'])} · scripts waiting: {n_scr} · videos waiting: {n_rev}"]
+        lines = [f"Main menu: {self.cfg['name']}{'  (production PAUSED)' if c['paused'] else ''}",
+                 f"Producing: {act['title']} ({act.get('stage') or 'starting'})" if act else "Producing: nothing",
+                 f"Queue: {len(c['queue'])} · videos waiting for you: {n_rev}" +
+                 (f" · scripts waiting: {n_scr}" if n_scr else ""), "", REPLY_HELP]
         self.flush([("send", "\n".join(lines), MENU)])
 
     def cmd_help(self, _):
-        txt = "Controls (buttons do the same):\n" + "\n".join(f"/{c} - {d}" for c, d in COMMANDS)
-        txt += ("\n\nHow it works: ideas -> you pick -> researched script + cost -> you approve -> production -> "
-                "the finished video here -> you approve, schedule or ask for changes. Nothing paid or public "
-                "happens without your button.")
+        txt = "\n".join(f"/{c} - {d}" for c, d in COMMANDS) + "\n\n" + REPLY_HELP
+        txt += ("\n\nHow it works: 5 ideas every morning -> you pick (or the top one after 60 min) -> research, "
+                "script and production run by themselves within your monthly limits -> the finished video here "
+                "-> you post, schedule, redo, reject or describe changes. Nothing goes to YouTube without you.")
         self.flush([("send", txt, MENU)])
 
     def cmd_ideas(self, _):
@@ -191,7 +335,7 @@ class Studio:
             lines.append(f"{i + 1}. {e['title']} ({e['status']})")
             rows.append([(f"⬆ {i + 1}", f"q:up:{eid}"), ("⏫ top", f"q:top:{eid}"), ("⬇", f"q:down:{eid}"),
                          ("✖ remove", f"q:rm:{eid}")])
-        self.flush([("send", "\n".join(lines), rows + [[("🏠 Menu", "m:start")]])])
+        self.flush([("send", "\n".join(lines), rows)])
 
     def cmd_status(self, _):
         st = self.store.load()
@@ -238,7 +382,7 @@ class Studio:
             kind = {"draft": "🎬 draft video", "script_failed": "⚠ script failed (Retry)"}.get(e["status"], "📝 script")
             lines.append(f"{kind}: {e['title']}")
             rows.append([(f"▶ {e['title'][:28]}", f"e:open:{e['id']}"), ("✖", f"e:drop:{e['id']}")])
-        self.flush([("send", "\n".join(lines), rows + [[("🏠 Menu", "m:start")]])])
+        self.flush([("send", "\n".join(lines), rows)])
 
     def cmd_schedule(self, _):
         c = self.ch(self.store.load())
@@ -251,7 +395,7 @@ class Studio:
             lines.append(f"{fmt_t(e['youtube']['publish_at'])}  {e['title']}")
             v = len(e["videos"])
             rows.append([(f"🕒 change {e['title'][:20]}", f"v:sch:{e['id']}:{v}")])
-        self.flush([("send", "\n".join(lines), rows + [[("🏠 Menu", "m:start")]])])
+        self.flush([("send", "\n".join(lines), rows)])
 
     def cmd_analytics(self, _):
         c = self.ch(self.store.load())
@@ -263,7 +407,7 @@ class Studio:
             lines.append(f"- {e['title']}: " + (fmt_stats(last) if last else "no report yet"))
         if not pub:
             lines.append("No videos uploaded by the studio yet.")
-        self.flush([("send", "\n".join(lines), [[("🔄 Fetch fresh numbers", "a:now")], [("🏠 Menu", "m:start")]])])
+        self.flush([("send", "\n".join(lines), [[("🔄 Fetch fresh numbers", "a:now")]])])
 
     def cmd_costs(self, _):
         c = self.ch(self.store.load())
@@ -298,16 +442,22 @@ class Studio:
                f"Public publishing through the API: {'allowed' if pub else 'off (private uploads only)'}\n"
                f"YouTube: {yt_line(c)}\n"
                f"Test mode: {'ON (productions are mock runs on an existing video: nothing spent, nothing uploaded)' if self.setting(c, 'test_mode') else 'off (real productions)'}")
+        auto, appr = self.setting(c, "auto_pick"), self.setting(c, "script_approval")
+        txt += (f"\nAuto-pick after 60 min: {'on' if auto else 'off'}\n"
+                f"Script approval before production: {'on' if appr else 'off (straight on within the caps)'}\n"
+                f"Credits used this month: {self.month_credits(c):,}")
         rows = [[("🕘 Change idea time", "s:time"), (("🔕 Ideas off" if on else "🔔 Ideas on"), "s:ideas")],
-                [("💷 Change credit cap", "s:cap"),
-                 (("🎬 Real productions" if self.setting(c, "test_mode") else "🧪 Test mode"), "s:test")],
+                [(("🤖 Auto-pick: turn off" if auto else "🤖 Auto-pick: turn on"), "s:auto"),
+                 (("📝 Script OK: turn off" if appr else "📝 Ask me before producing"), "s:appr")],
+                [("💷 Change credit cap", "s:cap"), ("💷 Spending", "m:costs"), ("🕒 Scheduled", "m:schedule")],
+                [(("🎬 Real productions" if self.setting(c, "test_mode") else "🧪 Test mode"), "s:test"),
+                 ("✖ Cancel a production", "m:cancel")],
                 [("📱 Connect YouTube", "y:connect"), ("🔗 Check connection", "y:check")]]
         if c.get("youtube_channel"):
             rows.append([("🔒 Private test upload", "y:test")])
         if c.get("private_test_ok"):
             rows.append([("🔍 Unlisted visibility test", "y:pubcheck")])
             rows.append([(("🔒 Private uploads only" if pub else "🌍 Allow public publishing"), "s:pub")])
-        rows.append([("🏠 Menu", "m:start")])
         self.flush([("send", txt, rows)])
 
     def cmd_pause(self, _):
@@ -330,7 +480,7 @@ class Studio:
         if not eps:
             return self.flush([("send", "Nothing to cancel.", MENU)])
         rows = [[(f"✖ {e['title'][:30]} ({e['status']})", f"x:ask:{e['id']}")] for e in eps]
-        self.flush([("send", "Which production should stop?", rows + [[("🏠 Menu", "m:start")]])])
+        self.flush([("send", "Which production should stop?", rows)])
 
     # ------------------------------------------------------------------ free-text answers
     def on_input(self, pend, text):
@@ -410,7 +560,7 @@ class Studio:
             if any(j["kind"] == "ideas" and j["status"] in ("queued", "running") for j in st["jobs"].values()):
                 out.append(("send", "Already thinking of ideas, they'll arrive in a few minutes.", None))
                 return
-            jid = f"ideas-{int(self.clock())}"
+            jid = f"ideas-{int(self.clock())}-{len(st['jobs'])}"
             st["jobs"][jid] = {"id": jid, "kind": "ideas", "status": "queued", "reason": reason, "note": note,
                                "created": int(self.clock())}
             if reason != "daily":
@@ -449,7 +599,7 @@ class Studio:
                     out.append(("send", "Removed.", None))
             return self.txn(f, "studio: drop idea")
 
-    def select_idea(self, iid):
+    def select_idea(self, iid, how="you picked it"):
         def f(st, c, out):
             i = c["ideas"].get(iid)
             if not i:
@@ -466,8 +616,10 @@ class Studio:
             jid = f"script-{eid}-1"
             st["jobs"][jid] = {"id": jid, "kind": "script", "ep": eid, "status": "queued", "notes": "",
                                "created": int(self.clock())}
-            out.append(("send", f"Good pick: {i['title']}\nResearching reliable sources and writing the script + "
-                                f"visual plan (about 5-10 minutes)...", None))
+            auto = not self.setting(c, "script_approval")
+            out.append(("send", f"✅ Making \"{i['title']}\" ({how}).\nResearching and writing it now" +
+                        (", then straight into production within your monthly limits. The finished video comes "
+                         "here (about 2 hours)." if auto else "; the script comes here for your OK first."), None))
         self.txn(f, "studio: select idea")
 
     def settings_button(self, act):
@@ -483,6 +635,10 @@ class Studio:
                 c["settings"]["ideas_enabled"] = not self.setting(c, "ideas_enabled")
             if act == "test":
                 c["settings"]["test_mode"] = not self.setting(c, "test_mode")
+            if act == "auto":
+                c["settings"]["auto_pick"] = not self.setting(c, "auto_pick")
+            if act == "appr":
+                c["settings"]["script_approval"] = not self.setting(c, "script_approval")
             if act == "pub":
                 if not self.setting(c, "public_allowed") and not (c.get("private_test_ok") and
                                                                    c.get("public_check") == "ok"):
@@ -657,8 +813,13 @@ class Studio:
                 return
             if e["status"] == "script_failed" or (e["status"] == "saved" and not e["scripts"]):
                 return self.retry_script(eid)
-            if e["status"] == "draft":
-                return self.flush([("send",) + self.video_msg(e, draft=True)])
+            if e["status"] == "draft":                 # back on the table: plain replies apply to it again
+                def g(st, c, out):
+                    ee = c["episodes"][eid]
+                    if ee["status"] == "draft":
+                        ee["status"] = "review"
+                        out.append(("send",) + self.video_msg(ee))
+                return self.txn(g, "studio: reopen draft")
             if e["status"] == "saved":
                 def f(st, c, out):
                     ee = c["episodes"][eid]
@@ -868,16 +1029,14 @@ class Studio:
                     ("send", "Fetching numbers from YouTube...", None)])
 
     # ------------------------------------------------------------------ messages
-    def ideas_msg(self, ideas):
-        lines = ["Today's 5 video ideas:"]
+    def ideas_msg(self, ideas, auto):
+        lines = ["🎬 Today's video ideas\n"]
         for n, i in enumerate(ideas, 1):
-            lines.append(f"\n{n}. {i['title']}\n🎣 {i['hook']}\n{i['concept']}\nWhy they'd stay: {i['why']}\n"
-                         f"Visuals: {i['visuals']}\nCost: {i['cost']}")
-        rows = [[(f"▶ {n}", f"i:sel:{i['id']}") for n, i in enumerate(ideas, 1)],
-                [(f"💾 {n}", f"i:save:{i['id']}") for n, i in enumerate(ideas, 1)],
-                [("🔄 More ideas", "i:more"), ("✍ My own idea", "i:custom")],
-                [("⏭ Skip today", "i:skip")]]
-        return "\n".join(lines), rows
+            lines.append(f"{n}. {i['title']}\n    {i.get('hook', '')}")
+        lines.append("\nReply 1-5 to pick, \"new\" for fresh ideas, or \"skip\" for no video. Or send your own idea.")
+        lines.append("No reply in 60 minutes = I produce the top-rated idea (#1), within your monthly limits." if auto
+                     else "Auto-pick is off: nothing is made until you reply.")
+        return "\n".join(lines), None
 
     def script_msg(self, e):
         s = e["scripts"][-1]
@@ -896,18 +1055,16 @@ class Studio:
     def video_msg(self, e, draft=False):
         vid = e["videos"][-1]
         v = len(e["videos"])
-        txt = (f"{'DRAFT' if draft else 'VIDEO'} v{v} for approval: {e['title']}\n"
-               f"Duration: {vid.get('duration', 0):.1f} s · Cost: {vid.get('cost_text', '-')}\n\n"
+        txt = (f"{'💾 DRAFT' if draft else '✅ Video finished'}: {e['title']}" + (f" (version {v})" if v > 1 else "") +
+               f"\nDuration: {vid.get('duration', 0):.0f} seconds · Credits used: {vid.get('cost_text', '-')}\n\n"
                f"TITLE: {vid.get('title', '')}\n\nDESCRIPTION:\n{vid.get('description', '')}\n\n"
                f"HASHTAGS: {' '.join(vid.get('hashtags', []))}\n\n"
                f"SOURCES:\n" + "\n".join(f"- {x.get('url', '')}" for x in vid.get("sources", [])[:10]) +
                f"\n\nKNOWN ISSUES: {vid.get('issues') or 'none found in QC'}" +
                (f"\nEarlier versions kept: v1-v{v - 1}" if v > 1 else ""))
-        rows = [[("✅ Approve + publish", f"v:pub:{e['id']}:{v}"), ("🕒 Schedule", f"v:sch:{e['id']}:{v}")],
-                [("✍ Request changes", f"v:chg:{e['id']}:{v}")],
-                [("📝 Edit title", f"v:title:{e['id']}:{v}"), ("📝 Edit description", f"v:desc:{e['id']}:{v}")],
-                [("💾 Save as draft", f"v:draft:{e['id']}:{v}"), ("✖ Reject", f"v:rej:{e['id']}:{v}")]]
-        return txt, rows
+        txt += ("\n\nReply \"post\" to publish now, \"schedule 6pm\", \"redo\", \"reject\", or just tell me what to "
+                "change. Nothing goes to YouTube until you do.")
+        return txt, None
 
     # ------------------------------------------------------------------ results from jobs and workflows
     def ideas_ready(self, jid, ideas):
@@ -921,18 +1078,31 @@ class Studio:
                 return errs
             j["status"] = "done"
             ids = []
-            for i in ideas[:5]:
+            for i in sorted(ideas[:5], key=lambda i: -int(i.get("score", 0))):     # #1 = the top-rated idea
                 iid = self.next_id(c, "i")
                 c["ideas"][iid] = dict(i, id=iid, status="offered", created=int(self.clock()))
                 ids.append(iid)
-            c["batches"].append({"id": jid, "ids": ids, "at": int(self.clock()), "reason": j.get("reason")})
+            for b in c["batches"]:                     # only the newest list is open
+                if not b.get("closed"):
+                    b["closed"] = "replaced"
+            c["batches"].append({"id": jid, "ids": ids, "at": int(self.clock()), "reason": j.get("reason"),
+                                 "sent_at": None})
             if j.get("reason") == "daily":
                 c["last_ideas_date"] = now_uk(self.clock).strftime("%Y-%m-%d")
-            txt, rows = self.ideas_msg([c["ideas"][i] for i in ids])
-            out.append(("send", txt, rows))
+            self.send_batch(c, out)
         errs = self.txn(f, "studio: ideas ready")
         if errs:
             self.job_failed(jid, "invalid ideas: " + "; ".join(errs), json.dumps({"ideas": ideas}, ensure_ascii=False))
+
+    def send_batch(self, c, out):
+        """Send the open idea list unless the stickman bot is reading the shared bot's replies right now (a "1" sent
+        then would go to the wrong bot); tick() sends it as soon as that is over. The 60 minutes start on sending."""
+        b = c["batches"][-1] if c["batches"] else None
+        if not b or b.get("closed") or b.get("sent_at") is not None or "sent_at" not in b or self.busy():
+            return
+        b["sent_at"] = int(self.clock())
+        txt, rows = self.ideas_msg([c["ideas"][i] for i in b["ids"]], self.setting(c, "auto_pick"))
+        out.append(("send", txt, rows))
 
     def script_ready(self, jid, script):
         def f(st, c, out):
@@ -953,9 +1123,32 @@ class Studio:
             e["scripts"].append(script)
             e["title"] = script["title"]
             e["status"] = "script_ready"
-            self.event(e, f"script v{len(e['scripts'])} ready")
-            out.append(("send",) + self.script_msg(e))
+            v = len(e["scripts"])
+            self.event(e, f"script v{v} ready")
+            spent, cap = self.month_credits(c), self.setting(c, "credit_budget")
+            need = script["cost"]["credits"]
+            if self.setting(c, "script_approval"):
+                out.append(("send",) + self.script_msg(e))
+            elif cap is not None and spent + need > cap:      # a budget increase is the user's decision
+                txt, rows = self.script_msg(e)
+                out.append(("send", f"💷 Budget decision needed: \"{e['title']}\" needs ~{need:,} credits, but "
+                                    f"{spent:,} of your {cap:,} monthly credits are used. Raise the cap in "
+                                    f"/settings and reply \"approve\", or wait for next month (it's in /drafts).\n\n"
+                                    + txt, rows))
+            else:                                             # within the pre-approved limits: straight on
+                e["approvals"].append({"kind": "script+budget", "version": v, "at": int(self.clock()), "auto": True,
+                                       "credits": need, "usd": script["cost"]["usd"]})
+                e["status"] = "queued"
+                c["queue"].append(e["id"])
+                self.event(e, f"script v{v} auto-approved within the monthly limits")
+                out.append(("send", f"📝 Script done: \"{e['title']}\" ({script.get('words', '?')} words, "
+                                    f"~{script.get('seconds', '?')} s, {len(script.get('sources', []))} sources "
+                                    f"checked). Production " +
+                            ("is next in the queue" if c["active"] or c["paused"] or len(c["queue"]) > 1
+                             else "starts now") +
+                            f" (~{need:,} credits; this month {spent:,}/{cap:,}). /status to follow it.", None))
         errs = self.txn(f, "studio: script ready")
+        self.tick()
         if errs:
             self.job_failed(jid, "invalid script: " + "; ".join(errs), json.dumps(script, ensure_ascii=False))
 
@@ -987,7 +1180,7 @@ class Studio:
                 what = "The ideas could not be completed"
             kept = " The draft is kept: Retry continues from it." if j.get("draft") else ""
             out.append(("send", f"⚠ {what}. Your selection is saved.{kept}\nReason: {why[:300]}\nNothing was "
-                                f"spent and nothing was produced.", retry + MENU))
+                                f"spent and nothing was produced.", retry))
         self.txn(f, "studio: job failed")
 
     def retry_script(self, eid):
@@ -1161,16 +1354,38 @@ class Studio:
 
     # ------------------------------------------------------------------ clock
     def tick(self):
-        """Daily ideas, starting the next production, analytics reports. Safe to call often."""
+        """Daily ideas, the 60-minute auto-pick, starting the next production, analytics reports. Safe to call
+        often."""
         def f(st, c, out):
             now = now_uk(self.clock)
+            self.send_batch(c, out)                    # a list held back while the stickman bot was listening
+            b = open_batch(c)
+            if b and b.get("sent_at") and self.clock() >= b["sent_at"] + 3600:
+                if not self.setting(c, "auto_pick"):
+                    b["closed"] = "no reply (auto-pick off)"
+                else:
+                    top = c["ideas"][b["ids"][0]]
+                    m = re.search(r"([\d,]{3,})\s*(?:ElevenLabs\s*)?credits", top.get("cost", ""))
+                    need = int(m[1].replace(",", "")) if m else 1000
+                    spent, cap = self.month_credits(c), self.setting(c, "credit_budget")
+                    if cap is not None and spent + need > cap:
+                        b["closed"] = "no reply (over the monthly limit)"
+                        out.append(("send", f"No reply in 60 minutes, but \"{top['title']}\" (~{need:,} credits) "
+                                            f"would pass your monthly cap ({spent:,}/{cap:,} used), so nothing was "
+                                            f"started. Raise it in /settings or reply 1-5 later with /ideas.", None))
+                    else:
+                        b["closed"] = "no reply: top-rated"
+                        for i in b["ids"][1:]:
+                            if c["ideas"][i]["status"] == "offered":
+                                c["ideas"][i]["status"] = "skipped"
+                        pick.append(b["ids"][0])
             today = now.strftime("%Y-%m-%d")
             hh, mm = map(int, self.setting(c, "ideas_time").split(":"))
             if (self.setting(c, "ideas_enabled") and c["last_ideas_date"] != today
                     and (now.hour, now.minute) >= (hh, mm)
                     and not any(j["kind"] == "ideas" and j.get("reason") == "daily" and
                                 j["created"] > self.clock() - 20 * 3600 for j in st["jobs"].values())):
-                jid = f"ideas-{int(self.clock())}"
+                jid = f"ideas-{int(self.clock())}-{len(st['jobs'])}"
                 st["jobs"][jid] = {"id": jid, "kind": "ideas", "status": "queued", "reason": "daily",
                                    "created": int(self.clock())}
             over = False
@@ -1214,14 +1429,34 @@ class Studio:
                             e[key] = int(self.clock())
                             out.append(("dispatch", "c2-studio-publish.yml",
                                         {"ep": e["id"], "version": "0", "action": f"analytics:{label}"}))
+        pick = []
         self.txn(f, "studio: tick")
+        for iid in dict.fromkeys(pick):                # a retried transaction may list it twice
+            self.select_idea(iid, "no reply in 60 minutes: the top-rated idea")
 
 
-MENU = [[("💡 Ideas", "m:ideas"), ("✍ My topic", "m:custom")],
-        [("📋 Queue", "m:queue"), ("⚙ Status", "m:status"), ("👀 Review", "m:review")],
-        [("💾 Drafts", "m:drafts"), ("🕒 Schedule", "m:schedule")],
-        [("📊 Analytics", "m:analytics"), ("💷 Costs", "m:costs"), ("🛠 Settings", "m:settings")],
-        [("⏸ Pause", "m:pause"), ("▶ Resume", "m:resume"), ("✖ Cancel", "m:cancel")]]
+MENU = None     # plain replies, like the Roblox bot: no button rows under every message (the / menu has the 8)
+
+
+def open_batch(c):
+    """The idea list waiting for a reply (newest, sent, not closed); lists from before 2026-12-07 never count."""
+    b = c["batches"][-1] if c["batches"] else None
+    return b if b and "sent_at" in b and not b.get("closed") else None
+
+
+def reviewing(c):
+    """The finished video a plain reply ("post", "redo", changes...) is about: the newest one waiting."""
+    eps = [e for e in c["episodes"].values() if e["status"] in ("review", "publish_confirm") and e["videos"]]
+    return max(eps, key=lambda e: e["videos"][-1].get("created", 0)) if eps else None
+
+
+IDEA_START = re.compile(r"(?i)^\s*(idea\s*:|what\s+(if|would|happens|happened)|how\s+(long|would|do|does|did|"
+                        r"much|many|deep|far|fast)|could\s+you|would\s+you|why\s+(do|does|did|is|are|can)|"
+                        r"can\s+you\s+survive)")
+
+
+def looks_like_idea(text):
+    return bool(IDEA_START.match(text))
 
 
 def yt_line(c):
@@ -1246,8 +1481,23 @@ def fmt_stats(s):
 
 
 def parse_when(text, clock):
-    t = text.strip().lower()
+    t = re.sub(r"\s+", " ", text.strip().lower().replace(" at ", " "))
+    t = re.sub(r"^(for|at) ", "", t)
     base = datetime.fromtimestamp(clock(), UK)
+    m = re.fullmatch(r"(?:(today|tomorrow|tonight) )?(\d{1,2})(?:[:.](\d{2}))? ?(am|pm)?", t)
+    if m and (m[3] or m[4]) or (m and m[1]):
+        h, mi = int(m[2]), int(m[3] or 0)
+        if m[4] == "pm" and h < 12:
+            h += 12
+        if m[4] == "am" and h == 12:
+            h = 0
+        if h > 23 or mi > 59:
+            return None
+        d = base + timedelta(days=1 if m[1] == "tomorrow" else 0)
+        ts = int(d.replace(hour=h, minute=mi, second=0, microsecond=0).timestamp())
+        if not m[1] and ts <= clock():                  # "6pm" when 6pm has passed = tomorrow
+            ts += 86400
+        return ts
     m = re.fullmatch(r"(today|tomorrow)\s+(\d{1,2})[:.](\d{2})", t)
     if m:
         d = base + timedelta(days=1 if m[1] == "tomorrow" else 0)

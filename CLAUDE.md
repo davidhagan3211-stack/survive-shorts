@@ -37,7 +37,7 @@ GitHub Pages callback `docs/oauth/` -> encrypted hand-over via ntfy.sh -> `webau
 `C2_YT_WEB_CLIENT_ID/_SECRET` in the Never Solved Google project; refresh token sealed in the studio state; codes and
 tokens never in Telegram). Guide: `channel2/studio/YOUTUBE_SETUP.md`. The
 channel id is confirmed by the user in Telegram and stored in the studio state; Never Solved is refused.
-Every idea, script, budget, production and publication is the user's button. Test mode (mock productions) is ON
+Simplified to the Roblox bot's way (user, 2026-12-07): 9am ideas, plain replies (1-5 / new / skip / own idea; no reply in 60 min = top-rated if auto-pick is on), no script approval within the monthly caps (over the cap it asks), finished video -> reply post / schedule 6pm / redo / reject / changes; nothing goes to YouTube without that reply. Production method unchanged. Test mode (mock productions) is ON
 until the user switches it off. Plane v2 + cruise = the approved baseline; the user publishes the cruise video
 personally (never re-upload it). Tests: `python3 channel2/studio/test_bot.py`.
 

@@ -144,6 +144,18 @@ def main():
     tg = tgmod.Telegram()
     store = GitStore(Path(os.environ.get("RUNNER_TEMP", "/tmp")) / "studio-state")
     studio = Studio(store, tg, admin, dispatch=gh.dispatch)
+    cache = {"t": 0, "v": False}
+
+    def busy():           # shared bot: the stickman bot's 09:00/16:00 pick is reading the replies -> hold our list
+        if not tgmod.shared_token():
+            return False
+        if time.time() - cache["t"] > 60:
+            try:
+                cache.update(t=time.time(), v=gh.stickman_pick_running())
+            except Exception:
+                cache.update(t=time.time(), v=False)
+        return cache["v"]
+    studio.busy = busy
     try:
         tg.set_commands(COMMANDS)
     except Exception as e:

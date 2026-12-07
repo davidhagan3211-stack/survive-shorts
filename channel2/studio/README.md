@@ -1,14 +1,25 @@
-# Telegram content studio (Channel 2)
+# Telegram content studio (Channel 2: Minute Mayhem)
 
-Run the channel from your phone. Administration is automated; every creative and money decision is a button
-you press.
+Run the channel from your phone with plain replies, the same way as the Roblox story bot. Administration is
+automatic; the creative and money decisions stay yours.
 
 ```
-ideas (09:00 UK daily, or /ideas)  ->  you pick (or type your own)  ->  researched script + visual plan + cost
-  ->  Approve + produce  ->  production (stage updates)  ->  the finished video in Telegram
-  ->  Approve + publish | Schedule | Request changes | Edit title/description | Draft | Reject
-  ->  YouTube upload + link  ->  reports after 24 h, 72 h, 7 days
+09:00 UK: 5 ideas, top-rated first
+  reply 1-5 | "new" (5 fresh ones) | "skip" (no video today) | your own idea ("What if ...")
+  no reply in 60 min = #1 is made (auto-pick; switch it off in /settings), only within the monthly caps
+-> research + script (Claude Code) -> production (plates, Joey, film, captions, sound, overlay, QC): no approval
+   needed inside the caps; over the cap it stops and asks
+-> the finished video in Telegram (title, description, runtime, credits used)
+   reply "post" | "schedule 6pm" | "redo" | "reject" | or describe the changes
+-> YouTube (MinuteMayhemTV) + the link; analytics after 24 h, 72 h, 7 days
 ```
+
+Visible commands: /ideas /status /queue /drafts /analytics /pause /resume /settings. Advanced controls are in
+/settings: idea time, auto-pick, "ask me before producing" (script approval), caps, spending, scheduled videos,
+test mode, cancel, YouTube connection and tests.
+
+The production method is unchanged: `c2-studio-produce.yml` (Claude Code writes the story with the creative guide,
+one Joey take, free plates, `film.py`, overlay, QC) exactly as for the plane and cruise videos.
 
 ## Parts
 
