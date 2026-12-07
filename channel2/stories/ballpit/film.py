@@ -66,7 +66,7 @@ GARY_X = 1100
 RW, RH = 1536, 2688
 FLOOR = 2190                 # the pit's surface line in the room
 PIT_X0, PIT_X1 = 470, 1400   # the pit opening
-CASTLE = (250, 2300)         # bouncy castle foot (x, y)
+CASTLE = (430, 2300)         # bouncy castle foot (x, y)
 TABLE = (1300, 2470)
 
 
@@ -787,16 +787,16 @@ def shot_burst(t):
     lay = Image.new("RGBA", (OW * SS, OH * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     props.castle(d, cam.T, cam.k, CASTLE[0], CASTLE[1], 760, 640, squash=0.2 * abs(math.sin(t * 6)), t=t)
     props.cake_table(d, cam.T, cam.k, *TABLE, 420, slice_gone=True)
-    gary = base({}, x=TABLE[0] - 230, y=TABLE[1] - rig.HIP_H * 1.0, style=props.gary_style(), facing=1, face="chew",
+    gary = base({}, x=TABLE[0] - 10, y=TABLE[1] - rig.HIP_H * 1.0, style=props.gary_style(), facing=1, face="chew",
                 mouth="chew" if int(t * 5) % 2 else "MBP", hf=(90, -200), look=(-0.6, 0.1), blink=blink(t, 0.5))
-    pit_back(d, cam, t, hole=(880, FLOOR, 200))
+    pit_back(d, cam, t, hole=(680, FLOOR, 200))
     up = seg(t, t0 + 0.15, t0 + 0.55, "back")
-    p = base({}, x=880, y=lerp(FLOOR + 500, FLOOR - 120, up), face="joy" if t < T["middle"] else "happy", look=(0.2, -0.6),
+    p = base({}, x=680, y=lerp(FLOOR + 500, FLOOR - 120, up), face="joy" if t < T["middle"] else "happy", look=(0.2, -0.6),
              hf=(140, -330), hb=(-140, -320), open_f=True, open_b=True, facing=1)
     sub = Image.new("RGBA", lay.size, (0, 0, 0, 0)); puppet(sub, cam, p, 1.0, t)
     cut = cam.T((0, FLOOR + 10))[1]; lay.alpha_composite(sub.crop((0, 0, sub.width, int(cut))))
     d = ImageDraw.Draw(lay)
-    spray_balls(d, cam, t, t0 + 0.2, 880, FLOOR, n=34, power=1.1, seed=4)
+    spray_balls(d, cam, t, t0 + 0.2, 680, FLOOR, n=34, power=1.1, seed=4)
     for i, (where, x, y) in enumerate(kid_slots()[:6]):
         draw_kid(lay, cam, i, x, y, t, face="surprised" if t > T["middle"] else "happy", look=(1, -0.2),
                  bounce=0 if t > T["middle"] else 40 * abs(math.sin(t * 4 + i)), s=0.62)
@@ -808,17 +808,17 @@ def shot_burst(t):
 def shot_stare(t):
     """Thirty kids stare at you... then at the pit... then they all jump in."""
     t0 = T["stare0"]
-    cam = cam_keys(t, [(t0, 860, FLOOR - 470, 1250, "lin"), (T["jumpin"], 860, FLOOR - 520, 1300, "io"), (DUR, 880, FLOOR - 560, 1400, "io")])
+    cam = cam_keys(t, [(t0, 900, FLOOR - 470, 1250, "lin"), (T["jumpin"], 920, FLOOR - 520, 1300, "io"), (DUR, 930, FLOOR - 560, 1400, "io")])
     cam = room_cam(cam)
     frame = room_bg(cam).convert("RGBA")
     lay = Image.new("RGBA", (OW * SS, OH * SS), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     props.cake_table(d, cam.T, cam.k, *TABLE, 420, slice_gone=True)
     pit_back(d, cam, t, jig=4 if t > T["jumpin"] + 0.5 else 0)
     # the hero sits on the rim, Gary beside him with cake
-    hero = base({}, x=PIT_X1 - 40, y=FLOOR - 60 - 44, rot=-4, ff=(212, 40), fb=(196, 58), hf=(60, 10), hb=(-90, 60),
+    hero = base({}, x=PIT_X1 + 10, y=FLOOR - 60 - 44, rot=-4, ff=(212, 40), fb=(196, 58), hf=(60, 10), hb=(-90, 60),
                 face="neutral" if t < T["jumpin"] else ("surprised" if t < T["jumpin"] + 1.2 else "neutral"),
                 look=(-1, 0.1) if t < T["jumpin"] + 1.4 else (1, -0.1), facing=-1, blink=blink(t, 0.3))
-    gary = base({}, x=TABLE[0] - 120, y=TABLE[1] - rig.HIP_H, style=props.gary_style(), facing=-1,
+    gary = base({}, x=TABLE[0] - 300, y=TABLE[1] - rig.HIP_H, style=props.gary_style(), facing=-1,
                 face="chew" if t < T["jumpin"] + 1.6 else "neutral", mouth="chew" if int(t * 5) % 2 else "MBP", hf=(90, -200),
                 look=(-1, 0.2) if t < T["jumpin"] + 1.4 else (-1, 0.0), blink=blink(t, 0.9))
     if t > T["jumpin"] + 1.6:                                  # Gary shrugs at him and takes another bite
