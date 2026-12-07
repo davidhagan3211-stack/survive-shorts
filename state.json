@@ -99,6 +99,16 @@
    "created": 1796682526,
    "owner": "47927756760",
    "started": 1796682532
+  },
+  "ideas-1796687862-5": {
+   "id": "ideas-1796687862-5",
+   "kind": "ideas",
+   "status": "queued",
+   "reason": "daily",
+   "created": 1796687862,
+   "slot": 1,
+   "date": "2026-12-07",
+   "note": "Today's other video is: What if a meteorite crashed through your roof?; What if your submarine sank and nobody could reach you?. Make all 5 clearly different topics (different setting, kind of danger and kind of science)."
   }
  },
  "channels": {
@@ -531,6 +541,10 @@
    "elevenlabs": {
     "error": "HTTP 401: the API key may not read the balance (missing user_read permission)",
     "at": 1796687849
+   },
+   "slots_done": {
+    "0": "2026-12-07",
+    "1": "2026-12-07"
    }
   }
  },
