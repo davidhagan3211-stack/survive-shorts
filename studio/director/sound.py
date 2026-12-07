@@ -28,6 +28,10 @@ def at(f):
     return int((f - 1) / FPS * SR)
 
 
+def _g(e):
+    return float(e.get("gain", 1.0))
+
+
 def lowpass(x, cut):
     a = np.exp(-2 * np.pi * cut / SR)
     if lfilter is not None:
@@ -318,6 +322,43 @@ for e in ev:
         else:                                            # wood: table / chairs
             impact(s, 0.9 * st + 0.3)
             n = int(0.18 * SR); add(bandpass(noise(n), 600, 2400) * env(n, 0.002, 0.06) * 1.8, s, 0.35, 0.1)
+    # ---- additions 2026-12-07 (Channel 2 "sneeze" animatic)
+    elif ty == "sneeze":                                 # breathy build-up "ah... ah..." then the burst
+        n = int(0.9 * SR); kk = np.arange(n) / SR
+        add(bandpass(noise(n), 700, 3200) * (kk / 0.9) ** 2 * 0.5, s - n, 0.35 * _g(e))
+        m = int(0.35 * SR); add(bandpass(noise(m), 300, 5000) * env(m, 0.004, 0.09) * 2.2, s, 0.8 * _g(e))
+        impact(s, 0.25 * _g(e))
+    elif ty == "poof":                                   # air rushing in where he was
+        n = int(0.8 * SR); kk = np.arange(n) / SR
+        add(bandpass(noise(n), 300, 4000) * np.sin(np.pi * np.minimum(kk / 0.8, 1)) ** 2 * 0.9, s, 0.45 * _g(e))
+    elif ty == "land_snow":
+        n = int(0.5 * SR); add(lowpass(noise(n), 900) * env(n, 0.003, 0.12) * 2.0, s, 0.6 * _g(e)); impact(s, 0.5 * _g(e))
+    elif ty == "splash_big":
+        impact(s, 0.6 * _g(e))
+        n = int(1.4 * SR); add(bandpass(noise(n), 250, 6000) * env(n, 0.004, 0.35) * 1.6, s, 0.7 * _g(e))
+    elif ty == "splat":
+        impact(s, 0.8 * _g(e))
+        n = int(0.45 * SR); add(lowpass(noise(n), 1400) * env(n, 0.002, 0.1) * 2.2, s, 0.6 * _g(e))
+    elif ty == "gasp":                                   # a crowd's sharp intake of breath
+        for k in range(12):
+            n = int(0.5 * SR); kk = np.arange(n) / SR
+            add(bandpass(noise(n), rng.uniform(600, 1200), rng.uniform(2500, 4000)) * np.sin(np.pi * kk / 0.5) ** 3,
+                s + int(rng.uniform(0, 0.12) * SR), 0.06 * _g(e), rng.uniform(-0.7, 0.7))
+    elif ty == "sizzle":
+        n = int(float(e.get("dur", 1.5)) * SR); kk = np.arange(n) / SR
+        add(bandpass(noise(n), 3000, 9000) * (0.6 + 0.4 * rng.random(n)) * np.minimum(1, (kk[-1] - kk) / 0.3), s, 0.12 * _g(e))
+    elif ty == "whistle":                                # lifeguard's whistle running out of puff
+        n = int(0.6 * SR); kk = np.arange(n) / SR
+        add(np.sin(2 * np.pi * (2900 - 900 * kk) * kk + 3 * np.sin(2 * np.pi * 40 * kk)) * env(n, 0.01, 0.3), s, 0.12 * _g(e))
+    elif ty == "clink":
+        clonk(s, 2400, 0.3 * _g(e))
+    elif ty == "ticker":                                 # TV news jingle: three bright notes
+        for k, f in enumerate((660, 880, 1320)):
+            n = int(0.22 * SR); kk = np.arange(n) / SR
+            add(np.sin(2 * np.pi * f * kk) * env(n, 0.005, 0.12), s + int(0.14 * k * SR), 0.2 * _g(e))
+    elif ty == "rumble":
+        n = int(float(e.get("dur", 2.0)) * SR); kk = np.arange(n) / SR
+        add(lowpass(noise(n), 90) * 6 * np.sin(np.pi * kk / kk[-1]), s, 0.5 * _g(e))
     elif ty == "bump":
         impact(s, 0.15 * e.get("strength", 0.5))
     elif ty == "knock":
@@ -456,6 +497,21 @@ for i, (b0, kind) in enumerate(BEDS):
             x[c:c + m] += np.sin(2 * np.pi * (fb + 900 * np.sin(2 * np.pi * 14 * q)) * q) * env(m, 0.005, 0.04)[:len(x[c:c + m])] * 0.05
     elif kind == "room":                                  # dead-still room tone: a low hush
         x = lowpass(noise(n), 300) * 0.05
+    elif kind == "ice":                                   # polar wind, gusting
+        x = bandpass(noise(n), 200, 2500) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.23 * kk) ** 2) * 0.16
+    elif kind == "desert":                                # hot, still air + a fly passing
+        x = lowpass(noise(n), 500) * 0.05
+        q = int(min(n, 2 * SR)); x[:q] += np.sin(2 * np.pi * (180 + 30 * np.sin(2 * np.pi * 3 * kk[:q])) * kk[:q]) * 0.015
+    elif kind == "pool":                                  # water lapping + distant chatter
+        x = bandpass(noise(n), 300, 1500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.6 * kk)) * 0.07 + bandpass(noise(n), 500, 2500) * 0.03
+    elif kind == "party":                                 # garden party murmur
+        x = bandpass(noise(n), 300, 2000) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.4 * kk)) * 0.08
+    elif kind == "volcano":                               # deep roar
+        x = lowpass(noise(n), 120) * 0.9 + bandpass(noise(n), 200, 900) * 0.04
+    elif kind == "kitchen":                               # warm room + a clock
+        x = lowpass(noise(n), 400) * 0.04
+        for j in range(int(n / SR)):
+            c = int(j * SR); m = int(0.02 * SR); x[c:c + m] += bandpass(noise(m), 2000, 6000) * 0.04
     else:
         continue
     L[a:b] += x * fade; R[a:b] += x * fade

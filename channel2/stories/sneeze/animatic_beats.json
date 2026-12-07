@@ -1,0 +1,719 @@
+{
+ "_doc": "Sneeze v3 FREE animatic: beats over the placeholder narration (channel2/animatic/build.py).",
+ "lines": "channel2/stories/sneeze/animatic_lines.json",
+ "segments": [
+  {
+   "line": "L01",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "a1",
+     "dur": 0.55,
+     "move": "push",
+     "at_end": "sneeze"
+    },
+    {
+     "img": "a2",
+     "dur": 0.5,
+     "fx": "flash",
+     "move": "still",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.1,
+       "gasp",
+       0.6
+      ]
+     ]
+    },
+    {
+     "img": "a3",
+     "w": 1,
+     "fx": "flash",
+     "move": "shake",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.05,
+       "land_snow"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L02",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "a1",
+     "w": 0.8,
+     "move": "pull"
+    },
+    {
+     "img": "a4",
+     "w": 1.2,
+     "move": "push",
+     "sfx": [
+      [
+       0.2,
+       "step",
+       0.3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L03",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "a5",
+     "w": 1,
+     "fx": "dream",
+     "move": "push"
+    },
+    {
+     "img": "a1",
+     "w": 0.7,
+     "move": "push",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "line": "L04",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "a6",
+     "w": 1,
+     "fx": "flash",
+     "move": "push",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.05,
+       "land_snow",
+       0.6
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L05",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "a7",
+     "w": 1,
+     "move": "still"
+    },
+    {
+     "img": "a8",
+     "w": 1.3,
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "line": "L06",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "a9",
+     "w": 1.2,
+     "move": "still"
+    },
+    {
+     "img": "a10",
+     "w": 0.8,
+     "fx": "dream",
+     "move": "push",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "line": "L07",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "b1",
+     "w": 1,
+     "fx": "flash",
+     "move": "pull",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.2,
+       "sizzle"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L08",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "b2",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.6,
+       "breath",
+       1.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L09",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "b3",
+     "w": 1.1,
+     "move": "panr"
+    },
+    {
+     "img": "b4",
+     "w": 0.8,
+     "fx": "dream",
+     "move": "push",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "line": "L10",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "c1",
+     "w": 1,
+     "fx": "flash",
+     "move": "shake",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.05,
+       "splash_big"
+      ]
+     ]
+    },
+    {
+     "img": "c2",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.3,
+       "whistle"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L11",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "c3",
+     "w": 1.2,
+     "move": "still"
+    },
+    {
+     "img": "c4",
+     "w": 0.8,
+     "fx": "dream",
+     "move": "push",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "line": "L12",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "d1",
+     "w": 1,
+     "fx": "flash",
+     "move": "shake",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.05,
+       "splat"
+      ],
+      [
+       0.2,
+       "gasp"
+      ]
+     ]
+    },
+    {
+     "img": "d2",
+     "w": 0.9,
+     "move": "still",
+     "sfx": [
+      [
+       0.1,
+       "glass",
+       0.8
+      ]
+     ]
+    },
+    {
+     "img": "d3",
+     "w": 1.1,
+     "move": "panr",
+     "sfx": [
+      [
+       0.2,
+       "click",
+       0.4
+      ],
+      [
+       0.5,
+       "click",
+       0.4
+      ],
+      [
+       0.8,
+       "click",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L13",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "d4",
+     "w": 1,
+     "move": "push"
+    },
+    {
+     "img": "d5",
+     "w": 1,
+     "move": "still",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "line": "L14",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "e1",
+     "w": 1,
+     "fx": "flash",
+     "move": "shake",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.1,
+       "rumble"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L15",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "e2",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.2,
+       "heartbeat"
+      ],
+      [
+       1.0,
+       "heartbeat"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L16",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "e3",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.2,
+       "breath"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L17",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "e2",
+     "w": 0.8,
+     "move": "shake"
+    },
+    {
+     "img": "a5",
+     "w": 0.8,
+     "fx": "dream",
+     "move": "push",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "line": "L18",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "e4",
+     "w": 1,
+     "fx": "flash",
+     "move": "pull",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.05,
+       "land_snow"
+      ]
+     ]
+    },
+    {
+     "img": "a7",
+     "w": 0.7,
+     "move": "still"
+    }
+   ]
+  },
+  {
+   "line": "L19",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "e5",
+     "w": 1.2,
+     "move": "push"
+    },
+    {
+     "img": "a10",
+     "dur": 0.3,
+     "fx": "dream"
+    },
+    {
+     "img": "b1",
+     "dur": 0.3
+    },
+    {
+     "img": "b4",
+     "dur": 0.3,
+     "fx": "dream"
+    },
+    {
+     "img": "c1",
+     "dur": 0.3
+    },
+    {
+     "img": "c4",
+     "dur": 0.3,
+     "fx": "dream"
+    },
+    {
+     "img": "d1",
+     "dur": 0.35
+    }
+   ]
+  },
+  {
+   "line": "L20",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "e6",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.9,
+       "sneeze",
+       0.35
+      ],
+      [
+       2.0,
+       "sneeze",
+       0.4
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L21",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "f1",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.2,
+       "heartbeat"
+      ]
+     ]
+    },
+    {
+     "img": "f3",
+     "w": 0.8,
+     "fx": "dream",
+     "move": "push"
+    }
+   ]
+  },
+  {
+   "line": "L22",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "f2",
+     "w": 1,
+     "move": "still",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "line": "L23",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "g1",
+     "w": 1,
+     "fx": "flash",
+     "move": "shake",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.05,
+       "thud"
+      ]
+     ]
+    },
+    {
+     "img": "g2",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.3,
+       "clink"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L24",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "g4",
+     "w": 1,
+     "move": "still"
+    },
+    {
+     "img": "tv",
+     "w": 1,
+     "move": "push",
+     "sfx": [
+      [
+       0.05,
+       "ticker"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "line": "L25",
+   "after": 0.12,
+   "beats": [
+    {
+     "img": "g2",
+     "w": 1,
+     "move": "pull"
+    }
+   ]
+  },
+  {
+   "line": "L26",
+   "after": 0.45,
+   "beats": [
+    {
+     "img": "g5",
+     "w": 1,
+     "move": "push"
+    },
+    {
+     "img": "d2",
+     "w": 0.6,
+     "fx": "dream",
+     "move": "push",
+     "at_end": "sneeze"
+    }
+   ]
+  },
+  {
+   "gap": 2.6,
+   "beats": [
+    {
+     "img": "h1",
+     "w": 1.6,
+     "fx": "flash",
+     "move": "shake",
+     "sfx": [
+      [
+       0,
+       "poof"
+      ],
+      [
+       0.05,
+       "thud"
+      ],
+      [
+       0.15,
+       "gasp"
+      ]
+     ]
+    },
+    {
+     "img": "h1b",
+     "w": 1,
+     "move": "push"
+    }
+   ]
+  }
+ ],
+ "beds": [
+  [
+   0,
+   "ice"
+  ],
+  [
+   5,
+   "ice"
+  ],
+  [
+   6,
+   "desert"
+  ],
+  [
+   9,
+   "pool"
+  ],
+  [
+   11,
+   "party"
+  ],
+  [
+   13,
+   "volcano"
+  ],
+  [
+   17,
+   "ice"
+  ],
+  [
+   22,
+   "kitchen"
+  ],
+  [
+   26,
+   "party"
+  ]
+ ],
+ "music": {
+  "bpm": 112,
+  "gain": 0.26,
+  "cues": [
+   [
+    0,
+    "playful"
+   ],
+   [
+    13,
+    "tense"
+   ],
+   [
+    17,
+    "playful"
+   ],
+   [
+    20,
+    "tense"
+   ],
+   [
+    22,
+    "playful"
+   ],
+   [
+    26,
+    "hit"
+   ]
+  ]
+ },
+ "end_black": 0.6
+}

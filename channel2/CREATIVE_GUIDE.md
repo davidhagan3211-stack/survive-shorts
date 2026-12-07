@@ -52,7 +52,7 @@ Rules:
 ## 3. Runtime and story architecture (60-second standard, user 2026-12-07, permanent)
 
 **Every Channel 2 video:**
-- ideal runtime **60 s**; acceptable **55–65 s**;
+- ideal runtime **60 s**; acceptable **55–70 s** (user, 2026-12-07: anything below 70 s is fine);
 - **140–175 words** of narration, leaving room for SFX, reactions and dramatic pauses;
 - **30–45 meaningful visual beats**;
 - continuous progression for the whole minute; a complete, satisfying story with a strong ending.
@@ -206,7 +206,7 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
 ## 11. Production order (each step a gate; paid steps need the user's approval)
 
 1. **Concepts.** 5–10 concepts answering section 2, each with enough events for a full minute. Score them, pick and justify. Free.
-2. **Script.** 140–175 words for 55–65 s (section 3), read aloud at the narrator's pace. Every line makes you want the next one. Free.
+2. **Script.** 140–175 words for 55–70 s (section 3), read aloud at the narrator's pace. Every line makes you want the next one. Free.
 3. **Storyboard.** 30–45 beats. Every shot lists:
    - time and narration;
    - visible action and the **new information** it adds;
@@ -251,7 +251,7 @@ problem-solving, time travel, lost civilisations, creatures, humorous adventures
   - Is it repetitive? Is Kit passive?
   - Is the narration doing work the picture should do?
   - Does the ending reward the viewer?
-- Cut, shorten or replace whatever fails. The runtime target is **60 s (55–65 s)**, section 3. Fill it with more
+- Cut, shorten or replace whatever fails. The runtime target is **60 s (55–70 s)**, section 3. Fill it with more
   story, never padding. A beat that fails the audit is replaced by a better event, not by a longer shot.
 
 ## 13. Efficiency and safety (unchanged)
