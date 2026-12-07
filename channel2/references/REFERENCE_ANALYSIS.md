@@ -97,3 +97,17 @@ What stays ours:
 - Kit (locked design), our painted-cartoon environments (richer than R2's flat vector), our own sound-word lettering;
 - second-person storytelling with real endings;
 - original premises (none of R1's or R2's scenarios).
+
+## R3: Oddball Films channel (user, 2026-12-07) = the source of R2
+
+- The channel has 8 public Shorts (1.1k–21k views, 2026-12-07) and no long videos.
+- Single videos could not be opened: YouTube's bot check refused this environment. So no complete video, audio or
+  ending was studied, and "10 complete videos" was not possible (only 8 exist).
+- What its 8 thumbnails (mid-video frames) add to R2:
+  - a multi-level cutaway set (an airport baggage system);
+  - "Meanwhile," intercuts to other characters;
+  - the inside of the body as a set;
+  - a lift seen as a cross-section.
+
+  Same principles as R2: one functional set per premise, rules shown by signs, consequences for other people.
+- Full notes, performance context and the niche research: `../../FUTURE_STUDIO_EXPANSION.md`.

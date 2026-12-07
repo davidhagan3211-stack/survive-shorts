@@ -1,0 +1,3058 @@
+{
+ "_doc": "Public YouTube listing data (yt-dlp --flat-playlist), last 30 uploads per tab, views as shown on 2026-12-07. median/min/max over those uploads. Used by FUTURE_STUDIO_EXPANSION.md.",
+ "fetched": "2026-12-07 02:44 UTC",
+ "channels": {
+  "zackdfilms": {
+   "channel": "Zack D. Films",
+   "videos": {
+    "n": 12,
+    "median": 5750000,
+    "min": 930000,
+    "max": 21000000,
+    "titles": [
+     "5 Unreleased Videos I Thought Would Go Viral",
+     "19 of My Creepiest Fiction Stories (Compilation)",
+     "The 10-Second Time Machine",
+     "13 Unreleased Videos I Thought Would Go Viral",
+     "Ohio's 1986 Balloon Disaster",
+     "The Pepsi Contest That Killed 5 People",
+     "The Flamin' Hot Lie (explained)",
+     "Toyota's $2,300,000,000 Mistake",
+     "The Disturbing Story Behind The Starbucks Logo",
+     "The Full Story of Norman (the animatronic puppet)",
+     "Alligator Gar: Houston's Best Kept Secret",
+     "The Buc-ee's Empire"
+    ],
+    "durations": [
+     719,
+     1642,
+     368,
+     733,
+     326,
+     324,
+     651,
+     393,
+     231,
+     186,
+     685,
+     468
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 4350000,
+    "min": 1100000,
+    "max": 11000000,
+    "titles": [
+     "How Blocks Balance Past A Table\u2019s Edge \ud83e\udd14",
+     "Scientists Made Food With Plastic Waste \ud83d\ude2c",
+     "Why People Wait Until Problems Get Worse \ud83e\udd14",
+     "Woman Donates A Kidney And Gets Fired \ud83d\ude23",
+     "How An Elephant Trunk Works \ud83e\udd14",
+     "How To Free A Tractor Stuck In Mud \ud83e\udd14",
+     "Rescued Dog Gets New Front Legs \ud83d\ude25",
+     "Could An Obese Goalie Block Every Shot? \ud83e\udd28",
+     "The Stray Cat \ud83d\ude28 (fiction)",
+     "How To Cook A Printed Recipe \ud83e\udd14",
+     "Why Your Stomach Growls \ud83e\udd14",
+     "Entertainers Took Charge As The Ship Sank \ud83d\ude2e"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "TheInfographicsShow": {
+   "channel": "The Infographics Show",
+   "videos": {
+    "n": 30,
+    "median": 262500,
+    "min": 82000,
+    "max": 1400000,
+    "titles": [
+     "America Adopted Japan's Playbook. The $38 Trillion Collapse Starts RIGHT NOW.",
+     "The Distance Between Galaxies Is Worse Than You Think",
+     "50 Insane Facts About Anthropic and Claude",
+     "Insane Declassified Government Secrets You Can't Believe Are True",
+     "Adobe Is (Finally) Paying for Its Subscription Traps...",
+     "This copyright law is f***ing absurd...",
+     "Nazi War Crimes Exposed (Compilation)",
+     "This is How The AI Bubble Will Pop",
+     "Real Reason War in Ukraine is Still Not Over",
+     "How World War 3 Would Actually Start (And Who Would Win)",
+     "Myths That Turned Out to Be 100% Real",
+     "People are reporting Ozempic babies now..."
+    ],
+    "durations": [
+     1042,
+     988,
+     1408,
+     12615,
+     859,
+     893,
+     10375,
+     962,
+     1178,
+     14460,
+     2016,
+     888
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 347000,
+    "min": 92000,
+    "max": 3000000,
+    "titles": [
+     "Stop Using Google RIGHT NOW",
+     "Why Do You Have Pain Here When You Run?",
+     "What Makes Some Guys Bigger Than Others",
+     "What Happens To Your Body When Smoking Weed",
+     "What If You Jumped to the Center of the Earth",
+     "THIS Is The Deadliest Substance On Earth",
+     "What Happens When You Are KNOCKED OUT",
+     "What Happens When You Die",
+     "What To ACTUALLY Do If You Are Buried Alive",
+     "Shrimps Heart is in it's Head, Here's Why",
+     "The Brazen Bull - Worst Punishment in the History of Mankind",
+     "What If You Only Drank Coke"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "oddballfilmsofficial": {
+   "videos": {
+    "error": "ERROR: [youtube:tab] @oddballfilmsofficial: This channel does not have a videos tab"
+   },
+   "channel": "Oddball Films",
+   "shorts": {
+    "n": 8,
+    "median": 9700,
+    "min": 1100,
+    "max": 21000,
+    "titles": [
+     "What Happens If You Get Stuck in a Waterslide? \ud83d\ude33",
+     "What Happens If You Get Stuck in a Waterslide? \ud83d\ude33",
+     "What Happens If You Swallow Chewing Gum? \ud83d\ude33",
+     "What Happens If You Fall Into a Bowling Ball Return? \ud83d\ude33",
+     "What Happens If You Hold In a Fart? \ud83d\ude33",
+     "What Happens If You Dive After Your Luggage? \ud83d\ude33",
+     "What Actually Happens When You Press the Elevator Button? \ud83e\udd14",
+     "Where Does Your Poop Actually Go? \ud83d\udca9"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "AlternateHistoryHub": {
+   "channel": "AlternateHistoryHub",
+   "videos": {
+    "n": 30,
+    "median": 1100000,
+    "min": 495000,
+    "max": 2900000,
+    "titles": [
+     "What If This Cursed Map Was Real?",
+     "The Battle Songs of America: 250 Years of Patriotic Bops",
+     "What If China Broke Apart?",
+     "The Dumbest Alternate History Scenarios",
+     "What If China Invaded the Soviet Union?",
+     "The Napoleonic Victory Timeline",
+     "What if the East Falls and West Survives?",
+     "What if the Mongols Conquered Japan?",
+     "What if Lincoln Was Shot......Earlier?",
+     "What if the Mediterranean Sea Was In the Center of America?",
+     "Only Way Germany Wins: The Dunkirk Timeline (Complete Series)",
+     "What if the Death of Stalin Destroyed the Soviet Union?"
+    ],
+    "durations": [
+     1302,
+     2381,
+     2031,
+     4779,
+     1243,
+     4723,
+     1304,
+     2041,
+     1935,
+     1425,
+     5655,
+     2149
+    ]
+   },
+   "shorts": {
+    "n": 2,
+    "median": 880000,
+    "min": 837000,
+    "max": 923000,
+    "titles": [
+     "When Texas Fought A \"War\" With Itself Over Where the Capital Should Be. #shorts",
+     "What if William Henry Harrison Didnt Die In A Month? #shorts"
+    ],
+    "durations": [
+     null,
+     null
+    ]
+   }
+  },
+  "Kurzgesagt": {
+   "channel": "Kurzgesagt \u2013 In a Nutshell",
+   "videos": {
+    "n": 30,
+    "median": 6550000,
+    "min": 2200000,
+    "max": 24000000,
+    "titles": [
+     "This AI Company Is Ripping Us Off",
+     "Something Is Very Wrong Inside Neptune",
+     "Dying Is Complicated",
+     "How I Survived Late-Stage Cancer (A Fun Story)",
+     "You Will Only Like Half of This Video",
+     "We Finally Know More About Humanity\u2019s First Civilization",
+     "AI Just Crossed the Terrifying Line - Now What?",
+     "This Is What a Godlike Civilization Would Look Like",
+     "This Woman Cured Her Cancer with an Insane Method",
+     "Why Humanity Will Never Leave The Solar System",
+     "How Are Memories Stored Inside Your Brain?",
+     "Why Earth Sucks Compared to the Planet Hestia"
+    ],
+    "durations": [
+     395,
+     840,
+     840,
+     894,
+     214,
+     1051,
+     1304,
+     852,
+     914,
+     764,
+     836,
+     893
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 1350000,
+    "min": 189000,
+    "max": 5400000,
+    "titles": [
+     "There Is a Secret World Beneath Your Feet!",
+     "Something in Your Kitchen Could Save Millions of Lives!",
+     "What Happens If We Spin the Earth Twice as Fast?",
+     "How Many People Can You Feed with a Dollar?",
+     "Cool Down Your Room... With a FRIDGE?",
+     "What Is Food Fortification?",
+     "How Does Ketamine Work?",
+     "What If We Cool Down the Sun?",
+     "Your Brain on Magic Mushrooms",
+     "Humans Can Regrow an Organ",
+     "Your Skeleton Is Electric",
+     "How ADHD Medication Works"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "SimpleHistory": {
+   "channel": "Simple History",
+   "videos": {
+    "n": 30,
+    "median": 323000,
+    "min": 61000,
+    "max": 1300000,
+    "titles": [
+     "France\u2019s Most Targeted President",
+     "Why the American Military LOVES Fast Food???",
+     "Unknown Stories in WW1",
+     "Germany\u2019s Wunderwaffen Submarine",
+     "Habits only Soldiers will understand",
+     "The Stupidest Gun Mistakes Ever",
+     "Why Soldiers Love Duct Tape",
+     "Guns Turned Auto",
+     "Strange Secrets of the AK 47",
+     "The Deadliest Secret of Unit 731",
+     "Weirdest Tanks Ever Made",
+     "Weirdest Grenades"
+    ],
+    "durations": [
+     744,
+     1765,
+     1610,
+     660,
+     2264,
+     631,
+     736,
+     620,
+     2090,
+     586,
+     2162,
+     550
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 12000,
+    "min": 5400,
+    "max": 408000,
+    "titles": [
+     "The Spy Assassination With a POISONED UMBRELLA!",
+     "This Walking Stick Was Secretly a GUN!",
+     "These Fountain Pens Could FIRE BULLETS?!",
+     "The BIG Problem With a Gun Hidden in a Briefcase!",
+     "A MACHINE GUN Hidden Inside a BRIEFCASE?!",
+     "This TINY Device Turns a Glock Into a MACHINE GUN!",
+     "The DUMBEST Ways to Shoot a Gun!",
+     "Why Shooting a Gun SIDEWAYS Is a Terrible Idea!",
+     "Why Criminals Loved These CHEAP Pocket Pistols!",
+     "She Called the Police About a FULL AUTO GLOCK!",
+     "Romania's FORGOTTEN Submachine Gun of WW2!",
+     "Why Are Soldiers Taping BOTTLES to Their Guns?!"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "OverSimplified": {
+   "channel": "OverSimplified",
+   "videos": {
+    "n": 30,
+    "median": 39500000,
+    "min": 2500000,
+    "max": 106000000,
+    "titles": [
+     "The Second Punic War  - OverSimplified (Part 3)",
+     "The Second Punic War - OverSimplified (Part 2)",
+     "The Second Punic War - OverSimplified (Part 1)",
+     "RECAP: First Punic War",
+     "The First Punic War - OverSimplified (Part 2)",
+     "The First Punic War - OverSimplified (Part 1)",
+     "The Pig War - OverSimplified",
+     "The Napoleonic Wars - OverSimplified (Part 2)",
+     "The Napoleonic Wars  - OverSimplified (Part 1)",
+     "Prohibition - OverSimplified",
+     "The Russian Revolution - OverSimplified (Part 2)",
+     "The Russian Revolution - OverSimplified (Part 1)"
+    ],
+    "durations": [
+     2946,
+     2257,
+     1695,
+     128,
+     1325,
+     1654,
+     2323,
+     1873,
+     1782,
+     2023,
+     1462,
+     1264
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @OverSimplified: This channel does not have a shorts tab"
+   }
+  },
+  "WeirdHistory": {
+   "channel": "Weird History",
+   "videos": {
+    "n": 30,
+    "median": 93000,
+    "min": 34000,
+    "max": 1300000,
+    "titles": [
+     "TIMELINE 2014 - The Wildest Year Of The Decade",
+     "Disturbing True Stories Behind Famous Fairy Tales | Compilation",
+     "How the World\u2019s Most Famous Nightclub Fell Apart | Last Days",
+     "What Life Was REALLY Like Throughout History | Compilation",
+     "TIMELINE 2013 - Miley Cyrus, Brooklyn Nine-Nine And More",
+     "The Native American History You Probably Never Learned | Compilation",
+     "The Haunting Final Days Of The Man Behind Into The Wild",
+     "History\u2019s Toughest Survivors and Others Who Weren\u2019t So Lucky | Compilation",
+     "Timeline: 2012 - Everything That Happened In The Year 2012",
+     "The Terrifying History of Plane Crashes | Compilation",
+     "10 Most Unsettling Medical Cases In History",
+     "Real Life Horror Stories You\u2019ll Wish Were Fake | Compilation"
+    ],
+    "durations": [
+     1688,
+     6125,
+     829,
+     5089,
+     1528,
+     4005,
+     867,
+     3470,
+     1428,
+     4933,
+     830,
+     5397
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @WeirdHistory: This channel does not have a shorts tab"
+   }
+  },
+  "HistoryMatters": {
+   "channel": "History Matters",
+   "videos": {
+    "n": 30,
+    "median": 948500,
+    "min": 503000,
+    "max": 2500000,
+    "titles": [
+     "Why did Kaiser Wilhelm II abdicate in 1918? (Short Animated Documentary)",
+     "Why didn't Napoleon just stop? (Short Animated Documentary)",
+     "Why did Germany and the USSR sign the Molotov Ribbentrop Pact? (Short Animated Documentary)",
+     "Why did Charles V split up his empire? (Short Animated Documentary)",
+     "Why did Britain join WW1? (Short Animated Documentary)",
+     "Why didn't the Dutch also scramble Africa? (Short Animated Documentary)",
+     "Why did the Treaty of Versailles Fail? (Short Animated Documentary)",
+     "When did the Cold War actually start? (Short Animated Documentary)",
+     "Why wasn't Japan allowed to keep Taiwan after WW2? (Short Animated Documentary)",
+     "Why did the Spanish choose to fight the USA in 1898? (Short Animated Documentary)",
+     "Why didn't Germany stop expanding in 1939? (Short Animated Documentary)",
+     "Why didn't the other Central Powers have to pay reparations too? (Short Animated Documentary)"
+    ],
+    "durations": [
+     488,
+     491,
+     547,
+     560,
+     540,
+     490,
+     514,
+     573,
+     530,
+     501,
+     537,
+     521
+    ]
+   },
+   "shorts": {
+    "n": 1,
+    "median": 2300000,
+    "min": 2300000,
+    "max": 2300000,
+    "titles": [
+     "Why was Napoleon exiled to Elba?"
+    ],
+    "durations": [
+     null
+    ]
+   }
+  },
+  "TheArmchairHistorian": {
+   "channel": "The Armchair Historian",
+   "videos": {
+    "n": 30,
+    "median": 378000,
+    "min": 44000,
+    "max": 811000,
+    "titles": [
+     "The Camicie Nere: Mussolini's Blackshirts",
+     "Gaddafi's All Female Amazonian Guard",
+     "Korea Under Japanese Rule",
+     "M\u1ef9 Lai Massacre",
+     "Soviets Who Helped the Nazis (Uncensored Version)",
+     "Malmedy Massacre",
+     "Boer Wars (Full Documentary)",
+     "Germany's Last Ditch 1945 Units (Uncensored Version)",
+     "Wars of South American Independence",
+     "The Great Northern War",
+     "WW1's Forgotten Middle Eastern Theater (Uncensored Version)",
+     "U.S. Island Hopping Strategy"
+    ],
+    "durations": [
+     699,
+     698,
+     886,
+     694,
+     1192,
+     573,
+     3132,
+     1176,
+     1030,
+     3297,
+     1108,
+     803
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 182000,
+    "min": 22000,
+    "max": 2300000,
+    "titles": [
+     "Battle of Midway",
+     "Operation Barbarossa",
+     "How Rome Fed Its Empire",
+     "Battle of Iwo Jima",
+     "North Korea's Modern Military | Animated Short",
+     "Stalin's Great Purge | Animated Short",
+     "WW2 From the Romanian Perspective | Animated Short",
+     "The Iran-Iraq War | Animated Short",
+     "The Rhodesian Bush War | Animated Short",
+     "The Battle of Verdun | Animated Short",
+     "The M\u1ef9 Lai Massacre | Animated Short",
+     "The Tet Offensive | Animated Short"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "historymarche": {
+   "channel": "HistoryMarche",
+   "videos": {
+    "n": 30,
+    "median": 301000,
+    "min": 142000,
+    "max": 2500000,
+    "titles": [
+     "Ego, Arrogance, and Ruin: Battle of Muret (1213)",
+     "The Edge of Ruin: Battle of Denain, 1712",
+     "The Road to Vienna: Battle of St. Gotthard 1664",
+     "They Brought Mistresses. He Brought an Army - Turin 1706",
+     "How One Rifle Destroyed the Austrian Empire: Battle of K\u00f6niggr\u00e4tz, 1866",
+     "Led by a Madman - Battle of Villaviciosa, 1710",
+     "Battle of Ascalon 1099: The First Crusade's Final Clash",
+     "Don't Look Down! The Battle of Old Byland, 1322",
+     "Battle That Sparked the Golden Age of Georgia: Shamkor 1195 AD",
+     "How Cyrus the Great Built the Persian Empire - Battle of Thymbra 547 BC",
+     "Forget Waterloo: The Original Low Countries Meat Grinder - Landen, 1693",
+     "Rome's Strategic Masterstroke: The Divided Retreat That Fooled Hannibal, 212 BC (Part 23)"
+    ],
+    "durations": [
+     2606,
+     2641,
+     2777,
+     2128,
+     1958,
+     1866,
+     1765,
+     1835,
+     1247,
+     1770,
+     1551,
+     1449
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 522500,
+    "min": 56000,
+    "max": 5300000,
+    "titles": [
+     "Was Rome close to disintegration after the defeat at Edessa in 260 AD? #history #rome #ancient",
+     "Could the Muslim conquest of Spain been stopped? #historian #history #documentary",
+     "Did Manzikert break the Byzantine Empire?",
+     "Did the Third Crusade fail?",
+     "How did Hannibal defeat Publius Scipio? Masterful cavalry leadership at Ticinus! \u2694",
+     "This is why you bribe the Vikings... \ud83d\ude2e",
+     "How was Hannibal ambushed in the Alps on his way to Rome? \ud83d\ude2e",
+     "Was this the deciding moment at the Battle of Grunwald? The downfall of the Teutonic Order!",
+     "Taunts the enemy, gets himself shot! \ud83e\udd23",
+     "Which is the World's oldest republic?",
+     "What is the longest serving Roman Legion?",
+     "Why charging into artillery fire is a bad idea..."
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "KingsandGenerals": {
+   "channel": "Kings and Generals",
+   "videos": {
+    "n": 30,
+    "median": 293500,
+    "min": 106000,
+    "max": 790000,
+    "titles": [
+     "Why and How Rome Destroyed Carthage: The Final Punic War Explained",
+     "The Brutal Reality of Charlemagne\u2019s Rule",
+     "The Sabians: A Lost Religion of the Ancient World",
+     "Stephen vs Matilda: England\u2019s Most Brutal and Chaotic Civil War",
+     "Was Japan Really Like Medieval Europe?",
+     "The Most Civilized Battle in History - Fontenoy 1745",
+     "American Civil War: The Complete Story - EVERY BATTLE EXPLAINED",
+     "Who Really Wrote the Iliad and Odyssey?",
+     "Spanish Civil War: How Franco Seized Power",
+     "Hunyadi vs the Ottomans: The Full Story Behind the Legend",
+     "Why Iran Couldn't Defeat Saddam Hussein - Iran-Iraq War DOCUMENTARY",
+     "Russian Invasion of Ukraine Before the Midterm Blue Tsunami"
+    ],
+    "durations": [
+     3428,
+     1027,
+     1089,
+     7144,
+     1038,
+     1251,
+     31796,
+     1281,
+     1229,
+     4816,
+     979,
+     1192
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 53000,
+    "min": 16000,
+    "max": 581000,
+    "titles": [
+     "Why Vikings Put Heads on Their Ships #history #scaryfacts",
+     "The People Who Call the Frozen Tundra Home #survival #history",
+     "Why Pompey Didn't Loot Jerusalem's Temple #ancienthistory #rome",
+     "Why Rome could never keep Britain under control #romanempire #history",
+     "the plan to take Detroit was perfect until she told them #history #shorts",
+     "What Happened When Janissary Battalions Lost Control #history #ottoman",
+     "How a Simple Stirrup Made Riders Unstoppable #history #shorts",
+     "The Soldier Whose Platoon Was Gone and He Kept Going #gurkha #military #shorts",
+     "How a slave could become the most powerful man in the empire #history #ottomanempire",
+     "10,000 Nubian Archers Destroyed an Entire Arab Army #history #africanhistory #shorts",
+     "He Lost Most of His Fingers and Still Didn't Stop Fighting #history #ww2 #shorts",
+     "the invaders who became more english than the english #history #shorts #medieval"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "LlamaArts": {
+   "channel": "Llama Arts",
+   "videos": {
+    "n": 30,
+    "median": 665000,
+    "min": 163000,
+    "max": 5200000,
+    "titles": [
+     "Hello",
+     "An A.I Written Halloween Horror Story Animated",
+     "Arms of a Goddess - Horror Anthology Animated",
+     "A Terrifying Morning Jog Story (Animation)",
+     "A Close Call - Animated Horror Story",
+     "Llama Arts Easter Eggs (2020-2021)",
+     "6 True Horror Stories Animated (2021 Compilation)",
+     "Pizza Delivery Story 3",
+     "True Tinder Date Horror Story",
+     "True Gas Station Horror Story",
+     "The Creature in the Forest",
+     "Disturbing Vacation Story 3"
+    ],
+    "durations": [
+     65,
+     103,
+     776,
+     293,
+     293,
+     296,
+     2381,
+     583,
+     695,
+     198,
+     557,
+     284
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @LlamaArts: This channel does not have a shorts tab"
+   }
+  },
+  "MrNightmare": {
+   "channel": "Mr. Nightmare",
+   "videos": {
+    "n": 30,
+    "median": 994500,
+    "min": 395000,
+    "max": 2100000,
+    "titles": [
+     "4 Very Scary TRUE New Home Horror Stories",
+     "3 Disturbing TRUE Bedroom Horror Stories",
+     "4 Disturbing TRUE Scary Stories",
+     "3 Terrifying TRUE Hiking Horror Stories",
+     "3 Disturbing TRUE Thanksgiving Horror Stories",
+     "3 Disturbing TRUE Sleepover Horror Stories",
+     "5 Disturbing TRUE Road Trip Horror Stories",
+     "3 Scary TRUE Home Alone Horror Stories",
+     "3 Scary TRUE Cold Night Horror Stories",
+     "3 Terrifying October Horror Stories to Close Out the Month",
+     "3 Disturbing TRUE College Horror Stories",
+     "3 Terrifying TRUE Horror Stories"
+    ],
+    "durations": [
+     2025,
+     1454,
+     1401,
+     1650,
+     1293,
+     1497,
+     1614,
+     1443,
+     1465,
+     1575,
+     1394,
+     1692
+    ]
+   },
+   "shorts": {
+    "n": 10,
+    "median": 290000,
+    "min": 182000,
+    "max": 1400000,
+    "titles": [
+     "Boy cuts through cornfield, hears rustling in the crops.. (TRUE STORY)",
+     "Girl Home Alone Hears Knocks at the Door... Then This Happens",
+     "Old man lured me inside with this prom dress listing",
+     "I saw two dark figures staring at me \ud83d\udc80\u2620\ufe0f",
+     "Her twin brothers were the original victims \ud83d\ude28",
+     "The winner of this dating show is a murderer \u2620\ufe0f\ud83d\ude28",
+     "He was looking at me through the rearview mirror \ud83d\ude30",
+     "He realized the writing to be that of his daughter \ud83d\ude31",
+     "She realized she was not alone in the house \ud83d\ude28",
+     "Creepy drunk man in gas station (STORY)"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "Lazymasquerade": {
+   "channel": "Lazy Masquerade",
+   "videos": {
+    "n": 30,
+    "median": 760500,
+    "min": 438000,
+    "max": 2200000,
+    "titles": [
+     "3 Disturbing Cases I Wish Were Fiction...",
+     "3 Disturbing Mysteries That Don't Add Up",
+     "The Claudia Lawrence Mystery is a Rabbit Hole...",
+     "3 Disturbing Posts From The Old Internet",
+     "3 Disturbing Final Images Caught on CCTV",
+     "Disturbing Things I Found on the Internet [Vol.19]",
+     "When Terminally Online Creeps Become Killers...",
+     "Disturbing Things I Found on the Internet [Vol.18]",
+     "5 Disturbing REGION-LOCKED Cases that will Make You Question Everyone\u2026",
+     "5 Disturbing Cases That\u2019ll Destroy Your Faith in Humanity (For Good This Time)",
+     "6 \"Ordinary\" Photos Hiding Disturbing Stories",
+     "Journalists Who Reported on Their Own Murders"
+    ],
+    "durations": [
+     2696,
+     2416,
+     1829,
+     2179,
+     2246,
+     1937,
+     1933,
+     2143,
+     2265,
+     1983,
+     2147,
+     2586
+    ]
+   },
+   "shorts": {
+    "n": 1,
+    "median": 72000,
+    "min": 72000,
+    "max": 72000,
+    "titles": [
+     "The Internet\u2019s Darkest GIF #shorts #scary #mystery"
+    ],
+    "durations": [
+     null
+    ]
+   }
+  },
+  "MrBallen": {
+   "channel": "MrBallen",
+   "videos": {
+    "n": 30,
+    "median": 1400000,
+    "min": 620000,
+    "max": 2500000,
+    "titles": [
+     "Florida family vacation went horribly wrong",
+     "Fortune teller tried to warn them",
+     "He shouldn\u2019t have broken into this house",
+     "Rare coins helped solve his brutal murder",
+     "What police found in this car revealed a serial killer",
+     "Lighthouse keeper went insane after this encounter",
+     "Bizarre dashcam footage confounded police",
+     "Always open your fan mail",
+     "TOP 5 Bingeable SCARY STORIES \u2022 No Escape Edition",
+     "They saw a tall dark figure, and someone died",
+     "She stayed late at her salon and never left",
+     "The sinister video tape found on Christmas"
+    ],
+    "durations": [
+     2007,
+     1680,
+     1728,
+     2317,
+     1830,
+     2025,
+     2528,
+     1783,
+     3142,
+     2166,
+     2145,
+     2000
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 133000,
+    "min": 14000,
+    "max": 8400000,
+    "titles": [
+     "The Internet Is A Dangerous Place....",
+     "What Deploying To Afghanistan Was Really Like",
+     "Why Morbid Curiosity Is WEIRD!",
+     "How Skydiving Changed Will Smith's Life!",
+     "The Secret Reason Behind My Name 'MrBallen'",
+     "My Most Embarrassing Navy SEAL Story \ud83d\ude2d",
+     "The REAL Reason People Enjoy True Crime Stories!",
+     "The Secret Journalists Don't Tell You \ud83e\udd2b",
+     "This Keeps Me Up At Night",
+     "Nobody Can Answer This Question....",
+     "Scientists Found PROOF There\u2019s Life Outside Of Earth!",
+     "Why The Navy Seals HATE Me"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "CreepsMcPasta": {
+   "channel": "CreepsMcPasta",
+   "videos": {
+    "n": 30,
+    "median": 61500,
+    "min": 5000,
+    "max": 166000,
+    "titles": [
+     "\"The Russian Sleep Experiment\" Creepypasta -Remastered-",
+     "\"There's a Cube down the River\" Creepypasta",
+     "\"Have you ever heard of the Bub\u00e1k?\" Creepypasta",
+     "3 SCARY Reddit Horror Stories to listen to while turning on the heating because it's so damn cold",
+     "\"The Alive Internet Theory\" Creepypasta",
+     "\"I was hired to inspect an abandoned Alaskan cannery. The whistle still blows at 2 a.m.\" Creepypasta",
+     "3+ Hours of Scary r/Nosleep Horror Stories to listen to while finally playing GTA VI",
+     "\"I took a parole deal that cut 14 months off my sentence. But there was a catch.\" Creepypasta",
+     "\u201cSomething gave birth in our lambing barn. It wasn\u2019t one of our ewes.\u201d Creepypasta",
+     "\"The 72 Hour Rule\" Creepypasta",
+     "\u201cOur best-reviewed scare actor at the hayride isn\u2019t on the schedule\u201d Creepypasta",
+     "3+ Hours of CHILLING r/Nosleep Horror Stories to make your heart tingle"
+    ],
+    "durations": [
+     1084,
+     2186,
+     1721,
+     11688,
+     3718,
+     3653,
+     11863,
+     2674,
+     1670,
+     4326,
+     2875,
+     12627
+    ]
+   },
+   "shorts": {
+    "n": 9,
+    "median": 10000,
+    "min": 2500,
+    "max": 26000,
+    "titles": [
+     "He's posted 41,382 times on a DEAD forum. He thinks it's been TWO WEEKS...  #horrorstories #horror",
+     "A kid found a SECRET VAULT in Fallout 3, said \"brb\", and never came BACK...  #horror #horrorstories",
+     "His wife DIED last year. This morning he invited me in to MEET HER... #horror #creepypasta",
+     "He stopped walking for ONE second. That's all the yard NEEDED... #horror #creepypasta #horrorstories",
+     "Working on a farm made me a man, but we weren't alone...",
+     "My brother was HAUNTED by a strange SECRET before he passed. Now I need to know what...",
+     "Some STRANGE clips found on a haunted VHS tape",
+     "I stumbled upon a FAMILY SECRET while inspecting a foreclosed house",
+     "VIOLENT OWNERS aren't the SCARIEST thing about foreclosed houses"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "CompanyMan": {
+   "channel": "companyman",
+   "videos": {
+    "n": 11,
+    "median": 194,
+    "min": 30,
+    "max": 12000,
+    "titles": [
+     "iphone 4 video and camera comparison.mov",
+     "Nick Fondues Finger",
+     "Nick Vs. David",
+     "Nick Eats Jerky",
+     "Nick Eats Ledge Ants",
+     "Nick Eats Moldy Jerky",
+     "Nick Eats A Dry Erase Marker",
+     "Nick Tongues A Roach",
+     "Nick Fails, Then Wins",
+     "Nick Fails 1",
+     "The Many Faces of Rivka"
+    ],
+    "durations": [
+     44,
+     119,
+     288,
+     74,
+     114,
+     81,
+     86,
+     84,
+     108,
+     54,
+     9
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @CompanyMan: This channel does not have a shorts tab"
+   }
+  },
+  "ModernMBA": {
+   "channel": "Modern MBA",
+   "videos": {
+    "n": 30,
+    "median": 311000,
+    "min": 93000,
+    "max": 1700000,
+    "titles": [
+     "Bars Have 90% Margins. Most Still Go Broke.",
+     "How Private Equity Bought Every Gym in America",
+     "Why Buffets Suddenly Disappeared",
+     "Why Elite Colleges Need to Reject You",
+     "The $60 Omakase Is Killing the $250 One",
+     "Nobody Makes Money Renting Cars",
+     "How MLMs Make Money When Their Sellers Don't",
+     "How Microsoft Wasted $113 Billion on Xbox",
+     "Why U.S. Airlines Don't Compete on Service",
+     "How A Single Hedge Fund Killed Chipotle",
+     "Why the West Can't Build a Cheap EV",
+     "Why Movie Theaters Need Popcorn to Survive"
+    ],
+    "durations": [
+     3685,
+     2454,
+     2314,
+     2689,
+     2758,
+     1876,
+     2507,
+     2751,
+     2279,
+     2783,
+     2117,
+     1857
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @ModernMBA: This channel does not have a shorts tab"
+   }
+  },
+  "WendoverProductions": {
+   "channel": "Wendover Productions",
+   "videos": {
+    "n": 30,
+    "median": 1000000,
+    "min": 269000,
+    "max": 2300000,
+    "titles": [
+     "The Decay of the National Park Service",
+     "The Airport Lounge Race",
+     "Why There Are So Many Different Hotel Brands",
+     "Waymo vs Tesla",
+     "America's Most Illegal Military Base",
+     "Why Botswana Got So Wealthy",
+     "How the Channel Tunnel Works",
+     "Why the Ikea Business Model Wins",
+     "How Taiwan is Preparing to Get Invaded",
+     "Why Texas Wins",
+     "Why American Houses Are So Flimsy",
+     "How Private Equity Ruined American Youth Sports"
+    ],
+    "durations": [
+     1478,
+     1143,
+     1203,
+     1138,
+     1429,
+     1123,
+     1407,
+     1109,
+     1016,
+     1156,
+     847,
+     1113
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @WendoverProductions: This channel does not have a shorts tab"
+   }
+  },
+  "MagnatesMedia": {
+   "channel": "MagnatesMedia",
+   "videos": {
+    "n": 30,
+    "median": 822500,
+    "min": 265000,
+    "max": 7800000,
+    "titles": [
+     "The INSANE Truth About YouTube",
+     "The INSANE Truth About OpenAI",
+     "Thomas Edison: The IDIOT Who Changed The World",
+     "The Family That Drugged America",
+     "The Scariest Business In The World",
+     "The World\u2019s Most Wanted Woman",
+     "Diamonds: An Evil Scam",
+     "The $47 Billion Cult",
+     "The Nazi Brothers Who Started Rival Shoe Companies",
+     "The World's Most Controversial Restaurant",
+     "The Disturbing TRUTH About Vaping",
+     "The Toy That Was Accidentally A Pyramid Scheme"
+    ],
+    "durations": [
+     2374,
+     2378,
+     3156,
+     1836,
+     1168,
+     3545,
+     3030,
+     7506,
+     1615,
+     1012,
+     1648,
+     1869
+    ]
+   },
+   "shorts": {
+    "n": 29,
+    "median": 69000,
+    "min": 18000,
+    "max": 4100000,
+    "titles": [
+     "The Fugitive CEO Who Escaped In A Box",
+     "The Richest Family In Italy: From Small Bakery to Chocolate Empire",
+     "Is This Genius Or Crazy? \ud83e\udd2f",
+     "Why Post-It Notes Were a FAILURE",
+     "YouTube Is Like An Online Game... \ud83c\udfae",
+     "Crazy Richard Branson Airline Story",
+     "Why is it called a Ponzi Scheme?",
+     "Quibi: A Spectacular Disaster",
+     "The Weird TRUTH About Michelin Stars (why are they called Michelin star restaurants?)",
+     "If you think you\u2019ve made a bad choice, it could be worse\u2026",
+     "10k steps a day is a LIE \ud83d\ude31",
+     "\"Entrepreneur Morning Routines\" Are INSANE"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "ColdFusion": {
+   "channel": "ColdFusion",
+   "videos": {
+    "n": 30,
+    "median": 1000000,
+    "min": 157000,
+    "max": 2900000,
+    "titles": [
+     "Volkswagen is in Serious Crisis",
+     "Why Xbox is Dying",
+     "Something Strange is Going on With NVIDIA",
+     "The NVIDIA Scandal Goes Deeper than You Think",
+     "How 3 Million People Got Locked Out of their Bank",
+     "The Man Who Refused to be a Trillionaire",
+     "Why Apple Seems Confused",
+     "Why Everyone Stopped Buying GoPro",
+     "Bill Gates\u2019 Daughter is in Trouble",
+     "AI Keeps Pissing Off Mathematicians",
+     "The AI Industry is a Complete Mess",
+     "How to lose $35 Billion Dollars Betting on AI"
+    ],
+    "durations": [
+     1387,
+     1471,
+     1133,
+     1583,
+     984,
+     1540,
+     744,
+     1318,
+     1068,
+     1337,
+     1284,
+     1342
+    ]
+   },
+   "shorts": {
+    "n": 9,
+    "median": 48000,
+    "min": 23000,
+    "max": 95000,
+    "titles": [
+     "Microsoft\u2019s $1 Billion Phone Disaster",
+     "How Selling A Smartphone For $4 Unsurprisingly Was a Scam",
+     "How Motorola Made The First Modern CPU",
+     "The Origins of DeepSeek",
+     "Australia\u2019s Banking System is Risky",
+     "Music is being stolen by AI",
+     "statement",
+     "Artificial Heart",
+     "Pitfalls of AI Coding"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "BusinessCasual": {
+   "channel": "Business Casual",
+   "videos": {
+    "n": 30,
+    "median": 412500,
+    "min": 176000,
+    "max": 5300000,
+    "titles": [
+     "Why I'm Suing YouTube.",
+     "J.P. Morgan Documentary: How One Man Financed America",
+     "How Starbucks Really Became A Coffee Giant",
+     "The War of Dirty Tricks: How Richard Branson Defeated British Airways",
+     "The Biggest Stock Bubble You\u2019ve Never Heard Of: The Souk Al-Manakh Meltdown",
+     "America's Forgotten Titan: George Westinghouse",
+     "How Andrew Carnegie Became The Richest Man In The World",
+     "How Nokia Went From Phone Titan To Obsolete",
+     "How Stripe Built A $35 Billion Company",
+     "The Rise of Airbnb: From Airbeds to Billions",
+     "How the Swiss Protected Hitler's Gold",
+     "How China Is Profiting Billions From the Trade War"
+    ],
+    "durations": [
+     6466,
+     2422,
+     1077,
+     698,
+     622,
+     1432,
+     840,
+     530,
+     462,
+     537,
+     490,
+     353
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @BusinessCasual: This channel does not have a shorts tab"
+   }
+  },
+  "Psych2Go": {
+   "channel": "Psych2Go",
+   "videos": {
+    "n": 30,
+    "median": 103000,
+    "min": 33000,
+    "max": 648000,
+    "titles": [
+     "Is Living Still Worth it? (Don't Click Away)",
+     "What Being Touch Starved Feels Like | An Animated Short Film",
+     "Is it Friendship or Something Else?",
+     "It's Normal to Fall in Love With Fictional Characters \u2014 Here's Why",
+     "Dating Someone Who's Been Hurt Before (Audio Fixed)",
+     "Unspoken Rules of Dating Someone Who\u2019s Been Hurt",
+     "You're NOT As BAD as You THINK You Are (Watch Till The End)",
+     "When Everything Hurts So Much | An Animated Short Film",
+     "You\u2019re TOO Self-Aware\u2026 and It\u2019s Hurting You",
+     "7 Subtle Habits of People Who See Right Through Everyone",
+     "Smart People Can't Find Love. Here's Why",
+     "Traumatic Intelligence, the \"Rarest Type\" Discourse"
+    ],
+    "durations": [
+     556,
+     276,
+     1133,
+     440,
+     658,
+     658,
+     430,
+     172,
+     367,
+     392,
+     357,
+     330
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": null,
+    "min": null,
+    "max": null,
+    "titles": [
+     "Dating: Then vs. Now \u2013 Did We Lose Romance?",
+     "Should We Launch This Idea For Mental Health?",
+     "How to Improve Your Mental Health with Psych2Go",
+     "What Type of Intelligence Do You Have?",
+     "Why You Can't Stop Overthinking (Let's Figure It Out Together)",
+     "Psychology of Nostalgia: How Memories Affect Our Well-being",
+     "Day in the Life of a Psych2Go Animator @rosie lam",
+     "If You\u2019re Born in April\u2026 Watch This",
+     "You're Not Lazy, It's Something DARKER",
+     "The Benefits of Crying #psychology",
+     "Crying Easily Isn't Weakness; It Means You've Been Strong for Too LONG",
+     "ADHD & Anxiety  Are You Struggling With Both?"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "theschooloflifetv": {
+   "channel": "The School of Life",
+   "videos": {
+    "n": 30,
+    "median": 96000,
+    "min": 45000,
+    "max": 338000,
+    "titles": [
+     "The Weirdness and Unfairness of our Faces",
+     "How Emotional Maturity Changes Who You Can Actually Love",
+     "Being Betrayed In Love",
+     "Learn to Forget Your Ex",
+     "Why We Don\u2019t Have Much Choice in Dating (Despite the Apps)",
+     "Why Love NEVER Lasts FOREVER",
+     "Why Heartbreak Can Be the Making of You",
+     "How to See the Miraculous Beauty in Everyday Life",
+     "The Childish Behavior That Ruins Adult Relationships",
+     "What Years of Heartbreak Actually Teach Us",
+     "Why Every Couple Struggles With Closeness and Distance",
+     "Why Heartbroken People Make the Best Lovers"
+    ],
+    "durations": [
+     444,
+     299,
+     227,
+     148,
+     170,
+     141,
+     223,
+     283,
+     231,
+     344,
+     292,
+     176
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 45000,
+    "min": 14000,
+    "max": 187000,
+    "titles": [
+     "Why Heartbroken People Make the Best Lovers",
+     "The Importance of Soft Toys",
+     "Why Maslow's Hierarchy Of Needs Matters",
+     "The challenges of Separateness and Togetherness",
+     "Why Heartbreake Can Be the Making of You",
+     "You Are Living in the Greatest Museum in the World",
+     "The Importance of a Breakdown",
+     "Not Liking One's Looks",
+     "The Problem with Over-Friendly People #theschooloflife #animation #friendship",
+     "The Darkest Truth About Love #theschooloflife #animation #love",
+     "How To Know Yourself",
+     "What We Owe To Those Who Loved Us In Our Childhood"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "CharismaonCommand": {
+   "channel": "Charisma on Command",
+   "videos": {
+    "n": 30,
+    "median": 340000,
+    "min": 45000,
+    "max": 4000000,
+    "titles": [
+     "The Real Reason You\u2019ve Lost Your Sense of Purpose",
+     "I\u2019m 39. Here\u2019s What I Wish I Knew at 30",
+     "This Belief Makes You Immune To Disrespect",
+     "This Is How Charismatic People Handle Conflict",
+     "The Real Secret to Having Aura (It\u2019s Not What You Think)",
+     "Give me 8 Minutes and I'll Show You How To Build Confidence",
+     "The Psychology That Disarms Emotional Games",
+     "Give Me 7 Minutes and I\u2019ll Make You Dangerously Good at Small Talk",
+     "When Someone Intimidates You, Do This...",
+     "How To Be Confident Under Pressure (Even if You're Shy)",
+     "The 3 Traits That Make You Impossible to Ignore",
+     "Matthew McConaughey\u2019s #1 Charisma Skill"
+    ],
+    "durations": [
+     301,
+     1212,
+     668,
+     567,
+     596,
+     490,
+     802,
+     460,
+     862,
+     559,
+     878,
+     990
+    ]
+   },
+   "shorts": {
+    "n": 9,
+    "median": 929000,
+    "min": 334000,
+    "max": 9700000,
+    "titles": [
+     "How To Deal With Insults",
+     "How To Turn Awkwardness Into Confidence",
+     "Make Someone Regret Disrespecting You",
+     "3 Habits That Make People Dislike You",
+     "How To Make Someone Regret Interrupting You",
+     "3 Jokes That Make You Instantly Likable",
+     "This Joke Makes You Instantly Likable",
+     "This Habit Instantly Makes You More Attractive",
+     "How To Deal With Insults"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "BrainCraft": {
+   "channel": "BrainCraft",
+   "videos": {
+    "n": 30,
+    "median": 31000,
+    "min": 8400,
+    "max": 138000,
+    "titles": [
+     "How much sleep do you actually need?",
+     "3 studies that proved me wrong",
+     "Why your brain feels different at 11pm",
+     "Why exhausted parents don\u2019t sleep",
+     "I'm sick of this health trend (A sleep scientist's POV)",
+     "Are White Noise Machines a Scam?",
+     "I spent my PhD asking people why they stay up late",
+     "The honest truth about screens at bedtime (it\u2019s not what you think)",
+     "You Don\u2019t Think About 67% of Your Behavior",
+     "I Put ChatGPT 5\u2019s \u2018PhD Intelligence\u2019 to the Test",
+     "Why Every Adult Needs a Bedtime",
+     "I finished my PhD. Now what?"
+    ],
+    "durations": [
+     701,
+     678,
+     447,
+     657,
+     859,
+     964,
+     950,
+     560,
+     567,
+     827,
+     638,
+     244
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 9900,
+    "min": 6500,
+    "max": 36000,
+    "titles": [
+     "I analysed 4 years of my sleep data to test the 8-hour rule",
+     "AI content is ruining the internet",
+     "Has sleep become overcomplicated? #shorts",
+     "Why do we keep changing the clocks? #shorts",
+     "What is *actually* keeping us up at night?",
+     "Your personality shapes your sleep (here's how)",
+     "Why is nobody talking about this sleep condition?",
+     "the last thing an inventor does before bed ft. @Ruth Amos",
+     "This is the worst option for your sleep (you can stop it) #shorts",
+     "Does white noise actually help you sleep? #Shorts",
+     "When #sleepmaxxing goes too far",
+     "This viral morning routine is fake & we're still mad #shorts"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "PsychologyinSeattle": {
+   "channel": "Psychology In Seattle",
+   "videos": {
+    "n": 30,
+    "median": 9400,
+    "min": 2600,
+    "max": 37000,
+    "titles": [
+     "Confessions of a Killer",
+     "90 Day Last Resort S3 #41 (Sycophantic AI) Therapist Reacts",
+     "Where Did the Serial Killers Go? (2021 Rerun)",
+     "Couples Therapy - Shay & Maeve #2 (Being a burden) Therapist Reacts",
+     "90 Day Last Resort S3 #40 (Fight) Therapist Reacts",
+     "Borderline, Narcissism, Avoidant, and Dependent Personality Disorders (2020 Rerun)",
+     "Couples Therapy - Shay & Maeve #1 - Therapist Reacts",
+     "The 7 Types of AI Psychosis",
+     "Love Is Blind S11 #69 (Your Takes) Therapists Reacts",
+     "Love Is Blind S11 #68 (Rob Interview) Therapists Reacts",
+     "Love Is Blind S11 #67 (John Apologizes) Therapists Reacts",
+     "Love Is Blind S11 #66 (It Was Hurtful) Therapists Reacts"
+    ],
+    "durations": [
+     4043,
+     1040,
+     3256,
+     699,
+     672,
+     4214,
+     551,
+     7963,
+     745,
+     410,
+     478,
+     431
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 9050,
+    "min": 2800,
+    "max": 75000,
+    "titles": [
+     "Oscar Party improv!",
+     "Let's do this!   #loveisblind",
+     "This is objectively terrible",
+     "Toxic exes",
+     "Stop Accusing, Start Owning",
+     "Romantic Triggering",
+     "Parenting Differences",
+     "Overprotective Parenting",
+     "Not Codepedent",
+     "Learning from Apologies",
+     "Love Is Blind - Raven and SK - (Pursuer/Distancer)",
+     "It's okay to be hurt"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "JaredOwen": {
+   "channel": "Jared Owen",
+   "videos": {
+    "n": 30,
+    "median": 4850000,
+    "min": 544000,
+    "max": 23000000,
+    "titles": [
+     "How the Orion Spacecraft works",
+     "How a Boat-Lifting Wheel works",
+     "How does a Spiral Escalator work?",
+     "How did the Lunar Roving Vehicle work? (NASA)",
+     "How does a Spacesuit work? (NASA)",
+     "Building the Space Station Truss Structure",
+     "New Shepard Rocket: Space and Back in 10 minutes",
+     "How Roller Coasters Actually Work",
+     "What's inside Tower Bridge? (London, England)",
+     "How does a Space Telescope work?  (Hubble and Webb)",
+     "How does a 3D Printer work? (A1 by Bambu Lab)",
+     "What's inside of the Gateway Arch? (St. Louis, Missouri)"
+    ],
+    "durations": [
+     884,
+     1035,
+     717,
+     969,
+     782,
+     1159,
+     999,
+     950,
+     907,
+     1175,
+     996,
+     936
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 73500,
+    "min": 30000,
+    "max": 2300000,
+    "titles": [
+     "Why are Spiral Escalators so rare?",
+     "Entry Descent and Landing on Mars! #nasa #space",
+     "Parts Of The Space Shuttle #nasa",
+     "A Typical Space Shuttle Mission | #nasa",
+     "Journey to the Space Station (Crew Dragon)",
+     "Why they built the Vehicle Assembly Building",
+     "Space Needle in the 1960s",
+     "Mars Rover Perseverance",
+     "Parts of an Escalator",
+     "Elisha Otis Safety Elevator",
+     "Electric Motors and Electricity",
+     "What can a 3D Printer create?"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "RealEngineering": {
+   "channel": "Real Engineering",
+   "videos": {
+    "n": 30,
+    "median": 1800000,
+    "min": 467000,
+    "max": 4800000,
+    "titles": [
+     "A New Way to Achieve Nuclear Fusion",
+     "What Is Worth Saving Before the ISS Deorbits?",
+     "The Rise and Fall of the Concorde",
+     "The Plane That's 38% Nose",
+     "NASA\u2019s Next Monster Telescope",
+     "How We Could Reach Proxima Centauri B in 20 Years",
+     "Sagrada Familia - Full Documentary",
+     "The Kurzgesagt Situation is Insane",
+     "Reading StarCloud\u2019s Whitepaper So You Don\u2019t Have To",
+     "The Dark Side of the World\u2019s Lightest Structural Metal",
+     "The Insane Engineering of the V-22 Osprey",
+     "How NASA Discovered a Military Base under Greenland"
+    ],
+    "durations": [
+     1437,
+     1259,
+     2409,
+     1216,
+     1311,
+     1075,
+     1459,
+     696,
+     1261,
+     908,
+     1388,
+     1302
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 471000,
+    "min": 104000,
+    "max": 8900000,
+    "titles": [
+     "The Forbidden Alloy of WW2",
+     "This isn\u2019t the original Statue of Liberty",
+     "$1 vs $50 Phone Charger. What\u2019s the difference?",
+     "The V-22\u2019s prototype was even more dangerous",
+     "Why the Nokia 3310 was so Durable",
+     "How American Tanks are being Destroyed in Ukraine",
+     "Tank Engines are Weird",
+     "The ISS would be uninhabitable without this",
+     "Dude where\u2019s my space station?",
+     "The Weird Orbit of the ISS",
+     "The Most Dangerous Space Walk",
+     "Project Orion: A Nuclear Pulse Rocket"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "PracticalEngineeringChannel": {
+   "channel": "Practical Engineering",
+   "videos": {
+    "n": 30,
+    "median": 1200000,
+    "min": 310000,
+    "max": 5600000,
+    "titles": [
+     "How Runaway Truck Ramps Work",
+     "Why Are There So Many Different Transmission Towers?",
+     "My First Mistake as an Engineer",
+     "Windows Are Absurd",
+     "Whatever Happened to Fire Escapes?",
+     "The Hidden Engineering of Pressure Regulators",
+     "Every US Electrical Outlet Explained",
+     "Stopping the Unstoppable",
+     "Are Beavers Actually Good at Dams?",
+     "The Grid That Doubles the Strength of the Ground",
+     "What's Under Your Feet in New York City?",
+     "The Mind-Blowing Flaw That Flooded New Orleans"
+    ],
+    "durations": [
+     1059,
+     1357,
+     469,
+     1469,
+     1087,
+     994,
+     1293,
+     946,
+     1155,
+     1108,
+     1352,
+     1474
+    ]
+   },
+   "shorts": {
+    "n": 17,
+    "median": 560000,
+    "min": 139000,
+    "max": 3200000,
+    "titles": [
+     "3 Million!",
+     "Name That Infrastructure (Ep. 16) #shorts",
+     "Name That Infrastructure (Ep. 15) #shorts",
+     "Name That Infrastructure (Ep. 14) #shorts",
+     "Name That Infrastructure (Ep. 13) #shorts",
+     "Name That Infrastructure (Ep. 12) #shorts",
+     "Name That Infrastructure (Ep. 11) #shorts",
+     "Name That Infrastructure (Ep. 10) #shorts",
+     "Name That Infrastructure (Ep. 9) #shorts",
+     "Name That Infrastructure (Ep. 8) #shorts",
+     "Name That Infrastructure (Ep. 7) #shorts",
+     "Name That Infrastructure (Ep. 6) #shorts"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "Animagraffs": {
+   "channel": "Animagraffs",
+   "videos": {
+    "n": 30,
+    "median": 3000000,
+    "min": 52000,
+    "max": 19000000,
+    "titles": [
+     "How the Grumman F-14 Tomcat Works",
+     "How Nuclear Power Works",
+     "How a Trans-Atlantic Steam Ship Worked",
+     "How I recreated the Golden Gate Bridge (historical research + 3D modeling)",
+     "How the Golden Gate Bridge Works",
+     "How I recreated Hoover Dam in 3D (historical accuracy, research, modeling, and more)",
+     "How Hoover Dam Works",
+     "My Custom 3D Tools & Workflow for Creating Animagraffs (Blender)",
+     "How an Off-Road Racing Trophy Truck Works (Baja 1000)",
+     "How a 16th Century Explorer's Sailing Ship Works",
+     "How a Helicopter Works (Bell 407)",
+     "How I reconstructed the SR-71 Blackbird (in-depth research, 3D modelling, animation, and more)"
+    ],
+    "durations": [
+     2760,
+     2807,
+     4950,
+     2918,
+     5066,
+     2977,
+     3960,
+     3083,
+     2137,
+     2468,
+     3330,
+     2374
+    ]
+   },
+   "shorts": {
+    "n": 11,
+    "median": 99000,
+    "min": 47000,
+    "max": 1200000,
+    "titles": [
+     "How an airliner APU (auxiliary power unit) works",
+     "How airplane \"air brakes\" (thrust reversers) work",
+     "What the underlying frame of an airliner looks like",
+     "How airliner windows work",
+     "How airplane doors work",
+     "How planes control pitch (front to back angle)",
+     "How airplane flaps work",
+     "How airplane flight control surfaces work",
+     "How airplane landing gear works",
+     "How airliner brakes work",
+     "Airplane static dischargers"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "TheB1M": {
+   "channel": "The B1M",
+   "videos": {
+    "n": 30,
+    "median": 1300000,
+    "min": 446000,
+    "max": 4700000,
+    "titles": [
+     "America Spent $700M on This (And Then Scrapped It)",
+     "Will LAX's $3BN Train be Ready for The Olympics?",
+     "Why The World\u2019s Biggest Machine Was Shut Down (Again)",
+     "Los Angeles has a $1.8BN Olympic Headache",
+     "Russia\u2019s Desperate Fight to Stay in the Space Race",
+     "Why This $13BN Desert Railway Will Transform Abu Dhabi",
+     "This Will Be The World\u2019s Largest Urban Park",
+     "This US City May Need to be Completely Evacuated",
+     "London's New Supertall Skyscraper is Coming",
+     "Hong Kong Is Building an $8BN Groundscraper",
+     "Turkey's $25BN Nuclear Megaproject Built By Russia",
+     "Inside the World's Longest-Running Construction Project"
+    ],
+    "durations": [
+     987,
+     816,
+     1167,
+     990,
+     845,
+     861,
+     946,
+     1043,
+     1155,
+     634,
+     847,
+     1701
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 65500,
+    "min": 20000,
+    "max": 407000,
+    "titles": [
+     "Why NASA Abandoned a $2.7BN Moon Launcher",
+     "Can LA Complete Its $3BN Skylink Before 2028?",
+     "Inside The Large Hadron Collider's $2BN UPGRADE",
+     "Can LA Fix It's $1.8BN GRAFFITI Towers?",
+     "Russia's Most REMOTE Megaproject",
+     "The UAE's New Passenger Railway",
+     "Saudi Arabia is Planting a MILLION Trees In The DESERT",
+     "New Orleans May Need to be FULLY RELOCATED",
+     "Why LONDON's Construction Projects Are So COMPLEX",
+     "Russia is Building a Nuclear Power Plant Inside NATO",
+     "The World's OLDEST Construction Project",
+     "The World's MOST DANGEROUS Demolition Project"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "fern-tv": {
+   "channel": "fern",
+   "videos": {
+    "n": 30,
+    "median": 4750000,
+    "min": 2400000,
+    "max": 12000000,
+    "titles": [
+     "The Hunt for the Dark Web\u2019s Worst Criminals",
+     "The Worst New YouTube Sponsor",
+     "The iPhone Battery Conspiracy",
+     "The Scariest Movement in America",
+     "How the Internet Exposed a $10,000,000 Scam",
+     "NATO's Plan If Russia Attacks Tomorrow",
+     "The Stoner Kids Dealing Guns to the Army",
+     "How Teenagers Got Past America's Toughest Security",
+     "The Strangest Place on the Internet",
+     "The Scariest Building in Europe",
+     "The Most Disgusting Influencer Campaign of 2026",
+     "Why El Mencho Was So Hard to Catch"
+    ],
+    "durations": [
+     1528,
+     2231,
+     2239,
+     3090,
+     2890,
+     1052,
+     2808,
+     7036,
+     2813,
+     1490,
+     1249,
+     1550
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @fern-tv: This channel does not have a shorts tab"
+   }
+  },
+  "BarelySociable": {
+   "channel": "Barely Sociable",
+   "videos": {
+    "n": 30,
+    "median": 2100000,
+    "min": 622000,
+    "max": 13000000,
+    "titles": [
+     "The Informant's Gambit - A Darknet Mystery",
+     "The Pemberton Incident - An Unsolved Mystery",
+     "The Dark Side Of Antarctica",
+     "Inside The Illicit World Of iPhone Trafficking",
+     "The Music Industry\u2019s Darkest Secret",
+     "The Cryptic Last Words Sent From A World Famous Yacht",
+     "The Book Tied To 75,000 Disappearances",
+     "The Most Corrupt Investigation In Aviation History - The Mysterious Fate Of Pan Am Flight 7",
+     "How A Lost FBI Tape Surfaced On YouTube Ft. BlameItOnJorge",
+     "The Scientist That \"Discovered Antigravity\" Then Disappeared Completely - An Unsolved Mystery",
+     "Dream - The Infiltration Of The Dark Net",
+     "The Bizarre Disappearance Of A Canadian CEO - An Unsolved Mystery"
+    ],
+    "durations": [
+     11876,
+     2896,
+     1462,
+     2051,
+     4990,
+     2188,
+     1649,
+     2884,
+     1917,
+     1346,
+     3421,
+     1824
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @BarelySociable: This channel does not have a shorts tab"
+   }
+  },
+  "LEMMiNO": {
+   "channel": "LEMMiNO",
+   "videos": {
+    "n": 30,
+    "median": 6400000,
+    "min": 336000,
+    "max": 43000000,
+    "titles": [
+     "Shouting at Stars: A History of Interstellar Messages",
+     "The Unbreakable Kryptos Code",
+     "5,000,000 - Q&A",
+     "The Kennedy Assassination: Inside the Book Depository",
+     "Bygone Visions of Cosmic Neighbors",
+     "Seas #TeamSeas",
+     "The Enduring Mystery of Jack the Ripper",
+     "4,000,000 - Q&A",
+     "Consumed by the Apocalypse",
+     "Extraordinary Until Proven Otherwise",
+     "The Search For D. B. Cooper",
+     "The Lost Colony of Roanoke"
+    ],
+    "durations": [
+     8856,
+     2821,
+     1006,
+     5891,
+     2051,
+     154,
+     4149,
+     637,
+     1579,
+     1665,
+     1767,
+     1673
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @LEMMiNO: This channel does not have a shorts tab"
+   }
+  },
+  "Nexpo": {
+   "channel": "Nexpo",
+   "videos": {
+    "n": 30,
+    "median": 3750000,
+    "min": 1400000,
+    "max": 12000000,
+    "titles": [
+     "The Internet's Deepest Rabbit Hole",
+     "The Darkest Game I've Ever Played",
+     "The Horror Games that Haunt Me",
+     "Disturbing Things from Around the Internet [Vol. 15]",
+     "The Darkest Audio on the Internet [1]",
+     "Finland's Most Sinister Unsolved Mystery",
+     "The \"Real Blair Witch\" Incident",
+     "What Happened to the Sodder Children?",
+     "The Dark Side of Reddit [3]",
+     "Siberia's Strangest Unsolved Mystery",
+     "The Darkest Lost Media [Vol. 3]",
+     "Oakburn and the Misery of 1997"
+    ],
+    "durations": [
+     3094,
+     10859,
+     5381,
+     3029,
+     1648,
+     2203,
+     1899,
+     2789,
+     2171,
+     2459,
+     3000,
+     4690
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @Nexpo: This channel does not have a shorts tab"
+   }
+  },
+  "Wendigoon": {
+   "channel": "Wendigoon",
+   "videos": {
+    "n": 30,
+    "median": 2700000,
+    "min": 1200000,
+    "max": 7800000,
+    "titles": [
+     "The Obelisk & the Monsters We Can't Remember",
+     "The Final Horrors of the Cryptid Iceberg",
+     "The Abyss of the Cryptid Iceberg",
+     "The Depths of the Cryptid Iceberg",
+     "The Cryptid Iceberg Returns",
+     "The Deadliest Domestic Bombing - The Hate & History of Timothy McVeigh",
+     "The Backrooms Movie Analysis - The Monsters We Make",
+     "Behind the Backrooms - An On Set Interview w/ Kane Parsons",
+     "The Strange Unsolved Disappearances that Still Haunt Me",
+     "The Backrooms: A Frontier of Fear -  Kane Pixels\u2019 Series & Movie Theories & Analysis",
+     "Angel Engine - Analog Horror AI Slop or Hidden Gem?",
+     "Carry The Fire - The Hopeless World of Cormac McCarthy's The Road"
+    ],
+    "durations": [
+     5969,
+     6888,
+     6864,
+     8977,
+     7066,
+     14867,
+     6592,
+     2271,
+     4094,
+     12094,
+     6957,
+     14283
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] @Wendigoon: This channel does not have a shorts tab"
+   }
+  },
+  "JohnnyHarris": {
+   "channel": "Johnny Harris",
+   "videos": {
+    "n": 30,
+    "median": 3650000,
+    "min": 680000,
+    "max": 8100000,
+    "titles": [
+     "The REAL reason the ocean is rising",
+     "How One River Built Egypt",
+     "The REAL reason China built so much",
+     "What I've been working on all year",
+     "The world's most extreme places, explained",
+     "I don't get democracy",
+     "How Money Actually Works",
+     "The American war machine, explained",
+     "The REAL reason the US can\u2019t beat Iran",
+     "Oligarchy is worse than you think",
+     "The Real Story Behind the Mormon Church",
+     "China\u2019s Dirty Money Problem, Explained"
+    ],
+    "durations": [
+     2437,
+     2487,
+     3026,
+     108,
+     10824,
+     3071,
+     10711,
+     11596,
+     2371,
+     2927,
+     7808,
+     1998
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 117000,
+    "min": 11000,
+    "max": 1000000,
+    "titles": [
+     "We've got rats",
+     "How I made The Human Element with @Slackhq #slackpartner",
+     "I didn't know the Nubian story. This episode opened my eyes",
+     "Was it the honey wine or the jet lag?",
+     "Iz reminding me about the number one rule in life: don't swim with hippos",
+     "I discovered the limits of my intellectual curiosity. The Human Element is what comes next",
+     "I could not stop eating these mangos",
+     "This is life along the Nile",
+     "Floating down the world\u2019s longest river",
+     "How the Nile created a civilization",
+     "Meta glasses? Woof.",
+     "I can put stuff on a page. Iz makes it work."
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UCphTF9wHwhCt-BzIq-s4V-g": {
+   "channel": "What If",
+   "videos": {
+    "n": 30,
+    "median": 392000,
+    "min": 95000,
+    "max": 2700000,
+    "titles": [
+     "Why AI robots will own you in the next 10 years",
+     "What If Your Reaction Time Got 10x Faster (and Then Everything Else Did Too)?",
+     "TON-618 is stranger than we think...",
+     "Why it\u2019s impossible to go above and below the Solar System",
+     "The Insane Megastructure We Could Build in 31 Years",
+     "What If Earth Had Rings Like Saturn?",
+     "The Rarest Space Events We'll See In Our Lifetime (and the Ones We'll Unfortunately Miss)",
+     "What If Gravity Got 1% Stronger Every Second?",
+     "What If all Glaciers Melted, INSTANTLY (Hour by Hour)",
+     "What If Pangea Still Existed Today?",
+     "You Are Alive to Watch the Space Station Fall From the Sky",
+     "What If All the Oceans Disappeared Overnight?"
+    ],
+    "durations": [
+     1788,
+     1365,
+     1527,
+     1479,
+     1535,
+     1265,
+     1438,
+     1500,
+     1309,
+     1469,
+     1486,
+     1343
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 43000,
+    "min": 10000,
+    "max": 966000,
+    "titles": [
+     "What Will Earth Be Like 100 Years From Now? #Shorts #Future #Earth #Science #Technology #Humanity",
+     "What If These Exoplanets Orbited Our Sun? #Shorts #Exoplanets #Sun #Space #Science",
+     "What If You Were 10x Stronger and Faster? #Shorts #Superpower #Superhuman #Science #Body",
+     "What If Aliens Are Hiding In Antarctica? #Shorts #Aliens #Antarctica #UFO",
+     "What If Earth Gradually Came to a Standstill? #Shorts #Earth #Science #Gravity",
+     "What If Earth Collided With Mars? #Shorts #Earth #Mars #Space #Science",
+     "What If You Jumped Into Saturn's Rings? #Shorts #Saturn #Space #Astronomy #Science",
+     "What If You Were Swallowed By A Whale? #Shorts #Whale #Animals #Ocean",
+     "How Many Suns Fit Inside the Universe's Biggest Black Hole? #Shorts #BlackHole #Space #Science",
+     "What If 3I/Atlas Collided With Earth? #Shorts #Comet #Space",
+     "What If We Swapped Our Moon With Other Moons in the Solar System? #Shorts #Moon #SolarSystem #Space",
+     "What If Betelgeuse Replaced Our Sun? #Betelgeuse #Sun #SolarSystem #Space #Shorts"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UChFs0d8syPIK6x8q4C6BrJw": {
+   "channel": "Nutshell Animations",
+   "videos": {
+    "n": 30,
+    "median": 113500,
+    "min": 43000,
+    "max": 570000,
+    "titles": [
+     "NUTSHELL\u2019S MEGA NUT 2026",
+     "Nutshell's Mega Nut #51 (Animation Memes)",
+     "Nutshell's Mega Nut #50 (Animation Memes)",
+     "FOOD",
+     "Nutshell's Mega Nut #49 (Animation Memes)",
+     "Clapped \ud83e\udee3",
+     "Nutshell's ULTRA NUT #4 (Animation Memes)",
+     "Relationship Goals \ud83d\ude0f",
+     "Nutshell's Mega Nut #48 (Animation Memes)",
+     "Parenting \ud83d\ude33",
+     "Animation Vs Original | Nutshell Animations #34",
+     "Animals"
+    ],
+    "durations": [
+     9803,
+     238,
+     386,
+     68,
+     399,
+     55,
+     6548,
+     51,
+     901,
+     56,
+     699,
+     70
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 997500,
+    "min": 311000,
+    "max": 12000000,
+    "titles": [
+     "Stand Up \ud83d\ude1c (Animation Meme) Anim: @LazieLamb  #shorts",
+     "Commas Matter \ud83d\ude05 (Animation Meme) Anim: Mansurella #shorts",
+     "Birthday Month \ud83d\ude05 (Animation Meme) Anim: RedFlowerCrown #shorts",
+     "When Friends Work Together \ud83d\ude2d (Animation Meme) Anim: @LazieLamb  #shorts",
+     "I Love You Mom \ud83e\udd70 (Animation Meme) Anim: Mansurella #shorts",
+     "Feeling Tremendous \ud83d\ude2e\u200d\ud83d\udca8 (Animation Meme) Anim: Thatry_guy #shorts",
+     "Boring Threat \ud83d\ude05 (Animation Meme) Anim: RedFlowerCrown #shorts",
+     "Virus \ud83e\udd14 (Animation Meme) Anim: Don_Wakamole #shorts",
+     "Your Posture \ud83d\ude33 (Animation Meme) Anim: RedFlowerCrown #shorts",
+     "I\u2019m Drink \ud83e\udd74 (Animation Meme) Anim: RedFlowerCrown #shorts",
+     "Dora Be Like \ud83d\ude05 (Animation Meme) Anim: RedFlowerCrown #shorts",
+     "If A Bull\u2026 \ud83e\udd14 (Animation Meme) Anim: Don_Wakamole #shorts"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UCPRmoN_Oq-20XBTQfagEOJA": {
+   "channel": "Zeck Felms",
+   "videos": {
+    "n": 17,
+    "median": 284000,
+    "min": 96000,
+    "max": 2100000,
+    "titles": [
+     "Everytime the subtitles guy FREAKS OUT for no reason",
+     "Zeck Felms Vs Original",
+     "Zeck Felms but everytime he doesn't make sense it gets crazier",
+     "\"How To Win\" Zeck Felms Best Videos Compilation",
+     "Ranking Top 100 Zeck Felms Videos",
+     "Spiderman: The Wrong Day (Official Trailer)",
+     "How Zeck Felms Was Born (feat Zack D. Films)",
+     "Iran Vs United States - Military Comparison",
+     "Who is The Fastest Celebrity?",
+     "Every Way to (NOT) Use a German Sticky Grenade",
+     "EXPOSING that Mr. Beast is NOT Human",
+     "TOP 20 Fastest Animals on Earth"
+    ],
+    "durations": [
+     517,
+     491,
+     1937,
+     497,
+     1816,
+     114,
+     322,
+     94,
+     65,
+     140,
+     74,
+     141
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 1700000,
+    "min": 423000,
+    "max": 20000000,
+    "titles": [
+     "How To Build A Mom-Proof Room \ud83c\udfae\ud83d\udeaa",
+     "The Farmer Printed Eyes on Cows \ud83d\udc04\ud83d\ude31",
+     "Fireworks Mistakes Parents Should Know \ud83d\ude31\u26a0\ufe0f",
+     "How To Play GTA 6 Correctly \ud83c\udfae\ud83d\ude31",
+     "Can You Drown In Quicksand? \ud83c\udfdc\ufe0f\ud83d\ude28",
+     "How The Belt Gun Works \ud83d\udd2b\ud83d\ude31",
+     "Bouncy Castle Mistakes Parents Should Know \ud83c\udff0\u26a0\ufe0f",
+     "How To Pop a Balloon With a Camera Flash \ud83d\ude31",
+     "Airplane Mistakes Parents Should Know \u2708\ufe0f\u26a0\ufe0f",
+     "How To Win Limbo Everytime \ud83d\udd7a",
+     "The Ship Of Theseus Paradox \ud83d\ude35\u200d\ud83d\udcab",
+     "The 5 Monkeys Experiment \ud83d\ude31\ud83d\udc12"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UCOch_vMp7AKaiGE7e6kSHfg": {
+   "channel": "How to Survive Show",
+   "videos": {
+    "n": 30,
+    "median": 187000,
+    "min": 9200,
+    "max": 2300000,
+    "titles": [
+     "She Survived the Deadliest Plane Crash in History: The Tenerife Disaster",
+     "They Survived The Deadliest Gangs",
+     "Why He Didn't Survive: The Kim Jong Nam Story",
+     "Americans Trapped In The Worst Russian Prisons",
+     "Burn Alive or Jump 100 feet Into the North Sea: The Piper Alpha Tragedy",
+     "When a Halloween Crowd Became a Death Trap: The Itaewon Tragedy",
+     "Surviving America's Deadliest Prisons",
+     "50 Kids Trapped on a Bus During a Bridge Collapse: The Minneapolis Tragedy",
+     "Why a Former US Soldier Blew Up a Federal Building Full of Children",
+     "Why You Won\u2019t Survive The Philippines Deadliest Prisons",
+     "Trapped In a 30-Inch Oil Pipe: The Paria Diving Tragedy",
+     "Surviving the Deadliest Mall Collapse: The Sampoong Story"
+    ],
+    "durations": [
+     1339,
+     1206,
+     1420,
+     1547,
+     1311,
+     1353,
+     5764,
+     1346,
+     1208,
+     1831,
+     1123,
+     1222
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 5750,
+    "min": 785,
+    "max": 47000,
+    "titles": [
+     "12 Hostages\u2019 Daring Escape Through Haiti\u2019s Thorny Wilderness #Shorts #Escape #Haiti #TrueStory",
+     "The Downfall of Kim Jong-nam: From \"Golden Boy\" to Outcast #Shorts #NorthKorea #KimJongUn",
+     "One Drunken Night in Moscow Became a 9-Year Prison Sentence #Shorts #Russia #Prison",
+     "When the Ground Gives Way: Brooklyn Disaster #Shorts #Safety #NYC",
+     "Piper Alpha Inferno: Ed\u2019s Desperate Fight to Survive #Shorts #OilRig #Pipeline",
+     "When a Halloween Crowd Became a Death Trap: The Itaewon Tragedy #Shorts #SouthKorea #Itaewon",
+     "A Learjet Nosedived in Florida\u2026 With Zero Survivors #Shorts #PlaneCrash #Plane",
+     "How Alcatraz Escapees Fooled Guards With DUMMY HEADS #Shorts #Alcatraz #Prison #PrisonEscape",
+     "Tragedy in Minneapolis The I-35W Bridge Collapse #Shorts #Minneapolis #BridgeCollapse",
+     "What Happens When an Execution Fails? #Shorts #Survival #ChristaPike",
+     "Surviving the Oklahoma City Bombing #Shorts #Oklahoma #TrueStory",
+     "Prison Rockstar: Platinum Album, Rolexes, and Vanishing Millions! #Shorts #Prison #Philippines"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UC-zlg_p6LoYwVoCtCJt7sZA": {
+   "channel": "Survive History",
+   "videos": {
+    "n": 25,
+    "median": 261500,
+    "min": 56000,
+    "max": 2200000,
+    "titles": [
+     "Could You Survive 24 Hours on the Western Front? | WW1 Infantry, Cavalry & Tanks",
+     "These WW1 Movie Tactics Would Get Everyone Killed",
+     "Could You Survive Fighting in an Ancient Greek Phalanx?",
+     "Could You Survive the French and Indian War? | Braddock's Defeat 1755",
+     "Could You Survive Inside a WW1 Tank?",
+     "Napoleon\u2019s Tactics in This Movie Would Get Everyone Killed",
+     "Could You Survive 24 Hours in a WW1 Trench?",
+     "Could You Survive These Brutal Battles From History?",
+     "Could You Survive a Medieval Battle? | Wars of the Roses",
+     "Could You Survive in George Washington's Militia? | Revolutionary War",
+     "Could You Survive as a Soldier in George Washington's Army?",
+     "Could You Survive the Battle of Waterloo?"
+    ],
+    "durations": [
+     8690,
+     2378,
+     3173,
+     2669,
+     2886,
+     2774,
+     2994,
+     6076,
+     3995,
+     3149,
+     3306,
+     2741
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 67500,
+    "min": 10000,
+    "max": 1800000,
+    "titles": [
+     "Why Did Wellington's 95th Rifles Wear Green?",
+     "What Was So Special About Wellington\u2019s Green-Jacketed Riflemen?",
+     "Russian Cossacks Didn't Look Like This in the Napoleonic Wars",
+     "Did Soldiers Fall into a Frozen Lake at the Battle of Austerlitz?",
+     "Napoleonic Cavalry Wasn't Used Like This",
+     "No One Was Attacking Like This at the Battle of Austerlitz",
+     "These Trenches Would Be Pointless at the Battle of Austerlitz",
+     "Napoleon Ordering This Bayonet Charge is Utterly Ridiculous",
+     "How You'd Hide Your WW1 Tank From German Planes",
+     "\u2018Tank Dread\u2019 Was a Real Condition for German WW1 Soldiers",
+     "Why Was the German Maxim Machine Gun So Effective in WW1?",
+     "Germans Used These Rudimentary Tactics Against British WW1 Tanks"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UCXI2sj5kaCfMCkYcGk1m44A": {
+   "channel": "Serious History",
+   "videos": {
+    "n": 30,
+    "median": 1250000,
+    "min": 150000,
+    "max": 7800000,
+    "titles": [
+     "Battles that Ended Eras in History [NO AI]",
+     "True Horror Stories in History [NO AI]",
+     "The Marine General They Want You to FORGET | Smedley Butler",
+     "Random Weird History Facts to Tell Your Friends [NO AI]",
+     "What Happened to the Richest Man in Rome? | Battle of Carrhae 53 BC",
+     "The HUMILIATING Death of the Richest Man in Rome [Original Edit]",
+     "Craziest CRASHOUTS in History",
+     "Pranks That Went Too Far in History",
+     "More EXTREME Vigilante Justice in History",
+     "Most Disturbing Revenge Stories in History",
+     "Most Epic Redemption Story in History | Robert the Bruce",
+     "When Corruption Pushed People too Far in History"
+    ],
+    "durations": [
+     1288,
+     1116,
+     1230,
+     1227,
+     1076,
+     1232,
+     1255,
+     1161,
+     1188,
+     1321,
+     955,
+     1443
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] UCXI2sj5kaCfMCkYcGk1m44A: This channel does not have a shorts tab"
+   }
+  },
+  "UC7UGbBVrqLlq6CRxWWUmyKw": {
+   "channel": "DanPlan",
+   "videos": {
+    "n": 30,
+    "median": 297000,
+    "min": 40000,
+    "max": 1400000,
+    "titles": [
+     "Can You Survive Interdimentional Cable TV? - DanPlan Animated",
+     "Can You Survive the Marshmallow Experiment? | DanPlan Animated",
+     "Can You Survive Severance? | DanPlan Animated",
+     "Can You Survive The GAME? - DanPlan Animated",
+     "Official Teaser - Dungeons & Stories Season 2",
+     "Can You Survive DAN DA DAN | DanPlan Animated",
+     "Can You Survive a Hallmark Christmas Movie? | DanPlan Animated",
+     "Can You Survive Midnight Burger? | DanPlan Animated",
+     "DanPlan Animated | Can You Survive Fallout?",
+     "DanPlan Animated - Can You Survive Talk To Me?",
+     "Can You Survive Being Reincarnated As A Slime? What about a Vending Machine? | DanPlan Animated",
+     "Can You Survive Five Nights at Freddy's? | DanPlan Animated"
+    ],
+    "durations": [
+     576,
+     503,
+     853,
+     483,
+     124,
+     651,
+     689,
+     736,
+     1245,
+     484,
+     570,
+     573
+    ]
+   },
+   "shorts": {
+    "n": 12,
+    "median": 58000,
+    "min": 31000,
+    "max": 170000,
+    "titles": [
+     "Just in case you forgot, its still April :)",
+     "POV: you just lost the game",
+     "Official Teaser - Dungeons & Stories Season 2 now out in theatres",
+     "Dan Da Dan Survival",
+     "Are You a Mandalorians? #animation",
+     "The movie \u201cNope\u201d is really a horror story about business debt",
+     "How to start a business \ud83d\udc68\u200d\ud83d\udcbc",
+     "Christmas D&D but it gets weirder every 5 seconds #shorts #dnd #animation",
+     "Knock in the Cabin Goes Wrong Because of a Psychopath #shorts  #animation #danplan",
+     "How to Find Directions In a Desert #shorts #animation #survival",
+     "Haunted House Survival Test Goes Wrong Because Timmy Cant Survive Anything #animation #hauntedhouse",
+     "Snail Assassin Survival Scenario"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UC5Yo88QF-chdugJbAnB2tUw": {
+   "channel": "Casual Geographic",
+   "videos": {
+    "n": 30,
+    "median": 2350000,
+    "min": 1200000,
+    "max": 6400000,
+    "titles": [
+     "How the Wolf Almost Left Behind Saved a Dynasty",
+     "Why This Country Has the Most Terrifying Animal Lore",
+     "The Science Behind the Most Violent Beef in Nature",
+     "The Elephant Mystery Science Still Can't Explain",
+     "The Job that Shouldn't Exist Will Change Your Mind",
+     "The Uncomfortable Truth Behind the Raccoon that Broke the Internet",
+     "How You Believed the Oldest Lie in Nature",
+     "How to Love an Animal to Death",
+     "Animals That Make No Sense in the Same Place",
+     "Animals That Not Even AI Could Come Up With",
+     "The Country That Changes Your Brain Chemistry",
+     "The Predator We Still Can't Figure Out"
+    ],
+    "durations": [
+     1686,
+     1307,
+     1109,
+     949,
+     2283,
+     933,
+     1082,
+     1161,
+     958,
+     912,
+     1134,
+     1116
+    ]
+   },
+   "shorts": {
+    "n": 9,
+    "median": 4700000,
+    "min": 2800000,
+    "max": 8600000,
+    "titles": [
+     "Meet the Megabat (Real Life Dracula??)",
+     "Meet the White Panther!",
+     "This Bird Starts Fires On Purpose",
+     "You could\u2019ve FaceTimed an Eel....",
+     "Meet One of Nature\u2019s Biggest Mistakes",
+     "Why Do Penguin Mouths Look Like That??",
+     "Meet the Real Life Godzilla",
+     "What if You Ate The Most Poisonous Animal in the World?",
+     "Why This Tiny Jellyfish Is Much Worse Than You Think"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UCsCAWoG-SagS7aFuWT1IZPw": {
+   "channel": "Horror Shorts Party",
+   "videos": {
+    "n": 30,
+    "median": 376500,
+    "min": 120000,
+    "max": 1100000,
+    "titles": [
+     "12 CREEPY True Horror Stories ANIMATED",
+     "3 BLACK FRIDAY True Horror Stories ANIMATED",
+     "3 THANKSGIVING True Horror Stories ANIMATED",
+     "3 GTA 6 True Horror Stories ANIMATED",
+     "3 CHARLIE CHARLIE True Horror Stories ANIMATED",
+     "24 SCARY True Horror Stories ANIMATED",
+     "3 CARTOON HALLOWEEN Horror Stories ANIMATED",
+     "3 HALLOWEEN True Horror Stories ANIMATED",
+     "3 THE CAT IN THE HAT True Horror Stories ANIMATED",
+     "3 FALL True Horror Stories ANIMATED",
+     "3 AMAZON DELIVERY True Horror Stories ANIMATED",
+     "3 SCHOOL LOCKDOWN True Horror Stories ANIMATED"
+    ],
+    "durations": [
+     4328,
+     1133,
+     1143,
+     1148,
+     1075,
+     8338,
+     956,
+     1168,
+     1084,
+     1108,
+     1129,
+     1104
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 28000,
+    "min": 6800,
+    "max": 50000,
+    "titles": [
+     "POPEYES CHICKEN FIGHT \ud83c\udf57 #shorts",
+     "POPEYES CHICKEN RAT \ud83c\udf57 #shorts",
+     "CREEPY TEACHER \ud83d\udccf #shorts",
+     "ONE WISH WILLOW NIKKI \ud83d\ude31 #shorts",
+     "KRUSTY THE CLOWN \ud83e\udd21 #shorts",
+     "SCARY WALMART INCIDENT \ud83d\uded2 #shorts",
+     "CREEPY WALMART WOMAN \ud83d\uded2 #shorts",
+     "CREEPY STARBUCKS CUSTOMER \u2615\ufe0f #shorts",
+     "ISHOWSPEED FINDING RONALDO \u26bd\ufe0f #shorts",
+     "LITTLE CAESARS EXTRA TOPPING \ud83c\udf55 #shorts",
+     "SCARY IPHONE GUY \ud83d\ude31 #shorts",
+     "FACEBOOK MARKETPLACE GONE WRONG \ud83d\ude31 #shorts"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UCQMyhrt92_8XM0KgZH6VnRg": {
+   "channel": "Company Man",
+   "videos": {
+    "n": 30,
+    "median": 200000,
+    "min": 63000,
+    "max": 752000,
+    "titles": [
+     "Walmart vs. Target",
+     "The Decline of Big Boy...What Happened?",
+     "The Root Beer Wars",
+     "Panera Bread - The Rise and Fall?",
+     "The Decline of Oscar Mayer...What Happened?",
+     "Popeyes - The Rise and Fall?",
+     "Porsche - The Rise and Fall?",
+     "The Decline of MySpace...What Happened?",
+     "Comparing Fruit Drinks From the 1990s",
+     "The Decline of Fazoli's...What Happened?",
+     "Sega vs. Nintendo",
+     "Red Robin - The Rise and Fall?"
+    ],
+    "durations": [
+     681,
+     681,
+     681,
+     664,
+     683,
+     661,
+     708,
+     724,
+     708,
+     672,
+     748,
+     681
+    ]
+   },
+   "shorts": {
+    "error": "ERROR: [youtube:tab] UCQMyhrt92_8XM0KgZH6VnRg: This channel does not have a shorts tab"
+   }
+  },
+  "UC-RKpEc4eE9PwJaupN91xYQ": {
+   "channel": "Sprouts",
+   "videos": {
+    "n": 30,
+    "median": 25000,
+    "min": 8700,
+    "max": 358000,
+    "titles": [
+     "Social Identity Theory: The Psychology of Us vs. Them",
+     "Fundamental Attribution Error: Why We Misjudge Others",
+     "How Power Corrupts [The Rigged Monopoly Experiment]",
+     "The RACI Matrix Explained",
+     "How Money Is Created and How This Makes Some Rich and Some Poor",
+     "What is PTSD? How Trauma Changes the Brain",
+     "Correlation vs Causation Explained: Why Patterns Can Mislead Us",
+     "The Cycle of Abuse : 4 Phases of a Toxic Relationship",
+     "5 Developmental Windows That Shape Your Life Forever",
+     "What Depression Feels Like",
+     "Fetal Alcohol Spectrum Disorders [FASD]",
+     "How New Ideas Spread: Innovators, Early Adopters & the Adoption Curve"
+    ],
+    "durations": [
+     294,
+     230,
+     222,
+     164,
+     256,
+     161,
+     291,
+     279,
+     252,
+     358,
+     177,
+     232
+    ]
+   },
+   "shorts": {
+    "n": 30,
+    "median": 11500,
+    "min": 4700,
+    "max": 4800000,
+    "titles": [
+     "The Anchoring Bias [Shorts version] #sproutsschools #psychology #negotiationskills",
+     "Bipolar Disorder [Shorts version] #sproutsschools #mentalhealth #psychology #bipolar",
+     "Optical Illusion [Shorts version] #sproutsschools #opticalillusion #illusion",
+     "Maternal Mental Stress [Shorts version] #sproutsschools #mentalhealth #ppp #motherhood",
+     "DSM-5 [Shorts version] #sproutsschools #psychology #mentalhealth #neurodivergent",
+     "Why Hate The Good Guys #sproutsschools #psychology #altruism",
+     "Baby Schema [Shorts Version] #sproutsschools #psychology #cute #babyschema",
+     "Capitalism vs Socialism [Shorts Version] #capitalism #socialism #economics #politics",
+     "The 5 Stages of Burnout [Shorts Version] #sproutsschools #burnout #mentalhealth",
+     "How Kindergarten Affects Children [Shorts Version] #sproutsschools #psychology #separationanxiety",
+     "The Dark Side of Science [Short Version] #sproutsschools #medicalhistory #history #semmelweis",
+     "The Social Roots of Violence [Shorts Version] #sproutsschools #psychology #violence"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "UCqZQJ4600a9wIfMPbYc60OQ": {
+   "channel": "Sabin Civil Engineering",
+   "videos": {
+    "n": 30,
+    "median": 817500,
+    "min": 35000,
+    "max": 7700000,
+    "titles": [
+     "Marina Bay Sands | The Most Dangerous Building Gamble in History",
+     "Launch of the Robotics Channel",
+     "Jeddah Tower has Restarted, But...",
+     "Did Soviet Engineers Hear Weird Noises From the Deepest Hole?",
+     "Our New Course | PLC Based Industrial Automation",
+     "This Impossible Tunnel Will Transform Europe Completely | Fehmarnbelt",
+     "This Bridge Disappared in Seconds : Sunshine Skyway Disaster",
+     "China\u2019s Top Secret: How the Deadliest Dam Collapse was Caused by a Minor Flaw",
+     "Three Gorges: How 40 Billion Tons of Water Shifted the Earth\u2019s Axis",
+     "Leaning Tower of Pisa | The Incredible Physics behind its Lean",
+     "Inside the Impossible Kansai Airport \u2013 Japan\u2019s $20B Floating Mega Project",
+     "A Good year, after many years!"
+    ],
+    "durations": [
+     776,
+     30,
+     1477,
+     1392,
+     288,
+     1212,
+     938,
+     1249,
+     1670,
+     908,
+     982,
+     81
+    ]
+   },
+   "shorts": {
+    "n": 12,
+    "median": 170500,
+    "min": 66000,
+    "max": 5400000,
+    "titles": [
+     "The crucial concept - Vehicle Swept Path",
+     "Concreting Technology of Burj Khalifa",
+     "Flyovers & Post Tensioning",
+     "Chenab Bridge \u2764\ufe0f A Modern Engineering Marvel",
+     "Elevator Free Fall | Will it Kill You? \ud83d\ude33",
+     "The beautiful engineering of SPIRAL casings!",
+     "When the corporates support INVENTORS!",
+     "The MAGIC of Tuned Mass Damping!",
+     "A Crawling Robot from Lesics Engineers",
+     "A Cute Robot from Lesics Engineers | Tri-Rad Robot",
+     "Mecanum wheeled Robot!",
+     "3D printed BLDC motor :) #shorts"
+    ],
+    "durations": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  }
+ }
+}
