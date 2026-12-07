@@ -1,0 +1,389 @@
+{
+ "_doc": "Sneeze animatic placeholders (FREE: CPU runners). klein4b, 576x1024, 4 steps; Kit ref downscaled for speed.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "a1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7000,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) sits at a desk in a big bright school exam hall, head thrown back, eyes squeezed shut, nostrils flared, about to sneeze enormously; rows of students writing exams around him, two classmates glancing at him annoyed, a strict teacher at the front with a wall clock, sunlight through tall windows, papers on every desk. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "a2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7001,
+   "p": "a big bright school exam hall: one desk in the middle is suddenly empty with a puff of glittering white mist where a student just vanished, exam papers swirling in the air, the chair still spinning, classmates leaning away in shock with open mouths, a strict teacher dropping her coffee mug, sunlight through tall windows. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "a3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7002,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) crash-lands face-first into deep snow in Antarctica, legs sticking up in the air, a puff of snow exploding around him; a colony of emperor penguins around him flapping and waddling away startled, icebergs and a pale blue sky behind, light blizzard. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "a4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7003,
+   "p": "close-up from above of a school exam paper on a wooden desk, a hand holding a yellow pencil near question four, a simple drawing of a penguin printed beside the question, blank space for the question text, eraser crumbs, warm classroom light. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "a5",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7004,
+   "p": "dreamlike view of a vast Antarctic ice field with a big emperor penguin colony, soft glowing pastel light, gentle snow, icebergs. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "a6",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7005,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) sits up in the snow in Antarctica, baffled, holding up his yellow school pencil and staring at it, frost forming on his hair and eyebrows, curious penguins gathering behind him, snowflakes. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "a7",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7006,
+   "p": "close-up of one emperor penguin staring straight at the viewer with its head tilted, deadpan expression, other penguins and icebergs blurred behind, falling snow. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "a8",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7007,
+   "p": "close-up of the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) staring straight ahead deadpan, frost on his eyebrows and cowlick, snow falling, a penguin silhouette blurred in the foreground. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "a9",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7008,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) hugging himself and shivering hard in a blizzard, teeth chattering, a small icicle hanging from his nose, a huddle of penguins behind him sheltering together, wind blowing snow sideways. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "a10",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7009,
+   "p": "dreamlike view of golden sand dunes under a blazing white sun, heat haze, warm glowing light. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "b1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7010,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) stands in a blazing desert among sand dunes, his clothes still frozen and white with frost, thick steam pouring off him; in the middle ground a camel caravan with traders stopping to stare at him, a lizard on a rock in the foreground, harsh sun. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "b2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7011,
+   "p": "a camel leaning in and chewing on the spiky navy-blue hair of the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots), who grimaces with disgust and leans away, a camel trader laughing in the background, dunes and a palm oasis behind. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "b3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7012,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) sweating buckets in the desert, tongue out, collar open, fanning himself with his hand, vultures circling overhead, a shimmering mirage of water on the horizon. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "b4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7013,
+   "p": "dreamlike view of a sparkling turquoise luxury hotel swimming pool with palm trees and loungers, soft glowing light. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "c1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7014,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) plunges into a luxury hotel swimming pool mid-cannonball with an enormous splash; sunbathers on loungers drenched and shrieking, a waiter dropping a tray of drinks, an inflatable flamingo flying, palm trees and a white hotel behind. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "c2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7015,
+   "p": "a sunburnt lifeguard on a tall white lifeguard chair glaring down with arms folded, whistle hanging from his open mouth, kids in the pool behind laughing and pointing, hotel and palm trees. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "c3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7016,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) climbing out of a hotel pool soaking wet, hair flattened, clutching his growling stomach, staring hungrily at a waiter walking past carrying a silver tray of cake slices, sunbathers watching. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "c4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7017,
+   "p": "dreamlike view of a huge five-tier white wedding cake decorated with flowers, soft glowing light. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "d1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7018,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) crash-lands on top of a huge five-tier wedding cake at an outdoor garden wedding, cream and frosting exploding everywhere, the little bride and groom figurines flying through the air; guests at round tables under fairy lights recoiling, a string quartet stopping. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "d2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7019,
+   "p": "a bride and groom frozen in shock holding a cake knife together in front of a destroyed wedding cake splattered with frosting, frosting on the bride's veil, a guest behind them dropping a champagne glass, garden wedding with fairy lights. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "d3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7020,
+   "p": "rows of wedding guests at an outdoor garden wedding all holding up their smartphones to film, shocked and delighted faces, fairy lights and flowers, a few guests laughing. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "d4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7021,
+   "p": "a furious bride in a white dress screaming and pointing, veil flying, face splattered with cream, outraged wedding guests behind her, garden wedding with fairy lights. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "d5",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7022,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) sitting in the ruins of a wedding cake covered in frosting, a tiny groom figurine stuck in his hair, giving a weak embarrassed smile and a small wave, guests glaring. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "e1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7023,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) on the crumbling rim of an active volcano, arms windmilling to keep his balance, glowing lava lake far below, ash and embers in the air, red smoky sky, cake frosting melting off his jacket. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "e2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7024,
+   "p": "close-up of the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) desperately pinching his nose shut, cheeks puffed out, eyes bulging, sweat flying, red lava glow lighting his face, smoke around him. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "e3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7025,
+   "p": "extreme close-up of the face of the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) as a curl of grey volcanic smoke drifts under his nose, eyes watering, nose twitching, about to sneeze, red glow. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "e4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7026,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) sits in Antarctic snow covered in black soot and steaming, and in the foreground the same emperor penguin stares at him with its head tilted, the penguin colony behind. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "e5",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7027,
+   "p": "close-up of the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) with a sudden realisation, eyes wide, one finger raised, a slow grin forming, snow falling, a penguin beside him. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "e6",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7028,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) in the snow with a bright red runny nose, shivering, sniffing, eyes watering, pressing a crumpled tissue to his nose, blizzard getting stronger. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "f1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7029,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) standing in the snow at dusk, eyes squeezed shut, fists clenched, concentrating as hard as he can, the penguin watching him curiously. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "f2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7030,
+   "p": "the emperor penguin waddles up and hugs the leg of the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) with both flippers; he looks down at it in alarm, snow and penguins behind. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "f3",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7031,
+   "p": "dreamlike view of a cosy family kitchen in the evening, warm lamp light, dinner on the table, soft glow. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering"
+  },
+  {
+   "id": "g1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7032,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) crash-lands into a chair at a family dinner table in a cosy evening kitchen, still sooty and frosted, the emperor penguin still clinging to his leg, a puddle of melting snow, his mother seen from behind serving food without looking, a dog under the table startled. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "g2",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7033,
+   "p": "over the shoulder of a mother seen from behind (no face visible) putting down a plate of pasta, the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) sits at the dinner table opposite looking guilty, the penguin on the chair beside him, a television glowing in the background. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "g4",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7034,
+   "p": "a mother seen from behind (no face visible) freezes holding a serving spoon, staring at the emperor penguin sitting at the dinner table waving a flipper; the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) grins nervously, the kitchen television behind shows a news report. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "g5",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7035,
+   "p": "close-up of the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) at the dinner table, nose twitching, eyes watering, panic in his eyes, trying desperately not to sneeze, warm kitchen light. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "h1",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7036,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) holding an emperor penguin in his arms crash-lands in the middle of the first dance at an evening garden wedding, right between the bride and the groom, the bride's furious face, guests gasping, fairy lights, a string quartet. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  },
+  {
+   "id": "h1b",
+   "model": "klein4b",
+   "w": 576,
+   "h": 1024,
+   "seed": 7037,
+   "p": "the young man from image 1 (keep his exact face, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket over the burnt-orange hoodie, brass compass on a cord, dark grey cargo trousers, brown boots) holding an emperor penguin in his arms stands on a dance floor at an evening garden wedding between a furious bride and a stunned groom, guests gasping, fairy lights. Detailed hand-painted 2D cartoon illustration for a comedy adventure story, rich saturated colours, strong readable composition, clear foreground, middle ground and background with lively details and other activity, expressive cartoon acting, vertical 9:16 frame, no text, no lettering",
+   "refs": [
+    "channel2/character/master_ref_448.png"
+   ]
+  }
+ ]
+}
