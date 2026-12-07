@@ -720,11 +720,21 @@ def shot_pull(t):
     fr, J = seat_scene(t, cam, hero, kid, win_state=1.0, frost=1.0, fog=0.32, belt_tight=pull,
                        debris=debris_stream(t0 - 0.2, n=10, seed=11, dur=1.2), shake=shake_xy(t, 6 + 4 * pull))
     danger(fr, t, 0.7)
-    if t > T["happened"] - 0.1:
-        u = seg(t, T["happened"] - 0.1, T["happened"] + 0.3, "out")
-        panel_text(fr, (150, 140 - 60 * (1 - u), 930, 300 - 60 * (1 - u)), [("IT HAS HAPPENED", 58, (255, 255, 255)),
-                   ("1990 · 2018", 40, (255, 210, 210))], bg=(40, 30, 40), border=(200, 40, 50))
-    return fr, dict(sfx=[(T["rush"], "whoosh"), (T["pull"], "strain"), (T["happened"], "heartbeat")])
+    return fr, dict(sfx=[(T["rush"], "whoosh"), (T["pull"], "strain")])
+
+
+def shot_hole(t):
+    """'It has happened, and it can be deadly': a tight, darker insert on the open hole, the air still tearing out."""
+    t0 = T["happened"]
+    cam = cam_keys(t, [(t0, 1150, 1790, 520, "lin"), (T["belt"], 1165, 1780, 440, "lin")])
+    hero = seat_pose(t, face="shock", mouth="grit", x=HX + 90, y=CUSH - 80, lean=-30, rot=-10, hb=(-60, -160), hf=(190, -40), open_b=True)
+    fr, J = seat_scene(t, cam, hero, None, win_state=1.0, frost=1.0, fog=0.4, belt_tight=1.0,
+                       debris=debris_stream(t0 - 0.3, n=12, seed=17, dur=0.9, src=(700, 1100, 1500, 2300)), shake=shake_xy(t, 7))
+    danger(fr, t, 1.0)
+    u = seg(t, t0 - 0.05, t0 + 0.3, "out")
+    panel_text(fr, (150, 140 - 60 * (1 - u), 930, 300 - 60 * (1 - u)), [("IT HAS HAPPENED", 58, (255, 255, 255)),
+               ("1990 · 2018", 40, (255, 210, 210))], bg=(40, 30, 40), border=(200, 40, 50))
+    return fr, dict(sfx=[(t0, "heartbeat")])
 
 
 def shot_belt(t):
@@ -929,7 +939,13 @@ def stair_y(x):
 def shot_stairs(t):
     t0 = T["sono"]
     cam = cam_keys(t, [(t0, 860, 1900, 1300, "lin"), (T["story"] - 0.05, 700, 2050, 1200, "io")])
-    fr = bg("P_runway", cam, blur=5)
+    step0 = seg(t, t0, T["story"], "lin")
+    hx0 = lerp(1080, 560, step0)
+    hy0 = stair_y(hx0) - 186
+    cu = seg(t, T["just"] - 0.15, T["just"] + 0.2, "out")
+    if cu > 0:
+        cam = Cam(lerp(cam.cx, hx0 - 40, cu), lerp(cam.cy, hy0 - 160, cu), lerp(cam.vw, 620, cu))
+    fr = bg("P_runway", cam, blur=5 + 4 * cu)
     lay, d = layer()
     pp.airliner(d, cam.T, cam.k, x=300, y=1480, L=2600, gear=False)
     pp._poly(d, cam.T, [(ST_X - 40, ST_TOP - 330), (ST_X + 130, ST_TOP - 330), (ST_X + 130, ST_TOP), (ST_X - 40, ST_TOP)], (40, 44, 56), cam.k)
@@ -940,7 +956,7 @@ def shot_stairs(t):
     ph = (t - t0) * 2 * math.pi / 0.9
     f1 = 40 * math.sin(ph)
     hy = stair_y(hx) - 186 * s - 8 * abs(math.cos(ph))
-    shiver = 3 * math.sin(t * 40) if t > T["just"] else 0
+    shiver = 7 * math.sin(t * 45) if t > T["just"] else 0
     hero = base(x=hx + shiver, y=hy, facing=-1, face="smug" if t < T["just"] else "annoyed", look=(1, 0.1),
                 ff=(f1, 150 + 1.11 * f1), fb=(-f1, 150 - 1.11 * f1), hf=(90, -40), hb=(40, -20), blink=blink(t, 0.4),
                 style=HERO_WILD, lean=4)
@@ -952,7 +968,7 @@ def shot_stairs(t):
     hp = rig.world_point(hero, s, J["Wf"])
     pp.cup(d, cam.T, cam.k, hp[0] - 20, hp[1] - 30, s=0.5)
     flatten(fr, lay)
-    if t > T["buckled"] - 0.1:
+    if T["buckled"] - 0.1 < t < T["just"] - 0.15:
         u = seg(t, T["buckled"] - 0.1, T["buckled"] + 0.3, "back")
         panel_text(fr, (150, 150 - 60 * (1 - u), 930, 300 - 60 * (1 - u)), [("BUCKLED IN?", 64, (255, 255, 255)), ("very unlikely", 44, (210, 235, 255))],
                    bg=(40, 110, 200))
@@ -1002,7 +1018,7 @@ def shot_story(t):
 SHOTS = [
     (0, shot_open), (T["would"], shot_hollywood), (T["twist"], shot_pushes), (T["cabin"], shot_balloon),
     (T["every"], shot_piano), (T["backup"], shot_panes), (T["both"], shot_cabin_blast),
-    (T["people"], shot_pull), (T["belt"], shot_belt), (T["seconds"], shot_over), (T["masks"], shot_masks_wide),
+    (T["people"], shot_pull), (T["happened"], shot_hole), (T["belt"], shot_belt), (T["seconds"], shot_over), (T["masks"], shot_masks_wide),
     (T["under"], shot_masks_close), (T["pilots"], shot_cockpit), (T["ten"], shot_descent), (T["breathe"], shot_breathe), (T["flies"], shot_land),
     (T["sono"], shot_stairs), (T["story"] - 0.05, shot_story),
 ]
