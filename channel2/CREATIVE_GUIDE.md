@@ -24,6 +24,7 @@ one tool for delivering it.
 - **Environments:** physically interactive and logically consistent. The hero belongs in the set: shared light and grade, contact shadows, objects in front of and behind him.
 - **Sound:** subtle music under the voice; a few selective, satisfying sound effects on moments that matter. **No repetitive footsteps**, no constant effects.
 - **Money:** no paid expenditure without the user's approval.
+- **Like + subscribe overlay (user, 2026-12-07, every video):** the last assembly step runs `channel2/overlay/subscribe.py IN OUT --start 1.0`. A small animated overlay near the top, inside the Shorts safe area (strip y 210-510 of 1920, centred): it pops in at about 1 s, a cursor clicks the like button (turns blue), then SUBSCRIBE (turns into a dark SUBSCRIBED with a tick), and it slides away by about 3.9 s. Two quiet clicks only. **Never a spoken call to action**, never full screen, never pause the story; the narration, animation and captions run normally underneath. Pure code, no generation cost. Look modelled on the user's reference (`Storytelling_Reference.mov`, 0-1.6 s). If the opening has something vital in that strip, move it with `--y` rather than dropping the overlay.
 
 ## 1. What every video must do
 

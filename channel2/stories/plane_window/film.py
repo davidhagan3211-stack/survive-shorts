@@ -1124,6 +1124,9 @@ def main():
         "-shortest", OUT / "pic_sfx.mp4")
     run(sys.executable, ROOT / "studio/director/finish.py", OUT / "pic_sfx.mp4", VOICE / "vo.mp3", OUT / "plane_window.mp4",
         "--music", OUT / "music.wav", "--music-gain", "0.16")
+    # Channel 2 standard (user 2026-12-07): the like + subscribe overlay, composited last over the finished video
+    run(sys.executable, ROOT / "channel2/overlay/subscribe.py", OUT / "plane_window.mp4", OUT / "plane_window_sub.mp4", "--start", "1.0")
+    os.replace(OUT / "plane_window_sub.mp4", OUT / "plane_window.mp4")
     print("done", OUT / "plane_window.mp4", f"{DUR:.1f} s")
 
 
