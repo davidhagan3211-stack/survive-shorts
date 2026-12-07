@@ -12,7 +12,7 @@ on:
     inputs:
       ep: {description: "episode id or -", required: true}
       version: {description: "video version", default: "0"}
-      action: {description: "private | publish | schedule | unschedule | analytics[:label] | whoami | test-private | check-public", required: true}
+      action: {description: "private | publish | schedule | unschedule | analytics[:label] | whoami | test-private | check-public | verify", required: true}
       publish_at: {description: "epoch seconds (schedule)", default: ""}
 permissions:
   contents: write
@@ -60,6 +60,20 @@ jobs:
           read -r RUN ART REPO < ref.txt || true
           if [ -n "$ART" ]; then gh run download "$RUN" -n "$ART" -D vid && echo "VIDEO_FILE=$PWD/vid/video.mp4" >> "$GITHUB_ENV"
           else echo "VIDEO_FILE=$PWD/$REPO" >> "$GITHUB_ENV"; fi
+      - name: Make the 4-second private test card
+        if: inputs.action == 'test-private' || inputs.action == 'verify'
+        run: |
+          set -euo pipefail
+          # fresh package index first: a stale one 404s on the mirror (the 2026-12-07 test-private failure)
+          if ! command -v ffmpeg >/dev/null; then
+            for i in 1 2 3; do
+              sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && break
+              echo "apt attempt $i failed; retrying"; sleep $((i * 10))
+            done
+          fi
+          ffmpeg -v error -y -f lavfi -i "color=c=0x1d2a44:s=1080x1920:d=4:r=30" -f lavfi -i "sine=frequency=440:duration=4" \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest test.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 test.mp4
       - name: YouTube
         run: |
           set -euo pipefail
@@ -69,11 +83,8 @@ jobs:
             analytics:*) python3 channel2/studio/youtube.py analytics "$EP" "${ACTION#analytics:}" ;;
             whoami) python3 channel2/studio/youtube.py whoami ;;
             check-public) python3 channel2/studio/youtube.py check-public ;;
-            test-private)
-              sudo apt-get install -y -qq ffmpeg >/dev/null
-              ffmpeg -v error -f lavfi -i "color=c=0x1d2a44:s=1080x1920:d=4" -f lavfi -i "sine=frequency=440:duration=4" \
-                -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest test.mp4
-              python3 channel2/studio/youtube.py test-private test.mp4 ;;
+            test-private) python3 channel2/studio/youtube.py test-private test.mp4 ;;
+            verify) python3 channel2/studio/youtube.py verify ;;
             *) echo "::error::unknown action"; exit 1 ;;
           esac
       - name: Tell the studio if the upload failed before YouTube answered

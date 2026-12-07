@@ -233,6 +233,24 @@ def main():
         print(f"login channel: {me['title']} ({me['id']}), analytics: {me['analytics']}")
         s.youtube_checked(me)
         return
+    if cmd == "verify":                                  # silent pre-flight: no upload, no Telegram message
+        c = s.ch(s.store.load())
+        vault = c.get("youtube_vault")
+        print(f"stored login: {'iPhone (sealed)' if vault else 'C2_YT_* secrets'}")
+        yt = YouTube(vault=vault)
+        print("refresh token -> access token: ok")
+        me = yt.guard(c.get("youtube_channel"))
+        print(f"channel guard: ok ({me['title']} {me['id']}, long uploads: {me['long_uploads']})")
+        _, _, info = http("https://oauth2.googleapis.com/tokeninfo?access_token=" +
+                          yt.auth["Authorization"].split()[1])
+        scopes = sorted(x.rsplit("/", 1)[1] for x in info.get("scope", "").split())
+        print(f"granted scopes: {', '.join(scopes)}")
+        if "youtube.upload" not in scopes and "youtube" not in scopes:
+            raise YTError("the login has no upload permission")
+        print(f"analytics: {yt.analytics_ok()}")
+        print(f"test card: {os.path.getsize('test.mp4')} bytes" if os.path.exists("test.mp4") else "test card: missing")
+        print("VERIFY OK")
+        return
     if cmd == "test-private":
         c = s.ch(s.store.load())
         if c.get("private_test_ok"):
