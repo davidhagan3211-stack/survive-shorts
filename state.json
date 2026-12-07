@@ -227,13 +227,12 @@
    "last_ideas_date": "2026-12-07",
    "counter": 6,
    "ledger": [],
-   "youtube_pending": {
+   "youtube_channel": {
     "id": "UCIvYzCDl30jmX1rMyHDcEpw",
     "title": "MinuteMayhemTV",
-    "long_uploads": "eligible",
-    "analytics": "ok"
+    "confirmed_at": 1796678587
    },
-   "youtube_vault_pending": {
+   "youtube_vault": {
     "v": 1,
     "client": "web",
     "client_id": "304348483024-kiq518u6cpvrtmpjplm7ha67bvnr1h9m.apps.googleusercontent.com",
