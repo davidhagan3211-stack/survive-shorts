@@ -117,11 +117,14 @@
    "id": "script-ep19-1",
    "kind": "script",
    "ep": "ep19",
-   "status": "running",
+   "status": "queued",
    "notes": "",
    "created": 1796687924,
    "owner": "47949196582",
-   "started": 1796687929
+   "started": 1796687929,
+   "tries": 1,
+   "error": "no JSON object in the answer; Claude stopped early (success)",
+   "draft": "You've hit your 5-hour limit · resets 1:20am (UTC)"
   }
  },
  "channels": {
