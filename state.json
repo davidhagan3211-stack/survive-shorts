@@ -30,6 +30,14 @@
    "started": 1796673392,
    "tries": 2,
    "error": "JSONDecodeError: Expecting ':' delimiter: line 25 column 459 (char 5379)"
+  },
+  "script-ep6-fix": {
+   "id": "script-ep6-fix",
+   "kind": "script",
+   "ep": "ep6",
+   "status": "queued",
+   "notes": "",
+   "created": 1796674051
   }
  },
  "channels": {
@@ -112,7 +120,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "saved",
+     "status": "researching",
      "scripts": [],
      "videos": [],
      "approvals": [],
@@ -124,6 +132,10 @@
       [
        1796673310,
        "idea selected"
+      ],
+      [
+       1796674051,
+       "resumed after the JSON fix"
       ]
      ]
     }
@@ -134,5 +146,8 @@
    "counter": 6,
    "ledger": []
   }
- }
+ },
+ "migrations": [
+  "json-fix-1"
+ ]
 }
