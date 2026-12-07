@@ -337,7 +337,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -449,20 +449,37 @@
       [
        1796683714,
        "production v1 dispatched"
+      ],
+      [
+       1796683932,
+       "resumed after the plates fix (story + take reused)"
       ]
      ],
      "stage": null,
      "stage_at": 1796682734,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/47935008070",
      "run_id": "47935008070",
-     "failures": 1
+     "failures": 0,
+     "resume_run": "47935008070",
+     "take_ledgered": true
     }
    },
-   "queue": [],
-   "active": "ep12",
+   "queue": [
+    "ep12"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-07",
    "counter": 12,
-   "ledger": [],
+   "ledger": [
+    {
+     "ep": "ep12",
+     "month": "2026-12",
+     "at": 1796683932,
+     "usd": 0.0,
+     "credits": 785,
+     "item": "voice take (production run 47935008070)"
+    }
+   ],
    "youtube_channel": {
     "id": "UCIvYzCDl30jmX1rMyHDcEpw",
     "title": "MinuteMayhemTV",
@@ -484,6 +501,7 @@
  },
  "migrations": [
   "json-fix-1",
-  "visibility-404-1"
+  "visibility-404-1",
+  "plates-ref-1"
  ]
 }
