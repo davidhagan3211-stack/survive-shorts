@@ -1,85 +1,152 @@
-# Connecting Minute Mayhem (Channel 2) to the Telegram studio
+# Connecting Minute Mayhem (Channel 2) from your iPhone
 
-The studio reuses the Never Solved **Google app** (same Google Cloud project, Client ID and secret). It gets its
-**own login** for Minute Mayhem, stored as `C2_YT_*` (GitHub secrets + your Chromebook's `keys.env`).
+Everything happens on the iPhone, in Safari and Telegram. You don't need the Chromebook, a terminal or any new app.
+Nothing costs money.
 
-The Never Solved login (`YT_REFRESH_TOKEN`) is never read or changed. The studio refuses to upload to Never Solved,
-or to any channel you haven't confirmed in Telegram.
+How it works:
+1. In Telegram, tap **📱 Connect YouTube**. Google's sign-in page opens in Safari.
+2. Pick **Minute Mayhem** and approve.
+3. Google sends Safari to the studio's own page, which runs free on GitHub Pages:
+   `https://davidhagan3211-stack.github.io/survive-shorts/oauth/`
+4. That page **encrypts** the one-time sign-in code to the bot and passes on only the encrypted text, through a free
+   relay (ntfy.sh). The code is never shown or kept. It never goes through Telegram.
+5. The bot exchanges the code, which only works with its secret PKCE key and the client secret, and checks which
+   channel you picked. It then asks you in Telegram to confirm the exact channel name and ID.
 
-## A. Google Cloud (Chromebook, Chrome; about 3 minutes, free)
+What is kept separate:
+- **Never Solved is refused.** If its login arrives, the bot revokes it straight away and saves nothing.
+- Never Solved's own login (`YT_*`, Desktop client) is never read or touched.
 
-1. Open https://console.cloud.google.com and pick the project you made for Never Solved (top bar, project picker).
-2. **Turn on analytics:**
-   - Go to *APIs & Services* → *Library*, search **YouTube Analytics API** and press **Enable**.
-   - The YouTube Data API v3 is already on.
-3. **Check how the app is published:** go to *Google Auth Platform* (or *APIs & Services* → *OAuth consent screen*)
-   → *Audience*.
-   - If **Publishing status = In production**: nothing to do.
-   - If it says **Testing**:
-     - Under *Test users*, add the Google account that owns Minute Mayhem.
-     - Also consider pressing **Publish app**. In Testing mode Google expires logins after 7 days, and the studio
-       would lose access every week.
-     - Publishing your own unverified app is free. You only see a "Google hasn't verified this app" warning during
-       sign-in.
+## A. One-time set-up (Safari, about 10 minutes)
 
-## B. Sign in for Minute Mayhem (Chromebook, Linux terminal)
+**Tip:** GitHub and Google Cloud hide some menus on phones. On each of their pages, tap **aA** in Safari's address
+bar and choose **Request Desktop Website**, then zoom in as needed.
 
-1. Copy and paste the following into the terminal. It fetches only the sign-in script and doesn't change your
-   checkout:
+### 1. Turn on the callback page (GitHub Pages, free)
 
-   ```
-   cd ~/survive-shorts && git fetch -q origin claude/keen-knuth-amfuv4 && git show FETCH_HEAD:channel2/studio/youtube_auth.py > ~/c2_auth.py && python3 ~/c2_auth.py
-   ```
-2. Chrome opens Google sign-in:
-   - Pick the Google account that owns Minute Mayhem.
-   - If your iPhone shows "Is it you trying to sign in?", tap **Yes**.
-3. On **"Choose an account or brand account"**, pick **Minute Mayhem**. Don't pick Never Solved or And Then What.
-4. If you see **"Google hasn't verified this app"**, tap **Advanced** → **Go to … (unsafe)**. It's your own app.
-5. Tick all the boxes:
+1. Open https://github.com/davidhagan3211-stack/survive-shorts/settings/pages
+2. Under *Build and deployment*, set:
+   - **Source:** Deploy from a branch.
+   - **Branch:** `claude/keen-knuth-amfuv4`, folder **`/docs`**.
+3. Press **Save**.
+4. After 1–2 minutes, https://davidhagan3211-stack.github.io/survive-shorts/oauth/ should say **"Nothing to do
+   here"**. That means the page is online.
+
+Only the `docs/` folder is published: one small page, with no cookies or tracking.
+
+### 2. Create the Web sign-in client (Google Cloud, free)
+
+1. Open https://console.cloud.google.com/auth/clients
+2. At the top, make sure the **project you made for Never Solved** is selected. The studio reuses it.
+3. Press **+ Create client**, then fill in:
+   - **Application type:** **Web application**.
+   - **Name:** `Minute Mayhem studio`.
+   - *Authorized JavaScript origins:* leave empty.
+   - *Authorized redirect URIs:* press **+ Add URI** and paste exactly this, with the slash at the end:
+     ```
+     https://davidhagan3211-stack.github.io/survive-shorts/oauth/
+     ```
+4. Press **Create**.
+5. A box shows the **Client ID** and **Client secret**. Copy each one now (use the copy icons), for step 4.
+   - Google shows the secret only once.
+   - If you lose it, open the client and press **Add secret**.
+6. If Google mentions *authorized domains*:
+   - Open https://console.cloud.google.com/auth/branding
+   - Under *Authorized domains*, add `davidhagan3211-stack.github.io` and **Save**.
+
+### 3. APIs and app status (Google Cloud)
+
+1. **YouTube Analytics API:** open https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com and
+   press **Enable** (it says *Manage* if it's already on).
+2. **YouTube Data API v3:** this should already be on from Never Solved. To check, open
+   https://console.cloud.google.com/apis/library/youtube.googleapis.com
+3. **Audience:** open https://console.cloud.google.com/auth/audience
+   - **Publishing status = In production:** nothing to do.
+   - **Testing:**
+     - Add the Google account that owns Minute Mayhem under *Test users*.
+     - Better still, press **Publish app**. In Testing mode Google ends the login after 7 days.
+     - Publishing your own app is free. Sign-in then shows a "Google hasn't verified this app" warning, which is
+       normal.
+
+### 4. Two GitHub secrets (Safari)
+
+1. Open https://github.com/davidhagan3211-stack/survive-shorts/settings/secrets/actions/new
+2. Add the Client ID:
+   - **Name:** `C2_YT_WEB_CLIENT_ID`
+   - **Secret:** paste the Client ID.
+   - Press **Add secret**.
+3. Open the same link again and add the Client secret:
+   - **Name:** `C2_YT_WEB_CLIENT_SECRET`
+   - **Secret:** paste the Client secret.
+   - Press **Add secret**.
+
+GitHub stores secrets encrypted and never shows them again, not even to the bot's logs.
+
+## B. Connect (Telegram + Safari, about 1 minute)
+
+1. In the studio bot, open **/settings** and tap **📱 Connect YouTube**.
+   - The first time, the bot can't see the new secrets yet. Tap **🔄 I've added the secrets: reload**, wait a
+     minute, then tap **📱 Connect YouTube** again.
+   - If something from part A is missing, the bot says exactly what (for example, "the callback page is not online
+     yet" or "Google doesn't know the callback address").
+2. Tap **🔐 Sign in with Google**. The link works once, for 15 minutes.
+   - Telegram may open it in its built-in Safari view. That's fine.
+   - Telegram's compass icon opens it in Safari itself.
+3. Choose the **Google account** that owns Minute Mayhem.
+4. On **"Choose an account or brand account"**, pick **Minute Mayhem**. Don't pick Never Solved or And Then What.
+5. If you see **"Google hasn't verified this app"**, tap **Advanced** → **Go to … (unsafe)**. It's your own app.
+6. Tick **every** box, then **Continue**:
    - manage your YouTube videos;
    - view your YouTube account;
    - view YouTube Analytics reports.
+7. The page says **✅ Signed in**. Tap **Return to Telegram**.
+8. Within a few seconds the bot shows the **channel name and channel ID**. Tap **✅ Yes, this is Minute Mayhem**
+   only if both are right.
+   - Until you confirm, the new login is kept locked and unused.
+   - **✖ No** discards it and revokes it at Google.
 
-   Then press **Continue**.
-6. The browser says "Signed in!". If it shows an error page instead, copy the whole address from the address bar,
-   paste it into the terminal and press Enter.
-7. The terminal shows the channel name and ID:
-   - It refuses Never Solved outright.
-   - It asks before saving any channel not called Minute Mayhem.
-   - It then asks "Copy the Minute Mayhem login into GitHub secrets now?". Type **yes**. It saves
-     `C2_YT_CLIENT_ID`, `C2_YT_CLIENT_SECRET` and `C2_YT_REFRESH_TOKEN` as GitHub secrets without printing them.
+## C. Test before anything goes public (Telegram)
 
-## C. Confirm and test (iPhone, Telegram, the studio bot)
-
-1. **/settings** → **🔗 Check YouTube connection**.
-   - The bot signs in from the cloud and replies with the **exact channel name and channel ID**, plus whether
-     YouTube Analytics works.
-   - Press **✅ Yes, this is Minute Mayhem** only if both are right. Until you do, nothing can be uploaded.
-2. **/settings** → **🔒 Private test upload** → **Yes**.
-   - The bot uploads a 4-second plain test card as **PRIVATE** (only you can see it) and reports the link and
-     YouTube's processing status.
+1. **/settings** → **🔒 Private test upload** → **Yes**.
+   - The bot uploads a 4-second test card as **PRIVATE** and reports YouTube's status.
    - It runs once only. The cruise video is never used.
-3. Optional: **/settings** → **🔍 Check public permission** → **Yes**.
-   - The bot switches the private test card to **unlisted** (reachable by link only, never listed), reads what
-     YouTube did, then sets it back to private.
-   - It tells you whether our Google project may make API uploads visible, or whether YouTube locks them to private
-     because the project hasn't passed Google's API audit.
-4. Only after both checks pass does **🌍 Allow public publishing** become available. It stays off until you press it.
+2. Optional: **/settings** → **🔍 Check public permission** → **Yes**.
+   - The test card goes **unlisted** for a moment, then back to private.
+   - This tells you whether YouTube lets our Google project publish, or locks API uploads to private.
+   - Projects that haven't passed Google's free API audit are locked to private.
+3. Only after both checks pass can you tap **🌍 Allow public publishing**. It stays off until you do.
    - **If uploads are locked to private:** you still approve every video in Telegram. The studio uploads it
-     privately, and you press Publish or Schedule in YouTube Studio.
-   - The free Google audit (YouTube API Services audit form) lifts the lock; it takes days to weeks.
+     privately, and you press Publish (or Schedule) in the YouTube Studio app.
 
-## What is enforced
+## Where the login is kept, and what is enforced
 
-- **Channel:** the login's channel must equal the channel you confirmed in Telegram. Never Solved is refused.
+- **Storage:**
+  - Google's long-lived refresh token is sealed with AES-256-GCM, bound to the channel ID.
+  - The key is derived from two GitHub secrets (`C2_YT_WEB_CLIENT_SECRET` and the Telegram bot token).
+  - It is stored in the studio's state branch. Without both secrets the sealed text is useless.
+  - It is never printed, never sent to Telegram, and never written in plain text anywhere.
+- **Rotating a secret:** if you change either secret, the sealed login can't be opened any more. The bot then says
+  so; tap **📱 Connect YouTube** again.
+- **Turning access off:** remove it at https://myaccount.google.com/connections (choose the Minute Mayhem account).
+- **The sign-in code** is exposed only to:
+  - Google;
+  - Safari on your phone;
+  - GitHub Pages, which serves the callback page and sees the address it was asked for.
+
+  The code works once, for a few minutes, and only together with the bot's one-time PKCE key and the client secret.
+  The relay only ever sees ciphertext.
+- **Channel:**
+  - Every upload first checks that the login is the channel you confirmed.
+  - Never Solved is refused.
+  - Confirming a different channel later resets the private test and turns public publishing off.
 - **Approval:** nothing is uploaded without **Approve + publish** and a confirmation tap. Every new version needs
   its own approval.
 - **Duplicates:**
-  - Each upload carries a hidden tag (episode, version and file fingerprint).
-  - A repeated press or retry finds the existing video instead of uploading twice.
+  - A hidden tag (episode, version and file fingerprint) means a repeated press finds the existing video.
   - The private test runs once.
-- **Scheduling:** YouTube publishes it at the set time. Needs public publishing allowed.
-- **Analytics:** official APIs only, reported after 24 h, 72 h and 7 days, plus /analytics on demand. Missing
-  numbers are reported as unavailable, never estimated.
-- **Credentials:** they live only in your Chromebook's `keys.env` (git-ignored) and GitHub secrets. They are never
-  printed, committed or sent to Telegram.
+  - Each sign-in link works once.
+
+## Fallback: the Chromebook sign-in (not needed any more)
+
+`youtube_auth.py` still works. It uses the Desktop client with a local sign-in and the `C2_YT_*` secrets. If both
+logins exist, the iPhone login is used.

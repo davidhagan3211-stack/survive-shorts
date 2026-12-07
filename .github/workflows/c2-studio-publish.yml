@@ -1,6 +1,6 @@
 # Telegram studio: YouTube uploads and analytics, started only by the studio bot after the user's explicit button
 # (publish / schedule / private upload) or on the analytics timetable. Official YouTube Data + Analytics APIs, OAuth
-# (C2_YT_* secrets). Refuses: unconfirmed channel id, a different channel, a version without a recorded approval,
+# (the iPhone login sealed in the studio state, or the C2_YT_* secrets). Refuses: unconfirmed channel id, a different channel, a version without a recorded approval,
 # public publishing while it is switched off, and any test-mode (cruise) video.
 name: c2-studio-publish
 run-name: studio ${{ inputs.action }} ${{ inputs.ep }} v${{ inputs.version }}
@@ -33,6 +33,8 @@ jobs:
       C2_YT_CLIENT_ID: ${{ secrets.C2_YT_CLIENT_ID }}
       C2_YT_CLIENT_SECRET: ${{ secrets.C2_YT_CLIENT_SECRET }}
       C2_YT_REFRESH_TOKEN: ${{ secrets.C2_YT_REFRESH_TOKEN }}
+      C2_YT_WEB_CLIENT_ID: ${{ secrets.C2_YT_WEB_CLIENT_ID }}          # the iPhone login (sealed in the state)
+      C2_YT_WEB_CLIENT_SECRET: ${{ secrets.C2_YT_WEB_CLIENT_SECRET }}
       EP: ${{ inputs.ep }}
       VER: ${{ inputs.version }}
       ACTION: ${{ inputs.action }}
@@ -40,6 +42,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
+      - name: Crypto library (opens the sealed iPhone login)
+        run: pip install -q cryptography
       - name: Fetch the approved video
         if: inputs.action == 'private' || inputs.action == 'publish' || inputs.action == 'schedule'
         run: |

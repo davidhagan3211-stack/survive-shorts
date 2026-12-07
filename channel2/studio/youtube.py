@@ -42,13 +42,30 @@ def http(url, data=None, headers=None, method=None, timeout=120):
 
 
 class YouTube:
-    def __init__(self, channel="c2"):
+    def __init__(self, channel="c2", vault=None, access_token=None):
+        """Login, newest first: an access token (just after an iPhone sign-in), the sealed iPhone login from the
+        studio state (`vault`, Web client <PREFIX>_WEB_*), or the Chromebook login (<PREFIX>_* secrets)."""
         self.cfg = CFG["channels"][channel]["youtube"]
         pre = self.cfg["secret_prefix"]
-        self.cid, self.csec, self.rt = (os.environ.get(f"{pre}_{k}", "") for k in
-                                        ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"))
+        if access_token:
+            self.auth = {"Authorization": f"Bearer {access_token}"}
+            return
+        if vault:
+            import webauth
+            self.cid, self.csec = (os.environ.get(f"{pre}_WEB_{k}", "") for k in ("CLIENT_ID", "CLIENT_SECRET"))
+            if not (self.cid and self.csec):
+                raise YTError(f"the iPhone login needs the {pre}_WEB_CLIENT_ID / _SECRET secrets in this workflow")
+            if vault.get("client_id") != self.cid:
+                raise YTError("the stored login belongs to a different Google client: /settings -> Connect YouTube")
+            try:
+                self.rt = webauth.unseal(vault)
+            except webauth.AuthError as e:
+                raise YTError(str(e)) from None
+        else:
+            self.cid, self.csec, self.rt = (os.environ.get(f"{pre}_{k}", "") for k in
+                                            ("CLIENT_ID", "CLIENT_SECRET", "REFRESH_TOKEN"))
         if not (self.cid and self.csec and self.rt):
-            raise YTError(f"YouTube is not connected yet ({pre}_* secrets missing)")
+            raise YTError("YouTube is not connected yet: /settings -> 📱 Connect YouTube")
         _, _, tok = http("https://oauth2.googleapis.com/token", {"client_id": self.cid, "client_secret": self.csec,
                                                                  "refresh_token": self.rt,
                                                                  "grant_type": "refresh_token"})
@@ -87,7 +104,7 @@ class YouTube:
             if "accessNotConfigured" in msg or "has not been used" in msg or "disabled" in msg:
                 return "NOT ENABLED: enable 'YouTube Analytics API' in the Google Cloud project"
             if "insufficient" in msg.lower() or "403" in msg:
-                return "no permission (sign in again with channel2/studio/youtube_auth.py)"
+                return "no permission (connect again and tick the Analytics box)"
             return f"error ({msg[:80]})"
 
     def find_by_tag(self, tag):
@@ -206,11 +223,11 @@ def main():
     s = studio()
     if cmd == "whoami":
         try:
-            yt = YouTube()
+            yt = YouTube(vault=s.ch(s.store.load()).get("youtube_vault"))
             me = yt.whoami()
         except YTError as e:
-            s.flush([("send", f"⚠ YouTube login check failed: {e}\nRun the sign-in on the Chromebook "
-                              f"(channel2/studio/YOUTUBE_SETUP.md).", None)])
+            s.flush([("send", f"⚠ YouTube login check failed: {e}\n/settings -> 📱 Connect YouTube to sign in "
+                              f"(again).", None)])
             raise
         me["analytics"] = yt.analytics_ok()
         print(f"login channel: {me['title']} ({me['id']}), analytics: {me['analytics']}")
@@ -221,7 +238,7 @@ def main():
         if c.get("private_test_ok"):
             print("private test already passed: no second upload")
             return
-        yt = YouTube()
+        yt = YouTube(vault=s.ch(s.store.load()).get("youtube_vault"))
         me = yt.guard(c.get("youtube_channel"))
         vid = c.get("test_video_id") or yt.find_by_tag("studio-private-test")
         if not vid:
@@ -248,7 +265,7 @@ def main():
         return
     if cmd == "check-public":
         c = s.ch(s.store.load())
-        yt = YouTube()
+        yt = YouTube(vault=s.ch(s.store.load()).get("youtube_vault"))
         yt.guard(c.get("youtube_channel"))
         vid = c.get("test_video_id")
         if not vid:
@@ -287,7 +304,7 @@ def main():
         try:
             if vid_meta.get("mock") or "cruise_overboard" in vid_meta.get("ref", {}).get("repo_path", ""):
                 raise YTError("this is a TEST-MODE video (the cruise video you publish yourself): upload blocked")
-            yt = YouTube()
+            yt = YouTube(vault=s.ch(s.store.load()).get("youtube_vault"))
             yt.guard(s.ch(s.store.load()).get("youtube_channel"))
             if action == "unschedule":
                 if e["youtube"].get("video_id"):
@@ -336,7 +353,7 @@ def main():
         return
     if cmd == "analytics":
         eid, label = args[0], args[1]
-        yt = YouTube()
+        yt = YouTube(vault=s.ch(s.store.load()).get("youtube_vault"))
         c = s.ch(s.store.load())
         yt.guard(c.get("youtube_channel"))
         eps = [c["episodes"][eid]] if eid != "-" else [e for e in c["episodes"].values()

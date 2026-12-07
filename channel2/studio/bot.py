@@ -54,6 +54,7 @@ class Studio:
         self.cid = channel or CFG["default"]
         self.cfg = CFG["channels"][self.cid]
         self.prefix = self.cfg["telegram_prefix"]
+        self.connector = None        # webauth.Connector inside the listener (iPhone YouTube connection)
 
     # ------------------------------------------------------------------ state helpers
     def ch(self, st):
@@ -300,7 +301,7 @@ class Studio:
         rows = [[("🕘 Change idea time", "s:time"), (("🔕 Ideas off" if on else "🔔 Ideas on"), "s:ideas")],
                 [("💷 Change credit cap", "s:cap"),
                  (("🎬 Real productions" if self.setting(c, "test_mode") else "🧪 Test mode"), "s:test")],
-                [("🔗 Check YouTube connection", "y:check")]]
+                [("📱 Connect YouTube", "y:connect"), ("🔗 Check connection", "y:check")]]
         if c.get("youtube_channel"):
             rows.append([("🔒 Private test upload", "y:test")])
         if c.get("private_test_ok"):
@@ -495,6 +496,15 @@ class Studio:
 
     # --- YouTube connection (Minute Mayhem)
     def youtube_button(self, act, arg):
+        if act in ("connect", "cancel"):
+            if not self.connector:
+                return self.flush([("send", "The connection runs in the studio bot's listener, which isn't "
+                                            "running here.", None)])
+            return self.connector.start() if act == "connect" else self.connector.cancel()
+        if act == "reload":                      # new GitHub secrets are read by a fresh listener run
+            return self.flush([("send", "🔄 Restarting the studio bot to load the new secrets (about a minute). "
+                                        "Then /settings -> 📱 Connect YouTube.", None),
+                               ("dispatch", "c2-studio-bot.yml", {"minutes": "345"})])
         if act == "check":
             return self.flush([("dispatch", "c2-studio-publish.yml", {"ep": "-", "version": "0", "action": "whoami"}),
                                ("send", "Checking the YouTube login (about a minute)...", None)])
@@ -504,7 +514,17 @@ class Studio:
                 if pend.get("id") != arg:
                     out.append(("send", "That check is out of date. Run Check YouTube connection again.", None))
                     return False
+                old = (c.get("youtube_channel") or {}).get("id")
+                if old and old != pend["id"]:                # another channel: its tests don't count here
+                    for k in ("private_test_ok", "test_video_id", "public_check"):
+                        c.pop(k, None)
+                    c["settings"]["public_allowed"] = False
                 c["youtube_channel"] = {"id": pend["id"], "title": pend["title"], "confirmed_at": int(self.clock())}
+                vault = c.pop("youtube_vault_pending", None)
+                if vault and vault.get("channel_id") == pend["id"]:
+                    c["youtube_vault"] = vault           # the iPhone login: used only from now on
+                elif (c.get("youtube_vault") or {}).get("channel_id") not in (None, pend["id"]):
+                    c.pop("youtube_vault", None)
                 c.pop("youtube_pending", None)
                 out.append(("send", f"✅ Confirmed: the studio uploads ONLY to {pend['title']} ({pend['id']}). "
                                     f"Next: /settings -> Private test upload.", None))
@@ -515,9 +535,18 @@ class Studio:
         if act == "no":
             def f(st, c, out):
                 c.pop("youtube_pending", None)
-                out.append(("send", "Not confirmed: nothing will be uploaded. Run the sign-in again on the "
-                                    "Chromebook and pick Minute Mayhem.", None))
-            return self.txn(f, "studio: youtube channel rejected")
+                out.append(("send", "Not confirmed: nothing will be uploaded and that login was discarded. "
+                                    "/settings -> 📱 Connect YouTube and pick Minute Mayhem.", None))
+                return c.pop("youtube_vault_pending", None)
+            vault = self.txn(f, "studio: youtube channel rejected")
+            if vault:
+                try:
+                    import webauth
+                    webauth.revoke(webauth.unseal(vault), fetch=self.connector.fetch if self.connector else
+                                   webauth.http)
+                except Exception as e:
+                    self.log(f"revoke: {type(e).__name__}")
+            return
         if act in ("test", "pubcheck"):
             c = self.ch(self.store.load())
             if not c.get("youtube_channel"):
@@ -546,17 +575,20 @@ class Studio:
                 out.append(("send", "Working on it (a few minutes)...", None))
             return self.txn(f, f"studio: youtube {act}")
 
-    def youtube_checked(self, info):
-        """Result of the whoami run: ask the user to confirm the exact channel."""
+    def youtube_checked(self, info, vault=None):
+        """Result of a login check (cloud whoami, or a new iPhone sign-in carrying its sealed login in `vault`):
+        ask the user to confirm the exact channel. A new login stays pending, unused, until confirmed."""
         yt = self.cfg["youtube"]
 
         def f(st, c, out):
             if info["id"] in yt.get("forbidden_channel_ids", []):
                 out.append(("send", f"⛔ The login belongs to {info['title']} ({info['id']}), which the studio must "
-                                    f"never use. Nothing was saved. Run the sign-in again and pick Minute Mayhem.",
+                                    f"never use. Nothing was saved. Connect again and pick Minute Mayhem.",
                             None))
                 return
             c["youtube_pending"] = info
+            if vault:
+                c["youtube_vault_pending"] = vault
             warn = "" if info["title"].strip().lower() == yt["expected_title"].lower() else (
                 f"\n⚠ The name is not \"{yt['expected_title']}\". Only confirm if this really is the right channel.")
             extra = f"\nAnalytics API: {info.get('analytics', 'unknown')}"

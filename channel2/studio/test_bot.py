@@ -328,7 +328,134 @@ def test_youtube_connection():
     print("youtube connection ok")
 
 
+class FakeWeb:
+    """Google + the callback page + ntfy.sh, as seen by webauth.Connector."""
+    def __init__(self, page=True):
+        self.page, self.msgs, self.revoked, self.calls = page, [], [], []
+
+    def __call__(self, url, data=None):
+        import json
+        import webauth
+        self.calls.append(url.split("?")[0])
+        if url == webauth.REDIRECT:
+            return (200, b"<!-- minute-mayhem-oauth -->") if self.page else (404, b"")
+        if url.startswith("https://accounts.google.com"):
+            return 200, b"Sign in"
+        if url.startswith(webauth.RELAY):
+            return 200, "\n".join(json.dumps({"event": "message", "message": m}) for m in self.msgs).encode()
+        if url.endswith("/token"):
+            return 200, json.dumps({"access_token": "AT", "refresh_token": "RT-" + data["code"],
+                                    "scope": webauth.SCOPES}).encode()
+        if url.endswith("/revoke"):
+            self.revoked.append(data["token"])
+            return 200, b""
+        raise AssertionError(url)
+
+    def google_redirect(self, session, code=None, error=None):
+        """What the callback page posts after Google sends Safari back (see e2e_webauth.py for the real page)."""
+        import json
+        import webauth
+        _, nonce, pub = session.state.split(".")[:3]
+        body = {"code": code, "state": session.state} if code else {"error": error, "state": session.state}
+        self.msgs.append(webauth.encrypt_to(webauth.unb64u(pub), webauth.unb64u(nonce), json.dumps(body)))
+
+
+class FakeChannelAPI:
+    def __init__(self, cid, title):
+        self.me = {"id": cid, "title": title}
+
+    def whoami(self):
+        return dict(self.me)
+
+    def analytics_ok(self):
+        return "ok"
+
+
+def test_iphone_connect():
+    import os
+    os.environ.update(C2_YT_WEB_CLIENT_ID="web.apps.googleusercontent.com", C2_YT_WEB_CLIENT_SECRET="WEB-SECRET-xyz",
+                      TELEGRAM_BOT_TOKEN="1:tok")
+    import webauth
+    s, tg, disp, clock = setup()
+    web, login = FakeWeb(page=False), {"who": ("UCmm123", "Minute Mayhem")}
+    s.connector = webauth.Connector(s, "StudioBot", fetch=web, youtube=lambda at: FakeChannelAPI(*login["who"]),
+                                    clock=clock, run="run1")
+    tap(s, "y:connect")                                                    # Pages not on yet: told what to fix
+    assert "not online yet" in tg.last()[0] and not s.connector.session
+    web.page = True
+    tap(s, "y:connect")
+    text, rows = tg.last()
+    url = rows[0][0][1]
+    assert url.startswith("https://accounts.google.com/o/oauth2/v2/auth?") and "never passes through Telegram" in text
+    sess = s.connector.session
+    assert sess.verifier not in url and "WEB-SECRET" not in url
+    s.connector.step()
+    assert s.connector.session and not sess.done                           # nothing posted yet: waits
+    # 1. the user picked Never Solved: revoked, nothing stored
+    web.google_redirect(sess, code="4/ns")
+    login["who"] = ("UCHFDT1uFqnRunOdmbb1Mm6Q", "Never Solved")
+    clock.t += 7
+    s.connector.step()
+    c = s.ch(s.store.load())
+    assert "never use" in tg.last()[0] and web.revoked == ["RT-4/ns"]
+    assert not c.get("youtube_vault_pending") and not c.get("youtube_connect")
+    # 2. a second attempt with Minute Mayhem: pending until confirmed, the refresh token sealed
+    tap(s, "y:connect")
+    sess = s.connector.session
+    web.msgs.clear()
+    web.google_redirect(sess, code="4/mm")
+    login["who"] = ("UCmm123", "Minute Mayhem")
+    clock.t += 7
+    s.connector.step()
+    c = s.ch(s.store.load())
+    assert "Channel ID: UCmm123" in tg.last()[0] and c["youtube_vault_pending"]["channel_id"] == "UCmm123"
+    assert "RT-4/mm" not in str(s.store.load()) and "4/mm" not in str(tg.sent)    # never in state or Telegram
+    assert not c.get("youtube_vault")
+    clock.t += 7
+    s.connector.step()                                                     # the same message again: no 2nd run
+    assert "Channel ID" in tg.last()[0]
+    tap(s, "y:ok:UCmm123")
+    c = s.ch(s.store.load())
+    assert c["youtube_channel"]["id"] == "UCmm123" and webauth.unseal(c["youtube_vault"]) == "RT-4/mm"
+    assert not c.get("youtube_vault_pending")
+    # 3. expiry, cancel, and a listener restart mid-sign-in
+    tap(s, "y:connect")
+    clock.t += 16 * 60
+    s.connector.step()
+    assert "expired" in tg.last()[0] and not s.ch(s.store.load()).get("youtube_connect")
+    tap(s, "y:connect")
+    tap(s, "y:cancel")
+    assert "Cancelled" in tg.last()[0]
+    tap(s, "y:connect")
+    s2 = webauth.Connector(s, "StudioBot", fetch=web, clock=clock, run="run2")
+    s2.recover()
+    assert "restarted" in tg.last()[0] and not s.ch(s.store.load()).get("youtube_connect")
+    # 4. rejecting a pending login revokes it
+    s.connector.session = None
+    tap(s, "y:connect")
+    sess = s.connector.session
+    web.msgs.clear()
+    web.google_redirect(sess, code="4/x")
+    login["who"] = ("UCzzz", "Other Channel")
+    clock.t += 7
+    s.connector.step()
+    assert "⚠ The name is not" in tg.last()[0]
+    tap(s, "y:no")
+    c = s.ch(s.store.load())
+    assert "RT-4/x" in web.revoked and not c.get("youtube_vault_pending")
+    assert webauth.unseal(c["youtube_vault"]) == "RT-4/mm"                 # the confirmed login is untouched
+    # 5. denied on Google's page
+    tap(s, "y:connect")
+    web.msgs.clear()
+    web.google_redirect(s.connector.session, error="access_denied")
+    clock.t += 7
+    s.connector.step()
+    assert "access_denied" in tg.last()[0]
+    print("iphone connect ok")
+
+
 if __name__ == "__main__":
+    test_iphone_connect()
     test_youtube_connection()
     test_script_failure_retry()
     test_flow()

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- minute-mayhem-oauth: callback page of the Telegram studio's YouTube connection (channel2/studio/webauth.py).
+     It never shows, stores or logs the sign-in code: it removes it from the address bar, encrypts it to the studio
+     bot's one-time key and posts only the ciphertext. No cookies, no analytics, no third-party scripts. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://ntfy.sh; base-uri 'none'; form-action 'none'">
+<title>Minute Mayhem: connecting YouTube</title>
+<style>
+  body{font-family:-apple-system,system-ui,sans-serif;margin:0;padding:28px 22px;background:#111827;color:#f9fafb;
+       text-align:center;line-height:1.45}
+  h1{font-size:26px;margin:28px 0 10px} p{font-size:17px;color:#d1d5db;max-width:420px;margin:10px auto}
+  .big{font-size:64px;margin-top:30px}
+  a.btn{display:inline-block;margin-top:26px;padding:15px 26px;border-radius:14px;background:#229ED9;color:#fff;
+        font-size:18px;font-weight:600;text-decoration:none}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="big" id="icon">⏳</div>
+<h1 id="title">Connecting…</h1>
+<p id="msg">Sending the result to your studio bot (encrypted).</p>
+<a class="btn hidden" id="back" href="https://t.me/">Return to Telegram</a>
+<script src="oauth.js"></script>
+</body>
+</html>

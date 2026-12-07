@@ -110,6 +110,14 @@ def main():
         tg.set_commands(COMMANDS)
     except Exception as e:
         print(f"setMyCommands: {e}")
+    try:                                          # iPhone YouTube connection (webauth.py)
+        import webauth
+        from youtube import YouTube
+        bot_name = tg.call("getMe").get("username", "")
+        studio.connector = webauth.Connector(studio, bot_name, youtube=lambda at: YouTube(access_token=at), run=RUN)
+        studio.connector.recover()
+    except Exception as e:
+        print(f"YouTube connector unavailable: {type(e).__name__}: {e}")
     stop = threading.Event()
     migrate(studio)
     ai = MockAI() if a.mock_ai else ClaudeAI(debug=lambda name, text: store.save_debug(f"{RUN}-{name}", text))
@@ -124,15 +132,19 @@ def main():
     offset, paused_note, last_tick = None, False, 0
     print(f"studio listener up (shared bot token: {tgmod.shared_token()})")
     while time.time() < end:
+        conn = studio.connector
+        connecting = bool(conn and conn.session and not conn.session.done)
         try:
+            if conn:
+                conn.step()
             if tgmod.shared_token() and gh.stickman_pick_running():
                 if not paused_note:
                     print("stickman bot is waiting for a reply: not reading Telegram for now")
                     paused_note = True
-                time.sleep(30)
+                time.sleep(6 if connecting else 30)
             else:
                 paused_note = False
-                for u in tg.updates(offset, wait=20):
+                for u in tg.updates(offset, wait=5 if connecting else 20):
                     offset = u["update_id"] + 1
                     try:
                         studio.handle(u)

@@ -20,7 +20,7 @@ ideas (09:00 UK daily, or /ideas)  ->  you pick (or type your own)  ->  research
 | `listen.py` | The always-on loop (GitHub Actions `c2-studio-bot.yml`, ~5 h 45 min per run, then hands over to a fresh run). |
 | `ai.py`, `prompts/` | Ideas and scripts by Claude Code with web research (your existing Claude plan). |
 | `produce.py`, `mockmeta.py`, `cli.py` | Production helpers; `c2-studio-produce.yml` runs the production. |
-| `youtube.py`, `youtube_auth.py` | YouTube Data/Analytics APIs (OAuth); `c2-studio-publish.yml` uploads and reports. |
+| `youtube.py`, `webauth.py`, `docs/oauth/` | YouTube Data/Analytics APIs; the iPhone connection (OAuth web flow, encrypted hand-over, sealed login); `c2-studio-publish.yml` uploads and reports. `youtube_auth.py` = old Chromebook sign-in. |
 | `channels.json` | One entry per channel. Each channel has its own YouTube login, narrator, guide, history, queue, budget, schedule and analytics. Only Channel 2 is active. |
 | `test_bot.py` | Offline end-to-end tests (fake Telegram, mock AI, no spending): `python3 channel2/studio/test_bot.py`. |
 
@@ -78,12 +78,28 @@ bot removes this:
 
 ## YouTube: Minute Mayhem
 
-Step-by-step connection guide: `YOUTUBE_SETUP.md`. In short:
-1. Sign in once on the Chromebook with `youtube_auth.py`. It reuses the Never Solved Google app with a separate
-   `C2_YT_*` login.
-2. In Telegram: /settings → Check YouTube connection, and confirm the exact name and channel ID.
+Step-by-step connection guide: `YOUTUBE_SETUP.md`. It is done entirely from the iPhone. In short:
+1. One-time set-up in Safari:
+   - turn on GitHub Pages (`docs/`);
+   - create a Google **Web** client in the Never Solved project;
+   - add the secrets `C2_YT_WEB_CLIENT_ID` and `C2_YT_WEB_CLIENT_SECRET`.
+2. In Telegram: /settings → 📱 Connect YouTube → sign in with Google in Safari → pick Minute Mayhem → confirm the
+   exact name and channel ID in Telegram.
 3. Run the private test upload, once.
 4. Optionally run the public-permission check.
 5. Only then can you allow public publishing.
 
-Tests: `test_youtube.py`.
+How it works (`webauth.py`, `docs/oauth/`):
+- **The flow:** an OAuth web-server flow with PKCE. Google redirects to the GitHub Pages callback page.
+- **The hand-over:** the page encrypts the code to the listener's one-time key (ECDH P-256, AES-256-GCM) and posts
+  only the ciphertext to ntfy.sh. The listener decrypts it and exchanges it.
+- **Storage:** the refresh token is sealed (AES-256-GCM) in the state as a pending login. It is used only after you
+  confirm the channel.
+- **Never Solved:** its login is revoked at once.
+- **Fallback:** the Chromebook script `youtube_auth.py`.
+
+Tests:
+- `test_youtube.py` and `test_webauth.py`;
+- `test_bot.py` (`test_iphone_connect`);
+- `e2e_webauth.py`: the real page in Chromium, with the relay intercepted or, with `--real`, ntfy.sh. Runs in
+  `c2-studio-webauth-test.yml`.
