@@ -12,7 +12,7 @@ on:
     inputs:
       ep: {description: "episode id or -", required: true}
       version: {description: "video version", default: "0"}
-      action: {description: "private | publish | schedule | unschedule | analytics[:label] | whoami | test-private | check-public | verify | diagnose", required: true}
+      action: {description: "private | publish | schedule | unschedule | analytics[:label] | whoami | test-private | check-public | verify | diagnose | docs", required: true}
       publish_at: {description: "epoch seconds (schedule)", default: ""}
 permissions:
   contents: write
@@ -87,6 +87,7 @@ jobs:
             test-private) python3 channel2/studio/youtube.py test-private test.mp4 ;;
             verify) python3 channel2/studio/youtube.py verify ;;
             diagnose) YT_CLIENT_ID="$NS_CLIENT_ID" python3 channel2/studio/youtube.py diagnose ;;
+            docs) python3 channel2/studio/yt_docs.py ;;
             *) echo "::error::unknown action"; exit 1 ;;
           esac
       - name: Tell the studio if the upload failed before YouTube answered
