@@ -222,7 +222,12 @@
    "active": null,
    "last_ideas_date": "2026-12-07",
    "counter": 6,
-   "ledger": []
+   "ledger": [],
+   "youtube_connect": {
+    "id": "JOIKxdjp",
+    "started": 1796678387,
+    "owner": "47921415927"
+   }
   }
  },
  "migrations": [
