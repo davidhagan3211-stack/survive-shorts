@@ -63,25 +63,49 @@ class YouTube:
         return {"id": it["id"], "title": it["snippet"]["title"],
                 "long_uploads": it.get("status", {}).get("longUploadsStatus")}
 
-    def guard(self):
-        want = self.cfg.get("channel_id")
+    def guard(self, confirmed=None):
+        """The login must be exactly the channel the user confirmed in Telegram, never a forbidden one."""
+        want = (confirmed or {}).get("id") or self.cfg.get("channel_id")
         me = self.whoami()
+        if me["id"] in self.cfg.get("forbidden_channel_ids", []):
+            raise YTError(f"the login is {me['title']} ({me['id']}), which this studio must never use")
         if not want:
-            raise YTError(f"channel_id is not confirmed in channels.json yet (the login is '{me['title']}' {me['id']})")
+            raise YTError(f"the channel is not confirmed yet (the login is '{me['title']}' {me['id']}); "
+                          f"/settings -> Check YouTube connection")
         if me["id"] != want:
             raise YTError(f"login is channel {me['id']}, expected {want}: refusing to upload")
         return me
 
+    def analytics_ok(self):
+        try:
+            today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            http("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode(
+                {"ids": "channel==MINE", "startDate": today, "endDate": today, "metrics": "views"}), headers=self.auth)
+            return "ok"
+        except YTError as e:
+            msg = str(e)
+            if "accessNotConfigured" in msg or "has not been used" in msg or "disabled" in msg:
+                return "NOT ENABLED: enable 'YouTube Analytics API' in the Google Cloud project"
+            if "insufficient" in msg.lower() or "403" in msg:
+                return "no permission (sign in again with channel2/studio/youtube_auth.py)"
+            return f"error ({msg[:80]})"
+
     def find_by_tag(self, tag):
-        """Duplicate prevention: our uploads carry a private tag 'studio:<sha>' in the description footer key."""
+        """Duplicate prevention: every studio upload carries a hidden video tag (viewers don't see tags) naming the
+        episode, version and file hash; before uploading we look for it among the channel's last 50 uploads."""
         _, _, ch = http("https://www.googleapis.com/youtube/v3/channels?part=contentDetails&mine=true",
                         headers=self.auth)
         uploads = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-        _, _, pl = http(f"https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50"
+        _, _, pl = http(f"https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50"
                         f"&playlistId={uploads}", headers=self.auth)
-        for it in pl.get("items", []):
-            if tag in it["snippet"].get("description", ""):
-                return it["snippet"]["resourceId"]["videoId"]
+        ids = [it["contentDetails"]["videoId"] for it in pl.get("items", [])]
+        if not ids:
+            return None
+        _, _, vs = http("https://www.googleapis.com/youtube/v3/videos?part=snippet&id=" + ",".join(ids),
+                        headers=self.auth)
+        for v in vs.get("items", []):
+            if tag in v["snippet"].get("tags", []):
+                return v["id"]
         return None
 
     def upload(self, path, title, description, tags, privacy, publish_at=None, progress=print):
@@ -179,23 +203,81 @@ class YouTube:
 def main():
     from cli import studio
     cmd, args = sys.argv[1], sys.argv[2:]
-    if cmd == "whoami":
-        me = YouTube().whoami()
-        print(f"login channel: {me['title']} ({me['id']})")
-        return
     s = studio()
+    if cmd == "whoami":
+        try:
+            yt = YouTube()
+            me = yt.whoami()
+        except YTError as e:
+            s.flush([("send", f"⚠ YouTube login check failed: {e}\nRun the sign-in on the Chromebook "
+                              f"(channel2/studio/YOUTUBE_SETUP.md).", None)])
+            raise
+        me["analytics"] = yt.analytics_ok()
+        print(f"login channel: {me['title']} ({me['id']}), analytics: {me['analytics']}")
+        s.youtube_checked(me)
+        return
     if cmd == "test-private":
+        c = s.ch(s.store.load())
+        if c.get("private_test_ok"):
+            print("private test already passed: no second upload")
+            return
         yt = YouTube()
-        me = yt.guard()
-        vid = yt.upload(args[0], "Studio test upload (private, safe to delete)",
-                        "Private test of the Telegram studio's upload path.", ["test"], "private")
-        st = yt.status(vid)
-        s.flush([("send", f"🔒 Private TEST upload OK on {me['title']} ({me['id']}): https://youtu.be/{vid}\n"
-                          f"YouTube status: {st}. Delete it in YouTube Studio whenever you like.", None)])
+        me = yt.guard(c.get("youtube_channel"))
+        vid = c.get("test_video_id") or yt.find_by_tag("studio-private-test")
+        if not vid:
+            vid = yt.upload(args[0], "Studio test upload (private, safe to delete)",
+                            "Private test of the Minute Mayhem Telegram studio's upload path.",
+                            ["studio-private-test"], "private")
+        for _ in range(30):
+            st = yt.status(vid)
+            if st["upload"] in ("processed", "rejected", "failed"):
+                break
+            time.sleep(10)
+        ok = st["upload"] == "processed" and st["privacy"] == "private"
 
-        def ok(stt):
-            s.ch(stt)["private_test_ok"] = True
-        s.store.transact(ok, "studio: private test ok")
+        def rec(stt):
+            cc = s.ch(stt)
+            cc["test_video_id"] = vid
+            cc["private_test_ok"] = ok
+            cc.pop("test_job", None)
+        s.store.transact(rec, "studio: private test")
+        s.flush([("send", (f"🔒 Private test upload {'PASSED' if ok else 'did not pass'} on {me['title']} "
+                           f"({me['id']}): https://youtu.be/{vid}\nYouTube: upload {st['upload']}, processing "
+                           f"{st['processing']}, privacy {st['privacy']}." +
+                           ("\nNext (optional): /settings -> Check public permission." if ok else "")), None)])
+        return
+    if cmd == "check-public":
+        c = s.ch(s.store.load())
+        yt = YouTube()
+        yt.guard(c.get("youtube_channel"))
+        vid = c.get("test_video_id")
+        if not vid:
+            raise YTError("no private test video yet")
+        try:
+            yt.set_status(vid, "unlisted")
+            time.sleep(5)
+            st = yt.status(vid)
+            result = "ok" if st["privacy"] == "unlisted" else "locked"
+        except YTError as e:
+            result, st = "locked", {"privacy": f"refused: {str(e)[:120]}"}
+        try:
+            yt.set_status(vid, "private")               # the test card goes back to private either way
+        except YTError:
+            pass
+
+        def rec(stt):
+            cc = s.ch(stt)
+            cc["public_check"] = result
+            cc.pop("pubcheck_job", None)
+        s.store.transact(rec, "studio: public check")
+        msg = ("✅ YouTube accepted a visibility change from our Google project (the test card was unlisted, then "
+               "set back to private). Public publishing can now be switched on in /settings; it stays OFF until "
+               "you do." if result == "ok" else
+               f"🔒 YouTube kept the test card private ({st['privacy']}). Our Google project is probably not "
+               "audited, so API uploads stay PRIVATE: you approve in Telegram, the studio uploads privately, and you "
+               "press Publish (or Schedule) in YouTube Studio. To lift it, Google's YouTube API audit form "
+               "(free; it takes days to weeks).")
+        s.flush([("send", msg, None)])
         return
     if cmd == "publish":
         eid, v, action = args[0], int(args[1]), args[2]
@@ -206,7 +288,7 @@ def main():
             if vid_meta.get("mock") or "cruise_overboard" in vid_meta.get("ref", {}).get("repo_path", ""):
                 raise YTError("this is a TEST-MODE video (the cruise video you publish yourself): upload blocked")
             yt = YouTube()
-            yt.guard()
+            yt.guard(s.ch(s.store.load()).get("youtube_channel"))
             if action == "unschedule":
                 if e["youtube"].get("video_id"):
                     yt.set_status(e["youtube"]["video_id"], "private")
@@ -218,19 +300,18 @@ def main():
                 raise YTError("public publishing through the API is switched off (/settings)")
             path = Path(os.environ.get("VIDEO_FILE", ""))
             sha = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
-            tag = f"studio:{eid}:v{v}:{sha}"
+            tag = f"studio-{eid}-v{v}-{sha}"
             existing = e["youtube"].get("video_id") if e["youtube"].get("sha") == sha else None
-            yt_ = yt
-            existing = existing or yt_.find_by_tag(tag)
-            desc = (vid_meta.get("description", "") + "\n\n" + " ".join(vid_meta.get("hashtags", [])) +
-                    f"\n\n[{tag}]").strip()
+            existing = existing or yt.find_by_tag(tag)
+            desc = (vid_meta.get("description", "") + "\n\n" + " ".join(vid_meta.get("hashtags", []))).strip()
             privacy = "public" if action == "publish" else "private"
             if existing:                                  # duplicate press / retry: never upload twice
                 vid = existing
                 yt.set_status(vid, privacy if action != "schedule" else "private",
                               publish_at if action == "schedule" else None)
             else:
-                vid = yt.upload(str(path), vid_meta.get("title", e["title"]), desc, vid_meta.get("hashtags", []),
+                tags = [h.lstrip("#") for h in vid_meta.get("hashtags", [])] + [tag]
+                vid = yt.upload(str(path), vid_meta.get("title", e["title"]), desc, tags,
                                 privacy, publish_at if action == "schedule" else None)
 
             def rec(stt):
@@ -256,8 +337,8 @@ def main():
     if cmd == "analytics":
         eid, label = args[0], args[1]
         yt = YouTube()
-        yt.guard()
         c = s.ch(s.store.load())
+        yt.guard(c.get("youtube_channel"))
         eps = [c["episodes"][eid]] if eid != "-" else [e for e in c["episodes"].values()
                                                         if e.get("youtube", {}).get("video_id")]
         if not eps:

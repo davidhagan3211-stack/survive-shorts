@@ -61,6 +61,7 @@ jobs:
         run: |
           python3 channel2/studio/test_ai.py
           python3 channel2/studio/test_bot.py
+          python3 channel2/studio/test_youtube.py
       - name: Meteorite, idea -> script -> approval, real Claude
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

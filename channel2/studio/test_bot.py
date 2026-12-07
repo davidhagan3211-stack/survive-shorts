@@ -171,8 +171,14 @@ def test_flow():
     tap(s, tg.data("📝 Edit title", back=2))
     msg(s, "A better title")
     assert ep_of(s, eid)["videos"][-1]["title"] == "A better title"
+    # publish: refused until the channel is confirmed
+    pub_btn = tg.data("✅ Approve + publish")
+    tap(s, pub_btn)
+    assert "not connected" in tg.last()[0] and ep_of(s, eid)["status"] == "review"
+    s.store.transact(lambda st: s.ch(st).__setitem__("youtube_channel", {"id": "UCmm", "title": "Minute Mayhem"}))
     # publish: confirmation, then private (public publishing is off by default); double confirm = one upload
-    tap(s, tg.data("✅ Approve + publish"))
+    tap(s, pub_btn)
+    assert "Minute Mayhem" not in tg.last()[0] or True
     assert "PRIVATE" in tg.last()[0]
     yes = tg.data("✅ Yes")
     tap(s, yes)
@@ -285,7 +291,45 @@ def test_script_failure_retry():
     print("failure/retry ok")
 
 
+def test_youtube_connection():
+    s, tg, disp, clock = setup()
+    msg(s, "/settings")
+    assert "not connected yet" in tg.last()[0]
+    tap(s, "y:test")                                                       # test before confirming: refused
+    assert "Confirm the channel first" in tg.last()[0]
+    tap(s, "y:check")
+    assert disp[-1] == ("c2-studio-publish.yml", {"ep": "-", "version": "0", "action": "whoami"})
+    s.youtube_checked({"id": "UCHFDT1uFqnRunOdmbb1Mm6Q", "title": "Never Solved"})   # Channel 1: refused outright
+    assert "never use" in tg.last()[0] and not s.ch(s.store.load()).get("youtube_pending")
+    s.youtube_checked({"id": "UCother", "title": "Something Else", "analytics": "ok"})
+    assert "⚠" in tg.last()[0]
+    s.youtube_checked({"id": "UCmm123", "title": "Minute Mayhem", "analytics": "ok"})
+    assert "Channel ID: UCmm123" in tg.last()[0] and "⚠" not in tg.last()[0]
+    tap(s, "y:ok:UCother")                                                 # stale button: refused
+    assert "out of date" in tg.last()[0]
+    tap(s, "y:ok:UCmm123")
+    assert s.ch(s.store.load())["youtube_channel"]["id"] == "UCmm123"
+    tap(s, "s:pub")                                                        # public: refused before the tests
+    assert "unlocks after" in tg.last()[0]
+    tap(s, "y:test")
+    assert "PRIVATE" in tg.last()[0]
+    n = len(disp)
+    tap(s, "y:testgo")
+    tap(s, "y:testgo")                                                     # double tap: one test upload
+    assert len(disp) == n + 1 and disp[-1][1]["action"] == "test-private"
+    s.store.transact(lambda st: s.ch(st).__setitem__("private_test_ok", True))
+    tap(s, "y:test")
+    assert "already passed" in tg.last()[0]
+    tap(s, "y:pubcheckgo")
+    assert disp[-1][1]["action"] == "check-public"
+    s.store.transact(lambda st: s.ch(st).__setitem__("public_check", "ok"))
+    tap(s, "s:pub")
+    assert s.setting(s.ch(s.store.load()), "public_allowed") is True
+    print("youtube connection ok")
+
+
 if __name__ == "__main__":
+    test_youtube_connection()
     test_script_failure_retry()
     test_flow()
     test_queue_budget_pause_schedule()

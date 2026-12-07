@@ -64,6 +64,13 @@ def main():
         s.video_ready(a.ep, meta, a.credits, a.usd)
     elif a.cmd == "failed":
         s.production_failed(a.ep, a.arg, run_url() or "")
+    elif a.cmd == "notify-fail":
+        def clear(st):
+            c = s.ch(st)
+            c.pop("test_job", None)
+            c.pop("pubcheck_job", None)
+        s.store.transact(clear, "studio: youtube step failed")
+        s.flush([("send", "⚠ " + a.arg, None)])
     elif a.cmd == "upload-failed":
         s.publish_failed(a.ep, a.arg)
     elif a.cmd == "revoice":

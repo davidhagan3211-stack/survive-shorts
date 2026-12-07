@@ -31,7 +31,9 @@ don't pass the new rules and don't need to.
 
 **Telegram content studio** (user, 2026-12-07): `channel2/studio/` (README there). The listener runs in
 `c2-studio-bot.yml` (self-chaining, state on the `studio-state` branch), production in `c2-studio-produce.yml`, and
-YouTube in `c2-studio-publish.yml` (Channel 2's own `C2_YT_*` login, channel id confirmed in `channels.json`).
+YouTube in `c2-studio-publish.yml`. Channel 2's YouTube channel is **Minute Mayhem** (user, 2026-12-07): its own
+`C2_YT_*` login (the Never Solved Google app, a separate token; guide: `channel2/studio/YOUTUBE_SETUP.md`). The
+channel id is confirmed by the user in Telegram and stored in the studio state; Never Solved is refused.
 Every idea, script, budget, production and publication is the user's button. Test mode (mock productions) is ON
 until the user switches it off. Plane v2 + cruise = the approved baseline; the user publishes the cruise video
 personally (never re-upload it). Tests: `python3 channel2/studio/test_bot.py`.

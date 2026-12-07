@@ -295,13 +295,18 @@ class Studio:
                f"Daily ideas: {'on' if on else 'off'} at {self.setting(c, 'ideas_time')} UK time\n"
                f"Monthly caps: {self.setting(c, 'credit_budget'):,} ElevenLabs credits, ${self.setting(c, 'usd_budget')}\n"
                f"Public publishing through the API: {'allowed' if pub else 'off (private uploads only)'}\n"
-               f"YouTube channel: {self.cfg['youtube']['channel_id'] or 'not connected yet'}\n"
+               f"YouTube: {yt_line(c)}\n"
                f"Test mode: {'ON (productions are mock runs on an existing video: nothing spent, nothing uploaded)' if self.setting(c, 'test_mode') else 'off (real productions)'}")
         rows = [[("🕘 Change idea time", "s:time"), (("🔕 Ideas off" if on else "🔔 Ideas on"), "s:ideas")],
                 [("💷 Change credit cap", "s:cap"),
                  (("🎬 Real productions" if self.setting(c, "test_mode") else "🧪 Test mode"), "s:test")],
-                [(("🔒 Private uploads only" if pub else "🌍 Allow public publishing"), "s:pub")],
-                [("🏠 Menu", "m:start")]]
+                [("🔗 Check YouTube connection", "y:check")]]
+        if c.get("youtube_channel"):
+            rows.append([("🔒 Private test upload", "y:test")])
+        if c.get("private_test_ok"):
+            rows.append([("🔍 Check public permission (unlisted test)", "y:pubcheck")])
+            rows.append([(("🔒 Private uploads only" if pub else "🌍 Allow public publishing"), "s:pub")])
+        rows.append([("🏠 Menu", "m:start")])
         self.flush([("send", txt, rows)])
 
     def cmd_pause(self, _):
@@ -391,6 +396,8 @@ class Studio:
             return self.cancel_button(p[1], p[2])
         if k == "e":
             return self.episode_button(p[1], p[2])
+        if k == "y":
+            return self.youtube_button(p[1], p[2] if len(p) > 2 else "")
         if k == "a":
             return self.analytics_now()
         if k in ("sc", "v"):
@@ -476,13 +483,87 @@ class Studio:
             if act == "test":
                 c["settings"]["test_mode"] = not self.setting(c, "test_mode")
             if act == "pub":
-                if not self.setting(c, "public_allowed") and not c.get("private_test_ok"):
-                    out.append(("send", "Public publishing unlocks after a successful private test upload and only "
-                                        "if the Google project is allowed to publish publicly.", None))
-                    return
+                if not self.setting(c, "public_allowed") and not (c.get("private_test_ok") and
+                                                                   c.get("public_check") == "ok"):
+                    out.append(("send", "Public publishing unlocks after (1) the private test upload and (2) the "
+                                        "public-permission check both pass (/settings). Until then videos go up "
+                                        "PRIVATE and you publish them in YouTube Studio.", None))
+                    return "refused"
                 c["settings"]["public_allowed"] = not self.setting(c, "public_allowed")
-        self.txn(f, "studio: settings")
-        self.cmd_settings("")
+        if self.txn(f, "studio: settings") != "refused":
+            self.cmd_settings("")
+
+    # --- YouTube connection (Minute Mayhem)
+    def youtube_button(self, act, arg):
+        if act == "check":
+            return self.flush([("dispatch", "c2-studio-publish.yml", {"ep": "-", "version": "0", "action": "whoami"}),
+                               ("send", "Checking the YouTube login (about a minute)...", None)])
+        if act == "ok":
+            def f(st, c, out):
+                pend = c.get("youtube_pending") or {}
+                if pend.get("id") != arg:
+                    out.append(("send", "That check is out of date. Run Check YouTube connection again.", None))
+                    return False
+                c["youtube_channel"] = {"id": pend["id"], "title": pend["title"], "confirmed_at": int(self.clock())}
+                c.pop("youtube_pending", None)
+                out.append(("send", f"✅ Confirmed: the studio uploads ONLY to {pend['title']} ({pend['id']}). "
+                                    f"Next: /settings -> Private test upload.", None))
+                return True
+            if self.txn(f, "studio: youtube channel confirmed"):
+                self.cmd_settings("")
+            return
+        if act == "no":
+            def f(st, c, out):
+                c.pop("youtube_pending", None)
+                out.append(("send", "Not confirmed: nothing will be uploaded. Run the sign-in again on the "
+                                    "Chromebook and pick Minute Mayhem.", None))
+            return self.txn(f, "studio: youtube channel rejected")
+        if act in ("test", "pubcheck"):
+            c = self.ch(self.store.load())
+            if not c.get("youtube_channel"):
+                return self.flush([("send", "Confirm the channel first: /settings -> Check YouTube connection.", None)])
+            if act == "test" and c.get("private_test_ok"):
+                return self.flush([("send", "The private test upload already passed (no second upload).", None)])
+            if act == "pubcheck" and not c.get("private_test_ok"):
+                return self.flush([("send", "Do the private test upload first.", None)])
+            what = ("upload a 4-second test card as PRIVATE (only you can see it)" if act == "test" else
+                    "switch the private test card to UNLISTED (not listed or searchable, only reachable by link) "
+                    "to see whether YouTube lets our Google project make videos visible")
+            return self.flush([("send", f"Approve: {what} on {c['youtube_channel']['title']}? No cost.",
+                                [[("✅ Yes", f"y:{act}go"), ("No", "m:settings")]])])
+        if act in ("testgo", "pubcheckgo"):
+            def f(st, c, out):
+                key = "test_job" if act == "testgo" else "pubcheck_job"
+                if c.get(key) and c[key] > self.clock() - 900:
+                    out.append(("send", "Already running.", None))
+                    return
+                if act == "testgo" and c.get("private_test_ok"):
+                    return
+                c[key] = int(self.clock())
+                out.append(("dispatch", "c2-studio-publish.yml", {"ep": "-", "version": "0",
+                                                                  "action": "test-private" if act == "testgo"
+                                                                  else "check-public"}))
+                out.append(("send", "Working on it (a few minutes)...", None))
+            return self.txn(f, f"studio: youtube {act}")
+
+    def youtube_checked(self, info):
+        """Result of the whoami run: ask the user to confirm the exact channel."""
+        yt = self.cfg["youtube"]
+
+        def f(st, c, out):
+            if info["id"] in yt.get("forbidden_channel_ids", []):
+                out.append(("send", f"⛔ The login belongs to {info['title']} ({info['id']}), which the studio must "
+                                    f"never use. Nothing was saved. Run the sign-in again and pick Minute Mayhem.",
+                            None))
+                return
+            c["youtube_pending"] = info
+            warn = "" if info["title"].strip().lower() == yt["expected_title"].lower() else (
+                f"\n⚠ The name is not \"{yt['expected_title']}\". Only confirm if this really is the right channel.")
+            extra = f"\nAnalytics API: {info.get('analytics', 'unknown')}"
+            out.append(("send", f"YouTube login check: authorised channel = {info['title']}\nChannel ID: {info['id']}"
+                                f"{extra}{warn}\n\nIs this Minute Mayhem?",
+                        [[("✅ Yes, this is Minute Mayhem", f"y:ok:{info['id']}")], [("✖ No", "y:no")]]))
+        self.txn(f, "studio: youtube whoami")
 
     # --- queue
     def queue_button(self, act, eid):
@@ -656,7 +737,12 @@ class Studio:
                     return
                 e["status"] = "publish_confirm"
                 public = self.setting(c, "public_allowed")
-                txt = (f"Publish \"{e['videos'][-1]['title']}\" PUBLICLY now?" if public else
+                chan = (c.get("youtube_channel") or {}).get("title", "the channel")
+                if not c.get("youtube_channel"):
+                    e["status"] = "review"
+                    out.append(("send", "YouTube is not connected yet (/settings -> Check YouTube connection).", None))
+                    return
+                txt = (f"Publish \"{e['videos'][-1]['title']}\" PUBLICLY on {chan} now?" if public else
                        f"Upload \"{e['videos'][-1]['title']}\" as PRIVATE (public API publishing is off until the "
                        f"test upload and the Google project allow it; you then press Publish in YouTube Studio)?")
                 out.append(("send", txt, [[("✅ Yes, go", f"v:yes:{eid}:{v}"), ("No", f"v:no:{eid}:{v}")]]))
@@ -1091,6 +1177,17 @@ MENU = [[("💡 Ideas", "m:ideas"), ("✍ My topic", "m:custom")],
         [("💾 Drafts", "m:drafts"), ("🕒 Schedule", "m:schedule")],
         [("📊 Analytics", "m:analytics"), ("💷 Costs", "m:costs"), ("🛠 Settings", "m:settings")],
         [("⏸ Pause", "m:pause"), ("▶ Resume", "m:resume"), ("✖ Cancel", "m:cancel")]]
+
+
+def yt_line(c):
+    ch = c.get("youtube_channel")
+    if not ch:
+        return "not connected yet"
+    steps = [f"{ch['title']} ({ch['id']})", "private test ✅" if c.get("private_test_ok") else "private test pending"]
+    pc = c.get("public_check")
+    steps.append({"ok": "public permission ✅", "locked": "API uploads locked to private (unaudited project)"}.get(
+        pc, "public permission not checked"))
+    return ", ".join(steps)
 
 
 def fmt_stats(s):

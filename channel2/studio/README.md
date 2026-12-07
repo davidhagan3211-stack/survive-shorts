@@ -76,14 +76,14 @@ bot removes this:
 2. Add the token as the secret `STUDIO_BOT_TOKEN`.
 3. Send the new bot /start.
 
-## Setup still needed from you (YouTube)
+## YouTube: Minute Mayhem
 
-1. Put the Google OAuth Desktop client file in your home folder. The Never Solved project's client works if its
-   OAuth consent screen allows your account.
-2. Run `python3 channel2/studio/youtube_auth.py` on the Chromebook. When it asks which channel, pick **Channel 2**.
-3. Send Claude the channel ID it prints. Claude writes it into `channels.json` (`youtube.channel_id`) and copies
-   the three `C2_YT_*` keys into GitHub secrets.
-4. Private test upload (a 4-second test card, never the cruise video): `c2-studio-publish.yml` with
-   `action=test-private`.
-5. If the Google project is unaudited, YouTube locks API uploads to private. The studio then uploads privately
-   and you press Publish in YouTube Studio, until Google's audit is approved.
+Step-by-step connection guide: `YOUTUBE_SETUP.md`. In short:
+1. Sign in once on the Chromebook with `youtube_auth.py`. It reuses the Never Solved Google app with a separate
+   `C2_YT_*` login.
+2. In Telegram: /settings → Check YouTube connection, and confirm the exact name and channel ID.
+3. Run the private test upload, once.
+4. Optionally run the public-permission check.
+5. Only then can you allow public publishing.
+
+Tests: `test_youtube.py`.
