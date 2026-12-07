@@ -225,7 +225,21 @@
    "active": null,
    "last_ideas_date": "2026-12-07",
    "counter": 6,
-   "ledger": []
+   "ledger": [],
+   "youtube_pending": {
+    "id": "UCIvYzCDl30jmX1rMyHDcEpw",
+    "title": "MinuteMayhemTV",
+    "long_uploads": "eligible",
+    "analytics": "ok"
+   },
+   "youtube_vault_pending": {
+    "v": 1,
+    "client": "web",
+    "client_id": "304348483024-kiq518u6cpvrtmpjplm7ha67bvnr1h9m.apps.googleusercontent.com",
+    "channel_id": "UCIvYzCDl30jmX1rMyHDcEpw",
+    "sealed_at": 1796678581,
+    "blob": "cQu5_xwNzc29Cv45tagOJcS4fQv1WRIbYJmaHLq4LzLrofeZ4KqgFcsXr4BnTsO9BVKzK2Gh10G24Nhv5LvwozXc9NnFP9bOoOwvUDqspLSNrCnpCPUbj1heXZiBJ4U_PBB7MABjHLzl1Sjg9uuzEQEupOx-73K1ByW8V1CpBGGaqktL0A8DTLTMUZdw9_jN_xyKmkAJDv8RiR4"
+   }
   }
  },
  "migrations": [
