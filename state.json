@@ -69,7 +69,9 @@
  "channels": {
   "c2": {
    "paused": false,
-   "settings": {},
+   "settings": {
+    "public_allowed": true
+   },
    "ideas": {
     "i1": {
      "title": "What if you got stuck in quicksand?",
