@@ -103,12 +103,14 @@
   "ideas-1796687862-5": {
    "id": "ideas-1796687862-5",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1796687862,
    "slot": 1,
    "date": "2026-12-07",
-   "note": "Today's other video is: What if a meteorite crashed through your roof?; What if your submarine sank and nobody could reach you?. Make all 5 clearly different topics (different setting, kind of danger and kind of science)."
+   "note": "Today's other video is: What if a meteorite crashed through your roof?; What if your submarine sank and nobody could reach you?. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
+   "owner": "47949196582",
+   "started": 1796687869
   }
  },
  "channels": {
