@@ -479,10 +479,14 @@
       [
        1796683960,
        "stage started"
+      ],
+      [
+       1796687491,
+       "stage assets"
       ]
      ],
-     "stage": "started",
-     "stage_at": 1796683960,
+     "stage": "assets",
+     "stage_at": 1796687491,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/47938603783",
      "run_id": "47938603783",
      "failures": 0,
