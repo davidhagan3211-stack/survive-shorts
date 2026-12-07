@@ -73,7 +73,8 @@
   "c2": {
    "paused": false,
    "settings": {
-    "public_allowed": true
+    "public_allowed": true,
+    "test_mode": false
    },
    "ideas": {
     "i1": {
