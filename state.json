@@ -481,7 +481,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -613,9 +613,13 @@
       [
        1796687937,
        "production failed: write=success plates=success film=failure"
+      ],
+      [
+       1796687939,
+       "production v1 dispatched"
       ]
      ],
-     "stage": "assets",
+     "stage": null,
      "stage_at": 1796687491,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/47938603783",
      "run_id": "47938603783",
@@ -646,10 +650,9 @@
     }
    },
    "queue": [
-    "ep12",
     "ep6"
    ],
-   "active": null,
+   "active": "ep12",
    "last_ideas_date": "2026-12-07",
    "counter": 19,
    "ledger": [
