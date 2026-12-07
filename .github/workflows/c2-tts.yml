@@ -2,6 +2,9 @@
 # No paid service, no secrets. Output artifact c2-tts: one WAV per line + durations.json. Never published.
 name: c2-tts
 on:
+  push:
+    branches: ["claude/keen-knuth-amfuv4"]
+    paths: ["channel2/stories/*/animatic_lines.json"]
   workflow_dispatch:
     inputs:
       lines:
@@ -27,12 +30,12 @@ jobs:
       - name: piper
         run: |
           pip install -q piper-tts==1.2.0
-          curl -fsSL --retry 5 -o voice.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/${{ inputs.voice }}.onnx"
-          curl -fsSL --retry 5 -o voice.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/${{ inputs.voice }}.onnx.json"
+          curl -fsSL --retry 5 -o voice.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/${{ inputs.voice || 'en/en_US/ryan/high/en_US-ryan-high' }}.onnx"
+          curl -fsSL --retry 5 -o voice.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/${{ inputs.voice || 'en/en_US/ryan/high/en_US-ryan-high' }}.onnx.json"
       - name: synthesise
         env:
-          LINES: ${{ inputs.lines }}
-          SCALE: ${{ inputs.length_scale }}
+          LINES: ${{ inputs.lines || 'channel2/stories/sneeze/animatic_lines.json' }}
+          SCALE: ${{ inputs.length_scale || '0.92' }}
         run: |
           mkdir -p tts
           python3 - <<'PY'
