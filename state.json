@@ -81,6 +81,14 @@
    "created": 1796682403,
    "owner": "47927756760",
    "started": 1796682412
+  },
+  "script-ep12-1": {
+   "id": "script-ep12-1",
+   "kind": "script",
+   "ep": "ep12",
+   "status": "queued",
+   "notes": "",
+   "created": 1796682526
   }
  },
  "channels": {
@@ -165,7 +173,7 @@
      "visuals": "Cutaway of the cramped glass sphere; a dim cabin with a countdown oxygen gauge; the hero stuffing a CO2 absorbent into a canister and lying still; the cabin getting colder with his breath fogging; surface ships crossing a map; a robot sub's lights coming through the murk; the hatch pop and a first gasp of fresh air.",
      "cost": "~850 ElevenLabs credits (one take, ~135 words ≈ 850 characters), $0 cash",
      "id": "i8",
-     "status": "saved",
+     "status": "selected",
      "created": 1796682458
     },
     "i9": {
@@ -321,12 +329,31 @@
        "script v1 ready"
       ]
      ]
+    },
+    "ep12": {
+     "id": "ep12",
+     "idea": "i8",
+     "title": "What if your submarine sank and nobody could reach you?",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796682526,
+     "notes": [],
+     "history": [
+      [
+       1796682526,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-07",
-   "counter": 11,
+   "counter": 12,
    "ledger": [],
    "youtube_channel": {
     "id": "UCIvYzCDl30jmX1rMyHDcEpw",
