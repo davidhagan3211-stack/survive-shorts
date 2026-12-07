@@ -283,24 +283,46 @@ def shot_fall(t):
 
 
 def shot_vanish(t):
-    """Flash-forward: the whole lonely picture. A tiny head in a black sea; the ship a cluster of lights leaving."""
-    t0 = T["within"]
-    u = seg(t, t0, T["hit"], "lin")
-    cam = Cam(768, 1250 + 60 * u, 1500 - 120 * u)
+    """Flash-forward in two beats: a wide push-in (a tiny head in a black sea, the ship's lights leaving), then on
+    'Would you survive?' a close shot over the water: he waves and shouts while the ship shrinks behind him."""
+    t0, t1 = T["within"], T["would1"]
+    if t < t1:
+        u = seg(t, t0, t1, "io")
+        cam = Cam(lerp(768, 640, u), lerp(1250, 1500, u), lerp(1500, 1000, u))
+        fr = bg("P_sea", cam)
+        overlay(fr, (6, 10, 30), 0.25)
+        lay, d = layer()
+        sx = lerp(860, 1180, u)
+        L = lerp(620, 300, u)
+        sp.cruise_ship(d, cam.T, cam.k, sx, SEA_HZ + 6, L=L, lit=1.0, t=t)
+        fr.alpha_composite(sp.ship_glow(fr.size, cam.S((sx, SEA_HZ - L * 0.1)), L * 0.9 * OW / cam.vw, 0.35))
+        hero = swim_pose(t, 560, 1700, 0.42, face="scared", look=(1, -0.2), hf=(120, -260 + 30 * math.sin(t * 8)), open_f=True)
+        puppet(lay, cam, hero, 0.42, t)
+        d = ImageDraw.Draw(lay, "RGBA")
+        sp.ripple_ring(d, cam, 560, 1700, t, rmax=120)
+        sp.water_front(lay, cam, t, 1700, amp=8, alpha=225, col=(16, 34, 70), seed=1)
+        flatten(fr, lay)
+        vignette(fr, 0.45)
+        return fr, {}
+    u = seg(t, t1, T["hit"], "lin")
+    cam = Cam(700, 1560 - 30 * u, 900 - 60 * u)
     fr = bg("P_sea", cam)
-    overlay(fr, (6, 10, 30), 0.25)
+    overlay(fr, (6, 10, 30), 0.25 + 0.15 * u)
     lay, d = layer()
-    L = lerp(620, 140, seg(t, t0, T["would1"] + 0.3))
-    sp.cruise_ship(d, cam.T, cam.k, lerp(900, 1320, u), SEA_HZ + 6, L=L, lit=1.0, t=t)
-    fr.alpha_composite(sp.ship_glow(fr.size, cam.S((lerp(900, 1320, u), SEA_HZ - L * 0.1)), L * 0.9 * OW / cam.vw, 0.35 * (1 - 0.6 * u)))
-    hero = swim_pose(t, 560, 1700, 0.42, face="scared", look=(1, -0.2), hf=(120, -260 + 30 * math.sin(t * 8)), open_f=True)
-    puppet(lay, cam, hero, 0.42, t)
+    sx = lerp(980, 1060, u)
+    L = lerp(260, 110, u)
+    sp.cruise_ship(d, cam.T, cam.k, sx, SEA_HZ + 6, L=L, lit=1.0 - 0.5 * u, t=t)
+    fr.alpha_composite(sp.ship_glow(fr.size, cam.S((sx, SEA_HZ - L * 0.1)), L * 0.9 * OW / cam.vw, 0.3 * (1 - 0.5 * u)))
+    wave = 60 * math.sin(t * 9)
+    hero = swim_pose(t, 520, 1900, 1.0, face="scared" if u < 0.5 else "shock", mouth="O", look=(1, -0.5),
+                     hf=(320 + wave * 0.4, -360 + wave), hb=(-170, -60), open_f=True)
+    puppet(lay, cam, hero, 1.0, t)
     d = ImageDraw.Draw(lay, "RGBA")
-    sp.ripple_ring(d, cam, 560, 1700, t, rmax=120)
-    sp.water_front(lay, cam, t, 1700, amp=8, alpha=225, col=(16, 34, 70), seed=1)
+    sp.ripple_ring(d, cam, 520, 1900, t, rmax=260)
+    sp.water_front(lay, cam, t, 1900, amp=16, alpha=230, col=(16, 34, 70), seed=3)
     flatten(fr, lay)
-    vignette(fr, 0.45)
-    return fr, {}
+    vignette(fr, 0.5)
+    return fr, dict(sfx=[(t1 + 0.1, "breath")])
 
 
 def shot_splash(t):
@@ -541,9 +563,11 @@ def monitor_feed(fr, box, t, fall_t=None):
     if fall_t is not None:
         u = (t - fall_t) % 2.4 / 1.2
         if u < 1:
-            fx = w * 0.55; fy = h * (0.22 + 0.7 * u * u)
-            d.ellipse((fx - w * 0.02, fy - h * 0.06, fx + w * 0.02, fy - h * 0.02), fill=(220, 220, 220))
-            d.line((fx, fy - h * 0.02, fx, fy + h * 0.05), fill=(220, 220, 220), width=max(1, w // 80))
+            fx = w * 0.55; fy = h * (0.18 + 0.7 * u * u); r = w * 0.045; lw = max(2, w // 40); c = (235, 235, 235)
+            d.ellipse((fx - r, fy - 3 * r, fx + r, fy - r), fill=c)
+            d.line((fx, fy - r, fx, fy + 2.2 * r), fill=c, width=lw)
+            d.line((fx - 1.8 * r, fy - 2.2 * r, fx, fy - 0.2 * r, fx + 1.8 * r, fy - 2.2 * r), fill=c, width=lw)
+            d.line((fx - 1.4 * r, fy + 4 * r, fx, fy + 2.2 * r, fx + 1.4 * r, fy + 4 * r), fill=c, width=lw)
     if int(t * 2) % 2:
         d.ellipse((w * 0.05, h * 0.06, w * 0.05 + h * 0.1, h * 0.16), fill=(255, 40, 40))
     for j in range(0, h, 4):
@@ -558,11 +582,11 @@ SEC_GUARD = (1000, 2130)                 # where the guard stands (hip), checked
 
 def shot_security(t):
     t0 = T["often"]
-    cam = cam_keys(t, [(t0, 640, 1450, 1300, "lin"), (T["missed"], 560, 1300, 1050, "io")])
+    cam = cam_keys(t, [(t0, 640, 1450, 1300, "lin"), (T["fall"] - 0.2, 600, 1300, 900, "io"), (T["missed"], 590, 1200, 560, "io")])
     fr = bg("P_security", cam)
     for i, b in enumerate(SEC_SCREENS):
         a = cam.S((b[0], b[1])); c = cam.S((b[2], b[3]))
-        monitor_feed(fr, (a[0], a[1], c[0], c[1]), t, fall_t=t0 + 0.2 if i == 1 else None)
+        monitor_feed(fr, (a[0], a[1], c[0], c[1]), t, fall_t=T["fall"] - 0.3 if i == 1 else None)
     lay, d = layer()
     for j in range(3):                                                           # steam from the abandoned coffee
         u = ((t * 0.5 + j / 3) % 1)
