@@ -1,5 +1,5 @@
 {
- "_doc": "Channel 2 narrator audition round 3 (user request 2026-12-07): Voice A vs Voice B, the exact same ~15 s script (the ballpit opening), eleven_v3, stability 0.5, speed 0.90. Raw voice only: no music, no effects. Neither is selected until the user picks. Run: gh workflow run studio-audition.yml -f config=studio/voice_audition/c2_ab.json -f telegram=c2",
+ "_doc": "Channel 2 narrator audition round 3 (user request 2026-12-07): Voice A vs Voice B, the exact same ~15 s script (the ballpit opening), eleven_v3, stability 0.5, speed 0.90. Raw voice only: no music, no effects. Neither is selected until the user picks. Run: gh workflow run studio-audition.yml -f config=studio/voice_audition/c2_ab.json -f telegram=c2 Voice C added on the user's request (2026-12-07): run with -f only=3.",
  "model": "eleven_v3",
  "settings": {
   "stability": 0.5,
@@ -18,6 +18,12 @@
    "label": "Voice B",
    "name": "UgBBYS2sOqTuMpoF3BR0",
    "voice_id": "UgBBYS2sOqTuMpoF3BR0"
+  },
+  {
+   "n": 3,
+   "label": "Voice C",
+   "name": "yl2ZDV1MzN4HbQJbMihG",
+   "voice_id": "yl2ZDV1MzN4HbQJbMihG"
   }
  ]
 }
