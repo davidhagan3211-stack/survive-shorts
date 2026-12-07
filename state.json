@@ -103,7 +103,7 @@
   "ideas-1796687862-5": {
    "id": "ideas-1796687862-5",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796687862,
    "slot": 1,
@@ -230,6 +230,76 @@
      "id": "i11",
      "status": "offered",
      "created": 1796682458
+    },
+    "i13": {
+     "title": "What if you flew by tying balloons to a lawn chair?",
+     "hook": "In 1982, a truck driver tied forty-two weather balloons to a lawn chair and cut the rope.",
+     "concept": "Our hero ties 42 helium balloons to a chair, with sandwiches, a CB radio and a pellet gun, and the chair shoots up past planes to roughly 16,000 ft. Cold, thin air and a jet pilot's radio call raise the stakes. He shoots balloons to come down, drops the gun, and drifts into power lines, which blacks out a neighbourhood. He lands safely, and the FAA fines him.",
+     "why": "It opens with an absurd, instantly clear image. Each stage brings a new problem: the launch, the altitude, the cold, the pilot's call, then how to get down. A true, funny ending follows (a fine and a museum chair), and viewers want to know if it really happened.",
+     "visuals": "Backyard launch with a snapping tether; the chair rocketing past a jet window; a pilot's startled face; a cartoon sky of shrinking houses; popping balloons one by one; the chair tangled in power lines with a sparking neighbourhood going dark.",
+     "cost": "~850 ElevenLabs credits (one take, ~150 words ≈ 850 characters), $0 cash",
+     "score": 92,
+     "id": "i13",
+     "status": "offered",
+     "created": 1796687915,
+     "slot": 1,
+     "date": "2026-12-07"
+    },
+    "i14": {
+     "title": "What if the lake under your boat drained into a mine?",
+     "hook": "In 1980, a fisherman watched a whole lake disappear in three hours.",
+     "concept": "A drilling rig on Lake Peigneur, Louisiana, punches through into a salt mine below. The lake spirals down into the caverns, a whirlpool swallows barges and a tugboat, and the canal flows backwards to form a huge waterfall. Our hero races to shore in a small boat while miners escape the flooding tunnels. The lake then refills with salt water in two days. No one died.",
+     "why": "It is an enormous, real, almost unbelievable event that unfolds in clear steps (a wobble, a hole, a vortex, a chase, a reversed river). Viewers want to know how a lake can vanish and who survived, and the fact that it is true keeps them to the end.",
+     "visuals": "A wobbling drill rig in a calm lake; a bathtub-style whirlpool with barges spinning round like toys; a rowboat fighting the current; a canal running backwards with a tall waterfall; a dry lakebed with stranded fish; a mine cutaway with miners climbing out.",
+     "cost": "~850 ElevenLabs credits (one take, ~150 words ≈ 850 characters), $0 cash",
+     "score": 88,
+     "id": "i14",
+     "status": "offered",
+     "created": 1796687915,
+     "slot": 1,
+     "date": "2026-12-07"
+    },
+    "i15": {
+     "title": "What if your helmet filled with water in space?",
+     "hook": "In 2013, an astronaut started to drown, 400 kilometres above Earth.",
+     "concept": "On a spacewalk, our hero feels cold water in his helmet. In zero gravity it does not pool: it clings to his face, covers his eyes and blocks his nose, and he can't see or hear well. He has to navigate back by memory and touch while Mission Control rushes to get him inside. The real cause was a blocked water separator, and the lesson was that engineers hadn't understood how water behaves in weightlessness.",
+     "why": "A familiar fear (water on your face) happens somewhere you can't escape. The science is surprising: water clings in a bubble in zero gravity. The countdown to the airlock gives tension, and the calm hero makes a memorable payoff.",
+     "visuals": "The Earth curving below; a wobbling water bubble crawling over his visor; his blurred view of the station; hand-over-hand along the handrails; a wide shot of the tiny figure against black space; the airlock with a floating blob of water leaving his helmet.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 84,
+     "id": "i15",
+     "status": "offered",
+     "created": 1796687915,
+     "slot": 1,
+     "date": "2026-12-07"
+    },
+    "i16": {
+     "title": "What if you stood on the top of Everest with no oxygen?",
+     "hook": "On top of Everest, every breath holds only a third of the oxygen you are used to.",
+     "concept": "Our hero is dropped on the summit without bottled oxygen. The pressure is about a third of sea level, so his thoughts blur, his legs go heavy and every step needs many breaths. We contrast his sudden collapse with Messner and Habeler's 1978 climb, which experts had said was impossible, and with acclimatisation. A quick descent clears his head.",
+     "why": "It answers a question everyone has: why is the top of the world so hard? The science is easy to see (thin air, boiling-point and pressure visuals). The 'impossible' 1978 achievement gives a human payoff, and clear escalation follows from each lost breath.",
+     "visuals": "A brilliant summit above the clouds; a ghost-like oxygen meter draining; double vision and wobbly steps; a pot of water that boils too early; a line of climbers with bottled oxygen; Messner and Habeler cheering in a 1978 flashback.",
+     "cost": "~850 ElevenLabs credits (one take, ~150 words ≈ 850 characters), $0 cash",
+     "score": 79,
+     "id": "i16",
+     "status": "offered",
+     "created": 1796687915,
+     "slot": 1,
+     "date": "2026-12-07"
+    },
+    "i17": {
+     "title": "What if you fell into the Dead Sea? Can you really not sink?",
+     "hook": "There is a sea where you physically cannot sink, and it can still be dangerous.",
+     "concept": "Our hero jumps into the Dead Sea and bobs like a cork, because its water is about 1.24 kg per litre compared with about 1.03 in the ocean. He reads his newspaper, then rolls over and finds that it is hard to right himself, the salt stings and swallowed water is risky. He learns the safe way to float and exit, with a look at why the lake is so salty.",
+     "why": "It starts with an impossible-sounding promise (a place where you can't sink) and then adds an unexpected catch. The experiments are funny and visual, and the viewer gets practical, well-established safety advice at the end.",
+     "visuals": "A hero floating high like a cork; an egg and bricks floating; salt crystals on his hat; a newspaper reading pose; a flip-over struggle, then the correct back-float; white salt pillars on the shore; the sea shrinking on a map.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 68,
+     "id": "i17",
+     "status": "offered",
+     "created": 1796687915,
+     "slot": 1,
+     "date": "2026-12-07"
     }
    },
    "batches": [
@@ -243,7 +313,8 @@
       "i5"
      ],
      "at": 1796673253,
-     "reason": "daily"
+     "reason": "daily",
+     "closed": "replaced"
     },
     {
      "id": "ideas-1796682403",
@@ -255,7 +326,23 @@
       "i11"
      ],
      "at": 1796682458,
-     "reason": "asked"
+     "reason": "asked",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1796687862-5",
+     "ids": [
+      "i13",
+      "i14",
+      "i15",
+      "i16",
+      "i17"
+     ],
+     "at": 1796687915,
+     "reason": "daily",
+     "sent_at": 1796687916,
+     "slot": 1,
+     "date": "2026-12-07"
     }
    ],
    "episodes": {
@@ -512,7 +599,7 @@
    ],
    "active": "ep12",
    "last_ideas_date": "2026-12-07",
-   "counter": 12,
+   "counter": 17,
    "ledger": [
     {
      "ep": "ep12",
