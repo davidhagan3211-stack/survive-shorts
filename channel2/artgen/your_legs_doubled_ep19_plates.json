@@ -1,0 +1,71 @@
+{
+ "_doc": "Legs-doubled story (ep19): background plates (FREE CPU). Hero, passers-by, engineer, measuring posts, legs, tower silhouette, satellite, astronaut, chalk diagrams, scale, footprints, stars FX and sign are drawn in code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_street_day",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19100,
+   "p": "A sunny small-town high street in cartoon style seen at a low angle: a smooth pavement in the foreground, a row of shops with striped awnings, a lamp post, a bench, a bin, two-storey houses with windows and flower boxes, blue sky with soft clouds, warm morning light, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_street_up",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19110,
+   "p": "Looking steeply up from pavement level along the same kind of sunny small-town street: awnings, first-floor windows with open shutters and flower boxes, rooftops and chimneys converging high above, a lamp post, bright blue sky, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_city_towers",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19120,
+   "p": "A wide low view of a sunny modern desert city skyline: a tall slender needle-shaped skyscraper in the centre rising above many smaller glass towers, a broad empty boulevard in the foreground, hazy golden light, clear sky, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_workshop",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19130,
+   "p": "The interior of a cosy inventor's workshop: a big empty dark-green blackboard on the wall, a workbench with tools, shelves of jars and gears, a window with daylight, a wooden floor, warm lamp light, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_clouds_climb",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19140,
+   "p": "Looking down through a high sky: soft layers of white clouds below, a deep blue sky above getting darker towards the top, tiny fields far below through gaps, bright sun glow, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_edge_space",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19150,
+   "p": "The edge of space seen from very high: a thin glowing blue atmosphere curve across the bottom, a black sky full of bright stars above, a soft sun glare, empty of people, nothing else. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_earth_space",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19160,
+   "p": "A whole planet Earth seen from deep space floating in the lower part of a black star-filled sky: blue oceans, green and brown continents, white swirls of cloud, a thin bright atmosphere glow, big empty dark space above, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_deep_space",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 19170,
+   "p": "A calm deep-space background: a dark navy-to-black sky full of colourful stars, a faint purple nebula and a distant glowing moon, lots of open empty space in the centre, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}
