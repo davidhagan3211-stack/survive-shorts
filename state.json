@@ -143,7 +143,7 @@
    "id": "script-ep25-1",
    "kind": "script",
    "ep": "ep25",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796720824,
    "owner": "47996375553",
@@ -769,10 +769,80 @@
      "id": "ep25",
      "idea": "i22",
      "title": "What if the ground under your street suddenly disappeared?",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "What if the ground under your street suddenly disappeared?",
+       "narration": "You step outside. The street looks perfectly normal. Underneath, something is missing. A leaking pipe has been washing the soil away, grain by grain. A hidden cavern keeps growing. Sometimes there are warnings. Cracks in the pavement. A lamp post that leans. A puddle that drains the wrong way. In Guatemala City in 2010, a storm hit, and a vast hole opened in a street. Experts suspect a leaking sewer pipe had been hollowing out the ground. In Kentucky in 2014, the floor of a museum dropped, and eight cars fell in. Nobody was hurt. Often the surface stays solid until the empty space grows too big. Then it can fail in hours. If you see fresh cracks or a sagging road, step back and call the authorities. The ground looked solid. The hole was already there.",
+       "voice_text": "[curious] You step outside. The street looks perfectly normal. [tense] Underneath, something is missing. [serious] A leaking pipe has been washing the soil away, grain by grain. [whispers] A hidden cavern keeps growing. [tense] Sometimes there are warnings. Cracks in the pavement. A lamp post that leans. A puddle that drains the wrong way. [urgent] In Guatemala City in 2010, a storm hit, and a vast hole opened in a street. [serious] Experts suspect a leaking sewer pipe had been hollowing out the ground. [intrigued] In Kentucky in 2014, the floor of a museum dropped, and eight cars fell in. [relieved] Nobody was hurt. [thoughtful] Often the surface stays solid until the empty space grows too big. [ominous] Then it can fail in hours. [firm] If you see fresh cracks or a sagging road, step back and call the authorities. [deadpan] The ground looked solid. The hole was already there.",
+       "plan": [
+        "0-3s | Hero steps out of his front door onto a sunny painted street, stretches, coffee in hand; wide establishing, parked car, lamp post, neighbours. Subscribe/like overlay pops in at ~1 s. | 'You step outside. The street looks perfectly normal.'",
+        "3-6s | Slow push-in on his shoes; cut to a cutaway cross-section of the street: sunlit road above, a dark hollow beneath his feet, he stays visible on top, unaware. | 'Underneath, something is missing.'",
+        "6-10s | Inside the cross-section: a rusty pipe drips; a trickle of water carries soil grains away, the dirt wall crumbles grain by grain, a small leak glints; side camera tracks along the pipe. | 'A leaking pipe has been washing the soil away, grain by grain.'",
+        "10-13s | Camera slides down into the void; the cavern swells in the dark with drifting dust, tiny falling pebbles, hero's silhouette small above through the road layer. | 'A hidden cavern keeps growing.'",
+        "13-15s | Back on the street: he sips coffee, then notices a hairline crack and frowns; close-up of his eyes widening, crack lengthens across the paving. | 'Sometimes there are warnings. Cracks in the pavement.'",
+        "15-19s | Quick sequence: low-angle on a lamp post tilting with a parked car leaning beside it; then a puddle drains sideways toward the crack; hero's worried reactions, a neighbour stops to stare. | 'A lamp post that leans. A puddle that drains the wrong way.'",
+        "19-24s | Stormy sky, dark rain; Guatemala City street, bystanders and a cartoon bus at the edge; the road drops away into a vast hole, hero hugs the lamp post, wind and falling debris. | 'In Guatemala City in 2010, a storm hit, and a vast hole opened in a street.'",
+        "24-28s | Cutaway through the earth: a broken sewer pipe leaks into soil, the cavern under the street hollows out and the road above sags; camera tilts down the pipe. | 'Experts suspect a leaking sewer pipe had been hollowing out the ground.'",
+        "28-33s | Hero as a museum visitor; interior with glossy red sports cars on a polished floor and a guard; low angle as the floor cracks and sinks, cars tilt and slide into the hole, hero grabs a railing. | 'In Kentucky in 2014, the floor of a museum dropped, and eight cars fell in.'",
+        "33-36s | Tight over-the-shoulder looking down at the toppled cars; hero and guard exchange a stunned look, then both give a shaky thumbs up; museum empty of visitors. | 'Nobody was hurt.'",
+        "36-42s | Split cutaway: calm solid surface on top while the cavern below grows like a balloon, support arch of soil thinning, tiny pebble falls; hero walks above it whistling. | 'Often the surface stays solid until the empty space grows too big.'",
+        "42-46s | Sudden cut: the arch gives, the street collapses in a cascade of dust; hero leaps and clings to the lamp post, feet dangling, bus wheels at the rim. | 'Then it can fail in hours.'",
+        "46-54s | Hero on safe pavement, pulls out a phone, waves neighbours back; yellow tape, cartoon officials arrive; a fresh crack and sagging road shown close then wide. | 'If you see fresh cracks or a sagging road, step back and call the authorities.'",
+        "54-60s | Final look straight down into the perfectly round hole from above, hero's tiny shadow on the rim; he shrugs with a nervous grin; hard cut to black on the last line. | 'The ground looked solid. The hole was already there.'"
+       ],
+       "sources": [
+        {
+         "claim": "Cover-collapse sinkholes can develop abruptly over hours; the surface stays intact until underground spaces get too big; groundwater dissolves soluble rock",
+         "url": "https://www.usgs.gov/water-science-school/science/sinkholes"
+        },
+        {
+         "claim": "2010 Guatemala City sinkhole: storm Agatha and a probably leaking sewer or storm pipe; cause described as suspected",
+         "url": "https://www.nationalgeographic.com/science/article/100603-science-guatemala-sinkhole-2010-humans-caused"
+        },
+        {
+         "claim": "Guatemala City sinkhole overview, Tropical Storm Agatha, sewage leakage hypothesis",
+         "url": "https://en.wikipedia.org/wiki/2010_Guatemala_City_sinkhole"
+        },
+        {
+         "claim": "National Corvette Museum sinkhole, Feb 2014: eight cars fell in, nobody hurt (museum was closed)",
+         "url": "https://www.pbs.org/newshour/nation/sinkhole-swallows-8-cars-national-corvette-museum"
+        },
+        {
+         "claim": "Museum's own account: sinkhole opened beneath the Skydome and took eight Corvettes",
+         "url": "https://www.corvettemuseum.org/sinkhole/"
+        }
+       ],
+       "youtube_title": "What if the ground under your street disappeared? #shorts",
+       "youtube_description": "Sinkholes start underground: a leaking pipe or dissolving rock hollows out a hidden cavern, and the surface can look solid until it suddenly fails. We look at the 2010 Guatemala City hole and the 2014 Corvette Museum collapse, and what warning signs to watch for. Sources: https://www.usgs.gov/water-science-school/science/sinkholes https://www.nationalgeographic.com/science/article/100603-science-guatemala-sinkhole-2010-humans-caused https://www.pbs.org/newshour/nation/sinkhole-swallows-8-cars-national-corvette-museum https://www.corvettemuseum.org/sinkhole/",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#sinkhole",
+        "#science",
+        "#animation"
+       ],
+       "words": 137,
+       "seconds": 58,
+       "cost": {
+        "credits": 774,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~774 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1796720885
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1796720885,
+       "auto": true,
+       "credits": 774,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1796720824,
@@ -783,12 +853,21 @@
       [
        1796720824,
        "idea selected"
+      ],
+      [
+       1796720885,
+       "script v1 ready"
+      ],
+      [
+       1796720885,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
    "queue": [
-    "ep6"
+    "ep6",
+    "ep25"
    ],
    "active": "ep12",
    "last_ideas_date": "2026-12-08",
