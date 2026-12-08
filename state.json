@@ -1374,7 +1374,7 @@
      "id": "ep25",
      "idea": "i22",
      "title": "What if the ground under your street suddenly disappeared?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if the ground under your street suddenly disappeared?",
@@ -1573,6 +1573,10 @@
       [
        1796743137,
        "stage assets"
+      ],
+      [
+       1796743243,
+       "Claude usage limit at film: waits until Tue 08 Dec 19:05"
       ]
      ],
      "stage": "assets",
@@ -1585,7 +1589,8 @@
       "of": 1,
       "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only, with the same narration take. (1) Confirm the like + subscribe overlay appears at ~1 s, small and near the top, for about 3 s, and add it if missing. (2) Seconds 5-22: use closer shots on the hero. Add camera moves (slow push or tilt down through the soil) and hero reactions: he looks down at the crack, steps back, and points at the leaning lamp post. (3) Seconds 33-38: show eight cars (or at least a visibly larger row) and blend the hole edge into the floor with shadow and rubble, so it doesn't read as a pasted oval. Have the characters visibly react. (4) Seconds 40-47: make the 'fail in hours' beat show the hero stepping back from a visibly spreading crack. Remove the unrelated clutter. (5) Seconds 50-58: show the hero stepping back and phoning the authorities in the foreground at a larger size, then end on the hero beside the hole at the closing line. (6) Add subtle motion to the static shots (parallax or zoom, rain and dust).",
       "auto": true
-     }
+     },
+     "resume_run": "48091511092"
     },
     "ep31": {
      "id": "ep31",
@@ -1693,10 +1698,11 @@
     }
    },
    "queue": [
+    "ep25",
     "ep19",
     "ep31"
    ],
-   "active": "ep25",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
@@ -1749,7 +1755,8 @@
    "slots_done": {
     "0": "2026-12-08",
     "1": "2026-12-08"
-   }
+   },
+   "claude_wait_until": 1796756700
   }
  },
  "migrations": [
