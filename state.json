@@ -190,7 +190,7 @@
      "visuals": "Cosy 1950s living room, a smoke trail across the sky, the ceiling hole and radio smash, a bruise reveal, a tug of war over a glowing rock between landlady, police and a scientist, newspaper spin-ins, a courthouse finale.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i2",
-     "status": "selected",
+     "status": "produced",
      "created": 1796673253
     },
     "i3": {
@@ -501,7 +501,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "uploading",
+     "status": "published",
      "scripts": [
       {
        "title": "What if a meteorite crashed through your roof?",
@@ -705,7 +705,11 @@
       }
      ],
      "youtube": {
-      "sha": "b7a253e473506d09"
+      "sha": "b7a253e473506d09",
+      "video_id": "6KzcVtdBZ_s",
+      "privacy": "public",
+      "uploaded_at": 1796738236,
+      "published_at": 1796738236
      },
      "analytics": {},
      "created": 1796673310,
@@ -779,6 +783,10 @@
       [
        1796738153,
        "posted v2 (public)"
+      ],
+      [
+       1796738236,
+       "youtube published 6KzcVtdBZ_s"
       ]
      ],
      "stage": "assembly",
