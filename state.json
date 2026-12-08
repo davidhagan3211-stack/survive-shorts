@@ -704,7 +704,9 @@
        "privacy": "public"
       }
      ],
-     "youtube": {},
+     "youtube": {
+      "sha": "b7a253e473506d09"
+     },
      "analytics": {},
      "created": 1796673310,
      "notes": [
