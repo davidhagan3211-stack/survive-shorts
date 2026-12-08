@@ -618,7 +618,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "scheduled",
+     "status": "published",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -833,7 +833,8 @@
       "sha": "e8416d4e35f298b6",
       "video_id": "YGHcNeCf3pw",
       "privacy": "private",
-      "uploaded_at": 1796728386
+      "uploaded_at": 1796728386,
+      "published_at": 1796731200
      },
      "analytics": {},
      "created": 1796682526,
