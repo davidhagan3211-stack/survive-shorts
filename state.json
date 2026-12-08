@@ -500,7 +500,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if a meteorite crashed through your roof?",
@@ -568,7 +568,69 @@
        "created": 1796674114
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "What if a meteorite crashed through your roof? (A true story)",
+       "description": "In 1954 a rock from space fell through a living room ceiling in Sylacauga, Alabama, and hit Ann Hodges on her couch. She became the first person known to be injured by a meteorite, then had to fight over who owned the rock. Sources: https://en.wikipedia.org/wiki/Sylacauga_(meteorite) https://encyclopediaofalabama.org/article/sylacauga-meteorite/ https://www.smithsonianmag.com/smart-news/woman-hit-by-meteorite-1954-180977021/",
+       "hashtags": [
+        "#shorts",
+        "#meteorite",
+        "#truestory",
+        "#history",
+        "#whatif"
+       ],
+       "sources": [
+        {
+         "claim": "1954, a rock from space fell through a living room ceiling in Sylacauga, Alabama; Ann Hodges was napping; it hit a radio, bounced and hit her hip; she was bruised",
+         "url": "https://encyclopediaofalabama.org/article/sylacauga-meteorite/"
+        },
+        {
+         "claim": "First person known to be injured by a meteorite",
+         "url": "https://en.wikipedia.org/wiki/Sylacauga_(meteorite)"
+        },
+        {
+         "claim": "Police chief responded; Air Force intelligence took the rock to identify it; landlady Birdie Guy claimed the rock belonged to the property owner",
+         "url": "https://encyclopediaofalabama.org/article/sylacauga-meteorite/"
+        },
+        {
+         "claim": "Settled out of court before trial, Guy receiving $500 so Ann Hodges could keep the meteorite",
+         "url": "https://www.smithsonianmag.com/smart-news/woman-hit-by-meteorite-1954-180977021/"
+        }
+       ],
+       "issues": "Voice take (149 wpm after atempo 0.90, no speed-up) is unchanged. Picture-only simplifications: the 1954 room, police and Air Force uniforms are stylised cartoons; Ann's sleeping/sitting poses on the couch float slightly above the cushion in a few shots; the judge's gavel arm in the courtroom insert is a plain black sleeve; the sign text (MY PROPERTY, WHO OWNS THE ROOF?, newspaper headlines) is invented illustration, not quoted. Plates were not regenerated. One fix round was done (roof dust, napping crumbs, hair brushing, sign height); the second round was not needed.",
+       "ref": {
+        "run_id": "48047196564",
+        "artifact": "studio-video-ep6-v1"
+       },
+       "duration": 56.4,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "The narration matches the listed sources: 1954 Sylacauga, a radio then her hip, bruised, first person known to be injured, Air Force identification, landlady Birdie Guy suing, settled before trial, $500, Ann kept the rock.",
+         "'The police chief came first' is slightly stronger than the sources, which say the police chief and mayor responded. It is probably acceptable.",
+         "The description links to encyclopediaofalabama.org/article/sylacauga-meteorite/ and smithsonianmag.com/smart-news/woman-hit-by-meteorite-1954-180977021/. These differ from the URLs in the researched source list, which are .../hodges-meteorite-strike-sylacauga-aerolite/ and .../smithsonian-institution/1954-extraterrestrial-bruiser-.... They may be broken or invented. I did not open them. Use the researched URLs."
+        ],
+        "creative_score": 58,
+        "creative_problems": [
+         "Pictures drift out of sync with the voice. The storyboard was timed to about 57 s of narration, but the real take ends at 48.3 s. From about 37 s the pictures run roughly 3-5 s behind the words. 'Ann got to keep the rock' (40.4-42.6 s) and 'Hit by the sky. Sued over a rock.' (42.6-45.7 s) play over the courtroom money handover. The warm Ann-hugs-rock shot appears at about 46.5-48 s, and the 'Hit by the sky' sky punch at about 49-50 s.",
+         "The punchline 'Next time, check who owns the roof' (45.7-48.3 s) plays over Ann hugging the rock. The WHO OWNS THE ROOF? sign payoff only appears at about 53-57 s, after the voice has ended. The video has about 8 s of silent tail, and the key gag is not on the line.",
+         "Earlier sync is loose too. 'The police chief came first' (18.1-20.6 s) is over Ann and the dust or flashbulb scene, with the chief only entering at about 22 s. The yard Air Force shot starts at about 24 s, which is acceptable. The bruise or photographer beat (shot 6) is hard to read; the sheet shows only a pink Ann with a picture frame.",
+         "The hero changes appearance. Ann has grey dusty hair at 14-17 s and brown hair from 17.5 s. Ann (brown hair, pink top) and the landlady (grey hair, purple) look alike in style. Ann's posture floats above the couch cushion in the sleeping and sit-up frames (6.5-13 s). The known issues also admit this.",
+         "Pasted-on look and stylisation: the cutout characters are flat against the painted plates in the yard, courthouse and courtroom shots. The courtroom gavel insert shows only a black sleeve. The sign and headline text are invented.",
+         "Positives: strong hook (meteor over town, 0-3 s), the ceiling-crash dust and roof-up shot, varied shots, the roof sign gag, and a readable like/subscribe overlay if present. I could not confirm the overlay on the sheet; the top strip shows only a location caption at 7-9.5 s. The 'SYLACAUGA, ALABAMA - 30 NOV 1954' caption is fine.",
+         "Overall it is below the baseline because of the sync drift and the late payoff. A viewer would still follow the story, but the ending is wrongly timed."
+        ],
+        "fix_notes": "Re-time the pictures to the real word times (the voice can't change). Hold the film length to about 49-50 s, or add only a short silent beat after 48.3 s.\n1) Shots 1-6 are roughly right. Make shot 6 (bruise and photographer) land at 14.4-18.1 s.\n2) Police chief entering: cut to it at 18.1 s and hold to 20.6 s.\n3) Air Force crate and jeep: 20.6-24.1 s.\n4) Landlady, MY PROPERTY sign and 'sued': 24.1-29.6 s.\n5) Tug of war: 29.6-34.5 s, with 'fighting over it' at 32.4-34.5 s.\n6) Courthouse steps and the settle handshake: 34.5-37.2 s.\n7) Money handover: 37.2-40.4 s.\n8) Ann hugs the rock, pull-back to the patched ceiling: 40.4-42.6 s.\n9) 'Hit by the sky' (sky and rock) at 42.6-44.3 s; 'Sued over a rock' (gavel) at 44.3-45.7 s.\n10) 'Check who owns the roof': Ann with the contract at 45.7-47 s, then the roof sign flipping to WHO OWNS THE ROOF? exactly at 'who owns the roof' (47-48.3 s), then 1 s of hold and cut to black.\nAlso: keep Ann's hair colour consistent after the dust (use the grey-dust hair only in the 12-17 s dust beat and brush it off cleanly). Fix the sleeping and sitting poses that float above the cushion by adding contact shadows or lowering them. Replace the description source URLs with the researched ones (Encyclopedia of Alabama hodges-meteorite-strike-sylacauga-aerolite, Smithsonian 1954-extraterrestrial-bruiser...). Confirm the like and subscribe overlay is visible near the top at about 1-4 s.",
+        "summary": "The facts hold up. Verdict: fail on creative, score 58. From about 37 s the pictures run 3-5 s behind the voice, and the 'who owns the roof' sign gag lands at 53-57 s, well after the narration ends at 48.3 s. Ann's hair and floating poses are smaller issues, and the description source URLs should be checked.",
+        "pass": false
+       },
+       "created": 1796734876,
+       "cost_text": "726 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -581,7 +643,12 @@
      "youtube": {},
      "analytics": {},
      "created": 1796673310,
-     "notes": [],
+     "notes": [
+      {
+       "for": "video v1",
+       "text": "quality gate: Re-time the pictures to the real word times (the voice can't change). Hold the film length to about 49-50 s, or add only a short silent beat after 48.3 s.\n1) Shots 1-6 are roughly right. Make shot 6 (bruise and photographer) land at 14.4-18.1 s.\n2) Police chief entering: cut to it at 18.1 s and hold to 20.6 s.\n3) Air Force crate and jeep: 20.6-24.1 s.\n4) Landlady, MY PROPERTY sign and 'sued': 24.1-29.6 s.\n5) Tug of war: 29.6-34.5 s, with 'fighting over it' at 32.4-34.5 s.\n6) Courthouse steps and the settle handshake: 34.5-37.2 s.\n7) Money handover: 37.2-40.4 s.\n8) Ann hugs the rock, pull-back to the patched ceiling: 40.4-42.6 s.\n9) 'Hit by the sky' (sky and rock) at 42.6-44.3 s; 'Sued over a rock' (gavel) at 44.3-45.7 s.\n10) 'Check who owns the roof': Ann with the contract at 45.7-47 s, then the roof sign flipping to WHO OWNS THE ROOF? exactly at 'who owns the roof' (47-48.3 s), then 1 s of hold and cut to black.\nAlso: keep Ann's hair colour consistent after the dust (use the grey-dust hair only in the 12-17 s dust beat and brush it off cleanly). Fix the sleeping and sitting poses that float above the cushion by adding contact shadows or lowering them. Replace the description source URLs with the researched ones (Encyclopedia of Alabama hodges-meteorite-strike-sylacauga-aerolite, Smithsonian 1954-extraterrestrial-bruiser...). Confirm the like and subscribe overlay is visible near the top at about 1-4 s."
+      }
+     ],
      "history": [
       [
        1796673310,
@@ -614,13 +681,27 @@
       [
        1796732229,
        "stage assembly"
+      ],
+      [
+       1796734876,
+       "video v1 ready"
+      ],
+      [
+       1796734876,
+       "v1 failed the quality gate: automatic correction queued"
       ]
      ],
      "stage": "assembly",
      "dispatched_at": 1796728255,
      "stage_at": 1796732229,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48047196564",
-     "run_id": "48047196564"
+     "run_id": "48047196564",
+     "auto_fixed": true,
+     "revision": {
+      "of": 1,
+      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Re-time the pictures to the real word times (the voice can't change). Hold the film length to about 49-50 s, or add only a short silent beat after 48.3 s.\n1) Shots 1-6 are roughly right. Make shot 6 (bruise and photographer) land at 14.4-18.1 s.\n2) Police chief entering: cut to it at 18.1 s and hold to 20.6 s.\n3) Air Force crate and jeep: 20.6-24.1 s.\n4) Landlady, MY PROPERTY sign and 'sued': 24.1-29.6 s.\n5) Tug of war: 29.6-34.5 s, with 'fighting over it' at 32.4-34.5 s.\n6) Courthouse steps and the settle handshake: 34.5-37.2 s.\n7) Money handover: 37.2-40.4 s.\n8) Ann hugs the rock, pull-back to the patched ceiling: 40.4-42.6 s.\n9) 'Hit by the sky' (sky and rock) at 42.6-44.3 s; 'Sued over a rock' (gavel) at 44.3-45.7 s.\n10) 'Check who owns the roof': Ann with the contract at 45.7-47 s, then the roof sign flipping to WHO OWNS THE ROOF? exactly at 'who owns the roof' (47-48.3 s), then 1 s of hold and cut to black.\nAlso: keep Ann's hair colour consistent after the dust (use the grey-dust hair only in the 12-17 s dust beat and brush it off cleanly). Fix the sleeping and sitting poses that float above the cushion by adding contact shadows or lowering them. Replace the description source URLs with the researched ones (Encyclopedia of Alabama hodges-meteorite-strike-sylacauga-aerolite, Smithsonian 1954-extraterrestrial-bruiser...). Confirm the like and subscribe overlay is visible near the top at about 1-4 s.",
+      "auto": true
+     }
     },
     "ep12": {
      "id": "ep12",
@@ -1188,10 +1269,11 @@
     }
    },
    "queue": [
+    "ep6",
     "ep25",
     "ep19"
    ],
-   "active": "ep6",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
@@ -1202,6 +1284,14 @@
      "usd": 0.0,
      "credits": 785,
      "item": "voice take (production run 47935008070)"
+    },
+    {
+     "ep": "ep6",
+     "month": "2026-12",
+     "credits": 726,
+     "usd": 0.0,
+     "item": "video v1",
+     "at": 1796734876
     }
    ],
    "youtube_channel": {
