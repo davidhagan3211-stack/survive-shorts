@@ -7,3 +7,4 @@
 - 2026-12-07 [MM] The cruise video is published by the user personally: never re-upload it.
 - 2026-12-04 [NS] Studio narrator rU18Fk3uSDhmg5Xh41o4 is final; studio rules in `studio/CLAUDE.md`.
 - 2026-12-03 [NS] Studio look v1 and Max are locked (tags `look-v1-approved`, `character-max-v1`).
+- 2026-12-08 [all] Three.js tested as an engine (lab/threejs, isolated): 0.55 s/frame vs 13-19 s in Blender; not adopted; would need a library + JSON plans first.
