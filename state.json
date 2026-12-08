@@ -604,7 +604,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -674,7 +674,72 @@
        "created": 1796682668
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "What if your submarine sank and nobody could reach you?",
+       "description": "In 1973 the two-person submersible Pisces III sank to the seabed 480 metres down in the Celtic Sea, too deep for divers. After about three days, rescue subs and a robot hooked lines to it and pulled it up with minutes of oxygen left, in the deepest submarine rescue ever. Based on the Pisces III rescue of Roger Mallinson and Roger Chapman.\nSources: https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman https://www.guinnessworldrecords.com/world-records/67811-deepest-rescue-underwater https://www.npr.org/2023/06/20/1183249112/missing-titanic-submarine-rescue-pisces-iii",
+       "hashtags": [
+        "#shorts",
+        "#submarine",
+        "#survival",
+        "#history",
+        "#whatif",
+        "#rescue"
+       ],
+       "sources": [
+        {
+         "claim": "Pisces III, a two-person submersible, lay on the seabed 480 m down after a tow-line accident flooded its aft sphere (29 Aug 1973)",
+         "url": "https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman"
+        },
+        {
+         "claim": "The crew rationed the CO2 scrubber fan, causing drowsiness and headaches; several rescue attempts failed before two lines were attached",
+         "url": "https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman"
+        },
+        {
+         "claim": "Deepest underwater rescue; trapped about 76 hours",
+         "url": "https://www.guinnessworldrecords.com/world-records/67811-deepest-rescue-underwater"
+        },
+        {
+         "claim": "Multinational rescue effort and the Pisces III rescue context",
+         "url": "https://www.npr.org/2023/06/20/1183249112/missing-titanic-submarine-rescue-pisces-iii"
+        },
+        {
+         "claim": "Oxygen remaining reported as roughly 12-20 minutes, so the video says minutes",
+         "url": "https://pressreader.com/canada/national-post-latest-edition/20200316/281659667113513"
+        }
+       ],
+       "issues": "Not fix-round reviewed beyond one sheet pass: the support-ship, rescue subs, ROV and divers are simple cartoon shapes; the night-ships searchlight beams are faint; the diver silhouette is crude; the hook (0-5 s) is a slow push-in with little hero action.",
+       "ref": {
+        "run_id": "48029798092",
+        "artifact": "studio-video-ep12-v1"
+       },
+       "duration": 61.866667,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "No clear factual errors. Minor imprecision only: 'upside down' (16.7s) is dramatised. The real sub came to rest steeply tilted, stern down, which is close enough for a what-if. 'Tiny submarine' and 'rescue sub' are fine. 'More than three days' and 'minutes of oxygen' match the sources."
+        ],
+        "creative_score": 66,
+        "creative_problems": [
+         "0-5s: the hook is a slow, static push-in on the seabed sub. The narrator says 'air is running out' but the hero does nothing, so the premise is weak for the first seconds.",
+         "~54-59s: the sign 'DEEPEST SUB RESCUE EVER / 480 m' is cut off at the frame edge ('DEEPEST SU', 'RESCUE EVE'). This breaks the rule that all text must be fully in frame, and it sits on the payoff.",
+         "The like + subscribe overlay is not visible near the top at ~1-4s in the sheet (only the '480 m' label). It looks missing or too faint. This is a mandatory rule.",
+         "20-23s ('You lie still' / 'ration the fan'): two figures sit almost motionless for 3s with little visible action. The CO2 build-up and the fan are weakly shown.",
+         "30-34s: the night ships and helicopter shot has no hero and the searchlights are faint. The rescue subs and ROV are crude boxes, the diver silhouette is crude, and the 'third breaks down' sub reads as a plain tilting rectangle.",
+         "Look varies a lot between shots (flat cartoon ship, teal underwater, sunset, deck). The deck finale is busy, and the extras are small and barely acting.",
+         "Ending 56-59s: 'Next time check the hatch' is shown as a hero standing and looking at the camera with no clear hatch gag, so the punchline is weak."
+        ],
+        "fix_notes": "Pictures, timing and captions only. (1) 0-5s: replace the static push-in with action. Show the sub tilting or settling with bubbles, a flickering warning light, and the hero visibly glancing at the gauge, with a faster push. (2) 54-59s: re-frame or shrink the sign so 'DEEPEST SUB RESCUE EVER' and '480 m' are fully inside the frame. For the last line, show the hero tapping or pointing at the hatch for a clear 'check the hatch' gag. (3) Add or enlarge the like + subscribe overlay, small near the top, at ~1-4s. (4) 20-24s: add visible actions: hand on the fan switch, the CO2 gauge climbing, head nodding. (5) 30-34s: add a hero cutaway, brighten the searchlight beams, and make the ships clearer. (6) 36-37.5s: give the 'third breaks down' rescue sub more detail, such as sparks and smoke.",
+        "summary": "Facts are fine (Pisces III 1973, sources match, vague 'minutes'). The creative score is 66, below the 75 bar: the hook is static, the final sign is cropped, the subscribe overlay is not visible, and several shots are weak. It fails and needs one picture-only correction.",
+        "pass": false
+       },
+       "created": 1796724549,
+       "cost_text": "785 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -687,7 +752,12 @@
      "youtube": {},
      "analytics": {},
      "created": 1796682526,
-     "notes": [],
+     "notes": [
+      {
+       "for": "video v1",
+       "text": "quality gate: Pictures, timing and captions only. (1) 0-5s: replace the static push-in with action. Show the sub tilting or settling with bubbles, a flickering warning light, and the hero visibly glancing at the gauge, with a faster push. (2) 54-59s: re-frame or shrink the sign so 'DEEPEST SUB RESCUE EVER' and '480 m' are fully inside the frame. For the last line, show the hero tapping or pointing at the hatch for a clear 'check the hatch' gag. (3) Add or enlarge the like + subscribe overlay, small near the top, at ~1-4s. (4) 20-24s: add visible actions: hand on the fan switch, the CO2 gauge climbing, head nodding. (5) 30-34s: add a hero cutaway, brighten the searchlight beams, and make the ships clearer. (6) 36-37.5s: give the 'third breaks down' rescue sub more detail, such as sparks and smoke."
+      }
+     ],
      "history": [
       [
        1796682526,
@@ -760,6 +830,14 @@
       [
        1796723223,
        "stage assembly"
+      ],
+      [
+       1796724549,
+       "video v1 ready"
+      ],
+      [
+       1796724549,
+       "v1 failed the quality gate: automatic correction queued"
       ]
      ],
      "stage": "assembly",
@@ -767,9 +845,13 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48029798092",
      "run_id": "48029798092",
      "failures": 1,
-     "resume_run": "47938603783",
-     "take_ledgered": true,
-     "dispatched_at": 1796722120
+     "dispatched_at": 1796722120,
+     "auto_fixed": true,
+     "revision": {
+      "of": 1,
+      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only. (1) 0-5s: replace the static push-in with action. Show the sub tilting or settling with bubbles, a flickering warning light, and the hero visibly glancing at the gauge, with a faster push. (2) 54-59s: re-frame or shrink the sign so 'DEEPEST SUB RESCUE EVER' and '480 m' are fully inside the frame. For the last line, show the hero tapping or pointing at the hatch for a clear 'check the hatch' gag. (3) Add or enlarge the like + subscribe overlay, small near the top, at ~1-4s. (4) 20-24s: add visible actions: hand on the fan switch, the CO2 gauge climbing, head nodding. (5) 30-34s: add a hero cutaway, brighten the searchlight beams, and make the ships clearer. (6) 36-37.5s: give the 'third breaks down' rescue sub more detail, such as sparks and smoke.",
+      "auto": true
+     }
     },
     "ep19": {
      "id": "ep19",
@@ -988,11 +1070,12 @@
     }
    },
    "queue": [
+    "ep12",
     "ep6",
     "ep25",
     "ep19"
    ],
-   "active": "ep12",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
