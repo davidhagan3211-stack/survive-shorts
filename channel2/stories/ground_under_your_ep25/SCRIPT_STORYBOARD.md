@@ -82,3 +82,28 @@ shots 1, 6, 13; the tape and cones stay in the closing shot.
 - Plates (free CPU generator): sunny street, cracked street, cross-section, cavern, storm street, museum, top-down hole, taped dusk street (`channel2/artgen/ground_under_your_ep25_plates.json`).
 - Code-drawn: hero, neighbour, guard, officials, car, bus, sports cars, lamp post (tilt), puddle, cracks, dust, rain, debris, tape, in-scene tags.
 - Voice: one Joey take, then film.py timed to it, captions, music bed, selective SFX, overlay, quality gate.
+
+## Revision v2 (automatic, after the quality gate scored v1 at 66/75; narration and take unchanged)
+
+Pictures, timing and captions only. Same words, same Joey take. Changes by shot (numbers = the table above):
+
+- **Overlay (1):** like + subscribe at ~1 s, small, near the top, about 3 s, drawn on top of every frame and checked on the
+  contact sheet at 1-4 s before delivery.
+- **Shots 2-5 (3-15 s):** closer on the hero. Shot 2 pushes in on his shoes and ends on a clear look down; the cutaway is a slow
+  vertical drift through the soil (never static); in shot 3 the camera tracks along the pipe with moving grains and a dripping
+  leak, and the hero's boots are visible at the top edge; shot 4 is a tilt down with falling dust and pebbles. Shot 5 uses the new
+  close plate `P_crack_close`: he looks down at the crack, eyes widen, he steps back.
+- **Shot 6 (15-19 s):** he points at the leaning lamp post, then at the puddle; the neighbour stares; slow zoom.
+- **Shot 7 (19-24 s):** hero larger in frame, bystanders bigger, the hole's rim blended with rubble, rain and wind debris moving, slow push.
+- **Shot 9 (28-33 s):** new plate `P_museum_hall`; a long row of eight glossy cars drawn in code (all eight visible); the hole edge is
+  a ragged feathered rim with a dark shadow gradient and rubble on the floor, not an oval; the cars tilt and slide one after another;
+  the hero and guard visibly react (grab railing, mouth open).
+- **Shot 10 (33-36 s):** both give a shaky thumbs up, the guard wipes his brow.
+- **Shot 11-12 (36-46 s):** no clocks, money or clutter. The hero walks, notices a spreading crack, steps back; the crack visibly
+  widens in time with "fail in hours", then the collapse and the lamp-post cling.
+- **Shot 13 (46-54 s):** the hero in the foreground, large, phone to ear, waving the neighbours back; tape and cones behind him.
+- **Shot 14 (54-60 s):** top-down plate, but he stands large beside the hole rim (a pull-up that ends on him, nervous grin), then
+  hard cut to black on the last word.
+- **All static shots:** gentle parallax or zoom, rain, dust or drifting motes, so no frame is a held plate.
+
+New plates (free CPU generator): `P_crack_close`, `P_museum_hall` (10 in total; existing eight unchanged, seeds unique).

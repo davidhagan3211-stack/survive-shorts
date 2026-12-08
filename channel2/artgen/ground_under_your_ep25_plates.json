@@ -66,6 +66,22 @@
    "h": 1344,
    "seed": 9770,
    "p": "A suburban street at golden dusk: a section of the road sagging and sunken with fresh cracks, yellow and black warning tape strung between traffic cones, houses and a lamp post in the background, calm rescue-scene mood, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_crack_close",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9780,
+   "p": "A close low view of a sunny pavement and kerb: worn paving slabs, the edge of an asphalt road, small weeds and pebbles, the base of a lamp post at one side, a puddle near the kerb, shallow depth of field with the street blurred behind, bright morning light, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_museum_hall",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9790,
+   "p": "A long bright car museum hall in strong perspective: a wide polished glossy floor with a long row of empty display spots along both sides, spotlights, a low railing in the foreground, big windows, calm and clean, empty of cars and people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
   }
  ]
 }
