@@ -26,7 +26,7 @@ ARGS = sys.argv[1:]
 VOICE = pathlib.Path(ARGS[0]); OUT = pathlib.Path(ARGS[1])
 WORDS = json.load(open(VOICE / "words.json"))
 PLATES = HERE / "plates"
-TAIL = 2.2
+TAIL = 1.3
 DUR = WORDS[-1]["e"] + TAIL
 INK = rig.INK
 
@@ -267,6 +267,23 @@ ANN = dict(pack=False, hair_scale=1.1, colors=dict(hoodie=(226, 110, 130), hoodi
 ANN_DUST = dict(ANN, colors=dict(ANN["colors"], hair=(196, 190, 178), hair_hl=(226, 222, 212)))
 
 
+def dust_style(u):
+    """Ann's hair: u=1 grey with plaster dust, u=0 her normal brown (blended while she brushes it off)."""
+    c = ANN["colors"]; h = ANN_DUST["colors"]
+    mix = lambda a, b: tuple(int(a[i] + (b[i] - a[i]) * u) for i in range(3))             # noqa: E731
+    cc = dict(c)
+    for key in ("hair", "hair_hl"):
+        cc[key] = mix(rig_default(key), h[key])
+    return dict(ANN, colors=cc)
+
+
+DEFAULT_HAIR = dict(hair=(58, 32, 22), hair_hl=(110, 62, 36))
+
+
+def rig_default(key):
+    return DEFAULT_HAIR[key]
+
+
 def person(top, skin, hair, pants=(60, 64, 80), **kw):
     st = dict(pack=False, compass=False, stripes=False, hair_scale=0.85, ponytail=False, hair_hl=False,
               colors=dict(hoodie=top, hoodie_dk=shade(top, 0.78), pants=pants, pants_dk=shade(pants, 0.78), skin=skin,
@@ -302,7 +319,7 @@ def stand(x, ground, s, facing=1, **kw):
     return base(x=x, y=hip_y(ground, s, 0), facing=facing, **kw)
 
 
-def lying(t, x=720, y=1655, **kw):
+def lying(t, x=775, y=1655, **kw):
     """Ann asleep on her back on the couch: head to the left, a slow breath."""
     q = base(x=x, y=y + 3 * math.sin(t * 1.8), facing=1, rot=-90, lean=1.5 * math.sin(t * 1.8), ff=(26, 212), fb=(-26, 212), hf=(40, 50),
              hb=(-30, 64), face="neutral", look=(0.0, 0.0), blink=1.0, style=ANN)
@@ -476,7 +493,7 @@ def shot_nap(t):
     ann = lying(t)
     J, _ = puppet(lay, cam, ann, 0.85, t)
     d = ImageDraw.Draw(lay, "RGBA")
-    rp.quilt(d, cam.T, k, 660, 1600, 960, 1620, t=t)
+    rp.quilt(d, cam.T, k, 715, 1600, 1000, 1620, t=t)
     head = rig.world_point(live(ann), 0.85, J["C"])
     zzz(lay, cam, head, t)
     flatten(fr, lay, tint=WARM, rim=(0.5, -1, (150, 190, 255), 0.55))
@@ -523,7 +540,7 @@ def shot_hit(t):
                 blink=0.0 if flinch else 1.0, hf=(40 + 30 * jolt, 50 - 90 * jolt), hb=(-30, 64 - 70 * jolt), look=(0.6, -0.4), rot=-90 + 10 * jolt)
     puppet(lay, cam, ann, 0.85, t)
     d = ImageDraw.Draw(lay, "RGBA")
-    rp.quilt(d, cam.T, k, 660, 1600 - 24 * jolt, 960, 1620 - 24 * jolt, t=t, wave=6 + 30 * jolt)
+    rp.quilt(d, cam.T, k, 715, 1600 - 24 * jolt, 1000, 1620 - 24 * jolt, t=t, wave=6 + 30 * jolt)
     flatten(fr, lay, tint=WARM, rim=(0.5, -1, (150, 190, 255), 0.5))
     # the dotted impact path (drawn into the scene, never a slide)
     lay, d = layer()
@@ -569,7 +586,7 @@ def shot_dazed(t):
     up = t > t0 + 1.0
     look_up = seg(t, t0 + 1.1, t0 + 1.5)
     face = "surprised" if t < T["bruised"] else "thinking"
-    ann = seated(t, y=COUCH_Y, lean=lerp(-70, -4, sit), rot=lerp(-70, 0, sit), style=ANN_DUST, face=face, look=(lerp(0.3, 0.0, look_up), lerp(0.0, -1.0, look_up)),
+    ann = seated(t, y=COUCH_Y, lean=lerp(-70, -4, sit), rot=lerp(-70, 0, sit), style=dust_style(1 - seg(t, T["bruised"] + 0.55, T["bruised"] + 0.85)), face=face, look=(lerp(0.3, 0.0, look_up), lerp(0.0, -1.0, look_up)),
                  blink=blink(t, 0.2, 1.1), hf=(lerp(30, 40, sit), lerp(30, 6, sit)), hb=(-24, 40), ff=(140, 128), fb=(100, 140))
     if t > T["bruised"]:
         ann["hf"] = (26, 6)
@@ -601,7 +618,7 @@ def shot_bruise(t):
     lift = seg(t, t0 + 1.0, t0 + 1.5, "back")
     fl_t = T["injured"] + 0.1
     flash = max(0.0, 1 - (t - fl_t) / 0.35) if t >= fl_t else 0.0
-    ann = seated(t, x=830, y=COUCH_Y, facing=1, style=ANN_DUST if t < t0 + 3.0 else ANN, face="surprised" if lift < 0.5 else ("annoyed" if t < fl_t else "shock"),
+    ann = seated(t, x=830, y=COUCH_Y, facing=1, style=ANN, face="surprised" if lift < 0.5 else ("annoyed" if t < fl_t else "shock"),
                  look=(1, 0.0), hf=(lerp(40, 20, lift), lerp(30, -26, lift)), blink=blink(t, 0.2, 1.8))
     if t > fl_t:
         ann["face"] = "thinking"; ann["look"] = (0.8, -0.2)
@@ -685,7 +702,7 @@ def shot_police(t):
                      look=(1, 0.0), blink=blink(t, 0.5))
     if op > 0.5:
         puppet(lay, cam, cp, s, t)
-    ann = seated(t, x=900, y=COUCH_Y, style=ANN_DUST, face="shock", look=(-1, 0.0), hf=(26, 6), blink=blink(t, 0.2, 1.4))
+    ann = seated(t, x=900, y=COUCH_Y, style=ANN, face="shock", look=(-1, 0.0), hf=(26, 6), blink=blink(t, 0.2, 1.4))
     contact(fr, cam, 900, 1960, 520, a=0.3, h=0.06)
     puppet(lay, cam, ann, 0.85, t)
     flatten(fr, lay, tint=WARM, rim=(0.8, -0.3, (255, 210, 150), 0.4))
