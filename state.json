@@ -174,6 +174,14 @@
    "note": "Today's other video is: What if the ground under your street suddenly disappeared?. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "owner": "48029645268",
    "started": 1796738418
+  },
+  "script-ep31-1": {
+   "id": "script-ep31-1",
+   "kind": "script",
+   "ep": "ep31",
+   "status": "queued",
+   "notes": "",
+   "created": 1796738872
   }
  },
  "channels": {
@@ -485,7 +493,7 @@
      "cost": "~1,500 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "score": 79,
      "id": "i28",
-     "status": "offered",
+     "status": "selected",
      "created": 1796738488,
      "slot": 1,
      "date": "2026-12-08"
@@ -1471,6 +1479,27 @@
      "stage_at": 1796736860,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48071500638",
      "run_id": "48071500638"
+    },
+    "ep31": {
+     "id": "ep31",
+     "idea": "i28",
+     "title": "What if your car stalled on the train tracks?",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796738872,
+     "notes": [],
+     "slot": 1,
+     "slot_target": 1796756400,
+     "history": [
+      [
+       1796738872,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [
@@ -1478,7 +1507,7 @@
    ],
    "active": "ep25",
    "last_ideas_date": "2026-12-08",
-   "counter": 30,
+   "counter": 31,
    "ledger": [
     {
      "ep": "ep12",
