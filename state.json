@@ -501,7 +501,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "review",
+     "status": "uploading",
      "scripts": [
       {
        "title": "What if a meteorite crashed through your roof?",
@@ -696,6 +696,12 @@
        "at": 1796686131,
        "credits": 726,
        "usd": 0.0
+      },
+      {
+       "kind": "publish",
+       "version": 2,
+       "at": 1796738153,
+       "privacy": "public"
       }
      ],
      "youtube": {},
@@ -767,6 +773,10 @@
       [
        1796736820,
        "video v2 ready"
+      ],
+      [
+       1796738153,
+       "posted v2 (public)"
       ]
      ],
      "stage": "assembly",
