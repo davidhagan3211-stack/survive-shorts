@@ -244,7 +244,7 @@
      "visuals": "Cutaway of the cramped glass sphere; a dim cabin with a countdown oxygen gauge; the hero stuffing a CO2 absorbent into a canister and lying still; the cabin getting colder with his breath fogging; surface ships crossing a map; a robot sub's lights coming through the murk; the hatch pop and a first gasp of fresh air.",
      "cost": "~850 ElevenLabs credits (one take, ~135 words ≈ 850 characters), $0 cash",
      "id": "i8",
-     "status": "selected",
+     "status": "produced",
      "created": 1796682458
     },
     "i9": {
@@ -618,7 +618,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "uploading",
+     "status": "scheduled",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -830,7 +830,10 @@
      ],
      "youtube": {
       "publish_at": 1796731200,
-      "sha": "e8416d4e35f298b6"
+      "sha": "e8416d4e35f298b6",
+      "video_id": "YGHcNeCf3pw",
+      "privacy": "private",
+      "uploaded_at": 1796728386
      },
      "analytics": {},
      "created": 1796682526,
@@ -944,6 +947,10 @@
       [
        1796728250,
        "v2 passed the quality gate: auto-schedule"
+      ],
+      [
+       1796728386,
+       "youtube scheduled YGHcNeCf3pw"
       ]
      ],
      "stage": "assembly",
