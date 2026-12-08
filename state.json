@@ -1258,7 +1258,7 @@
      "id": "ep19",
      "idea": "i18",
      "title": "What if your legs doubled in size with every step?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if your legs doubled in size with every step?",
@@ -1378,6 +1378,10 @@
       [
        1796771041,
        "stage assets"
+      ],
+      [
+       1796771045,
+       "Claude usage limit at film: waits until Wed 09 Dec 00:05"
       ]
      ],
      "failed_job": "script-ep19-1",
@@ -1385,7 +1389,9 @@
      "dispatched_at": 1796767260,
      "stage_at": 1796771041,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48171641416",
-     "run_id": "48171641416"
+     "run_id": "48171641416",
+     "resume_run": "48171641416",
+     "take_ledgered": true
     },
     "ep25": {
      "id": "ep25",
@@ -1789,9 +1795,10 @@
     }
    },
    "queue": [
+    "ep19",
     "ep31"
    ],
-   "active": "ep19",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
@@ -1826,6 +1833,14 @@
      "usd": 0.0,
      "item": "video v2",
      "at": 1796767254
+    },
+    {
+     "ep": "ep19",
+     "month": "2026-12",
+     "at": 1796771045,
+     "credits": 725,
+     "usd": 0.0,
+     "item": "voice take (production run 48171641416)"
     }
    ],
    "youtube_channel": {
@@ -1853,7 +1868,7 @@
     "0": "2026-12-08",
     "1": "2026-12-08"
    },
-   "claude_wait_until": 1796756700
+   "claude_wait_until": 1796774700
   }
  },
  "migrations": [
