@@ -605,7 +605,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "producing",
+     "status": "uploading",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -739,6 +739,62 @@
        },
        "created": 1796724549,
        "cost_text": "785 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "Would you survive a sunken submarine, 480 m down?",
+       "description": "In 1973 the two-person submarine Pisces III sank to the seabed 480 metres down in the Celtic Sea, and its crew of two had minutes of oxygen left when they were finally lifted out, after 76 hours, in the deepest submarine rescue ever recorded. A tow line opened the hatch and flooded the rear sphere. Two lines hooked to the sub, one by a rescue sub and one by a cable robot, brought them up. Sources: https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman https://www.guinnessworldrecords.com/world-records/67811-deepest-rescue-underwater https://www.npr.org/2023/06/20/1183249112/missing-titanic-submarine-rescue-pisces-iii",
+       "hashtags": [
+        "#shorts",
+        "#submarine",
+        "#survival",
+        "#whatif",
+        "#history",
+        "#rescue"
+       ],
+       "sources": [
+        {
+         "claim": "Pisces III sank 480 m down in the Celtic Sea in 1973; tow line opened the aft hatch; crew rescued by Pisces II and CURV-III lines",
+         "url": "https://en.wikipedia.org/wiki/Rescue_of_Roger_Mallinson_and_Roger_Chapman"
+        },
+        {
+         "claim": "Deepest underwater rescue, 480 m; trapped 76 hours",
+         "url": "https://www.guinnessworldrecords.com/world-records/67811-deepest-rescue-underwater"
+        },
+        {
+         "claim": "Pisces III rescue and its lessons",
+         "url": "https://www.npr.org/2023/06/20/1183249112/missing-titanic-submarine-rescue-pisces-iii"
+        },
+        {
+         "claim": "Oxygen remaining reported as minutes (12 to 20)",
+         "url": "https://pressreader.com/canada/national-post-latest-edition/20200316/281659667113513"
+        }
+       ],
+       "issues": "Correction round only (pictures/timing); narration unchanged. No second fix round was run. The robot's smoke and sparks in the 'third breaks down' shot are fairly subtle, and the ships in the night shot are still small. The like + subscribe overlay is the standard size at 1.0-3.9 s.",
+       "ref": {
+        "run_id": "48036720732",
+        "artifact": "studio-video-ep12-v2"
+       },
+       "duration": 61.866667,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 76,
+        "creative_problems": [
+         "0-5s: the opening wide of the sub on the seabed is still fairly static. The like + subscribe overlay is the standard size, not small.",
+         "30-31s: the ships in the night shot are still small and hard to read.",
+         "36-38s: the sparks and smoke on the failing rescue sub are subtle, so 'a third breaks down' is easy to miss.",
+         "55-59s: the final deck scene is crowded and the characters are small. 'Check the hatch' is not clearly shown as a tap or point gag, so the punchline lands weakly.",
+         "47-50s: the first 'hatch won't open' shot is slightly abstract (a wheel with a red cross). It is readable, but not as clear as the baseline."
+        ],
+        "fix_notes": "No mandatory fix. If another picture-only round is run:\n- 55-59s: close up on the hero tapping or pointing at the hatch on 'check the hatch'.\n- 36-38s: bigger sparks and smoke on the third rescue sub.\n- 30-31s: enlarge the ships.\n- Overlay: shrink it slightly.",
+        "summary": "Facts check out against the Wikipedia and Guinness sources (480 m, tow line opened the hatch, 76 hours, minutes of oxygen, the hatch took half an hour). Creative score is 76, a marginal pass: the story is clear, the hero acts and the sign is now in frame. Caveats are the weak final 'check the hatch' gag, small ships and subtle sparks.",
+        "pass": true
+       },
+       "created": 1796728250,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -748,9 +804,20 @@
        "at": 1796682698,
        "credits": 785,
        "usd": 0.0
+      },
+      {
+       "kind": "schedule",
+       "version": 2,
+       "at": 1796728250,
+       "auto": true,
+       "by": "standing authorisation (user, 2026-12-07)",
+       "gate": "Facts check out against the Wikipedia and Guinness sources (480 m, tow line opened the hatch, 76 hours, minutes of oxygen, the hatch took half an hour). Creative score is 76, a marginal pass: the story is clear, the hero acts and the sign is now in frame. Caveats are the weak final 'check the hatch' gag, small ships and subtle sparks.",
+       "publish_at": 1796731200
       }
      ],
-     "youtube": {},
+     "youtube": {
+      "publish_at": 1796731200
+     },
      "analytics": {},
      "created": 1796682526,
      "notes": [
@@ -855,6 +922,14 @@
       [
        1796725742,
        "stage assembly"
+      ],
+      [
+       1796728250,
+       "video v2 ready"
+      ],
+      [
+       1796728250,
+       "v2 passed the quality gate: auto-schedule"
       ]
      ],
      "stage": "assembly",
@@ -864,11 +939,7 @@
      "failures": 1,
      "dispatched_at": 1796724551,
      "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only. (1) 0-5s: replace the static push-in with action. Show the sub tilting or settling with bubbles, a flickering warning light, and the hero visibly glancing at the gauge, with a faster push. (2) 54-59s: re-frame or shrink the sign so 'DEEPEST SUB RESCUE EVER' and '480 m' are fully inside the frame. For the last line, show the hero tapping or pointing at the hatch for a clear 'check the hatch' gag. (3) Add or enlarge the like + subscribe overlay, small near the top, at ~1-4s. (4) 20-24s: add visible actions: hand on the fan switch, the CO2 gauge climbing, head nodding. (5) 30-34s: add a hero cutaway, brighten the searchlight beams, and make the ships clearer. (6) 36-37.5s: give the 'third breaks down' rescue sub more detail, such as sparks and smoke.",
-      "auto": true
-     }
+     "publish_target": 1796731200
     },
     "ep19": {
      "id": "ep19",
@@ -1091,7 +1162,7 @@
     "ep25",
     "ep19"
    ],
-   "active": "ep12",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
