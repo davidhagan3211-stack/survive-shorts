@@ -77,3 +77,17 @@ Sources:
 10. The like + subscribe overlay at 1 s (`overlay/subscribe.py --start 1.0`), no spoken CTA.
 11. Every claim is in the fact table above with its source.
 12. About 59-61 s.
+
+## Revision v2 (automatic correction after the quality gate, pictures and timing only)
+
+The narration (`plan.json` voice_text) and the plates are unchanged. The v1 gate scored 66 (bar 75); facts passed. Changes
+to the pictures (in `film.py`) and the shot list above:
+
+| shot | change |
+|---|---|
+| 1 (0-3 s) | No static push-in: the sub settles and tilts in the silt with bubbles, a warning light flickers, the hero glances at the gauge, faster push. |
+| overlay | The like + subscribe overlay (`overlay/subscribe.py --start 1.0`) must be clearly visible near the top at ~1-4 s, enlarged if needed; the strip y 210-510 stays clear. |
+| 8 (21-26 s) | Visible action: the hero's hand on the fan switch, a CO2 gauge climbing, heads nodding. |
+| 10 (30-33 s) | Brighter searchlight beams, clearer ships, and a hero cutaway. |
+| 11 (36-37.5 s) | The "third breaks down" sub gets more detail: sparks, smoke, lights failing. |
+| 16-17 (54-59 s) | The record sign "DEEPEST SUB RESCUE EVER / 480 m" is re-framed or shrunk so every letter is inside the frame. Last line: the hero taps or points at the hatch, a clear "check the hatch" gag. |

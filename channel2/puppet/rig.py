@@ -82,6 +82,8 @@ FACES = {
     "chomp":     dict(brows=((-10, 4), (-10, 4)), lid=0.0, pupil=0.9, mouth="chomp"),
     "chew":      dict(brows=((-4, -4), (-4, -4)), lid=0.55, pupil=1.0, mouth="chew"),
     "worried":   dict(brows=((-10, -20), (-10, -20)), lid=0.05, pupil=0.75, mouth="wobble", sweat=True),
+    "drowsy":    dict(brows=((-2, -14), (-2, -14)), lid=0.62, pupil=0.9, mouth="flat"),            # (2026-12-08, ep12)
+    "hopeful":   dict(brows=((-22, -18), (-22, -18)), lid=0.0, pupil=1.15, mouth="O"),             # huge hopeful eyes
 }
 MOUTHS = ["smile", "grin", "open", "O", "whistle", "scream", "frown", "flat", "grit", "smirk", "wobble", "chew", "chomp", "E", "MBP"]
 
