@@ -500,7 +500,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "What if a meteorite crashed through your roof?",
@@ -629,6 +629,63 @@
        },
        "created": 1796734876,
        "cost_text": "726 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "What if a meteorite crashed through your roof? (A true story)",
+       "description": "In 1954, a rock from space fell through a living room ceiling in Sylacauga, Alabama, and hit Ann Hodges while she napped. She became the first person known to be injured by a meteorite, and then a fight broke out over who owned the rock. A stickman retelling of a true story.\n\nSources:\nhttps://encyclopediaofalabama.org/article/hodges-meteorite-strike-sylacauga-aerolite/\nhttps://www.smithsonianmag.com/smithsonian-institution/1954-extraterrestrial-bruiser-shocked-alabama-woman-180973646/\nhttps://en.wikipedia.org/wiki/Sylacauga_(meteorite)",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#meteorite",
+        "#truestory",
+        "#history",
+        "#space"
+       ],
+       "sources": [
+        {
+         "claim": "1954 meteorite fell through a living room ceiling in Sylacauga, Alabama; Ann Hodges napping; hit a radio, bounced and hit her hip; first person known injured by a meteorite",
+         "url": "https://encyclopediaofalabama.org/article/hodges-meteorite-strike-sylacauga-aerolite/"
+        },
+        {
+         "claim": "Landlady Birdie Guy claimed the rock and sued; settled out of court with Guy getting $500 to let Ann Hodges keep the meteorite; Life photographed the bruise",
+         "url": "https://www.smithsonianmag.com/smithsonian-institution/1954-extraterrestrial-bruiser-shocked-alabama-woman-180973646/"
+        },
+        {
+         "claim": "Sylacauga meteorite overview",
+         "url": "https://en.wikipedia.org/wiki/Sylacauga_(meteorite)"
+        }
+       ],
+       "issues": "Narration was slowed with atempo 0.90 (166 -> 149 wpm), so the film is about 55 s, longer than the 49-50 s the correction notes assumed. Cartoon retelling: the police chief 'came first' is slightly stronger than the sources (police chief and mayor responded); the payment picture shows Ann's side handing over the bills (Guy received the $500).",
+       "ref": {
+        "run_id": "48065649971",
+        "artifact": "studio-video-ep6-v2"
+       },
+       "duration": 55.5,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "Minor, not blocking: 'The police chief came first' is slightly stronger than the sources, which say the police chief and the mayor responded. The picture shows the chief entering first.",
+         "Minor, not blocking: the sources say the landlady received $500 so that Ann could keep the rock. The narration is correct as spoken ('gave up her claim for five hundred dollars'). The payment picture shows Ann's side handing over the bills, which matches."
+        ],
+        "creative_score": 70,
+        "creative_problems": [
+         "The sheet has one frame per second (56 frames, about 55 s), but I could not see the like + subscribe overlay clearly at about 1-4 s. Frames 2-4 show nothing recognisable near the top; the only top-edge element is the SYLACAUGA, ALABAMA badge at about 7-9 s. This is a required element, so it is unverified.",
+         "About 12-17 s: Ann sits perched on the sofa arm or edge and looks to float above the cushion, with no clear contact shadow. This was an earlier note and it is only partly fixed.",
+         "About 12-16 s: Ann's grey-dust hair swaps abruptly to brown between the close-ups, with no visible brush-off.",
+         "About 36-42 s (the tug of war and handshake): the flat cut-out figures sit on the plates with little integration, in the same pose across several frames. It reads more like a slideshow than the baseline.",
+         "At 34-36 s, the headline cards floating over the courthouse have clipped text and look pasted on.",
+         "The final roof-sign gag is clear and a payoff, but the hero stands small and static in the last frames. The hold after the sign could not be checked from the sheet.",
+         "The sheet suggests a film of about 55 s, but the word times end at 48.3 s. I could not confirm that the pictures land on the correct words in the second half."
+        ],
+        "fix_notes": "Pictures, timing and captions only; the narration is unchanged. 1) Confirm the like + subscribe overlay is visible and small near the top at about 1-4 s. Frames 2-4 are empty sky, so add or fix it there. 2) Fix the floating sit and sleep poses (about 12-17 s) by lowering Ann into the cushion and adding a contact shadow under her. 3) Make Ann's hair colour change smooth: show the dust brushed off at 14-17 s, then brown for the rest. 4) In the tug of war (29.6-34.5 s), vary Ann's pose and expression, and add contact shadows on the rug. 5) Clean the headline cards at 34.5-37 s so the text is fully in frame and feathered. 6) Check that every shot lands on its sentence's word times from words.json (courthouse and settle 34.5-37.2 s, money 37.2-40.4 s, sign flip exactly on 'who owns the roof' at 47-48.3 s). Hold the sign for about 1 s, then cut to black.",
+        "summary": "The facts hold: only minor wording caveats, nothing wrong is spoken. I'm failing it on the creative side (about 70, under the 75 bar): the subscribe overlay isn't visible near the top at about 1-4 s, Ann floats above the sofa in the sitting poses, and parts of the second half look pasted-on and static. One picture-only fix is needed.",
+        "pass": false
+       },
+       "created": 1796736820,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -705,6 +762,10 @@
       [
        1796735073,
        "stage assembly"
+      ],
+      [
+       1796736820,
+       "video v2 ready"
       ]
      ],
      "stage": "assembly",
@@ -712,12 +773,7 @@
      "stage_at": 1796735073,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48065649971",
      "run_id": "48065649971",
-     "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Re-time the pictures to the real word times (the voice can't change). Hold the film length to about 49-50 s, or add only a short silent beat after 48.3 s.\n1) Shots 1-6 are roughly right. Make shot 6 (bruise and photographer) land at 14.4-18.1 s.\n2) Police chief entering: cut to it at 18.1 s and hold to 20.6 s.\n3) Air Force crate and jeep: 20.6-24.1 s.\n4) Landlady, MY PROPERTY sign and 'sued': 24.1-29.6 s.\n5) Tug of war: 29.6-34.5 s, with 'fighting over it' at 32.4-34.5 s.\n6) Courthouse steps and the settle handshake: 34.5-37.2 s.\n7) Money handover: 37.2-40.4 s.\n8) Ann hugs the rock, pull-back to the patched ceiling: 40.4-42.6 s.\n9) 'Hit by the sky' (sky and rock) at 42.6-44.3 s; 'Sued over a rock' (gavel) at 44.3-45.7 s.\n10) 'Check who owns the roof': Ann with the contract at 45.7-47 s, then the roof sign flipping to WHO OWNS THE ROOF? exactly at 'who owns the roof' (47-48.3 s), then 1 s of hold and cut to black.\nAlso: keep Ann's hair colour consistent after the dust (use the grey-dust hair only in the 12-17 s dust beat and brush it off cleanly). Fix the sleeping and sitting poses that float above the cushion by adding contact shadows or lowering them. Replace the description source URLs with the researched ones (Encyclopedia of Alabama hodges-meteorite-strike-sylacauga-aerolite, Smithsonian 1954-extraterrestrial-bruiser...). Confirm the like and subscribe overlay is visible near the top at about 1-4 s.",
-      "auto": true
-     }
+     "auto_fixed": true
     },
     "ep12": {
      "id": "ep12",
@@ -1288,7 +1344,7 @@
     "ep25",
     "ep19"
    ],
-   "active": "ep6",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
