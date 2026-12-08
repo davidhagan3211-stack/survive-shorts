@@ -179,7 +179,7 @@
    "id": "script-ep31-1",
    "kind": "script",
    "ep": "ep31",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796738872,
    "owner": "48029645268",
@@ -1486,10 +1486,85 @@
      "id": "ep31",
      "idea": "i28",
      "title": "What if your car stalled on the train tracks?",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "What if your car stalled on the train tracks?",
+       "narration": "Your engine just died. On a level crossing. The barrier is down, the lights are flashing, and a freight train is coming. A freight train at fifty-five miles an hour needs a mile or more to stop. That's about eighteen football fields. The horn blares. It still can't stop. And it can't swerve, either. It's locked to the rails. So forget the car. Get everyone out, now. Even if no train is in sight. Run away from the tracks, at an angle, toward where the train is coming from. Debris from a crash flies the way the train is going. Then find the blue sign. It has a phone number and a crossing number. Call it, and the railroad can alert approaching trains. The train thunders through. You're watching from safety. Cars are replaceable. You aren't.",
+       "voice_text": "[tense] Your engine just died. [deadpan] On a level crossing. [urgent] The barrier is down, the lights are flashing, and a freight train is coming. [curious] A freight train at fifty-five miles an hour needs a mile or more to stop. [amazed] That's about eighteen football fields. [tense] The horn blares. It still can't stop. [ominous] And it can't swerve, either. It's locked to the rails. [urgent] So forget the car. Get everyone out, now. Even if no train is in sight. [firm] Run away from the tracks, at an angle, toward where the train is coming from. [serious] Debris from a crash flies the way the train is going. [calm] Then find the blue sign. It has a phone number and a crossing number. Call it, and the railroad can alert approaching trains. [relieved] The train thunders through. You're watching from safety. [deadpan] Cars are replaceable. You aren't.",
+       "plan": [
+        "0-3s | Wide painted dusk crossing: hero's little car dead mid-track, hood steaming, barrier arms lowering, red lights alternating, distant train headlight on the horizon; camera slow push-in | 'Your engine just died. On a level crossing.'",
+        "1s | Like + subscribe overlay pops in at top safe area (subscribe.py --start 1.0), no spoken CTA | (overlay)",
+        "3-6s | Close on the hero behind the wheel, cut-out face: eyes wide, twisting the key, dashboard lights dead; cut to the red flashing lights, bell ringing | 'barrier is down, lights are flashing'",
+        "6-9s | Low angle on the rails: the freight train's headlight growing, the endless line of wagons stretching off to the horizon | 'a freight train is coming'",
+        "9-14s | Side view: the rails drawn as a ruler across the landscape; a 55 mph speed tag on the engine and a one-mile line unrolling beside the track | 'fifty-five miles an hour needs a mile or more to stop'",
+        "14-18s | Same wide shot: 18 tiny football pitches painted along the track appear one after another, a bemused groundskeeper and a dog on the first pitch look up | 'about eighteen football fields'",
+        "18-22s | Cab interior of the locomotive: driver yanks the horn cord and slams the brake lever, sparks fly from the wheels, the train barely slows; hero in the car window flinches | 'The horn blares. It still can't stop.'",
+        "22-26s | Top-down view: the hero's car on the track, the train on its rails with no road to turn onto; an arrow veers off the rails and bounces back | 'can't swerve... locked to the rails'",
+        "26-30s | Hero kicks the dashboard, glances at the train, then flings his door open and drags a scared passenger / pet out; quick cuts, camera shakes | 'forget the car. Get everyone out, now.'",
+        "30-35s | Wide: hero and passenger run diagonally away from the tracks toward the oncoming train side, drawn arrow on the ground shows the 45-degree path; car-sized debris cloud preview shown flying the opposite way | 'Run away... at an angle... toward where the train is coming from'",
+        "35-39s | Medium: ghost outline of a crash sends debris fanning off in the train's direction, while the hero stands safely on the other side; onlooker in a neighbouring car gasps | 'Debris from a crash flies the way the train is going'",
+        "39-45s | Close-up of the blue emergency sign on a post glowing in the dusk; the hero cranes toward it, camera racks focus to the phone number and the crossing number | 'Then find the blue sign. It has a phone number and a crossing number.'",
+        "45-49s | Over-the-shoulder: hero holds his phone to his ear, a railway dispatcher in an office reaches for a radio and a signal light turns red up the line | 'Call it, and the railroad can alert approaching trains.'",
+        "49-54s | Dramatic wide-to-close: the train thunders through the crossing, wind whips his hair and the barrier arm, car vanishes behind the wagons, hero watching from a safe distance with wide eyes | 'The train thunders through. You're watching from safety.'",
+        "54-60s | Medium on the hero, shoulders sagging, then a deadpan shrug and thumbs-up toward a small flame-orange sunrise; the empty tracks with the barrier lifting; final held beat on his face | 'Cars are replaceable. You aren't.'"
+       ],
+       "sources": [
+        {
+         "claim": "A freight train at 55 mph takes a mile or more to stop, about 18 football fields; trains cannot stop quickly",
+         "url": "https://oli.org/sites/default/files/2020-04/Key-Safety-Tips-for-Law-Enforcement.pdf"
+        },
+        {
+         "claim": "US DOT 'Trains can't stop' campaign: a train at 55 mph needs a mile or more to stop",
+         "url": "https://www.transportation.gov/stop-trains-cant"
+        },
+        {
+         "claim": "If your vehicle stalls on a crossing, get everyone out quickly even if no train is visible, and call the number on the blue emergency sign",
+         "url": "https://www.nhtsa.gov/campaign/railroad-crossing"
+        },
+        {
+         "claim": "Move away from the tracks at a 45-degree angle toward the oncoming train; debris spreads in the direction the train is moving",
+         "url": "https://www.fmcsa.dot.gov/7-steps-print-files-english"
+        },
+        {
+         "claim": "Evacuate the vehicle; trains may take a mile or more to stop",
+         "url": "https://www.txdmv.gov/motor-carriers/railroad-crossing-safety"
+        },
+        {
+         "claim": "Operation Lifesaver 7 steps for highway-rail grade crossing safety (leave vehicle, move away, call the emergency number with crossing ID)",
+         "url": "https://oli.org/sites/default/files/2019-09/7_Steps_for_Highway-Rail_Grade_Crossing_Safety_OLI.pdf"
+        }
+       ],
+       "youtube_title": "What if your car stalled on the train tracks? #shorts",
+       "youtube_description": "Your engine dies on a level crossing as a freight train approaches. A train at 55 mph needs a mile or more to stop, so the safest move is to get everyone out, move away from the tracks at an angle, and call the number on the blue sign. Sources: https://oli.org/sites/default/files/2020-04/Key-Safety-Tips-for-Law-Enforcement.pdf https://www.transportation.gov/stop-trains-cant https://www.nhtsa.gov/campaign/railroad-crossing https://www.fmcsa.dot.gov/7-steps-print-files-english https://www.txdmv.gov/motor-carriers/railroad-crossing-safety",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#trainsafety",
+        "#facts",
+        "#animation"
+       ],
+       "words": 136,
+       "seconds": 57,
+       "cost": {
+        "credits": 760,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~760 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1796738930
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1796738930,
+       "auto": true,
+       "credits": 760,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1796738872,
@@ -1500,12 +1575,21 @@
       [
        1796738872,
        "idea selected"
+      ],
+      [
+       1796738930,
+       "script v1 ready"
+      ],
+      [
+       1796738930,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
    "queue": [
-    "ep19"
+    "ep19",
+    "ep31"
    ],
    "active": "ep25",
    "last_ideas_date": "2026-12-08",
