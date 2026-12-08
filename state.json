@@ -149,6 +149,14 @@
    "created": 1796720824,
    "owner": "47996375553",
    "started": 1796720833
+  },
+  "script-ep19-limit": {
+   "id": "script-ep19-limit",
+   "kind": "script",
+   "ep": "ep19",
+   "status": "queued",
+   "notes": "",
+   "created": 1796722118
   }
  },
  "channels": {
@@ -594,7 +602,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -730,6 +738,10 @@
       [
        1796687939,
        "production v1 dispatched"
+      ],
+      [
+       1796722118,
+       "resumed after the Claude usage limit"
       ]
      ],
      "stage": null,
@@ -744,7 +756,7 @@
      "id": "ep19",
      "idea": "i18",
      "title": "What if your your legs doubled in size every step",
-     "status": "script_failed",
+     "status": "researching",
      "scripts": [],
      "videos": [],
      "approvals": [],
@@ -762,6 +774,10 @@
       [
        1796687954,
        "script job failed: no JSON object in the answer; Claude stopped early (success)"
+      ],
+      [
+       1796722118,
+       "script retried after the Claude usage limit"
       ]
      ],
      "failed_job": "script-ep19-1"
@@ -867,10 +883,11 @@
     }
    },
    "queue": [
+    "ep12",
     "ep6",
     "ep25"
    ],
-   "active": "ep12",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
@@ -913,6 +930,7 @@
  "migrations": [
   "json-fix-1",
   "visibility-404-1",
-  "plates-ref-1"
+  "plates-ref-1",
+  "claude-limit-1"
  ]
 }
