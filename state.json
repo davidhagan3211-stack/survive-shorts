@@ -1374,7 +1374,7 @@
      "id": "ep25",
      "idea": "i22",
      "title": "What if the ground under your street suddenly disappeared?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if the ground under your street suddenly disappeared?",
@@ -1577,10 +1577,14 @@
       [
        1796743243,
        "Claude usage limit at film: waits until Tue 08 Dec 19:05"
+      ],
+      [
+       1796756738,
+       "production v2 dispatched"
       ]
      ],
-     "stage": "assets",
-     "dispatched_at": 1796742985,
+     "stage": null,
+     "dispatched_at": 1796756738,
      "stage_at": 1796743137,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48091511092",
      "run_id": "48091511092",
@@ -1698,11 +1702,10 @@
     }
    },
    "queue": [
-    "ep25",
     "ep19",
     "ep31"
    ],
-   "active": null,
+   "active": "ep25",
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
