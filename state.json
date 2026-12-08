@@ -602,7 +602,7 @@
      "id": "ep12",
      "idea": "i8",
      "title": "What if your submarine sank and nobody could reach you?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your submarine sank and nobody could reach you?",
@@ -742,6 +742,10 @@
       [
        1796722118,
        "resumed after the Claude usage limit"
+      ],
+      [
+       1796722120,
+       "production v1 dispatched"
       ]
      ],
      "stage": null,
@@ -750,7 +754,8 @@
      "run_id": "47938603783",
      "failures": 1,
      "resume_run": "47938603783",
-     "take_ledgered": true
+     "take_ledgered": true,
+     "dispatched_at": 1796722120
     },
     "ep19": {
      "id": "ep19",
@@ -883,11 +888,10 @@
     }
    },
    "queue": [
-    "ep12",
     "ep6",
     "ep25"
    ],
-   "active": null,
+   "active": "ep12",
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
