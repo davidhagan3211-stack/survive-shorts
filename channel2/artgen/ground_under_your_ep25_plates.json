@@ -1,0 +1,71 @@
+{
+ "_doc": "Ground-under-your-street story (ep25): background plates (FREE CPU). Hero, neighbours, car, bus, lamp post animation, dust, debris, water, pipe leak, museum cars, tape and in-scene diagrams are drawn in code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_street_day",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9700,
+   "p": "Looking along a quiet sunny suburban street in cartoon style: tidy houses with front doors and small gardens, a parked blue car at the kerb, a tall lamp post, a pavement and a smooth asphalt road with a puddle, blue sky with a few clouds, warm morning light, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_street_cracked",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9710,
+   "p": "The same kind of sunny suburban street, but the asphalt and pavement are slightly damaged: a visible hairline crack across the paving, a lamp post leaning a little, a parked blue car tilted, a puddle at the road edge. Bright morning light, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_crosssection",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9720,
+   "p": "A cutaway cross-section of a street seen from the side: a thin sunlit road and pavement layer on top with a lamp post, below it thick layers of brown soil and clay with stones, a rusty old pipe running horizontally through the soil and a small dark hollow forming beside it. Educational storybook cutaway, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_cavern",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9730,
+   "p": "A dark underground cavern seen from inside: a big hollow dome of crumbling brown soil with a thin ceiling of road layers above, dust hanging in beams of light that leak through cracks, small pebbles on the floor, a rusty broken pipe poking out of the wall, moody and mysterious. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_street_storm",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9740,
+   "p": "A city street in Guatemala City in a violent tropical storm: dark grey-purple sky, heavy rain, wet glistening asphalt, colourful low concrete buildings with tin roofs, a lamp post, puddles and flowing water, a bus stop, dramatic moody light, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_museum",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9750,
+   "p": "The interior of a bright car museum: a polished glossy floor under a huge domed ceiling, spotlights, display plinths and a low railing, big windows, space for glossy red sports cars to be drawn later, empty of cars and people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_hole_top",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9760,
+   "p": "Looking straight down from above at a city street: grey asphalt with lane markings, pavement edges and rooftops around, a perfectly round dark empty circle in the middle of the road as if cut out, rubble dust at its rim, late afternoon long shadows, no people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_street_tape",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9770,
+   "p": "A suburban street at golden dusk: a section of the road sagging and sunken with fresh cracks, yellow and black warning tape strung between traffic cones, houses and a lamp post in the background, calm rescue-scene mood, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}
