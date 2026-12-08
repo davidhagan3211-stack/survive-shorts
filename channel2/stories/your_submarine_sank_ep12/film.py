@@ -51,7 +51,7 @@ T = dict(
     third=at("A third"), then=at("Then a sub"), hooks=at("hooks a line"), yours=at("to yours"), robot=at("A robot"), slowly=at("Slowly you rise"),
     after=at("After more than"), breakw=at("you break the surface"), surf=at("the surface"), minutes=at("with minutes"), oxy=at("of oxygen"),
     hatch=at("Then the hatch"), half=at("Half an hour"), atlast=at("At last"), fresh=at("fresh air"), survived=at("You survived"),
-    nxt=at("Next time"), chk=at("check the hatch"), end=WORDS[-1]["e"],
+    toward=at("toward you"), nxt=at("Next time"), chk=at("check the hatch"), end=WORDS[-1]["e"],
 )
 # ------------------------------------------------------------------ helpers (as in the plane baseline)
 def lerp(a, b, u):
@@ -285,6 +285,15 @@ def lvl(t):
     return keys[-1][1]
 
 
+def co2lvl(t):
+    """CO2 reading (0 clean .. 1 danger), climbing once the fan is rationed."""
+    keys = [(T["save"], 0.12), (T["ration"], 0.2), (T["carbon"], 0.42), (T["head"], 0.78), (T["above"], 0.92), (DUR, 0.95)]
+    for (a, x), (b, y) in zip(keys, keys[1:]):
+        if t < b:
+            return lerp(x, y, max(0.0, (t - a) / (b - a)))
+    return keys[-1][1]
+
+
 def fan_spin(t):
     tr = T["ration"] + 0.9
     if t < tr:
@@ -303,7 +312,7 @@ GAUGE = (790, 1190); FAN = (990, 940); KNOB = (740, 1410)
 SEATL = (330, 1735); SEATR = (1170, 1735)
 
 
-def cabin_scene(t, cam, hero, partner, sc=1.15, gauge_pulse=0.0, red=0.0, co2=0.0, fog=0.0, hero_front=None, knob=None, tint=CABINT):
+def cabin_scene(t, cam, hero, partner, sc=1.15, gauge_pulse=0.0, red=0.0, co2=0.0, fog=0.0, hero_front=None, knob=None, tint=CABINT, co2g=None):
     """Inside the sphere: gauge + fan drawn live over the painted panel, two puppets in their seats, CO2 haze in front."""
     fr = bg("P_sphere_cabin", cam)
     lay, d = layer()
@@ -314,6 +323,13 @@ def cabin_scene(t, cam, hero, partner, sc=1.15, gauge_pulse=0.0, red=0.0, co2=0.
     pp._poly(d, cam.T, pp._ell_pts(KNOB[0], KNOB[1], 44, 44, 24), (66, 72, 82), k, ow=5)
     a = math.radians(kn - 90)
     d.line([cam.T(KNOB), cam.T((KNOB[0] + 36 * math.cos(a), KNOB[1] + 36 * math.sin(a)))], fill=(240, 120, 90), width=max(2, int(9 * k)))
+    if co2g is not None:                                                        # the CO2 gauge climbing, labelled
+        sb.gauge(d, cam.T, k, 920, 1330, 52, 1 - co2g, glow_col=(255, 200, 80), pulse=0.5 + 0.5 * math.sin(t * 6) * co2g)
+        ft = font(int(30 * k)); c = cam.T((920, 1330 + 80))
+        d.text((c[0] - ft.getlength("CO2") / 2, c[1]), "CO2", font=ft, fill=(255, 210, 120, 255), stroke_width=max(1, int(3 * k)), stroke_fill=(20, 24, 30, 255))
+    if knob is not None:
+        ft = font(int(26 * k)); c = cam.T((KNOB[0] - 70, KNOB[1] + 52))
+        d.text((c[0] - ft.getlength("FAN") / 2, c[1]), "FAN", font=ft, fill=(240, 240, 230, 255), stroke_width=max(1, int(3 * k)), stroke_fill=(20, 24, 30, 255))
     if partner is not None:
         puppet(lay, cam, partner, sc, t)
     if hero is not None:
@@ -347,39 +363,56 @@ def partner_seat(t, **kw):
 
 # ================================================================== shots
 def shot_hook(t):
-    """Frame 0: the little sub on the dark seabed, two faces in the glass, a drifting depth ruler. Slow push in."""
-    cam = cam_keys(t, [(0, 800, 1780, 1300, "lin"), (T["air"], 840, 1860, 960, "io")])
+    """Frame 0: the little sub lands and settles on the seabed (tilts, rocks, silt puffs, bubbles), a red warning light
+    flickers, the hero glances at the gauge. A fast push in."""
+    cam = cam_keys(t, [(0, 760, 1760, 1500, "lin"), (1.6, 790, 1830, 1150, "out"), (T["air"], 830, 1850, 960, "io")])
     fr = bg("P_seabed", cam)
     k = cam.k
     sx, sy, s = 820, 1930, 1.5
-    f = sb.Frame(sx, sy, s)
+    settle = math.exp(-t / 1.1)
+    ang = 7.0 * settle * math.cos(t * 5.2) + 1.2 * math.sin(t * 1.3)            # the sub rocks and settles in the silt
+    dy = 26 * settle * abs(math.cos(t * 4.0))
+    f = sb.Frame(sx, sy - dy, s, ang)
     shadow_ellipse(fr, cam, sx, sy + 175 * s, 520 * s / 1.0, 0.1, 130)
     lay, d = layer()
     for i in range(3):
         fish(d, cam, 380 + ((t * 60 * (1 + i * 0.3) + i * 500) % 1500), 1500 + 160 * i, 0.5 + 0.1 * i, 1, (200, 190, 170), t)
     snow(d, cam, t)
     sb.mini_sub_back(d, cam.T, k, f, prop_t=t, lamp=1)
-    occ(lay, cam, f, 125, 70, 1, t, face="worried", look=(0.8, 0.0), hf=(120, 0), blink=blink(t, 0.5))
+    g1 = seg(t, 0.9, 1.5) * (1 - seg(t, 1.9, 2.2))                               # the hero glances at the gauge, then back
+    g2 = seg(t, 2.3, 2.7) * (1 - seg(t, 3.7, 4.1))
+    gg = max(g1, g2)
+    look = (lerp(0.8, -0.1, gg), lerp(0.0, 0.85, gg))
+    occ(lay, cam, f, 125, 70, 1, t, face="worried", look=look, hf=(120, 0), blink=blink(t, 0.5), head=10 * gg)
     occ(lay, cam, f, 245, 76, 1, t, style=PARTNER, face="worried", look=(0.6, -0.2), hf=(110, -10), blink=blink(t, 0.1))
     d = ImageDraw.Draw(lay, "RGBA")
     sb.mini_sub_glass(d, cam.T, k, f)
-    for i in range(4):                                                            # bubbles leak from the aft ballast
-        sp.bubbles(d, cam, sx - 330 * s, sy + 40, t, i * 1.3, n=4, spread=60, rise=420, seed=i + 3, life=1.6)
-    # the depth ruler: ticks drifting up the water at the left, "480 m" at the sub
-    rx = cam.x0 + cam.vw * 0.1
+    for i in range(5):                                                            # bubbles leak from the aft ballast
+        sp.bubbles(d, cam, sx - 330 * s, sy + 40, t, i * 1.3, n=5, spread=60, rise=420, seed=i + 3, life=1.6)
+    for j in range(7):                                                            # silt puffs thrown up as it lands
+        u = min(1.0, max(0.0, (t - 0.05 * j) / 2.2))
+        if 0 < u < 1:
+            px = sx + (-420 + 140 * j) * s * 0.9 + 50 * u * (j - 3); py = sy + 150 * s - 160 * u * s
+            r = (50 + 120 * u) * k
+            c = cam.T((px, py))
+            d.ellipse((c[0] - r, c[1] - r * 0.6, c[0] + r, c[1] + r * 0.6), fill=(150, 140, 120, int(95 * (1 - u))))
+    rx = cam.x0 + cam.vw * 0.1                                                    # the depth ruler drifting up the water
     for j in range(-12, 12):
         yy = sy + j * 90 + (t * 16) % 90
         major = (j % 3 == 0)
         d.line([cam.T((rx, yy)), cam.T((rx + (70 if major else 36), yy))], fill=(200, 235, 255, 110), width=max(1, int(4 * k)))
     a = seg(t, T["nm"] - 0.1, T["nm"] + 0.4, "out")
     if a > 0:
-        ft = font(int(110 * k * (0.8 + 0.2 * a)))
-        d.text(cam.T((sx - 330 * s, sy - 330 * s)), "480 m", font=ft, fill=(255, 255, 255, int(255 * a)), stroke_width=max(2, int(6 * k)), stroke_fill=(10, 40, 70, int(255 * a)))
+        ft = font(int(120 * SS * (0.8 + 0.2 * a)))
+        d.text(cam.T((cam.x0 + cam.vw * 0.07, cam.y0 + cam.vh * 0.30)), "480 m", font=ft, fill=(255, 255, 255, int(255 * a)), stroke_width=10, stroke_fill=(10, 40, 70, int(255 * a)))
     flatten(fr, lay, tint=UW, shadow=0.0)
     comp_cone(fr, cam, f.P(330, 60), 8, 1000 * s, 11, (200, 240, 255), 0.35)
+    fl = 1.0 if (math.sin(t * 17) + math.sin(t * 7.3 + 1) > 0.3) else 0.12      # red warning light, flickering
+    comp_glow(fr, cam, f.P(-230, -250), 260, (255, 40, 30), 0.95 * fl)
+    comp_glow(fr, cam, f.P(125, 70), 230, (255, 60, 40), 0.22 * fl)
     overlay(fr, (4, 10, 30), 0.18)
     vignette(fr, 0.55)
-    return fr, dict(sfx=[(0.1, "hum")])
+    return fr, dict(sfx=[(0.1, "hum"), (0.25, "thud"), (T["nm"], "tick")])
 
 
 def shot_gauge(t):
@@ -602,9 +635,9 @@ def shot_still(t):
     cam = cam_keys(t, [(T["save"], 800, 1480, 1500, "lin"), (T["ration"], 760, 1500, 1320, "io")])
     br = 0.5 + 0.5 * math.sin((t - T["save"]) * 1.1)
     calm = seg(t, T["lie"] - 0.2, T["lie"] + 0.6)
-    hero = hero_seat(t, face="drowsy", lean=lerp(6, -14, calm), blink=lerp(0.0, 0.8, calm), look=(0.5, -0.5), sy=1 + 0.02 * br, hf=(90, 30))
-    part = partner_seat(t, face="drowsy", lean=lerp(6, -14, calm), blink=lerp(0.0, 0.8, calm), look=(-0.5, -0.5), sy=1 + 0.02 * br, hf=(90, 30))
-    fr = cabin_scene(t, cam, hero, part, sc=1.15, gauge_pulse=0.0)
+    hero = hero_seat(t, face="drowsy", lean=lerp(6, -14, calm), blink=lerp(0.0, 0.8, calm), look=(0.5, -0.5), sy=1 + 0.02 * br, hf=(90, 30), head=9 * calm * math.sin(t * 1.4))
+    part = partner_seat(t, face="drowsy", lean=lerp(6, -14, calm), blink=lerp(0.0, 0.8, calm), look=(-0.5, -0.5), sy=1 + 0.02 * br, hf=(90, 30), head=-8 * calm * math.sin(t * 1.4 + 1))
+    fr = cabin_scene(t, cam, hero, part, sc=1.15, gauge_pulse=0.0, co2g=co2lvl(t))
     return fr, dict(sfx=[(T["save"] + 0.3, "breath")])
 
 
@@ -621,8 +654,9 @@ def shot_fan(t):
     tgt = to_local(live(hero), 1.3, (KNOB[0] - 40, KNOB[1] + 20))
     hero["hf"] = (lerp(90, tgt[0], r), lerp(30, tgt[1], r))
     # his hand rides the knob
-    part = partner_seat(t, face="worried", lean=-6, blink=0.0, look=(-0.7, -0.3), hf=(90, 30))
-    fr = cabin_scene(t, cam, hero, part, sc=1.3, knob=lerp(-50, 55, twist))
+    part = partner_seat(t, face="drowsy", lean=-6, blink=0.4, look=(-0.7, -0.3), hf=(90, 30), head=10 * math.sin(t * 2.6))
+    hero["head"] = hero.get("head", 0) + 6 * math.sin(t * 3.0)
+    fr = cabin_scene(t, cam, hero, part, sc=1.3, knob=lerp(-50, 55, twist), co2g=co2lvl(t))
     return fr, dict(sfx=[(t0 + 0.4, "click"), (t0 + 0.55, "hum")])
 
 
@@ -644,18 +678,18 @@ def shot_head(t):
     ping = 0.5 + 0.5 * math.sin(t * 5)
     hero = hero_seat(t, face="pain" if False else "sad", lean=18, head=14, blink=0.7, mouth="grit", hf=(60, -250 + 10 * ping), look=(0.4, 0.4))
     part = partner_seat(t, face="surprised", mouth="O", lean=-4, head=-6 + 10 * math.sin(t * 2), blink=0.5, hf=(-10, -160), look=(-0.4, 0.2))
-    fr = cabin_scene(t, cam, hero, part, sc=1.2, co2=1.1, fog=0.6, gauge_pulse=0.0)
+    fr = cabin_scene(t, cam, hero, part, sc=1.2, co2=1.1, fog=0.6, gauge_pulse=0.0, co2g=co2lvl(t))
     return fr, dict(sfx=[(T["head"] + 0.1, "heartbeat")])
 
 
 def shot_ships(t):
     """'Above, ships race toward you': night sea from above, ships cross on a diagonal, searchlights sweep, a helicopter."""
-    cam = cam_keys(t, [(T["above"], 768, 1500, 1500, "lin"), (T["one"], 768, 1700, 1250, "io")])
+    cam = cam_keys(t, [(T["above"], 768, 1500, 1500, "lin"), (T["toward"] + 0.2, 768, 1700, 1250, "io")])
     fr = bg("P_night_search", cam)
     k = cam.k
     lay, d = layer()
-    u = (t - T["above"]) / (T["one"] - T["above"])
-    for i, (wl, L, x0, x1, ph) in enumerate(((1330, 360, -100, 900, 0.0), (1560, 560, 1700, 500, 0.2), (1860, 820, -300, 1200, 0.4))):
+    u = (t - T["above"]) / (T["toward"] + 0.2 - T["above"])
+    for i, (wl, L, x0, x1, ph) in enumerate(((1330, 480, -100, 900, 0.0), (1560, 700, 1700, 500, 0.2), (1860, 900, -300, 1200, 0.4))):
         uu = max(0.0, min(1.0, u * 1.1 - ph * 0.3))
         x = lerp(x0, x1, ease(uu, "out"))
         fc = 1 if x1 > x0 else -1
@@ -664,15 +698,17 @@ def shot_ships(t):
             wx = x - fc * (L * 0.5 + 40 * j * (L / 400.0))
             sp.ripple_ring(d, cam, wx, wl + 8, t + j * 0.2 + i, n=1, rmax=60 + 14 * j, period=1.4)
     flatten(fr, lay, tint=(0.78, 0.84, 1.0), shadow=0.0)
-    for i, (wl, L, x0, x1) in enumerate(((1330, 360, -100, 900), (1560, 560, 1700, 500), (1860, 820, -300, 1200))):
+    for i, (wl, L, x0, x1) in enumerate(((1330, 480, -100, 900), (1560, 700, 1700, 500), (1860, 900, -300, 1200))):
         uu = max(0.0, min(1.0, u * 1.1 - i * 0.06))
         x = lerp(x0, x1, ease(uu, "out"))
         ap = cam.S((x + (-0.1 if x1 > x0 else 0.1) * L, wl - L * 0.2 * 1.95))
         sw = math.sin(t * 1.5 + i * 2)
         ang = (28 + 22 * sw) if x1 > x0 else (152 - 22 * sw)
-        fr.alpha_composite(sb.cone(fr.size, ap, ang, 900 * OW / cam.vw * (0.5 + 0.1 * i), 5, (255, 248, 215), 1.0))
+        fr.alpha_composite(sb.cone(fr.size, ap, ang, 1400 * OW / cam.vw * (0.6 + 0.1 * i), 8, (255, 250, 225), 1.0))
+        fr.alpha_composite(sb.cone(fr.size, ap, ang, 1100 * OW / cam.vw * (0.6 + 0.1 * i), 4, (255, 255, 240), 1.0))
+        comp_glow(fr, cam, (x + (-0.1 if x1 > x0 else 0.1) * L, wl - L * 0.2 * 1.95), 140, (255, 250, 210), 0.8)
     lay, d = layer()
-    hx = lerp(1700, -300, seg(t, T["above"] + 0.3, T["one"], "lin")); hy = 760 + 30 * math.sin(t * 3)
+    hx = lerp(1700, -300, seg(t, T["above"] + 0.3, T["toward"] + 0.2, "lin")); hy = 760 + 30 * math.sin(t * 3)
     sp.helicopter(d, cam.T, k, hx, hy, s=0.9, t=t, facing=-1)
     flatten(fr, lay, tint=(0.8, 0.84, 1.0), shadow=0.0)
     hs = cam.S((hx + 20, hy - 20))
@@ -680,6 +716,18 @@ def shot_ships(t):
     overlay(fr, (4, 8, 26), 0.1)
     vignette(fr, 0.45)
     return fr, dict(sfx=[(T["above"] + 0.1, "horn"), (T["above"] + 0.9, "heli")])
+
+
+def shot_hero_up(t):
+    """Cutaway on the hero: hope. He looks up through the glass, a searchlight sweeps across it."""
+    t0 = T["toward"] + 0.2
+    u = seg(t, t0, T["one"], "io")
+    cam = Cam(lerp(520, 480, u), lerp(1380, 1340, u), lerp(900, 700, u))
+    hero = hero_seat(t, face="hopeful", lean=-4, head=-8, look=(0.3, -1.0), hf=(70, -60), blink=blink(t, 0.3))
+    fr = cabin_scene(t, cam, hero, None, sc=1.45, gauge_pulse=0.3, co2g=co2lvl(t))
+    sw = 0.5 + 0.5 * math.sin(t * 5)
+    comp_cone(fr, cam, (cam.cx + 120 * math.sin(t * 3), cam.y0 - 40), 90 + 14 * math.sin(t * 3), 1400, 18, (255, 250, 225), 0.5 + 0.2 * sw)
+    return fr, dict(sfx=[(t0 + 0.1, "horn")])
 
 
 def rescue_sub_body(d, cam, f, t, **kw):
@@ -747,8 +795,23 @@ def shot_robot(t):
     spark = seg(t, t0 + 0.5, t0 + 0.9, "out") * (1 - seg(t, t0 + 1.2, t0 + 1.5))
     dead = t > t0 + 1.0
     tilt = 28 * seg(t, T["third"] + 1.1, t1 - 0.1, "in")
-    rv = sb.rov(d, cam.T, k, 740 + 8 * math.sin(t * 5), 1840 + 10 * math.sin(t * 2.2), s=1.45, t=t, lit=0 if dead else 1, sparks=spark, tilt=tilt,
+    rv = sb.rov(d, cam.T, k, 740 + 8 * math.sin(t * 5), 1840 + 10 * math.sin(t * 2.2), s=1.45, t=t, lit=0 if dead else (1 if math.sin(t * 40) > -0.3 * (t > t0 + 0.3) else 0), sparks=max(spark, 0.6 * (t0 + 0.3 < t < t0 + 1.2)), tilt=tilt,
                 tether_to=(780, 700))
+    top = (740 + 20, 1840 - 130 * 1.45 * 0.9)
+    if t > t0 + 0.4:                                                            # smoke rising from the failed robot
+        for j in range(9):
+            uu = ((t - t0) * 0.7 + j / 9) % 1
+            c = cam.T((top[0] + 60 * math.sin(j * 2.1 + t * 2) * uu, top[1] - 420 * uu)); r = (30 + 110 * uu) * k
+            pf = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+            ImageDraw.Draw(pf).ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=(70, 72, 76, int(150 * (1 - uu))))
+            lay.alpha_composite(pf.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(lay, "RGBA")
+    if t0 + 0.3 < t < t1 - 0.2:                                                 # shower of sparks
+        for j in range(16):
+            ph = (t * 3.0 + h01(j, 11)) % 1; an = -1.57 + (h01(j, 12) - 0.5) * 3.2
+            p0 = (top[0] + 30 + 300 * ph * math.cos(an), top[1] + 300 * ph * math.sin(an) + 380 * ph * ph)
+            p1 = (p0[0] - 36 * math.cos(an), p0[1] - 36 * math.sin(an))
+            d.line([cam.T(p0), cam.T(p1)], fill=(255, 220 - int(80 * ph), 90, int(255 * (1 - ph))), width=max(2, int(7 * k)))
     flatten(fr, lay, tint=UW, shadow=0.0)
     if not dead:
         for ln in rv.lights:
@@ -1027,14 +1090,14 @@ def deck_set(t, d, k, cam, shut=0.0):
     sb.mini_sub_back(d, cam.T, k, sub, hatch=1.0 - shut, prop_t=0)
     d.line([cam.T((660, 2250 + 170 * 0.75 + 20)), cam.T((1320, 2250 + 170 * 0.75 + 20))], fill=INK, width=max(2, int(12 * k)))
     sb.mini_sub_glass(d, cam.T, k, sub)
-    bx0, by0, bx1, by1 = 980, 940, 1420, 1270
+    bx0, by0, bx1, by1 = 800, 940, 1400, 1350
     pp._poly(d, cam.T, [(bx0, by0), (bx1, by0), (bx1, by1), (bx0, by1)], (250, 244, 224), k, ow=8)
     return sub
 
 
 def sign_text(d, k, cam, a):
-    bx0, by0, bx1 = 980, 940, 1420
-    for i, (txt, sz, col) in enumerate((("DEEPEST SUB", 64, (30, 40, 80)), ("RESCUE EVER", 64, (30, 40, 80)), ("480 m", 90, (214, 52, 46)))):
+    bx0, by0, bx1 = 800, 940, 1400
+    for i, (txt, sz, col) in enumerate((("DEEPEST SUB", 56, (30, 40, 80)), ("RESCUE EVER", 56, (30, 40, 80)), ("480 m", 84, (214, 52, 46)))):
         ft = font(int(sz * k * (0.85 + 0.15 * a)))
         wtx = ft.getlength(txt)
         cx = cam.T(((bx0 + bx1) / 2, by0 + 78 + i * 98 + (22 if i == 2 else 0)))
@@ -1044,7 +1107,7 @@ def sign_text(d, k, cam, a):
 def shot_deck(t):
     """'You survived the deepest submarine rescue ever': back on deck in a foil blanket, the crew cheers, the record on the wall."""
     t0 = T["survived"]
-    cam = cam_keys(t, [(t0 - 2.0, 960, 1800, 1200, "lin"), (T["nxt"], 900, 1900, 1100, "io")])
+    cam = cam_keys(t, [(t0 - 2.0, 980, 1850, 1250, "lin"), (T["nxt"], 960, 1850, 1150, "io")])
     fr = bg("P_ship_deck", cam)
     k = cam.k
     lay, d = layer()
@@ -1071,7 +1134,7 @@ def shot_deck(t):
 def shot_end(t):
     """The button: he turns his head to the hatch, deadpan; a punch-in on his eyes; the hatch creaks shut by itself."""
     t0, tc = T["nxt"], T["chk"]
-    cam = cam_keys(t, [(t0, 900, 1900, 1100, "lin"), (tc - 0.5, 800, 2020, 900, "io"), (tc + 0.5, 790, 2060, 760, "io")])
+    cam = cam_keys(t, [(t0, 960, 1850, 1150, "lin"), (tc - 0.5, 960, 1850, 1150, "io"), (tc + 0.5, 960, 1850, 1150, "io")])
     fr = bg("P_ship_deck", cam)
     k = cam.k
     lay, d = layer()
@@ -1081,6 +1144,11 @@ def shot_end(t):
     look = seg(t, t0 + 0.8, tc - 0.4, "io")
     hero = base(x=620, y=DECK_FLOOR - 0.95 * rig.HIP_H, facing=1, style=HERO_B, face="annoyed", lean=-2, hf=(70, 30), hb=(-20, 40),
                 look=(lerp(-0.8, 1.0, look), lerp(-0.1, 0.0, look)), blink=blink(t, 0.6, 3.0), head=5 * look)
+    pt = seg(t, tc - 0.7, tc - 0.15, "out")                                     # he points / taps at the hatch: "check the hatch"
+    tgt = (1060, 2060 - 40 * abs(math.sin((t - tc) * 8)) * seg(t, tc - 0.1, tc + 0.1))
+    lt = to_local(live(hero), 0.95, tgt)
+    hero["hf"] = (lerp(70, lt[0], pt), lerp(30, lt[1], pt)); hero["open_f"] = pt > 0.5
+    hero["lean"] = -2 + 8 * pt
     neck = rig.world_point(live(hero), 0.95, rig.solve(live(hero))["N"])
     sp.foil_blanket(d, cam.T, k, neck, s=0.95, t=t, part="back", facing=1)
     puppet(lay, cam, hero, 0.95, t)
@@ -1098,7 +1166,7 @@ def shot_end(t):
 SHOTS = [
     (0, shot_hook), (T["air"], shot_gauge), (T["rope"], shot_hoist), (T["yanks"], shot_flood), (T["sink"], shot_sink),
     (T["upside"], shot_upside), (T["nodiver"], shot_diver), (T["save"], shot_still), (T["ration"], shot_fan), (T["carbon"], shot_co2),
-    (T["head"], shot_head), (T["above"], shot_ships), (T["one"], shot_rope), (T["another"], shot_leak), (T["third"], shot_robot),
+    (T["head"], shot_head), (T["above"], shot_ships), (T["toward"] + 0.2, shot_hero_up), (T["one"], shot_rope), (T["another"], shot_leak), (T["third"], shot_robot),
     (T["then"], shot_hook_up), (T["robot"], shot_second), (T["slowly"], shot_rise), (T["after"], shot_ascent), (T["surf"], shot_surface),
     (T["oxy"], shot_red), (T["hatch"], shot_wheel), (T["half"], shot_knock), (T["atlast"], shot_open), (T["survived"], shot_deck),
     (T["nxt"], shot_end),
