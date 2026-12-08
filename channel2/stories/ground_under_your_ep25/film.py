@@ -428,24 +428,28 @@ def draw_hollow(fr, cam, u, t, seed=3, crumble=0.0):
 
 
 def shot_under(t):
-    """'Underneath, something is missing': the slice: he sips on the road, tiny, above a dark hollow right under his feet."""
+    """'Underneath, something is missing': close on him at the kerb, sipping; he glances down, the camera tilts down through the
+    road into the soil, where a dark hollow sits right under his feet (he stays in view at the top edge)."""
     t0, t1 = T["under"], T["leak"]
-    cam = cam_keys(t, [(t0, 900, 1450, 1500, "lin"), (t1, 1080, 1560, 1150, "io")])
+    cam = cam_keys(t, [(t0, 1180, 1040, 760, "lin"), (t0 + 1.0, 1180, 1190, 760, "io"), (t1, 1130, 1640, 980, "io")])
     fr = bg("P_crosssection", cam)
     u = 0.15 + 0.1 * seg(t, t0, t1)
     cx, cy, rx, ry = hollow_now(u)
     pulse = 0.5 + 0.5 * math.sin((t - t0) * 5)
     dark_poly(fr, cam, st.ragged(cx, cy, rx * (0.92 + 0.05 * pulse), ry * 0.95, 3, jit=0.07), col=(14, 6, 6), rim=(120, 80, 50), rim_w=6, inner=(0, 0, 0))
     lay, d = layer()
-    p = stand(1190, SURF, 0.55, face="happy" if t < t0 + 1.2 else "smug", hf=(58, -215) if int((t - t0) * 0.9) % 2 == 0 else (58, 30),
-              look=(0.8, -0.1), blink=blink(t, 0.2), lean=2)
-    cshadow(d, cam, 1190, SURF + 4, 0.55)
-    puppet(lay, cam, p, 0.55, t)
-    holdmug(ImageDraw.Draw(lay, "RGBA"), cam, p, 0.55, t, steam=0.8)
+    dn = seg(t, t0 + 0.9, t0 + 1.5)
+    sip = 1 if int((t - t0) * 0.9) % 2 == 0 and dn < 0.1 else 0
+    p = stand(1190, SURF, 0.9, face="smug" if t < t0 + 1.0 else "worried", hf=(58, -215) if sip else (58, 34),
+              look=(0.8, -0.1) if dn < 0.3 else (0.3, 1.0), blink=blink(t, 0.2) if dn < 0.5 else 0, lean=lerp(2, 6, dn), head=lerp(0, 14, dn))
+    cshadow(d, cam, 1190, SURF + 4, 0.9)
+    puppet(lay, cam, p, 0.9, t)
+    holdmug(ImageDraw.Draw(lay, "RGBA"), cam, p, 0.9, t, steam=0.8)
     d = ImageDraw.Draw(lay, "RGBA")
-    for i in range(3):                                                           # pebbles shaken loose from the arch
-        uu = ((t - t0) * 0.7 + i / 3) % 1
-        st.pebble(d, cam.T, cam.k, cx - 120 + 120 * i, SURF + 90 + 700 * uu * uu, r=12)
+    for i in range(5):                                                           # pebbles shaken loose from the arch
+        uu = ((t - t0) * 0.7 + i / 5) % 1
+        st.pebble(d, cam.T, cam.k, cx - 160 + 80 * i, SURF + 90 + 700 * uu * uu, r=12)
+    motes(lay, cam, t, 900, 1500, 1000, 1500, n=14, seed=9, a=110)
     flatten(fr, lay, tint=WARM, shadow=0.0)
     vignette(fr, 0.25, (20, 10, 6))
     return fr, dict(sfx=[(t0 + 0.2, "hum")])
@@ -463,6 +467,12 @@ def shot_leak(t):
     fr = bg("P_crosssection", cam)
     lay, d = layer()
     k = cam.k
+    if t < t0 + 1.9:                                                             # his boots at the top edge, tapping, as we track away
+        tap = 6 * max(0, math.sin((t - t0) * 7))
+        hp = stand(1090, SURF, 0.9, look=(0.3, 1.0), face="worried", head=12, blink=0, hf=(58, 34))
+        hp["ff"] = (STAND["ff"][0], STAND["ff"][1] - tap)
+        puppet(lay, cam, hp, 0.9, t)
+        d = ImageDraw.Draw(lay, "RGBA")
     wet = seg(t, t0 + 1.0, t1)
     if wet > 0:                                                                  # the soil under the leak darkens and a gap opens
         wp = st.ragged(LEAK_X + 40, PIPE_Y + 150, 60 + 190 * wet, 30 + 120 * wet, 5, jit=0.15)
@@ -504,8 +514,8 @@ def shot_cavern(t):
     k = cam.k
     mid = max(0.0, 1 - u * 1.4)
     if mid > 0:                                                                  # up in the opening: him, sipping, small and dark
-        p = stand(800, 640, 0.2, hf=(58, -215), look=(0.8, -0.1), blink=blink(t, 0.2))
-        puppet(lay, cam, p, 0.2, t)
+        p = stand(800, 650, 0.3, hf=(58, 34), look=(0.2, 1.0), face="worried", head=12, blink=blink(t, 0.2))
+        puppet(lay, cam, p, 0.3, t)
     for i in range(14):                                                          # pebbles shaking loose from the ceiling
         uu = ((t - t0) * 0.5 + h01(i, 2)) % 1
         st.pebble(d, cam.T, k, 420 + 700 * h01(i, 1), 650 + 1500 * uu * uu, r=7 + 9 * h01(i, 3))
@@ -521,32 +531,67 @@ def shot_cavern(t):
 
 
 def shot_crack(t):
-    """Back on the street: a sip, a hairline crack at his feet, a frown; extreme close-up of his eyes widening; then a down shot
-    of the crack running across the paving."""
+    """Back on the street: a sip, he looks down; an insert on the paving where a hairline crack runs and he steps back from it;
+    then an extreme close-up of his eyes widening."""
     t0, tc, tp, tl = T["some"], T["cracks"], T["pave"], T["lamp"]
-    cam = cam_keys(t, [(t0, 780, 1750, 900, "lin"), (tc, 790, 1800, 800, "io"), (tc + 0.5, 790, 1640, 520, "io"), (tp + 0.35, 790, 1635, 330, "io"),
-                       (tl - 0.5, 800, 1650, 330, "lin"), (tl - 0.1, 1010, 2190, 520, "io")])
+    tb = tc - 0.05                                                               # insert starts
+    tf_ = tp + 0.1                                                               # face close-up starts
+    if t < tb:
+        cam = cam_keys(t, [(t0, 780, 1730, 980, "lin"), (tb, 800, 1790, 700, "io")])
+        fr = bg("P_street_day", cam)
+        lay, d = layer()
+        s = 0.95; x = 770
+        sip = seg(t, t0 + 0.2, t0 + 0.7) * (1 - seg(t, t0 + 1.2, t0 + 1.5))
+        notice = seg(t, tc - 0.5, tc - 0.1)
+        p = stand(x, DAY_FLOOR, s, face="annoyed" if notice > 0.5 else "neutral", hf=(lerp(lerp(58, 52, sip), 20, notice), lerp(lerp(34, -215, sip), 80, notice)),
+                  look=(0.4, 0.9) if notice > 0.4 else (0.8, -0.1), blink=blink(t, 0.2), head=lerp(-6 * sip, 10, notice), lean=lerp(0, 8, notice))
+        cshadow(d, cam, x, DAY_FLOOR, s)
+        puppet(lay, cam, p, s, t)
+        holdmug(ImageDraw.Draw(lay, "RGBA"), cam, p, s, t, steam=0.8)
+        pts = [(840, 2108), (905, 2136), (950, 2128)]
+        st.crack(ImageDraw.Draw(lay, "RGBA"), cam.T, cam.k, pts, seg(t, tc - 0.6, tb, "lin") * 0.4, w=6)
+        flatten(fr, lay, tint=WARM, shadow=0.0)
+        vignette(fr, 0.25, (30, 10, 10))
+        return fr, dict(sfx=[(tc + 0.05, "tick"), (tp + 0.1, "tick")])
+    if t < tf_:
+        cam = cam_keys(t, [(tb, 820, 1600, 1250, "lin"), (tf_, 880, 1640, 1080, "io")])
+        fr = bg("P_crack_close", cam)
+        lay, d = layer()
+        k = cam.k
+        cu = seg(t, tb, tf_ - 0.05, "out")
+        pts = [(1090, 1420), (1150, 1560), (1130, 1690), (1215, 1830), (1190, 1960), (1290, 2090)]
+        st.crack(d, cam.T, k, pts, cu, w=12)
+        st.crack(d, cam.T, k, [(1130, 1690), (1040, 1740), (1000, 1800)], max(0, cu - 0.4) * 1.6, w=5)
+        for i in range(5):                                                       # grit shaken out of the crack
+            uu = ((t - tb) * 1.4 + i / 5) % 1
+            st.pebble(d, cam.T, k, 1150 + 40 * i, 1700 + 220 * uu, r=5 + 3 * h01(i, 1), col=(112, 104, 100))
+        back = seg(t, tb + 0.1, tf_, "io")                                       # he stands over it, looks down, then steps back
+        hx = lerp(760, 560, back)
+        ff, fb, bob, k_, spd = walk(t)
+        p = stand(hx, 1400, 0.9, face="shock" if back > 0.3 else "annoyed", look=(0.7, 0.9), lean=lerp(6, -5, back), hf=(lerp(20, 80, back), lerp(80, -60, back)),
+                  head=lerp(10, -4, back), blink=0, ff=ff if 0 < back < 1 else STAND["ff"], fb=fb if 0 < back < 1 else STAND["fb"])
+        cshadow(d, cam, hx, 1400, 0.9)
+        puppet(lay, cam, p, 0.9, t)
+        motes(lay, cam, t, 700, 1400, 1100, 2000, n=14, seed=6, a=90)
+        flatten(fr, lay, tint=WARM, shadow=0.0)
+        vignette(fr, 0.25, (30, 10, 10))
+        return fr, dict(sfx=[(tb + 0.05, "tick")])
+    cam = cam_keys(t, [(tf_, 790, 1650, 520, "lin"), (tp + 0.35, 790, 1635, 330, "io"), (tl - 0.5, 800, 1650, 330, "lin"), (tl - 0.1, 1010, 2190, 520, "io")])
     fr = bg("P_street_day", cam)
     lay, d = layer()
-    k = cam.k
     s = 0.95; x = 770
-    sip = seg(t, t0 + 0.2, t0 + 0.7) * (1 - seg(t, t0 + 1.2, t0 + 1.5))
-    notice = seg(t, tc + 0.1, tc + 0.5)
     wide = seg(t, tp - 0.1, tp + 0.3)
-    face = "shock" if wide > 0.5 else ("annoyed" if notice > 0.5 else "neutral")
-    p = stand(x, DAY_FLOOR, s, face=face, hf=(lerp(lerp(58, 52, sip), 20, notice), lerp(lerp(34, -215, sip), 80, notice)), look=(0.4, 0.9) if notice > 0.4 else (0.8, -0.1),
-              blink=blink(t, 0.2) if wide < 0.1 else 0, head=lerp(-6 * sip, 10, notice), lean=lerp(0, 8, notice))
+    p = stand(x, DAY_FLOOR, s, face="shock", hf=(20, 80), look=(0.4, 0.9), blink=0, head=10, lean=8)
     cshadow(d, cam, x, DAY_FLOOR, s)
     puppet(lay, cam, p, s, t)
     holdmug(ImageDraw.Draw(lay, "RGBA"), cam, p, s, t, steam=0.8)
     d = ImageDraw.Draw(lay, "RGBA")
     pts = [(840, 2108), (905, 2136), (950, 2128), (1020, 2168), (1090, 2160), (1160, 2196), (1260, 2190)]
-    cu = seg(t, tc, tl - 0.1, "lin")
-    st.crack(d, cam.T, k, pts, cu * 1.0, w=7)
-    st.crack(d, cam.T, k, [(1020, 2168), (1050, 2210), (1110, 2236)], max(0, cu - 0.5) * 2, w=5)
+    st.crack(d, cam.T, cam.k, pts, seg(t, tf_, tl - 0.1, "lin"), w=7)
+    st.crack(d, cam.T, cam.k, [(1020, 2168), (1050, 2210), (1110, 2236)], max(0, seg(t, tf_, tl - 0.1, "lin") - 0.3) * 1.5, w=5)
     flatten(fr, lay, tint=WARM, shadow=0.0)
-    vignette(fr, 0.25 + 0.2 * wide, (30, 10, 10))
-    return fr, dict(sfx=[(tc + 0.05, "tick"), (tp + 0.1, "tick")])
+    vignette(fr, 0.45, (30, 10, 10))
+    return fr, dict(sfx=[])
 
 
 def shot_lean(t):
@@ -562,11 +607,19 @@ def shot_lean(t):
               mouth="O" if ng > 0.5 else None, blink=blink(t, 0.3), facing=-1 if False else 1)
     cshadow(d, cam, 430, 1500, 0.55)
     puppet(lay, cam, n, 0.55, t)
-    h = stand(820, 2290, 0.95, face="worried" if t < tp + 1.5 else "annoyed", look=(1, 0.5), lean=8, hf=(80, 40), blink=blink(t, 0.1),
-              head=10, hb=(-30 + 10 * math.sin(t * 5), 40))
-    if t > tp + 0.15:                                                           # he only steps into the low shot when the camera comes down
-        cshadow(d, cam, 820, 2290, 0.95)
-        puppet(lay, cam, h, 0.95, t)
+    if t < tp - 0.1:                                                             # he points up at the leaning lamp post
+        pt = seg(t, t0 + 0.4, t0 + 0.9)
+        h = stand(900, 1530, 0.8, face="worried", facing=-1, look=(-0.6, -0.7), lean=lerp(0, 6, pt), hf=(lerp(46, 215, pt), lerp(30, -340, pt)), hb=(-40, 30),
+                  head=lerp(0, -8, pt), blink=blink(t, 0.1))
+        cshadow(d, cam, 900, 1530, 0.8)
+        puppet(lay, cam, h, 0.8, t)
+    else:                                                                        # then down at the puddle, pointing it out
+        pt = seg(t, tp, tp + 0.5)
+        h = stand(820, 2290, 0.95, face="worried" if t < tp + 1.5 else "annoyed", look=(1, 0.8), lean=8, hf=(lerp(80, 120, pt), lerp(40, 150, pt)),
+                  blink=blink(t, 0.1), head=10, hb=(-30 + 10 * math.sin(t * 5), 40))
+        if t > tp + 0.15:
+            cshadow(d, cam, 820, 2290, 0.95)
+            puppet(lay, cam, h, 0.95, t)
     d = ImageDraw.Draw(lay, "RGBA")
     sw = seg(t, tp, tp + 0.5)                                                    # the puddle drains towards the crack, a little swirl at the mouth
     if sw > 0:
@@ -585,6 +638,14 @@ def shot_lean(t):
 
 
 # ---- Guatemala City, 2010
+def rim_halo(fr, cam, cx, cy, rx, ry, seed, a=150):
+    """Soft shadow round a hole's rim so its edge melts into the floor instead of looking like a pasted oval."""
+    m = Image.new("L", fr.size, 0)
+    ImageDraw.Draw(m).polygon([cam.S(p) for p in st.ragged(cx, cy + 10, rx * 1.2 + 14, ry * 1.3 + 12, seed + 3, jit=0.14)], fill=a)
+    sh = Image.new("RGBA", fr.size, (14, 10, 16, 0)); sh.putalpha(m.filter(ImageFilter.GaussianBlur(26)))
+    fr.alpha_composite(sh)
+
+
 HOLE_C = (760, 2160)
 
 
@@ -592,7 +653,7 @@ def shot_guat(t):
     """Stormy dark rain over a coloured Guatemalan street: the road drops away into a vast hole, a bus tips at the edge,
     bystanders under umbrellas stare, and he hugs the lamp post. A small tag names the place and year."""
     t0, ts, tv, t1 = T["guat"], T["storm"], T["vast"], T["experts"]
-    cam = cam_keys(t, [(t0, 740, 1900, 1300, "lin"), (ts, 740, 1950, 1250, "io"), (t1, 760, 2000, 1150, "io")])
+    cam = cam_keys(t, [(t0, 740, 1900, 1350, "lin"), (ts, 740, 1950, 1250, "io"), (t1, 760, 2030, 1000, "io")])
     sh = shake_xy(t, 12 * seg(t, tv, tv + 0.3) * (1 - 0.6 * seg(t, tv + 0.3, t1)), 38) if t > tv else (0, 0)
     cam = Cam(cam.cx + sh[0], cam.cy + sh[1], cam.vw)
     fr = bg("P_street_storm", cam)
@@ -600,25 +661,36 @@ def shot_guat(t):
     lay, d = layer()
     k = cam.k
     if u > 0:
-        dark_poly(fr, cam, st.ragged(HOLE_C[0], HOLE_C[1], 40 + 400 * u, 15 + 190 * u, 7, jit=0.12), col=(14, 10, 18), rim=(150, 110, 70), rim_w=9, inner=(2, 2, 6))
+        rim_halo(fr, cam, HOLE_C[0], HOLE_C[1], 40 + 400 * u, 15 + 190 * u, 7)
+        dark_poly(fr, cam, st.ragged(HOLE_C[0], HOLE_C[1], 40 + 400 * u, 15 + 190 * u, 7, jit=0.16), col=(14, 10, 18), rim=(110, 84, 62), rim_w=6, inner=(2, 2, 6))
     lay, d = layer()
     # the bus at the right edge tips towards the hole
     tip = seg(t, tv + 0.6, tv + 2.2, "io")
     st.bus_side(d, cam.T, k, 1330, 2230, s=0.5, facing=-1, tilt=-9 * tip, col=(235, 170, 50))
     cshadow(d, cam, 1330, 2230, 0.5, 80, 420)
     for i in range(3):                                                           # bystanders under umbrellas
-        bx = 930 + 130 * i; by = 2540 + 14 * i
-        b = stand(bx, by, 0.6, style=adult_style(i + 1), facing=-1, face="shock" if t > tv else "worried", mouth="O" if t > tv + 0.3 else None,
+        bx = 1020 + 140 * i; by = 2650 + 10 * i
+        b = stand(bx, by, 0.72, style=adult_style(i + 1), facing=-1, face="shock" if t > tv else "worried", mouth="O" if t > tv + 0.3 else None,
                   look=(-1, 0.3), hf=(40, -300), hb=(-30, 30), lean=4, blink=blink(t, 0.3 * i))
-        cshadow(d, cam, bx, by, 0.6)
-        puppet(lay, cam, b, 0.6, t)
-        st.umbrella(d, cam.T, k, *rig.world_point(live(b), 0.6, (40, -330)), s=0.8, col=[(220, 60, 70), (60, 120, 220), (240, 200, 60)][i])
+        cshadow(d, cam, bx, by, 0.72)
+        puppet(lay, cam, b, 0.72, t)
+        st.umbrella(d, cam.T, k, *rig.world_point(live(b), 0.72, (40, -330)), s=0.9, col=[(220, 60, 70), (60, 120, 220), (240, 200, 60)][i])
     hg = seg(t, ts + 0.1, ts + 0.5)
-    h = stand(490, 1660, 0.75, face="shock" if t > tv else "worried", facing=-1, lean=lerp(0, 10, hg), hf=(lerp(46, 60, hg), lerp(30, -150, hg)),
+    h = stand(450, 1760, 1.0, face="shock" if t > tv else "worried", facing=-1, lean=lerp(0, 10, hg), hf=(lerp(46, 60, hg), lerp(30, -150, hg)),
               hb=(lerp(-50, 40, hg), lerp(28, -120, hg)), look=(-0.4, 0.8), blink=0, mouth="scream" if t > tv + 0.2 else None, open_f=True, open_b=True)
-    cshadow(d, cam, 490, 1660, 0.75)
-    puppet(lay, cam, h, 0.75, t)
+    cshadow(d, cam, 450, 1760, 1.0)
+    puppet(lay, cam, h, 1.0, t)
     d = ImageDraw.Draw(lay, "RGBA")
+    for i in range(24):                                                          # wind-blown leaves and litter streaming past
+        uu = ((t * (0.55 + 0.4 * h01(i, 1))) + h01(i, 2)) % 1
+        c = cam.T((1500 - 1500 * uu, 1500 + 900 * h01(i, 3) + 60 * math.sin(t * 6 + i)))
+        r = (6 + 7 * h01(i, 4)) * k
+        d.ellipse((c[0] - r * 1.6, c[1] - r * 0.6, c[0] + r * 1.6, c[1] + r * 0.6), fill=[(70, 110, 60, 220), (200, 190, 170, 220)][i % 2])
+    if t > tv + 0.2:                                                             # rubble along the rim
+        for i in range(22):
+            a = 2 * math.pi * h01(i, 5)
+            rr = 1 + 0.12 * h01(i, 6)
+            st.pebble(d, cam.T, k, HOLE_C[0] + (40 + 400 * u) * rr * math.cos(a), HOLE_C[1] + (15 + 190 * u) * rr * math.sin(a) + 8, r=7 + 9 * h01(i, 7), col=(112, 100, 96))
     for i in range(10):                                                          # chunks of road tumbling in
         uu = seg(t, tv + 0.1 + 0.08 * i, tv + 1.3 + 0.08 * i, "in")
         if 0 < uu < 1:
@@ -681,84 +753,126 @@ def shot_sewer(t):
 
 
 # ---- Kentucky, 2014
-MUS_A = (330, 1630, 380, 190)            # the left platform + car (sprite ellipse)
-MUS_B = (1170, 1605, 400, 180)           # the right cars
-RAIL = lambda x: 1836 + 0.392 * x        # noqa: E731  the rail line in the plate
+HALL_C = (768, 2000)
+CARS = [  # (x, floor y, scale, colour, facing, stage)   eight glossy sports cars in two rows; stage 1 = the middle of the floor goes first
+    (388, 1850, 0.46, (214, 40, 48), 1, 2), (638, 1850, 0.46, (232, 64, 52), -1, 1), (898, 1850, 0.46, (196, 30, 62), 1, 1), (1148, 1850, 0.46, (240, 96, 44), -1, 2),
+    (258, 2150, 0.64, (226, 46, 56), -1, 2), (598, 2150, 0.64, (206, 34, 50), 1, 1), (938, 2150, 0.64, (236, 72, 48), -1, 1), (1278, 2150, 0.64, (200, 40, 70), 1, 2),
+]
+FALL_AT = None
+
+
+def hall_hole(t, final=False):
+    """(stage-1 growth, stage-2 growth) of the hole in the hall floor, 0..1."""
+    if final:
+        return 1.0, 1.0
+    return seg(t, T["dropped"] + 0.05, T["dropped"] + 0.7, "out"), seg(t, T["eight"] + 0.0, T["eight"] + 0.6, "out")
+
+
+def draw_hall_hole(fr, cam, g1, g2):
+    g = max(g1, g2)
+    if g <= 0:
+        return
+    k2 = g2
+    cx = 768; rx = lerp(470 * g1, 800, k2) if g2 > 0 else 470 * g1
+    ry = lerp(300 * g1, 390, k2) if g2 > 0 else 300 * g1
+    rim_halo(fr, cam, cx, HALL_C[1], rx, ry, 21, a=110)
+    d0 = ImageDraw.Draw(fr, "RGBA")
+    for j in range(11):                                                          # cracks radiating across the polished floor
+        a = j * 0.62 + 0.4
+        pts = [(cx + (rx * 0.7 + 260 * i / 4) * math.cos(a + 0.08 * math.sin(i * 2 + j)), HALL_C[1] + (ry * 0.7 + 150 * i / 4) * math.sin(a)) for i in range(5)]
+        d0.line([cam.S(p) for p in pts], fill=(34, 26, 34, 235), width=5, joint="curve")
+    dark_poly(fr, cam, st.ragged(cx, HALL_C[1], rx, ry, 11, jit=0.17), col=(26, 14, 20), rim=(138, 124, 128), rim_w=5, inner=(4, 0, 6), wall=(110, 100, 112))
+    d0 = ImageDraw.Draw(fr, "RGBA")
+    for i in range(30):                                                          # rubble and chips of floor along the ragged rim
+        a = 2 * math.pi * h01(i, 8)
+        r_ = 1.0 + 0.1 * h01(i, 9)
+        c = cam.S((cx + rx * r_ * math.cos(a), HALL_C[1] + ry * r_ * math.sin(a) + 6))
+        rr = 4 + 7 * h01(i, 10)
+        d0.ellipse((c[0] - rr, c[1] - rr * 0.7, c[0] + rr, c[1] + rr * 0.7), fill=(150 + int(30 * h01(i, 2)), 140, 138, 255), outline=(60, 50, 56, 255), width=2)
+
+
+def hall_cars(fr, cam, t, final=False):
+    """The eight cars: standing, then tilting and sinking one after another; fallen ones lie dim in the pit."""
+    sp = [(i, c) for i, c in enumerate(CARS)]
+    order1 = [i for i, c in sp if c[5] == 1]; order2 = [i for i, c in sp if c[5] == 2]
+    for i, (x, y, sc, col, f, stg) in sp:
+        if final:
+            u = 1.0
+        else:
+            t0_ = (T["dropped"] + 0.55 + 0.26 * order1.index(i)) if stg == 1 else (T["eight"] + 0.2 + 0.2 * order2.index(i))
+            u = seg(t, t0_, t0_ + 0.95, "in")
+        lyr = Image.new("RGBA", (OW, OH), (0, 0, 0, 0)); dl = ImageDraw.Draw(lyr, "RGBA")
+        sgn = 1 if x < 768 else -1
+        yy = y + 330 * u * u
+        tilt = sgn * (6 + 30 * u) * (1 if u > 0 else 0) if not final else sgn * (24 + 12 * h01(i, 4))
+        scl = sc * (1 - 0.3 * u)
+        colr = shade(col, 1 - 0.55 * u)
+        st.car_side(dl, cam.S, OW / cam.vw, x + 36 * sgn * u, yy, s=scl * 1.0, col=colr, facing=f, tilt=tilt, sporty=True)
+        if u < 0.2:                                                              # contact shadow under a standing car
+            c0, c1 = cam.S((x - 230 * sc, y - 8 * sc)), cam.S((x + 230 * sc, y + 30 * sc))
+            sh = Image.new("RGBA", (OW, OH), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((c0[0], c0[1], c1[0], c1[1]), fill=(20, 20, 40, 90))
+            fr.alpha_composite(sh)
+        if u > 0.01:
+            r, g, b, a = lyr.split()
+            lyr.putalpha(a.point(lambda v: int(v * (0.85 if final else max(0.0, 1 - 0.9 * u * u)))))
+        fr.alpha_composite(lyr)
 
 
 def shot_museum(t):
-    """The hero as a museum visitor under the spotlights: glossy red sports cars on polished floor, a guard. The floor cracks and
-    sinks; the cars tilt and slide in one platform at a time; he grips the railing."""
+    """The hero as a museum visitor in a long gallery: eight glossy cars in two rows; the floor cracks and drops away in two
+    stages and the cars tilt and slide in one after another; he and the guard visibly react."""
     t0, t1 = T["kent"], T["nobody"]
     tf, te, tfi = T["dropped"], T["eight"], T["fell"]
-    cam = cam_keys(t, [(t0, 768, 1900, 1350, "lin"), (tf - 0.3, 768, 1980, 1250, "io"), (tf + 1.0, 768, 1850, 1450, "io"), (t1, 768, 1900, 1536, "io")])
-    sh = shake_xy(t, 9 * seg(t, tf + 0.4, tf + 1.6) * (1 - seg(t, tfi, t1)), 34)
+    cam = cam_keys(t, [(t0, 768, 1800, 1512, "lin"), (tf - 0.3, 768, 1750, 1440, "io"), (te, 768, 1750, 1300, "io"), (t1, 768, 1750, 1200, "io")])
+    sh = shake_xy(t, 9 * seg(t, tf + 0.3, tf + 1.2) * (1 - seg(t, tfi, t1)), 34)
     cam = Cam(cam.cx + sh[0], cam.cy + sh[1], cam.vw)
-    fr = bg("P_museum", cam)
-    ua = seg(t, tf + 0.1, tf + 0.7, "out"); ub = seg(t, te + 0.05, te + 0.6, "out")
-    SA = [(MUS_A[0] + MUS_A[2] * 0.85 * math.cos(a), MUS_A[1] + MUS_A[3] * 0.85 * math.sin(a)) for a in [i * math.pi / 14 for i in range(28)]]
-    SB = [(MUS_B[0] + MUS_B[2] * 0.85 * math.cos(a), MUS_B[1] + MUS_B[3] * 0.85 * math.sin(a)) for a in [i * math.pi / 14 for i in range(28)]]
-    for (cx, cy, rx, ry), uu, seed in ((MUS_A, ua, 11), (MUS_B, ub, 12)):
-        if uu > 0:
-            d0 = ImageDraw.Draw(fr, "RGBA")
-            for j in range(9):                                                   # cracks radiating across the polished floor
-                a = j * 0.7 + seed
-                x0, y0 = cx, cy + 40
-                pts = [(x0 + (rx * 0.5 + 220 * i / 4) * uu * math.cos(a + 0.1 * math.sin(i * 2 + j)), y0 + (ry * 0.4 + 160 * i / 4) * uu * math.sin(a)) for i in range(5)]
-                q = [cam.S(p) for p in pts]
-                d0.line(q, fill=(30, 22, 30, 240), width=5, joint="curve")
-            dark_poly(fr, cam, st.ragged(cx, cy, (rx + 70) * uu, (ry + 60) * uu, seed, jit=0.03), col=(26, 14, 20), rim=(120, 108, 116), rim_w=6, inner=(4, 0, 6), wall=(110, 100, 112))
-    for key, shape, uu, hk, spt in (("A", SA, ua, MUS_A, tf + 1.0), ("B", SB, ub, MUS_B, te + 1.0)):
-        if t < spt - 0.9 and uu <= 0:
-            continue
-        sp_ = sprite("mus" + key, "P_museum", shape)
-        du = seg(t, spt, spt + 1.1, "in")
-        clip = poly_mask(cam, st.ragged(hk[0], hk[1], hk[2] + 60, hk[3] + 80, 11 if key == "A" else 12, jit=0.0))
-        sgn = 1 if key == "A" else -1
-        if du > 0:
-            paste_sprite(fr, cam, sp_, dx=40 * sgn * du, dy=230 * du, rotdeg=sgn * 24 * du, scale=1 - 0.12 * du, dark=0.45 * du, clip=clip)
-        else:
-            paste_sprite(fr, cam, sp_, dx=0, dy=0.0)
+    fr = bg("P_museum_hall", cam)
+    g1, g2 = hall_hole(t)
+    draw_hall_hole(fr, cam, g1, g2)
+    hall_cars(fr, cam, t)
     lay, d = layer()
     k = cam.k
     sk = seg(t, tf, tf + 0.5)
-    h = stand(1130, 2490, 0.95, facing=-1, face="shock" if t > tf else "smug", look=(-0.6, -0.4), lean=lerp(0, 6, sk),
-              hf=(lerp(46, 150, sk), lerp(30, -20, sk)), hb=(-40, 30), blink=blink(t, 0.5) if t < tf else 0, mouth="O" if t > tf + 0.4 else None)
-    cshadow(d, cam, 1130, 2490, 0.95)
-    g = stand(400, 2440, 0.95, style=GUARD, facing=1, face="shock" if t > tf else "neutral", look=(0.4, -0.4), hf=(lerp(46, 190, sk), lerp(30, -160, sk)),
-              hb=(-30, 30), mouth="O" if t > tf + 0.2 else None, blink=blink(t, 0.7) if t < tf else 0)
-    cshadow(d, cam, 400, 2440, 0.95)
-    puppet(lay, cam, g, 0.95, t)
-    puppet(lay, cam, h, 0.95, t)
+    h = stand(1200, 2640, 0.9, facing=-1, face="shock" if t > tf else "smug", look=(-0.6, -0.2), lean=lerp(0, 8, sk),
+              hf=(lerp(46, 140, sk), lerp(30, -90, sk)), hb=(lerp(-40, 100, sk), lerp(30, -70, sk)), blink=blink(t, 0.5) if t < tf else 0,
+              mouth="O" if t > tf + 0.3 else None, head=-6 * sk)
+    g = stand(340, 2620, 0.9, style=GUARD, facing=1, face="shock" if t > tf else "neutral", look=(0.4, -0.3), hf=(lerp(46, 190, sk), lerp(30, -330, sk)),
+              hb=(lerp(-30, 90, sk), lerp(30, -300, sk)), mouth="O" if t > tf + 0.2 else None, blink=blink(t, 0.7) if t < tf else 0, lean=-5 * sk)
+    cshadow(d, cam, 1200, 2640, 0.9); cshadow(d, cam, 340, 2620, 0.9)
+    puppet(lay, cam, g, 0.9, t)
+    puppet(lay, cam, h, 0.9, t)
+    if t > tf:                                                                   # dust rising from the drop
+        for i in range(4):
+            uu = seg(t, tf + 0.1 * i, tf + 1.6 + 0.2 * i)
+            st.dust(lay, cam, 360 + 280 * i, 2150 - 260 * uu, 190 + 80 * uu, 0.28 * (1 - uu * 0.6), col=(190, 180, 176), blur=22)
+    motes(lay, cam, t, 200, 1300, 1500, 2300, n=14, seed=5, col=(255, 250, 235), a=90)
     flatten(fr, lay, tint=MUSEUM, shadow=0.0)
     vignette(fr, 0.2, (20, 10, 14))
     if t > t0 + 0.2:
         tag(fr, "KENTUCKY · 2014", y=170)
-    return fr, dict(sfx=[(tf + 0.1, "glass"), (tf + 1.0, "heavy_crash"), (te + 1.0, "heavy_crash"), (tfi, "clunk")])
+    return fr, dict(sfx=[(tf + 0.1, "glass"), (tf + 0.7, "heavy_crash"), (te + 0.4, "heavy_crash"), (tfi, "clunk")])
 
 
 def shot_hurt(t):
     """Nobody was hurt: a two-shot at the broken floor, stunned, then a shaky thumbs-up each; the toppled cars lie in the hole."""
     t0, t1 = T["nobody"], T["often"]
-    cam = cam_keys(t, [(t0, 768, 1900, 1536, "lin"), (t1, 768, 1950, 1300, "io")])
-    fr = bg("P_museum", cam)
-    for (cx, cy, rx, ry), seed, key, shape in ((MUS_A, 11, "A", None), (MUS_B, 12, "B", None)):
-        dark_poly(fr, cam, st.ragged(cx, cy, rx + 70, ry + 60, seed, jit=0.03), col=(26, 14, 20), rim=(120, 108, 116), rim_w=6, inner=(4, 0, 6), wall=(110, 100, 112))
-        sgn = 1 if key == "A" else -1
-        shape = [(cx + rx * 0.85 * math.cos(a), cy + ry * 0.85 * math.sin(a)) for a in [i * math.pi / 14 for i in range(28)]]
-        clip = poly_mask(cam, st.ragged(cx, cy, rx + 60, ry + 80, seed, jit=0.0))
-        paste_sprite(fr, cam, sprite("mus" + key, "P_museum", shape), dx=40 * sgn, dy=230, rotdeg=sgn * 24, scale=0.88, dark=0.45, clip=clip)
+    cam = cam_keys(t, [(t0, 768, 1750, 1200, "lin"), (t1, 768, 1900, 1000, "io")])
+    fr = bg("P_museum_hall", cam)
+    draw_hall_hole(fr, cam, 1.0, 1.0)
+    hall_cars(fr, cam, t, final=True)
     lay, d = layer()
-    sh = seg(t, t0 + 0.6, t0 + 1.0)
+    sh = seg(t, t0 + 0.8, t0 + 1.2)
     shake = math.sin((t - t0) * 24) * 12 * sh
-    h = stand(980, 2490, 0.95, facing=-1, face="worried" if sh < 0.5 else "happy", look=(0.2, 0.1), hf=(lerp(46, 120, sh), lerp(30, -230, sh) + shake), hb=(-40, 30),
+    wipe = seg(t, t0 + 0.1, t0 + 0.5) * (1 - seg(t, t0 + 0.6, t0 + 0.9))
+    h = stand(1020, 2640, 0.95, facing=-1, face="worried" if sh < 0.5 else "happy", look=(0.2, 0.1), hf=(lerp(46, 120, sh), lerp(30, -230, sh) + shake), hb=(-40, 30),
               open_f=False, blink=blink(t, 0.3))
-    g = stand(540, 2440, 0.95, style=GUARD, facing=1, face="worried" if sh < 0.5 else "happy", look=(0.2, 0.1), hf=(lerp(46, 120, sh), lerp(30, -230, sh) - shake),
-              hb=(-30, 30), blink=blink(t, 0.6))
-    for (px, py, p_) in ((540, 2440, g), (980, 2490, h)):
-        cshadow(d, cam, px, py, 0.95)
+    g = stand(520, 2620, 0.95, style=GUARD, facing=1, face="worried" if sh < 0.5 else "happy", look=(0.2, 0.1),
+              hf=(lerp(lerp(46, 150, wipe), 120, sh), lerp(lerp(30, -300, wipe), -230, sh) - shake), hb=(-30, 30), blink=blink(t, 0.6))
+    cshadow(d, cam, 1020, 2640, 0.95); cshadow(d, cam, 520, 2620, 0.95)
     puppet(lay, cam, g, 0.95, t)
     puppet(lay, cam, h, 0.95, t)
+    st.dust(lay, cam, 768, 2000, 420, 0.15 * (1 - seg(t, t0, t0 + 1.5)), col=(190, 180, 176), blur=24)
+    motes(lay, cam, t, 200, 1300, 1500, 2300, n=16, seed=6, col=(255, 250, 235), a=90)
     flatten(fr, lay, tint=MUSEUM, shadow=0.0)
     return fr, dict(sfx=[(t0 + 0.1, "exhale")])
 
@@ -771,14 +885,14 @@ def shot_solid(t):
     """Split view: the calm street on top while the cavern swells like a balloon below, the soil arch thinning with a pebble
     falling, and he strolls above it whistling."""
     t0, t1, tt = T["often"], T["then"], T["big"]
-    cam = cam_keys(t, [(t0, 760, 1500, 1500, "lin"), (t1, 800, 1450, 1250, "io")])
+    cam = cam_keys(t, [(t0, 760, 1480, 1400, "lin"), (t1, 900, 1400, 1100, "io")])
     fr = bg("P_crosssection", cam)
     u = seg(t, t0, t1 + 0.3, "io")
     cx, cy, rx, ry = hollow_now(u)
     dark_poly(fr, cam, st.ragged(cx, cy, rx, ry, 3, jit=0.07), col=(30, 16, 12), rim=(160, 108, 66), rim_w=7, inner=(6, 2, 4))
     lay, d = layer()
     k = cam.k
-    s = 0.6
+    s = 0.8
     ff, fb, bob, k_, spd = walk(t)
     x = WALK_X0 + spd * s * (t - t0)
     p = stand(x, SURF, s, ff=ff, fb=fb, face="whistle", hf=(46 + 40 * k_, 34), hb=(-50 - 40 * k_, 30), look=(0.8, -0.2), blink=blink(t, 0.2), lean=2)
@@ -804,12 +918,51 @@ def shot_solid(t):
     return fr, dict(sfx=[(t0 + 0.2, "hum"), (tt, "creak")])
 
 
+def shot_spread(t):
+    """'Then it can fail in hours': a crack races across the paving towards him; he looks down, mug in hand, and steps back."""
+    t0, th = T["then"], T["hours"]
+    tc = th - 0.25
+    cam = cam_keys(t, [(t0, 800, 1850, 1000, "lin"), (tc, 800, 1900, 860, "io")])
+    sh = shake_xy(t, 5 * seg(t, t0 + 0.4, tc), 40)
+    cam = Cam(cam.cx + sh[0], cam.cy + sh[1], cam.vw)
+    fr = bg("P_street_day", cam)
+    lay, d = layer()
+    k = cam.k
+    cu = seg(t, t0 + 0.1, tc - 0.05, "out")
+    main = [(310, 2250), (400, 2200), (470, 2230), (560, 2170), (630, 2200), (710, 2140), (770, 2160), (840, 2125)]
+    st.crack(d, cam.T, k, main, cu, w=15)
+    st.crack(d, cam.T, k, [(470, 2230), (500, 2300), (570, 2330)], max(0, cu - 0.2) * 1.3, w=10)
+    st.crack(d, cam.T, k, [(630, 2200), (660, 2270), (740, 2300)], max(0, cu - 0.4) * 1.6, w=10)
+    st.crack(d, cam.T, k, [(710, 2140), (770, 2080), (840, 2060)], max(0, cu - 0.6) * 2.0, w=9)
+    for i in range(10):                                                          # grit hopping out of the crack
+        uu = ((t - t0) * 1.3 + i / 10) % 1
+        if cu > 0.3:
+            st.pebble(d, cam.T, k, 560 + 40 * i, 2150 - 90 * math.sin(math.pi * uu) + 12 * h01(i, 2), r=5 + 4 * h01(i, 1), col=(112, 104, 100))
+    back = seg(t, t0 + 0.35, tc, "io")
+    hx = lerp(740, 930, back)
+    ff, fb, bob, k_, spd = walk(t)
+    moving = 0 < back < 1
+    p = stand(hx, DAY_FLOOR, 0.95, facing=-1, face="shock", look=(0.8, 0.9), lean=lerp(4, -8, back), head=lerp(8, -4, back), blink=0,
+              ff=ff if moving else STAND["ff"], fb=fb if moving else STAND["fb"], hf=(lerp(52, 30, back), lerp(34, -215, back)), hb=(lerp(-50, 90, back), lerp(30, -220, back)),
+              mouth="O" if back > 0.2 else None)
+    p["y"] = DAY_FLOOR - fl(0.95) + (bob * 0.95 if moving else 0)
+    cshadow(d, cam, hx, DAY_FLOOR, 0.95)
+    puppet(lay, cam, p, 0.95, t)
+    holdmug(ImageDraw.Draw(lay, "RGBA"), cam, p, 0.95, t, steam=0.4)
+    st.dust(lay, cam, 640, 2190, 180, 0.4 * cu, col=(190, 160, 120), blur=10)
+    flatten(fr, lay, tint=WARM, shadow=0.0)
+    vignette(fr, 0.3 + 0.2 * cu, (30, 10, 10))
+    return fr, dict(sfx=[(t0 + 0.2, "creak")])
+
+
 def shot_fail(t):
     """Hard cut: the arch gives; the road slab breaks into pieces that fall in a dust cascade; he leaps for the lamp post and
     clings, feet dangling; a street clock spins through the hours; his mug falls away."""
     t0, th, t1 = T["then"], T["hours"], T["ifsee"]
-    tc = t0 + 0.55
-    cam = cam_keys(t, [(t0, 900, 1140, 1450, "lin"), (tc, 900, 1140, 1450, "lin"), (tc + 0.8, 960, 1200, 1250, "io"), (t1, 1000, 1180, 1150, "io")])
+    tc = th - 0.25
+    if t < tc:
+        return shot_spread(t)
+    cam = cam_keys(t, [(tc, 900, 1140, 1450, "lin"), (tc + 0.8, 960, 1200, 1250, "io"), (t1, 1000, 1180, 1150, "io")])
     sh = shake_xy(t, 22 * max(0, 1 - (t - tc) * 0.6) * (t > tc), 40) if t > tc else (0, 0)
     cam = Cam(cam.cx + sh[0], cam.cy + sh[1], cam.vw)
     fr = bg("P_crosssection", cam)
@@ -820,8 +973,6 @@ def shot_fail(t):
         dark_poly(fr, cam, st.ragged(768, 1480, 790, 340, 9, jit=0.04), col=(14, 8, 8), rim=(120, 80, 50), rim_w=6, inner=(0, 0, 0), wall=(70, 44, 30))
     lay, d = layer()
     k = cam.k
-    hrs = 3.0 + 4.5 * seg(t, th - 0.1, t1, "in") + 0.0
-    st.street_clock(d, cam.T, k, 330, 1090, hours=hrs, s=1.0)
     pieces = []
     N = 7
     for i in range(N):                                                           # the slab (sidewalk + road) in jagged pieces
@@ -874,8 +1025,8 @@ def shot_advice(t):
     """Fresh cracks (an insert: a crack runs further as we watch), a sagging road, then he is back on safe pavement, phone to ear,
     waving the neighbours back while officials, tape and cones arrive."""
     t0, tsag, tst, t1 = T["ifsee"], T["sag"], T["step"], T["ground"]
-    cam = cam_keys(t, [(t0, 790, 2380, 760, "lin"), (tsag - 0.1, 800, 2330, 640, "io"), (tsag + 0.2, 768, 2050, 1250, "io"), (tst - 0.1, 768, 1900, 1150, "io"),
-                       (tst + 0.3, 800, 1480, 800, "io"), (t1 - 0.6, 760, 1480, 800, "lin"), (t1, 740, 1560, 1000, "io")])
+    cam = cam_keys(t, [(t0, 790, 2380, 760, "lin"), (tsag - 0.1, 800, 2330, 640, "io"), (tsag + 0.2, 768, 2050, 1250, "io"), (tst - 0.3, 768, 1790, 1100, "io"),
+                       (t1, 768, 1790, 860, "lin")])
     fr = bg("P_street_tape", cam)
     lay, d = layer()
     k = cam.k
@@ -889,46 +1040,55 @@ def shot_advice(t):
         for i in range(8):
             uu = ((t - tsag) * 0.6 + i / 8) % 1
             st.pebble(d, cam.T, k, 450 + 650 * h01(i, 2) + (768 - 450 - 650 * h01(i, 2)) * uu * 0.4, 2000 + 220 * uu, r=8)
-    ap = seg(t, tst, tst + 0.6, "out")                                           # officials walk in
-    hx, hf_ = 640, 1500
+    ap = seg(t, tst, tst + 0.6, "out")                                           # officials walk in behind him
     if t > tst - 0.3:
         w = math.sin((t - tst) * 9)
-        h = stand(hx, hf_, 0.5, face="determined", look=(1, 0.0), facing=1, hf=(60, -250 + 10 * w), hb=(-40, 30), blink=blink(t, 0.4))
+        bk = seg(t, tst - 0.3, t1 - 0.3, "io")
+        hx, hf_ = lerp(700, 560, bk), 2250
+        ff, fb, bob, kk, spd = walk(t)
         n = stand(260, 1500, 0.5, style=NEIGH, face="shock", look=(1, 0), facing=1, hf=(46, 30), hb=(-50, 28), blink=blink(t, 0.2))
-        for xx, o_, f_ in ((1150, 0, -1), (1010, 1, -1)):
+        for xx, o_ in ((1150, 0), (1010, 1)):
             ox = lerp(1700 - 60 * o_, xx, ap)
-            ff, fb, bob, kk, spd = walk(t + o_)
-            o = stand(ox, 1490 + 20 * o_, 0.5, style=OFFICIAL, facing=-1, ff=ff if ap < 1 else STAND["ff"], fb=fb if ap < 1 else STAND["fb"],
+            ff2, fb2, bob2, kk2, spd2 = walk(t + o_)
+            o = stand(ox, 1490 + 20 * o_, 0.5, style=OFFICIAL, facing=-1, ff=ff2 if ap < 1 else STAND["ff"], fb=fb2 if ap < 1 else STAND["fb"],
                       face="determined", look=(-1, 0), hf=(60, -200) if o_ else (46, 30), hb=(-40, 30), blink=blink(t, 0.5 * o_))
             cshadow(d, cam, ox, 1490 + 20 * o_, 0.5)
             puppet(lay, cam, o, 0.5, t)
             st.hardhat(d, cam.T, k, *rig.world_point(live(o), 0.5, (8, -340)), s=0.5)
-        cshadow(d, cam, hx, hf_, 0.5); cshadow(d, cam, 260, 1500, 0.5)
+        cshadow(d, cam, 260, 1500, 0.5)
         puppet(lay, cam, n, 0.5, t)
-        puppet(lay, cam, h, 0.5, t)
-        ph = rig.world_point(live(h), 0.5, (50, -260))
-        lay.alpha_composite(props.phone(None, 0, 0, 0.6 * k, k).rotate(-20, expand=True), (int(cam.T(ph)[0]), int(cam.T(ph)[1])))
+        moving = 0 < bk < 1
+        h = stand(hx, hf_, 1.1, face="worried", look=(1, 0.2), facing=1, hf=(40, -300), hb=(lerp(-40, 120, seg(t, tst, tst + 0.4)), -200 + 70 * w * seg(t, tst, tst + 0.4)),
+                  ff=ff if moving else STAND["ff"], fb=fb if moving else STAND["fb"], lean=-4, blink=blink(t, 0.4), mouth="O" if int(t * 6) % 2 else "smile")
+        h["y"] = hf_ - fl(1.1) + (bob * 1.1 if moving else 0)
+        cshadow(d, cam, hx, hf_, 1.1)
+        puppet(lay, cam, h, 1.1, t)
+        ph = rig.world_point(live(h), 1.1, h["hf"]); ph = (ph[0] - 62, ph[1] + 20)
+        pim = props.phone(None, 0, 0, 0.6 * k * 1.7, k).rotate(-15, expand=True)
+        lay.alpha_composite(pim, (int(cam.T(ph)[0] - pim.width / 2), int(cam.T(ph)[1] - pim.height / 2)))
+    motes(lay, cam, t, 300, 1300, 1300, 2300, n=12, seed=8, col=(255, 220, 160), a=100)
     flatten(fr, lay, tint=(1.0, 0.92, 0.85), shadow=0.0)
     vignette(fr, 0.25, (40, 16, 10))
     return fr, dict(sfx=[(t0 + 0.25, "tick"), (tst + 0.1, "beep"), (tst + 0.9, "tape")])
 
 
 def shot_end(t):
-    """Top-down: a perfectly round hole in the street; his tiny shadow on the rim; a nervous shrug-grin; then black on the last word."""
+    """Top-down: a perfectly round hole in the street; he stands beside the rim; the camera drifts down to him for the closing
+    line, a nervous shrug-grin, then black on the last word."""
     t0, th, e = T["ground"], T["hole"], T["end"]
-    cam = cam_keys(t, [(t0, 768, 1480, 1100, "lin"), (e, 768, 1380, 1350, "io"), (DUR, 768, 1360, 1400, "lin")])
+    hx, hy = 700, 1070                                                           # he stands on the road beside the rim (hole centre ~ (1060, 1160))
+    cam = cam_keys(t, [(t0, 900, 1250, 1500, "lin"), (th - 0.4, 860, 1150, 1250, "io"), (e, 780, 1060, 880, "io"), (DUR, 775, 1050, 860, "lin")])
     fr = bg("P_hole_top", cam)
     lay, d = layer()
     k = cam.k
-    hx, hy = 1060, 1160
-    c0, c1 = cam.T((hx - 170, hy + 4)), cam.T((hx + 140, hy + 52))
+    sg = seg(t, th - 0.3, th + 0.8)
+    c0, c1 = cam.T((hx - 130, hy - 6)), cam.T((hx + 150, hy + 40))
     d.ellipse((c0[0], c0[1], c1[0], c1[1]), fill=(8, 10, 20, 120))
-    sg = seg(t, th - 0.3, th + 0.6)
-    p = stand(hx, hy, 0.28, face="happy" if sg < 0.4 else "smug", mouth=None, look=(-1, 0.4), hf=(lerp(46, 20, sg), lerp(30, -150, sg)), hb=(lerp(-50, 20, sg), lerp(28, -150, sg)),
-              blink=blink(t, 0.4), head=-8 * sg, facing=-1, open_f=True, open_b=True)
-    p["y"] = hy - fl(0.28) - 12 * math.sin(sg * math.pi)                       # the shrug: shoulders up and down
-    puppet(lay, cam, p, 0.28, t)
-    d = ImageDraw.Draw(lay, "RGBA")
+    p = stand(hx, hy, 0.55, face="worried" if sg < 0.3 else "smug", look=(1, 0.3), hf=(lerp(46, 20, sg), lerp(30, -150, sg)), hb=(lerp(-50, 20, sg), lerp(28, -150, sg)),
+              blink=blink(t, 0.4), head=-8 * sg, facing=1, open_f=True, open_b=True, mouth="grin" if sg > 0.5 else None)
+    p["y"] = hy - fl(0.55) - 12 * math.sin(sg * math.pi)                       # the shrug: shoulders up and down
+    puppet(lay, cam, p, 0.55, t)
+    motes(lay, cam, t, 400, 1300, 900, 1500, n=12, seed=2, col=(220, 200, 170), a=80)
     flatten(fr, lay, tint=(1.0, 0.97, 0.94), shadow=0.0)
     vignette(fr, 0.35, (10, 10, 18))
     if t > e + 0.25:
