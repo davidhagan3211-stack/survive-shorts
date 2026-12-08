@@ -158,13 +158,17 @@ def decide(tech, review, min_score=None):
 def main():
     eid, slug, out, voice = sys.argv[1:5]
     from produce import episode
-    from ai import AIError, ClaudeAI
+    from ai import AIError, ClaudeAI, ClaudeLimit
     e = episode(eid)
     tech = technical(out, slug)
     try:
         ai = ClaudeAI(max_turns=60, timeout=2400)
         ai.RESEARCH_TOOLS = "Read,Glob,Grep,WebFetch,WebSearch"
         review = ai.run(f"gate-{eid}", review_prompt(e, slug, out, voice), REVIEW_SCHEMA, check_review)
+    except ClaudeLimit as ex:                   # the finished video waits; only the checks run after the reset
+        from claude_run import LIMITED, report_limit
+        report_limit("gate", ex.reset, str(ex), True)
+        sys.exit(LIMITED)
     except AIError as ex:
         review = {"error": f"the independent review failed: {ex}"[:400]}
     except Exception as ex:

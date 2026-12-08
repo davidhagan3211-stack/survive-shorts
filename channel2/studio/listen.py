@@ -18,7 +18,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import gh  # noqa: E402
 import tg as tgmod  # noqa: E402
-from ai import AIError, ClaudeAI, MockAI  # noqa: E402
+from ai import AIError, ClaudeAI, ClaudeLimit, MockAI  # noqa: E402
 from bot import COMMANDS, Studio  # noqa: E402
 from store import GitStore  # noqa: E402
 
@@ -30,6 +30,9 @@ def worker(studio, ai, stop):
     while not stop.is_set():
         try:
             st = studio.store.load()
+            if studio.claude_waiting(studio.ch(st)):        # the Claude plan's usage limit: wait for the reset
+                stop.wait(60)
+                continue
             jobs = sorted((j for j in st["jobs"].values()
                            if j["status"] == "queued" or (j["status"] == "running" and j.get("owner") != RUN)),
                           key=lambda j: j["created"])
@@ -55,6 +58,9 @@ def worker(studio, ai, stop):
                     e = c["episodes"][job["ep"]]
                     studio.script_ready(jid, ai.script(c["ideas"].get(e["idea"], {"title": e["title"]}), e,
                                                        job.get("notes", ""), draft=job.get("draft")))
+            except ClaudeLimit as ex:
+                print(f"{jid}: Claude usage limit, waiting until {ex.reset}")
+                studio.job_limited(jid, ex.reset)
             except AIError as ex:
                 print(f"{jid}: {ex}")
                 studio.job_failed(jid, str(ex), ex.draft)
@@ -64,6 +70,28 @@ def worker(studio, ai, stop):
         except Exception:
             traceback.print_exc()
             stop.wait(20)
+
+
+def watchdog(studio):
+    """An episode marked producing needs a live c2-studio-produce run. If none exists 20 minutes after its dispatch
+    (a lost dispatch, or a failure report that couldn't start the retry), put it back in the queue."""
+    c = studio.ch(studio.store.load())
+    eid = c.get("active")
+    e = c["episodes"].get(eid) if eid else None
+    if not e or e["status"] != "producing":
+        return
+    since = e.get("dispatched_at") or max((t for t, x in e.get("history", []) if "dispatched" in x), default=0)
+    if time.time() - since < 1200:
+        return
+    try:
+        for status in ("in_progress", "queued", "waiting", "pending", "requested"):
+            runs = gh.api(f"actions/workflows/c2-studio-produce.yml/runs?status={status}&per_page=20")["workflow_runs"]
+            if any(f"produce {eid} " in (r.get("display_title") or r.get("name") or "") for r in runs):
+                return
+    except Exception as ex:
+        print(f"watchdog: {type(ex).__name__}")
+        return
+    studio.stalled(eid, "its production run had stopped without starting the retry")
 
 
 def migrate(studio):
@@ -126,6 +154,38 @@ def migrate(studio):
                                f"approved story, same voice take (no new credits). Plates take about an hour on the free "
                                f"runners, then the film.", None)])
         studio.tick()
+    def k(st):
+        done = st.setdefault("migrations", [])
+        if "claude-limit-1" in done:
+            return []
+        done.append("claude-limit-1")
+        c = st["channels"].get("c2") or {}
+        msgs = []
+        e = c.get("episodes", {}).get("ep12")
+        if e and e["status"] == "producing" and c.get("active") == "ep12" and not e.get("videos"):
+            e.update(status="queued", resume_run="47938603783")    # its voice take + all 9 plates
+            e.pop("dispatched_at", None)
+            c["active"] = None
+            if "ep12" not in c["queue"]:
+                c["queue"].insert(0, "ep12")
+            e.setdefault("history", []).append([int(time.time()), "resumed after the Claude usage limit"])
+            msgs.append(e["title"])
+        e = c.get("episodes", {}).get("ep19")
+        jobs = [j for j in st["jobs"].values() if j.get("ep") == "ep19"]
+        if e and e["status"] == "script_failed" and not e["scripts"] and any(
+                "stopped early" in (j.get("error") or "") for j in jobs):
+            e["status"] = "researching"
+            st["jobs"]["script-ep19-limit"] = {"id": "script-ep19-limit", "kind": "script", "ep": "ep19",
+                                               "status": "queued", "notes": "", "created": int(time.time())}
+            e.setdefault("history", []).append([int(time.time()), "script retried after the Claude usage limit"])
+        return msgs
+    for t in studio.store.transact(k, "studio: migration claude-limit-1") or []:
+        studio.flush([("send", f"🔧 \"{t}\" stopped last night because your Claude plan's 5-hour usage limit was "
+                               f"reached, and the automatic retry never started (a bug, now fixed). Resuming it now "
+                               f"from that run: same story, same voice take, same 9 plates (no new credits); only "
+                               f"the film step runs again. From now on a usage limit pauses a production and "
+                               f"resumes it after the reset instead of failing.", None)])
+        studio.tick()
     for t in resumed or []:
         studio.flush([("send", f"🔧 Script bug fix deployed (structured output + validation + repair). Your "
                                f"selection was kept: writing the script for \"{t}\" again now (a few minutes); it "
@@ -179,7 +239,7 @@ def main():
         except Exception as e:
             print(f"hello failed: {e}")
     end = time.time() + a.minutes * 60
-    offset, paused_note, last_tick = None, False, 0
+    offset, paused_note, last_tick, last_watch = None, False, 0, time.time() - 540
     print(f"studio listener up (shared bot token: {tgmod.shared_token()})")
     while time.time() < end:
         conn = studio.connector
@@ -203,6 +263,9 @@ def main():
             if time.time() - last_tick > 30:
                 last_tick = time.time()
                 studio.tick()
+            if time.time() - last_watch > 600:
+                last_watch = time.time()
+                watchdog(studio)
         except tgmod.TelegramError as e:
             print(f"telegram: {e}")
             time.sleep(30 if e.code == 409 else 5)       # 409 = someone else is reading this bot right now

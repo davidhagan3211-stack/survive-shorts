@@ -59,6 +59,52 @@ class AIError(Exception):
         self.draft = draft
 
 
+class ClaudeLimit(Exception):
+    """The Claude plan's usage limit (the 5-hour or weekly limit of the subscription behind CLAUDE_CODE_OAUTH_TOKEN,
+    shared with the user's own Claude Code sessions). Not a failure: wait until `reset` (epoch s) and resume."""
+    def __init__(self, text, reset):
+        super().__init__(text)
+        self.reset = reset
+
+
+LIMIT_RE = re.compile(r"(hit your [^\n]{0,40}limit|usage limit reached|rate_limit_error|Claude AI usage limit)", re.I)
+
+
+def limit_reset(text, now=None):
+    """None if `text` is not a usage-limit message; else the reset time (epoch s, +5 min margin). Understands
+    "You've hit your 5-hour limit · resets 1:20am (UTC)", "resets Dec 10, 5pm (Europe/London)" and the old
+    "Claude AI usage limit reached|1765400000". Unparseable = in 60 minutes."""
+    import time as _t
+    from datetime import datetime, timedelta
+    from zoneinfo import ZoneInfo
+    if not text or not LIMIT_RE.search(text):
+        return None
+    now = _t.time() if now is None else now
+    m = re.search(r"limit reached\|(\d{10})", text)
+    if m:
+        return int(m[1]) + 300
+    m = re.search(r"resets\s+(?:([A-Z][a-z]{2})\s+(\d{1,2}),?\s+)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*(?:\(([^)]+)\))?",
+                  text, re.I)
+    if not m:
+        return int(now) + 3600
+    try:
+        tz = ZoneInfo(m[6] or "UTC")
+    except Exception:
+        tz = ZoneInfo("UTC")
+    h = int(m[3]) % 12 + (12 if m[5].lower() == "pm" else 0)
+    base = datetime.fromtimestamp(now, tz)
+    if m[1]:
+        d = datetime.strptime(f"{m[1]} {m[2]} {base.year}", "%b %d %Y").replace(tzinfo=tz)
+        t = d.replace(hour=h, minute=int(m[4] or 0))
+        if t.timestamp() < now - 86400:
+            t = t.replace(year=base.year + 1)
+    else:
+        t = base.replace(hour=h, minute=int(m[4] or 0), second=0, microsecond=0)
+        if t.timestamp() <= now:
+            t += timedelta(days=1)
+    return int(t.timestamp()) + 300
+
+
 class Truncated(ValueError):
     pass
 
@@ -248,6 +294,10 @@ class ClaudeAI:
     def _attempt(self, name, prompt, schema, check, tools, turns):
         raw = self.runner(prompt, schema, tools, turns)
         self.debug(name, raw if isinstance(raw, str) else json.dumps(raw))
+        if isinstance(raw, str) and len(raw) < 4000:
+            reset = limit_reset(raw)
+            if reset:                                    # never "repair" a usage-limit answer: wait and resume
+                raise ClaudeLimit(raw[-300:], reset)
         ans, problem = envelope(raw) if isinstance(raw, str) else (raw, None)
         text = ans if isinstance(ans, str) else json.dumps(ans, ensure_ascii=False)
         try:

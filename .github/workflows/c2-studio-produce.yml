@@ -23,6 +23,7 @@ concurrency:
   group: c2-studio-produce          # one active production at a time; never two paid jobs in parallel
   cancel-in-progress: false
 env:
+  GITHUB_TOKEN: ${{ github.token }}     # lets a failure/limit report start the retry/resume itself
   TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
   STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
   TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -60,6 +61,7 @@ jobs:
     timeout-minutes: 90
     outputs:
       slug: ${{ steps.w.outputs.slug || steps.r.outputs.slug }}
+      plates_ready: ${{ steps.r.outputs.plates_ready || 'false' }}
       revoice: ${{ steps.w.outputs.revoice || 'false' }}
       revision: ${{ steps.w.outputs.revision || 'false' }}
     steps:
@@ -69,7 +71,7 @@ jobs:
       - name: Claude Code
         if: inputs.resume_run == ''
         run: npm install -g @anthropic-ai/claude-code
-      - name: Resume from the failed run (approved story folder + paid voice take reused; nothing re-written or re-paid)
+      - name: Resume from the stopped run (story folder, paid voice take and plates reused; nothing re-written or re-paid)
         id: r
         if: inputs.resume_run != ''
         env:
@@ -85,6 +87,27 @@ jobs:
           gh run download "$RESUME" -n studio-voice -D voice
           test -s voice/vo.mp3 && test -s voice/words.json
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          # the painted plates of that run (each plate artifact, or the bundle a resumed run re-uploads)
+          WANT=$(python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))['jobs']))" "channel2/artgen/${SLUG}_plates.json")
+          gh run download "$RESUME" -p 'c2-art-*' -D plates_dl || true
+          mkdir -p plates_keep
+          find plates_dl -name '*.png' -exec cp {} plates_keep/ \; 2>/dev/null || true
+          HAVE=$(python3 - "$SLUG" <<'PY'
+          import json, sys
+          from pathlib import Path
+          ids = [j["id"] for j in json.load(open(f"channel2/artgen/{sys.argv[1]}_plates.json"))["jobs"]]
+          names = [p.name for p in Path("plates_keep").glob("*.png")]
+          print(sum(any(n.startswith(i) for n in names) for i in ids))
+          PY
+          )
+          echo "plates found: $HAVE of $WANT"
+          if [ "$HAVE" = "$WANT" ]; then echo "plates_ready=true" >> "$GITHUB_OUTPUT"; else rm -rf plates_keep; fi
+      - uses: actions/upload-artifact@v4
+        if: steps.r.outputs.plates_ready == 'true'
+        with:
+          name: c2-art-resumed
+          path: plates_keep/
+          retention-days: 30
       - name: Story folder, storyboard, plate list (Claude Code)
         id: w
         if: inputs.resume_run == ''
@@ -97,7 +120,7 @@ jobs:
           python3 channel2/studio/produce.py write-prompt "$EP" > prompt.md
           SLUG=$(python3 channel2/studio/produce.py slug "$EP")
           REVISION=$(test -d "channel2/stories/$SLUG" && echo true || echo false)
-          claude -p "$(cat prompt.md)" --dangerously-skip-permissions --max-turns 200 --output-format text | tail -5
+          python3 channel2/studio/claude_run.py write prompt.md 200
           python3 channel2/studio/produce.py check-write "$SLUG"
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           echo "revision=$REVISION" >> "$GITHUB_OUTPUT"
@@ -154,7 +177,7 @@ jobs:
 
   plates:
     needs: write
-    if: needs.write.outputs.revision == 'false'
+    if: needs.write.outputs.revision == 'false' && needs.write.outputs.plates_ready != 'true'
     uses: ./.github/workflows/c2-artgen.yml
     with:
       jobs_file: channel2/artgen/${{ needs.write.outputs.slug }}_plates.json
@@ -180,26 +203,46 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: studio-voice, path: voice}
       - uses: actions/download-artifact@v4
-        if: needs.plates.result == 'success'
+        if: needs.plates.result == 'success' || needs.write.outputs.plates_ready == 'true'
         with: {pattern: "c2-art-*", path: plates_raw, merge-multiple: true}
+      - name: A finished film from the stopped run? (then only the checks are left)
+        id: have
+        if: inputs.resume_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$RESUME" -n "studio-video-$EP-v$VER" -D out 2>/dev/null || true
+          if [ -s out/video.mp4 ] && [ -s out/meta.json ]; then echo "film=true" >> "$GITHUB_OUTPUT"; else rm -rf out; fi
       - name: Assets ready
         run: python3 channel2/studio/cli.py progress "$EP" assets
       - name: Film, render, review (Claude Code)
+        if: steps.have.outputs.film != 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p out
           python3 channel2/studio/produce.py film-prompt "$EP" "$SLUG" "$PWD/voice" "$PWD/plates_raw" "$PWD/out" > prompt.md
-          claude -p "$(cat prompt.md)" --dangerously-skip-permissions --max-turns 600 --output-format text | tail -5
-          python3 channel2/studio/produce.py check-film out
+          python3 channel2/studio/claude_run.py film prompt.md 600 --resumable
+      - name: Check the film
+        run: python3 channel2/studio/produce.py check-film out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-video-${{ inputs.ep }}-v${{ inputs.version }}
+          path: out/
+          retention-days: 90
       - name: Quality gate (technical checks + independent fact and creative review; decides auto-publishing)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          python3 channel2/studio/gate.py "$EP" "$SLUG" out voice | tail -40 || true
+          set +e
+          python3 channel2/studio/gate.py "$EP" "$SLUG" out voice > gate.log 2>&1
+          RC=$?
+          tail -40 gate.log
+          [ "$RC" = 75 ] && exit 75          # Claude usage limit: the film waits in this run's artifact
           test -s out/gate.json || echo '{"pass": false, "error": "the quality gate crashed"}' > out/gate.json
-      - name: Commit film code (never voice or renders)
+      - name: Commit film code (never voice or renders; also partial work, so a resume continues from it)
+        if: always() && env.SLUG != ''
         run: |
           git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com
           git add channel2/stories/"$SLUG"/*.py channel2/stories/"$SLUG"/*.md channel2/stories/"$SLUG"/plates channel2/puppet studio/director 2>/dev/null || true
@@ -211,6 +254,7 @@ jobs:
           name: studio-video-${{ inputs.ep }}-v${{ inputs.version }}
           path: out/
           retention-days: 90
+          overwrite: true
       - name: Deliver to the studio (publishes automatically only if the gate passed)
         run: |
           set -euo pipefail

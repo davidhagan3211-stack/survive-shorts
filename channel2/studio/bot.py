@@ -1304,6 +1304,22 @@ class Studio:
                                 f"spent and nothing was produced.", retry))
         self.txn(f, "studio: job failed")
 
+    def job_limited(self, jid, reset):
+        """An ideas/script job hit the Claude plan's usage limit: it waits, unchanged, and runs after the reset."""
+        def f(st, c, out):
+            j = st["jobs"].get(jid)
+            if not j or j["status"] == "done":
+                return
+            j["status"] = "queued"
+            j.pop("owner", None)
+            first = not self.claude_waiting(c)
+            c["claude_wait_until"] = max(c.get("claude_wait_until") or 0, reset)
+            if first:
+                what = "ideas" if j["kind"] == "ideas" else "the script"
+                out.append(("send", f"⏳ Your Claude plan's usage limit was reached while writing {what}. It continues "
+                                    f"by itself at {fmt_t(c['claude_wait_until'])} UK. Nothing is lost.", None))
+        self.txn(f, "studio: job waits for the claude limit")
+
     def retry_script(self, eid):
         def f(st, c, out):
             e = c["episodes"].get(eid)
@@ -1458,6 +1474,57 @@ class Studio:
         self.txn(f, f"studio: {eid} failed")
         self.tick()
 
+    def claude_limited(self, eid, stage, reset, run_id, resumable):
+        """The Claude plan's usage limit stopped a production (shared with the user's own Claude Code sessions).
+        Not a failure: everything finished is kept and the production resumes from this run after the reset."""
+        def f(st, c, out):
+            reset_ts = reset or int(self.clock()) + 3600
+            c["claude_wait_until"] = max(c.get("claude_wait_until") or 0, reset_ts)
+            e = c["episodes"].get(eid)
+            if not e or e["status"] != "producing":
+                return
+            e["status"] = "queued"
+            if resumable and run_id:              # story folder + paid take (+ plates, film) exist in this run
+                e["resume_run"] = str(run_id)
+                if not e.get("revision") and not e.get("take_ledgered") and e["scripts"]:
+                    c["ledger"].append({"ep": eid, "month": now_uk(self.clock).strftime("%Y-%m"), "at":
+                                        int(self.clock()), "credits": e["scripts"][-1]["cost"]["credits"],
+                                        "usd": 0.0, "item": f"voice take (production run {run_id})"})
+                    e["take_ledgered"] = True
+            if c["active"] == eid:
+                c["active"] = None
+            if eid not in c["queue"]:
+                c["queue"].insert(0, eid)
+            self.event(e, f"Claude usage limit at {stage}: waits until {fmt_t(reset_ts)}")
+            kept = {"write": "nothing paid yet", "film": "story, voice take and plates kept",
+                    "gate": "the finished video kept; only the checks are left"}.get(stage, "finished parts kept")
+            out.append(("send", f"⏳ Your Claude plan's usage limit was reached during \"{e['title']}\" ({stage}). "
+                                f"Paused, not failed: {kept}. It resumes by itself at {fmt_t(c['claude_wait_until'])} "
+                                f"UK, from where it stopped. No credits are spent again and nothing is published "
+                                f"until it passes the checks.", None))
+        self.txn(f, f"studio: {eid} claude limit")
+
+    def claude_waiting(self, c):
+        return (c.get("claude_wait_until") or 0) > self.clock()
+
+    def stalled(self, eid, why):
+        """The listener's watchdog: an episode marked producing has no workflow run (a dispatch was lost). Put it
+        back at the front of the queue; tick() starts it again, resuming from its checkpoints."""
+        def f(st, c, out):
+            e = c["episodes"].get(eid)
+            if not e or e["status"] != "producing" or c["active"] != eid:
+                return False
+            e["status"] = "queued"
+            c["active"] = None
+            c["queue"].insert(0, eid)
+            self.event(e, f"watchdog: {why}")
+            out.append(("send", f"🔧 \"{e['title']}\" had stalled ({why}). Restarting it from its checkpoints"
+                                + (" (story, voice take and plates reused; no new credits)." if e.get("resume_run")
+                                   else "."), None))
+            return True
+        if self.txn(f, f"studio: {eid} stalled"):
+            self.tick()
+
     def no_credits(self, eid, why):
         """The production workflow found too few ElevenLabs credits before paying for the take: skip, tell."""
         def f(st, c, out):
@@ -1603,6 +1670,9 @@ class Studio:
             for k in range(len(slots)):
                 if done.get(str(k)) == today or self.clock() < self.slot_time(c, k, today, "ideas"):
                     continue
+                if self.clock() > self.slot_time(c, k, today, "publish") - 3600:     # too late for this slot
+                    done[str(k)] = today
+                    continue
                 if any(self.clock() >= self.slot_time(c, j, today, "ideas") for j in range(k + 1, len(slots))):
                     done[str(k)] = today
                     continue
@@ -1616,7 +1686,7 @@ class Studio:
                                    "note": self.today_note(c)}
                 if not self.setting(c, "test_mode"):
                     out.append(("dispatch", "c2-credits.yml", {}))     # the real ElevenLabs balance, free
-            if not paused and not c["active"] and c["queue"]:
+            if not paused and not c["active"] and c["queue"] and not self.claude_waiting(c):
                 eid = c["queue"][0]
                 e = c["episodes"][eid]
                 s = e["scripts"][-1]
@@ -1633,6 +1703,7 @@ class Studio:
                     c["active"] = eid
                     e["status"] = "producing"
                     e["stage"] = None
+                    e["dispatched_at"] = int(self.clock())
                     v = len(e["videos"]) + 1
                     self.event(e, f"production v{v} dispatched")
                     inputs = {"ep": eid, "version": str(v),

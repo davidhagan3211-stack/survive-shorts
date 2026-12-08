@@ -67,6 +67,20 @@ added after it.
 - **Test mode:** productions are mock runs delivering the existing cruise video; they are never uploaded. Off since
   2026-12-07 (real productions).
 
+## Claude usage limits (what pays for the creative work)
+
+Ideas, scripts, the story folder, the film and the quality review run on **your Claude subscription**
+(`CLAUDE_CODE_OAUTH_TOKEN`), not on separate pay-per-use API access, which would cost money. They run on GitHub
+Actions, so nothing needs your Claude Code session open, but they share the plan's 5-hour and weekly limits with
+your own Claude Code use. When a limit is reached:
+- `claude_run.py` (workflow steps) and `ai.py` (`ClaudeLimit`, listener jobs) recognise the message and read its
+  reset time; the production is **paused, not failed** (`cli.py limited`), and no other Claude work starts until
+  the reset.
+- The stopped run is the checkpoint. The resume reuses its story folder, the paid voice take, the plates and, if the
+  film was finished, the film (only the checks run again). Partial film code is committed and continued. No voice
+  take is ever paid twice; nothing unchecked is published.
+- The listener's watchdog restarts any production whose run vanished (a lost dispatch) from its checkpoints.
+
 ## Hosting: why GitHub Actions, and its limits
 
 Telegram needs one program reading the bot all the time. The cheapest option that uses existing infrastructure is

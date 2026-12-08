@@ -10,6 +10,8 @@ Inputs ready for you:
 - painted plates: {PLATES} (one PNG per plate id; pick the best variant, copy to channel2/stories/{SLUG}/plates/).
 - revision notes (empty for a first version): {NOTES}
 
+If channel2/stories/{SLUG}/film.py (and plates/) already exist, an earlier attempt was interrupted (for example by the Claude usage limit): continue from that work, check it, and finish it rather than starting over.
+
 Build channel2/stories/{SLUG}/film.py in the same structure as the cruise film (the shot list timed to the words,
 puppet hero locked: never redesign him; props in the shared libraries; selective SFX, no footsteps; beds + music;
 pop captions; overlay last at 1.0 s). Reuse existing props and add new ones to the shared libraries only by

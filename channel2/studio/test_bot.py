@@ -2,7 +2,7 @@
 recording dispatcher, controllable clock.   python3 channel2/studio/test_bot.py"""
 import sys
 import tempfile
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -194,7 +194,7 @@ def test_auto_pick_skip_custom_schedule():
     s.tick()
     assert len(s.ch(s.store.load())["episodes"]) == 1
     # next day: "skip" -> nothing; auto-pick off -> nothing after 60 min
-    clock.t += 86400
+    clock.t = (datetime.fromtimestamp(clock.t, UK).replace(hour=9, minute=0, second=30) + timedelta(days=1)).timestamp()
     s.tick()
     run_jobs(s)
     msg(s, "skip")
@@ -204,7 +204,7 @@ def test_auto_pick_skip_custom_schedule():
     assert len(s.ch(s.store.load())["episodes"]) == 1
     tap(s, "s:auto")
     assert s.setting(s.ch(s.store.load()), "auto_pick") is False
-    clock.t += 86400
+    clock.t = (datetime.fromtimestamp(clock.t, UK).replace(hour=9, minute=0, second=30) + timedelta(days=1)).timestamp()
     s.tick()
     run_jobs(s)
     assert "Auto-pick is off" in tg.last()[0]
@@ -214,7 +214,7 @@ def test_auto_pick_skip_custom_schedule():
     # over the monthly cap: no auto-production, the user is told
     tap(s, "s:auto")
     s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("credit_budget", 100))
-    clock.t += 86400
+    clock.t = (datetime.fromtimestamp(clock.t, UK).replace(hour=9, minute=0, second=30) + timedelta(days=1)).timestamp()
     s.tick()
     run_jobs(s)
     clock.t += 3700
@@ -693,7 +693,69 @@ def test_credits_and_mock():
     print("credits / mock / times ok")
 
 
+def test_claude_limit_resume():
+    """The Claude plan's usage limit (shared with the user's own sessions) pauses, never fails, a production; it
+    resumes from the same run after the reset, the voice take is booked once, nothing is re-paid or published."""
+    from ai import ClaudeAI, ClaudeLimit
+    s, tg, disp, clock = real_setup()
+    at(clock, 10, 0)
+    msg(s, "What if the Sun went out for a minute?")
+    run_jobs(s)
+    eid = s.ch(s.store.load())["active"]
+    # the film step hits the limit: paused, the run is the checkpoint, the take booked once
+    s.claude_limited(eid, "film", int(clock.t) + 3 * 3600, "555", True)
+    s.production_failed(eid, "write=success plates=success film=failure", "u", "555")   # ignored: not a failure
+    c = s.ch(s.store.load())
+    e = ep_of(s, eid)
+    assert e["status"] == "queued" and e["resume_run"] == "555" and not e.get("failures") and not c["active"]
+    assert len(c["ledger"]) == 1 and "usage limit" in tg.last()[0] and "resumes by itself" in tg.last()[0]
+    n = len([d for d in disp if d[0] == "c2-studio-produce.yml"])
+    clock.t += 3600
+    s.tick()
+    assert len([d for d in disp if d[0] == "c2-studio-produce.yml"]) == n                 # waits for the reset
+    clock.t += 2 * 3600 + 60
+    s.tick()
+    prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
+    assert len(prods) == n + 1 and prods[-1][1]["resume_run"] == "555"
+    # the gate hits it on the resumed run: the finished film is the checkpoint now; still booked once
+    s.claude_limited(eid, "gate", int(clock.t) + 600, "556", True)
+    assert ep_of(s, eid)["resume_run"] == "556" and len(s.ch(s.store.load())["ledger"]) == 1
+    clock.t += 1000
+    s.tick()
+    assert [d for d in disp if d[0] == "c2-studio-produce.yml"][-1][1]["resume_run"] == "556"
+    produce(s, eid, PASS)
+    assert len(s.ch(s.store.load())["ledger"]) == 1                                       # never twice
+    # the watchdog: producing without a run -> back in the queue, restarted from the checkpoint
+    s2, tg2, disp2, clock2 = real_setup()
+    at(clock2, 10, 0)
+    msg(s2, "What if the Moon split in two?")
+    run_jobs(s2)
+    e2 = s2.ch(s2.store.load())["active"]
+    s2.stalled(e2, "its production run had stopped")
+    assert len([d for d in disp2 if d[0] == "c2-studio-produce.yml"]) == 2 and "stalled" in tg2.sent[-1][0]
+    # ideas/script jobs wait too, and ClaudeAI never "repairs" a limit message
+    jid = "ideas-x"
+    s2.store.transact(lambda st: st["jobs"].__setitem__(jid, {"id": jid, "kind": "ideas", "status": "running",
+                                                              "created": 1, "owner": "r"}))
+    s2.job_limited(jid, int(clock2.t) + 600)
+    assert s2.store.load()["jobs"][jid]["status"] == "queued" and s2.claude_waiting(s2.ch(s2.store.load()))
+    calls = []
+    ai = ClaudeAI(runner=lambda *a: calls.append(1) or "You've hit your 5-hour limit · resets 1:20am (UTC)")
+    try:
+        ai.ideas(s2.ch(s2.store.load()), s2.cfg)
+        raise AssertionError("no ClaudeLimit")
+    except ClaudeLimit as ex:
+        assert ex.reset and len(calls) == 1
+    # a slot is never started in its last hour (the first deploy started yesterday's 14:00 slot at midnight)
+    s3, tg3, disp3, clock3 = real_setup()
+    at(clock3, 23, 57)
+    s3.tick()
+    assert not s3.store.load()["jobs"]
+    print("claude limit / resume / watchdog ok")
+
+
 if __name__ == "__main__":
+    test_claude_limit_resume()
     test_two_slots_autopublish()
     test_credits_and_mock()
     test_auto_pick_skip_custom_schedule()
