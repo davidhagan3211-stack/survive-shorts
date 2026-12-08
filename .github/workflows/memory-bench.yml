@@ -1,0 +1,72 @@
+# Measures the real token cost of the project memory (user, 2026-12-08): the same questions as fresh headless Claude
+# Code sessions, before (old CLAUDE.md) and after (slim CLAUDE.md + memory/), in both repos. Claude Haiku on the
+# user's subscription, a few cents of usage-equivalent; no production, upload, voice or Telegram.
+name: memory-bench
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: [.github/workflows/memory-bench.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: memory-bench
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      SS_BEFORE: 2fe050bf657a629d80e632ec5a476d910def3e8b
+      TS_BEFORE: 58bd2b24a38c74f42f1917435b6250844955b35e
+      TS_AFTER: 38c218ed69e15e98a423fd3f38058a10ddb6b82e
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: after-survive-shorts
+          fetch-depth: 0
+      - name: Before/after copies
+        run: |
+          git -C after-survive-shorts worktree add -q --detach ../before-survive-shorts "$SS_BEFORE"
+          git clone -q https://github.com/davidhagan3211-stack/town-story-engine.git after-town-story-engine
+          git -C after-town-story-engine fetch -q origin claude/keen-knuth-amfuv4
+          git -C after-town-story-engine checkout -q "$TS_AFTER"
+          git -C after-town-story-engine worktree add -q --detach ../before-town-story-engine "$TS_BEFORE"
+          mkdir empty
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Measure
+        env:
+          BENCH_OUT: ${{ github.workspace }}/bench_results.jsonl
+        run: |
+          B=after-survive-shorts/memory/bench.py
+          (cd empty && claude -p "Reply with the single word OK." --output-format json --max-turns 1 --model haiku > ../empty.json)
+          for r in survive-shorts town-story-engine; do
+            python3 $B "$PWD/before-$r" $r before
+            python3 $B "$PWD/after-$r" $r after
+          done
+          python3 - <<'PY'
+          import json
+          e = json.load(open("empty.json"))["usage"]; base = e["input_tokens"] + e["cache_creation_input_tokens"] + e["cache_read_input_tokens"]
+          rs = [json.loads(x) for x in open("bench_results.jsonl")]
+          out = [f"Empty folder, no CLAUDE.md: {base} tokens per session start\n",
+                 "| repo | q | before tokens | after tokens | change | turns b/a |", "|---|---|---|---|---|---|"]
+          for repo in ("survive-shorts", "town-story-engine"):
+              for q in range(5):
+                  b = next(r for r in rs if r["repo"] == repo and r["q"] == q and r["label"] == "before")
+                  a = next(r for r in rs if r["repo"] == repo and r["q"] == q and r["label"] == "after")
+                  out.append(f"| {repo} | {q} | {b['total']} | {a['total']} | {100*(a['total']-b['total'])/b['total']:+.0f}% | {b['turns']}/{a['turns']} |")
+          out.append("\n## Answers\n")
+          for r in rs:
+              out.append(f"- {r['repo']} q{r['q']} {r['label']}: " + r["answer"].replace("\n", " ")[:300])
+          open("bench.md", "w").write("\n".join(out) + "\n")
+          PY
+          cat bench.md >> "$GITHUB_STEP_SUMMARY"; cat bench.md
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memory-bench
+          path: |
+            bench_results.jsonl
+            bench.md
+            empty.json
