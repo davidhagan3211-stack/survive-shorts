@@ -3,9 +3,9 @@
 Updated 2026-12-08 (handover before /clear).
 
 ## In progress
-- [ATW] details (Analytics iPhone sign-in, draft-optimisation merge): town-story-engine `memory/progress.md`.
+- [ATW] Analytics connected 2026-12-08; details (main merge pending, draft-optimisation merge): town-story-engine `memory/progress.md`.
   It reuses this repo's `docs/oauth/` callback page + MM's Web client: don't change their protocol.
-- [all] Three.js PoC 2 (paused for the analytics work): ~60 s silent comedy "Special Delivery" (courier Ozzie,
+- [all] Three.js PoC 2 (paused; analytics now done): ~60 s silent comedy "Special Delivery" (courier Ozzie,
   bike + 3-tier cake down a seaside village; gull steals the cherry, laundry sheet, melon stall, fountain bullet
   time, orange avalanche surf, pier, gull customer, falls in the sea). Isolated in `lab/threejs` (no workflow).
   Done: `engine/core.js` (textures, toon materials, stage, lights), `engine/rig.js` (character styles, 17 face
