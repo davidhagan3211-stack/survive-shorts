@@ -165,7 +165,7 @@
   "ideas-1796738415-10": {
    "id": "ideas-1796738415-10",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796738415,
    "slot": 1,
@@ -446,6 +446,76 @@
      "created": 1796720492,
      "slot": 0,
      "date": "2026-12-08"
+    },
+    "i26": {
+     "title": "What if the Sun made a whole country go dark in 90 seconds?",
+     "hook": "At 2:44 in the morning, the Sun reached out across 150 million kilometres and switched off Quebec.",
+     "concept": "Our hero sleeps in a Montreal flat in March 1989 while a coronal mass ejection hits Earth. Ground currents sneak into the power grid, transformers hum and glow, and the whole province blacks out in under two minutes. He stumbles out into the dark metro, schools and airport shut, and looks up to find the sky blazing with aurora, seen as far south as Florida and Cuba.",
+     "why": "A real event where the Sun beat a power grid in seconds; viewers want to know how light from space kills lights on Earth, and the finale is the reward: the sky itself turns on. Also a modern 'could it happen again?' hook.",
+     "visuals": "Cut-away of the Sun spitting a glowing cloud; power lines buzzing; a transformer lit up like a toaster; flat dissolves into darkness room by room; hero fumbling with a dead lamp, fridge and torch; Metro closed; green and red aurora curtains over the city.",
+     "cost": "~1,500 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 88,
+     "id": "i26",
+     "status": "offered",
+     "created": 1796738488,
+     "slot": 1,
+     "date": "2026-12-08"
+    },
+    "i27": {
+     "title": "What if you got lost in the fog and walked in a perfect circle?",
+     "hook": "You think you're walking in a straight line. Scientists strapped GPS to people and proved you're not.",
+     "concept": "Our hero sets off across an unfamiliar forest, then fog rolls in and the sun disappears. The Max Planck study (Souman 2009) tracked walkers in Germany's Bienwald forest and the Sahara: with no sun or landmark they looped in circles, some under 20 m wide when blindfolded. A funny escalation as he keeps passing his own footprints, then the sun peeks out and he walks dead straight.",
+     "why": "Everyone has secretly wondered if this is true. Funny, relatable, with a reveal that his own footprints and dropped hat loop back, then a practical survival trick: pick a far landmark and keep re-choosing it.",
+     "visuals": "Top-down GPS-trail map drawing a tangled loop; hero passing the same crooked tree and his own hat three times; fog bank wiping out the horizon; a ghost-image of his earlier self; sun breaking through and a straight line of footprints.",
+     "cost": "~1,500 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 82,
+     "id": "i27",
+     "status": "offered",
+     "created": 1796738488,
+     "slot": 1,
+     "date": "2026-12-08"
+    },
+    "i28": {
+     "title": "What if your car stalled on the train tracks?",
+     "hook": "The barrier is down, the lights are flashing, and your engine just died.",
+     "concept": "The hero's car stalls on a level crossing as a freight train approaches. We show why a train at 55 mph needs a mile or more to stop (18 football fields), why the driver cannot swerve, and why the safest answer is to get everyone out immediately, move away from the tracks, and call the number on the blue sign. Escalation as a horn blares, the barriers lock behind him, and the train fills the screen.",
+     "why": "A race against a clock the viewer can see ticking. The 'a mile to stop' fact feels impossible until it's drawn out, and the payoff is a real safety rule people remember.",
+     "visuals": "Wide shot of the endless train bearing down; a football-field measuring tape rolling out; hero frantically turning the key and kicking the dead dashboard; the blue emergency sign; the barrier arm trapping the car; the train thundering past as he watches safely from a distance.",
+     "cost": "~1,500 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 79,
+     "id": "i28",
+     "status": "offered",
+     "created": 1796738488,
+     "slot": 1,
+     "date": "2026-12-08"
+    },
+    "i29": {
+     "title": "What if a hailstone the size of a grapefruit hit your car park?",
+     "hook": "On 23 July 2010, the sky over South Dakota dropped an eight-inch ice ball.",
+     "concept": "The hero gets caught shopping as a supercell builds. We climb inside the storm: an updraft tosses ice up and down, adding an icy layer each trip, until a stone grows to 8 inches across and 1.94 lb, the US record from Vivian, SD. Hero dashes with a trolley as stones smash cars and signs, and finds the best shelter is inside, away from windows.",
+     "why": "A spectacular what-if with an easy-to-picture science reveal (hailstones grow like onions) and constant comic danger as the stones keep getting bigger from pea to golf ball to grapefruit.",
+     "visuals": "Cutaway storm cloud with ice ballooning up and down; a cross-section of an onion-ringed hailstone; hero holding a shopping trolley as a shield; cars with dimpled bonnets; stones bouncing across the car park; the record stone next to a hand.",
+     "cost": "~1,500 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 74,
+     "id": "i29",
+     "status": "offered",
+     "created": 1796738488,
+     "slot": 1,
+     "date": "2026-12-08"
+    },
+    "i30": {
+     "title": "What if you were inside a skyscraper when a typhoon hit?",
+     "hook": "The tower is 508 metres tall, and right now, it is swaying.",
+     "concept": "The hero is on the top floors of Taipei 101 during Typhoon Soudelor (2015). Winds of 160 km/h push the building, but a 660-tonne golden steel pendulum hung between floors swings about a metre the opposite way to cancel the motion, the largest tuned mass damper in the world. He sees it all, and ends up bowling along beside it.",
+     "why": "Strange fact, curious hook: a giant gold ball is the secret behind a tower that doesn't fall. Viewers watch coffee ripple and the ball respond, then see an elegant physics payoff of opposing swings.",
+     "visuals": "Tilting skyscraper cutaway; ripples in a coffee cup; hero wobbling on the floor as the golden ball swings behind a glass wall; a pendulum push-and-cancel diagram; a toy version he tests with a bowling ball; city lights and typhoon rain outside.",
+     "cost": "~1,500 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 71,
+     "id": "i30",
+     "status": "offered",
+     "created": 1796738488,
+     "slot": 1,
+     "date": "2026-12-08"
     }
    },
    "batches": [
@@ -506,6 +576,21 @@
      "slot": 0,
      "date": "2026-12-08",
      "closed": "you picked #3"
+    },
+    {
+     "id": "ideas-1796738415-10",
+     "ids": [
+      "i26",
+      "i27",
+      "i28",
+      "i29",
+      "i30"
+     ],
+     "at": 1796738488,
+     "reason": "daily",
+     "sent_at": 1796738489,
+     "slot": 1,
+     "date": "2026-12-08"
     }
    ],
    "episodes": {
@@ -1391,7 +1476,7 @@
    ],
    "active": "ep25",
    "last_ideas_date": "2026-12-08",
-   "counter": 25,
+   "counter": 30,
    "ledger": [
     {
      "ep": "ep12",
