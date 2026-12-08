@@ -1258,7 +1258,7 @@
      "id": "ep19",
      "idea": "i18",
      "title": "What if your legs doubled in size with every step?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your legs doubled in size with every step?",
@@ -1366,9 +1366,15 @@
       [
        1796722184,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1796767260,
+       "production v1 dispatched"
       ]
      ],
-     "failed_job": "script-ep19-1"
+     "failed_job": "script-ep19-1",
+     "stage": null,
+     "dispatched_at": 1796767260
     },
     "ep25": {
      "id": "ep25",
@@ -1772,10 +1778,9 @@
     }
    },
    "queue": [
-    "ep19",
     "ep31"
    ],
-   "active": null,
+   "active": "ep19",
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
