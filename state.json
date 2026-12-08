@@ -154,7 +154,7 @@
    "id": "script-ep19-limit",
    "kind": "script",
    "ep": "ep19",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796722118,
    "owner": "48029645268",
@@ -766,11 +766,89 @@
     "ep19": {
      "id": "ep19",
      "idea": "i18",
-     "title": "What if your your legs doubled in size every step",
-     "status": "researching",
-     "scripts": [],
+     "title": "What if your legs doubled in size with every step?",
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "What if your legs doubled in size with every step?",
+       "narration": "Imagine every step you take doubles the size of your legs. Would you survive? Step one: twice as long. Step two: four times. Step three: eight times. By step ten, each leg is taller than the Burj Khalifa. Close to a kilometre of leg. But there's a problem. Galileo spotted it in 1638. Double a body's size, and its weight grows eightfold. Its bones only get four times stronger. So your legs would likely snap long before that. But say they hold. Step seventeen, and your feet pass a hundred kilometres up. The usual edge of space. Step twenty-three, and each leg is longer than the radius of the Earth. Twenty-three steps. That's all it takes. Congratulations. You've outgrown the planet. Now, where do you stand?",
+       "voice_text": "[curious] Imagine every step you take doubles the size of your legs. Would you survive? [excited] Step one: twice as long. Step two: four times. Step three: eight times. [amazed] By step ten, each leg is taller than the Burj Khalifa. Close to a kilometre of leg. [tense] But there's a problem. Galileo spotted it in 1638. [serious] Double a body's size, and its weight grows eightfold. Its bones only get four times stronger. [urgent] So your legs would likely snap long before that. [hopeful] But say they hold. [awed] Step seventeen, and your feet pass a hundred kilometres up. The usual edge of space. [whispers] Step twenty-three, and each leg is longer than the radius of the Earth. [impressed] Twenty-three steps. That's all it takes. [deadpan] Congratulations. You've outgrown the planet. Now, where do you stand?",
+       "plan": [
+        "0-4 s | Cut-out hero mid-stride on a sunny pavement of a small town street, his legs freeze-frame glowing; text-free; camera low and wide as he looks down at his own shoes in alarm; like/subscribe overlay pops in near the top at ~1 s | 'Imagine every step you take doubles the size of your legs'",
+        "4-7 s | Close-up on the hero's wide-eyed, gulping face, then a punch-in to a cartoon shrug-and-wince as a gull flies off a lamp post behind him | 'Would you survive?'",
+        "7-10 s | Side tracking shot: his first boot lands and the leg stretches to twice length, passers-by on the pavement look up; a painted measuring post beside him ticks 1 m to 2 m | 'Step one: twice as long.'",
+        "10-13 s | Second and third steps in quick cuts: legs towering past a shop awning, then a first-floor window where a startled resident waves a mug; the measuring post ticks 4 m, 8 m | 'Step two: four times. Step three: eight times.'",
+        "13-17 s | Wide low-angle shot from the ground: giant legs striding between painted city towers, the Burj Khalifa's silhouette painted behind with his knee level with its top; a small bird-eye marker line for 828 m drawn into the sky | 'By step ten, each leg is taller than the Burj Khalifa. Close to a kilometre of leg.'",
+        "17-20 s | Cut back to a normal-sized hero in the lab-like workshop set; secondary character, a skeptical engineer, wags a finger; chalk sketch of a short leg and a leg twice as big appears on the workshop wall | 'But there's a problem. Galileo spotted it in 1638.'",
+        "20-25 s | Diagram inside the scene: the engineer chalks a small cube and a cube twice as wide on a blackboard; the big cube drops onto a toy scale (8) while a thin painted bone pillar beside it only has 4 blocks; hero looks at the scale nervously | 'Double a body's size, and its weight grows eightfold. Its bones only get four times stronger.'",
+        "25-28 s | Cartoon bone-crack sequence: the giant leg buckles, the hero wobbles, grips a lamp post that bends, comic wince; slow-motion beat with a satisfying crack sound on the snap | 'So your legs would likely snap long before that.'",
+        "28-31 s | Hero pulls a hopeful thumbs-up, dusts himself off; a thought bubble of stronger glowing steel bones, then he stands on huge steady legs above the clouds | 'But say they hold.'",
+        "31-36 s | Climbing shot: cloud layers below, sky darkens to deep blue and stars, a painted dotted line at 100 km marks the edge of space; his giant boots step across it; small satellite drifts past, hero grins in disbelief | 'Step seventeen, and your feet pass a hundred kilometres up. The usual edge of space.'",
+        "36-42 s | Reveal from space: a cut-out Earth, hero's leg stretching beside it, a painted measuring stick from the Earth's centre to its surface with the leg laid alongside and overtaking it; astronaut on a station window reacts, jaw dropped | 'Step twenty-three, and each leg is longer than the radius of the Earth.'",
+        "42-46 s | Counter on the sky: a quick count of painted footprint markers fills 1 to 23 as the camera pulls out; the hero raises his hands in cheer | 'Twenty-three steps. That's all it takes.'",
+        "46-52 s | Medium shot of the hero doing a mock-bow, then the planet beneath him looks tiny and he slowly looks down with a growing sheepish face; the Earth peeks out between his giant knees | 'Congratulations. You've outgrown the planet.'",
+        "52-58 s | Last shot: close-up of the hero hovering in space, shrugging at a tiny Earth, scratching his head; a small sign reading 'NO PARKING' floats by; final comedy beat of him tiptoeing in mid-air | 'Now, where do you stand?'"
+       ],
+       "sources": [
+        {
+         "claim": "Galileo's square-cube argument: bone strength grows with cross-section (area), body weight with volume, so giants need disproportionately thicker bones; doubling linear size = 4x area, 8x volume (1638)",
+         "url": "https://scientificamerican.com/article/388-years-ago-galileo-worked-out-why-human-giants-cant-exist-and-explained-a-law-of-nature"
+        },
+        {
+         "claim": "Galileo 1638 showed giant humans cannot exist without very different proportions",
+         "url": "https://www.iflscience.com/in-1638-galileo-showed-giant-humans-cant-exist-or-at-least-not-without-being-truly-monstrous-84386"
+        },
+        {
+         "claim": "Square-cube law: doubling linear size multiplies surface area by 4 and volume by 8",
+         "url": "https://wikipedia.com/wiki/Cube-square_law"
+        },
+        {
+         "claim": "Burj Khalifa is 828 m, the world's tallest building",
+         "url": "https://www.guinnessworldrecords.com/records-3000/tallest-building/"
+        },
+        {
+         "claim": "Kármán line: FAI defines the edge of space at 100 km above sea level (a convention)",
+         "url": "https://www.britannica.com/science/Karman-line"
+        },
+        {
+         "claim": "Earth's volumetric mean radius is 6,371 km",
+         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html?level=1"
+        },
+        {
+         "claim": "A typical step is about 0.75 m (2.5 ft); leg length of roughly a metre assumed for the doubling arithmetic",
+         "url": "https://www.healthline.com/health/stride-length"
+        }
+       ],
+       "youtube_title": "What if your legs doubled in size every step? #shorts",
+       "youtube_description": "What if every step doubled the size of your legs? By step ten they'd top the Burj Khalifa, and by step twenty-three each leg would be longer than Earth's radius, assuming legs of roughly a metre. Galileo's square-cube law says your bones would give up long before that. Sources: https://scientificamerican.com/article/388-years-ago-galileo-worked-out-why-human-giants-cant-exist-and-explained-a-law-of-nature https://www.guinnessworldrecords.com/records-3000/tallest-building/ https://www.britannica.com/science/Karman-line https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html?level=1",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#science",
+        "#facts",
+        "#animation"
+       ],
+       "words": 126,
+       "seconds": 53,
+       "cost": {
+        "credits": 725,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~725 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1796722184
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1796722184,
+       "auto": true,
+       "credits": 725,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1796687924,
@@ -789,6 +867,14 @@
       [
        1796722118,
        "script retried after the Claude usage limit"
+      ],
+      [
+       1796722184,
+       "script v1 ready"
+      ],
+      [
+       1796722184,
+       "script v1 auto-approved within the monthly limits"
       ]
      ],
      "failed_job": "script-ep19-1"
@@ -895,7 +981,8 @@
    },
    "queue": [
     "ep6",
-    "ep25"
+    "ep25",
+    "ep19"
    ],
    "active": "ep12",
    "last_ideas_date": "2026-12-08",
