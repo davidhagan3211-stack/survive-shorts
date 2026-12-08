@@ -129,12 +129,14 @@
   "ideas-1796720410-7": {
    "id": "ideas-1796720410-7",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1796720410,
    "slot": 0,
    "date": "2026-12-08",
-   "note": ""
+   "note": "",
+   "owner": "47996375553",
+   "started": 1796720419
   }
  },
  "channels": {
