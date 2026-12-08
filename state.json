@@ -165,12 +165,14 @@
   "ideas-1796738415-10": {
    "id": "ideas-1796738415-10",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1796738415,
    "slot": 1,
    "date": "2026-12-08",
-   "note": "Today's other video is: What if the ground under your street suddenly disappeared?. Make all 5 clearly different topics (different setting, kind of danger and kind of science)."
+   "note": "Today's other video is: What if the ground under your street suddenly disappeared?. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
+   "owner": "48029645268",
+   "started": 1796738418
   }
  },
  "channels": {
