@@ -500,7 +500,7 @@
      "id": "ep6",
      "idea": "i2",
      "title": "What if a meteorite crashed through your roof?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if a meteorite crashed through your roof?",
@@ -598,8 +598,14 @@
       [
        1796686131,
        "script v1 + budget approved"
+      ],
+      [
+       1796728255,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1796728255
     },
     "ep12": {
      "id": "ep12",
@@ -1158,11 +1164,10 @@
     }
    },
    "queue": [
-    "ep6",
     "ep25",
     "ep19"
    ],
-   "active": null,
+   "active": "ep6",
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
