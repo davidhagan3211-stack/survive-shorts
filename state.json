@@ -1244,7 +1244,7 @@
      "id": "ep25",
      "idea": "i22",
      "title": "What if the ground under your street suddenly disappeared?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if the ground under your street suddenly disappeared?",
@@ -1336,15 +1336,20 @@
       [
        1796720885,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1796736824,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1796736824
     }
    },
    "queue": [
-    "ep25",
     "ep19"
    ],
-   "active": null,
+   "active": "ep25",
    "last_ideas_date": "2026-12-08",
    "counter": 25,
    "ledger": [
