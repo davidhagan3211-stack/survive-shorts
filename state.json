@@ -351,7 +351,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash; plates, rendering and Claude cost nothing extra",
      "score": 88,
      "id": "i20",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796720492,
      "slot": 0,
      "date": "2026-12-08"
@@ -365,7 +365,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash; plates, rendering and Claude cost nothing extra",
      "score": 82,
      "id": "i21",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796720492,
      "slot": 0,
      "date": "2026-12-08"
@@ -393,7 +393,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash; plates, rendering and Claude cost nothing extra",
      "score": 73,
      "id": "i23",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796720492,
      "slot": 0,
      "date": "2026-12-08"
@@ -407,7 +407,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash; plates, rendering and Claude cost nothing extra",
      "score": 68,
      "id": "i24",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796720492,
      "slot": 0,
      "date": "2026-12-08"
@@ -469,7 +469,8 @@
      "reason": "daily",
      "sent_at": 1796720493,
      "slot": 0,
-     "date": "2026-12-08"
+     "date": "2026-12-08",
+     "closed": "you picked #3"
     }
    ],
    "episodes": {
