@@ -1374,7 +1374,7 @@
      "id": "ep25",
      "idea": "i22",
      "title": "What if the ground under your street suddenly disappeared?",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "What if the ground under your street suddenly disappeared?",
@@ -1502,6 +1502,66 @@
        },
        "created": 1796742983,
        "cost_text": "774 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "What if the ground under your street disappeared?",
+       "description": "A leaking pipe can wash soil away until a hidden cavern opens under a normal street. Real cases: Guatemala City in 2010, where a vast hole opened during a storm, and a Kentucky museum in 2014, where the floor dropped and eight cars fell in. Warning signs: fresh cracks, leaning posts, odd drainage. If you see them, step back and call the authorities. Sources: https://www.usgs.gov/water-science-school/science/sinkholes https://www.nationalgeographic.com/science/article/100603-science-guatemala-sinkhole-2010-humans-caused https://en.wikipedia.org/wiki/2010_Guatemala_City_sinkhole https://www.pbs.org/newshour/nation/sinkhole-swallows-8-cars-national-corvette-museum https://www.corvettemuseum.org/sinkhole/",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#sinkhole",
+        "#science",
+        "#facts"
+       ],
+       "sources": [
+        {
+         "claim": "Leaking pipes and drainage changes can wash soil away and cause sinkholes; cover-collapse sinkholes can fail abruptly over hours",
+         "url": "https://www.usgs.gov/water-science-school/science/sinkholes"
+        },
+        {
+         "claim": "Guatemala City 2010 hole during a storm; leaking sewer pipe suspected",
+         "url": "https://www.nationalgeographic.com/science/article/100603-science-guatemala-sinkhole-2010-humans-caused"
+        },
+        {
+         "claim": "2010 Guatemala City sinkhole after Tropical Storm Agatha",
+         "url": "https://en.wikipedia.org/wiki/2010_Guatemala_City_sinkhole"
+        },
+        {
+         "claim": "Kentucky museum floor dropped in 2014 and eight cars fell in",
+         "url": "https://www.pbs.org/newshour/nation/sinkhole-swallows-8-cars-national-corvette-museum"
+        },
+        {
+         "claim": "Museum closed at the time, no injuries",
+         "url": "https://www.corvettemuseum.org/sinkhole/"
+        }
+       ],
+       "issues": "Phone is held slightly in front of the cheek in the final advice shot; the museum cars are small cartoon sprites; no second fix round was needed.",
+       "ref": {
+        "run_id": "48137963156",
+        "artifact": "studio-video-ep25-v2"
+       },
+       "duration": 56.533333,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 66,
+        "creative_problems": [
+         "0-4 s: the like + subscribe overlay is not visible in the sheet frames at ~1-4 s. It is a mandatory element, and the earlier review already asked for it.",
+         "~31-38 s (Kentucky): the museum is a flat painted hall with tiny cartoon car sprites in a row, and the hole is a dark band pasted on top. Eight cars aren't clearly countable and the pieces don't look integrated. The two characters are small and barely react.",
+         "~5-13 s and ~29-32 s: long underground cutaways (pipe, cavern) with the hero absent or tiny. The pipe cutaway repeats at 29-32 s and feels like a slideshow of separate pictures.",
+         "~40-47 s ('fail in hours'): the spreading hole is a dark blob. The hero stands almost still, and he is tiny on a cutaway. At ~46-47 s an unrelated rubble/cash-like clutter shows in the hole.",
+         "~52-56 s: the closing aerial hole image is a different style from the earlier shots. The hero is very small and static on the edge, so the punchline has weak acting.",
+         "Several shots repeat the same hero pose with little camera motion (street at 0-4 s, cracks at 19-21 s)."
+        ],
+        "fix_notes": "Pictures, timing and captions only; same narration take. (1) Add the like + subscribe overlay (channel2/overlay/subscribe.py) at ~1 s, small and near the top, for about 3 s, and check it is visible in frames 1-4 s. (2) Seconds 31-38: rebuild the Kentucky shot with a closer crop. Show eight clearly countable cars, either larger or in a staggered row. Blend the hole edge into the floor with rubble and shadow. Show the two characters stepping back with larger reactions, and add a slow push-in. (3) Seconds 29-32: replace the repeated pipe cutaway with the hero on the street looking down, or cut it shorter. Keep the hero on screen during the underground shots at 5-13 s. (4) Seconds 40-47: show the hero stepping back from a visibly spreading crack at larger size, and remove the stray clutter in the hole. (5) Seconds 52-57: add the hero in the foreground, larger, stepping back and phoning, then end on the hero beside the hole with a small head-turn or step. (6) Add parallax or zoom to the static shots at 0-4 s and 19-21 s.",
+        "summary": "Facts check out (USGS, National Geographic, PBS, museum sources), but the creative score is about 66/100, under the 75 needed. The like + subscribe overlay isn't visible, the Kentucky scene looks pasted, and long underground cutaways feel like a slideshow. A picture-only correction is needed.",
+        "pass": false
+       },
+       "created": 1796767254,
+       "cost_text": "774 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -1593,6 +1653,10 @@
       [
        1796766374,
        "stage assembly"
+      ],
+      [
+       1796767254,
+       "video v2 ready"
       ]
      ],
      "stage": "assembly",
@@ -1600,13 +1664,7 @@
      "stage_at": 1796766374,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48137963156",
      "run_id": "48137963156",
-     "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only, with the same narration take. (1) Confirm the like + subscribe overlay appears at ~1 s, small and near the top, for about 3 s, and add it if missing. (2) Seconds 5-22: use closer shots on the hero. Add camera moves (slow push or tilt down through the soil) and hero reactions: he looks down at the crack, steps back, and points at the leaning lamp post. (3) Seconds 33-38: show eight cars (or at least a visibly larger row) and blend the hole edge into the floor with shadow and rubble, so it doesn't read as a pasted oval. Have the characters visibly react. (4) Seconds 40-47: make the 'fail in hours' beat show the hero stepping back from a visibly spreading crack. Remove the unrelated clutter. (5) Seconds 50-58: show the hero stepping back and phoning the authorities in the foreground at a larger size, then end on the hero beside the hole at the closing line. (6) Add subtle motion to the static shots (parallax or zoom, rain and dust).",
-      "auto": true
-     },
-     "resume_run": "48091511092"
+     "auto_fixed": true
     },
     "ep31": {
      "id": "ep31",
@@ -1717,7 +1775,7 @@
     "ep19",
     "ep31"
    ],
-   "active": "ep25",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
@@ -1744,6 +1802,14 @@
      "usd": 0.0,
      "item": "video v1",
      "at": 1796742983
+    },
+    {
+     "ep": "ep25",
+     "month": "2026-12",
+     "credits": 774,
+     "usd": 0.0,
+     "item": "video v2",
+     "at": 1796767254
     }
    ],
    "youtube_channel": {
