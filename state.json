@@ -138,6 +138,14 @@
    "note": "",
    "owner": "47996375553",
    "started": 1796720419
+  },
+  "script-ep25-1": {
+   "id": "script-ep25-1",
+   "kind": "script",
+   "ep": "ep25",
+   "status": "queued",
+   "notes": "",
+   "created": 1796720824
   }
  },
  "channels": {
@@ -379,7 +387,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash; plates, rendering and Claude cost nothing extra",
      "score": 77,
      "id": "i22",
-     "status": "offered",
+     "status": "selected",
      "created": 1796720492,
      "slot": 0,
      "date": "2026-12-08"
@@ -754,6 +762,27 @@
       ]
      ],
      "failed_job": "script-ep19-1"
+    },
+    "ep25": {
+     "id": "ep25",
+     "idea": "i22",
+     "title": "What if the ground under your street suddenly disappeared?",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796720824,
+     "notes": [],
+     "slot": 0,
+     "slot_target": 1796731200,
+     "history": [
+      [
+       1796720824,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [
@@ -761,7 +790,7 @@
    ],
    "active": "ep12",
    "last_ideas_date": "2026-12-08",
-   "counter": 24,
+   "counter": 25,
    "ledger": [
     {
      "ep": "ep12",
