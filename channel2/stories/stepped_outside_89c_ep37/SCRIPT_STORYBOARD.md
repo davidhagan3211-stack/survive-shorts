@@ -33,24 +33,28 @@ Sources:
 
 | # | ~time | narration | what we SEE | camera / plate | sound |
 |---|---|---|---|---|---|
-| 1 | 0.0-3.5 | "Minus eighty-nine degrees. The coldest air temperature ever recorded on Earth." | **Frame 0:** hero in red parka huge, mouth open, glittering breath plume; tiny red station behind. Overlay at 1 s. | Low angle, slow push-in; P_plain | wind |
+| 1 | 0.0-3.5 | "Minus eighty-nine degrees. The coldest air temperature ever recorded on Earth." | **Frame 0:** hero in red parka huge, mouth open, glittering breath plume; tiny red station behind. **v2:** never a held pose: slow push-in the whole shot, constant shiver, blinking, the breath plume puffs and changes size/shape, wind-blown snow streaming. Overlay pops in at 1 s, small, top safe strip (y 210-510), verified visible in frames at 1-4 s. | Low angle, slow push-in; P_plain | wind |
 | 2 | 3.5-7.0 | "Vostok Station, Antarctica, July nineteen eighty-three." | Aerial, station a speck, snow streaming; a thermometer in a Stevenson screen ticks to -89.2 (drawn on the instrument); small painted tag VOSTOK, 1983. | Aerial drift; P_aerial | wind swell |
 | 3 | 7.0-10.5 | "Step outside, and boiling water turns to snow." | Over-the-shoulder at the hatch: he hesitates in goggles, steps out, door slams, frost flakes fall; steaming mug in his mitten. | OTS; P_hatch | door thump |
 | 4 | 10.5-14.5 | "You breathe out. Your breath freezes and crackles." | Extreme close-up: breath puffs, freezes to sparkles that crackle and fall; a bundled researcher behind cups an ear and grins. | Macro push; P_frostsky | soft crackle |
 | 5 | 14.5-18.0 | "In Siberia, they call it the whisper of stars." | Starry Siberian sky; the breath-sparkle drifts up into the stars; fur-hatted villager sketch cutaway; back to the hero marvelling. | Tilt up; P_stars | gentle music lift |
 | 6 | 18.0-21.5 | "Your eyelashes frost. Your goggles ice up." | Eyes: lashes whiten one by one, blinks slow; goggle lens ices from the edges to a slit. | Tight close-up; P_frostsky | ice creak |
-| 7 | 21.5-25.0 | "Now throw a mug of boiling water. It doesn't splash." | Side wide: he flings the mug in an arc against the pale sky; mid-air slow-down. | Side wide; P_pale | whoosh |
-| 8 | 25.0-29.0 | "It bursts into a cloud of ice crystals." | Slow motion: a huge glittering ice cloud falls as snow on his shoulders; jaw drops, researcher cheers. (the episode's one big sound hit) | Slow-mo, low angle; P_pale | burst + crackle |
+| 7 | 21.5-25.0 | "Now throw a mug of boiling water. It doesn't splash." | **v2:** closer medium shot (hero fills about half the frame, not tiny): wind-up, big arm swing, mug flung in an arc against the pale sky; slow-down at the top of the arc. | Medium side, tracking the arc; P_pale | whoosh |
+| 8 | 25.0-29.0 | "It bursts into a cloud of ice crystals." | **v2:** slow motion, close on the hero: a LARGE sparkly crystal cloud (hundreds of glittering flakes, star glints, feathered edges) bursts, then ice falls like snow onto his shoulders and hood; jaw drops, researcher cheers. (the episode's one big sound hit) | Slow-mo, low angle, close; P_pale | burst + crackle |
 | 9 | 29.0-32.0 | "Your phone? Dead." | Phone insert: battery icon drains green-red-black; he shakes and taps it, deadpan to camera. | Insert, then punch to face; P_hatch | low-battery blip |
 | 10 | 32.0-37.0 | "Cold slows a battery's chemistry, so the phone thinks it's empty." | In-scene cutaway in the phone: sluggish ions in syrupy goo, a sleepy battery with "zzz", the phone saying empty while the cell is full (drawn in code). | Dolly into the phone | slow wobble tone |
-| 11 | 37.0-43.0 | "The station sits about three and a half kilometres up... about minus sixty-six." | Pull-back aerial: station on a white dome, an ice-layer cutaway showing height with a painted altitude marker; thermometer rests near -66. | High pull-back; P_aerial | wind |
-| 12 | 43.0-47.0 | "So you run for the door." | Handheld chase from behind through blowing snow to the glowing door; researcher holds it wide. | Chase; P_dusk | (no footsteps) wind, one door creak |
+| 11 | 37.0-43.0 | "The station sits about three and a half kilometres up... about minus sixty-six." | **v2:** shorter and alive, not a held diagram: pull-back aerial with the station on the dome, a painted altitude marker CLIMBING the ice layers (about 3 s) while the thermometer dips and rests near -66; one quick cut back to the hero shivering at the 4 s mark. | High pull-back, then hero cut-in; P_aerial | wind |
+| 12 | 43.0-47.0 | "So you run for the door." | **v2:** the hero runs in medium size (large in frame, parka flapping, arms pumping, snow kicked up) toward the glowing red door; researcher holds it wide. Never a distant house. | Handheld chase, medium; P_dusk | (no footsteps) wind, one door creak |
 | 13 | 47.0-53.0 | "Inside, you thaw by the heater. Your phone wakes back up." | Warm amber room: frost melts off lashes and parka, he hugs the heater, steam; phone on the heater flickers on with a chime. | Slow warm push; P_inside | chime |
 | 14 | 53.0-57.0 | "The cold never killed it. It was just asleep." | Close-up: phone lights up with a sleepy yawn face; hero smiles in a blanket. | Close-up; P_inside | soft yawn tone |
-| 15 | 57.0-60.0 | "Minus eighty-nine: where even your phone needs a nap." | Gag: he tucks the phone under a tiny blanket by the heater, deadpan to camera; end card of the station under stars. | Medium, then pull out; P_dusk | music button |
+| 15 | 57.0-60.0 | "Minus eighty-nine: where even your phone needs a nap." | **v2:** ends on the heater with the phone asleep: he tucks the phone under a tiny blanket (visible, with zzz), deadpan to camera, slow pull out on the warm room. No exterior end card, no black last frame (final frame is the sleeping phone and heater). | Medium, then pull out; P_inside | music button |
 
 Continuity: red parka and goggles throughout, frost on lashes/parka until the heater (shot 13), the mug is empty after
 shot 7, the phone stays in his hand from shot 9.
+
+## Revision v2 (automatic quality-gate correction; pictures, timing and metadata only, narration unchanged)
+
+Gate v1: creative 72 (< 75). Fixes: (1) animated, moving hook 0-5 s (shot 1); (2) closer throw and a larger sparkly crystal burst (shots 7-8); (3) a real medium-size run to the door (shot 12); (4) shorter, animated altitude shot with one hero cut-in (shot 11); (5) end on the heater with the sleeping phone, no black last frame (shot 15); (6) subscribe overlay small and visible at 1-4 s (`--start 1.0`, checked in frames); (7) the YouTube description gets a safety line: "Don't try this: boiling water can burn." The battery cutaway (shot 10) is also painted in-scene with feathered edges, with no plain boxed panel. Plates unchanged.
 
 ## Improvements over the baseline (CREATIVE_GUIDE section 0, 12 points)
 
