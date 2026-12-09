@@ -247,7 +247,7 @@
      "visuals": "Glittering riverbank plate, a stuck foot with a car-lift comparison gag (a tiny crane tries to lift a car), grains liquefying as he wiggles, a vulture and a passing hiker reacting, the tide creeping in, a final float-out on his back.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i1",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796673253
     },
     "i2": {
@@ -269,7 +269,7 @@
      "visuals": "Cracking slab line across a slope, a tumbling hero among snow blocks, a balloon pack inflating, a cutaway of grains with nuts and beans sorting, beeping transceiver search, shovelling rescue.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i3",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796673253
     },
     "i4": {
@@ -280,7 +280,7 @@
      "visuals": "Split view of the Sun and Earth with a light beam crawling across, the hero finishing lunch with a countdown timer, a sudden blackout, the Moon switching off, Earth sliding off its orbit in a long shot, ice forming on the picnic.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i4",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796673253
     },
     "i5": {
@@ -291,7 +291,7 @@
      "visuals": "Rain-lashed highway, the bolt route glowing around the car body like a shell, hair standing up, dashboard going wild, tires smoking, a friend leaning outside, a rubber tire wrongly crowned, then crossed out.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i5",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796673253
     },
     "i7": {
@@ -302,7 +302,7 @@
      "visuals": "Tiny capsule against a black sky with a curved blue Earth; the suit visibly puffing; a speedometer-style dial in the sky; a shock-wave ripple on his suit as he crosses Mach 1; the camera spinning with him, then the sky turning from black to blue; a small mission-control scene with a mentor voice in his ear (Kittinger).",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i7",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796682458
     },
     "i8": {
@@ -324,7 +324,7 @@
      "visuals": "A giant brown rivet-popping tank, a rolling amber wave swallowing carts, horses and a trolley; hero stuck to a boot and losing a shoe; a streetlight rescue; syrup stringing off everything; a time-lapse of the wave thickening and 'freezing' the scene; seagulls stuck to it; brown harbour at the end.",
      "cost": "~850 ElevenLabs credits (one take, ~135 words ≈ 850 characters), $0 cash",
      "id": "i9",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796682458
     },
     "i10": {
@@ -335,7 +335,7 @@
      "visuals": "Green storm sky and a rotating wall cloud; a mobile home peeled open; hero spinning inside the funnel among flying objects (a lamp, a chair, a cow); a debris-ball radar-style inset; slow-motion landing in a field; the hero's dazed grin as he walks back across a wrecked yard.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i10",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796682458
     },
     "i11": {
@@ -346,7 +346,7 @@
      "visuals": "Cross-section of the Earth with layers (crust, mantle, glowing core) as the set; hero in a seat with a speedometer; floating objects when weightless in the middle; a glowing orange core passing; tiny cutaway of a subway-style tunnel train for the 'any chord' reveal; the hero grabbing the lip at the top and a fast reverse.",
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "id": "i11",
-     "status": "offered",
+     "status": "skipped",
      "created": 1796682458
     },
     "i13": {
@@ -1493,7 +1493,7 @@
      "id": "ep19",
      "idea": "i18",
      "title": "What if your legs doubled in size with every step?",
-     "status": "review",
+     "status": "cancelled",
      "scripts": [
       {
        "title": "What if your legs doubled in size with every step?",
@@ -1707,6 +1707,10 @@
       [
        1796777413,
        "video v1 ready"
+      ],
+      [
+       1796860683,
+       "retired: Minute Mayhem is now historical (never published)"
       ]
      ],
      "failed_job": "script-ep19-1",
@@ -1720,7 +1724,7 @@
      "id": "ep25",
      "idea": "i22",
      "title": "What if the ground under your street suddenly disappeared?",
-     "status": "review",
+     "status": "cancelled",
      "scripts": [
       {
        "title": "What if the ground under your street suddenly disappeared?",
@@ -2003,6 +2007,10 @@
       [
        1796767254,
        "video v2 ready"
+      ],
+      [
+       1796860683,
+       "retired: Minute Mayhem is now historical (never published)"
       ]
      ],
      "stage": "assembly",
@@ -2016,7 +2024,7 @@
      "id": "ep31",
      "idea": "i28",
      "title": "What if your car stalled on the train tracks?",
-     "status": "review",
+     "status": "cancelled",
      "scripts": [
       {
        "title": "What if your car stalled on the train tracks?",
@@ -2289,6 +2297,10 @@
       [
        1796785117,
        "video v2 ready"
+      ],
+      [
+       1796860683,
+       "retired: Minute Mayhem is now historical (never published)"
       ]
      ],
      "stage": "assembly",
@@ -2634,7 +2646,7 @@
      "id": "ep43",
      "idea": "i38",
      "title": "What if a bridge started dancing while you drove across?",
-     "status": "review",
+     "status": "cancelled",
      "scripts": [
       {
        "title": "What if a bridge started dancing while you drove across?",
@@ -2881,6 +2893,10 @@
       [
        1796837089,
        "video v2 ready"
+      ],
+      [
+       1796860683,
+       "retired: Minute Mayhem is now historical (never published)"
       ]
      ],
      "stage": "assembly",
@@ -2993,6 +3009,7 @@
   "json-fix-1",
   "visibility-404-1",
   "plates-ref-1",
-  "claude-limit-1"
+  "claude-limit-1",
+  "history-pivot-1"
  ]
 }
