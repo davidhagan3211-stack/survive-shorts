@@ -1781,7 +1781,7 @@
      "id": "ep31",
      "idea": "i28",
      "title": "What if your car stalled on the train tracks?",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "What if your car stalled on the train tracks?",
@@ -1911,6 +1911,70 @@
        },
        "created": 1796783479,
        "cost_text": "760 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "What if your car stalled on the train tracks?",
+       "description": "A freight train at 55 mph needs a mile or more to stop, and it can't swerve. If your car stalls on a level crossing, get everyone out and away at once, run at an angle in the direction the train is coming from, then call the number on the blue emergency sign. Sources: https://www.transportation.gov/stop-trains-cant https://oli.org/sites/default/files/2019-09/7_Steps_for_Highway-Rail_Grade_Crossing_Safety_OLI.pdf https://www.fmcsa.dot.gov/7-steps-print-files-english https://www.nhtsa.gov/campaign/railroad-crossing",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#trainsafety",
+        "#railroadcrossing",
+        "#safety"
+       ],
+       "sources": [
+        {
+         "claim": "A train at 55 mph needs a mile or more to stop",
+         "url": "https://www.transportation.gov/stop-trains-cant"
+        },
+        {
+         "claim": "Trains are locked to the rails and cannot swerve",
+         "url": "https://oli.org/sites/default/files/2020-04/Key-Safety-Tips-for-Law-Enforcement.pdf"
+        },
+        {
+         "claim": "If a vehicle stalls on a crossing, get everyone out and away immediately",
+         "url": "https://www.nhtsa.gov/campaign/railroad-crossing"
+        },
+        {
+         "claim": "Move away at a 45-degree angle in the direction the train is coming from, to avoid debris",
+         "url": "https://www.fmcsa.dot.gov/7-steps-print-files-english"
+        },
+        {
+         "claim": "The blue sign lists the railroad phone number and crossing ID; calling lets the railroad warn trains",
+         "url": "https://oli.org/sites/default/files/2019-09/7_Steps_for_Highway-Rail_Grade_Crossing_Safety_OLI.pdf"
+        }
+       ],
+       "issues": "Fix round 1 only, none after. The side-view train on the meadow plate (9-18 s) is rotated onto the track with a contact shadow but still reads slightly tilted and larger than the track; the new flat-track plate was not available. Pitches are small green boxes with a groundskeeper and dog. Debris/crash flash enlarged but short. Static interior shots have no camera drift. Voice slowed with atempo 0.92 (about 147 wpm). Subscribe overlay applied at 1.0 s (not visually inspected on the sheet). The sign's phone and crossing numbers are fictional placeholders.",
+       "ref": {
+        "run_id": "48213766793",
+        "artifact": "studio-video-ep31-v2"
+       },
+       "duration": 57.666667,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 58,
+        "creative_problems": [
+         "Pictures drift 2-5 s behind the voice from about 23 s on. The crash and debris appear at 37-39 s while the narrator says 'find the blue sign' (35.8-37.9). The sign first appears at 40.5 s, but the phone and crossing numbers are spoken at 38-40 s. The sign highlights (42-44.5 s) land on 'call it' and 'the train thunders'. The dispatcher appears at 46.5-48.5 s, but 'Call it, and the railroad can alert approaching trains' ends at 43.7 s.",
+         "The train passes the crossing at about 49-52 s, but 'The train thunders through' is spoken at 43.7-45.7 s. The deadpan hero ending shows from about 53 s, but 'Cars are replaceable. You aren't.' is spoken at 47.3-50.5 s.",
+         "49.5-52 s: the train passing the crossing is crude flat coloured polygons (blue, yellow, green, red slabs). It looks like a placeholder or mock and is not integrated into the scene. This is the payoff shot.",
+         "9-18 s: the side-view train is still tilted on a sloped plate and does not sit on rails (the v1 problem remains). The football pitches are tiny green boxes that barely read as fields. The groundskeeper and dog are barely visible.",
+         "21-24.5 s: the top-down shot is a long static hold with a small 'NOPE' arrow that is hard to read.",
+         "36-37 s: the debris is still a faint, tiny ghost outline. The crash is small, and the pieces do not fan out clearly in the train's direction.",
+         "30-31 s: the 'even if no train is in sight' beat is weak. The 4-6 s and 25-26 s close-ups are dark, and the 4-6 s one is cropped awkwardly.",
+         "The like + subscribe overlay cannot be seen on the sheet at 1-4 s, and meta.json admits it was not visually inspected. Presence is unconfirmed.",
+         "The sign shows a fake '1-800-555-0142' and '123 456 A' on a video that teaches real safety. The video does not say they are examples, which could mislead viewers.",
+         "The long static plates still have little camera drift. The video runs about 58 s, which is fine, but the 17-21 s cab and horn shots work well while later shots feel like a slideshow."
+        ],
+        "fix_notes": "Version 2 (pictures, timing, captions and metadata only; the narration stays):\n\n1. Retime every shot to the word timings. Use these start times.\n- Barrier, lights and train coming: 2.5-7.5 s.\n- 55 mph train: 7.5-12.5 s.\n- Mile line: 11-14.9 s.\n- Football fields: 12.5-14.9 s.\n- Horn and cab: 14.9-16.5 s.\n- 'It still can't stop': 16.5-18.3 s.\n- Top-down swerve: 18.3-23.6 s.\n- 'Forget the car, get everyone out': 23.6-27.3 s.\n- Run at 45 degrees: 27.3-32.0 s.\n- Debris and crash: 32.0-35.8 s.\n- Blue sign close-up: 35.8-37.9 s.\n- Phone number highlight: about 38.0 s.\n- Crossing number highlight: about 39.5 s.\n- Call and dispatcher beat: 40.3-43.7 s.\n- Train thunders through: 43.7-45.7 s.\n- Hero watching from safety: 45.7-47.3 s.\n- Deadpan 'Cars are replaceable. You aren't': 47.3-50.5 s, holding to the end.\n\n2. Replace the polygon train at 49-52 s with a properly drawn train. Use the same locomotive and wagon art as the 7-9 s shot. Add motion blur and wind on the barrier, and show the car already behind the wagons. If no good asset exists, use the rail-level plate with the headlight rushing at the camera, then a wagon-side streak.\n\n3. For 9-18 s, use a level-track plate, or rotate and scale the train so its wheels sit exactly on the rail line. Draw the football pitches larger, with white lines and goalposts. Make the groundskeeper and dog clearly visible.\n\n4. For the 36-37 s debris, make the pieces large and fanning clearly in the train's direction, with a bigger crash flash. Time it to 32-35.8 s.\n\n5. Shorten the top-down hold to about 3 s and enlarge the 'NOPE' bounce. Brighten the dark close-ups at 4-6 s and 25-26 s, and re-crop the key turn so the wheel is off his face.\n\n6. Add a slow push or drift to all static plates. Confirm the subscribe overlay at about 1 s, small, near the top, and check it on a frame.\n\n7. Add 'example number' to the sign, or blur the digits. Add 'example numbers' to the description.",
+        "summary": "Facts pass: the claims match the DOT, OLI, NHTSA and FMCSA sources. Creative scores 58 (below 75). From about 23 s the pictures lag the narration by 2-5 s, the train-passing payoff is crude flat polygons, the 9-18 s train is still tilted, and the subscribe overlay is not visible on the sheet.",
+        "pass": false
+       },
+       "created": 1796785117,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -1986,6 +2050,10 @@
       [
        1796783699,
        "stage assembly"
+      ],
+      [
+       1796785117,
+       "video v2 ready"
       ]
      ],
      "stage": "assembly",
@@ -1993,16 +2061,11 @@
      "stage_at": 1796783699,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48213766793",
      "run_id": "48213766793",
-     "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only; the narration is fine. (1) 9-18 s: seat the train on the rails. Rotate and scale it so its wheels sit on the plate's track line, add a contact shadow and a grade, or switch to the rail-level or top-down plate. Add a groundskeeper and dog to the first pitch. Draw the pitches larger, with white yard lines and goalposts. (2) 4-6 s: re-crop the key-turn close-up so the wheel doesn't cover his face. (3) 35-37 s: make the debris pieces larger and clearly fanning in the train's direction, with a bigger crash flash. (4) 38-44 s: add a slow push or rack focus on the sign, and highlight the phone line, then the crossing number, as they are spoken. Add a hero or phone beat. (5) Confirm the subscribe overlay shows at about 1 s, small, near the top. (6) Add some motion (camera drift) to the long static plates. Keep the facts and metadata unchanged.",
-      "auto": true
-     }
+     "auto_fixed": true
     }
    },
    "queue": [],
-   "active": "ep31",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
