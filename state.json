@@ -2409,7 +2409,8 @@
       }
      ],
      "youtube": {
-      "publish_at": 1796817600
+      "publish_at": 1796817600,
+      "sha": "bd9d7c3e88dc66b7"
      },
      "analytics": {},
      "created": 1796806912,
