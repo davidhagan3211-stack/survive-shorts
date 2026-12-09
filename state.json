@@ -1781,7 +1781,7 @@
      "id": "ep31",
      "idea": "i28",
      "title": "What if your car stalled on the train tracks?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your car stalled on the train tracks?",
@@ -1970,10 +1970,14 @@
       [
        1796783479,
        "v1 failed the quality gate: automatic correction queued"
+      ],
+      [
+       1796783480,
+       "production v2 dispatched"
       ]
      ],
-     "stage": "assembly",
-     "dispatched_at": 1796777417,
+     "stage": null,
+     "dispatched_at": 1796783480,
      "stage_at": 1796782056,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48199571703",
      "run_id": "48199571703",
@@ -1985,10 +1989,8 @@
      }
     }
    },
-   "queue": [
-    "ep31"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep31",
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
