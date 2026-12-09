@@ -211,7 +211,7 @@
   "ideas-1796824803-14": {
    "id": "ideas-1796824803-14",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796824803,
    "slot": 1,
@@ -632,6 +632,76 @@
      "created": 1796806872,
      "slot": 0,
      "date": "2026-12-09"
+    },
+    "i38": {
+     "title": "What if a bridge started dancing while you drove across?",
+     "hook": "The bridge was moving like a ribbon, and you were still on it.",
+     "concept": "In 1940 the Tacoma Narrows Bridge, nicknamed Galloping Gertie, began twisting in a steady 42 mph wind. The hero abandons the car and crawls along the kerb toward the tower while the deck twists in waves. A light wind can wreck a heavy steel bridge because the wind pushes in time with the deck's own swing, and the deck feeds energy back each cycle until it tears itself apart.",
+     "why": "The premise is visible in two seconds: a road that ripples like a rubber band. Each new twist makes the crawl harder, and the viewer wants to see the full collapse. The payoff is the surprise that a gentle wind is enough, plus a rewatchable \"the deck twists\" demo and the lesson engineers took from it.",
+     "visuals": "A long road deck rolling in waves under the hero. A car sliding sideways and a streetlight swinging. Hero crawling along the kerb. Cables snapping. A cartoon swing and a push-in-time demo (pushing a child's swing) as the aha moment. Tower and dark water below. Final shot of the deck falling into the Narrows.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 88,
+     "id": "i38",
+     "status": "offered",
+     "created": 1796824868,
+     "slot": 1,
+     "date": "2026-12-09"
+    },
+    "i39": {
+     "title": "What if a lake suddenly breathed out a deadly cloud?",
+     "hook": "The lake was calm, until it exhaled.",
+     "concept": "In 1986 Lake Nyos in Cameroon released a huge cloud of carbon dioxide that had built up in its deep water. The gas is heavier than air, so it rolled down the valleys like invisible water. The hero spots the signs, such as a fizzing lake and animals dropping, and climbs uphill to stay above the cloud. A lit candle drops and goes out to show the cloud is there. Today pipes in the lake vent the gas slowly.",
+     "why": "It is a mystery at once: what could be invisible and still beat you? The viewer learns a rule (gas pools low, so go high) and is rewarded with a clever fix at the end. Escalation comes from the cloud's rate of travel, and the vent pipe makes a satisfying ending.",
+     "visuals": "Still green-blue crater lake that suddenly boils. White mist pouring over the rim and down the valley like milk. A candle going out as the mist reaches it. Hero scrambling up a slope and a tree while the cloud fills the village below, with only rooftops sticking out. Vent pipe fountain in the lake at the end.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 84,
+     "id": "i39",
+     "status": "offered",
+     "created": 1796824868,
+     "slot": 1,
+     "date": "2026-12-09"
+    },
+    "i40": {
+     "title": "What if a humpback whale swallowed you whole?",
+     "hook": "One second you were paddling. The next, everything went dark.",
+     "concept": "In February 2025 a kayaker in Chilean Patagonia was briefly engulfed by a lunge-feeding humpback whale, then released unharmed. The hero paddles through a boil of fish and sea birds, which is the warning sign, then goes dark inside the mouth. Humpbacks gulp huge amounts of water and fish through baleen and have a throat only about the size of a grapefruit, so a person can't be swallowed and the whale pushes the water out.",
+     "why": "The opener is a genuine surprise: a whale mouth closing around the hero. The \"how it really works\" turn is a payoff that replaces fear with wonder. It also answers a question many people have always wondered about.",
+     "visuals": "Birds diving and fish boiling around a small yellow kayak. A huge mouth rising from underneath with a pleated throat. Inside view with baleen like a giant comb and a stream of water, krill and the kayak. A whale-sized grapefruit throat gag. The kayak spat out and bobbing upright.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 81,
+     "id": "i40",
+     "status": "offered",
+     "created": 1796824868,
+     "slot": 1,
+     "date": "2026-12-09"
+    },
+    "i41": {
+     "title": "What if you shrank to the size of an ant and fell off a roof?",
+     "hook": "You were three millimetres tall, and the roof was a very long way down.",
+     "concept": "The hero shrinks and steps off a roof to prove a point from J.B.S. Haldane's 1926 essay: a mouse dropped down a mine shaft walks away, a man is broken. Air resistance scales with surface area while weight scales with volume, so tiny bodies float down at a gentle terminal speed. The hero parachutes down on a dandelion-like drift, then must handle a raindrop, which is as big as a bowling ball and held together by surface tension.",
+     "why": "It is a playful what-if with a big, surprising reversal: falling gets safer as you shrink. The new problems at each size (a raindrop that sticks to you, a cat paw looming) give escalation every few seconds. The viewer learns the scaling rule and can test it themselves.",
+     "visuals": "Hero shrinking next to a sugar cube, then a giant blade of grass world. A step off a tall gutter with a slow, floaty fall past giant leaves and a spider web. A cat-size shadow. A raindrop trap with a wobbly skin. A size comparison of falling mouse, man and horse.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 78,
+     "id": "i41",
+     "status": "offered",
+     "created": 1796824868,
+     "slot": 1,
+     "date": "2026-12-09"
+    },
+    "i42": {
+     "title": "What if a fire spun into a tornado right behind you?",
+     "hook": "The fire had stopped being a fire. It was now a tornado.",
+     "concept": "In July 2018 the Carr Fire in Redding, California, produced a fire whirl rated by the National Weather Service at about EF3 strength, with winds estimated above 143 mph. The hero sees the signs: a tall column of smoke and a roaring updraft pulling in air. The fire's heat makes the air rise and the surrounding wind makes it spin, like a skater pulling in her arms. Standard wildfire safety advice is to leave early, in the direction away from the fire, and never to wait.",
+     "why": "The collision of two things that don't belong together, fire and a tornado, makes people stop. The viewer wants to know how fire can spin and whether it can really happen. The payoff is the plain physics of a skater spinning faster, plus the one rule that works: leave early.",
+     "visuals": "A big flame wall at sunset and a rising orange column. A spinning column of flame lifting a trampoline, garden chairs and roof tiles. Hero running to a car with an early evacuation bag. A skater spin diagram as the explainer. Final shot of the orange column dissolving into ash.",
+     "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
+     "score": 69,
+     "id": "i42",
+     "status": "offered",
+     "created": 1796824868,
+     "slot": 1,
+     "date": "2026-12-09"
     }
    },
    "batches": [
@@ -724,6 +794,21 @@
      "slot": 0,
      "date": "2026-12-09",
      "closed": "you picked #3"
+    },
+    {
+     "id": "ideas-1796824803-14",
+     "ids": [
+      "i38",
+      "i39",
+      "i40",
+      "i41",
+      "i42"
+     ],
+     "at": 1796824868,
+     "reason": "daily",
+     "sent_at": 1796824868,
+     "slot": 1,
+     "date": "2026-12-09"
     }
    ],
    "episodes": {
@@ -2538,7 +2623,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-09",
-   "counter": 37,
+   "counter": 42,
    "ledger": [
     {
      "ep": "ep12",
