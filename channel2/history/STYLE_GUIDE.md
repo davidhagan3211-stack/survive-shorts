@@ -64,3 +64,33 @@ Fonts: Inter (OFL) to be vendored into the repo so GitHub runners render identic
 Our v1 is cleaner and flatter. Still to reach their level: richer painted, textured environments (light, haze,
 depth blur); more head shapes and body types; dynamic close-up compositions and perspective; animated fire, smoke
 and crowds; a polished motion library. These are the next build steps before the demo, judged on rendered frames.
+
+## 9. Direction rules for every new episode (user, 2026-12-09, after Pig War ~7.8/10; permanent)
+
+The engine is kept as it is (consistent across periods). From now on, improvement comes from direction, not infrastructure.
+Before the full render, check every shot against this list in a `--frames` strip.
+
+1. **Poses:** at most half of the shots have characters square to the camera. Use `person({turn})`: 0 front, 0.5
+   three-quarter, 1 profile (`flip` turns them the other way), plus `back` for over-the-shoulder shots. Two characters
+   in a shot face each other (profile or three-quarter), not the viewer.
+2. **Interaction:** every scene with two or more people has physical contact or a reaction between them: a shove,
+   a handshake, a grab, a pass of the key object, one reacting to what the other just did. No lone narrator poses.
+3. **Full-body acting:** every expression change comes with the body: lean, arms, squash, jump, slump. A face change
+   with a still body does not count.
+4. **Inside the world:** at least two shots per episode place the camera inside the historical setting (on a deck,
+   in a trench, inside the room, in the ranks), with foreground objects framing the view.
+5. **Story-specific jokes:** at least three visual jokes that only work in this story. The story's key animal or
+   object is a character with its own reactions and timing, not a prop.
+6. **Composition:** no more than two centred, symmetric shots in a row. Vary the set (a new place or angle per beat),
+   the horizon height and the subject's side of the frame.
+7. **Labels:** at most one name/fact badge on screen at a time, only when the viewer needs it (first appearance of
+   a person, a number they must remember, a FACT/PARAPHRASED marker required for accuracy). No decorative labels.
+8. **Frame 0:** the most extraordinary image of the episode, mid-action, readable with the sound off.
+9. **Transitions:** each cut is motivated: match cut on shape or motion, a whip pan, a zoom into an object or map, a
+   push through a door or window. Avoid plain hard cuts between unrelated wide shots.
+10. **Subscribe overlay:** in a quiet gap between beats, after the hook (about 8-16 s), never over a reveal, a joke's
+    payoff, a key number or a name badge. Chosen per episode from the word timings.
+11. **Accuracy is unchanged:** every narrated claim and on-screen number sourced in `FACTS_<episode>.md`; comedy only
+    in the pictures; disputed details left out.
+12. **Efficiency:** reuse the cast, sets and props; new assets only when the story needs them; check stills, not full
+    renders, until the last pass.

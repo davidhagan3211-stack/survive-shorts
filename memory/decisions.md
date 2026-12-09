@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-09 [MM] Pig War demo ~7.8/10: keep the history engine; no Pig War revision. Future episodes follow the direction rules in channel2/history/STYLE_GUIDE.md section 9 (turned poses, interaction, full-body acting, immersive views, story jokes, fewer labels, frame-0 hook, motivated transitions, subscribe overlay in a quiet gap after the hook).
 - 2026-12-09 [MM] Historical pivot explored (reference @heyhistorically, own identity, same channel name/login): MM automatic production PAUSED via studio state; nothing deleted; ATW unaffected; plan + tech evaluation in channel2/history/PLAN.md; private demo first, no public upload or spending without approval.
 - 2026-12-09 [MM] From ep38: "entertainment, not a presentation" (CREATIVE_GUIDE section 0): extraordinary event in the first 2 s, hero objective, facts through obstacles, no static diagrams/geography, surprising payoff, no repeated closing scenes; subscribe overlay at 8 s (was 1 s; gate.py flags < 6 s). Ep37's 6/10 was a PREDICTION: tested by real analytics (BASELINE.md hypotheses). No re-render of ep37.
 - 2026-12-08 [all] Project memory system: slim root CLAUDE.md + folder CLAUDE.md + `memory/` + `recall.py`; Obsidian not adopted (see README.md).

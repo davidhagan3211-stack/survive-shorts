@@ -92,18 +92,23 @@ export function head(c, u, r, skin, expr, gaze = [0, 0], opts = {}) {
     c.bezierCurveTo(r * 0.98, r * 0.85, r * 0.55, r * 1.0, 0, r * 1.0);
     c.bezierCurveTo(-r * 0.55, r * 1.0, -r * 0.98, r * 0.85, -r * 1.0, r * 0.25);
     c.bezierCurveTo(-r * 1.02, -r * 0.35, -r * 0.75, -r * 1.02, 0, -r * 1.02); c.closePath(); };
-  for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.98, r * 0.18, r * 0.2, r * 0.26, 0, 0, 7); fillStroke(c, u, skin, LINE.main * 0.8); }
+  const k = clamp01(opts.turn || 0);                 // 0 front, 0.5 three-quarter, 1 profile (facing +x; use flip for -x)
+  for (const s of [-1, 1]) if (s < 0 ? k < 0.35 : k < 0.6) { c.beginPath(); c.ellipse(s * r * 0.98, r * 0.18, r * 0.2, r * 0.26, 0, 0, 7); fillStroke(c, u, skin, LINE.main * 0.8); }
   egg(); fillStroke(c, u, skin);
+  if (k >= 0.35) { c.beginPath(); c.ellipse(-r * (0.98 - 0.85 * k * k), r * 0.18, r * 0.17, r * 0.24, 0, 0, 7); fillStroke(c, u, skin, LINE.main * 0.8);
+    c.beginPath(); c.arc(-r * (0.98 - 0.85 * k * k), r * 0.18, r * 0.08, -1.2, 1.4); stroke(c, u, LINE.inner * 0.8, shade(skin, 0.7)); }
   c.save(); egg(); c.clip(); c.beginPath(); c.rect(-2 * r, -2 * r, 4 * r, 4 * r); c.ellipse(-r * 0.18, -r * 0.12, r * 1.08, r * 1.12, 0, 0, 7, true); c.fillStyle = 'rgba(31,35,64,0.13)'; c.fill('evenodd'); c.restore();
   if (e.blush) for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.55, r * 0.42, r * 0.17, r * 0.1, 0, 0, 7); c.fillStyle = 'rgba(239,91,76,0.35)'; c.fill(); }
-  const er = r * 0.2 * (e.eyeK || 1), ey = r * 0.02;
-  for (const s of [-1, 1]) eye(c, u, s * r * 0.36, ey, er, e, s, gaze);
-  for (const s of [-1, 1]) { const b = s > 0 && e.browR ? e.browR : e.brow; brow(c, u, s * r * 0.36, ey, er, b[0], b[1], s); }
-  c.beginPath(); c.ellipse(r * 0.02, r * 0.32, r * 0.13, r * 0.1, 0, 0, 7); fillStroke(c, u, shade(skin, 0.88), LINE.inner);
+  c.save(); c.translate(k * r * 0.42, 0); c.scale(1 - 0.32 * k, 1);   // features slide toward the facing side and squeeze
+  const er = r * 0.2 * (e.eyeK || 1), ey = r * 0.02, far = s => s < 0 && k > 0.8;
+  for (const s of [-1, 1]) if (!far(s)) eye(c, u, s * r * 0.36 * (s < 0 ? 1 - 0.4 * k : 1), ey, er * (s < 0 ? 1 - 0.3 * k : 1), e, s, gaze);
+  for (const s of [-1, 1]) if (!far(s)) { const b = s > 0 && e.browR ? e.browR : e.brow; brow(c, u, s * r * 0.36 * (s < 0 ? 1 - 0.4 * k : 1), ey, er, b[0], b[1], s); }
+  c.beginPath(); c.ellipse(r * 0.02 + k * r * 0.9, r * 0.32, r * (0.13 + 0.07 * k), r * 0.1, 0, 0, 7); fillStroke(c, u, shade(skin, 0.88), LINE.inner);
   if (opts.beard) { c.beginPath(); c.moveTo(-r * 0.8, r * 0.35); c.quadraticCurveTo(-r * 0.7, r * 1.45, 0, r * 1.5); c.quadraticCurveTo(r * 0.7, r * 1.45, r * 0.8, r * 0.35); c.quadraticCurveTo(r * 0.4, r * 0.75, 0, r * 0.7); c.quadraticCurveTo(-r * 0.4, r * 0.75, -r * 0.8, r * 0.35); fillStroke(c, u, opts.beard, LINE.main * 0.8); }
-  if (opts.sideburns) for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * r * 0.95, -r * 0.2); c.quadraticCurveTo(sd * r * 1.35, r * 0.4, sd * r * 0.95, r * 0.95); c.quadraticCurveTo(sd * r * 0.45, r * 0.85, sd * r * 0.25, r * 0.5); c.quadraticCurveTo(sd * r * 0.75, r * 0.4, sd * r * 0.72, -r * 0.1); c.closePath(); fillStroke(c, u, opts.sideburns, LINE.main * 0.8); }
+  if (opts.sideburns) for (const sd of [-1, 1]) if (!(sd > 0 && k > 0.6)) { c.beginPath(); c.moveTo(sd * r * 0.95, -r * 0.2); c.quadraticCurveTo(sd * r * 1.35, r * 0.4, sd * r * 0.95, r * 0.95); c.quadraticCurveTo(sd * r * 0.45, r * 0.85, sd * r * 0.25, r * 0.5); c.quadraticCurveTo(sd * r * 0.75, r * 0.4, sd * r * 0.72, -r * 0.1); c.closePath(); fillStroke(c, u, opts.sideburns, LINE.main * 0.8); }
   if (opts.moustache) { c.beginPath(); c.ellipse(-r * 0.17, r * 0.5, r * 0.22, r * 0.09, 0.25, 0, 7); c.ellipse(r * 0.17, r * 0.5, r * 0.22, r * 0.09, -0.25, 0, 7); fillStroke(c, u, opts.moustache, LINE.inner); }
-  mouth(c, u, 0, r * (opts.beard ? 0.7 : 0.62), r * 0.32, e.mouth);
+  mouth(c, u, k * r * 0.3, r * (opts.beard ? 0.7 : 0.62), r * 0.32 * (1 - 0.3 * k), e.mouth);
+  c.restore();
   if (e.sweat) { c.beginPath(); c.moveTo(r * 0.95, -r * 0.55); c.quadraticCurveTo(r * 1.15, -r * 0.2, r * 1.0, -r * 0.12); c.quadraticCurveTo(r * 0.82, -r * 0.2, r * 0.95, -r * 0.55); fillStroke(c, u, PAL.sky, LINE.inner); }
   if (e.steam) for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(sd * r * (1.1 + k * 0.22), -r * (0.7 + k * 0.28), r * (0.14 + k * 0.05), 0, 7); fillStroke(c, u, '#fffaf0', LINE.inner); }
   if (e.vein) { c.save(); c.translate(-r * 0.6, -r * 0.6); c.beginPath(); for (const a of [0, 1.57, 3.14, 4.71]) { c.moveTo(Math.cos(a) * r * 0.06, Math.sin(a) * r * 0.06); c.lineTo(Math.cos(a + 0.4) * r * 0.16, Math.sin(a + 0.4) * r * 0.16); } stroke(c, u, LINE.inner * 1.2, PAL.coral); c.restore(); }
@@ -176,16 +181,17 @@ function limb(c, u, x, y, len, a1, a2, w, col, end, endCol, flip) {
 }
 
 // A whole person. x, y = between the feet; h = height in px at u = 1 (head is ~42 % of it: big-head proportions).
+const clamp01 = v => Math.max(0, Math.min(1, v));
 export function person(c, u, p) {
   const h = p.h * u, r = h * 0.21 * (p.hr || 1), costume = COSTUME[p.costume] || COSTUME.farmer, skin = PAL.skins[p.skin ?? 1];
   const pose = { lean: 0, tilt: 0, armL: [0.2, -0.15], armR: [0.2, -0.15], legL: [0.12, 0], legR: [-0.12, 0], ...p.pose };
   const flip = p.flip ? -1 : 1;
   c.beginPath(); c.ellipse(p.x, p.y + h * 0.015, h * 0.22, h * 0.035, 0, 0, 7); c.fillStyle = 'rgba(31,35,64,0.22)'; c.fill();
   c.save(); c.translate(p.x, p.y); c.scale(flip, 1); c.rotate(pose.lean);
-  const hip = -h * 0.24, sh = -h * 0.5, tw = h * 0.3 * (p.bw || 1), legW = h * 0.075, armW = h * 0.06;
+  const tk = clamp01(p.turn || 0), hip = -h * 0.24, sh = -h * 0.5, tw = h * 0.3 * (p.bw || 1) * (1 - 0.28 * tk), legW = h * 0.075, armW = h * 0.06;
   const sleeve = costume.sleeve || skin;
   limb(c, u, tw * 0.32, sh + armW * 0.4, h * 0.13, pose.armR[0], pose.armR[1], armW, sleeve, 'hand', skin, 1);     // back arm
-  for (const [s, L] of [[-1, pose.legL], [1, pose.legR]]) limb(c, u, s * tw * 0.2, hip, h * 0.115, L[0], L[1], legW, costume.legs || skin, 'shoe', costume.shoes, s);
+  for (const [s, L] of [[-1, pose.legL], [1, pose.legR]]) limb(c, u, s * tw * 0.2 * (1 - 0.6 * tk), hip, h * 0.115, L[0], L[1], legW, costume.legs || skin, 'shoe', costume.shoes, s);
   const sk = costume.skirt ? 0.62 : 0.5, sy = hip + (costume.skirt ? h * 0.1 : 0);
   const torsoClip = () => { c.beginPath(); c.moveTo(-tw * 0.42, sh); c.quadraticCurveTo(-tw * 0.55, hip * 0.6, -tw * sk, sy);
     c.lineTo(tw * sk, sy); c.quadraticCurveTo(tw * 0.55, hip * 0.6, tw * 0.42, sh); c.closePath(); };
@@ -199,7 +205,7 @@ export function person(c, u, p) {
   if (costume.braces) for (const sd of [-1, 1]) { c.fillStyle = costume.braces; c.fillRect(sd * tw * 0.25 - h * 0.012, sh, h * 0.024, hip - sh); }
   if (costume.crossbelts && !p.back) for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * tw * 0.45, sh); c.lineTo(-sd * tw * 0.45, hip); c.lineWidth = h * 0.035; c.strokeStyle = costume.crossbelts; c.stroke(); }
   if (costume.belt) { c.fillStyle = costume.belt; c.fillRect(-tw, hip - h * 0.06, tw * 2, h * 0.04); }
-  if (costume.buttons) for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(tw * 0.08, sh + h * (0.06 + i * 0.05), h * 0.012, 0, 7); fillStroke(c, u, costume.buttons, LINE.inner * 0.6); }
+  if (costume.buttons) for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(tw * (0.08 + 0.3 * tk), sh + h * (0.06 + i * 0.05), h * 0.012, 0, 7); fillStroke(c, u, costume.buttons, LINE.inner * 0.6); }
   if (costume.pockets && !p.back) for (const sd of [-1, 1]) { c.beginPath(); c.roundRect(sd * tw * 0.2 - tw * 0.11, sh + h * 0.06, tw * 0.22, h * 0.08, h * 0.01); fillStroke(c, u, shade(costume.torso, 0.93), LINE.inner * 0.8);
     c.beginPath(); c.moveTo(sd * tw * 0.2 - tw * 0.12, sh + h * 0.06); c.lineTo(sd * tw * 0.2 + tw * 0.12, sh + h * 0.06); c.lineTo(sd * tw * 0.2, sh + h * 0.085); c.closePath(); fillStroke(c, u, shade(costume.torso, 0.85), LINE.inner * 0.8);
     c.beginPath(); c.arc(sd * tw * 0.2, sh + h * 0.078, h * 0.007, 0, 7); c.fillStyle = PAL.mustard; c.fill(); }
@@ -218,7 +224,7 @@ export function person(c, u, p) {
   if (p.hy) c.scale(1, p.hy);
   if (p.back) { c.beginPath(); c.ellipse(0, 0, r, r * 1.02, 0, 0, 7); fillStroke(c, u, skin); for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(sd * r * 0.98, r * 0.18, r * 0.2, r * 0.26, 0, 0, 7); fillStroke(c, u, skin, LINE.main * 0.8); }
     c.beginPath(); c.ellipse(0, r * 0.1, r * 0.95, r * 0.8, 0, Math.PI * 1.02, Math.PI * 1.98); c.lineTo(r * 0.9, r * 0.3); c.quadraticCurveTo(0, r * 0.55, -r * 0.9, r * 0.3); c.closePath(); fillStroke(c, u, PAL.hair[p.hairCol ?? 1], LINE.inner); }
-  else head(c, u, r, skin, p.expr, p.gaze, { beard: p.beard, moustache: p.moustache, sideburns: p.sideburns });
+  else head(c, u, r, skin, p.expr, p.gaze, { beard: p.beard, moustache: p.moustache, sideburns: p.sideburns, turn: p.turn });
   if (p.hairStyle === 'wild' && !p.hat) { c.beginPath(); const N = 13; for (let k = 0; k <= N; k++) { const a = Math.PI * (1.0 + k / N), rr = k % 2 ? 1.32 : 0.98; c.lineTo(Math.cos(a) * r * rr * 1.02, Math.sin(a) * r * rr * 1.05 - r * 0.12); }
     c.quadraticCurveTo(r * 0.5, -r * 0.35, 0, -r * 0.55); c.quadraticCurveTo(-r * 0.5, -r * 0.3, -r * 1.0, -r * 0.12); c.closePath(); fillStroke(c, u, hc, LINE.inner * 1.2); }
   if (p.hairStyle === 'bald') { c.beginPath(); c.ellipse(-r * 0.3, -r * 0.7, r * 0.2, r * 0.08, -0.4, 0, 7); c.fillStyle = 'rgba(255,255,255,0.45)'; c.fill(); }
