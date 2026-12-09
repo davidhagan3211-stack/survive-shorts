@@ -18,7 +18,7 @@ async function page() { const p = await b.newPage({ viewport: { width: 1080, hei
 const p0 = await page(), dur = await p0.evaluate(() => window.duration), fps = +opt('fps', 30), N = Math.ceil(dur * fps);
 console.log(`duration ${dur.toFixed(2)} s, ${N} frames`);
 if (opt('events')) {                                   // --events OUT.json -> the episode's SFX + music cues for audio.py
-  fs.writeFileSync(opt('events'), JSON.stringify(await p0.evaluate(() => window.events()))); console.log('wrote', opt('events'));
+  fs.writeFileSync(opt('events'), JSON.stringify({ ...(await p0.evaluate(() => window.events())), duration: dur, overlay_at: await p0.evaluate(() => window.overlayAt()) })); console.log('wrote', opt('events'));
 } else if (opt('frames')) {                                    // --frames 1.0,5.3,... -> one strip of half-size stills
   const ts = opt('frames').split(',').map(Number), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fr'));
   for (const [i, t] of ts.entries()) fs.writeFileSync(path.join(tmp, `f${i}.jpg`), Buffer.from((await p0.evaluate(([t]) => window.frame(t, 0.5, 0.9), [t])).split(',')[1], 'base64'));

@@ -1,7 +1,7 @@
-You are producing a Channel 2 episode with our APPROVED method, unattended, inside GitHub Actions. The user approved
-this script and its budget in Telegram. Read first, in this order: channel2/CREATIVE_GUIDE.md (section 0 is
-binding), channel2/BASELINE.md, channel2/stories/cruise_overboard/SCRIPT_STORYBOARD.md and plan.json (the approved
-reference), channel2/artgen/cruise_plates.json (plate prompts and the shared style suffix).
+You are producing a Minute Mayhem HISTORY episode with our APPROVED method, unattended, inside GitHub Actions. The
+user approved this script and its budget (automatic production). Read first: channel2/history/STYLE_GUIDE.md
+(section 9 is binding), and the approved reference channel2/stories/prague_window_demo/plan.json with
+channel2/history/FACTS_prague_window.md.
 
 Episode record (approved script = the last entry of "scripts"; revision notes, if any, in "revision"):
 {EPISODE}
@@ -10,13 +10,18 @@ Story folder to create: channel2/stories/{SLUG}/  (if it already exists this is 
 notes ask for and keep everything else; never touch other stories).
 
 Write:
-1. channel2/stories/{SLUG}/plan.json: {"_doc": "...", "title": "...", "voice_text": "<the approved voice_text,
-   EXACTLY, word for word>"}. Never change the approved words: the user approved them and paid for them.
-2. channel2/stories/{SLUG}/SCRIPT_STORYBOARD.md: script, fact table with every source, 14-18 shot storyboard with
-   the words each shot lands on, what improves over the baseline (the 12-point list in CREATIVE_GUIDE section 0).
-3. channel2/artgen/{SLUG}_plates.json: 6-10 background plates (no people, no text) in the same format, model and
-   style suffix as cruise_plates.json, seeds unique, ids P_<name>. Only backgrounds: the hero, characters, props,
-   water, effects and diagrams are drawn in code later.
+1. channel2/stories/{SLUG}/plan.json: {"_doc": "Minute Mayhem history episode (automatic production).", "engine":
+   "history", "title": "...", "narration": "<the approved narration>", "voice_text": "<the approved voice_text,
+   EXACTLY, word for word>", "sources": [<the approved sources>]}. Never change the approved words: the user
+   approved them and they are paid for.
+2. channel2/history/FACTS_{SLUG}.md: the claim / status / on-screen table like FACTS_prague_window.md: every spoken
+   claim with its source and status (confirmed / accounts vary / paraphrased), what goes on screen, and the list of
+   comic inventions that stay in the pictures only. Re-check anything precise with web search.
+3. channel2/stories/{SLUG}/SCRIPT_STORYBOARD.md: the script, then a 12-16 shot storyboard (time-ish | what we SEE:
+   characters, poses (front / three-quarter / profile / back), the interaction, set, camera, the visual joke,
+   transition into the next shot | the words it lands on), the cast list (distinct silhouettes per STYLE_GUIDE),
+   the new sets/props needed (reuse channel2/history/engine first), and the quiet moment for the subscribe overlay
+   (after the hook, about 8-16 s, never over a reveal, payoff, key number or name badge).
 4. If this is a revision whose notes require DIFFERENT NARRATION, do not change plan.json: write
    channel2/stories/{SLUG}/needs_revoice.txt explaining why (a new take costs credits and needs the user's OK).
 

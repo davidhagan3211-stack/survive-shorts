@@ -6,7 +6,7 @@ name: c2-studio-publish
 run-name: studio ${{ inputs.action }} ${{ inputs.ep }} v${{ inputs.version }}
 on:
   push:                   # registration only; jobs skip on push
-    branches: [claude/keen-knuth-amfuv4]
+    branches: [main]
     paths: [".github/workflows/c2-studio-publish.yml"]
   workflow_dispatch:
     inputs:

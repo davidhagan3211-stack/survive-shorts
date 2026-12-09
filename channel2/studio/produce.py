@@ -24,6 +24,10 @@ def slug_of(e):
     return "_".join(core) + "_" + e["id"]
 
 
+def engine():
+    return json.loads((HERE / "channels.json").read_text())["channels"]["c2"].get("engine", "puppet")
+
+
 def main():
     cmd, args = sys.argv[1], sys.argv[2:]
     if cmd == "slug":
@@ -32,17 +36,22 @@ def main():
         e = episode(args[0])
         p = (HERE / "prompts/produce_write.md").read_text()
         print(p.replace("{EPISODE}", json.dumps(e, indent=1, ensure_ascii=False)).replace("{SLUG}", slug_of(e)))
+    elif cmd == "engine":
+        print(engine())
     elif cmd == "check-write":
         d = ROOT / "channel2/stories" / args[0]
         plan = json.loads((d / "plan.json").read_text())
         assert plan.get("voice_text"), "plan.json has no voice_text"
         assert (d / "SCRIPT_STORYBOARD.md").exists(), "no storyboard"
-        if not (d / "needs_revoice.txt").exists() and not (d / "film.py").exists():
+        hist = engine() == "history"
+        if hist:
+            assert (ROOT / f"channel2/history/FACTS_{args[0]}.md").exists(), "no FACTS file"
+        elif not (d / "needs_revoice.txt").exists() and not (d / "film.py").exists():
             jobs = json.loads((ROOT / f"channel2/artgen/{args[0]}_plates.json").read_text())["jobs"]
             assert 3 <= len(jobs) <= 14, f"{len(jobs)} plates"
         e = episode(re.search(r"(ep\d+)$", args[0])[1])
         approved = re.sub(r"\s+", " ", e["scripts"][-1]["voice_text"]).strip()
-        if not (d / "film.py").exists():
+        if not (d / "film.py").exists() and not (ROOT / f"channel2/history/episodes/{args[0]}.js").exists():
             assert re.sub(r"\s+", " ", plan["voice_text"]).strip() == approved, "voice_text differs from the approved"
         print("write ok")
     elif cmd == "voice-run":

@@ -186,6 +186,37 @@ def migrate(studio):
                                f"the film step runs again. From now on a usage limit pauses a production and "
                                f"resumes it after the reset instead of failing.", None)])
         studio.tick()
+    def r(st):                 # user 2026-12-10: historical stories replace the what-if format; retire the old ones
+        done = st.setdefault("migrations", [])
+        if "history-pivot-1" in done:
+            return None
+        done.append("history-pivot-1")
+        c = st["channels"].get("c2") or {}
+        gone = []
+        for e in c.get("episodes", {}).values():
+            if e["status"] in ("review", "draft", "saved", "script_ready", "researching", "queued", "publish_confirm",
+                               "selected", "script_failed"):
+                e["status"] = "cancelled"
+                e.setdefault("history", []).append([int(time.time()), "retired: Minute Mayhem is now historical (never published)"])
+                gone.append(e["id"])
+        c["queue"] = [x for x in c.get("queue", []) if x not in gone]
+        if c.get("active") in gone:
+            c["active"] = None
+        for i in c.get("ideas", {}).values():
+            if i["status"] in ("offered", "saved"):
+                i["status"] = "skipped"
+        for b in c.get("batches", []):
+            b.setdefault("closed", "retired: historical format")
+        for j in st["jobs"].values():
+            if j.get("status") == "queued" and (j.get("ep") in gone or j.get("kind") == "ideas"):
+                j["status"] = "cancelled"
+        return len(gone)
+    n = studio.store.transact(r, "studio: migration history-pivot-1")
+    if n is not None:
+        studio.flush([("send", f"🏛 Minute Mayhem is now a HISTORY channel. The {n} unpublished what-if videos were retired "
+                               f"(never published; nothing deleted from YouTube). Ideas, scripts, animation and the "
+                               f"quality gate now use the historical format and the approved 2D history engine. "
+                               f"Production stays paused until the new pipeline passes its verification run.", None)])
     for t in resumed or []:
         studio.flush([("send", f"🔧 Script bug fix deployed (structured output + validation + repair). Your "
                                f"selection was kept: writing the script for \"{t}\" again now (a few minutes); it "

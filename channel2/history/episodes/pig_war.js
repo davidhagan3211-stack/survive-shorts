@@ -285,6 +285,7 @@ function buildShots() {
   sfx(tBec, 'drum', 0.8); sfx(tOver2 - 0.1, 'skid', 1); sfx(tOver2 + 0.1, 'oink', 0.9);
 }
 
+export const overlayAt = () => 15.4;  // between "So he shot it" and the negotiation
 export function duration() { if (!END) buildShots(); return END; }
 export const events = () => { duration(); return { sfx: SFX, music: [[0, 'playful'], [T('soon') - 0.1, 'tense'], [T('but'), 'stop'], [T('refused'), 'playful'], [T('the', 53), 'mystery'], [T('because'), 'playful']] }; };
 export function draw(c, t) {

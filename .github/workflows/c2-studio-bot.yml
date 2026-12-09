@@ -6,7 +6,7 @@ name: c2-studio-bot
 run-name: studio bot (${{ github.event_name }})
 on:
   push:
-    branches: [claude/keen-knuth-amfuv4]
+    branches: [main]
     paths: ["channel2/studio/**", ".github/workflows/c2-studio-bot.yml"]
   workflow_dispatch:
     inputs:

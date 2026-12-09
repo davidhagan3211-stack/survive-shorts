@@ -33,7 +33,12 @@
    "creative_guide": "channel2/CREATIVE_GUIDE.md",
    "baseline": "channel2/BASELINE.md",
    "stories_dir": "channel2/stories",
+   "engine": "history",
+   "_engine_doc": "history = the code-drawn 2D history engine in channel2/history (user, 2026-12-10: historical stories replace the what-if format; plates and the puppet film are not used). Anything else = the old what-if puppet pipeline.",
    "history_extra": [
+    "HISTORY: The Defenestration of Prague (1618) - already uploaded by the user, never make it again",
+    "HISTORY: The Pig War (1859) - demo made",
+    "HISTORY: The Great Emu War (1932) - demo made",
     "plane_window: What if a plane window broke mid-flight?",
     "cruise_overboard: What would happen if you fell off a cruise ship at night?"
    ],

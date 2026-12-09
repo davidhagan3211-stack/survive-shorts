@@ -9,6 +9,7 @@ ep.setup({ words: Array.isArray(w) ? w : w.words, world });
 const cv = document.getElementById('c'), c = cv.getContext('2d');
 window.duration = ep.duration();
 window.events = () => ep.events ? ep.events() : null;
+window.overlayAt = () => ep.overlayAt ? ep.overlayAt() : null;
 window.frame = (t, scale = 1, q2 = 0.9) => { ep.draw(c, t);
   if (scale === 1) return cv.toDataURL('image/jpeg', q2);
   const o = document.createElement('canvas'); o.width = 1080 * scale; o.height = 1920 * scale; o.getContext('2d').drawImage(cv, 0, 0, o.width, o.height); return o.toDataURL('image/jpeg', q2); };

@@ -5,7 +5,7 @@ import urllib.error
 import urllib.request
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "davidhagan3211-stack/survive-shorts")
-REF = os.environ.get("STUDIO_REF", "claude/keen-knuth-amfuv4")
+REF = os.environ.get("STUDIO_REF", "main")
 
 
 def api(path, data=None, method=None):

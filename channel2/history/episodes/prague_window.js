@@ -284,6 +284,7 @@ function buildShots() {
   sfx(tBec, 'whoosh', 0.9); sfx(T('one', 58) + 0.2, 'whoosh', 0.6);
 }
 
+export const overlayAt = () => 7.3;   // the push-in to the castle: after the hook, before the doors burst
 export function duration() { if (!END) buildShots(); return END; }
 export const events = () => { duration(); return { sfx: SFX, music: [[0, 'tense'], [T('prague') + 0.6, 'playful'], [T('verdict'), 'stop'], [T('guilty'), 'hit'], [T('out', 25), 'tense'], [T('and', 31.5), 'stop'], [T('catholics'), 'playful'], [T('either'), 'tense'], [T('and', 49), 'playful'], [T('because'), 'tense']] }; };
 export function draw(c, t) {

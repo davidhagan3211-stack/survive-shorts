@@ -14,6 +14,7 @@ pass = every technical check passes AND no factual problem AND creative score >=
 If the review can't run (Claude unavailable), the gate FAILS: an unchecked video is never published.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -87,7 +88,19 @@ def technical(out, slug, info=None, filt=None):
     if blacks and max(blacks) > 1.5:
         probs.append(f"a black stretch of {max(blacks):.1f} s")
     film = ROOT / "channel2/stories" / slug / "film.py"
-    if not film.exists() or "subscribe" not in film.read_text():
+    if (ROOT / "channel2/history/episodes" / f"{slug}.js").exists():        # history engine (user, 2026-12-10)
+        try:
+            b = json.loads((Path(out) / "build.json").read_text())
+        except (OSError, ValueError):
+            b = {}
+        ov = b.get("overlay_at")
+        if ov is None:
+            probs.append("no like + subscribe overlay record (build.json from make_video.sh is missing)")
+        elif not 6 <= float(ov) <= 18:              # after the hook, in a quiet gap (user, 2026-12-09)
+            probs.append(f"the subscribe overlay starts at {ov} s; it must come after the hook, at about 8-16 s")
+        if not (Path(out) / "sheet.png").exists():
+            probs.append("the review sheet (sheet.png) is missing")
+    elif not film.exists() or "subscribe" not in film.read_text():
         probs.append("the like + subscribe overlay (channel2/overlay/subscribe.py) is not in film.py")
     else:                                         # user 2026-12-09: never over the opening hook
         m = re.search(r'"--start",\s*"?([\d.]+)', film.read_text())
@@ -163,7 +176,12 @@ def main():
     eid, slug, out, voice = sys.argv[1:5]
     from produce import episode
     from ai import AIError, ClaudeAI, ClaudeLimit
-    e = episode(eid)
+    if eid == "verify":           # pipeline test on an existing story (VERIFY_STORY=channel2/stories/<x>): no studio record
+        plan = json.loads((ROOT / os.environ["VERIFY_STORY"] / "plan.json").read_text())
+        e = {"title": plan["title"], "notes": [], "scripts": [{"narration": plan.get("narration", ""),
+                                                             "sources": plan.get("sources", [])}]}
+    else:
+        e = episode(eid)
     tech = technical(out, slug)
     try:
         ai = ClaudeAI(max_turns=60, timeout=2400)

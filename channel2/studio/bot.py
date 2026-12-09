@@ -41,10 +41,10 @@ COMMANDS = [          # the visible menu (user, 2026-12-07, later); /ideas /queu
     ("costs", "Credits and spending"), ("settings", "Schedule, limits, YouTube, advanced"),
 ]
 REPLY_HELP = ('Reply in plain words: 1-5 to pick an idea, "new" for 5 fresh ones, "skip" to skip this video, or send '
-              'your own idea ("What if ..."). Finished videos that pass the checks publish themselves. For a video '
+              'your own history topic ("The Pig War"). Finished videos that pass the checks publish themselves. For a video '
               'held back for you: "post", "schedule 6pm", "redo", "reject", or describe the changes.')
 REDO_NOTE = ("Redo: make a better version. Fix the weakest moments you can find (QC notes, pacing, clarity, mute "
-             "test, visuals timed to the voice); keep the approved story, narrator, hero and style.")
+             "test, visuals timed to the voice); keep the approved story, narrator, characters and style.")
 PICKS = {"1", "2", "3", "4", "5"}
 
 STAGES = {"started": "Production started", "assets": "Assets prepared", "assembly": "Assembly underway",
@@ -396,8 +396,8 @@ class Studio:
 
     def cmd_custom(self, _):
         self.store.transact(lambda st: st.__setitem__("pending_input", {"kind": "custom"}), "studio: wait custom")
-        self.flush([("send", "Send your topic in one message (for example: What if you were stuck in a lift for "
-                             "a week?). /start to cancel.", None)])
+        self.flush([("send", "Send your history topic in one message (for example: The Great Stink of London, "
+                             "1858). /start to cancel.", None)])
 
     def cmd_queue(self, _):
         c = self.ch(self.store.load())

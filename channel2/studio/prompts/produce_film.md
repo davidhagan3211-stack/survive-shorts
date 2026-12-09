@@ -1,33 +1,39 @@
-You are producing a Channel 2 episode with our APPROVED method, unattended, inside GitHub Actions (4 CPU cores, no
-GPU, ~4 hours left). Read first: channel2/CREATIVE_GUIDE.md (section 0 is binding), channel2/BASELINE.md,
-channel2/stories/{SLUG}/SCRIPT_STORYBOARD.md (this episode's plan), and study the approved reference code
-channel2/stories/cruise_overboard/film.py plus the libraries it uses (channel2/puppet/*.py incl. sea_props.py,
-studio/director/sound.py, music.py, finish.py, pop_captions, channel2/overlay/subscribe.py).
+You are animating a Minute Mayhem HISTORY episode with our APPROVED engine, unattended, inside GitHub Actions (4 CPU
+cores, no GPU, ~4 hours left). The bar is the approved Defenestration of Prague demo: match or beat it.
+
+Read first: channel2/history/STYLE_GUIDE.md (section 9 is binding), channel2/stories/{SLUG}/SCRIPT_STORYBOARD.md
+(this episode's plan), channel2/history/FACTS_{SLUG}.md, and study the approved reference episode
+channel2/history/episodes/prague_window.js (also pig_war.js) and the engine it uses: channel2/history/engine/*.js
+(style, character with person({turn, back, flip, expr, pose, tint}), cast, kit, map, sets, pnw, prague),
+player.html, render_video.mjs, audio.py, make_video.sh.
 
 Inputs ready for you:
-- voice take: {VOICE}/vo.mp3 + words.json (Joey; never commit them). Measure its wpm; if above 150, slow it with
-  ffmpeg atempo (>= 0.85) and divide every word time by the same factor (as the cruise episode did, 0.94).
-- painted plates: {PLATES} (one PNG per plate id; pick the best variant, copy to channel2/stories/{SLUG}/plates/).
+- voice take (already timed to ~140 wpm; never commit it): {VOICE}/vo.mp3 + {VOICE}/words.json
 - revision notes (empty for a first version): {NOTES}
 
-If channel2/stories/{SLUG}/film.py (and plates/) already exist, an earlier attempt was interrupted (for example by the Claude usage limit): continue from that work, check it, and finish it rather than starting over.
+If channel2/history/episodes/{SLUG}.js already exists, an earlier attempt was interrupted (for example by the
+Claude usage limit): continue from that work, check it, and finish it rather than starting over.
 
-Build channel2/stories/{SLUG}/film.py in the same structure as the cruise film (the shot list timed to the words,
-puppet hero locked: never redesign him; props in the shared libraries; selective SFX, no footsteps; beds + music;
-pop captions; overlay last at 8.0 s: `--start 8.0`, never over the opening hook). Follow CREATIVE_GUIDE.md section 0
-"Entertainment, not a presentation": the most extraordinary event in the first 2 s, constant visual development, the
-hero reacting physically, no static diagrams, no repeated closing scenes. Reuse existing props and add new ones to the shared libraries only by
-additions. Apply the 12 permanent improvements a little further than the cruise episode.
+Build channel2/history/episodes/{SLUG}.js in the same structure as prague_window.js: shots anchored to the spoken
+words with T(word, after), captions, mayhem meter, SFX events, music cues, `export const WORLD` if a map needs the
+10m world, and `export const overlayAt = () => <seconds>` (the quiet moment for the like + subscribe overlay: after
+the hook, about 8-16 s, never over a reveal, a payoff, a key number or a name badge). Never redesign the engine,
+the characters' look, the narrator or the visual identity. New sets, props and costumes go into the engine only as
+additions (new functions, or a new engine/<period>.js like prague.js); never change how an existing function draws.
+SFX kinds must exist in audio.py (add new synthesised kinds there only by additions). Follow STYLE_GUIDE section 9
+point by point (frame 0 mid-action; turned poses and interaction; full-body acting; two shots inside the setting;
+three story-only jokes; the key object; varied compositions; at most one label at a time; motivated transitions;
+accuracy: comedy only in pictures, every number and quote as in FACTS_{SLUG}.md).
 
-Work loop (keep within the time):
-1. Find plate landmarks with a grid sheet; render stills (--still) of every shot; look at them; fix.
-2. When a stage starts, report it: `python3 channel2/studio/cli.py progress {EP} assembly` before the full render.
-3. Full render: python3 channel2/stories/{SLUG}/film.py VOICE_DIR OUT_DIR  (about 15-20 min here).
-4. Review sheet (one frame per 0.5 s) - read it; fix the weakest shots; re-render only their frames (--frames,
-   then --keep). Maximum two fix rounds.
-5. Compress: ffmpeg -crf 26 -preset slow -c:a copy -movflags +faststart -> {OUT}/video.mp4 (must be < 48 MB),
-   and copy the sheet to {OUT}/sheet.png.
-6. Write {OUT}/meta.json: {"title": "<YouTube title, <= 70 chars, no clickbait lies>", "description": "<2-4
-   sentences + the sources as plain URLs>", "hashtags": ["#shorts", ...4-6], "sources": [{"claim":"","url":""}],
-   "issues": "<honest known issues, or empty>"}.
+Work loop (keep within the time; stills cost little, full renders take ~10 min):
+1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg
+   --frames t1,t2,... (8-12 frames per strip); read each strip and fix: framing, text in frame, faces not covered,
+   labels not overlapping, characters reading clearly, every sentence shown. Repeat until every shot is right.
+2. Report the stage: python3 channel2/studio/cli.py progress {EP} assembly
+3. Build the finished video: bash channel2/history/make_video.sh {SLUG} {VOICE} {OUT}  (renders, mixes sound,
+   adds the overlay at overlayAt, compresses under 48 MB, writes {OUT}/video.mp4, {OUT}/sheet.png, {OUT}/build.json).
+4. Read {OUT}/sheet.png (one frame per 0.5 s); fix the weakest shots with stills, then rebuild. Maximum two rebuilds.
+5. Write {OUT}/meta.json: {"title": "<YouTube title, <= 70 chars, true, no clickbait lies>", "description": "<2-4
+   sentences + the sources as plain URLs>", "hashtags": ["#shorts", "#history", ...4-6], "sources":
+   [{"claim":"","url":""}], "issues": "<honest known issues, or empty>"}.
 Never upload anything, never publish, never spend money, never change the approved narration. Reply DONE at the end.
