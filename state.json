@@ -2634,7 +2634,7 @@
      "id": "ep43",
      "idea": "i38",
      "title": "What if a bridge started dancing while you drove across?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if a bridge started dancing while you drove across?",
@@ -2719,14 +2719,18 @@
       [
        1796828562,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1796828565,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1796828565
     }
    },
-   "queue": [
-    "ep43"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep43",
    "last_ideas_date": "2026-12-09",
    "counter": 43,
    "ledger": [
