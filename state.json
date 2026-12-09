@@ -2634,7 +2634,7 @@
      "id": "ep43",
      "idea": "i38",
      "title": "What if a bridge started dancing while you drove across?",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "What if a bridge started dancing while you drove across?",
@@ -2746,6 +2746,62 @@
        },
        "created": 1796835597,
        "cost_text": "750 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "What if a bridge started dancing while you drove across?",
+       "description": "In 1940 the Tacoma Narrows Bridge twisted itself apart in a wind of only about 42 mph. A long, shallow deck, torsional flutter and a swing that pushes itself: here is why Galloping Gertie fell, and why engineers now test bridges in wind tunnels. Sources: https://wsdot.wa.gov/TNBHistory/Collapse.htm https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge https://wsdot.wa.gov/TNBhistory/bridges-failure.htm",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#history",
+        "#engineering",
+        "#tacomanarrows"
+       ],
+       "sources": [
+        {
+         "claim": "Wind about 42 mph; 600 ft section fell at 11:02; roadway tilted up to 28 ft; Coatsworth crawled about 150 yards; car fell with the span",
+         "url": "https://wsdot.wa.gov/TNBHistory/Collapse.htm"
+        },
+        {
+         "claim": "Long, shallow, flexible deck weak in torsion; torsional flutter (self-excited), not simple resonance",
+         "url": "https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge"
+        },
+        {
+         "claim": "Wind-tunnel model testing became standard after the failure",
+         "url": "https://wsdot.wa.gov/TNBhistory/bridges-failure.htm"
+        }
+       ],
+       "issues": "Narration used as delivered (151 wpm, 53.3 s; not slowed, so the pictures hit the revision timings). Collapse is a stylised cartoon: whipping cables are simple thick lines and the falling slab is flat. Toy bridge in the closing shot is small. The Tacoma tower is a recoloured painted plate (grey), not an exact replica. The hero stands in for Coatsworth ('you').",
+       "ref": {
+        "run_id": "48356092060",
+        "artifact": "studio-video-ep43-v2"
+       },
+       "duration": 53.966667,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 66,
+        "creative_problems": [
+         "37.5-43.5 s: the collapse is the climax but is tiny and crude. The deck is a thin squiggle in the far distance, the cable whip is simple lines, and the falling slab is a flat dark shape. The 11:02 clock fills more of the frame than the event. The hero is barely visible in the lower right. It does not match the baseline's payoff.",
+         "43.5-45.7 s: the car sinks as a flat, lone silhouette in a teal void. It reads as a stock clip, not 'your car goes with it'. The hero is absent.",
+         "28.5-31 s: the underside shot is a teal ghost-truss diagram, with the hero tiny inside it. It reads as a static diagram or pasted graphic, and the hard truss triangles look like seams.",
+         "31-35 s: the 'swing' explanation is wind arrows plus a semi-transparent ghost kid over a dark cable plate. The cause-and-effect (twist changes the wind push) is not clear without the voice. The kid on the swing at 35-37.5 is a gag unrelated to the bridge visuals around it.",
+         "49-53 s: the closing shot is weak. The GERTIE sign and the toy bridge are small at the bottom edge, and the toy-bridge or flag gag is barely readable. The hero is a small, mostly static figure. It is not a strong punchline for 'the wind doesn't have to be strong'.",
+         "46-49 s: the wind-tunnel lab is a nice change of scene, but the toy bridge and fan are tiny. The engineer mostly stands and talks.",
+         "0-5 s: the hook is the cab bouncing on the road, with the car at the same scale for 5 s. It is only a mild 'extraordinary opening event' because the road ripple is subtle. The opening is also very close to the 10-15 s road/car shots, so the road view is repeated.",
+         "7.9-10.5 s and 5-7.5 s: the wide bridge shot and the tower shot have no hero. The hero only appears after about 10 s, and the 'you' premise is carried by the cab alone.",
+         "The like + subscribe overlay is not visible in out/sheet.png. The sheet shows frames at 8-11 s without it, and I can't confirm from the sheet that it is small, at the top, and placed at about 8 s. The film.py call does pass --start 8.0, so it is probably added after the sheet was made.",
+         "The 'dancing' title promise is only partly delivered. The deck ripple is mostly a rolling-road warp, and the hero's objective (reach the tower) is not clearly kept in view after 22 s."
+        ],
+        "fix_notes": "Re-time and redraw the pictures only; the narration stays as it is.\n\n1. 37.5-43.5 s (collapse): make the event the subject.\n   - Use a closer camera, with the deck span filling about 40% of the frame width.\n   - Draw thick, sharp-edged cable whips, a visible slab that breaks and tumbles, and hard spray.\n   - Shrink the 11:02 clock to a small badge in one corner, and keep it in frame.\n   - Put the hero in the foreground reacting, at a larger scale than now.\n2. 43.5-45.7 s: show the car going off the broken slab and into the water as part of the same scene, not a separate underwater void. If the underwater shot stays, add deck debris and shorten it to about 2 s.\n3. 28.5-31 s: cut the ghost-truss diagram to about 1.5 s or replace it with a cable and deck close-up. Feather or remove the hard truss triangles. Keep the hero large.\n4. 31-35 s: simplify to one clear visual, the deck twisting and the wind arrows bending to push it harder. Remove the ghost kid, or make the swing gag opaque and clean.\n5. 49-53 s: enlarge the GERTIE sign and the toy bridge, and put them mid-frame. Land the toy-bridge twist or flag gag exactly on 'doesn't have to be strong', with the hero shrugging at larger scale. Use only one gag.\n6. Confirm the subscribe overlay is small at the top from about 8 s. Render a frame at 9 s with the overlay to check it.\n7. Hook: widen the ripple (a stronger roll, or a few cars visibly bouncing on the deck) in the first 2 s. Vary the 0-5 s and 10-15 s road shots so the same view is not repeated.",
+        "summary": "Facts check out against the sources (42 mph, 11:02, 600 ft, 28 ft, 150 yards, wind-tunnel testing). Creative score is 66, below the 75 bar: the collapse climax and the closing payoff are tiny and crude, the truss and swing shots read as diagrams, and I can't confirm the subscribe overlay is placed correctly. Fail, so the pictures need one more pass.",
+        "pass": false
+       },
+       "created": 1796837089,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -2821,6 +2877,10 @@
       [
        1796836083,
        "stage assembly"
+      ],
+      [
+       1796837089,
+       "video v2 ready"
       ]
      ],
      "stage": "assembly",
@@ -2828,16 +2888,11 @@
      "stage_at": 1796836083,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48356092060",
      "run_id": "48356092060",
-     "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Re-time the pictures only; narration unchanged.\n\n1. Move the collapse shot (the section tears free, with the 11:02 clock in frame) to start at about 37.5 s and run to 43.5 s. Delete or shorten the 39-41 s swing-child and deadpan inserts, and keep the 'swing' gag inside 35.2-37.5 s.\n2. Put the car-underwater shot at 43.5-45.7 s.\n3. Show the workshop wind-tunnel shot at 45.7-48.9 s.\n4. Show the 'Gertie's lesson' shore shot at 49-52.7 s, with the GERTIE sign fully in frame and the toy bridge or flag gag landing on 'doesn't have to be strong'. Trim the video to about 53-54 s and drop the silent hold.\n5. Move the GERTIE plaque to 22.4-24.6 s.\n6. Cut the 6-11.5 s tower hold to about 3 s, with the flag and anemometer reaching 42 on the 'forty-two' word. Replace the Golden Gate look with a Tacoma-like grey deck if a plate allows.\n7. Shorten the 29.5-31.5 s truss diagram, put the hero in it and feather the edges. Vary the 32-38.5 s composition with a cut or camera move.\n8. Confirm the subscribe overlay renders small at the top at about 8 s, after the hook.\n9. If time allows, replace the soft collapse cloud with sharper cable-whip and spray detail.",
-      "auto": true
-     }
+     "auto_fixed": true
     }
    },
    "queue": [],
-   "active": "ep43",
+   "active": null,
    "last_ideas_date": "2026-12-09",
    "counter": 43,
    "ledger": [
