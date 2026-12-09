@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><canvas id="c" width="1080" height="1920"></canvas>
+<script src="./node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script type="module">
+// Generic episode player: ?ep=<episodes/NAME.js>&words=<url of words.json>. Exposes window.frame(t) -> JPEG data URL.
+const q = new URLSearchParams(location.search), ep = await import(`./episodes/${q.get('ep')}.js`);
+const [w, world] = await Promise.all([fetch(q.get('words')).then(r => r.json()), fetch('./node_modules/world-atlas/countries-50m.json').then(r => r.json())]);
+await document.fonts.load('900 80px "Inter"'); await document.fonts.load('700 40px "Inter"');
+ep.setup({ words: Array.isArray(w) ? w : w.words, world });
+const cv = document.getElementById('c'), c = cv.getContext('2d');
+window.duration = ep.duration();
+window.frame = (t, scale = 1, q2 = 0.9) => { ep.draw(c, t);
+  if (scale === 1) return cv.toDataURL('image/jpeg', q2);
+  const o = document.createElement('canvas'); o.width = 1080 * scale; o.height = 1920 * scale; o.getContext('2d').drawImage(cv, 0, 0, o.width, o.height); return o.toDataURL('image/jpeg', q2); };
+document.title = 'ready';
+</script>

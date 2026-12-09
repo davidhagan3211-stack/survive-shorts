@@ -35,6 +35,7 @@ export function caption(c, u, cx, cy, words, key = [], pop = 1) {
   c.save(); c.translate(cx, cy); c.scale(pop, pop); c.rotate(-0.025);
   c.font = `900 ${78 * u}px "Inter", "Arial Black", sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'left';
   const gap = 26 * u, parts = words.split(' '), ws = parts.map(p => c.measureText(p).width + gap), tot = ws.reduce((a, b) => a + b, 0);
+  const fit = Math.min(1, 960 * u / (tot - gap)); c.scale(fit, fit);
   let x = -(tot - gap) / 2;
   parts.forEach((p, i) => {
     c.lineWidth = 16 * u; c.strokeStyle = INK; c.lineJoin = 'round'; c.strokeText(p, x, 0);

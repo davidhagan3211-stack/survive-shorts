@@ -3,7 +3,7 @@
 Updated 2026-12-08 (handover before /clear).
 
 ## In progress
-- [MM] History pivot: PAUSED 2026-12-09. Style guide v1 + code-drawn style sheet done (channel2/history/STYLE_GUIDE.md, STYLE_SHEET_v1.jpg, engine/ style.js character.js map.js); next: motion/sets/fx/player, then the private demo (Great Emu War recommended, awaiting OK); plan PLAN.md. 4 videos wait in review (ep19, ep25, ep31, ep43).
+- [MM] History pivot: PAUSED 2026-12-09 (no new productions). Style guide v1 + style sheet done; engine (channel2/history: engine/style,character,map,kit.js, player.html, render_video.mjs ~80 s per 62 s video on 3 Chromium pages, audio_emu.py) built; PRIVATE demo emu_war_demo (voice run 48403658278) delivered to the user 2026-12-09, awaiting review. Next: user feedback -> fixes -> proposal to wire into the studio pipeline. Never upload the demo.
 - [ATW] Analytics + retention loop on main 2026-12-09; MM retention curve added; details (draft-optimisation merge pending): town-story-engine `memory/progress.md`.
   It reuses this repo's `docs/oauth/` callback page + MM's Web client: don't change their protocol.
 - [all] Three.js PoC 2 (paused; analytics now done): ~60 s silent comedy "Special Delivery" (courier Ozzie,

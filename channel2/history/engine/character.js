@@ -115,7 +115,7 @@ export const COSTUME = {
   farmer:  { torso: PAL.mustard, sleeve: PAL.mustard, legs: '#4e6fa8', shoes: '#5b3a29', overalls: '#4e6fa8' },
 };
 
-function hat(c, u, r, kind, hairCol) {
+export function hat(c, u, r, kind, hairCol) {
   const H = (f) => { c.beginPath(); f(); };
   switch (kind) {
     case 'laurel': H(() => c.arc(0, -r * 0.55, r * 0.75, Math.PI, 0)); c.lineWidth = r * 0.5; c.strokeStyle = hairCol; c.stroke(); // curls
@@ -205,6 +205,7 @@ export function emu(c, u, p) {
   c.beginPath(); c.moveTo(r * 0.8, -r * 0.1); c.quadraticCurveTo(r * 2.0, r * 0.05, r * 0.85, r * 0.45); c.closePath(); fillStroke(c, u, '#3b3530', LINE.inner);
   eye(c, u, r * 0.15, -r * 0.15, r * 0.5, e, 1, p.gaze || [0.5, 0]);
   brow(c, u, r * 0.15, -r * 0.15, r * 0.5, e.brow[0], e.brow[1], 1);
-  c.beginPath(); c.moveTo(-r * 0.6, -r * 0.9); c.lineTo(-r * 0.4, -r * 1.4); c.lineTo(-r * 0.15, -r * 0.95); c.lineTo(r * 0.05, -r * 1.35); c.lineTo(r * 0.2, -r * 0.9); fillStroke(c, u, '#4a3d33', LINE.inner);
+  if (p.hat) { c.save(); c.translate(-r * 0.1, r * 0.15); hat(c, u, r * 0.95, p.hat, PAL.hair[1]); c.restore(); } else {
+  c.beginPath(); c.moveTo(-r * 0.6, -r * 0.9); c.lineTo(-r * 0.4, -r * 1.4); c.lineTo(-r * 0.15, -r * 0.95); c.lineTo(r * 0.05, -r * 1.35); c.lineTo(r * 0.2, -r * 0.9); fillStroke(c, u, '#4a3d33', LINE.inner); }
   c.restore(); c.restore();
 }
