@@ -34,6 +34,15 @@ def pop(): t = tt(0.12); return np.sin(2 * np.pi * (900 - 4000 * t) * t) * np.ex
 def pew(): t = tt(0.09); return rng.standard_normal(len(t)) * np.exp(-t / 0.018) * 0.7     # a soft muffled pop, not gunfire realism
 def tick(): t = tt(0.03); return np.sin(2 * np.pi * 2400 * t) * np.exp(-t / 0.006)
 
+V2 = __import__("os").environ.get("EMU_V2") == "1"
+if V2:   # v2 hook + loop: the Lewis-gun team fires in bursts (soft cartoon pops), a hat whooshes off; crates x3; overhead scatter
+    for t0, t1 in ((0.0, T("against")), (T("because"), T("against", 60))):
+        k = 0.0
+        while t0 + k < t1 - 0.1:
+            if (k % 1.4) < 0.9: add(pew(), t0 + k, 0.3)
+            k += 0.085
+        add(whoosh(0.5), t0 + 2.2, 0.5); add(boing(0.4), t0 + 2.4, 0.3)
+    for i in range(3): add(thump(0.4, 60), T("ten") + 0.17 + i * 0.22, 0.7)
 add(thump(), 0.05, 0.9)
 b1 = T("against"); add(whoosh(), b1 - 0.2, 0.5); add(boing(), b1 + 0.05, 0.6)
 for i in range(16): add(tick(), T("twenty") + i * 0.08, 0.25)

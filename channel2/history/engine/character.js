@@ -23,7 +23,7 @@ export const EXPR = {
   scheming:  { lid: 0.45, lidTilt: 0.35, brow: [-0.05, 0.45], mouth: 'grin', blush: 0 },
 };
 
-function eye(c, u, x, y, r, e, side, gaze) {
+export function eye(c, u, x, y, r, e, side, gaze) {
   if (e.closed) {                                 // ^ ^ happy or ∩ sad closed eyes
     c.beginPath();
     if (e.closed === 'happy') c.arc(x, y + r * 0.35, r * 0.8, Math.PI * 1.15, Math.PI * 1.85);
@@ -49,13 +49,13 @@ function eye(c, u, x, y, r, e, side, gaze) {
   c.beginPath(); c.ellipse(x, y, r, ry, 0, 0, 7); stroke(c, u, LINE.inner);
 }
 
-function brow(c, u, x, y, r, h, tilt, side) {
+export function brow(c, u, x, y, r, h, tilt, side) {
   c.save(); c.translate(x, y - r * 1.55 - h * r * 2); c.rotate(tilt * -side);
   c.beginPath(); c.moveTo(-r * 0.9, 0); c.quadraticCurveTo(0, -r * 0.35, r * 0.9, 0);
   c.lineWidth = r * 0.42; c.strokeStyle = INK; c.lineCap = 'round'; c.stroke(); c.restore();
 }
 
-function mouth(c, u, x, y, w, type) {
+export function mouth(c, u, x, y, w, type) {
   c.beginPath();
   const open = (path, tongue = true) => {
     path(); c.fillStyle = '#5a1d2b'; c.fill(); c.save(); c.clip();
@@ -129,7 +129,7 @@ export function hat(c, u, r, kind, hairCol) {
     case 'slouch': H(() => c.ellipse(0, -r * 0.6, r * 1.55, r * 0.28, -0.08, 0, 7)); fillStroke(c, u, '#8d7a4f');
       H(() => { c.moveTo(-r * 0.75, -r * 0.65); c.quadraticCurveTo(-r * 0.7, -r * 1.45, 0, -r * 1.45); c.quadraticCurveTo(r * 0.7, -r * 1.45, r * 0.75, -r * 0.65); c.closePath(); }); fillStroke(c, u, '#9c8656');
       H(() => c.rect(-r * 0.75, -r * 0.85, r * 1.5, r * 0.18)); fillStroke(c, u, '#5d4525', LINE.inner);
-      H(() => { c.moveTo(-r * 1.5, -r * 0.62); c.quadraticCurveTo(-r * 1.4, -r * 1.25, -r * 0.7, -r * 1.2); c.lineTo(-r * 0.72, -r * 0.7); c.closePath(); }); fillStroke(c, u, '#a8925f'); break;
+      H(() => { c.moveTo(-r * 1.5, -r * 0.62); c.quadraticCurveTo(-r * 1.4, -r * 1.25, -r * 0.7, -r * 1.2); c.lineTo(-r * 0.72, -r * 0.7); c.closePath(); }); fillStroke(c, u, '#a8925f'); H(() => c.arc(-r * 1.0, -r * 0.95, r * 0.13, 0, 7)); fillStroke(c, u, PAL.mustard, LINE.inner * 0.8); break;
     case 'straw': H(() => c.ellipse(0, -r * 0.62, r * 1.7, r * 0.3, 0, 0, 7)); fillStroke(c, u, PAL.sand);
       H(() => { c.moveTo(-r * 0.8, -r * 0.65); c.lineTo(-r * 0.65, -r * 1.35); c.lineTo(r * 0.65, -r * 1.35); c.lineTo(r * 0.8, -r * 0.65); c.closePath(); }); fillStroke(c, u, PAL.sand);
       H(() => c.rect(-r * 0.78, -r * 0.85, r * 1.56, r * 0.16)); fillStroke(c, u, PAL.coral, LINE.inner);
@@ -170,14 +170,20 @@ export function person(c, u, p) {
   if (costume.overalls) { c.fillStyle = costume.overalls; c.fillRect(-tw * 0.32, sh + h * 0.09, tw * 0.64, h * 0.3); c.fillRect(-tw * 0.32, sh, tw * 0.1, h * 0.1); c.fillRect(tw * 0.22, sh, tw * 0.1, h * 0.1); }
   if (costume.belt) { c.fillStyle = costume.belt; c.fillRect(-tw, hip - h * 0.06, tw * 2, h * 0.04); }
   if (costume.buttons) for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(tw * 0.08, sh + h * (0.06 + i * 0.05), h * 0.012, 0, 7); fillStroke(c, u, costume.buttons, LINE.inner * 0.6); }
+  if (costume.pockets && !p.back) for (const sd of [-1, 1]) { c.beginPath(); c.roundRect(sd * tw * 0.2 - tw * 0.11, sh + h * 0.06, tw * 0.22, h * 0.08, h * 0.01); fillStroke(c, u, shade(costume.torso, 0.93), LINE.inner * 0.8);
+    c.beginPath(); c.moveTo(sd * tw * 0.2 - tw * 0.12, sh + h * 0.06); c.lineTo(sd * tw * 0.2 + tw * 0.12, sh + h * 0.06); c.lineTo(sd * tw * 0.2, sh + h * 0.085); c.closePath(); fillStroke(c, u, shade(costume.torso, 0.85), LINE.inner * 0.8);
+    c.beginPath(); c.arc(sd * tw * 0.2, sh + h * 0.078, h * 0.007, 0, 7); c.fillStyle = PAL.mustard; c.fill(); }
   c.fillStyle = 'rgba(31,35,64,0.12)'; c.fillRect(tw * 0.22, sh, tw, h); c.restore();
   torsoClip(); stroke(c, u);
+  if (costume.pockets && !p.back) { c.beginPath(); c.moveTo(-tw * 0.22, sh - h * 0.005); c.lineTo(0, sh + h * 0.05); c.lineTo(tw * 0.22, sh - h * 0.005); stroke(c, u, LINE.inner, shade(costume.torso, 0.7)); }
   if (costume.cravat) { c.beginPath(); c.moveTo(-h * 0.04, sh); c.lineTo(h * 0.04, sh); c.lineTo(h * 0.05, sh + h * 0.07); c.lineTo(0, sh + h * 0.09); c.lineTo(-h * 0.05, sh + h * 0.07); c.closePath(); fillStroke(c, u, '#fffaf0', LINE.inner); }
   if (costume.mail) { c.beginPath(); c.ellipse(0, sh, tw * 0.45, h * 0.05, 0, 0, 7); fillStroke(c, u, '#9aa3ad', LINE.inner); }
   c.save(); c.translate(0, sh - r * 0.92); c.rotate(pose.tilt);
   if (costume.mail) { c.beginPath(); c.ellipse(0, 0, r * 1.18, r * 1.15, 0, 0, 7); fillStroke(c, u, '#9aa3ad'); }
   if (p.hat === 'wig' || p.hat === 'hair') hat(c, u, r, 'wig-back', PAL.hair[p.hairCol ?? 1]);
-  head(c, u, r, skin, p.expr, p.gaze, { beard: p.beard, moustache: p.moustache });
+  if (p.back) { c.beginPath(); c.ellipse(0, 0, r, r * 1.02, 0, 0, 7); fillStroke(c, u, skin); for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(sd * r * 0.98, r * 0.18, r * 0.2, r * 0.26, 0, 0, 7); fillStroke(c, u, skin, LINE.main * 0.8); }
+    c.beginPath(); c.ellipse(0, r * 0.1, r * 0.95, r * 0.8, 0, Math.PI * 1.02, Math.PI * 1.98); c.lineTo(r * 0.9, r * 0.3); c.quadraticCurveTo(0, r * 0.55, -r * 0.9, r * 0.3); c.closePath(); fillStroke(c, u, PAL.hair[p.hairCol ?? 1], LINE.inner); }
+  else head(c, u, r, skin, p.expr, p.gaze, { beard: p.beard, moustache: p.moustache });
   if (p.hat) hat(c, u, r, p.hat, PAL.hair[p.hairCol ?? 1]);
   c.restore();
   limb(c, u, -tw * 0.32, sh + armW * 0.4, h * 0.13, -pose.armL[0], -pose.armL[1], armW, sleeve, 'hand', skin, -1);    // front arm

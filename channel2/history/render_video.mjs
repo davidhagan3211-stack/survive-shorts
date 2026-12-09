@@ -17,7 +17,12 @@ async function page() { const p = await b.newPage({ viewport: { width: 1080, hei
   await p.goto(url); await p.waitForFunction(() => document.title === 'ready', null, { timeout: 60000 }); return p; }
 const p0 = await page(), dur = await p0.evaluate(() => window.duration), fps = +opt('fps', 30), N = Math.ceil(dur * fps);
 console.log(`duration ${dur.toFixed(2)} s, ${N} frames`);
-if (flag('sheet')) {                                     // contact sheet: frames every --every s, tiled
+if (opt('frames')) {                                    // --frames 1.0,5.3,... -> one strip of half-size stills
+  const ts = opt('frames').split(',').map(Number), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fr'));
+  for (const [i, t] of ts.entries()) fs.writeFileSync(path.join(tmp, `f${i}.jpg`), Buffer.from((await p0.evaluate(([t]) => window.frame(t, 0.5, 0.9), [t])).split(',')[1], 'base64'));
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...ts.flatMap((_, i) => ['-i', path.join(tmp, `f${i}.jpg`)]), '-filter_complex', ts.length > 1 ? `hstack=${ts.length}` : 'null', out]);
+  console.log('wrote', out);
+} else if (flag('sheet')) {                                     // contact sheet: frames every --every s, tiled
   const every = +opt('every', 0.5), cols = +opt('cols', 8), sc = 0.2, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sheet'));
   const times = []; for (let t = 0.02; t < dur; t += every) times.push(t);
   for (const [i, t] of times.entries()) fs.writeFileSync(path.join(tmp, `f${String(i).padStart(4, '0')}.jpg`), Buffer.from((await p0.evaluate(([t, s]) => window.frame(t, s, 0.85), [t, sc])).split(',')[1], 'base64'));
