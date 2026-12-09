@@ -224,7 +224,7 @@
    "id": "script-ep43-1",
    "kind": "script",
    "ep": "ep43",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796828471,
    "owner": "48297413070",
@@ -2634,10 +2634,73 @@
      "id": "ep43",
      "idea": "i38",
      "title": "What if a bridge started dancing while you drove across?",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "What if a bridge started dancing while you drove across?",
+       "narration": "The road under you is rippling like a ribbon. You're still on the bridge. It's 1940, Tacoma Narrows, and the wind is only about forty-two miles an hour. Your car slams into the kerb, so you climb out and crawl. The tower is about a hundred and fifty yards away. One side of the road lifts, then the other, up to twenty-eight feet. They call it Galloping Gertie. The deck is long, shallow, and weak against twisting. Once it twists, that motion changes how the wind pushes it, and each swing feeds the next. A swing that pushes itself. At 11:02, a six-hundred-foot chunk of road tears free and falls into the Narrows. Your car goes with it. Engineers now test bridges in wind tunnels. Gertie's lesson? The wind doesn't have to be strong.",
+       "voice_text": "[urgent] The road under you is rippling like a ribbon. [tense] You're still on the bridge. [curious] It's 1940, Tacoma Narrows, and the wind is only about forty-two miles an hour. [panicked] Your car slams into the kerb, so you climb out and crawl. [tense] The tower is about a hundred and fifty yards away. [urgent] One side of the road lifts, then the other, up to twenty-eight feet. [wry] They call it Galloping Gertie. [thoughtful] The deck is long, shallow, and weak against twisting. [intrigued] Once it twists, that motion changes how the wind pushes it, and each swing feeds the next. [playful] A swing that pushes itself. [ominous] At 11:02, a six-hundred-foot chunk of road tears free and falls into the Narrows. [deadpan] Your car goes with it. [thoughtful] Engineers now test bridges in wind tunnels. [deadpan] Gertie's lesson? The wind doesn't have to be strong.",
+       "plan": [
+        "0-3 s | FRAME 0 hook: low road-level shot, the whole deck rolling in a visible wave toward camera, the hero in his car bouncing in the seat, a streetlight whipping over; dark stormy Narrows below | 'The road under you is rippling like a ribbon.'",
+        "3-5 s | Close-up of the hero's wide eyes through the windscreen, cut to a side view of the long deck rippling from tower to tower, cars tiny on it | 'You're still on the bridge.'",
+        "5-9 s | Wide establishing shot with the Tacoma Narrows towers and grey sky; a wind-sock/flag on the tower snaps straight; an anemometer on the rail spins and settles at 42 (diegetic, drawn on the instrument, not a box) | \"It's 1940, Tacoma Narrows... forty-two miles an hour.\"",
+        "9-12 s | Interior to exterior: the deck tilts, the car slides sideways with the hero clinging to the wheel, thuds against the kerb; he kicks the door open and tumbles out onto the road | 'Your car slams into the kerb, so you climb out and crawl.'",
+        "12-15 s | Hero crawls on hands and knees along the kerb, camera low over his shoulder; far ahead the tower stands small; a dotted line of the road distance ticks off along the kerb (painted in the road, not a box) | 'The tower is about a hundred and fifty yards away.'",
+        "15-19 s | Dramatic side-on wide: the deck twists, one edge heaving up high while the other drops; hero clings to the raised kerb, sliding; a streetlight swings overhead, lamp glass shatters; Like/subscribe overlay pops in at ~8 s over a quiet strip (not here, shown during shot 3-4 at the safe-area top)",
+        "19-22 s | Insert: a second driver in a stalled car at the rail looks out, mouth open; a newspaper blows away; the hero crawls past with a polite wave | 'They call it Galloping Gertie.' (a painted sign / bridge nickname glimpsed on a rail plaque, fully in frame)",
+        "22-26 s | Cut to a cable close-up: thick cables thrumming and shaking, then underside view of the long thin deck girder, the shallow slab drawn thin against a deep truss drawn as a ghost beside it | 'The deck is long, shallow, and weak against twisting.'",
+        "26-31 s | Aha demo inside the scene: the hero stops, grabs a rail, and sees a child's swing in his mind drawn over the deck: wind arrows push, the deck twists, the arrows bend to push it harder; the swing arcs bigger each time | 'Once it twists, that motion changes how the wind pushes it, and each swing feeds the next.'",
+        "31-34 s | Comic beat: a cartoon child on a swing lifting itself by its own pull, cut back to the hero hugging the kerb, deadpan face to camera as the road heaves | 'A swing that pushes itself.'",
+        "34-38 s | Low angle from the hero's side: the tower looms, he reaches the base and grabs it just as the deck behind him rips; secondary characters (the stranded driver and a photographer) scramble toward the tower | getting close to 'At 11:02...'",
+        "38-43 s | Epic wide from the shore: a huge section of the deck breaks free, cables snap with whips, and the road falls, spray rising over the dark water; a clock on a nearby shop reads 11:02 | 'At 11:02, a six-hundred-foot chunk of road tears free and falls into the Narrows.'",
+        "43-46 s | Underwater-looking-up shot as the car sinks, bubbles streaming; cut to hero on the tower base in torn clothes watching, hat missing, deadpan | 'Your car goes with it.'",
+        "46-52 s | Engineers' workshop: a small model bridge in a wind tunnel, a fan blowing, a mini deck twisting; an engineer in glasses wags a pencil at the camera (diegetic, no slide) | 'Engineers now test bridges in wind tunnels.'",
+        "52-60 s | Payoff: the hero, in a wrapped blanket on the shore, a tiny paper flag flutters at the limit of the wind; he calmly points to the toy bridge wobbling on a table and shrugs. End frame: deadpan look to camera as the paper flag lifts in a light puff; a tiny sign 'GERTIE' fully in frame | \"Gertie's lesson? The wind doesn't have to be strong.\""
+       ],
+       "sources": [
+        {
+         "claim": "Collapse day: wind 38 mph at 7:30 a.m., about 42 mph near the east end around two hours later; roadway tilted up to 28 ft each side at angles up to 45 degrees; Coatsworth's car thrown against the kerb, he crawled about 150 yards to the tower; a 600-foot section broke free at 11:02 a.m.; the bridge bounced from the first week of May 1940",
+         "url": "https://wsdot.wa.gov/TNBHistory/Collapse.htm"
+        },
+        {
+         "claim": "Cause was torsional flutter (a self-excited twisting instability), not simple resonance; long shallow flexible deck weak in twisting; the deck had survived 50 mph winds in October",
+         "url": "https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge"
+        },
+        {
+         "claim": "Lessons: aerodynamic effects were underestimated; wind-tunnel tests of models are now standard and required for federally funded bridge designs; replacement 'Sturdy Gertie' used trusses and wind grates",
+         "url": "https://wsdot.wa.gov/TNBhistory/bridges-failure.htm"
+        }
+       ],
+       "youtube_title": "Galloping Gertie: the bridge that danced itself apart",
+       "youtube_description": "What if a bridge started dancing while you drove across? In 1940 a steady wind of about 42 mph twisted the Tacoma Narrows Bridge until it tore itself apart. Engineers found that the deck's own twisting changed how the wind pushed it, so bridges are now wind-tunnel tested. Sources: https://wsdot.wa.gov/TNBHistory/Collapse.htm https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge https://wsdot.wa.gov/TNBhistory/bridges-failure.htm",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#history",
+        "#engineering",
+        "#science"
+       ],
+       "words": 134,
+       "seconds": 57,
+       "cost": {
+        "credits": 750,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~750 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1796828562
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1796828562,
+       "auto": true,
+       "credits": 750,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1796828471,
@@ -2648,11 +2711,21 @@
       [
        1796828471,
        "idea selected"
+      ],
+      [
+       1796828562,
+       "script v1 ready"
+      ],
+      [
+       1796828562,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep43"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-09",
    "counter": 43,
