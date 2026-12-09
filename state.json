@@ -197,6 +197,14 @@
    "note": "",
    "owner": "48261731046",
    "started": 1796806823
+  },
+  "script-ep37-1": {
+   "id": "script-ep37-1",
+   "kind": "script",
+   "ep": "ep37",
+   "status": "queued",
+   "notes": "",
+   "created": 1796806912
   }
  },
  "channels": {
@@ -578,7 +586,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "score": 79,
      "id": "i34",
-     "status": "offered",
+     "status": "selected",
      "created": 1796806872,
      "slot": 0,
      "date": "2026-12-09"
@@ -2161,12 +2169,33 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48213766793",
      "run_id": "48213766793",
      "auto_fixed": true
+    },
+    "ep37": {
+     "id": "ep37",
+     "idea": "i34",
+     "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796806912,
+     "notes": [],
+     "slot": 0,
+     "slot_target": 1796817600,
+     "history": [
+      [
+       1796806912,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-09",
-   "counter": 36,
+   "counter": 37,
    "ledger": [
     {
      "ep": "ep12",
