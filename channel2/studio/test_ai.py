@@ -1,0 +1,135 @@
+"""Tests of the AI layer's parsing, validation and repair (no network): python3 channel2/studio/test_ai.py"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+from ai import (AIError, ClaudeAI, MockAI, Truncated, check_ideas, check_script, envelope,  # noqa: E402
+                parse_json_text)
+
+GOOD = MockAI().script({"title": "What if a meteorite crashed through your roof?"}, {"scripts": []})
+for k in ("words", "seconds", "notes_used"):
+    GOOD.pop(k)
+TXT = json.dumps(GOOD, indent=1)
+
+
+def raises(fn, exc):
+    try:
+        fn()
+    except exc:
+        return True
+    raise AssertionError(f"{fn} did not raise {exc}")
+
+
+def test_parse():
+    assert parse_json_text(TXT) == GOOD
+    assert parse_json_text("```json\n" + TXT + "\n```") == GOOD                       # markdown wrapper
+    assert parse_json_text("Here is the script:\n" + TXT + "\nHope this helps!") == GOOD  # prose around it
+    assert parse_json_text("﻿" + TXT) == GOOD                                     # BOM
+    raw_nl = TXT.replace("Imagine looking", "Imagine\nlooking")                        # raw newline in a string
+    assert "Imagine" in parse_json_text(raw_nl.replace('\\n', '\n'))["narration"]
+    assert parse_json_text('{"a": [1, 2,], "b": "x",}') == {"a": [1, 2], "b": "x"}     # trailing commas
+    assert parse_json_text('{"q": "He said \\"duck\\" twice"}')["q"] == 'He said "duck" twice'  # escaped quotes
+    assert parse_json_text('{"q": "smart “quotes” are fine"}')["q"] == "smart “quotes” are fine"
+    raises(lambda: parse_json_text(TXT[:len(TXT) // 2]), Truncated)                    # cut off
+    raises(lambda: parse_json_text('{"narration": "It just stops'), Truncated)         # cut off in a string
+    # the production failure: an unescaped quote pair inside a value -> "Expecting ':' delimiter"
+    bad = '{"sources": [{"claim": "Ann Hodges said ", "ouch" twice", "url": "https://x.org"}]}'
+    try:
+        json.loads(bad)
+    except json.JSONDecodeError as e:
+        assert "Expecting ':' delimiter" in str(e)
+    raises(lambda: parse_json_text(bad), ValueError)
+    raises(lambda: parse_json_text("no json at all"), ValueError)
+    print("parse ok")
+
+
+def test_validate():
+    assert check_script(GOOD) == []
+    s = dict(GOOD, sources=[{"claim": "x", "url": "not a url"}])
+    assert any("sources" in e for e in check_script(s))
+    s = dict(GOOD, voice_text="[tense] Something completely different " * 20)
+    assert any("voice_text" in e for e in check_script(s))
+    s = dict(GOOD, narration="Too short.", voice_text="Too short.")
+    assert check_script(s)
+    s = dict(GOOD)
+    del s["plan"]
+    assert any("plan is missing" in e for e in check_script(s))
+    assert check_script({"title": 5}) and check_script([])
+    ideas = {"ideas": MockAI().ideas(None, None)}
+    assert check_ideas(ideas) == []
+    assert check_ideas({"ideas": ideas["ideas"][:3]})
+    print("validate ok")
+
+
+def test_envelope():
+    ok = json.dumps({"type": "result", "subtype": "success", "is_error": False, "result": "", "structured_output": GOOD})
+    assert envelope(ok) == (GOOD, None)
+    txt = json.dumps({"type": "result", "subtype": "success", "result": TXT})
+    assert envelope(txt)[0] == TXT
+    cut = json.dumps({"type": "result", "subtype": "error_max_turns", "is_error": True, "result": TXT[:300]})
+    ans, problem = envelope(cut)
+    assert problem and "error_max_turns" in problem
+    assert envelope("garbage")[1]
+    print("envelope ok")
+
+
+class Fake:
+    """Scripted CLI answers; records prompts so we can see what each stage asked."""
+
+    def __init__(self, answers):
+        self.answers, self.calls = list(answers), []
+
+    def __call__(self, prompt, schema, tools, turns):
+        self.calls.append((prompt, tools))
+        a = self.answers.pop(0)
+        return a if isinstance(a, str) else json.dumps({"type": "result", "subtype": "success", "result": "",
+                                                        "structured_output": a})
+
+
+def wrap_text(t, sub="success"):
+    return json.dumps({"type": "result", "subtype": sub, "is_error": sub != "success", "result": t})
+
+
+def test_repair():
+    idea, ep = {"title": "What if a meteorite crashed through your roof?"}, {"id": "ep6", "scripts": []}
+    dbg = []
+    # 1. structured output valid first time: one call, research tools
+    f = Fake([GOOD])
+    ai = ClaudeAI(runner=f, debug=lambda n, t: dbg.append(n))
+    assert ai.script(idea, ep)["title"] == GOOD["title"] and len(f.calls) == 1 and "WebSearch" in f.calls[0][1]
+    # 2. malformed text (the production failure) -> one repair pass WITHOUT research tools, content kept
+    bad = TXT.replace('"claim": "Fact 1"', '"claim": "He said ", "ouch" twice"')
+    f = Fake([wrap_text(bad), GOOD])
+    ai = ClaudeAI(runner=f, debug=lambda n, t: dbg.append(n))
+    assert ai.script(idea, ep)["narration"] == GOOD["narration"]
+    assert len(f.calls) == 2 and "WebSearch" not in f.calls[1][1] and "THE DRAFT" in f.calls[1][0]
+    assert "malformed JSON" in f.calls[1][0]
+    # 3. truncated (max turns) -> repair completes it
+    f = Fake([wrap_text(TXT[:900], "error_max_turns"), GOOD])
+    assert ClaudeAI(runner=f).script(idea, ep)["title"] and "cut off" in f.calls[1][0]
+    # 4. schema-valid but wrong content (voice_text differs, too short) -> repair told exactly what's wrong
+    wrong = dict(GOOD, voice_text="[x] different words " * 40)
+    f = Fake([wrong, GOOD])
+    assert ClaudeAI(runner=f).script(idea, ep) and "voice_text must be" in f.calls[1][0]
+    # 5. keeps failing -> AIError with the best draft, max 1 generation + 2 repairs (no endless retries)
+    f = Fake([wrap_text("nope"), wrap_text("still nope"), wrap_text(bad)])
+    try:
+        ClaudeAI(runner=f).script(idea, ep)
+        raise AssertionError("should fail")
+    except AIError as e:
+        assert e.draft and len(f.calls) == 3
+    # 6. a retry with a draft goes straight to repair: no new research
+    f = Fake([GOOD])
+    assert ClaudeAI(runner=f).script(idea, ep, draft=bad) and "WebSearch" not in f.calls[0][1]
+    # 7. raw answers are kept for inspection
+    assert any(n.endswith("-gen") for n in dbg) and any("repair" in n for n in dbg)
+    print("repair ok")
+
+
+if __name__ == "__main__":
+    test_parse()
+    test_validate()
+    test_envelope()
+    test_repair()
+    print("ALL OK")

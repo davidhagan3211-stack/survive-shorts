@@ -1,0 +1,83 @@
+{
+ "_doc": "Telegram content studio: one entry per faceless channel, each fully independent (YouTube login, narrator, look, creative guide, topic history, queue, budget, schedule, analytics). Only 'c2' is active. A new channel = a new entry + its own secrets prefix; never shares another channel's login or history.",
+ "default": "c2",
+ "channels": {
+  "c2": {
+   "name": "Minute Mayhem",
+   "telegram_prefix": "🗝️ CHANNEL 2",
+   "active": true,
+   "youtube": {
+    "channel_id": null,
+    "_channel_id_doc": "Confirmed by the user in Telegram (/settings -> Check YouTube connection -> 'Yes, this is Minute Mayhem'); stored in the studio state (youtube_channel). Uploads are refused until then and whenever the login's channel differs.",
+    "secret_prefix": "C2_YT",
+    "default_privacy": "private",
+    "public_allowed": false,
+    "_public_allowed_doc": "Default for a fresh state: false until the private test and the unlisted visibility test pass and the user switches it on (both passed and it was switched on 2026-12-07; stored in the studio state). With it on, the user authorised automatic public publishing of routine videos that pass the quality gate (2026-12-07).",
+    "category_id": "27",
+    "made_for_kids": false,
+    "contains_synthetic_media": false,
+    "_synthetic_doc": "Stylised cartoon animation with a synthetic narrator voice is not 'realistic altered/synthetic content' under YouTube's disclosure rules; set true for any episode that shows realistic people/events that did not happen.",
+    "default_hashtags": [
+     "#shorts",
+     "#whatif",
+     "#survival",
+     "#science"
+    ],
+    "expected_title": "Minute Mayhem",
+    "forbidden_channel_ids": [
+     "UCHFDT1uFqnRunOdmbb1Mm6Q"
+    ],
+    "_forbidden_doc": "Never Solved (Channel 1) and any other channel the studio must never upload to."
+   },
+   "narrator": "channel2/narrator.json",
+   "creative_guide": "channel2/CREATIVE_GUIDE.md",
+   "baseline": "channel2/BASELINE.md",
+   "stories_dir": "channel2/stories",
+   "engine": "history",
+   "_engine_doc": "history = the code-drawn 2D history engine in channel2/history (user, 2026-12-10: historical stories replace the what-if format; plates and the puppet film are not used). Anything else = the old what-if puppet pipeline.",
+   "history_extra": [
+    "HISTORY: The Defenestration of Prague (1618) - already uploaded by the user, never make it again",
+    "HISTORY: The Pig War (1859) - demo made",
+    "HISTORY: The Great Emu War (1932) - demo made",
+    "plane_window: What if a plane window broke mid-flight?",
+    "cruise_overboard: What would happen if you fell off a cruise ship at night?"
+   ],
+   "schedule": {
+    "slots": [
+     {
+      "ideas": "09:00",
+      "publish": "12:00"
+     },
+     {
+      "ideas": "14:00",
+      "publish": "19:00"
+     }
+    ],
+    "_doc": "Two videos a day, seven days a week (user, 2026-12-07): 5 ideas at each idea time, 60 min to reply (else the top-rated idea), public at the publish time if the video passed the quality gate; a late video goes public when ready.",
+    "tz": "Europe/London",
+    "ideas_enabled": true
+   },
+   "budget": {
+    "monthly_usd": 0,
+    "monthly_elevenlabs_credits": 10000,
+    "_doc": "Hard caps: no production starts if the month's spend plus the estimate would pass them, nor if the real ElevenLabs balance is too low; the slot is skipped and the user is told. The bot never raises a cap or buys credits. USD 0 = nothing paid."
+   },
+   "cost_model": {
+    "elevenlabs_credits_per_char": 1.0,
+    "retake_margin": 1.0,
+    "_doc": "eleven_v3 bills about 1 credit per character of text. Plates (free CPU generator), rendering (free GitHub Actions minutes, public repo) and Claude (your existing subscription token) cost no extra money."
+   },
+   "quality_gate": {
+    "min_creative_score": 75,
+    "duration_s": [
+     45,
+     80
+    ],
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "_doc": "A video is published automatically only if every technical check passes and an independent Claude review finds no factual problem and scores it at least min_creative_score (channel2/studio/gate.py)."
+   }
+  }
+ }
+}

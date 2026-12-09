@@ -1,0 +1,28 @@
+{
+ "approved_usd": 3.75,
+ "balance_before": 24.9766785926,
+ "balance_after": 24.6660443202,
+ "usd_by_balance": 0.311,
+ "pods": [
+  {
+   "gpu": "NVIDIA RTX A5000",
+   "pod": null,
+   "cost_per_hour": null,
+   "result": "not created: RunPod API POST /pods: HTTP 400 {\"detail\":\"There are no longer any instances available with the requested specifications. Please refresh and try again.\",\"status\":400,\"title\":\"Bad Request\"}\n",
+   "startup_to_running_s": null,
+   "pod_lifetime_min": 0.0,
+   "usd_est": 0.0,
+   "usd_by_balance": 0.0
+  },
+  {
+   "gpu": "NVIDIA GeForce RTX 3090",
+   "pod": "nwnwt5qivkdw0u",
+   "cost_per_hour": 0.22,
+   "result": "ok",
+   "startup_to_running_s": 16,
+   "pod_lifetime_min": 82.87,
+   "usd_est": 0.304,
+   "usd_by_balance": 0.3106
+  }
+ ]
+}

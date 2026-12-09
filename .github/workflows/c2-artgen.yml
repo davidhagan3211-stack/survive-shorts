@@ -1,0 +1,103 @@
+# SECOND CHANNEL, Phase A: concept art with an open-weight image model on FREE GitHub-hosted CPU runners.
+# FLUX.1-schnell (Apache-2.0) via stable-diffusion.cpp. No RunPod, no paid API, no secrets used.
+# Runs on push of channel2/artgen/** on the session branch, or by hand. Output artifact: c2-art-<job id>.
+name: c2-artgen
+on:
+  push:
+    branches: ["claude/keen-knuth-amfuv4"]
+    paths: ["channel2/artgen/**"]
+  workflow_dispatch:
+    inputs:
+      jobs_file:
+        description: "job list (blank = the file named in channel2/artgen/CURRENT)"
+        default: ""
+  workflow_call:          # the Telegram studio's production (c2-studio-produce.yml) paints its plates with this
+    inputs:
+      jobs_file:
+        type: string
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: c2-artgen-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+      jobs_file: ${{ steps.ids.outputs.jobs_file }}
+    steps:
+      - uses: actions/checkout@v5
+        with:   # called by a production: its write job pushed the plate list AFTER the run started -> branch head
+          ref: ${{ inputs.jobs_file != '' && github.ref_name || '' }}
+      - name: job ids
+        id: ids
+        env:
+          IN_FILE: ${{ inputs.jobs_file }}
+        run: |
+          JOBS_FILE="${IN_FILE:-$(cat channel2/artgen/CURRENT)}"
+          echo "JOBS_FILE=$JOBS_FILE" >> "$GITHUB_ENV"
+          echo "jobs_file=$JOBS_FILE" >> "$GITHUB_OUTPUT"
+          echo "ids=$(python3 -c "import json;print(json.dumps([j['id'] for j in json.load(open('$JOBS_FILE'))['jobs']]))")" >> "$GITHUB_OUTPUT"
+      - name: pin stable-diffusion.cpp
+        id: pin
+        run: echo "sha=$(git ls-remote https://github.com/leejet/stable-diffusion.cpp HEAD | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: sdbin
+          key: sdcpp-cli-${{ steps.pin.outputs.sha }}
+      - name: build stable-diffusion.cpp (CPU)
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          SHA: ${{ steps.pin.outputs.sha }}
+        run: |
+          git clone --recursive https://github.com/leejet/stable-diffusion.cpp sdcpp
+          git -C sdcpp checkout "$SHA" && git -C sdcpp submodule update --init --recursive
+          cmake -S sdcpp -B sdcpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON
+          cmake --build sdcpp/build -j4 --config Release --target sd-cli
+          mkdir -p sdbin && cp sdcpp/build/bin/sd-cli sdbin/sd && echo "$SHA" > sdbin/sd_commit.txt
+      - name: check binary
+        run: ./sdbin/sd --help | grep -E -- "--llm|-r, --ref|--offload" || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdbin
+          path: sdbin/
+          retention-days: 3
+  gen:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        id: ${{ fromJSON(needs.build.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v5
+        with:   # called by a production: its write job pushed the plate list AFTER the run started -> branch head
+          ref: ${{ inputs.jobs_file != '' && github.ref_name || '' }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdbin
+          path: sdbin
+      - name: free disk + swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          sudo fallocate -l 16G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2
+          df -h / ; free -g ; nproc
+      - name: generate ${{ matrix.id }}
+        env:
+          JOBS_FILE: ${{ needs.build.outputs.jobs_file }}
+        run: |
+          chmod +x sdbin/sd
+          python3 channel2/artgen/gen_job.py "$JOBS_FILE" "${{ matrix.id }}" sdbin/sd models out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c2-art-${{ matrix.id }}
+          path: out/
+          retention-days: 30
+          if-no-files-found: ignore

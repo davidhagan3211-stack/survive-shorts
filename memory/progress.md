@@ -1,10 +1,21 @@
 # Progress and outstanding tasks (keep short; update before ending a session)
 
-Updated 2026-12-08.
+Updated 2026-12-08 (handover before /clear).
 
 ## In progress
-- [ATW] details: town-story-engine `memory/progress.md`.
-- [all] Memory system on main (2026-12-08); Channel 2 work stays on branch `claude/keen-knuth-amfuv4`.
+- [MM] History pivot: PAUSED 2026-12-09 (no new productions). Engine in channel2/history (style/character/cast/map/kit/sets.js, player.html, render_video.mjs, audio_emu.py). Emu War demo v1 (6.8/10 user review) -> v2 rendered 2026-12-09 (facts in FACTS_emu_war.md), sent in the app + Telegram (demos/emu_war_demo_v2.mp4 committed with the user OK). v2 scored 7.5/10; second episode Pig War (1859) private demo 2026-12-09 to test other periods (pnw.js set, episodes/pig_war.js, generic audio.py from render_video --events, FACTS_pig_war.md; voice atempo 1.1 to reach 135-150 wpm; subscribe overlay at ~15.5 s). Pig War scored ~7.8/10 (user); direction rules in STYLE_GUIDE.md section 9; person() gained turn (three-quarter/profile). Third demo Defenestration of Prague (1618) made to those rules 2026-12-09 (engine/prague.js, episodes/prague_window.js, FACTS_prague_window.md; 17th-c costumes; overlay 7.3 s), sent in the app. Next: user review. 2026-12-10: historical pipeline integrated (prompts, produce.yml engine=history + verify mode, make_video.sh, voice_prep.py, ci_setup.sh, gate history checks, listen.py migration history-pivot-1); studio runs from main. Never upload demos to YouTube.
+- [ATW] Analytics + retention loop on main 2026-12-09; MM retention curve added; details (draft-optimisation merge pending): town-story-engine `memory/progress.md`.
+  It reuses this repo's `docs/oauth/` callback page + MM's Web client: don't change their protocol.
+- [all] Three.js PoC 2 (paused; analytics now done): ~60 s silent comedy "Special Delivery" (courier Ozzie,
+  bike + 3-tier cake down a seaside village; gull steals the cherry, laundry sheet, melon stall, fountain bullet
+  time, orange avalanche surf, pier, gull customer, falls in the sea). Isolated in `lab/threejs` (no workflow).
+  Done: `engine/core.js` (textures, toon materials, stage, lights), `engine/rig.js` (character styles, 17 face
+  expressions, painted mouths, gull). To do: moves.js, props.js (village set on a path), fx.js, camera.js,
+  player.js + `episodes/delivery.json` + html; generalise render.mjs (now hard-wired to tornado.html); low-res
+  contact sheets, full 1080x1920 render, audio, 2-pass encode < 50 MB; Telegram via channel2/notify json; measure
+  session tokens since 2026-12-08T21:34:36Z; README comparison (quality, entertainment, cost, speed, reliability,
+  daily automation) vs PoC 1 (0.55 s/frame), ATW EEVEE, NS Cycles, MM 2D. No spending, no public upload.
+- [all] Memory system: on main in both repos (2026-12-08). Channel 2 (Minute Mayhem) runs from main since 2026-12-10 (studio merged with the user OK).
 
 ## Outstanding
 - (none for Never Solved / Minute Mayhem right now)

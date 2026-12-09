@@ -1,0 +1,205 @@
+# Channel 2: GPU artwork benchmark (FLUX.2 klein 4B on RunPod).
+# - "check" (free, $0): pulls the pinned sd.cpp CUDA image on a GPU-less runner and verifies its CLI.
+# - "gpu" (PAID) runs once per user approval: a push that ADDS channel2/gpu/approval.json (written only after the
+#   user approved the exact amount in the conversation). The gate enforces hard ceilings (<= $1 total, <= $0.45/h,
+#   <= 30 min per pod) whatever the file says, and the run DELETES the approval file at the end (success or failure),
+#   so paid deployment is switched off again automatically. Manual dispatch (mode=bench) still also needs the repo
+#   variable RUNPOD_ENABLED=true. Spending controls: channel2/gpu/runpod_art.py + studio/ci/runpod_bench.py.
+name: c2-gpu-bench
+run-name: "c2 gpu ${{ inputs.mode || 'push' }} ${{ github.sha }}"
+on:
+  push:                     # a dispatch needs the workflow on main, which stays untouched
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/gpu/**", ".github/workflows/c2-gpu-bench.yml"]
+  workflow_dispatch:
+    inputs:
+      mode: {description: "check (free, no RunPod) | preflight (read-only) | bench (paid, approved only)", default: "check"}
+      gpus: {description: "GPU types, run in order, one pod at a time", default: "NVIDIA GeForce RTX 4090,NVIDIA GeForce RTX 3090,NVIDIA RTX A5000"}
+      jobs_file: {description: "Art job file", default: "channel2/artgen/master_stage2.json"}
+      ids: {description: "Job ids (comma list, blank = all)", default: ""}
+      approved_usd: {description: "USD the user approved for this run (0 = none)", default: "0"}
+      max_hourly: {description: "Refuse a GPU dearer than this (USD/h)", default: "0.45"}
+      max_minutes: {description: "Hard lifetime of each pod (minutes)", default: "30"}
+      telegram: {description: "Send the report to Telegram", type: boolean, default: true}
+permissions:
+  contents: read
+concurrency:
+  group: c2-gpu-bench
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pull the pinned sd.cpp CUDA image and verify its CLI (free)
+        run: |
+          set -euo pipefail
+          IMG=$(python3 -c "import re;print(re.search(r'IMAGE = \"([^\"]+)\"', open('channel2/gpu/runpod_art.py').read()).group(1))")
+          echo "image: $IMG"
+          docker pull -q "$IMG"
+          docker image inspect "$IMG" --format 'size {{.Size}} bytes, created {{.Created}}'
+          # sd-cli links libcuda.so.1 (the driver); a GPU-less runner borrows the image's CUDA compat/stub library
+          docker run --rm --entrypoint bash "$IMG" -c 'L=$(find / -name "libcuda.so*" -not -path "/proc/*" 2>/dev/null | head -1); echo "libcuda for the check: ${L:-none}" >&2
+            if [ -n "$L" ]; then mkdir -p /tmp/l && ln -sf "$L" /tmp/l/libcuda.so.1; export LD_LIBRARY_PATH=/tmp/l:${LD_LIBRARY_PATH:-}; fi
+            /sd.cpp/bin/sd-cli --help' > help.txt 2>&1 || true
+          head -5 help.txt
+          for f in --diffusion-model --vae --llm -r --ref-image --cfg-scale --sampling-method --steps --offload-to-cpu --vae-tiling; do
+            grep -q -- "$f" help.txt && echo "ok   $f" || echo "MISSING $f"
+          done
+          for f in --diffusion-model --llm --cfg-scale --sampling-method --steps --offload-to-cpu; do
+            grep -q -- "$f" help.txt || { echo "::error::sd-cli in the CUDA image lacks $f"; exit 1; }
+          done
+          grep -qE -- "(^|[ ,])-r[ ,]|--ref-image" help.txt || { echo "::error::sd-cli lacks reference images (-r)"; exit 1; }
+
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+      approved: ${{ steps.g.outputs.approved }}
+      maxh: ${{ steps.g.outputs.maxh }}
+      maxm: ${{ steps.g.outputs.maxm }}
+      gpus: ${{ steps.g.outputs.gpus }}
+      jobs: ${{ steps.g.outputs.jobs }}
+      ids: ${{ steps.g.outputs.ids }}
+      telegram: ${{ steps.g.outputs.telegram }}
+      first_ok: ${{ steps.g.outputs.first_ok }}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - id: g
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          MODE: ${{ inputs.mode }}
+          ENABLED: ${{ vars.RUNPOD_ENABLED }}
+          IN_APPROVED: ${{ inputs.approved_usd }}
+          IN_MAXH: ${{ inputs.max_hourly }}
+          IN_MAXM: ${{ inputs.max_minutes }}
+          IN_GPUS: ${{ inputs.gpus }}
+          IN_JOBS: ${{ inputs.jobs_file }}
+          IN_IDS: ${{ inputs.ids }}
+          IN_TG: ${{ inputs.telegram }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess, sys
+          E = os.environ
+          def out(**k):
+              for a, b in k.items():
+                  print(f"{a}={b}")
+          if E["EVENT"] == "push":
+              F = "channel2/gpu/approval.json"
+              before = E.get("BEFORE", "")
+              try:
+                  added = subprocess.run(["git", "diff", "--name-status", "--diff-filter=A", before, "HEAD", "--", F],
+                                         capture_output=True, text=True, check=True).stdout.strip()
+              except Exception:
+                  added = ""
+              if not added or not os.path.exists(F):
+                  out(run="false"); print("no new approval in this push: free check only", file=sys.stderr); sys.exit(0)
+              a = json.load(open(F))
+              cfg = dict(approved=float(a["approved_usd"]), maxh=float(a["max_hourly"]), maxm=int(a["max_minutes"]),
+                         gpus=",".join(a["gpus"]), jobs=a["jobs_file"], ids=",".join(a.get("ids", [])),
+                         telegram=str(a.get("telegram", True)).lower(),
+                         first_ok=str(a.get("first_ok", False)).lower())
+          else:
+              if E.get("MODE") != "bench" or E.get("ENABLED") != "true":
+                  out(run="false"); sys.exit(0)
+              cfg = dict(approved=float(E["IN_APPROVED"]), maxh=float(E["IN_MAXH"]), maxm=int(E["IN_MAXM"]),
+                         gpus=E["IN_GPUS"], jobs=E["IN_JOBS"], ids=E["IN_IDS"], telegram=E["IN_TG"], first_ok="false")
+          # hard ceilings, whatever the approval says (user, 2026-12-05)
+          ok = 0 < cfg["approved"] <= 1.0 and 0 < cfg["maxh"] <= 0.45 and 0 < cfg["maxm"] <= 30 and len(cfg["gpus"].split(",")) <= 3
+          print(f"approval: {cfg} -> {'RUN' if ok else 'REFUSED (above the ceilings)'}", file=sys.stderr)
+          out(run="true" if ok else "false", **cfg)
+          PY
+
+  gpu:
+    needs: [check, gate]
+    if: needs.gate.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    permissions:
+      contents: write          # only to delete the one-shot approval file at the end
+    steps:
+      - uses: actions/checkout@v5
+      - name: Preflight (no resources created)
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ needs.gate.outputs.approved }}
+          MAXH: ${{ needs.gate.outputs.maxh }}
+          MAXM: ${{ needs.gate.outputs.maxm }}
+          GPUS: ${{ needs.gate.outputs.gpus }}
+        run: python3 channel2/gpu/runpod_art.py --preflight --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" --gpus "$GPUS"
+      - name: GPU artwork benchmark on RunPod (spending controls in runpod_art.py)
+        timeout-minutes: 115
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+          APPROVED: ${{ needs.gate.outputs.approved }}
+          MAXH: ${{ needs.gate.outputs.maxh }}
+          MAXM: ${{ needs.gate.outputs.maxm }}
+          GPUS: ${{ needs.gate.outputs.gpus }}
+          JOBS: ${{ needs.gate.outputs.jobs }}
+          IDS: ${{ needs.gate.outputs.ids }}
+          FIRST_OK: ${{ needs.gate.outputs.first_ok }}
+        run: |
+          # production batches ("first_ok": true in the approval): the first GPU type that runs does the whole batch
+          F=(); [ "$FIRST_OK" = true ] && F=(--first-ok)
+          python3 channel2/gpu/runpod_art.py --approved-usd "$APPROVED" --max-hourly "$MAXH" --max-minutes "$MAXM" \
+            --gpus "$GPUS" --jobs "$JOBS" --ids "$IDS" --sha "$GITHUB_SHA" --out gpu_art "${F[@]}"
+      - name: Reap any pod left behind (always)
+        if: always()
+        timeout-minutes: 5
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+        run: python3 studio/ci/runpod_bench.py --reap
+      - name: Switch paid deployment off again (delete the one-shot approval, always)
+        if: always() && github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch -q origin "$GITHUB_REF_NAME" && git checkout -q -B "$GITHUB_REF_NAME" FETCH_HEAD
+            [ -f channel2/gpu/approval.json ] || { echo "approval already removed"; break; }
+            git rm -q channel2/gpu/approval.json && git commit -q -m "c2-gpu-bench: approval used by run $GITHUB_RUN_ID (paid deployment off)" \
+              && git push -q origin "HEAD:$GITHUB_REF_NAME" && { echo "approval consumed"; break; }
+            sleep $((i * 10))
+          done
+      - name: Report
+        if: always()
+        run: |
+          pip install -q pillow || true
+          if [ -d gpu_art ]; then python3 channel2/gpu/art_report.py gpu_art | tee -a "$GITHUB_STEP_SUMMARY"; else echo "no results"; fi
+      - name: Telegram
+        if: always() && needs.gate.outputs.telegram == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -f gpu_art/summary.json ]; then
+            python3 - > tg.txt <<'PY'
+          import json, re
+          s = json.load(open("gpu_art/summary.json"))
+          print(f"GPU artwork benchmark (FLUX.2 klein 4B): spent ${s['usd_by_balance']} of ${s['approved_usd']} approved (by balance)")
+          for p in s["pods"]:
+              print(f"- {p['gpu']}: {p['result']}, {p.get('pod_lifetime_min')} min, ${p.get('usd_by_balance')}")
+          rep = open("gpu_art/report.md").read() if __import__("os").path.exists("gpu_art/report.md") else ""
+          m = re.search(r"\*\*(Best GPU[^*]+)\*\*", rep)
+          if m:
+              print(m.group(1))
+          print("Paid deployment switched off again (approval consumed).")
+          PY
+          else
+            echo "GPU artwork benchmark did not produce a summary (see the run). Paid deployment switched off again." > tg.txt
+          fi
+          echo "$URL" >> tg.txt
+          python3 studio/ci/notify.py text "$(cat tg.txt)"
+          [ -f gpu_art/gallery.jpg ] && python3 studio/ci/notify.py file photo gpu_art/gallery.jpg "New images (for the visual review)" || true
+          [ -f gpu_art/compare.jpg ] && python3 studio/ci/notify.py file photo gpu_art/compare.jpg "Approved CPU sheet vs each GPU (same seeds, prompts, references)" || true
+          [ -f gpu_art/report.md ] && python3 studio/ci/notify.py file document gpu_art/report.md "Benchmark report" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: c2-gpu-art, path: gpu_art/, retention-days: 30, if-no-files-found: ignore}

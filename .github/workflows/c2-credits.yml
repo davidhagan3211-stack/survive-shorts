@@ -1,0 +1,29 @@
+# Minute Mayhem studio: read the real ElevenLabs balance (free API read) and record it in the studio state. The bot
+# starts it at each daily slot and from /costs; productions check it again right before the paid take.
+name: c2-credits
+run-name: studio ElevenLabs balance
+on:
+  push:                   # registration only (a dispatch needs the workflow to have run once); the job skips on push
+    branches: [claude/keen-knuth-amfuv4]
+    paths: [".github/workflows/c2-credits.yml"]
+  workflow_dispatch: {}
+permissions:
+  contents: write         # the studio state branch
+concurrency:
+  group: c2-credits
+  cancel-in-progress: true
+jobs:
+  balance:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Balance -> studio state (the key is never printed)
+        run: python3 channel2/studio/credits.py report

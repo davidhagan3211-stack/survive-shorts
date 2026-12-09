@@ -1,0 +1,47 @@
+{
+ "_doc": "Visual-storytelling demos, stage 1: environment plates (FREE CPU). Stage 2 edits these with Kit for continuity.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_lh_ext",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 8100,
+   "p": "A lone stone lighthouse on a jagged black rock island at night in a violent storm. The lighthouse lamp at the top is completely dark. Huge waves explode white against the rocks, sheets of rain, dark blue-grey storm clouds lit by a distant lightning flash. Far out at sea, the small yellow deck lights of a cargo ship heading toward a line of sharp rocks. A wet stone stairway and a rusted iron door at the lighthouse base in the foreground, a broken wooden rail, a coil of rope, a dented oil lamp. Hand-painted 2D cartoon background art in a cinematic storybook style: muted natural palette, painterly textures, deep layered depth with dark foreground framing elements, a strong single light source, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  },
+  {
+   "id": "P_lh_lamp",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 8101,
+   "p": "Inside the lamp room at the top of an old lighthouse at night in a storm: a giant dark glass Fresnel lens, taller than a man, standing on a brass rotating mechanism in the middle of the room. The lens is unlit. Brass gears, an old crank handle, a toolbox, a dead light bulb on the floor, an empty fuel can, a logbook on a stool. Tall rain-streaked windows all around with one cracked pane, the stormy sea outside, a cargo ship's small lights visible through the glass. Cold blue moonlight, deep shadows. Hand-painted 2D cartoon background art in a cinematic storybook style: muted natural palette, painterly textures, deep layered depth with dark foreground framing elements, a strong single light source, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  },
+  {
+   "id": "P_mine",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 8102,
+   "p": "Inside an abandoned gold mine, a long cavern with old wooden rail tracks running toward the viewer and then splitting into two branches at a rusty iron lever. The left branch leads to a bright arched tunnel exit full of warm daylight. The right branch leads to a deep black chasm where a wooden rail bridge has collapsed, broken planks hanging. Timber support beams, hanging oil lanterns, scattered pickaxes, spilled ore, a rusted bucket, dust in lantern light beams, warm amber light against cold shadow. Hand-painted 2D cartoon background art in a cinematic storybook style: muted natural palette, painterly textures, deep layered depth with dark foreground framing elements, a strong single light source, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  },
+  {
+   "id": "P_shop",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 8103,
+   "p": "Daylight outside the entrance of an old gold mine turned tourist attraction in a dusty canyon: a rail track comes out of the dark mine tunnel and runs straight into a small wooden gift shop with a porch, shelves of souvenir mugs, postcard racks, plush toy donkeys and gold-painted rocks on display, bunting flags, a hand cart, cactus plants, red canyon cliffs behind, warm late afternoon sun, long shadows. Hand-painted 2D cartoon background art in a cinematic storybook style: muted natural palette, painterly textures, deep layered depth with dark foreground framing elements, a strong single light source, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  },
+  {
+   "id": "P_market",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 8104,
+   "p": "A busy old-town market street with cobblestones, colourful canvas awnings, fruit and spice stalls, hanging lanterns and laundry lines between tall crooked houses, warm late afternoon sun and long shadows. Everything is frozen mid-moment as if time stopped: a flock of pigeons hanging motionless in mid-air, apples tumbling from a tipped crate stopped in the air, a stream of poured tea frozen in an arc above a cup, a dropped hat hanging in the air, dust specks motionless in the light beams. Hand-painted 2D cartoon background art in a cinematic storybook style: muted natural palette, painterly textures, deep layered depth with dark foreground framing elements, a strong single light source, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  }
+ ]
+}

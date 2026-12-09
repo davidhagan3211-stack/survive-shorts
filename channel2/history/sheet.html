@@ -1,0 +1,76 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222"><canvas id="c" width="2160" height="3240"></canvas><script src="./node_modules/topojson-client/dist/topojson-client.min.js"></script>
+<script type="module">
+import { PAL, INK, LINE, stroke, fillStroke, grain, caption, mayhemMeter } from './engine/style.js';
+import { person, emu, head, EXPR } from './engine/character.js';
+import { projector, pathOf, sea, land, coast, route, pin, stamp } from './engine/map.js';
+const topo = window.topojson;
+const c = document.getElementById('c').getContext('2d'), u = 1, W = 2160;
+const T = (s, x, y, size = 34, col = INK, al = 'center') => { c.font = `800 ${size}px "Inter", sans-serif`; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y); };
+const panel = (x, y, w, h, bg) => { c.save(); c.beginPath(); c.roundRect(x, y, w, h, 28); c.fillStyle = bg; c.fill(); c.lineWidth = 6; c.strokeStyle = INK; c.stroke(); c.restore(); };
+c.fillStyle = PAL.paperDark; c.fillRect(0, 0, W, 3240);
+T('MINUTE MAYHEM · HISTORY STYLE SHEET v1', W / 2, 70, 60);
+T('our own designs: egg heads with noses and skin tones, navy ink, parchment and coral', W / 2, 128, 30, PAL.rust);
+
+// 1. cast
+panel(40, 170, W - 80, 760, '#f7efdc'); T('THE CAST RIG (one body, swappable costumes)', 80, 215, 34, INK, 'left');
+c.fillStyle = '#e8d9b8'; c.fillRect(44, 800, W - 88, 120);
+const cast = [
+  { costume: 'roman', hat: 'laurel', skin: 1, hairCol: 1, expr: 'smug', label: 'Roman senator' },
+  { costume: 'knight', hat: 'helm', skin: 0, expr: 'furious', label: 'Crusader' },
+  { costume: 'noble', hat: 'wig', skin: 0, expr: 'shocked', label: '18th-c. noble' },
+  { costume: 'soldier', hat: 'slouch', skin: 2, expr: 'panic', moustache: '#5b3a29', label: '1932 soldier' },
+  { costume: 'farmer', hat: 'straw', skin: 3, expr: 'furious', beard: '#c9c3bb', label: 'Wheat farmer' },
+];
+cast.forEach((p, i) => { person(c, u, { ...p, x: 230 + i * 360, y: 830, h: 560, pose: i === 3 ? { armL: [2.5, 0.4], armR: [2.5, 0.4], tilt: -0.08 } : i === 4 ? { armR: [1.6, 0.6], tilt: 0.05 } : i === 0 ? { armR: [0.4, 1.9] } : {} }); T(p.label, 230 + i * 360, 885, 30); });
+emu(c, u, { x: 1960, y: 830, h: 640, expr: 'smug', flip: true, gaze: [0.6, 0.1] }); T('Emu (antagonist)', 1960, 885, 30);
+
+// 2. expressions
+panel(40, 960, W - 80, 560, '#f7efdc'); T('FACE SYSTEM: 10 expressions (lids, brows, pupils, mouths, effects)', 80, 1005, 34, INK, 'left');
+Object.keys(EXPR).forEach((k, i) => { const x = 220 + (i % 5) * 430, y = 1130 + Math.floor(i / 5) * 230; c.save(); c.translate(x, y); head(c, u, 85, PAL.skins[i % 5], k, [0.15, 0]); c.restore(); T(k, x, y + 110, 28, PAL.rust); });
+
+// 3. map
+panel(40, 1550, 1040, 1040, '#5fa8b8');
+fetch('./node_modules/world-atlas/countries-50m.json').then(r => r.json()).then(w => {
+  c.save(); c.beginPath(); c.roundRect(40, 1550, 1040, 1040, 28); c.clip();
+  sea(c, u, 40, 1550, 1040, 1040);
+  const au = topo.feature(w, w.objects.countries).features.find(f => f.properties.name === 'Australia');
+  const P = projector([111, -45, 156, -9], 60, 1600, 1000, 940), path = pathOf(au.geometry, P);
+  land(c, u, path);
+  c.save(); c.clip(path); const [wx] = P([129, 0]); c.fillStyle = 'rgba(239,91,76,0.55)'; c.fillRect(0, 0, wx, 4000); c.restore();
+  const [bx, by0] = P([129, -14.9]), [, by1] = P([129, -31.7]); c.save(); c.setLineDash([14, 12]); c.beginPath(); c.moveTo(bx, by0); c.lineTo(bx, by1); stroke(c, u, LINE.map * 0.8); c.restore();
+  coast(c, u, path);
+  const perth = P([115.86, -31.95]), camp = P([118.1, -31.0]);
+  route(c, u, [perth, [perth[0] + 30, perth[1] - 50], [camp[0] - 20, camp[1] - 30], camp]);
+  pin(c, u, camp[0], camp[1]);
+  stamp(c, u, 560, 1640, 'WESTERN AUSTRALIA', 'NOVEMBER 1932');
+  for (let i = 0; i < 3; i++) emu(c, u, { x: camp[0] + 90 + i * 75, y: camp[1] + 70 + (i % 2) * 30, h: 130, expr: 'smug', flip: true });
+  c.restore(); c.beginPath(); c.roundRect(40, 1550, 1040, 1040, 28); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+  T('MAPS: real coastlines, parchment land, routes, stamps, tokens', 560, 2560, 28, '#fff6df');
+  grain(c, 0, 0, W, 3240, 10);
+  document.title = 'done';
+});
+
+// 4. layered environment + caption + meter
+panel(1110, 1550, 1010, 1040, '#cfe8f0');
+c.save(); c.beginPath(); c.roundRect(1110, 1550, 1010, 1040, 28); c.clip();
+const g = c.createLinearGradient(0, 1550, 0, 2200); g.addColorStop(0, '#f6b26b'); g.addColorStop(1, '#fbe3b0'); c.fillStyle = g; c.fillRect(1110, 1550, 1010, 700);
+c.beginPath(); c.arc(1880, 1800, 90, 0, 7); c.fillStyle = '#fff1c9'; c.fill();
+for (const [yy, col] of [[2050, '#c9a26b'], [2130, '#b98a52']]) { c.beginPath(); c.moveTo(1110, yy); for (let x = 1110; x <= 2130; x += 60) c.quadraticCurveTo(x + 30, yy - 40 - (x % 120) / 4, x + 60, yy); c.lineTo(2130, 2600); c.lineTo(1110, 2600); c.closePath(); fillStroke(c, u, col, LINE.inner); }
+c.fillStyle = PAL.mustard; c.fillRect(1110, 2200, 1010, 400);
+for (let i = 0; i < 70; i++) { const x = 1115 + i * 15, y = 2200 + (i % 3) * 6; c.beginPath(); c.moveTo(x, y + 60); c.lineTo(x + 4, y); stroke(c, u, 4, '#c98f22'); }
+for (let i = 0; i < 6; i++) { c.fillStyle = '#7a5a3a'; c.fillRect(1150 + i * 170, 2120, 16, 110); } c.fillRect(1110, 2140, 1010, 12); c.fillRect(1110, 2180, 1010, 12);
+person(c, u, { costume: 'soldier', hat: 'slouch', skin: 2, expr: 'shocked', moustache: '#5b3a29', x: 1380, y: 2480, h: 600, pose: { lean: -0.1, armL: [0.9, 1.2], armR: [1.2, 0.8] } });
+emu(c, u, { x: 1820, y: 2500, h: 780, expr: 'scheming', flip: true, lean: 0.05, gaze: [0.8, 0.2] });
+mayhemMeter(c, u, 1830, 1640, 6);
+caption(c, u, 1615, 2350, 'THE EMUS WON', [1]);
+c.restore(); c.beginPath(); c.roundRect(1110, 1550, 1010, 1040, 28); c.lineWidth = 6; c.strokeStyle = INK; c.stroke();
+T('SETS: layered parallax, foreground framing, caption + Mayhem Meter', 1615, 2560, 26, INK);
+
+// 5. palette + lines
+panel(40, 2620, W - 80, 580, '#f7efdc'); T('PALETTE · INK · TYPE', 80, 2665, 34, INK, 'left');
+const sw = [['ink', PAL.ink], ['paper', PAL.paper], ['coral', PAL.coral], ['mustard', PAL.mustard], ['teal', PAL.teal], ['sky', PAL.sky], ['navy', PAL.navy], ['plum', PAL.plum], ['moss', PAL.moss], ['rust', PAL.rust], ['sand', PAL.sand], ['stone', PAL.stone]];
+sw.forEach(([n, col], i) => { const x = 110 + i * 165; c.beginPath(); c.roundRect(x - 60, 2720, 120, 120, 20); fillStroke(c, u, col, 5); T(n, x, 2870, 24); });
+PAL.skins.forEach((col, i) => { c.beginPath(); c.arc(140 + i * 120, 2970, 45, 0, 7); fillStroke(c, u, col, 5); }); T('skin tones', 380, 3045, 24);
+[['main outline 7 px', LINE.main], ['inner detail 3.5 px', LINE.inner], ['map coast 7 px', LINE.map * 1.4]].forEach(([n, w], i) => { c.beginPath(); c.moveTo(820, 2930 + i * 50); c.lineTo(1100, 2930 + i * 50); stroke(c, u, w); T(n, 1130, 2930 + i * 50, 24, INK, 'left'); });
+caption(c, u, 1660, 3150, 'AND THEN IT GOT WORSE', [3]);
+</script>

@@ -1,0 +1,71 @@
+# Studio AI checks with real Claude (the existing CLAUDE_CODE_OAUTH_TOKEN plan; no paid service, no Telegram, no
+# production). reproduce: the OLD method (Claude writes the JSON file itself) x3, raw files kept, to see the real
+# failure. e2e: the fixed method on the meteorite topic, idea -> script -> approval (mock dispatch only recorded).
+name: c2-studio-aitest
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: [".github/workflows/c2-studio-aitest.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: {n: [1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Old method (hand-written JSON file), raw output kept
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          mkdir -p old
+          git show 79dbc90:channel2/studio/prompts/script.md > old/script.md
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          idea = {"title": "What if a meteorite crashed through your roof?", "hook": "Imagine a rock from space smashing through your ceiling.", "concept": "A meteorite punches through the roof.", "why": "Real case.", "visuals": "Roof, sofa.", "cost": "~900 credits"}
+          p = Path("old/script.md").read_text().replace("{IDEA}", json.dumps(idea, indent=1)).replace("{PREVIOUS}", "none").replace("{NOTES}", "none")
+          out = Path("old/result.json").resolve()
+          p += f"\n\nWrite the result as JSON to this exact file: {out}\nThen reply DONE."
+          r = subprocess.run(["claude", "-p", p, "--max-turns", "60", "--allowedTools", "WebSearch,WebFetch,Read,Write", "--output-format", "text"], capture_output=True, text=True, timeout=1500)
+          Path("old/stdout.txt").write_text(r.stdout + "\n---stderr---\n" + r.stderr[-3000:])
+          if out.exists():
+              t = out.read_text()
+              try:
+                  json.loads(t); print("PARSED OK")
+              except json.JSONDecodeError as e:
+                  print("PARSE ERROR:", e)
+                  lines = t.splitlines(); ln = e.lineno - 1
+                  print("context:", repr(lines[ln][max(0, e.colno - 160): e.colno + 60]) if ln < len(lines) else "")
+          else:
+              print("NO FILE WRITTEN")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "reproduce-${{ matrix.n }}", path: old/, retention-days: 14}
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Unit tests
+        run: |
+          python3 channel2/studio/test_ai.py
+          python3 channel2/studio/test_bot.py
+          python3 channel2/studio/test_youtube.py
+      - name: Meteorite, idea -> script -> approval, real Claude
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 channel2/studio/e2e_cloud.py e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: e2e, path: e2e/, retention-days: 14}

@@ -1,0 +1,40 @@
+# Channel 2: Telegram messages from this branch (free). A push that ADDS channel2/notify/<name>.json sends it once:
+# {"text": "...", "photos": [[path, caption]], "documents": [[path, caption]], "videos": [[path, caption]]}
+# Prefix "🗝️ CHANNEL 2" (studio/ci/notify.py CHANNEL_PREFIX); the token stays in GitHub secrets.
+name: c2-notify
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/notify/*.json"]
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - name: Send the new messages
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'channel2/notify/*.json' > new.txt || true
+          while read -r f; do
+            [ -f "$f" ] || continue
+            echo "sending $f"
+            python3 - "$f" <<'PY'
+          import json, subprocess, sys
+          m = json.load(open(sys.argv[1]))
+          send = lambda *a: subprocess.run(["python3", "studio/ci/notify.py", *a], check=False)
+          if m.get("text"):
+              send("text", m["text"])
+          for kind in ("photo", "document", "video"):
+              for p, cap in m.get(kind + "s", []):
+                  send("file", kind, p, cap)
+          PY
+          done < new.txt

@@ -27,8 +27,17 @@ in frame, time badges count one clear direction. Reference plan: `free/stories/s
 Engine changes: never change a plan's meaning silently; old published stories (sandstorm_string, ice_floe_phone)
 don't pass the new rules and don't need to.
 
-**Channel 2 / Minute Mayhem** (`channel2/`, the Telegram content studio) is developed and run from the branch
-`claude/keen-knuth-amfuv4`, not from this `main`: read that branch's CLAUDE.md and `channel2/studio/README.md`.
+**Channel 2** (separate channel, `channel2/`): since 2026-12-10 a HISTORY channel (user): automatic productions use the 2D history engine `channel2/history/` (rules: `channel2/history/STYLE_GUIDE.md` section 9; reference episode `episodes/prague_window.js`; build `make_video.sh`); the what-if rules below are retired. Older production rules in `channel2/CREATIVE_GUIDE.md` section 0 (narrated what-if stories, the cut-out hero, narrator voice mUfWEBhcigm8YlCDbmGP "Joey" (user pick 2026-12-07, replaces Brian and Alex) at 0.90x / 135-150 wpm, visuals timed to the voice, selective sound, no footsteps, and on every video the like + subscribe overlay `channel2/overlay/subscribe.py` at ~8 s, after the hook (user 2026-12-09; was ~1 s), never a spoken CTA; "entertainment, not a presentation" rules, section 0). Baseline = plane_window v2 (user score ~7/10); improve incrementally per `channel2/BASELINE.md`.
+
+**Telegram content studio** (user, 2026-12-07): `channel2/studio/` (README there). The listener runs in
+`c2-studio-bot.yml` (self-chaining, state on the `studio-state` branch), production in `c2-studio-produce.yml`, and
+YouTube in `c2-studio-publish.yml`. Channel 2's YouTube channel is **Minute Mayhem** (user, 2026-12-07): its own
+login, connected **from the iPhone only** (user, 2026-12-07): Telegram 📱 Connect YouTube -> Google in Safari ->
+GitHub Pages callback `docs/oauth/` -> encrypted hand-over via ntfy.sh -> `webauth.py` (Web client secrets
+`C2_YT_WEB_CLIENT_ID/_SECRET` in the Never Solved Google project; refresh token sealed in the studio state; codes and
+tokens never in Telegram). Guide: `channel2/studio/YOUTUBE_SETUP.md`. The
+channel id is confirmed by the user in Telegram and stored in the studio state; Never Solved is refused.
+**Fully automatic, two videos a day (user, 2026-12-07, later; replaces the reply-to-post flow):** ideas at 09:00 and 14:00 UK (1-5 / new / skip / own idea; no reply in 60 min = top-rated idea), research + script + production with no approvals inside the monthly caps (10,000 ElevenLabs credits, $0; the real ElevenLabs balance is checked by `credits.py` before the paid take; too few = the slot is skipped and the user told; the bot never raises a cap), then the quality gate `gate.py` (technical checks + an independent Claude fact/creative review, score >= 75), then a PUBLIC upload at 12:00 / 19:00 (late = when ready) and the video + link in Telegram. Gate fail = one picture-only correction, then it waits for the user (post / schedule / redo / reject / changes). Never mock videos or test cards. The creative steps use the user's Claude subscription (`CLAUDE_CODE_OAUTH_TOKEN`, shared 5-hour/weekly limits with their own sessions; no paid API): a usage limit pauses the production and it resumes from the stopped run's checkpoints after the reset (`claude_run.py`, `ClaudeLimit`, listener watchdog). Commands: /status /pause /resume /analytics /costs /settings. Production method unchanged. Test mode is OFF (real productions). Plane v2 + cruise = the approved baseline; the user publishes the cruise video personally (never re-upload it). Tests: `python3 channel2/studio/test_bot.py`.
 
 **Studio (3D) engine** (`studio/`, Blender, Never Solved): its rules (locked look, Max, narrator lock, standards,
 cloud-first production, reliability, spending controls) are in **`studio/CLAUDE.md`**, which Claude Code loads by

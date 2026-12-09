@@ -1,0 +1,115 @@
+{
+ "_doc": "Episode 001 pre-review cut (automatic: the cleanest take per shot). The final cut is chosen by eye.",
+ "shots": [
+  {
+   "clip": "d1",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.4
+  },
+  {
+   "clip": "d2",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.9
+  },
+  {
+   "clip": "d3",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.5
+  },
+  {
+   "clip": "d4",
+   "take": 1,
+   "in": 0.19,
+   "dur": 1.6
+  },
+  {
+   "clip": "d5",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.0
+  },
+  {
+   "clip": "d6",
+   "take": 1,
+   "in": 0.19,
+   "dur": 1.9
+  },
+  {
+   "clip": "d7",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.2
+  },
+  {
+   "clip": "d8",
+   "take": 1,
+   "in": 0.19,
+   "dur": 3.1
+  },
+  {
+   "clip": "d9",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.6
+  },
+  {
+   "clip": "d10",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.2
+  },
+  {
+   "clip": "d10b",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.5
+  },
+  {
+   "clip": "d11",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.6
+  },
+  {
+   "clip": "d12",
+   "take": 1,
+   "in": 0.19,
+   "dur": 1.4
+  },
+  {
+   "clip": "d13",
+   "take": 1,
+   "in": 0.19,
+   "dur": 1.4
+  },
+  {
+   "clip": "d14",
+   "take": 1,
+   "in": 0.19,
+   "dur": 1.1
+  },
+  {
+   "clip": "d15",
+   "take": 1,
+   "in": 0.19,
+   "dur": 2.3
+  },
+  {
+   "clip": "d15b",
+   "take": 1,
+   "in": 0.19,
+   "dur": 1.2
+  },
+  {
+   "clip": "d16",
+   "take": 1,
+   "in": 0.19,
+   "dur": 3.0
+  }
+ ],
+ "sfx": [],
+ "storm": 0
+}

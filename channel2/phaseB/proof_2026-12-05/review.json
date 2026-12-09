@@ -1,0 +1,102 @@
+{
+ "_doc": "Visual review (channel2/qc/REVIEW_GUIDE.md) of run 47552421498, done frame by frame on the contact sheets and full frames, 2026-12-06. segment = the approved part [start, end] in seconds of the 16 fps clip. Substitution, major morphing, clothing change or broken anatomy reject the WHOLE take; disappearance, glare or instability only cut the take before it.",
+ "run": "47552421498",
+ "takes": {
+  "c1_walk_t1": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    1.2
+   ],
+   "notes": "Kit holds. Real alternating strides for ~1.2 s, then he decelerates almost to standing while the camera keeps tracking back: reads as walking in place. Frontal view hides the stride; small arm swing; no satchel swing. Below the walking standard: replace in v2."
+  },
+  "c1_walk_t2": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    1.2
+   ],
+   "notes": "as t1: strides stop after ~1.2 s, arms hang. Replace in v2."
+  },
+  "c1_walk_t3": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    1.2
+   ],
+   "notes": "as t1; face shape changes slightly in the last 0.5 s (automatic QC flags 2.44 s)."
+  },
+  "c2_notice_t1": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    1.5
+   ],
+   "notes": "Kit holds; the door fades out of the background from ~1.6 s (object disappearance)."
+  },
+  "c2_notice_t2": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    1.6
+   ],
+   "notes": "best of c2; door fades from ~1.7 s."
+  },
+  "c2_notice_t3": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    1.8
+   ],
+   "notes": "door gone by ~2.0 s while Kit walks in front of it: the automatic tracker MISSED this one (occlusion); caught visually."
+  },
+  "c3_confused_t1": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    3.06
+   ],
+   "notes": "identity stable; glance then frown; mouth almost still; no blink."
+  },
+  "c3_confused_t2": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    3.06
+   ],
+   "notes": "identity stable; frown builds; head barely moves."
+  },
+  "c3_confused_t3": {
+   "verdict": "approved",
+   "segment": [
+    0,
+    3.06
+   ],
+   "notes": "best acting: glance off, brow lowers, lips part questioningly. No blink, no head tilt: the v2 continuation adds suspicion -> surprise."
+  },
+  "c4_grip_t1": {
+   "verdict": "rejected",
+   "notes": "CHARACTER SUBSTITUTION: a red/brown-haired person in a green tunic grows in from the left from ~0.75 s. Whole take rejected."
+  },
+  "c4_grip_t2": {
+   "verdict": "rejected",
+   "notes": "CHARACTER SUBSTITUTION from ~0.5 s (dark-brown-haired person). Whole take rejected."
+  },
+  "c4_grip_t3": {
+   "verdict": "rejected",
+   "notes": "CHARACTER SUBSTITUTION from ~0.4 s (red-haired person). Whole take rejected."
+  },
+  "c5_open_t1": {
+   "verdict": "rejected",
+   "notes": "MAJOR FACIAL MORPHING + GLARE: light floods from ~1.1 s, face becomes a different open-mouthed face, body bulks up, arm anatomy unclear. Whole take rejected."
+  },
+  "c5_open_t2": {
+   "verdict": "rejected",
+   "notes": "as t1: glare hides the face from ~1.3 s, face/body morph. Rejected."
+  },
+  "c5_open_t3": {
+   "verdict": "rejected",
+   "notes": "as t1: face distorts from ~1.1 s, body proportions change, light hides the face. Rejected (it was in the first cut; that is what the user criticised)."
+  }
+ }
+}

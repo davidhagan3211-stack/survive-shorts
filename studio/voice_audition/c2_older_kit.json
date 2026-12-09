@@ -1,0 +1,31 @@
+{
+ "_doc": "Older Kit's line (user's twist, 2026-12-06), 3 options; ~150 credits approved with the episode budget. Run: gh workflow run studio-audition.yml -f config=studio/voice_audition/c2_older_kit.json -f telegram=c2",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5
+ },
+ "text": "[terrified] [breathless] You weren't supposed to... [desperate] open that door.",
+ "candidates": [
+  {
+   "n": 1,
+   "label": "Brian in character",
+   "name": "Brian",
+   "voice_id": "nPczCjzI2devNBz1zQrb",
+   "why": "the narrator's own voice: 'the voice is yours' becomes literal"
+  },
+  {
+   "n": 2,
+   "label": "Callum, husky",
+   "name": "Callum",
+   "voice_id": "N2lVS1w4EtoT3dr4eOWO",
+   "why": "raw, husky, frightened"
+  },
+  {
+   "n": 3,
+   "label": "Eric, smooth",
+   "name": "Eric",
+   "voice_id": "cjVigY5qzO86Huf0OWal",
+   "why": "a quieter, haunted older man"
+  }
+ ]
+}

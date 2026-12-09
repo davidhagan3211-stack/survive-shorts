@@ -1,0 +1,21 @@
+14:46:19 +0s pod up (packages installed)
+14:46:23 +4s gpu: NVIDIA RTX A5000, 550.144.03, 24564 MiB
+14:46:23 +4s sd.cpp: stable-diffusion.cpp version unknown, commit f036d77
+14:46:23 +4s jobs: v_front v_side v_back v_34 ill_forest portrait x_fear x_surprise x_confusion x_determination x_happiness x_suspicion p_walk p_run p_reach p_crouch
+14:49:31 +192s v_front rc=0 total=188s sampling=8.50s
+14:49:45 +206s v_side rc=0 total=14s sampling=8.32s
+14:49:58 +219s v_back rc=0 total=13s sampling=8.05s
+14:50:11 +232s v_34 rc=0 total=13s sampling=7.90s
+14:50:24 +245s ill_forest rc=0 total=13s sampling=7.83s
+14:50:38 +259s portrait rc=0 total=14s sampling=7.99s
+14:50:51 +272s x_fear rc=0 total=13s sampling=8.10s
+14:51:04 +285s x_surprise rc=0 total=13s sampling=8.14s
+14:51:18 +299s x_confusion rc=0 total=14s sampling=7.91s
+14:51:31 +312s x_determination rc=0 total=13s sampling=8.06s
+14:51:44 +325s x_happiness rc=0 total=13s sampling=7.84s
+14:51:57 +338s x_suspicion rc=0 total=13s sampling=7.96s
+14:52:13 +354s p_walk rc=0 total=16s sampling=10.55s
+14:52:29 +370s p_run rc=0 total=16s sampling=10.57s
+14:52:46 +387s p_reach rc=0 total=17s sampling=10.90s
+14:53:03 +404s p_crouch rc=0 total=17s sampling=11.32s
+gpu utilisation: mean 28%, peak 100% over 190 samples

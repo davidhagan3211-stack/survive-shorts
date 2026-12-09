@@ -1,0 +1,15 @@
+{
+ "id": "kf2_notice_s2",
+ "prompt": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Place him in the forest of image 2: the same giant mossy tree arch with hanging moss, the same lone dark wooden door, golden sunlight, ferns, winding path, same painted style. Over-the-shoulder medium shot from behind Kit's right shoulder: his head, hair and shoulder in the left foreground, he has stopped on the path; ahead in the middle distance, framed by the giant mossy tree arch, the lone dark wooden door stands in a pool of golden light. Cinematic 9:16 film frame, rich colour, warm golden light against cool green shadows, depth haze, no text.",
+ "seed": 311,
+ "w": 720,
+ "h": 1280,
+ "model": "klein4b",
+ "refs": [
+  "channel2/character/master_ref.png",
+  "channel2/phaseB/refs/env_E1_door.png"
+ ],
+ "steps": 4,
+ "seconds": 6743,
+ "exit": 0
+}

@@ -1,0 +1,9 @@
+{
+ "text": "Phase B animation run started (approved: max £3 = capped at $3.75, max $0.40/h, max 100 min per GPU incl. setup).\nGPU: RTX A5000 first (3090, 4090 only if no A5000 is available). Wan 2.2 image-to-video, 5 shots x 3 takes from the chosen keyframes (attached). The finished film comes here automatically; paid deployment switches itself off at the end.",
+ "photos": [
+  [
+   "channel2/phaseB/keyframes/chosen.jpg",
+   "Chosen start keyframes: walk, notice, curious, reach, open"
+  ]
+ ]
+}

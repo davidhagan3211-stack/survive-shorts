@@ -1,0 +1,47 @@
+# Telegram content studio listener (channel2/studio/listen.py): answers buttons and commands, sends the daily ideas,
+# starts approved productions, triggers analytics reports. Runs ~5 h 45 min, then starts its successor (GitHub
+# Actions jobs stop at 6 h). Restarts with the new code whenever channel2/studio/ changes on this branch.
+# Free: public repository, standard runner. State: the studio-state branch (survives restarts).
+name: c2-studio-bot
+run-name: studio bot (${{ github.event_name }})
+on:
+  push:
+    branches: [main]
+    paths: ["channel2/studio/**", ".github/workflows/c2-studio-bot.yml"]
+  workflow_dispatch:
+    inputs:
+      minutes: {description: "how long this listener runs before handing over", default: "345"}
+      mock_ai: {description: "canned ideas/scripts (tests)", type: boolean, default: false}
+permissions:
+  contents: write        # the studio-state branch
+  actions: write         # start productions / uploads / its successor; cancel a production
+concurrency:
+  group: c2-studio-bot   # exactly one listener (Telegram allows one reader per bot)
+  cancel-in-progress: true
+jobs:
+  listen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Claude Code (ideas and scripts) + crypto for the iPhone YouTube connection
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          pip install -q cryptography
+      - name: Listen
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          C2_YT_WEB_CLIENT_ID: ${{ secrets.C2_YT_WEB_CLIENT_ID }}
+          C2_YT_WEB_CLIENT_SECRET: ${{ secrets.C2_YT_WEB_CLIENT_SECRET }}
+          GITHUB_TOKEN: ${{ github.token }}
+          STUDIO_REF: ${{ github.ref_name }}
+          MINUTES: ${{ inputs.minutes || '345' }}
+          MOCK: ${{ inputs.mock_ai && '--mock-ai' || '' }}
+        run: |
+          python3 channel2/studio/listen.py --minutes "$MINUTES" $MOCK

@@ -1,0 +1,14 @@
+{
+ "id": "v_front",
+ "prompt": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Character turnaround: front view, standing straight, arms relaxed at the sides, neutral calm expression. plain light warm-grey background with a soft floor shadow, whole figure visible from hair to boots, no text",
+ "seed": 200,
+ "w": 832,
+ "h": 1248,
+ "model": "klein4b",
+ "refs": [
+  "channel2/character/master_ref.png"
+ ],
+ "steps": 4,
+ "seconds": 4968,
+ "exit": 0
+}

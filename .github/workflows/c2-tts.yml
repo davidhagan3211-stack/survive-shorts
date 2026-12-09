@@ -1,0 +1,57 @@
+# Channel 2: FREE placeholder narration for animatics (Piper, open-source TTS) on a GitHub-hosted runner.
+# No paid service, no secrets. Output artifact c2-tts: one WAV per line + durations.json. Never published.
+name: c2-tts
+on:
+  push:
+    branches: ["claude/keen-knuth-amfuv4"]
+    paths: ["channel2/stories/*/animatic_lines.json", "channel2/stories/TTS_CURRENT"]
+  workflow_dispatch:
+    inputs:
+      lines:
+        description: "lines JSON in the repo"
+        default: "channel2/stories/sneeze/animatic_lines.json"
+      voice:
+        description: "Piper voice path under rhasspy/piper-voices"
+        default: "en/en_US/ryan/high/en_US-ryan-high"
+      length_scale:
+        description: "speaking pace (lower = faster)"
+        default: "0.92"
+permissions:
+  contents: read
+jobs:
+  tts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: piper
+        run: |
+          pip install -q piper-tts==1.2.0
+          curl -fsSL --retry 5 -o voice.onnx "https://huggingface.co/rhasspy/piper-voices/resolve/main/${{ inputs.voice || 'en/en_US/ryan/high/en_US-ryan-high' }}.onnx"
+          curl -fsSL --retry 5 -o voice.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/${{ inputs.voice || 'en/en_US/ryan/high/en_US-ryan-high' }}.onnx.json"
+      - name: synthesise
+        env:
+          IN_LINES: ${{ inputs.lines }}
+          SCALE: ${{ inputs.length_scale || '0.92' }}
+        run: |
+          mkdir -p tts
+          LINES="${IN_LINES:-$(cat channel2/stories/TTS_CURRENT 2>/dev/null || echo channel2/stories/sneeze/animatic_lines.json)}"
+          export LINES; echo "lines: $LINES"
+          python3 - <<'PY'
+          import json, os, subprocess, wave
+          d = json.load(open(os.environ["LINES"])); out = {}
+          for lid, text in d["lines"]:
+              f = f"tts/{lid}.wav"
+              subprocess.run(["piper", "--model", "voice.onnx", "--length_scale", os.environ["SCALE"],
+                              "--sentence_silence", "0.25", "--output_file", f], input=text.encode(), check=True)
+              w = wave.open(f); out[lid] = round(w.getnframes() / w.getframerate(), 3)
+          json.dump(out, open("tts/durations.json", "w"), indent=1); print(out, sum(out.values()))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c2-tts
+          path: tts/
+          retention-days: 14

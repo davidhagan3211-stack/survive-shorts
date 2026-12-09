@@ -24,3 +24,4 @@ keys.env*
 !keys.example.env
 studio/references/*/sheet_*.png
 studio/references/ref*/transcript.txt
+channel2/history/node_modules/

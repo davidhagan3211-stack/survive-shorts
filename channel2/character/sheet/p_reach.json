@@ -1,0 +1,15 @@
+{
+ "id": "p_reach",
+ "prompt": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Show him in exactly the body pose of the grey mannequin in image 2: reaching his right arm straight out to grab something just out of reach, side view facing right. Do not draw the mannequin. plain light warm-grey background with a soft floor shadow, whole figure visible from hair to boots, no text",
+ "seed": 252,
+ "w": 832,
+ "h": 1248,
+ "model": "klein4b",
+ "refs": [
+  "channel2/character/master_ref.png",
+  "channel2/character/poses/reach.png"
+ ],
+ "steps": 4,
+ "seconds": 7004,
+ "exit": 0
+}

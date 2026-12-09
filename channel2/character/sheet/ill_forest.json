@@ -1,0 +1,14 @@
+{
+ "id": "ill_forest",
+ "prompt": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Cinematic illustration: the same character walking along a mossy path in a lush detailed forest, golden afternoon sun rays through the trees, warm light and soft shadows on him, leaves drifting, rich saturated colours, painterly detailed background",
+ "seed": 204,
+ "w": 832,
+ "h": 1248,
+ "model": "klein4b",
+ "refs": [
+  "channel2/character/master_ref.png"
+ ],
+ "steps": 4,
+ "seconds": 4913,
+ "exit": 0
+}

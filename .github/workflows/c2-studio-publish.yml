@@ -1,0 +1,98 @@
+# Telegram studio: YouTube uploads and analytics, started only by the studio bot after the user's explicit button
+# (publish / schedule / private upload) or on the analytics timetable. Official YouTube Data + Analytics APIs, OAuth
+# (the iPhone login sealed in the studio state, or the C2_YT_* secrets). Refuses: unconfirmed channel id, a different channel, a version without a recorded approval,
+# public publishing while it is switched off, and any test-mode (cruise) video.
+name: c2-studio-publish
+run-name: studio ${{ inputs.action }} ${{ inputs.ep }} v${{ inputs.version }}
+on:
+  push:                   # registration only; jobs skip on push
+    branches: [main]
+    paths: [".github/workflows/c2-studio-publish.yml"]
+  workflow_dispatch:
+    inputs:
+      ep: {description: "episode id or -", required: true}
+      version: {description: "video version", default: "0"}
+      action: {description: "private | publish | schedule | unschedule | analytics[:label] | whoami | test-private | check-public | verify | diagnose | docs", required: true}
+      publish_at: {description: "epoch seconds (schedule)", default: ""}
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: c2-studio-publish-${{ inputs.ep }}     # never two uploads of one episode at once
+  cancel-in-progress: false
+jobs:
+  youtube:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+      C2_YT_CLIENT_ID: ${{ secrets.C2_YT_CLIENT_ID }}
+      C2_YT_CLIENT_SECRET: ${{ secrets.C2_YT_CLIENT_SECRET }}
+      C2_YT_REFRESH_TOKEN: ${{ secrets.C2_YT_REFRESH_TOKEN }}
+      C2_YT_WEB_CLIENT_ID: ${{ secrets.C2_YT_WEB_CLIENT_ID }}          # the iPhone login (sealed in the state)
+      C2_YT_WEB_CLIENT_SECRET: ${{ secrets.C2_YT_WEB_CLIENT_SECRET }}
+      EP: ${{ inputs.ep }}
+      VER: ${{ inputs.version }}
+      ACTION: ${{ inputs.action }}
+      AT: ${{ inputs.publish_at }}
+      GH_TOKEN: ${{ github.token }}
+      NS_CLIENT_ID: ${{ inputs.action == 'diagnose' && secrets.YT_CLIENT_ID || '' }}   # project number only
+    steps:
+      - uses: actions/checkout@v5
+      - name: Crypto library (opens the sealed iPhone login)
+        run: pip install -q cryptography
+      - name: Fetch the approved video
+        if: inputs.action == 'private' || inputs.action == 'publish' || inputs.action == 'schedule'
+        run: |
+          set -euo pipefail
+          [[ "$EP" =~ ^ep[0-9]+$ && "$VER" =~ ^[0-9]+$ ]] || { echo "::error::bad input"; exit 1; }
+          python3 - <<'PY' > ref.txt
+          import json, os, sys
+          sys.path.insert(0, "channel2/studio")
+          from produce import episode
+          v = episode(os.environ["EP"])["videos"][int(os.environ["VER"]) - 1]
+          r = v.get("ref", {})
+          print(r.get("run_id", ""), r.get("artifact", ""), r.get("repo_path", ""))
+          PY
+          read -r RUN ART REPO < ref.txt || true
+          if [ -n "$ART" ]; then gh run download "$RUN" -n "$ART" -D vid && echo "VIDEO_FILE=$PWD/vid/video.mp4" >> "$GITHUB_ENV"
+          else echo "VIDEO_FILE=$PWD/$REPO" >> "$GITHUB_ENV"; fi
+      - name: Make the 4-second private test card
+        if: inputs.action == 'test-private' || inputs.action == 'verify' || inputs.action == 'check-public'
+        run: |
+          set -euo pipefail
+          # fresh package index first: a stale one 404s on the mirror (the 2026-12-07 test-private failure)
+          if ! command -v ffmpeg >/dev/null; then
+            for i in 1 2 3; do
+              sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null && break
+              echo "apt attempt $i failed; retrying"; sleep $((i * 10))
+            done
+          fi
+          ffmpeg -v error -y -f lavfi -i "color=c=0x1d2a44:s=1080x1920:d=4:r=30" -f lavfi -i "sine=frequency=440:duration=4" \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest test.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=nw=1 test.mp4
+      - name: YouTube
+        run: |
+          set -euo pipefail
+          case "$ACTION" in
+            private|publish|schedule|unschedule) python3 channel2/studio/youtube.py publish "$EP" "$VER" "$ACTION" "$AT" ;;
+            analytics) python3 channel2/studio/youtube.py analytics "$EP" now ;;
+            analytics:*) python3 channel2/studio/youtube.py analytics "$EP" "${ACTION#analytics:}" ;;
+            whoami) python3 channel2/studio/youtube.py whoami ;;
+            check-public) python3 channel2/studio/youtube.py check-public test.mp4 ;;
+            test-private) python3 channel2/studio/youtube.py test-private test.mp4 ;;
+            verify) python3 channel2/studio/youtube.py verify ;;
+            diagnose) YT_CLIENT_ID="$NS_CLIENT_ID" python3 channel2/studio/youtube.py diagnose ;;
+            docs) python3 channel2/studio/yt_docs.py ;;
+            *) echo "::error::unknown action"; exit 1 ;;
+          esac
+      - name: Tell the studio if the upload failed before YouTube answered
+        if: failure() && (inputs.action == 'private' || inputs.action == 'publish' || inputs.action == 'schedule')
+        run: python3 channel2/studio/cli.py upload-failed "$EP" "publish workflow failed (see the run log)" || true
+      - name: Tell the studio if a connection step failed
+        if: failure() && (inputs.action == 'test-private' || inputs.action == 'check-public' || startsWith(inputs.action, 'analytics'))
+        run: python3 channel2/studio/cli.py notify-fail - "YouTube step '$ACTION' failed (see the run log). Nothing was published." || true

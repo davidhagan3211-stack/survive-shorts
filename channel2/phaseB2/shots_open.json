@@ -1,0 +1,35 @@
+{
+ "_doc": "Phase B v2 door-open clips with the user's chosen end frame (o_end = o_end_s4, approved 2026-12-06): first/last-frame conditioning from the grip (o_start) to the door pulled ajar with light and Kit's surprised face. Runs after the main clip run, inside the approved $3 combined limit.",
+ "defaults": {
+  "w": 720,
+  "h": 1280,
+  "frames": 49,
+  "high_steps": 2,
+  "low_steps": 2,
+  "flow_shift": 5.0,
+  "offload": true
+ },
+ "clips": [
+  {
+   "id": "oe_t1",
+   "start": "channel2/phaseB2/keyframes/o_start.png",
+   "end": "channel2/phaseB2/keyframes/o_end.png",
+   "prompt": "Static medium-wide shot. Gripping the black iron ring handle with his right hand, the young man plants his feet, leans back and pulls hard with his whole body; the heavy dark wooden door gives, creaks and moves towards him on its iron hinges, the bright gap at its edge widening; warm golden light leaks out of the gap, flickers and spreads softly across the ground and onto his hand and front, never hiding him; his determined frown turns into surprise: eyebrows rise, eyes widen, mouth opens. His hand stays on the ring, the door stays attached to its hinges. Moss and ferns sway gently, a few dust motes drift in the light. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 851
+  },
+  {
+   "id": "oe_t2",
+   "start": "channel2/phaseB2/keyframes/o_start.png",
+   "end": "channel2/phaseB2/keyframes/o_end.png",
+   "prompt": "Static medium-wide shot. Gripping the black iron ring handle with his right hand, the young man plants his feet, leans back and pulls hard with his whole body; the heavy dark wooden door gives, creaks and moves towards him on its iron hinges, the bright gap at its edge widening; warm golden light leaks out of the gap, flickers and spreads softly across the ground and onto his hand and front, never hiding him; his determined frown turns into surprise: eyebrows rise, eyes widen, mouth opens. His hand stays on the ring, the door stays attached to its hinges. Moss and ferns sway gently, a few dust motes drift in the light. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 852
+  },
+  {
+   "id": "oe_t3",
+   "start": "channel2/phaseB2/keyframes/o_start.png",
+   "end": "channel2/phaseB2/keyframes/o_end.png",
+   "prompt": "Static medium-wide shot. Gripping the black iron ring handle with his right hand, the young man plants his feet, leans back and pulls hard with his whole body; the heavy dark wooden door gives, creaks and moves towards him on its iron hinges, the bright gap at its edge widening; warm golden light leaks out of the gap, flickers and spreads softly across the ground and onto his hand and front, never hiding him; his determined frown turns into surprise: eyebrows rise, eyes widen, mouth opens. His hand stays on the ring, the door stays attached to its hinges. Moss and ferns sway gently, a few dust motes drift in the light. Static camera. Hand-painted cinematic 2D illustration, the same young man in every frame, natural motion.",
+   "seed": 853
+  }
+ ]
+}

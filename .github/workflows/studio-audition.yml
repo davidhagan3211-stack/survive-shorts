@@ -11,6 +11,9 @@ on:
       only:
         description: "Only these candidate numbers (e.g. 3 or 1,4); empty = all"
         default: ""
+      telegram:
+        description: "Send the takes to Telegram with this channel prefix (empty = no Telegram; Channel 2 = c2)"
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -29,6 +32,24 @@ jobs:
           [[ "$CONFIG" =~ ^studio/voice_audition/[a-z0-9_]+\.json$ ]] || { echo "::error::bad config path"; exit 1; }
           [[ "$ONLY" =~ ^[0-9,]*$ ]] || { echo "::error::bad only"; exit 1; }
           python3 studio/ci/audition.py "$CONFIG" audition
+      - name: Telegram (optional)
+        if: inputs.telegram == 'c2'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          t = json.load(open("audition/takes.json"))
+          send = lambda *a: subprocess.run(["python3", "studio/ci/notify.py", *a], check=False)
+          send("text", "Narrator audition: the same opening, eleven_v3, stability 0.5. Reply with the number you want as the channel's narrator.")
+          for c in t:
+              if c.get("file"):
+                  send("file", "audio", "audition/" + c["file"], f"{c['n']}. {c['name']}: {c['label']} ({c['duration']:.1f} s)")
+              else:
+                  send("text", f"{c['n']}. {c['name']}: not available ({c.get('error')})")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: audition

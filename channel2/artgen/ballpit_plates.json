@@ -1,0 +1,31 @@
+{
+ "_doc": "Ball pit story (2026-12-07): play-centre background plates (FREE CPU). The pit, balls, bouncy castle, kids and props are drawn by channel2/puppet code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_play_a",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9100,
+   "p": "The inside of a big indoor children's play centre seen from the front, at child eye level. In the background: a colourful soft-play climbing frame with netting, padded towers, a twisting tube slide, foam steps, round porthole windows, string lights and paper bunting hanging from the ceiling beams, a few balloons near the ceiling, a small party room with tables in the far back. The lower third of the image is a wide, completely empty open floor of soft blue and yellow foam mats, nothing standing on it. Warm, friendly afternoon light from big windows on the left. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  },
+  {
+   "id": "P_play_b",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9101,
+   "p": "The inside of a big indoor children's play centre seen from the front, at child eye level. In the background: a colourful soft-play climbing frame with netting, padded towers, a twisting tube slide, foam steps, round porthole windows, string lights and paper bunting hanging from the ceiling beams, a few balloons near the ceiling, a small party room with tables in the far back. The lower third of the image is a wide, completely empty open floor of soft blue and yellow foam mats, nothing standing on it. Warm, friendly afternoon light from big windows on the left. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  },
+  {
+   "id": "P_play_c",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9102,
+   "p": "The inside of a big indoor children's play centre seen from the front, at child eye level. In the background: a colourful soft-play climbing frame with netting, padded towers, a twisting tube slide, foam steps, round porthole windows, string lights and paper bunting hanging from the ceiling beams, a few balloons near the ceiling, a small party room with tables in the far back. The lower third of the image is a wide, completely empty open floor of soft blue and yellow foam mats, nothing standing on it. Warm, friendly afternoon light from big windows on the left. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs"
+  }
+ ]
+}

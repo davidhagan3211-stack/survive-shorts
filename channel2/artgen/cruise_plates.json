@@ -1,0 +1,87 @@
+{
+ "_doc": "Cruise overboard story (2026-12-07): background plates (FREE CPU). The hero, crew, guests, the ship seen from afar, waves/foam, splash, lifebuoy, searchlights, boat, helicopter and in-scene diagrams are drawn by channel2/puppet code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_hull",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9300,
+   "p": "Looking up at the towering side of a gigantic white cruise ship at night from just above the dark sea: the hull rises like a cliff, rows and rows of warm golden lit windows and balconies, orange lifeboats along an upper deck, a glowing funnel at the very top, a full moon and stars in a deep navy sky, dark rippling ocean with golden reflections at the bottom. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_hull_b",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9301,
+   "p": "Looking up at the towering side of a gigantic white cruise ship at night from just above the dark sea: the hull rises like a cliff, rows and rows of warm golden lit windows and balconies, orange lifeboats along an upper deck, a glowing funnel at the very top, a full moon and stars in a deep navy sky, dark rippling ocean with golden reflections at the bottom. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sea",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9310,
+   "p": "A vast empty open ocean at night seen from just above the waves: endless dark blue rolling waves with white foam crests, a silver moonlight path on the water, a low horizon in the upper third, a starry sky with thin clouds and a bright moon. Lonely, huge and calm. Nothing on the water. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sea_b",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9311,
+   "p": "A vast empty open ocean at night seen from just above the waves: endless dark blue rolling waves with white foam crests, a silver moonlight path on the water, a low horizon in the upper third, a starry sky with thin clouds and a bright moon. Lonely, huge and calm. Nothing on the water. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_under",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9320,
+   "p": "Underwater in the open sea at night, looking up toward the rippling surface: soft rays of warm light shine down through the waves from above, clouds of small bubbles, the water fades to deep dark blue below, tiny floating particles. Empty, mysterious, no fish, no sea floor. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_deck",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9330,
+   "p": "The open top pool deck of a cruise ship at night during a party: strings of glowing warm bulbs overhead, a lit blue swimming pool, rows of white sun loungers, a small bar with bottles and a DJ booth with colourful lights, palm plants in pots, a white metal railing along the edge with the dark sea and moon beyond. Festive, warm, colourful, empty of people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_bridge",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9340,
+   "p": "The bridge of a large cruise ship at night: a wide curved console with glowing screens, radar displays and joysticks, big slanted windows looking out at the dark sea and a starry sky, dim blue and red instrument light, a captain's chair, polished floor. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_security",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9350,
+   "p": "A small ship security room at night: a wall of many dark grey monitor screens above a desk, an empty office chair, a coffee mug, a keyboard, a radio on a charger, dim blue light from the screens, a closed door with a porthole. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_cabin",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9360,
+   "p": "A cosy cruise ship passenger cabin at night: a neatly made double bed with white sheets and a folded towel, a bedside lamp glowing, a small desk, a sliding glass balcony door showing the dark sea and the moon, a wall clock above the bed. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_dawn",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9370,
+   "p": "The open ocean at sunrise: warm turquoise and gold water with gentle rolling waves, a pink and orange sky with soft clouds, the sun just above the horizon, a calm peaceful sea stretching to the horizon. Nothing on the water. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}

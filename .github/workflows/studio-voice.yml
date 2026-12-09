@@ -8,8 +8,11 @@ on:
   workflow_dispatch:
     inputs:
       story:
-        description: "Story folder (studio/stories/<name>)"
+        description: "Story folder (studio/stories/<name> or channel2/stories/<name>)"
         required: true
+      narrator:
+        description: "Narrator file (Never Solved: studio/narrator.json; Channel 2: channel2/narrator.json)"
+        default: "studio/narrator.json"
       force:
         description: "Record again even if this exact script already has a take (costs credits)"
         type: boolean
@@ -27,6 +30,7 @@ jobs:
     timeout-minutes: 15
     env:
       STORY: ${{ inputs.story }}
+      NARRATOR: ${{ inputs.narrator }}
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 0}
@@ -35,13 +39,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          [[ "$STORY" =~ ^studio/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
-          me=$(git rev-parse "HEAD:$STORY/plan.json")-$(git rev-parse HEAD:studio/narrator.json)
+          [[ "$STORY" =~ ^(studio|channel2)/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
+          [[ "$NARRATOR" =~ ^(studio|channel2)/narrator(_[a-z0-9]+)?\.json$ ]] || { echo "::error::bad narrator path"; exit 1; }
+          me=$(git rev-parse "HEAD:$STORY/plan.json")-$(git rev-parse "HEAD:$NARRATOR")
           since=$(date -u -d '14 days ago' +%Y-%m-%dT%H:%M:%SZ)
           gh api "repos/$GITHUB_REPOSITORY/actions/workflows/studio-voice.yml/runs?status=success&created=>$since&per_page=50" \
             --jq '.workflow_runs[]|"\(.id) \(.head_sha) \(.display_title)"' | while read -r id sha title; do
             [ "$title" = "voice $STORY" ] || continue
-            old=$(git rev-parse "$sha:$STORY/plan.json" 2>/dev/null)-$(git rev-parse "$sha:studio/narrator.json" 2>/dev/null) || continue
+            old=$(git rev-parse "$sha:$STORY/plan.json" 2>/dev/null)-$(git rev-parse "$sha:$NARRATOR" 2>/dev/null) || continue
             if [ "$old" = "$me" ]; then
               echo "::error::run $id already recorded this exact script with this narrator: use voice_run=$id (or force=true to pay for a new take)"
               exit 1
@@ -54,9 +59,10 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
-          [[ "$STORY" =~ ^studio/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
-          export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('studio/narrator.json'))['voice_id'])")
-          ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('studio/narrator.json'))['settings']))")
+          [[ "$STORY" =~ ^(studio|channel2)/stories/[a-z0-9_]+$ ]] || { echo "::error::bad story path"; exit 1; }
+          [[ "$NARRATOR" =~ ^(studio|channel2)/narrator(_[a-z0-9]+)?\.json$ ]] || { echo "::error::bad narrator path"; exit 1; }
+          export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('$NARRATOR'))['voice_id'])")
+          ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('$NARRATOR'))['settings']))")
           export ELEVENLABS_SETTINGS
           python free/voice.py "$STORY"
       - uses: actions/upload-artifact@v4

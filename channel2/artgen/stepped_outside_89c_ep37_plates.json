@@ -1,0 +1,71 @@
+{
+ "_doc": "Ep37 stepped outside at -89C: background plates (FREE CPU). Hero, researcher, mug, breath, ice crystals, phone, thermometers and diagrams are drawn by channel2/puppet code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_plain",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9800,
+   "p": "A vast blinding white Antarctic ice plain under a pale blue sky, wind-blown snow streaming low over the surface, a tiny red research station far away on the horizon, long soft blue shadows, extreme cold and silence. Empty foreground. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_aerial",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9810,
+   "p": "High aerial view of an enormous white ice dome sloping gently away, a tiny red station on the crest, long streaks of wind-blown snow, pale cold blue and white palette, faint horizon curve. Nothing but ice and one small building. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_hatch",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9820,
+   "p": "The outside of a polar station doorway at a red-painted metal wall: a heavy insulated red door frame with thick frost and icicles around it, snow drifted against the steps, bright cold daylight, a white ice plain beyond. Door closed, no sign. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_stars",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9830,
+   "p": "A magical frozen night over the Siberian taiga: a sky full of brilliant stars and a faint green aurora, snow-laden spruce trees, deep blue and violet snow, tiny wooden huts with warm lit windows far away, breath-cold haze hanging in the air. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_pale",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9840,
+   "p": "Wide pale polar sky above a flat white ice plain, soft peach and ice-blue gradient, a few thin high clouds, very low sun near the horizon, glittering ice-crystal haze in the air. Large empty sky for action. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_frostsky",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9850,
+   "p": "Close backdrop of a deep cold sky with glittering floating ice-crystal diamond dust, soft bokeh sparkles, blue-white gradient, blurred snow ground at the bottom. Nothing in the scene. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_inside",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9860,
+   "p": "The cosy interior of a small polar research station: warm amber lamp light, wooden panelled walls, a small bunk with a blanket, a table with a thermos and maps, frosted round window showing white outside, an empty floor space by an old electric heater glowing orange. No people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_dusk",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9870,
+   "p": "A red polar station building under a night sky full of stars over a white ice plain, warm yellow glowing windows and a glowing door, a faint green aurora, long blue shadows on the snow, serene and cold. No people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}

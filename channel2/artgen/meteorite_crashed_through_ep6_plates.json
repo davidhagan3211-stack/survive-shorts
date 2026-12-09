@@ -1,0 +1,79 @@
+{
+ "_doc": "Meteorite through the roof, ep6 (2026-12-08): background plates (FREE CPU). The hero Ann, police chief, officers, landlady, rock, radio, plaster dust, effects and in-scene overlays are drawn by channel2/puppet code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_night_town",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9600,
+   "p": "A small 1950s Alabama town seen from a hill at night: a few lit wooden houses with warm windows, a church steeple, tall pine trees, quiet dirt streets, a huge starry deep-navy sky with a faint milky way and thin clouds, nothing in the sky. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_roof_up",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9610,
+   "p": "Looking straight up from inside an old 1950s wooden house attic space at a plain wooden shingle roof underside with beams and rafters, dusty moonlit beams of blue light, cobwebs, dark corners, empty centre of the ceiling. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_living",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9620,
+   "p": "A cosy 1950s American living room at night, wide view: a plain empty couch with a flowered pattern, a wooden console radio cabinet beside it, a rag rug, floral wallpaper, a lamp glowing, a window with curtains showing the night, a wooden plaster ceiling, nobody in the room. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_living_b",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9621,
+   "p": "A cosy 1950s American living room seen from a low angle near the floor: a rag rug in the foreground, a plain flowered couch, a doorway into a hallway on the right, a front door on the left with a small window, floral wallpaper, warm lamp light, empty room, nobody in it. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_yard",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9630,
+   "p": "The front yard of a small 1950s Alabama wooden house in bright daytime: a green lawn, a white picket fence, a dirt road, a porch with rocking chairs, neighbouring houses and tall pine trees, blue sky with a few clouds, empty, nobody in sight. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_courthouse",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9640,
+   "p": "A grand brick county courthouse in a small 1950s American town in daylight: a wide staircase of stone steps, white columns, a clock tower, big oak trees, a clear blue sky, an empty square in front, no people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_courtroom",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9650,
+   "p": "The inside of an old wooden 1950s courtroom: a high judge's bench, wooden benches, a witness stand, tall windows with sunbeams, polished wooden floor, empty, no people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_night_stars",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9660,
+   "p": "A peaceful deep indigo night sky full of stars over silhouetted pine trees and a small house roof edge in the lower corner, a bright moon, soft glow, tall vertical composition with lots of open sky. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_museum",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9670,
+   "p": "A warm university museum display room of natural history in daylight: a glass display case on a wooden stand in the middle with a velvet cushion, wooden shelves of fossils and minerals in the background, soft golden light from tall windows, empty, no people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}

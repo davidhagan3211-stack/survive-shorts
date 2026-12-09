@@ -1,0 +1,14 @@
+{
+ "id": "x_fear",
+ "prompt": "Keep the exact same character from image 1: identical face, eyes, eyebrows, spiky navy-blue hair with the tall curled cowlick, olive-green field jacket with rolled sleeves over the burnt-orange hoodie, brass compass, leather satchel strap, dark grey cargo trousers, brown boots, same colours, same proportions, same illustrated style. Close-up head and shoulders, exaggerated asymmetric cartoon facial expression, terrified: eyebrows pulled up and together, eyes wide with tiny pupils, mouth stretched open in a grimace showing teeth, one hand raised near his face, leaning back. Plain light warm-grey background",
+ "seed": 206,
+ "w": 1024,
+ "h": 1024,
+ "model": "klein4b",
+ "refs": [
+  "channel2/character/master_ref.png"
+ ],
+ "steps": 4,
+ "seconds": 5137,
+ "exit": 0
+}

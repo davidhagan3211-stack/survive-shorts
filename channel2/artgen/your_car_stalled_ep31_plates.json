@@ -1,0 +1,95 @@
+{
+ "_doc": "Car stalled on train tracks (ep31): background plates (FREE CPU). Hero, car, train, passengers, signals, barrier, football pitches, arrows, debris and the blue sign text are drawn by channel2/puppet code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_crossing",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31310,
+   "p": "A quiet rural level crossing at dusk seen from a wide low angle: a straight asphalt road crossing a single railway line, empty road, white crossing lines, red-and-white barrier arms standing upright with red lamps dark, tall crossing signal posts, grass verges, telegraph poles, a far glowing orange-purple sky with a thin line of distant hills, long shadows. Nothing on the road. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_crossing_b",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31311,
+   "p": "The same quiet rural level crossing at dusk from a different angle, closer to the barrier on the roadside looking along the road: striped barrier arm, red signal lights glowing, gravel shoulder, wild grass, deep violet and orange sunset sky, a distant glowing headlight-sized point of light far down the railway on the horizon. Empty of vehicles and people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_rails",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31312,
+   "p": "Low angle right at the height of the steel rails, looking down a perfectly straight railway line toward a far horizon at dusk: the two rails and wooden sleepers with ballast stones converging in strong perspective, a flat farmland landscape, glowing orange sky, electric poles shrinking into the distance, warm glints on the metal. Empty track. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_side",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31313,
+   "p": "A wide side view of a long straight railway line running across the full width of a flat green landscape at dusk: gravel embankment, sleepers, a parallel country road beside it, fence posts, hedges, far trees and hills, big sky of orange and pink clouds. Very long open space, nothing on the track. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_cab",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31314,
+   "p": "The interior of a freight locomotive driver's cab at dusk, seen from behind the driver's seat: a big windscreen showing the railway ahead and a flashing red crossing in the distance, a control desk with dials, levers, a brake handle and glowing amber gauges, worn seat, warm lamp light. Empty cab. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_topdown",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31315,
+   "p": "A top-down aerial view of a rural level crossing: a grey asphalt road crossing a single steel railway line at a right angle, gravel and sleepers, grass fields on all sides, soft late light, long shadows. Nothing on the road or track. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_field",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31316,
+   "p": "A grassy open field beside a railway embankment at dusk, wide shot: a gentle slope of long grass and wildflowers rising away from the track, a distant treeline, a hazy orange sky, a gravel path, room for running figures. Empty. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sign",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31317,
+   "p": "A close-up of a wooden post at a railway crossing with a blank rectangular blue panel mounted on it, softly glowing in the dusk light, the blurred red crossing lights and fence bokeh behind, grass in the foreground. The panel is completely blank, plain blue. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_office",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31318,
+   "p": "A small railway control room at dusk: a wall of glowing maps and lit signal panels, a desk with a radio handset and a telephone, a big window with the orange evening sky, warm lamp light, tidy clutter of mugs and papers. Empty room. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sunrise",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31319,
+   "p": "An empty railway crossing in calm warm morning light after the danger has passed: raised barrier arms, quiet tracks shining, a small flame-orange sunrise low on the horizon with soft pink clouds, dewy grass, peaceful mood. Nothing on the road or tracks. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_track_flat",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31320,
+   "p": "A perfectly horizontal straight railway line crossing the middle of the frame from the left edge to the right edge, seen dead side-on at eye level at dusk: one clear pair of steel rails on a low gravel bed with sleepers, the rails exactly level and parallel to the bottom edge, a wide flat green meadow in front of the track with plenty of open grass, a low hedge and far hills behind, orange and pink sky above. Nothing on the track. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}

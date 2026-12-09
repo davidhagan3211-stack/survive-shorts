@@ -1,0 +1,37 @@
+# Find ElevenLabs library voices similar to an audition take (user request 2026-12-07: "5 samples similar to voice 3").
+# Free: the similar-voices search uses no characters. Reads the mp3 from an earlier studio-audition run's artifact.
+# Run: write channel2/similar/REQUEST.json {"run": <studio-audition run id>, "file": "<mp3 in its artifact>"} and push
+# (a new workflow can't be dispatched from a branch).
+name: c2-similar
+on:
+  push:
+    paths: ["channel2/similar/REQUEST.json"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  similar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN=$(jq -r .run channel2/similar/REQUEST.json); FILE=$(jq -r .file channel2/similar/REQUEST.json)
+          echo "RUN=$RUN" >> "$GITHUB_ENV"; echo "FILE=$FILE" >> "$GITHUB_ENV"
+          [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::bad run"; exit 1; }
+          [[ "$FILE" =~ ^[a-z0-9_]+\.mp3$ ]] || { echo "::error::bad file"; exit 1; }
+          gh run download "$RUN" -n audition -D sample
+      - name: Similar voices (key from the secrets; never printed)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -o pipefail
+          python3 studio/ci/similar_voices.py "sample/$FILE" similar.json 15 | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: similar
+          path: similar.json
+          retention-days: 7

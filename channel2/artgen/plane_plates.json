@@ -1,0 +1,63 @@
+{
+ "_doc": "Plane window story (2026-12-07): background plates (FREE CPU). Passengers, the hero, pilots, the plane, the hole, masks, fog, flying objects and diagrams are drawn by channel2/puppet code on top.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_cabin_a",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9200,
+   "p": "The inside of a modern passenger airliner cabin, looking straight down the long central aisle from the front, at seated eye level. Rows of empty blue fabric seats on both sides, closed overhead luggage bins, small oval windows along both walls showing bright blue sky, soft ceiling lights, carpet in the aisle. Daytime, calm, clean and bright. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_cabin_b",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9201,
+   "p": "The inside of a modern passenger airliner cabin, looking straight down the long central aisle from the front, at seated eye level. Rows of empty blue fabric seats on both sides, closed overhead luggage bins, small oval windows along both walls showing bright blue sky, soft ceiling lights, carpet in the aisle. Daytime, calm, clean and bright. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_wall",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9210,
+   "p": "Close side view of the curved inside wall of a passenger airliner cabin: a row of three rounded oval aircraft windows with their plastic shades open, bright blue sky and white clouds visible through them, an overhead luggage bin along the top, a reading light panel, smooth cream wall panels. The lower half is a plain cream cabin wall with no seats at all, completely empty. Calm daytime light. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_sky",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9220,
+   "p": "High above a sea of fluffy white clouds at cruising altitude, deep blue sky fading darker towards the top, the sun low on the left with a soft glow, distant cloud towers on the horizon, wide open empty sky in the middle of the image. Peaceful, epic, cold and bright. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_cockpit",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9230,
+   "p": "The cockpit of a modern passenger jet airliner seen from behind and between the two empty pilot seats: the dashboard full of glowing screens, switches and dials, two control columns, the central throttle levers, the big wraparound windscreen showing white clouds and blue sky ahead. Daytime, detailed and believable. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_runway",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9240,
+   "p": "A large airport runway seen from a low angle beside it at golden hour: the long grey runway with white markings stretching away, green grass and blue taxiway lights in the foreground, an airport terminal and control tower in the distance, warm sunset sky with a few clouds. Empty, no planes, no vehicles. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_terminal",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 9250,
+   "p": "The inside of an airport departure gate lounge: rows of connected seats, a carpeted floor, a huge floor-to-ceiling window at the back showing an apron and a sunset sky, warm evening light, a few plants and a coffee kiosk on the side. The lower third is an open empty carpeted floor. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "text": "Phase B animation proof is ready (8.6 s, 1080x1920, 30 fps, with sound).\nCost: $0.31 of the $3.75 (£3) approved. RTX A5000 unavailable, so the RTX 3090 ($0.22/h) made all 15 clips in 83 min, about $0.018 per 3-s clip. Pod terminated and verified; paid deployment is switched off again.\nWhat works: Kit's walk and the close-up acting hold his identity well. Problems: the hand-only insert grew a different person (only its first 0.7 s is used), the door fades out of the over-the-shoulder shot after 1.5 s, and the light flood morphs Kit's face after 1.8 s. The cut uses only the clean parts. No further paid runs without your approval.",
+ "videos": [["channel2/phaseB/proof_2026-12-05/phaseB_proof.mp4", "Phase B proof: Kit and the door (clean cut, 8.6 s)"]],
+ "photos": [["channel2/phaseB/proof_2026-12-05/film_sheet.jpg", "The cut, 3 frames per second"],
+            ["channel2/phaseB/proof_2026-12-05/c4_grip_takes.jpg", "Hand insert, all 3 takes: a different person appears (rejected after 0.7 s)"],
+            ["channel2/phaseB/proof_2026-12-05/c5_open_takes.jpg", "Door opening, all 3 takes: the reaction morphs in the light after 1.8 s"]]
+}
