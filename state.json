@@ -1394,12 +1394,16 @@
       [
        1796774827,
        "stage assets"
+      ],
+      [
+       1796775540,
+       "stage assembly"
       ]
      ],
      "failed_job": "script-ep19-1",
-     "stage": "assets",
+     "stage": "assembly",
      "dispatched_at": 1796774703,
-     "stage_at": 1796774827,
+     "stage_at": 1796775540,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48192734618",
      "run_id": "48192734618",
      "resume_run": "48171641416",
