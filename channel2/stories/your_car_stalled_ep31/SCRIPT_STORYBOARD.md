@@ -74,3 +74,16 @@ Sound: low bell and a rising horn at 18 s, one big rumble for the train at 50 s,
 10. Like + subscribe overlay at 1.0 s; the top strip of shot 1 is kept empty of important action.
 11. Every claim is in the fact table with sources above.
 12. About 57-60 s.
+
+## Revision v2 (automatic correction after the quality gate; narration and facts unchanged)
+
+Gate v1: facts OK, creative 68 (< 75). Pictures, timing and captions only:
+
+- Shots 4-6 (9-18 s): the train must sit ON the rails: use the new plate `P_track_flat` (exactly level track, open meadow), wheels on the
+  rail line, contact shadow, dusk grade; no tilt. Pitches drawn larger with white yard lines and goalposts; groundskeeper and dog on pitch 1.
+- Shot 2 (4-6 s): re-crop the key-turn close-up so the steering wheel does not cover his face; smoother cut to the red lights.
+- Shot 13 (35-37 s): bigger debris pieces clearly fanning in the train's direction, bigger crash flash.
+- Shot 14 (38-44 s): slow push or rack focus on the sign; highlight the phone line, then the crossing number, as spoken; add a hero/phone beat.
+  The numbers stay fictional placeholders (stated in the description is not needed; they are not real).
+- Overlay: confirm `subscribe.py --start 1.0` is in the final mix, small, near the top.
+- All long static plates get a slow camera drift.

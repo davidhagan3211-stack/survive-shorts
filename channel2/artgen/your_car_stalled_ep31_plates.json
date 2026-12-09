@@ -82,6 +82,14 @@
    "h": 1344,
    "seed": 31319,
    "p": "An empty railway crossing in calm warm morning light after the danger has passed: raised barrier arms, quiet tracks shining, a small flame-orange sunrise low on the horizon with soft pink clouds, dewy grass, peaceful mood. Nothing on the road or tracks. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_track_flat",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 31320,
+   "p": "A perfectly horizontal straight railway line crossing the middle of the frame from the left edge to the right edge, seen dead side-on at eye level at dusk: one clear pair of steel rails on a low gravel bed with sleepers, the rails exactly level and parallel to the bottom edge, a wide flat green meadow in front of the track with plenty of open grass, a low hedge and far hills behind, orange and pink sky above. Nothing on the track. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
   }
  ]
 }
