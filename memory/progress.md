@@ -3,7 +3,7 @@
 Updated 2026-12-08 (handover before /clear).
 
 ## In progress
-- [MM] History pivot: PAUSED 2026-12-09 (no new productions). Engine in channel2/history (style/character/cast/map/kit/sets.js, player.html, render_video.mjs, audio_emu.py). Emu War demo v1 (6.8/10 user review) -> v2 rendered 2026-12-09 (facts in FACTS_emu_war.md), sent in the Claude app; Telegram delivery needs the user's OK to put the MP4 in the public repo. Next: feedback -> pipeline proposal. Never upload demos to YouTube.
+- [MM] History pivot: PAUSED 2026-12-09 (no new productions). Engine in channel2/history (style/character/cast/map/kit/sets.js, player.html, render_video.mjs, audio_emu.py). Emu War demo v1 (6.8/10 user review) -> v2 rendered 2026-12-09 (facts in FACTS_emu_war.md), sent in the app + Telegram (demos/emu_war_demo_v2.mp4 committed with the user OK). Next: feedback -> pipeline proposal. Never upload demos to YouTube.
 - [ATW] Analytics + retention loop on main 2026-12-09; MM retention curve added; details (draft-optimisation merge pending): town-story-engine `memory/progress.md`.
   It reuses this repo's `docs/oauth/` callback page + MM's Web client: don't change their protocol.
 - [all] Three.js PoC 2 (paused; analytics now done): ~60 s silent comedy "Special Delivery" (courier Ozzie,
