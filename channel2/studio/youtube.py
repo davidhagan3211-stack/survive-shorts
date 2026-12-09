@@ -211,11 +211,39 @@ class YouTube:
                 missing.append("watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)")
         except YTError as e:
             missing.append(f"watch-time metrics ({str(e)[:80]})")
-        missing.append("audience retention curve (Analytics API: audienceWatchRatio needs a per-video report; "
-                       "see YouTube Studio)") if "averageViewPercentage" not in out else None
+        if "averageViewPercentage" in out:            # the retention curve (user, 2026-12-09), pure code
+            try:
+                _, _, c = http("https://youtubeanalytics.googleapis.com/v2/reports?" + urllib.parse.urlencode({
+                    "ids": "channel==MINE", "startDate": start, "endDate": end, "filters": f"video=={vid}",
+                    "dimensions": "elapsedVideoTimeRatio", "metrics": "audienceWatchRatio"}), headers=self.auth)
+                out.update(curve_summary([(r[0], r[1]) for r in c.get("rows") or []], out))
+            except YTError as e:
+                missing.append(f"retention curve ({str(e)[:80]})")
+        missing.append("swiped away vs stayed to watch (YouTube Studio only; not in the API)")
         if missing:
             out["unavailable"] = missing
         return out
+
+
+def curve_summary(cur, out):
+    """Deterministic numbers from the retention curve. audienceWatchRatio counts every play of each moment, replays
+    included, so on Shorts it starts above 1: watchRatio3s is NOT the swipe-away rate, completion is the mean over
+    the last 10 % (about the share reaching the end), rewatchEst is an ESTIMATE (opening plays above 1 per view plus
+    any average view over 100 %); biggestDropS = where the most viewers left beyond the steady drain."""
+    cur = sorted((float(x), float(y)) for x, y in cur)
+    if len(cur) < 10:
+        return {}
+    pct, dur_s = out.get("averageViewPercentage"), out.get("averageViewDuration")
+    dur = dur_s / (pct / 100) if pct and dur_s else 60.0
+    at = lambda x: min(cur, key=lambda p: abs(p[0] - x))[1]
+    tail = [y for x, y in cur if x >= 0.9]
+    drops = [((cur[k - 1][1] - cur[k][1]) / cur[k - 1][1], cur[k][0]) for k in range(1, len(cur))
+             if cur[k - 1][1] > 0 and 0.02 < cur[k][0] <= 0.97]
+    med = sorted(d for d, _ in drops)[len(drops) // 2] if drops else 0
+    big = max(drops, default=(0, 0))
+    return {"watchRatio3s": round(at(3 / dur), 2), "completion": round(sum(tail) / len(tail), 3),
+            "rewatchEst": round(max(0.0, cur[0][1] - 1) + max(0.0, (pct or 0) / 100 - 1), 2),
+            **({"biggestDropS": round(big[1] * dur, 1)} if big[0] - med > 0.005 else {})}
 
 
 def main():

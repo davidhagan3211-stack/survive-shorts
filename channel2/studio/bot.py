@@ -1780,7 +1780,9 @@ def yt_line(c):
 def fmt_stats(s):
     keys = [("views", "views"), ("likes", "likes"), ("comments", "comments"), ("subscribersGained", "subs gained"),
             ("estimatedMinutesWatched", "minutes watched"), ("averageViewDuration", "avg view s"),
-            ("averageViewPercentage", "avg % viewed")]
+            ("averageViewPercentage", "avg % viewed"), ("completion", "completion (curve, last 10 %)"),
+            ("watchRatio3s", "watch ratio at 3 s (incl. replays, not swipe-aways)"),
+            ("rewatchEst", "rewatch ESTIMATE"), ("biggestDropS", "s = biggest drop")]
     parts = [f"{s[k]:,} {lab}" if isinstance(s[k], int) else f"{s[k]} {lab}" for k, lab in keys if k in s]
     if s.get("unavailable"):
         parts.append(f"(not available: {', '.join(s['unavailable'])})")

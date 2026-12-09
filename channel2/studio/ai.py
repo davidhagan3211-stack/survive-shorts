@@ -272,6 +272,7 @@ def history(c, cfg):
         lines.append("REAL PERFORMANCE OF OUR PUBLISHED VIDEOS (YouTube API; use it to steer, one video is not a trend):")
         for t, a in perf:
             lines.append(f"- {t}: views {a.get('views', '?')}, avg % viewed {a.get('averageViewPercentage', '?')}, "
+                         f"completion {a.get('completion', '?')}, biggest drop at {a.get('biggestDropS', '?')} s, "
                          f"subs gained {a.get('subscribersGained', '?')}")
     return "\n".join(lines)
 

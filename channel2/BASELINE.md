@@ -63,7 +63,8 @@ The plane-window v2 and cruise-overboard videos together are the approved produc
 
 Predicted problems from the ep37 frame review, applied to every episode from ep38 on. They count as confirmed only when
 real YouTube numbers support them (`/analytics`, the 24 h / 72 h / 7 day reports in the studio state): episodes made
-under these rules vs ep37 and the episodes before it, on average % viewed and average view duration at 7 days,
+under these rules vs ep37 and the episodes before it, on average % viewed, average view duration, completion and where the biggest drop is (retention curve,
+added 2026-12-09; swiped-away vs stayed is Studio-only) at 7 days,
 with at least 3 new episodes and their views stated. One video is not a trend; never cite a prediction as a result.
 
 | hypothesis (from the predicted review) | the change | measured by |
