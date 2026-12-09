@@ -2634,7 +2634,7 @@
      "id": "ep43",
      "idea": "i38",
      "title": "What if a bridge started dancing while you drove across?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if a bridge started dancing while you drove across?",
@@ -2805,10 +2805,14 @@
       [
        1796835597,
        "v1 failed the quality gate: automatic correction queued"
+      ],
+      [
+       1796835599,
+       "production v2 dispatched"
       ]
      ],
-     "stage": "assembly",
-     "dispatched_at": 1796828565,
+     "stage": null,
+     "dispatched_at": 1796835599,
      "stage_at": 1796834085,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48331327410",
      "run_id": "48331327410",
@@ -2820,10 +2824,8 @@
      }
     }
    },
-   "queue": [
-    "ep43"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep43",
    "last_ideas_date": "2026-12-09",
    "counter": 43,
    "ledger": [
