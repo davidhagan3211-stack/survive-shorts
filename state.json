@@ -2634,7 +2634,7 @@
      "id": "ep43",
      "idea": "i38",
      "title": "What if a bridge started dancing while you drove across?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if a bridge started dancing while you drove across?",
@@ -2690,7 +2690,64 @@
        "created": 1796828562
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "What if a bridge started dancing while you drove across?",
+       "description": "On 7 November 1940 the Tacoma Narrows Bridge twisted itself apart in a wind of only about 42 mph. Driver Leonard Coatsworth crawled about 150 yards to the tower as the deck tilted up to 28 feet. The cause was torsional flutter: each swing fed the next. Sources: https://wsdot.wa.gov/TNBHistory/Collapse.htm https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge https://wsdot.wa.gov/TNBhistory/bridges-failure.htm",
+       "hashtags": [
+        "#shorts",
+        "#history",
+        "#engineering",
+        "#tacomanarrows",
+        "#whatif"
+       ],
+       "sources": [
+        {
+         "claim": "Wind about 42 mph, roadway tilted up to 28 ft, Coatsworth crawled about 150 yards, 600 ft section fell at 11:02",
+         "url": "https://wsdot.wa.gov/TNBHistory/Collapse.htm"
+        },
+        {
+         "claim": "Torsional flutter, a self-excited aerodynamic instability; long shallow deck weak in torsion",
+         "url": "https://www.aps.org/apsnews/2016/11/collapse-of-tacoma-narrows-bridge"
+        },
+        {
+         "claim": "Wind-tunnel model testing became standard after the failure",
+         "url": "https://wsdot.wa.gov/TNBhistory/bridges-failure.htm"
+        }
+       ],
+       "issues": "No second fix round was done. Weak spots: the collapse spray plume is a soft cloud; the toy bridge in the final shot and the wind-tunnel model read as thin bars; the hero is drawn side-on while crawling on perspective plates. The voice was slowed to 0.94x (raw take was 151 wpm; now about 142 wpm).",
+       "ref": {
+        "run_id": "48331327410",
+        "artifact": "studio-video-ep43-v1"
+       },
+       "duration": 58.9,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 55,
+        "creative_problems": [
+         "From about 37 s the pictures run 3-5 s behind the voice. 'At 11:02... tears free' is spoken 37.5-43.5 s, but the sheet shows the swing-child and deadpan hero at 39-41 s, the 11:02 clock at 41.5-44 s, and the collapse only at 44.5-47.5 s.",
+         "'Your car goes with it' (43.5-45.7 s) is shown underwater at 48-49 s.",
+         "'Engineers now test bridges in wind tunnels' (45.7-48.9 s) is covered by the car-sinking shot. The workshop only appears at 50.5 s, after that line is over.",
+         "'Gertie's lesson? The wind doesn't have to be strong' ends at 52.7 s, but the shore payoff with the GERTIE sign runs 53.5-58.5 s. The punchline plays over the workshop shot and the payoff picture arrives in silence afterwards.",
+         "The 'Galloping Gertie' line is spoken at 22.4-24.6 s, but the GERTIE plaque appears at 26-27 s.",
+         "The 5-11.5 s establishing shot is a near-static, long, Golden Gate-style red suspension bridge with a clock and anemometer. It reads as a geography stretch and is a poor match for Tacoma Narrows.",
+         "29.5-31.5 s is a static truss diagram with no hero. 32-38.5 s is about 6.5 s of nearly the same locked composition: hero at the rail with wind arrows and a small floating figure. Both read as presentation, not story.",
+         "At 15.5-20 s the hero crawls side-on on the perspective plate. The 150 YARDS sign and the chevron are fine, but the hero does not look integrated into the road. The collapse at 44.5-47.5 s is a soft white cloud with thin bars, as the issues note admits.",
+         "The like + subscribe overlay is not visible near the top at about 8-11 s on the sheet. I could not confirm it was rendered.",
+         "The workshop and shore finale are mostly static deadpan holds. The ending is weak against the plane and cruise baselines, and the final 5 s is padded."
+        ],
+        "fix_notes": "Re-time the pictures only; narration unchanged.\n\n1. Move the collapse shot (the section tears free, with the 11:02 clock in frame) to start at about 37.5 s and run to 43.5 s. Delete or shorten the 39-41 s swing-child and deadpan inserts, and keep the 'swing' gag inside 35.2-37.5 s.\n2. Put the car-underwater shot at 43.5-45.7 s.\n3. Show the workshop wind-tunnel shot at 45.7-48.9 s.\n4. Show the 'Gertie's lesson' shore shot at 49-52.7 s, with the GERTIE sign fully in frame and the toy bridge or flag gag landing on 'doesn't have to be strong'. Trim the video to about 53-54 s and drop the silent hold.\n5. Move the GERTIE plaque to 22.4-24.6 s.\n6. Cut the 6-11.5 s tower hold to about 3 s, with the flag and anemometer reaching 42 on the 'forty-two' word. Replace the Golden Gate look with a Tacoma-like grey deck if a plate allows.\n7. Shorten the 29.5-31.5 s truss diagram, put the hero in it and feather the edges. Vary the 32-38.5 s composition with a cut or camera move.\n8. Confirm the subscribe overlay renders small at the top at about 8 s, after the hook.\n9. If time allows, replace the soft collapse cloud with sharper cable-whip and spray detail.",
+        "summary": "Facts check out against the WSDOT and APS sources, so facts_ok is true. Creative score is 55 (fail): from about 37 s the pictures run 3-5 s behind the narration, so the collapse, car and wind-tunnel lines play over the wrong shots. There are also static stretches, an overlay I couldn't see, and a padded silent ending.",
+        "pass": false
+       },
+       "created": 1796835597,
+       "cost_text": "750 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -2704,7 +2761,12 @@
      "youtube": {},
      "analytics": {},
      "created": 1796828471,
-     "notes": [],
+     "notes": [
+      {
+       "for": "video v1",
+       "text": "quality gate: Re-time the pictures only; narration unchanged.\n\n1. Move the collapse shot (the section tears free, with the 11:02 clock in frame) to start at about 37.5 s and run to 43.5 s. Delete or shorten the 39-41 s swing-child and deadpan inserts, and keep the 'swing' gag inside 35.2-37.5 s.\n2. Put the car-underwater shot at 43.5-45.7 s.\n3. Show the workshop wind-tunnel shot at 45.7-48.9 s.\n4. Show the 'Gertie's lesson' shore shot at 49-52.7 s, with the GERTIE sign fully in frame and the toy bridge or flag gag landing on 'doesn't have to be strong'. Trim the video to about 53-54 s and drop the silent hold.\n5. Move the GERTIE plaque to 22.4-24.6 s.\n6. Cut the 6-11.5 s tower hold to about 3 s, with the flag and anemometer reaching 42 on the 'forty-two' word. Replace the Golden Gate look with a Tacoma-like grey deck if a plate allows.\n7. Shorten the 29.5-31.5 s truss diagram, put the hero in it and feather the edges. Vary the 32-38.5 s composition with a cut or camera move.\n8. Confirm the subscribe overlay renders small at the top at about 8 s, after the hook.\n9. If time allows, replace the soft collapse cloud with sharper cable-whip and spray detail."
+      }
+     ],
      "slot": 1,
      "slot_target": 1796842800,
      "history": [
@@ -2735,17 +2797,33 @@
       [
        1796834085,
        "stage assembly"
+      ],
+      [
+       1796835597,
+       "video v1 ready"
+      ],
+      [
+       1796835597,
+       "v1 failed the quality gate: automatic correction queued"
       ]
      ],
      "stage": "assembly",
      "dispatched_at": 1796828565,
      "stage_at": 1796834085,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48331327410",
-     "run_id": "48331327410"
+     "run_id": "48331327410",
+     "auto_fixed": true,
+     "revision": {
+      "of": 1,
+      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Re-time the pictures only; narration unchanged.\n\n1. Move the collapse shot (the section tears free, with the 11:02 clock in frame) to start at about 37.5 s and run to 43.5 s. Delete or shorten the 39-41 s swing-child and deadpan inserts, and keep the 'swing' gag inside 35.2-37.5 s.\n2. Put the car-underwater shot at 43.5-45.7 s.\n3. Show the workshop wind-tunnel shot at 45.7-48.9 s.\n4. Show the 'Gertie's lesson' shore shot at 49-52.7 s, with the GERTIE sign fully in frame and the toy bridge or flag gag landing on 'doesn't have to be strong'. Trim the video to about 53-54 s and drop the silent hold.\n5. Move the GERTIE plaque to 22.4-24.6 s.\n6. Cut the 6-11.5 s tower hold to about 3 s, with the flag and anemometer reaching 42 on the 'forty-two' word. Replace the Golden Gate look with a Tacoma-like grey deck if a plate allows.\n7. Shorten the 29.5-31.5 s truss diagram, put the hero in it and feather the edges. Vary the 32-38.5 s composition with a cut or camera move.\n8. Confirm the subscribe overlay renders small at the top at about 8 s, after the hook.\n9. If time allows, replace the soft collapse cloud with sharper cable-whip and spray detail.",
+      "auto": true
+     }
     }
    },
-   "queue": [],
-   "active": "ep43",
+   "queue": [
+    "ep43"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-09",
    "counter": 43,
    "ledger": [
@@ -2804,6 +2882,14 @@
      "usd": 0.0,
      "item": "video v1",
      "at": 1796813363
+    },
+    {
+     "ep": "ep43",
+     "month": "2026-12",
+     "credits": 750,
+     "usd": 0.0,
+     "item": "video v1",
+     "at": 1796835597
     }
    ],
    "youtube_channel": {
