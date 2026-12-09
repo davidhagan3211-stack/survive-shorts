@@ -377,7 +377,10 @@ def _head(pen, J, p, t):
     def Hd(q):                                      # head-local -> puppet-local (pen applies T)
         return add(Cc, rot((q[0] * HS, q[1] * HS), ha))
     face = dict(FACES[p.get("face", "neutral")])
-    _hair_back(pen, Hd)
+    if ST.get("hood"):                                                              # (2026-12-09, ep37) parka hood + fur ring
+        _hood(pen, Hd)
+    else:
+        _hair_back(pen, Hd)
     pen.poly([Hd(q) for q in ellipse_pts(4, 6, 84, 90)], C["skin"])                # face
     pen.poly([Hd(q) for q in ellipse_pts(-62, 16, 17, 23)], C["skin"])            # ear
     pen.curve([Hd(q) for q in bez((-58, 6), (-70, 16), (-58, 28))], 4)
@@ -396,9 +399,13 @@ def _head(pen, J, p, t):
         pen.poly([Hd(q) for q in shape], bc)
         pen.poly([Hd(q) for q in bez((0, 40), (34, 22), (70, 40)) + bez((70, 40), (36, 52), (0, 40))], bc, ow=4)   # moustache
     _mouth(pen, Hd, p.get("mouth") or face["mouth"], t)
-    if face.get("sweat"):
+    if face.get("sweat") and not ST.get("hood"):
         pen.poly([Hd(q) for q in [(-44, -40), (-36, -20), (-44, -12), (-52, -20)]], (150, 210, 255), ow=4)
     _hair_front(pen, Hd)
+    if p.get("lash") is not None:                                                   # (ep37) eyelashes, frosting white one by one
+        _lashes(pen, Hd, p["lash"])
+    if p.get("goggles") is not None:                                                # (ep37) ski goggles; value = ice cover 0..1
+        _goggles(pen, Hd, p["goggles"], t)
     if ST.get("headlamp"):
         pen.cap([Hd((-86, -40)), Hd((0, -76)), Hd((88, -44))], 14, (40, 40, 44), outline=False)
         pen.poly([Hd(q) for q in ((52, -82), (92, -70), (90, -40), (50, -50))], (90, 90, 96), ow=4)
@@ -421,6 +428,76 @@ def _head(pen, J, p, t):
         pen.poly([Hd(q) for q in ellipse_pts(60, 40, 18, 15)], (225, 170, 20), outline=False)
         if p.get("o2tube", True):
             pen.curve([Hd(q) for q in bez((60, 74), (70, 150), (40, 260))], 6, (240, 240, 235))
+
+
+# ---------------------------------------------------------------- (2026-12-09, ep37) additions: parka hood, lashes, goggles
+def _hood(pen, Hd):
+    """Parka hood: a shell behind the head and a ring of fur tufts around the face (style flags hood, hood_col, fur)."""
+    col = ST.get("hood_col") or C["hoodie"]
+    fur = ST.get("fur", (246, 242, 236))
+    pen.poly([Hd(q) for q in ellipse_pts(-8, -4, 106, 108)], col)
+    ring = [(4 + 94 * math.cos(2 * math.pi * i / 26), 8 + 100 * math.sin(2 * math.pi * i / 26)) for i in range(26)]
+    o = pen.ow
+    pts = pen.P([Hd(q) for q in ring])
+    for (x, y) in pts:
+        r = 19 * HS * pen.s
+        pen.d.ellipse((x - r - o, y - r - o, x + r + o, y + r + o), fill=INK)
+    for (x, y) in pts:
+        r = 19 * HS * pen.s
+        pen.d.ellipse((x - r, y - r, x + r, y + r), fill=fur)
+
+
+def _lashes(pen, Hd, frost):
+    """Short curved lashes above each eye; frost 0..1 turns them white (with a glint) from the front to the back."""
+    for (cx, cy, rx, ry) in ((60, -6, 27, 37), (2, -6, 33, 41)):
+        for i in range(7):
+            a = math.radians(-160 + i * 20)
+            b0 = (cx + rx * 0.99 * math.cos(a), cy + ry * 0.99 * math.sin(a))
+            b1 = (cx + (rx + 13) * math.cos(a - 0.1), cy + (ry + 13) * math.sin(a - 0.1))
+            white = (i + 0.5) / 7 <= frost
+            pen.cap([Hd(b0), Hd(b1)], 5, (244, 250, 255) if white else INK, outline=white)
+            if white:
+                pen.ell(*Hd(b1), 3.5, 3.5, (255, 255, 255), ow=1)
+
+
+_LENS = [(-46, -52), (30, -64), (100, -58), (112, -22), (104, 30), (30, 44), (-40, 38), (-54, -6)]
+
+
+def _goggles(pen, Hd, ice, t):
+    from PIL import Image, ImageDraw
+    pen.cap([Hd((-84, -24)), Hd((-60, -30)), Hd((-50, -16))], 18, (40, 44, 56))
+    px = pen.P([Hd(q) for q in _LENS])
+    xs = [q[0] for q in px]; ys = [q[1] for q in px]
+    x0, y0, x1, y1 = int(min(xs)) - 2, int(min(ys)) - 2, int(max(xs)) + 3, int(max(ys)) + 3
+    w, h = x1 - x0, y1 - y0
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).polygon([(x - x0, y - y0) for x, y in px], fill=255)
+    fr = Image.new("RGBA", (w, h), (150, 200, 235, 46))                          # the lens: a faint blue sheen
+    fd = ImageDraw.Draw(fr)
+    def P(q):
+        x, y = pen.P([Hd(q)])[0]
+        return (x - x0, y - y0)
+    if ice > 0:
+        a = min(1.0, ice)
+        slit = 100 - 88 * a                                                       # open height left at the middle
+        yt, yb = -8 - slit / 2, -8 + slit / 2
+        top = [(-70, -90), (130, -90)] + [(x_, yt + (10 if int(x_ / 14) % 2 else -4)) for x_ in range(130, -71, -14)]
+        bot = [(-70, 90), (130, 90)] + [(x_, yb - (10 if int(x_ / 14) % 2 else -4)) for x_ in range(130, -71, -14)]
+        fd.polygon([P(q) for q in top], fill=(236, 246, 255, 255))
+        fd.polygon([P(q) for q in bot], fill=(224, 238, 252, 255))
+        side = 40 * a
+        fd.polygon([P(q) for q in ((-70, -90), (-70 + 14 + side, -90), (-70 + 14 + side, 90), (-70, 90))], fill=(236, 246, 255, 255))
+        fd.polygon([P(q) for q in ((130, -90), (130 - side, -90), (130 - side, 90), (130, 90))], fill=(236, 246, 255, 255))
+        for i in range(int(14 * a)):                                              # frost ferns on the ice
+            c = P((-30 + (i * 47) % 130, -40 + (i * 29) % 80))
+            fd.line([(c[0] - 8, c[1]), (c[0] + 8, c[1])], fill=(255, 255, 255, 255), width=2)
+            fd.line([(c[0], c[1] - 8), (c[0], c[1] + 8)], fill=(255, 255, 255, 255), width=2)
+    else:
+        for (a0, b0, a1, b1) in ((-20, -40, 10, -50), (-30, -30, -20, -36)):      # a glint
+            fd.line([P((a0, b0)), P((a1, b1))], fill=(255, 255, 255, 140), width=max(2, int(4 * pen.s)))
+    fr.putalpha(Image.composite(fr.getchannel("A"), Image.new("L", (w, h), 0), mask))
+    pen.img.alpha_composite(fr, (x0, y0))
+    pen.cap([Hd(q) for q in _LENS + [_LENS[0]]], 14, (230, 110, 40))
 
 
 # ---------------------------------------------------------------- public
@@ -448,6 +525,7 @@ def draw(img, p, T_world, s, cam_scale, t=0.0):
 def _draw(img, p, T_world, s, cam_scale, t):
     T = make_T(p, s, T_world)
     pen = Pen(img, T, s * cam_scale)
+    pen.img = img
     J = solve(p); J["_T"] = T
     fa = p.get("foot_ang", (0, 0))
     _arm(pen, J, "b", False, p.get("open_b", False))
@@ -463,3 +541,11 @@ def _draw(img, p, T_world, s, cam_scale, t):
 def world_point(p, s, q):
     """Where a local puppet point lands in the world (for attaching props to hands etc.)."""
     return make_T(p, s, lambda w: w)(q)
+
+
+def head_point(p, s, q):
+    """World point of a head-local point q (e.g. the mouth is about (95, 50), the front of the goggles (100, -20))."""
+    J = solve(p)
+    Cc, ha = J["C"], J["head_a"]
+    loc = add(Cc, rot((q[0] * HS, q[1] * HS), ha))
+    return make_T(p, s, lambda w: w)(loc)
