@@ -1781,7 +1781,7 @@
      "id": "ep31",
      "idea": "i28",
      "title": "What if your car stalled on the train tracks?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your car stalled on the train tracks?",
@@ -1878,14 +1878,18 @@
       [
        1796738930,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1796777417,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1796777417
     }
    },
-   "queue": [
-    "ep31"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep31",
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
