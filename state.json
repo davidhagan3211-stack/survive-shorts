@@ -188,12 +188,14 @@
   "ideas-1796806815-12": {
    "id": "ideas-1796806815-12",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1796806815,
    "slot": 0,
    "date": "2026-12-09",
-   "note": ""
+   "note": "",
+   "owner": "48261731046",
+   "started": 1796806823
   }
  },
  "channels": {
