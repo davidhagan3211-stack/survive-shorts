@@ -2813,11 +2813,15 @@
       [
        1796835651,
        "stage started"
+      ],
+      [
+       1796835764,
+       "stage assets"
       ]
      ],
-     "stage": "started",
+     "stage": "assets",
      "dispatched_at": 1796835599,
-     "stage_at": 1796835651,
+     "stage_at": 1796835764,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48356092060",
      "run_id": "48356092060",
      "auto_fixed": true,
