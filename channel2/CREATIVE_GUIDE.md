@@ -25,7 +25,21 @@ one tool for delivering it.
 - **Sound:** subtle music under the voice; a few selective, satisfying sound effects on moments that matter. **No repetitive footsteps**, no constant effects.
 - **Money:** no paid expenditure without the user's approval.
 - **Baseline and incremental improvement (user, 2026-12-07):** the plane-window v2 video is the production baseline (user score about 7/10). Every next video is a little better than the last, not a rebuild: read `channel2/BASELINE.md` (the review, the 12-point focus list, the score log) before writing any episode, and check the list before delivery.
-- **Like + subscribe overlay (user, 2026-12-07, every video):** the last assembly step runs `channel2/overlay/subscribe.py IN OUT --start 1.0`. A small animated overlay near the top, inside the Shorts safe area (strip y 210-510 of 1920, centred): it pops in at about 1 s, a cursor clicks the like button (turns blue), then SUBSCRIBE (turns into a dark SUBSCRIBED with a tick), and it slides away by about 3.9 s. Two quiet clicks only. **Never a spoken call to action**, never full screen, never pause the story; the narration, animation and captions run normally underneath. Pure code, no generation cost. Look modelled on the user's reference (`Storytelling_Reference.mov`, 0-1.6 s). If the opening has something vital in that strip, move it with `--y` rather than dropping the overlay.
+- **Like + subscribe overlay (user, 2026-12-07, every video):** the last assembly step runs `channel2/overlay/subscribe.py IN OUT --start 8.0` (moved from 1.0 s, user 2026-12-09: never over the opening hook). A small animated overlay near the top, inside the Shorts safe area (strip y 210-510 of 1920, centred): it pops in at about 8 s, after the hook, a cursor clicks the like button (turns blue), then SUBSCRIBE (turns into a dark SUBSCRIBED with a tick), and it slides away about 3 s later. Two quiet clicks only. **Never a spoken call to action**, never full screen, never pause the story; the narration, animation and captions run normally underneath. Pure code, no generation cost. Look modelled on the user's reference (`Storytelling_Reference.mov`, 0-1.6 s). If the opening has something vital in that strip, move it with `--y` rather than dropping the overlay.
+- **Entertainment, not a presentation (user, 2026-12-09, every future episode; from the -89 °C ep37 review).** That
+  review was a PREDICTED retention score (6/10 from sampled frames), not measured viewer behaviour: treat each point as
+  a hypothesis that real YouTube analytics must confirm (BASELINE.md, "Hypotheses under test").
+  1. Open on the most extraordinary visual event of the story in the first 2 s (e.g. boiling water thrown into the air
+     turning to an ice cloud), then explain why. Never open on the hero standing beside an object or a reading.
+  2. The like + subscribe overlay never covers the opening hook: it starts at about 8 s (below).
+  3. The hero has a clear objective from the first seconds (e.g. reach the warm shelter) and a reason to care.
+  4. Facts arrive through the hero's experience: each new fact creates the next obstacle. No documentary-style
+     geography, no static maps or diagrams held on screen, no prolonged explanations.
+  5. A meaningful visual development every few seconds; physical comedy, facial expressions, interaction with the
+     environment and escalating consequences.
+  6. End on a genuinely surprising fact or comedic payoff. No repetitive closing scenes (never two similar indoor
+     scenes in a row at the end).
+  Facts stay verified; the hero, narrator, visual style, method, infrastructure and two public uploads a day don't change.
 - **Approved production baseline (user, 2026-12-07, later): the plane-window v2 AND cruise-overboard videos.** The user publishes the cruise video personally: never regenerate, modify or re-upload it. We are now in regular production.
 - **Permanent incremental improvements (user, 2026-12-07, every future episode, a little more each time; never a rebuild of the system):**
   1. No visible rectangular background seams or compositing edges (feather or mask every inserted layer, no hard-edged boxes).
@@ -37,7 +51,7 @@ one tool for delivering it.
   7. Scientific explanations shown inside the scene, never as presentation slides.
   8. A stronger opening hook and final payoff each time; meaningful story progression across the whole minute.
   9. Natural narration with pauses (Joey, 135-150 wpm); no rushed speech; no repetitive footsteps.
-  10. The like + subscribe overlay at ~1 s, no spoken CTA.
+  10. The like + subscribe overlay at ~8 s (after the hook, user 2026-12-09), no spoken CTA.
   11. Every factual claim verified against reliable sources, listed in the episode's SCRIPT_STORYBOARD.md and in the delivery message.
   12. About 60 s.
   Preserve the approved hero, narrator (Joey), visual identity, production method (`channel2/stories/<ep>/film.py` per episode on the shared puppet/sea/plane prop libraries + free plates) and storytelling approach. Never return to slideshows, expensive full-animation generation or generic fully automated creative production.

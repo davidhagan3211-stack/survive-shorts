@@ -89,6 +89,10 @@ def technical(out, slug, info=None, filt=None):
     film = ROOT / "channel2/stories" / slug / "film.py"
     if not film.exists() or "subscribe" not in film.read_text():
         probs.append("the like + subscribe overlay (channel2/overlay/subscribe.py) is not in film.py")
+    else:                                         # user 2026-12-09: never over the opening hook
+        m = re.search(r'"--start",\s*"?([\d.]+)', film.read_text())
+        if m and float(m[1]) < 6:
+            probs.append(f"the subscribe overlay starts at {m[1]} s, over the opening hook (use --start 8.0)")
     try:
         meta = json.loads((Path(out) / "meta.json").read_text())
     except (OSError, ValueError):

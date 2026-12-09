@@ -29,7 +29,8 @@ def out_dir(meta=None):
 def test_technical():
     slug = "plane_window"                                     # an approved film.py with the overlay
     assert (gate.ROOT / "channel2/stories" / slug / "film.py").exists()
-    assert gate.technical(out_dir(), slug, GOOD, filt_ok) == []
+    probs = gate.technical(out_dir(), slug, GOOD, filt_ok)  # approved before 2026-12-09: overlay at 1.0 s
+    assert probs == ["the subscribe overlay starts at 1.0 s, over the opening hook (use --start 8.0)"], probs
     bad = json.loads(json.dumps(GOOD))
     bad["streams"][0].update(width=720, avg_frame_rate="24/1")
     bad["format"]["duration"] = "31"

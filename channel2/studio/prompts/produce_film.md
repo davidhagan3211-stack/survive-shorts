@@ -14,7 +14,9 @@ If channel2/stories/{SLUG}/film.py (and plates/) already exist, an earlier attem
 
 Build channel2/stories/{SLUG}/film.py in the same structure as the cruise film (the shot list timed to the words,
 puppet hero locked: never redesign him; props in the shared libraries; selective SFX, no footsteps; beds + music;
-pop captions; overlay last at 1.0 s). Reuse existing props and add new ones to the shared libraries only by
+pop captions; overlay last at 8.0 s: `--start 8.0`, never over the opening hook). Follow CREATIVE_GUIDE.md section 0
+"Entertainment, not a presentation": the most extraordinary event in the first 2 s, constant visual development, the
+hero reacting physically, no static diagrams, no repeated closing scenes. Reuse existing props and add new ones to the shared libraries only by
 additions. Apply the 12 permanent improvements a little further than the cruise episode.
 
 Work loop (keep within the time):

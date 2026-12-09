@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-09 [MM] From ep38: "entertainment, not a presentation" (CREATIVE_GUIDE section 0): extraordinary event in the first 2 s, hero objective, facts through obstacles, no static diagrams/geography, surprising payoff, no repeated closing scenes; subscribe overlay at 8 s (was 1 s; gate.py flags < 6 s). Ep37's 6/10 was a PREDICTION: tested by real analytics (BASELINE.md hypotheses). No re-render of ep37.
 - 2026-12-08 [all] Project memory system: slim root CLAUDE.md + folder CLAUDE.md + `memory/` + `recall.py`; Obsidian not adopted (see README.md).
 - 2026-12-07 [MM] Fully automatic, two videos a day, quality gate >= 75, PUBLIC upload; never mock videos or test cards.
 - 2026-12-07 [MM] Narrator Joey mUfWEBhcigm8YlCDbmGP at 0.90x; like + subscribe overlay on every video, never a spoken CTA.

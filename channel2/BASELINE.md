@@ -44,7 +44,8 @@ lacks a memorable final moment; every factual claim must be verified before publ
 9. Natural narration at 135-150 wpm (Joey, 0.90x), never sped up.
 10. Selective sound effects, no repetitive footsteps.
 11. Accurate, researched facts: a fact table with sources in the story's SCRIPT_STORYBOARD.md, with every claim checked.
-12. The like/subscribe overlay (`channel2/overlay/subscribe.py`) at about 1 s, with no spoken call to action.
+12. The like/subscribe overlay (`channel2/overlay/subscribe.py`) at about 8 s, after the hook (user 2026-12-09; was 1 s), with no spoken call to action.
+13. Entertainment, not a presentation (user 2026-12-09): CREATIVE_GUIDE.md section 0, the six points.
 
 Change a few things per video, keep what works, and record the user's score for each video in the table below.
 
@@ -52,7 +53,21 @@ Change a few things per video, keep what works, and record the user's score for 
 |---|---|---|---|
 | plane_window v1 | 2026-12-07 | - | first cut-out episode with painted plates |
 | plane_window v2 | 2026-12-07 | 7/10 (70/100) | fact correction, expressiveness, shadows, fewer boxes, subscribe overlay |
+| stepped_outside_89c_ep37 v2 | 2026-12-09 | predicted 6/10 (frame review, NOT measured) | "feels like an animated educational presentation": static opening, geography/diagram stretches, weak repetitive ending |
 
 ## Baseline update (user, 2026-12-07)
 
 The plane-window v2 and cruise-overboard videos together are the approved production baseline. The user publishes the cruise video personally (do not regenerate, modify or re-upload it). Permanent improvement list: `CREATIVE_GUIDE.md` section 0.
+
+## Hypotheses under test (user, 2026-12-09: real analytics decide, predictions don't)
+
+Predicted problems from the ep37 frame review, applied to every episode from ep38 on. They count as confirmed only when
+real YouTube numbers support them (`/analytics`, the 24 h / 72 h / 7 day reports in the studio state): episodes made
+under these rules vs ep37 and the episodes before it, on average % viewed and average view duration at 7 days,
+with at least 3 new episodes and their views stated. One video is not a trend; never cite a prediction as a result.
+
+| hypothesis (from the predicted review) | the change | measured by |
+|---|---|---|
+| a static 0-5 s opening loses viewers | extraordinary event in the first 2 s; overlay moved to ~8 s | avg % viewed, avg view duration |
+| geography / diagram stretches lose viewers | facts through the hero's obstacles, no static diagrams | avg % viewed |
+| a weak, repetitive ending loses viewers and loops | surprising or comedic payoff, no repeated closing scenes | avg % viewed (>100 % = replays) |

@@ -31,7 +31,9 @@ words concerned and what is true. Clearly fictional what-if framing is fine; pre
 B. CREATIVE (creative_score 0-100, the creative guide's section 12 table). Judge the real frames: premise in the
 first seconds, a clear cause-and-effect story, every sentence shown on screen, the hero acting (not just standing),
 varied purposeful camera, no visible rectangular seams or pasted-on boxes, the hero integrated into the set,
-readable captions, the like + subscribe overlay small near the top at ~1-4 s, a payoff ending, about 60 s, and no
+readable captions, the like + subscribe overlay small near the top at ~8-11 s (never over the opening hook), the
+section 0 "Entertainment, not a presentation" points (an extraordinary opening event, the hero's objective, facts
+through obstacles, no static diagrams or geography stretches, no repeated closing scenes), a payoff ending, about 60 s, and no
 slideshow of separate pictures. Score {MIN} or more ONLY if it is as good as the approved baseline or better and a
 viewer would enjoy and learn something. List the concrete problems (with seconds) in creative_problems.
 

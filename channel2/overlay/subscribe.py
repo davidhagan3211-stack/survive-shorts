@@ -7,7 +7,7 @@ No spoken call to action, nothing full screen, only two quiet mouse clicks. Pure
 cost. Look modelled on the user's reference (Storytelling_Reference.mov, 0-1.6 s); our own drawing.
 
 Use it as the last step on a finished video:
-    python3 channel2/overlay/subscribe.py IN.mp4 OUT.mp4 [--start 1.0] [--y 360] [--no-click]
+    python3 channel2/overlay/subscribe.py IN.mp4 OUT.mp4 [--start 8.0] [--y 360] [--no-click]
 Preview stills:  python3 channel2/overlay/subscribe.py --sheet sheet.png
 Frame pipelines can call overlay_rgba(t) (t = seconds since the overlay starts) and paste it at (0, Y0).
 """
@@ -189,7 +189,7 @@ def _click_track(path, total, rate, times, gain=0.18):
         w.writeframes(b"".join(int(max(-1, min(1, v)) * 32767).to_bytes(2, "little", signed=True) for v in buf))
 
 
-def apply(src, dst, start=1.0, y0=Y0, click=True, fps=30, crf=19):
+def apply(src, dst, start=8.0, y0=Y0, click=True, fps=30, crf=19):
     def probe(entry):
         return subprocess.run(["ffprobe", "-v", "error", "-show_entries", entry, "-of", "csv=p=0", str(src)],
                               capture_output=True, text=True, check=True).stdout.split("\n")[0].strip()
@@ -232,4 +232,4 @@ if __name__ == "__main__":
         sheet(a[1])
     else:
         opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d     # noqa: E731
-        apply(a[0], a[1], start=opt("--start", 1.0), y0=opt("--y", Y0), click="--no-click" not in a)
+        apply(a[0], a[1], start=opt("--start", 8.0), y0=opt("--y", Y0), click="--no-click" not in a)
