@@ -202,7 +202,7 @@
    "id": "script-ep37-1",
    "kind": "script",
    "ep": "ep37",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1796806912,
    "owner": "48261731046",
@@ -2176,10 +2176,93 @@
      "id": "ep37",
      "idea": "i34",
      "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
+       "narration": "Minus eighty-nine degrees. The coldest air temperature ever recorded on Earth. Vostok Station, Antarctica, July nineteen eighty-three. Step outside, and boiling water turns to snow. You breathe out. Your breath freezes and crackles. In Siberia, they call it the whisper of stars. Your eyelashes frost. Your goggles ice up. Now throw a mug of boiling water. It doesn't splash. It bursts into a cloud of ice crystals. Your phone? Dead. Cold slows a battery's chemistry, so the phone thinks it's empty. The station sits about three and a half kilometres up on the ice, and its winter averages about minus sixty-six. So you run for the door. Inside, you thaw by the heater. Your phone wakes back up. The cold never killed it. It was just asleep. Minus eighty-nine: where even your phone needs a nap.",
+       "voice_text": "[awed] Minus eighty-nine degrees. The coldest air temperature ever recorded on Earth. [matter-of-fact] Vostok Station, Antarctica, July nineteen eighty-three. [curious] Step outside, and boiling water turns to snow. [whispers] You breathe out. Your breath freezes and crackles. [intrigued] In Siberia, they call it the whisper of stars. [tense] Your eyelashes frost. Your goggles ice up. [excited] Now throw a mug of boiling water. It doesn't splash. [amazed] It bursts into a cloud of ice crystals. [deadpan] Your phone? Dead. [thoughtful] Cold slows a battery's chemistry, so the phone thinks it's empty. [serious] The station sits about three and a half kilometres up on the ice, and its winter averages about minus sixty-six. [urgent] So you run for the door. [relieved] Inside, you thaw by the heater. Your phone wakes back up. [warm] The cold never killed it. It was just asleep. [deadpan] Minus eighty-nine: where even your phone needs a nap.",
+       "plan": [
+        "0.0-3.5 | Frame 0: the hero in a red parka, huge in the foreground, mouth open, a white plume of breath glittering with ice sparkles; behind him a blinding white plain and a tiny red station. Like/subscribe overlay pops in at ~1 s (top safe strip). Low angle, slow push-in | 'Minus eighty-nine degrees. The coldest air temperature ever recorded.'",
+        "3.5-7.0 | Wide aerial over the ice plain: the red station a speck, wind-blown snow streaming, a small thermometer planted in a white Stevenson screen ticking down to -89.2 (diegetic, drawn on the instrument, not a box). Small painted tag VOSTOK, 1983 | 'Vostok Station, Antarctica, July nineteen eighty-three.'",
+        "7.0-10.5 | Over-the-shoulder at the station's hatch: the hero in goggles hesitates, steps out; the door slams, frost flakes fall from the frame. Mug of steaming water in his mitten, steam rising | 'Step outside, and boiling water turns to snow.'",
+        "10.5-14.5 | Extreme close-up on his face: a breath puffs out, freezes into glittering sparkles that crackle and fall like tiny stars; a small bundled researcher in the background cups an ear and grins | 'You breathe out. Your breath freezes and crackles.'",
+        "14.5-18.0 | Night-sky cut: a Siberian sky of stars; the sparkle of breath drifts up and merges with the stars, a faint Siberian fur-hatted villager breathes out in a sketch-style cutaway, then back to the hero marvelling | 'In Siberia, they call it the whisper of stars.'",
+        "18.0-21.5 | Tight close-up on the eyes: lashes whiten with frost one by one, blinking gets slower; then the goggle lens fogs and ices over from the edges, his view shrinking to a slit | 'Your eyelashes frost. Your goggles ice up.'",
+        "21.5-25.0 | Side wide shot: he winds up and flings the mug of boiling water high in an arc against the pale sky; mid-air camera slows | 'Now throw a mug of boiling water. It doesn't splash.'",
+        "25.0-29.0 | Slow-motion payoff: the water bursts into a huge glittering cloud of ice crystals that drifts and falls as snow onto his shoulders; his jaw drops, the researcher cheers | 'It bursts into a cloud of ice crystals.'",
+        "29.0-32.0 | Insert: he pulls out his phone, battery icon on the screen drains from green to red to a blank black screen; he shakes it, taps it, deadpan look to camera | 'Your phone? Dead.'",
+        "32.0-37.0 | Cutaway inside the phone, painted in-scene: tiny sluggish ions shuffling through syrupy goo, a sleepy battery with a 'zzz' icon, the phone reading 'empty' while the battery is still full | 'Cold slows a battery's chemistry, so the phone thinks it's empty.'",
+        "37.0-43.0 | High pull-back aerial: the red station on a vast white dome, small ice-layer cutaway showing the height, a painted altitude marker; wind-chilled snow whipping; a painted thermometer dips and rests near -66 | 'The station sits about three and a half kilometres up... winter averages about minus sixty-six.'",
+        "43.0-47.0 | Handheld chase shot from behind: he sprints through blowing snow towards the glowing red door, goggles iced, arms pumping; the researcher holds the door wide | 'So you run for the door.'",
+        "47.0-53.0 | Inside the cosy base: warm amber light, frost melting off his lashes and parka, he hugs a glowing space heater, steam rising; the phone propped on the heater, its screen flickering back to life with a full-battery chime | 'Inside, you thaw by the heater. Your phone wakes back up.'",
+        "53.0-57.0 | Close-up: the phone lights up with a sleepy yawn face; the hero smiles, relieved, wrapped in a blanket | 'The cold never killed it. It was just asleep.'",
+        "57.0-60.0 | Final gag: the hero tucks the phone under a tiny blanket next to the heater, then turns to camera with a deadpan look; end card of the red station under the stars | 'Minus eighty-nine: where even your phone needs a nap.'"
+       ],
+       "sources": [
+        {
+         "claim": "-89.2°C measured at Vostok, Antarctica on 21 July 1983 is the WMO-recognised lowest temperature on Earth (air temperature, instrument in a Stevenson screen)",
+         "url": "https://wmo.int/asu-map?map=Temp_020"
+        },
+        {
+         "claim": "Vostok station altitude about 3,488 m; average winter air temperature about -66.7°C",
+         "url": "https://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng"
+        },
+        {
+         "claim": "Record low followed a ~10-day cooling and was measured at Vostok at 0245 UT on 21 July 1983 (Journal of Geophysical Research, 2009)",
+         "url": "https://en.wikipedia.com/wiki/Lowest_temperature_recorded_on_Earth"
+        },
+        {
+         "claim": "Boiling water thrown into extremely cold air breaks into fine droplets and turns into a cloud of ice crystals/snow (and can cause burns)",
+         "url": "https://www.livescience.com/32951-how-can-boiling-water-turn-snow.html"
+        },
+        {
+         "claim": "Same effect explained, with safety warnings about burns",
+         "url": "https://www.nationalgeographic.com/science/article/140108-polar-vortex-cold-weather-viral-videos-explained-science"
+        },
+        {
+         "claim": "Freezing exhaled breath crackles and is called the 'whisper of stars' in Yakutia (Siberia); eyelashes freeze in extreme cold there",
+         "url": "https://arctic-russia.ru/article/yakutia-a-journey-into-the-cold/"
+        },
+        {
+         "claim": "Cold slows battery chemistry so a phone can shut down as if empty; performance returns when warmed",
+         "url": "https://www.livescience.com/61334-batteries-die-cold-weather.html"
+        },
+        {
+         "claim": "Phone shutdown in the cold is temporary; wait until it warms up indoors",
+         "url": "https://www.theweathernetwork.com/ca/news/article/lithium-and-your-cell-phone-battery-cold-weather-brave-the-elements"
+        }
+       ],
+       "youtube_title": "What if you stepped outside at -89°C? #shorts",
+       "youtube_description": "What would happen if you stepped outside at Vostok Station, Antarctica, where the coldest air temperature ever recorded on Earth, -89.2°C, was measured in July 1983? Frozen breath, icy eyelashes, boiling water turning to ice crystals and a phone that plays dead, until you get warm.\n\nSources:\nhttps://wmo.int/asu-map?map=Temp_020\nhttps://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng\nhttps://www.livescience.com/32951-how-can-boiling-water-turn-snow.html\nhttps://www.nationalgeographic.com/science/article/140108-polar-vortex-cold-weather-viral-videos-explained-science\nhttps://arctic-russia.ru/article/yakutia-a-journey-into-the-cold/\nhttps://www.livescience.com/61334-batteries-die-cold-weather.html",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#antarctica",
+        "#science",
+        "#coldestplace"
+       ],
+       "words": 136,
+       "seconds": 57,
+       "cost": {
+        "credits": 810,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~810 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1796806974
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1796806974,
+       "auto": true,
+       "credits": 810,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1796806912,
@@ -2190,11 +2273,21 @@
       [
        1796806912,
        "idea selected"
+      ],
+      [
+       1796806974,
+       "script v1 ready"
+      ],
+      [
+       1796806974,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep37"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-09",
    "counter": 37,
