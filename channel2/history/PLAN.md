@@ -18,6 +18,24 @@ faces, period costume, crowded readable sets, comic speech bubbles and impact ma
 animated route. To study pacing, hooks, sound and endings properly, the user can send 2-3 screen recordings of
 reference Shorts (as with `Storytelling_Reference.mov`).
 
+## Techniques taken from the reference (references/ANALYSIS.md; our own designs, never theirs)
+
+1. Hook = a bold, surprising claim or a big date card in frame 0, on a reaction close-up or a map full of
+   characters.
+2. Faces carry the comedy: eyelids, brows and mouths with strong, readable states (smug, deadpan, panic, disgust).
+3. The map is a stage: flat colours, thick coastlines, tiny characters walking, sliding in and arguing on it; zooms
+   from region to place.
+4. Long shots with constant internal motion (push-ins, pans, characters entering), cuts only when the place changes.
+5. Visual gags as shorthand: game-style UI (hearts, item pick-ups, health bars), a colour flash for emotion,
+   characters peeking in from the frame edge, deadpan reactions to disasters.
+6. Captions 1-4 words, bold, key words in an accent colour.
+7. Continuous, energetic narration with few pauses and a loud, clean mix. This differs from Joey's current
+   pause-rich 135-150 wpm brief: to test in the demo (a faster read, still Joey), not changed without the user.
+8. A recurring cast in one consistent style, so the channel itself is recognisable.
+
+Our identity (to differ clearly): our own character design (not plain white round heads), our own palette and caption
+style, our own recurring narrator character.
+
 ## Technology: evaluation
 
 | option | look vs target | motion | cost per video | verdict |
