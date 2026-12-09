@@ -52,8 +52,10 @@ def cheer(): t = tt(1.4); return sum(np.sin(2 * np.pi * np.cumsum(300 + 80 * k +
 def stamp(): s = thump(0.5, 60) * 1.2; s[:int(0.3 * SR)] += clonk(300) * 0.3; return s
 def harp(): s = np.zeros(int(1.4 * SR)); [s.__setitem__(slice(int(i * 0.07 * SR), int(i * 0.07 * SR) + int(0.8 * SR)), tone(523.25 * 2 ** (n / 12), 0.8, 0.3)) for i, n in enumerate((0, 4, 7, 12, 16, 19, 24))]; return s * 0.4
 
+def rewind(): t = tt(0.8); return sweep(1400, 200, 0.8) * 0.3 * np.sin(np.pi * t / 0.8) + noise(0.8, 8) * np.sin(np.pi * t / 0.8) * 0.8
 
-KIND = dict(thump=thump, whoosh=whoosh, boing=boing, ding=ding, clonk=clonk, pop=pop, tick=tick, drum=drum, skid=skid, oink=oink,
+
+KIND = dict(rewind=rewind, thump=thump, whoosh=whoosh, boing=boing, ding=ding, clonk=clonk, pop=pop, tick=tick, drum=drum, skid=skid, oink=oink,
             creak=creak, splash=splash, bang=bang, birds=birds, chain=chain, horn=horn, thunder=thunder, clink=clink, rip=rip,
             cheer=cheer, stamp=stamp, harp=harp)
 for at, kind, g in ev["sfx"]:

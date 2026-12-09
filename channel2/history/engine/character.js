@@ -130,6 +130,10 @@ export const COSTUME = {
   kaiser:  { torso: '#24315e', sleeve: '#24315e', legs: '#1e1e2a', shoes: '#111118', buttons: '#e2b84a', epaulettes: '#e2b84a', sash: '#e8a33d' },
   settler: { torso: '#b84a3a', sleeve: '#b84a3a', legs: '#6b5a45', shoes: '#4a3020', checks: true, braces: '#3a2a1e' },
   hbc:     { torso: '#5a3e2b', sleeve: '#5a3e2b', legs: '#8a7a60', shoes: '#2a1e14', waistcoat: '#c9a24a', cravat: true },
+  doublet: { torso: '#1d1b24', sleeve: '#1d1b24', legs: '#1d1b24', shoes: '#111118', ruff: true, buttons: '#d9b44a', chain: '#e2b84a' },        // 1618 Catholic regent
+  noble17: { torso: '#7a2a2a', sleeve: '#7a2a2a', legs: '#3a2a2a', shoes: '#2a1e14', ruff: true, buttons: '#d9b44a', sash: '#e8a33d' },       // 1618 Protestant noble
+  clerk17: { torso: '#6b5a45', sleeve: '#6b5a45', legs: '#4a3e30', shoes: '#2a1e14', ruff: 'small', buttons: '#c9b48a' },                     // secretary
+  emperor: { torso: '#8a1f2a', sleeve: '#8a1f2a', legs: '#2a1e2a', shoes: '#111118', ruff: true, ermine: true, chain: '#e2b84a' },
   governor:{ torso: '#1f1f2a', sleeve: '#1f1f2a', legs: '#2a2a33', shoes: '#111118', waistcoat: '#7a2030', cravat: true },
   farmer:  { torso: PAL.mustard, sleeve: PAL.mustard, legs: '#4e6fa8', shoes: '#5b3a29', overalls: '#4e6fa8' },
 };
@@ -165,6 +169,13 @@ export function hat(c, u, r, kind, hairCol) {
       H(() => c.rect(-r * 0.72, -r * 0.95, r * 1.44, r * 0.2)); fillStroke(c, u, '#7a2030', LINE.inner); break;
     case 'pickel': H(() => { c.moveTo(-r * 0.95, -r * 0.45); c.quadraticCurveTo(-r * 1.0, -r * 1.45, 0, -r * 1.5); c.quadraticCurveTo(r * 1.0, -r * 1.45, r * 0.95, -r * 0.45); c.closePath(); }); fillStroke(c, u, '#1b1d24');
       H(() => { c.moveTo(-r * 0.12, -r * 1.48); c.lineTo(0, -r * 2.15); c.lineTo(r * 0.12, -r * 1.48); c.closePath(); }); fillStroke(c, u, '#e2b84a', LINE.inner); H(() => c.arc(0, -r * 1.0, r * 0.25, 0, 7)); fillStroke(c, u, '#e2b84a', LINE.inner); break;
+    case 'plumed': H(() => { c.moveTo(r * 0.2, -r * 1.25); c.bezierCurveTo(r * 0.9, -r * 2.2, r * 1.9, -r * 1.7, r * 1.8, -r * 0.9); c.bezierCurveTo(r * 1.5, -r * 1.4, r * 1.0, -r * 1.5, r * 0.4, -r * 1.05); c.closePath(); }); fillStroke(c, u, hairCol === '#fff' ? '#fff' : '#f2efe6', LINE.inner);
+      H(() => c.ellipse(0, -r * 0.62, r * 1.65, r * 0.3, -0.1, 0, 7)); fillStroke(c, u, '#24202a');
+      H(() => { c.moveTo(-r * 0.7, -r * 0.68); c.quadraticCurveTo(-r * 0.6, -r * 1.5, 0, -r * 1.5); c.quadraticCurveTo(r * 0.6, -r * 1.5, r * 0.7, -r * 0.68); c.closePath(); }); fillStroke(c, u, '#2e2934');
+      H(() => c.rect(-r * 0.7, -r * 0.9, r * 1.4, r * 0.16)); fillStroke(c, u, '#c9a24a', LINE.inner); break;
+    case 'crown': H(() => { c.moveTo(-r * 0.75, -r * 0.7); c.lineTo(-r * 0.8, -r * 1.45); c.lineTo(-r * 0.4, -r * 1.1); c.lineTo(0, -r * 1.6); c.lineTo(r * 0.4, -r * 1.1); c.lineTo(r * 0.8, -r * 1.45); c.lineTo(r * 0.75, -r * 0.7); c.closePath(); }); fillStroke(c, u, '#e8b83a');
+      for (const x of [-0.8, 0, 0.8]) { H(() => c.arc(x * r, -r * (x ? 1.48 : 1.63), r * 0.1, 0, 7)); fillStroke(c, u, '#c8323a', LINE.inner); } break;
+    case 'coif': H(() => { c.ellipse(0, -r * 0.5, r * 1.0, r * 0.6, 0, Math.PI, 0); c.closePath(); }); fillStroke(c, u, '#2a2530'); break;
     case 'hair': H(() => { c.ellipse(0, -r * 0.55, r * 0.98, r * 0.55, 0, Math.PI, 0); c.lineTo(r * 0.95, -r * 0.2); c.quadraticCurveTo(0, -r * 0.65, -r * 0.95, -r * 0.2); c.closePath(); }); fillStroke(c, u, hairCol); break;
   }
 }
@@ -183,7 +194,7 @@ function limb(c, u, x, y, len, a1, a2, w, col, end, endCol, flip) {
 // A whole person. x, y = between the feet; h = height in px at u = 1 (head is ~42 % of it: big-head proportions).
 const clamp01 = v => Math.max(0, Math.min(1, v));
 export function person(c, u, p) {
-  const h = p.h * u, r = h * 0.21 * (p.hr || 1), costume = COSTUME[p.costume] || COSTUME.farmer, skin = PAL.skins[p.skin ?? 1];
+  const h = p.h * u, r = h * 0.21 * (p.hr || 1), costume = { ...(COSTUME[p.costume] || COSTUME.farmer), ...(p.tint || {}) }, skin = PAL.skins[p.skin ?? 1];
   const pose = { lean: 0, tilt: 0, armL: [0.2, -0.15], armR: [0.2, -0.15], legL: [0.12, 0], legR: [-0.12, 0], ...p.pose };
   const flip = p.flip ? -1 : 1;
   c.beginPath(); c.ellipse(p.x, p.y + h * 0.015, h * 0.22, h * 0.035, 0, 0, 7); c.fillStyle = 'rgba(31,35,64,0.22)'; c.fill();
@@ -216,6 +227,10 @@ export function person(c, u, p) {
   if (costume.pockets && !p.back) { c.beginPath(); c.moveTo(-tw * 0.22, sh - h * 0.005); c.lineTo(0, sh + h * 0.05); c.lineTo(tw * 0.22, sh - h * 0.005); stroke(c, u, LINE.inner, shade(costume.torso, 0.7)); }
   if (costume.cravat) { c.beginPath(); c.moveTo(-h * 0.04, sh); c.lineTo(h * 0.04, sh); c.lineTo(h * 0.05, sh + h * 0.07); c.lineTo(0, sh + h * 0.09); c.lineTo(-h * 0.05, sh + h * 0.07); c.closePath(); fillStroke(c, u, '#fffaf0', LINE.inner); }
   if (costume.mail) { c.beginPath(); c.ellipse(0, sh, tw * 0.45, h * 0.05, 0, 0, 7); fillStroke(c, u, '#9aa3ad', LINE.inner); }
+  if (costume.chain && !p.back) { c.beginPath(); c.moveTo(-tw * 0.32, sh + h * 0.01); c.quadraticCurveTo(0, sh + h * 0.2, tw * 0.32, sh + h * 0.01); c.lineWidth = h * 0.014; c.strokeStyle = costume.chain; c.setLineDash([h * 0.012, h * 0.008]); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(0, sh + h * 0.115, h * 0.025, 0, 7); fillStroke(c, u, costume.chain, LINE.inner); }
+  if (costume.ermine) { for (const sd of [-1, 1]) { c.beginPath(); c.rect(sd * tw * 0.42 - tw * 0.1, sh, tw * 0.2, hip - sh + h * 0.05); fillStroke(c, u, '#f6f1e6', LINE.inner); for (let k = 0; k < 4; k++) { c.fillStyle = INK; c.fillRect(sd * tw * 0.42 - h * 0.004, sh + h * (0.04 + k * 0.06), h * 0.008, h * 0.02); } } }
+  if (costume.ruff) { const rw = costume.ruff === 'small' ? 0.85 : 1.25, n = 16; c.beginPath(); c.ellipse(0, sh - h * 0.005, r * rw, r * 0.32 * rw, 0, 0, 7); fillStroke(c, u, '#fbf8f0');
+    for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2; c.beginPath(); c.moveTo(Math.cos(a) * r * rw * 0.35, sh + Math.sin(a) * r * 0.1); c.lineTo(Math.cos(a) * r * rw * 0.97, sh - h * 0.005 + Math.sin(a) * r * 0.3 * rw); stroke(c, u, LINE.inner * 0.6, 'rgba(31,35,64,0.35)'); } }
   c.save(); c.translate(0, sh - r * 0.92); c.rotate(pose.tilt);
   if (costume.mail) { c.beginPath(); c.ellipse(0, 0, r * 1.18, r * 1.15, 0, 0, 7); fillStroke(c, u, '#9aa3ad'); }
   if (p.hat === 'wig' || p.hat === 'hair') hat(c, u, r, 'wig-back', PAL.hair[p.hairCol ?? 1]);
