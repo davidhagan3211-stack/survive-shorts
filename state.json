@@ -588,7 +588,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "score": 79,
      "id": "i34",
-     "status": "selected",
+     "status": "produced",
      "created": 1796806872,
      "slot": 0,
      "date": "2026-12-09"
@@ -2176,7 +2176,7 @@
      "id": "ep37",
      "idea": "i34",
      "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
-     "status": "uploading",
+     "status": "scheduled",
      "scripts": [
       {
        "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
@@ -2410,7 +2410,10 @@
      ],
      "youtube": {
       "publish_at": 1796817600,
-      "sha": "bd9d7c3e88dc66b7"
+      "sha": "bd9d7c3e88dc66b7",
+      "video_id": "QSgvM3neIQ4",
+      "privacy": "private",
+      "uploaded_at": 1796815618
      },
      "analytics": {},
      "created": 1796806912,
@@ -2486,6 +2489,10 @@
       [
        1796815121,
        "v2 passed the quality gate: auto-schedule"
+      ],
+      [
+       1796815618,
+       "youtube scheduled QSgvM3neIQ4"
       ]
      ],
      "stage": "done",
