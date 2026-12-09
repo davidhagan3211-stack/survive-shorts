@@ -2176,7 +2176,7 @@
      "id": "ep37",
      "idea": "i34",
      "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
-     "status": "producing",
+     "status": "uploading",
      "scripts": [
       {
        "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
@@ -2326,6 +2326,67 @@
        },
        "created": 1796813363,
        "cost_text": "810 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "What if you stepped outside at -89°C, the coldest air ever recorded?",
+       "description": "At Vostok Station, Antarctica, the air hit -89.2°C on 21 July 1983, the coldest air temperature ever recorded on Earth. Fine droplets of hot water freeze almost instantly in air that cold, and cold slows a phone battery's chemistry so it can shut down until it warms up. Don't try this: boiling water can burn.\nSources: https://wmo.int/asu-map?map=Temp_020 https://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng https://www.livescience.com/32951-how-can-boiling-water-turn-snow.html https://www.livescience.com/61334-batteries-die-cold-weather.html https://arctic-russia.ru/article/yakutia-a-journey-into-the-cold/",
+       "hashtags": [
+        "#shorts",
+        "#science",
+        "#antarctica",
+        "#whatif",
+        "#cold",
+        "#facts"
+       ],
+       "sources": [
+        {
+         "claim": "-89.2 C coldest air temperature, Vostok, July 1983",
+         "url": "https://wmo.int/asu-map?map=Temp_020"
+        },
+        {
+         "claim": "Vostok altitude ~3,488 m, winter average ~-66.7 C",
+         "url": "https://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng"
+        },
+        {
+         "claim": "Boiling water turns to snow / ice crystals in extreme cold",
+         "url": "https://www.livescience.com/32951-how-can-boiling-water-turn-snow.html"
+        },
+        {
+         "claim": "Breath crackles, 'whisper of stars' (Yakutia, Siberia)",
+         "url": "https://arctic-russia.ru/article/yakutia-a-journey-into-the-cold/"
+        },
+        {
+         "claim": "Cold slows battery chemistry; phone shuts down then recovers when warmed",
+         "url": "https://www.livescience.com/61334-batteries-die-cold-weather.html"
+        }
+       ],
+       "issues": "Hero/props are cut-out art on painted plates. The Siberian breath scene is a cutaway, not at Vostok. The run to the door is a side tracking shot; the mate overlaps the hero briefly at the door. Duration 61.8 s (slightly over the 57-60 s target). Not re-reviewed after the last render beyond a contact sheet.",
+       "ref": {
+        "run_id": "48285075307",
+        "artifact": "studio-video-ep37-v2"
+       },
+       "duration": 61.8,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 76,
+        "creative_problems": [
+         "About 33-45 s is about 12 s with no hero: the battery-chemistry panel (about 33-38 s) and the altitude diagram (about 38-45 s) read as explainer slides, and the battery panel is a full-frame dark box.",
+         "About 26-30 s: the hero is still fairly small and far from the camera for the throw, and the burst cloud is a soft white puff more than a big sparkly crystal burst. This only partly fixes the v1 note.",
+         "About 31-33 s: the phone insert with the red hand and a large plain phone shape feels pasted on rather than part of the set.",
+         "The hook (0-5 s) now has the subscribe overlay at about 1-4 s, but the hero is mostly a held pose with a small thermometer. Motion is modest.",
+         "The run to the door (about 45-48 s) is a small figure in a side shot with a bright red building, which is only moderately dynamic.",
+         "The meta notes the duration is 61.8 s, slightly over the 60 s target, and that the last render was only checked on a contact sheet. The sheet shows no black last frame, and it ends on the heater and the sleeping phone."
+        ],
+        "fix_notes": "",
+        "summary": "Facts are fine: -89.2 °C at Vostok in 1983, the altitude and winter average, the boiling-water effect and the phone behaviour all match the sources, and the description carries a burn warning. Creative scores 76, a narrow pass up from 72. The main caveat is about 12 s of diagram slides (33-45 s) and a still-small hero in the throw shot.",
+        "pass": true
+       },
+       "created": 1796815121,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -2336,9 +2397,20 @@
        "auto": true,
        "credits": 810,
        "usd": 0.0
+      },
+      {
+       "kind": "schedule",
+       "version": 2,
+       "at": 1796815121,
+       "auto": true,
+       "by": "standing authorisation (user, 2026-12-07)",
+       "gate": "Facts are fine: -89.2 °C at Vostok in 1983, the altitude and winter average, the boiling-water effect and the phone behaviour all match the sources, and the description carries a burn warning. Creative scores 76, a narrow pass up from 72. The main caveat is about 12 s of diagram slides (33-45 s) and a still-small hero in the throw shot.",
+       "publish_at": 1796817600
       }
      ],
-     "youtube": {},
+     "youtube": {
+      "publish_at": 1796817600
+     },
      "analytics": {},
      "created": 1796806912,
      "notes": [
@@ -2405,6 +2477,14 @@
       [
        1796815089,
        "stage done"
+      ],
+      [
+       1796815121,
+       "video v2 ready"
+      ],
+      [
+       1796815121,
+       "v2 passed the quality gate: auto-schedule"
       ]
      ],
      "stage": "done",
@@ -2413,15 +2493,11 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48285075307",
      "run_id": "48285075307",
      "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing, captions and metadata only; the narration stays the same. (1) 0-5 s: add visible motion to the hook, such as a slow push-in, shivering and a breath plume that changes. (2) About 26-32 s: cut closer on the hero for the throw, and make the burst a larger, sparkly crystal cloud with falling ice. (3) About 47-50 s: show the hero actually running to the door, at a medium size. (4) About 41-49 s: shorten or animate the altitude diagram, for example with a climbing marker, and cut back to the hero once. (5) About 57-60 s: end on the heater with the phone asleep, and drop the black last frame. (6) Make sure the subscribe overlay is small and visible near the top at about 1-4 s. (7) Add a one-line 'don't try this, boiling water can burn' note to the description.",
-      "auto": true
-     }
+     "publish_target": 1796817600
     }
    },
    "queue": [],
-   "active": "ep37",
+   "active": null,
    "last_ideas_date": "2026-12-09",
    "counter": 37,
    "ledger": [
