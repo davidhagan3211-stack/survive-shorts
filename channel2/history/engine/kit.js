@@ -83,7 +83,7 @@ export function burst(c, u, x, y, r0, k, col = PAL.mustard, spikes = 12) {   // 
 export function bubble(c, u, x, y, w, h, text, k = 1, tail = [0, 1]) {   // speech bubble that pops in
   if (k <= 0) return; c.save(); c.translate(x, y); c.scale(ease.back(Math.min(1, k)), ease.back(Math.min(1, k)));
   c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 30); c.moveTo(tail[0] * w * 0.2 - 20, h / 2 - 2); c.lineTo(tail[0] * w * 0.35, h / 2 + 60 * tail[1]); c.lineTo(tail[0] * w * 0.2 + 25, h / 2 - 2);
-  fillStroke(c, u, '#fffaf0'); c.font = `900 ${h * 0.36}px "Inter", sans-serif`; c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 4); c.restore();
+  fillStroke(c, u, '#fffaf0'); let fs = h * 0.36; c.font = `900 ${fs}px "Inter", sans-serif`; const tw = c.measureText(text).width; if (tw > w - 50) { fs *= (w - 50) / tw; c.font = `900 ${fs}px "Inter", sans-serif`; } c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 4); c.restore();
 }
 export function wash(c, col, a) { if (a <= 0) return; c.save(); c.globalAlpha = a; c.fillStyle = col; c.fillRect(0, 0, c.canvas.width, c.canvas.height); c.restore(); }
 export function vignette(c, a = 0.35) { const W = c.canvas.width, H = c.canvas.height, g = c.createRadialGradient(W / 2, H * 0.45, W * 0.35, W / 2, H * 0.5, H * 0.75);

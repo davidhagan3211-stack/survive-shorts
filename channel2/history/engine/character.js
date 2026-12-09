@@ -21,6 +21,11 @@ export const EXPR = {
   crying:    { closed: 'sad', brow: [0.2, -0.55], mouth: 'wail', tears: 'stream' },
   disgusted: { lid: 0.4, lidTilt: 0.2, squint: 1, brow: [-0.05, 0.35], mouth: 'yuck' },
   scheming:  { lid: 0.45, lidTilt: 0.35, brow: [-0.05, 0.45], mouth: 'grin', blush: 0 },
+  gasp:      { lid: 0, pupil: 0.28, eyeK: 1.4, brow: [0.5, -0.1], mouth: 'O' },
+  rage:      { lid: 0.25, lidTilt: 0.6, eyeK: 1.1, brow: [-0.15, 0.7], mouth: 'shout', vein: 1, steam: 1 },
+  proud:     { closed: 'happy', brow: [0.15, 0.25], mouth: 'smirk', blush: 1 },
+  sheepish:  { lid: 0.2, brow: [0.15, -0.45], mouth: 'wobble', sweat: 1, blush: 1 },
+  calm:      { lid: 0.48, brow: [0.05, 0], mouth: 'smile' },
 };
 
 export function eye(c, u, x, y, r, e, side, gaze) {
@@ -91,14 +96,16 @@ export function head(c, u, r, skin, expr, gaze = [0, 0], opts = {}) {
   egg(); fillStroke(c, u, skin);
   c.save(); egg(); c.clip(); c.beginPath(); c.rect(-2 * r, -2 * r, 4 * r, 4 * r); c.ellipse(-r * 0.18, -r * 0.12, r * 1.08, r * 1.12, 0, 0, 7, true); c.fillStyle = 'rgba(31,35,64,0.13)'; c.fill('evenodd'); c.restore();
   if (e.blush) for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * r * 0.55, r * 0.42, r * 0.17, r * 0.1, 0, 0, 7); c.fillStyle = 'rgba(239,91,76,0.35)'; c.fill(); }
-  const er = r * 0.2, ey = r * 0.02;
+  const er = r * 0.2 * (e.eyeK || 1), ey = r * 0.02;
   for (const s of [-1, 1]) eye(c, u, s * r * 0.36, ey, er, e, s, gaze);
   for (const s of [-1, 1]) { const b = s > 0 && e.browR ? e.browR : e.brow; brow(c, u, s * r * 0.36, ey, er, b[0], b[1], s); }
   c.beginPath(); c.ellipse(r * 0.02, r * 0.32, r * 0.13, r * 0.1, 0, 0, 7); fillStroke(c, u, shade(skin, 0.88), LINE.inner);
   if (opts.beard) { c.beginPath(); c.moveTo(-r * 0.8, r * 0.35); c.quadraticCurveTo(-r * 0.7, r * 1.45, 0, r * 1.5); c.quadraticCurveTo(r * 0.7, r * 1.45, r * 0.8, r * 0.35); c.quadraticCurveTo(r * 0.4, r * 0.75, 0, r * 0.7); c.quadraticCurveTo(-r * 0.4, r * 0.75, -r * 0.8, r * 0.35); fillStroke(c, u, opts.beard, LINE.main * 0.8); }
+  if (opts.sideburns) for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * r * 0.95, -r * 0.2); c.quadraticCurveTo(sd * r * 1.35, r * 0.4, sd * r * 0.95, r * 0.95); c.quadraticCurveTo(sd * r * 0.45, r * 0.85, sd * r * 0.25, r * 0.5); c.quadraticCurveTo(sd * r * 0.75, r * 0.4, sd * r * 0.72, -r * 0.1); c.closePath(); fillStroke(c, u, opts.sideburns, LINE.main * 0.8); }
   if (opts.moustache) { c.beginPath(); c.ellipse(-r * 0.17, r * 0.5, r * 0.22, r * 0.09, 0.25, 0, 7); c.ellipse(r * 0.17, r * 0.5, r * 0.22, r * 0.09, -0.25, 0, 7); fillStroke(c, u, opts.moustache, LINE.inner); }
   mouth(c, u, 0, r * (opts.beard ? 0.7 : 0.62), r * 0.32, e.mouth);
   if (e.sweat) { c.beginPath(); c.moveTo(r * 0.95, -r * 0.55); c.quadraticCurveTo(r * 1.15, -r * 0.2, r * 1.0, -r * 0.12); c.quadraticCurveTo(r * 0.82, -r * 0.2, r * 0.95, -r * 0.55); fillStroke(c, u, PAL.sky, LINE.inner); }
+  if (e.steam) for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(sd * r * (1.1 + k * 0.22), -r * (0.7 + k * 0.28), r * (0.14 + k * 0.05), 0, 7); fillStroke(c, u, '#fffaf0', LINE.inner); }
   if (e.vein) { c.save(); c.translate(-r * 0.6, -r * 0.6); c.beginPath(); for (const a of [0, 1.57, 3.14, 4.71]) { c.moveTo(Math.cos(a) * r * 0.06, Math.sin(a) * r * 0.06); c.lineTo(Math.cos(a + 0.4) * r * 0.16, Math.sin(a + 0.4) * r * 0.16); } stroke(c, u, LINE.inner * 1.2, PAL.coral); c.restore(); }
   if (e.tears) for (const s of [-1, 1]) { c.beginPath(); const x = s * r * 0.36;
     if (e.tears === 'stream') { c.moveTo(x - r * 0.08, r * 0.15); c.quadraticCurveTo(x, r * 0.8, x + s * r * 0.05, r * 1.05); c.lineTo(x + r * 0.12, r * 1.05); c.quadraticCurveTo(x + r * 0.1, r * 0.6, x + r * 0.08, r * 0.15); }
@@ -112,6 +119,13 @@ export const COSTUME = {
   knight:  { torso: '#f3efe6', sleeve: '#9aa3ad', legs: '#9aa3ad', shoes: '#4a4f5a', cross: PAL.coral, mail: true },
   noble:   { torso: PAL.navy, sleeve: PAL.navy, legs: '#f0e6cf', shoes: '#2a2530', buttons: PAL.mustard, cravat: true },
   soldier: { torso: '#a08a5a', sleeve: '#a08a5a', legs: '#8d7a4f', shoes: '#4b3423', belt: '#5d4525', pockets: true },
+  redcoat: { torso: '#c8323a', sleeve: '#c8323a', legs: '#2b2f45', shoes: '#1e1e24', crossbelts: '#f4efe4', buttons: '#f2c94c' },
+  bluecoat:{ torso: '#2c3d6b', sleeve: '#2c3d6b', legs: '#7d9cc4', shoes: '#1e1e24', buttons: '#d9b44a', belt: '#3a2a1e' },
+  naval:   { torso: '#1d2a4a', sleeve: '#1d2a4a', legs: '#1d2a4a', shoes: '#111118', buttons: '#e2b84a', epaulettes: '#e2b84a', cravat: true },
+  kaiser:  { torso: '#24315e', sleeve: '#24315e', legs: '#1e1e2a', shoes: '#111118', buttons: '#e2b84a', epaulettes: '#e2b84a', sash: '#e8a33d' },
+  settler: { torso: '#b84a3a', sleeve: '#b84a3a', legs: '#6b5a45', shoes: '#4a3020', checks: true, braces: '#3a2a1e' },
+  hbc:     { torso: '#5a3e2b', sleeve: '#5a3e2b', legs: '#8a7a60', shoes: '#2a1e14', waistcoat: '#c9a24a', cravat: true },
+  governor:{ torso: '#1f1f2a', sleeve: '#1f1f2a', legs: '#2a2a33', shoes: '#111118', waistcoat: '#7a2030', cravat: true },
   farmer:  { torso: PAL.mustard, sleeve: PAL.mustard, legs: '#4e6fa8', shoes: '#5b3a29', overalls: '#4e6fa8' },
 };
 
@@ -134,6 +148,18 @@ export function hat(c, u, r, kind, hairCol) {
       H(() => { c.moveTo(-r * 0.8, -r * 0.65); c.lineTo(-r * 0.65, -r * 1.35); c.lineTo(r * 0.65, -r * 1.35); c.lineTo(r * 0.8, -r * 0.65); c.closePath(); }); fillStroke(c, u, PAL.sand);
       H(() => c.rect(-r * 0.78, -r * 0.85, r * 1.56, r * 0.16)); fillStroke(c, u, PAL.coral, LINE.inner);
       for (let i = -3; i <= 3; i++) { H(() => { c.moveTo(i * r * 0.2, -r * 1.3); c.lineTo(i * r * 0.23, -r * 0.88); }); stroke(c, u, LINE.inner * 0.6, 'rgba(31,35,64,0.35)'); } break;
+    case 'kepi': H(() => { c.moveTo(-r * 0.85, -r * 0.55); c.lineTo(-r * 0.7, -r * 1.35); c.quadraticCurveTo(r * 0.1, -r * 1.55, r * 0.75, -r * 1.2); c.lineTo(r * 0.85, -r * 0.55); c.closePath(); }); fillStroke(c, u, '#2c3d6b');
+      H(() => c.rect(-r * 0.86, -r * 0.72, r * 1.72, r * 0.18)); fillStroke(c, u, '#1d2a4a', LINE.inner); H(() => c.ellipse(r * 0.55, -r * 0.52, r * 0.5, r * 0.12, 0.15, 0, 7)); fillStroke(c, u, '#16161c', LINE.inner);
+      H(() => c.arc(0, -r * 0.95, r * 0.12, 0, 7)); fillStroke(c, u, PAL.mustard, LINE.inner * 0.8); break;
+    case 'shako': H(() => { c.moveTo(-r * 0.75, -r * 0.6); c.lineTo(-r * 0.68, -r * 1.75); c.lineTo(r * 0.68, -r * 1.75); c.lineTo(r * 0.75, -r * 0.6); c.closePath(); }); fillStroke(c, u, '#1b1d2b');
+      H(() => c.ellipse(0, -r * 1.75, r * 0.68, r * 0.1, 0, 0, 7)); fillStroke(c, u, '#1b1d2b', LINE.inner); H(() => c.arc(0, -r * 1.15, r * 0.22, 0, 7)); fillStroke(c, u, PAL.mustard, LINE.inner);
+      H(() => c.arc(0, -r * 1.9, r * 0.13, 0, 7)); fillStroke(c, u, '#f4efe4', LINE.inner); H(() => c.ellipse(r * 0.4, -r * 0.55, r * 0.5, r * 0.1, 0.1, 0, 7)); fillStroke(c, u, '#16161c', LINE.inner); break;
+    case 'bicorne': H(() => { c.moveTo(-r * 1.6, -r * 0.6); c.quadraticCurveTo(0, -r * 2.0, r * 1.6, -r * 0.6); c.quadraticCurveTo(0, -r * 0.95, -r * 1.6, -r * 0.6); c.closePath(); }); fillStroke(c, u, '#16161c');
+      H(() => { c.moveTo(-r * 1.5, -r * 0.65); c.quadraticCurveTo(0, -r * 1.88, r * 1.5, -r * 0.65); }); stroke(c, u, LINE.inner * 1.4, '#e2b84a'); H(() => c.arc(r * 0.15, -r * 1.15, r * 0.14, 0, 7)); fillStroke(c, u, '#e2b84a', LINE.inner); break;
+    case 'tophat': H(() => c.ellipse(0, -r * 0.65, r * 1.25, r * 0.22, 0, 0, 7)); fillStroke(c, u, '#1d1b22'); H(() => c.rect(-r * 0.72, -r * 2.05, r * 1.44, r * 1.4)); fillStroke(c, u, '#1d1b22');
+      H(() => c.rect(-r * 0.72, -r * 0.95, r * 1.44, r * 0.2)); fillStroke(c, u, '#7a2030', LINE.inner); break;
+    case 'pickel': H(() => { c.moveTo(-r * 0.95, -r * 0.45); c.quadraticCurveTo(-r * 1.0, -r * 1.45, 0, -r * 1.5); c.quadraticCurveTo(r * 1.0, -r * 1.45, r * 0.95, -r * 0.45); c.closePath(); }); fillStroke(c, u, '#1b1d24');
+      H(() => { c.moveTo(-r * 0.12, -r * 1.48); c.lineTo(0, -r * 2.15); c.lineTo(r * 0.12, -r * 1.48); c.closePath(); }); fillStroke(c, u, '#e2b84a', LINE.inner); H(() => c.arc(0, -r * 1.0, r * 0.25, 0, 7)); fillStroke(c, u, '#e2b84a', LINE.inner); break;
     case 'hair': H(() => { c.ellipse(0, -r * 0.55, r * 0.98, r * 0.55, 0, Math.PI, 0); c.lineTo(r * 0.95, -r * 0.2); c.quadraticCurveTo(0, -r * 0.65, -r * 0.95, -r * 0.2); c.closePath(); }); fillStroke(c, u, hairCol); break;
   }
 }
@@ -151,12 +177,12 @@ function limb(c, u, x, y, len, a1, a2, w, col, end, endCol, flip) {
 
 // A whole person. x, y = between the feet; h = height in px at u = 1 (head is ~42 % of it: big-head proportions).
 export function person(c, u, p) {
-  const h = p.h * u, r = h * 0.21, costume = COSTUME[p.costume] || COSTUME.farmer, skin = PAL.skins[p.skin ?? 1];
+  const h = p.h * u, r = h * 0.21 * (p.hr || 1), costume = COSTUME[p.costume] || COSTUME.farmer, skin = PAL.skins[p.skin ?? 1];
   const pose = { lean: 0, tilt: 0, armL: [0.2, -0.15], armR: [0.2, -0.15], legL: [0.12, 0], legR: [-0.12, 0], ...p.pose };
   const flip = p.flip ? -1 : 1;
   c.beginPath(); c.ellipse(p.x, p.y + h * 0.015, h * 0.22, h * 0.035, 0, 0, 7); c.fillStyle = 'rgba(31,35,64,0.22)'; c.fill();
   c.save(); c.translate(p.x, p.y); c.scale(flip, 1); c.rotate(pose.lean);
-  const hip = -h * 0.24, sh = -h * 0.5, tw = h * 0.3, legW = h * 0.075, armW = h * 0.06;
+  const hip = -h * 0.24, sh = -h * 0.5, tw = h * 0.3 * (p.bw || 1), legW = h * 0.075, armW = h * 0.06;
   const sleeve = costume.sleeve || skin;
   limb(c, u, tw * 0.32, sh + armW * 0.4, h * 0.13, pose.armR[0], pose.armR[1], armW, sleeve, 'hand', skin, 1);     // back arm
   for (const [s, L] of [[-1, pose.legL], [1, pose.legR]]) limb(c, u, s * tw * 0.2, hip, h * 0.115, L[0], L[1], legW, costume.legs || skin, 'shoe', costume.shoes, s);
@@ -168,6 +194,10 @@ export function person(c, u, p) {
   if (costume.sash) { c.beginPath(); c.moveTo(-tw * 0.5, sh); c.lineTo(-tw * 0.2, sh); c.lineTo(tw * 0.6, hip); c.lineTo(tw * 0.3, hip + h * 0.05); c.closePath(); fillStroke(c, u, costume.sash, LINE.inner); }
   if (costume.cross) { c.fillStyle = costume.cross; c.fillRect(-tw * 0.07, sh + h * 0.04, tw * 0.14, h * 0.2); c.fillRect(-tw * 0.25, sh + h * 0.09, tw * 0.5, h * 0.05); }
   if (costume.overalls) { c.fillStyle = costume.overalls; c.fillRect(-tw * 0.32, sh + h * 0.09, tw * 0.64, h * 0.3); c.fillRect(-tw * 0.32, sh, tw * 0.1, h * 0.1); c.fillRect(tw * 0.22, sh, tw * 0.1, h * 0.1); }
+  if (costume.checks) { for (let i = -6; i <= 6; i++) { c.fillStyle = 'rgba(31,35,64,0.18)'; c.fillRect(i * h * 0.03, sh, h * 0.012, h); c.fillRect(-tw, sh + (i + 6) * h * 0.03, tw * 2, h * 0.012); } }
+  if (costume.waistcoat) { c.beginPath(); c.moveTo(-tw * 0.3, sh); c.lineTo(0, sh + h * 0.12); c.lineTo(tw * 0.3, sh); c.lineTo(tw * 0.32, hip); c.lineTo(-tw * 0.32, hip); c.closePath(); fillStroke(c, u, costume.waistcoat, LINE.inner); }
+  if (costume.braces) for (const sd of [-1, 1]) { c.fillStyle = costume.braces; c.fillRect(sd * tw * 0.25 - h * 0.012, sh, h * 0.024, hip - sh); }
+  if (costume.crossbelts && !p.back) for (const sd of [-1, 1]) { c.beginPath(); c.moveTo(sd * tw * 0.45, sh); c.lineTo(-sd * tw * 0.45, hip); c.lineWidth = h * 0.035; c.strokeStyle = costume.crossbelts; c.stroke(); }
   if (costume.belt) { c.fillStyle = costume.belt; c.fillRect(-tw, hip - h * 0.06, tw * 2, h * 0.04); }
   if (costume.buttons) for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(tw * 0.08, sh + h * (0.06 + i * 0.05), h * 0.012, 0, 7); fillStroke(c, u, costume.buttons, LINE.inner * 0.6); }
   if (costume.pockets && !p.back) for (const sd of [-1, 1]) { c.beginPath(); c.roundRect(sd * tw * 0.2 - tw * 0.11, sh + h * 0.06, tw * 0.22, h * 0.08, h * 0.01); fillStroke(c, u, shade(costume.torso, 0.93), LINE.inner * 0.8);
@@ -175,16 +205,24 @@ export function person(c, u, p) {
     c.beginPath(); c.arc(sd * tw * 0.2, sh + h * 0.078, h * 0.007, 0, 7); c.fillStyle = PAL.mustard; c.fill(); }
   c.fillStyle = 'rgba(31,35,64,0.12)'; c.fillRect(tw * 0.22, sh, tw, h); c.restore();
   torsoClip(); stroke(c, u);
+  if (p.belly) { c.beginPath(); c.ellipse(tw * 0.05, hip - h * 0.08, tw * 0.5 * p.belly, h * 0.13 * p.belly, 0, 0, 7); fillStroke(c, u, costume.waistcoat || costume.torso); if (costume.buttons) for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(tw * 0.05, hip - h * (0.16 - i * 0.07), h * 0.01, 0, 7); c.fillStyle = costume.buttons; c.fill(); } }
+  if (costume.epaulettes) for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(sd * tw * 0.42, sh + h * 0.01, tw * 0.2, h * 0.03, 0, 0, 7); fillStroke(c, u, costume.epaulettes, LINE.inner); for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(sd * tw * 0.42 + k * tw * 0.07, sh + h * 0.03); c.lineTo(sd * tw * 0.42 + k * tw * 0.08, sh + h * 0.06); stroke(c, u, LINE.inner, costume.epaulettes); } }
   if (costume.pockets && !p.back) { c.beginPath(); c.moveTo(-tw * 0.22, sh - h * 0.005); c.lineTo(0, sh + h * 0.05); c.lineTo(tw * 0.22, sh - h * 0.005); stroke(c, u, LINE.inner, shade(costume.torso, 0.7)); }
   if (costume.cravat) { c.beginPath(); c.moveTo(-h * 0.04, sh); c.lineTo(h * 0.04, sh); c.lineTo(h * 0.05, sh + h * 0.07); c.lineTo(0, sh + h * 0.09); c.lineTo(-h * 0.05, sh + h * 0.07); c.closePath(); fillStroke(c, u, '#fffaf0', LINE.inner); }
   if (costume.mail) { c.beginPath(); c.ellipse(0, sh, tw * 0.45, h * 0.05, 0, 0, 7); fillStroke(c, u, '#9aa3ad', LINE.inner); }
   c.save(); c.translate(0, sh - r * 0.92); c.rotate(pose.tilt);
   if (costume.mail) { c.beginPath(); c.ellipse(0, 0, r * 1.18, r * 1.15, 0, 0, 7); fillStroke(c, u, '#9aa3ad'); }
   if (p.hat === 'wig' || p.hat === 'hair') hat(c, u, r, 'wig-back', PAL.hair[p.hairCol ?? 1]);
+  const hc = p.hairColor || PAL.hair[p.hairCol ?? 1];
+  if (p.hairStyle === 'ringlets') for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) { c.beginPath(); c.ellipse(sd * r * (0.95 + k * 0.08), r * (-0.1 + k * 0.32), r * 0.24, r * 0.2, 0, 0, 7); fillStroke(c, u, hc, LINE.inner); c.beginPath(); c.arc(sd * r * (0.95 + k * 0.08), r * (-0.1 + k * 0.32), r * 0.09, 0.5, 5); stroke(c, u, LINE.inner * 0.7); }
+  if (p.hy) c.scale(1, p.hy);
   if (p.back) { c.beginPath(); c.ellipse(0, 0, r, r * 1.02, 0, 0, 7); fillStroke(c, u, skin); for (const sd of [-1, 1]) { c.beginPath(); c.ellipse(sd * r * 0.98, r * 0.18, r * 0.2, r * 0.26, 0, 0, 7); fillStroke(c, u, skin, LINE.main * 0.8); }
     c.beginPath(); c.ellipse(0, r * 0.1, r * 0.95, r * 0.8, 0, Math.PI * 1.02, Math.PI * 1.98); c.lineTo(r * 0.9, r * 0.3); c.quadraticCurveTo(0, r * 0.55, -r * 0.9, r * 0.3); c.closePath(); fillStroke(c, u, PAL.hair[p.hairCol ?? 1], LINE.inner); }
-  else head(c, u, r, skin, p.expr, p.gaze, { beard: p.beard, moustache: p.moustache });
-  if (p.hat) hat(c, u, r, p.hat, PAL.hair[p.hairCol ?? 1]);
+  else head(c, u, r, skin, p.expr, p.gaze, { beard: p.beard, moustache: p.moustache, sideburns: p.sideburns });
+  if (p.hairStyle === 'wild' && !p.hat) { c.beginPath(); const N = 13; for (let k = 0; k <= N; k++) { const a = Math.PI * (1.0 + k / N), rr = k % 2 ? 1.32 : 0.98; c.lineTo(Math.cos(a) * r * rr * 1.02, Math.sin(a) * r * rr * 1.05 - r * 0.12); }
+    c.quadraticCurveTo(r * 0.5, -r * 0.35, 0, -r * 0.55); c.quadraticCurveTo(-r * 0.5, -r * 0.3, -r * 1.0, -r * 0.12); c.closePath(); fillStroke(c, u, hc, LINE.inner * 1.2); }
+  if (p.hairStyle === 'bald') { c.beginPath(); c.ellipse(-r * 0.3, -r * 0.7, r * 0.2, r * 0.08, -0.4, 0, 7); c.fillStyle = 'rgba(255,255,255,0.45)'; c.fill(); }
+  if (p.hat) hat(c, u, r, p.hat, hc);
   c.restore();
   limb(c, u, -tw * 0.32, sh + armW * 0.4, h * 0.13, -pose.armL[0], -pose.armL[1], armW, sleeve, 'hand', skin, -1);    // front arm
   c.restore();
