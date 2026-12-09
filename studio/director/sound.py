@@ -533,6 +533,35 @@ for e in ev:
         x = lowpass(noise(n), 300) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 11 * kk))) + np.sin(2 * np.pi * 1900 * kk) * 0.02
         add(x * np.sin(np.pi * kk / kk[-1]), s, 0.5 * g)
 
+# ---- additions 2026-12-09 (Channel 2, ep31 level crossing): the crossing bell, a freight horn, a train passing, a barrier
+#      clunk, a brake squeal; beds "rail_dusk" (crickets + distant bell), "cab" (diesel idle + rattle)
+for e in ev:
+    s, ty = at(e["f"]), e["type"]
+    g = float(e.get("gain", 1.0))
+    if ty == "xbell":                                     # crossing bell: bright double-ding, repeated
+        for k in range(int(e.get("n", 6))):
+            c = s + int(k * 0.3 * SR); n = int(0.28 * SR); kk = np.arange(n) / SR
+            add((np.sin(2 * np.pi * 1180 * kk) + 0.5 * np.sin(2 * np.pi * 2430 * kk)) * np.exp(-kk * 14), c, 0.16 * g)
+    elif ty == "trainhorn":                               # two-tone diesel horn, long blast
+        d = float(e.get("dur", 1.8)); n = int(d * SR); kk = np.arange(n) / SR
+        x = (np.sin(2 * np.pi * 311 * kk) + np.sin(2 * np.pi * 392 * kk) + 0.4 * np.sin(2 * np.pi * 622 * kk)) * 0.4
+        add(lowpass(x, 2500) * env(n, 0.08, d * 0.5), s, 0.4 * g)
+    elif ty == "trainpass":                               # a big rumble that swells then fades, with wagon clacks
+        d = float(e.get("dur", 3.2)); n = int(d * SR); kk = np.arange(n) / SR
+        sw = np.sin(np.pi * kk / d) ** 1.5
+        add(lowpass(noise(n), 220) * sw * 3.0, s, 0.9 * g)
+        add(bandpass(noise(n), 800, 4000) * sw * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 7 * kk))) * 0.5, s, 0.22 * g)
+    elif ty == "clunk":
+        clonk(s, 300, 0.7 * g); impact(s, 0.6 * g)
+    elif ty == "squeal":                                  # steel wheels braking
+        n = int(1.4 * SR); kk = np.arange(n) / SR
+        add(np.sin(2 * np.pi * (2400 - 500 * kk) * kk) * 0.5 * env(n, 0.05, 0.9) + bandpass(noise(n), 2000, 6000) * 0.4 * env(n, 0.05, 0.9), s, 0.12 * g)
+    elif ty == "crunch_car":                              # metal hit
+        impact(s, 1.8 * g)
+        for k in range(6):
+            clonk(s + int(k * 0.05 * SR), 500 + 140 * k, 0.4 * g)
+        n = int(0.8 * SR); add(bandpass(noise(n), 1000, 7000) * env(n, 0.002, 0.3), s, 0.5 * g)
+
 
 BEDS = sorted(board.get("beds", []))
 for i, (b0, kind) in enumerate(BEDS):
@@ -616,6 +645,10 @@ for i, (b0, kind) in enumerate(BEDS):
             c = int(rng.uniform(0.2, 0.7) * n); m = int(0.35 * SR); q = np.arange(m) / SR
             if c + m < n:
                 x[c:c + m] += np.sin(2 * np.pi * (1500 + 600 * np.sin(2 * np.pi * 6 * q)) * q) * env(m, 0.02, 0.15)[:m] * 0.02
+    elif kind == "rail_dusk":                             # dusk air, crickets, a faint bell far off
+        x = lowpass(noise(n), 400) * 0.05 + np.sin(2 * np.pi * 4300 * kk) * (0.5 + 0.5 * np.sin(2 * np.pi * 26 * kk)) * 0.006
+    elif kind == "cab":                                   # diesel idle + rail rattle
+        x = lowpass(noise(n), 160) * 0.22 + np.sin(2 * np.pi * 48 * kk) * 0.03 + bandpass(noise(n), 600, 2500) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 5.5 * kk))) * 0.02
     else:
         continue
     L[a:b] += x * fade; R[a:b] += x * fade
