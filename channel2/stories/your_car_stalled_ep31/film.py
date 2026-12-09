@@ -457,7 +457,7 @@ def shot_head(t):
     return fl, dict(sfx=[(t0, "trainhorn_far")])
 
 
-_FP = [(-200, 1680), (0, 1630), (500, 1535), (1000, 1355), (1300, 1255), (1500, 1215)]
+_FP = [(-200, 1690), (0, 1632), (500, 1497), (1000, 1362), (1300, 1257), (1500, 1215)]
 
 
 def FIELD_Y(x):
@@ -925,7 +925,7 @@ def shot_debris(t):
             dd.line([cam.T((x - vx * 0.08, y - vy * 0.08)), cam.T((x, y))], fill=(255, 255, 255, 120), width=max(1, int(5 * k)))
         rp.hubcap(dd, cam.T, k, cx_ + 60 + 420 * tt, cy_ + 20 - 0 * tt, 36, ang=tt * 20)
         fr2.alpha_composite(dl.resize((OW, OH), Image.LANCZOS))
-        if tt < 0.35:
+        if tt < 0.5:
             soft_glow(fr2, cam.S((cx_ + 40, cy_ - 60)), 180, (255, 240, 200), 255 * (1 - tt / 0.35))
         if tt > 0.1:
             c = cam.S((cx_ + 40, cy_ - 360))
@@ -952,12 +952,12 @@ def shot_sign(t):
     rp.blue_sign(d, cam.T, k, (488, 891, 1083, 1805), show_phone=show_p, show_id=show_i)
     fl = flatten(fr, lay, tint=(1, 1, 1), shadow=0.0)
     soft_glow(fl, cam.S((785, 1350)), 520 * OW / cam.vw, (90, 160, 255), 60 + 40 * math.sin(t * 3))
-    if show_p:
-        c = cam.S((785, 891 + 915 * 0.38))
-        soft_glow(fl, c, 200, (255, 240, 120), 60)
-    if show_i:
-        c = cam.S((785, 891 + 915 * 0.67))
-        soft_glow(fl, c, 200, (255, 240, 120), 60)
+    for on, fy in ((show_p, 0.38), (show_i, 0.67)):
+        if on:
+            c = cam.S((785, 891 + 915 * fy)); hw = 250 * OW / cam.vw; hh = 70 * OW / cam.vw
+            hl = Image.new("RGBA", fl.size, (0, 0, 0, 0))
+            ImageDraw.Draw(hl).rounded_rectangle((c[0] - hw, c[1] - hh, c[0] + hw, c[1] + hh), 18, fill=(255, 240, 90, 70), outline=(255, 235, 60, 255), width=8)
+            fl.alpha_composite(hl)
     flash_lamps(fl, cam, t, [((365, 904 + 0), 0)], 0.0) if False else None
     vignette(fl, 0.35)
     return fl, dict(sfx=[(T["phone"] + 0.55, "click"), (T["number2"] + 0.4, "click")])
@@ -1096,6 +1096,8 @@ def field_train(d_lay_fn, cam, lx, t, wagons=3, tag=None, sc=0.5, with_loco=True
     ly = FIELD_Y(lx) + 36
     k = cam.k
     cols = ((150, 70, 52), (52, 84, 130), (180, 150, 70), (70, 110, 80))
+    sx0 = lx - 1.8 * 520 * sc - 40 - wagons * 780 * sc * 0.97 + 330 * sc - 300 * sc
+    td.polygon([cam.T((sx0, ly + 6)), cam.T((lx + 900 * sc, ly + 6)), cam.T((lx + 900 * sc, ly + 30)), cam.T((sx0, ly + 30))], fill=(8, 6, 14, 150))
     for i in range(1, wagons + 1):
         rp.wagon_side(td, cam.T, k, lx - 1.8 * 520 * sc - 40 - i * 780 * sc * 0.97 + 330 * sc, ly, s=sc, col=cols[i - 1], facing=1, stretch=1.5)
     if with_loco:
@@ -1209,9 +1211,9 @@ def interior(t, hero_kw, turn=0.0, kick=0.0, comic_tx=None):
         d.ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=(18, 18, 24), outline=(90, 90, 100), width=max(1, int(5 * k)))
     c = cam.T((300, 1440)); r = 20 * k
     d.ellipse((c[0] - r, c[1] - r, c[0] + r, c[1] + r), fill=(255, 40, 40) if int(t * 3) % 2 else (80, 10, 10), outline=INK, width=max(1, int(4 * k)))
-    wc = cam.T((445, 1200)); rx, ry = 70 * k, 170 * k
+    wc = cam.T((600, 1330)); rx, ry = 60 * k, 130 * k
     d.ellipse((wc[0] - rx, wc[1] - ry, wc[0] + rx, wc[1] + ry), outline=(28, 28, 34), width=int(26 * k))
-    kx, ky = 370, 1320
+    kx, ky = 560, 1420
     pp._poly(d, cam.T, [(kx - 24, ky - 20), (kx + 24, ky - 20), (kx + 24, ky + 20), (kx - 24, ky + 20)], (60, 60, 70), k, ow=4)
     a_ = math.radians(-70 * turn)
     pp._poly(d, cam.T, [(kx + 60 * math.cos(a_) - 10 * math.sin(a_), ky + 60 * math.sin(a_) + 10 * math.cos(a_)),
@@ -1308,10 +1310,10 @@ def shot_debris(t):
         dl, dd = layer()
         tt = t - hit
         for i in range(12):
-            vx = 500 + 500 * h01(i, 11); vy = -(250 + 400 * h01(i, 12))
+            vx = 700 + 700 * h01(i, 11); vy = -(250 + 400 * h01(i, 12))
             x = cx_ + 40 + vx * tt; y = cy_ - 30 + vy * tt + 800 * tt * tt
             y = min(y, cy_ + 30 + 20 * h01(i, 3))
-            sz = 14 + 16 * h01(i, 13)
+            sz = 34 + 34 * h01(i, 13)
             col = (CAR_RED, (190, 192, 200), (60, 60, 66), (150, 200, 230))[i % 4]
             ang = tt * (6 + 8 * h01(i, 14))
             pts = [(x + sz * math.cos(ang + j * 1.9), y + sz * math.sin(ang + j * 1.9)) for j in range(4)]
@@ -1320,7 +1322,7 @@ def shot_debris(t):
         rp.hubcap(dd, cam.T, k, cx_ + 40 + 380 * tt, cy_ + 20, 24, ang=tt * 20)
         fr2.alpha_composite(dl.resize((OW, OH), Image.LANCZOS))
         if tt < 0.35:
-            soft_glow(fr2, cam.S((cx_ + 40, cy_ - 40)), 160, (255, 240, 200), 255 * (1 - tt / 0.35))
+            soft_glow(fr2, cam.S((cx_ + 40, cy_ - 40)), 420, (255, 240, 200), 255 * (1 - tt / 0.5)); soft_glow(fr2, cam.S((cx_ + 40, cy_ - 40)), 200, (255, 140, 60), 255 * (1 - tt / 0.35))
         if tt > 0.1:
             c = cam.S((cx_ + 40, cy_ - 330))
             comic(fr2, "CRASH!", c, 96, -6, (255, 210, 90), a=min(1, tt * 4) * (1 if tt < 1.2 else max(0, 2 - tt)))
