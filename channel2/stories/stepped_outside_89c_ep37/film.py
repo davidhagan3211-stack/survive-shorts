@@ -25,7 +25,7 @@ ARGS = sys.argv[1:]
 VOICE = pathlib.Path(ARGS[0]); OUT = pathlib.Path(ARGS[1])
 WORDS = json.load(open(VOICE / "words.json"))
 PLATES = HERE / "plates"
-TAIL = 2.2
+TAIL = 1.4
 DUR = WORDS[-1]["e"] + TAIL
 INK = rig.INK
 TITLE = "stepped_outside_89c_ep37"
@@ -229,7 +229,8 @@ def shot_hook(t):
     fx = layer()[0]
     s, fy, hx = 1.3, 2000, 520
     ip.blow_snow(fx, cam, t, 1900, 2150, n=22, speed=1500, alpha=100, seed=1, length=360)
-    hero = base(x=hx, y=fy - rig.HIP_H * s, facing=1, lean=2 + 2 * math.sin(t * 1.4), hf=(210, -80 + 25 * math.sin(t * 1.6)),
+    hx += 3.5 * math.sin(t * 41)                                                  # constant shiver
+    hero = base(x=hx, y=fy - rig.HIP_H * s + 2 * math.sin(t * 37 + 1), facing=1, lean=2 + 2 * math.sin(t * 1.4), hf=(210, -80 + 25 * math.sin(t * 1.6)),
                 hb=(-190, -120 + 20 * math.sin(t * 1.6 + 1)), ff=(30, 212), fb=(-30, 212), face="hopeful", mouth="O", look=(0.4, -0.5),
                 style=HERO, blink=blink(t, 0.9), open_f=True, open_b=True)
     cshadow(fr, cam, hx, fy + 10, 300)
@@ -661,6 +662,28 @@ def shot_altitude(t):
     return fr, {}
 
 
+def shot_shiver(t):
+    """One quick cut back to the hero while the winter average sits near -66: shivering, teeth chattering, breath puffing."""
+    t0 = SHIV[0]
+    cam = Cam(560, 1400, lerp(860, 780, seg(t, t0, SHIV[1], "lin")))
+    fr = bg("P_frostsky", cam)
+    cam = clamp_cam(cam)
+    lay, d = layer()
+    fx = layer()[0]
+    s, fy, hx = 1.25, 2050, 540 + 5 * math.sin(t * 43)
+    hero = base(x=hx, y=fy - rig.HIP_H * s + 2 * math.sin(t * 39), facing=1, lean=3, hf=(70, 150), hb=(-60, 150), face="scared",
+                look=(0.3, 0), style=HERO, blink=blink(t, 0.7), goggles=0.0, open_f=False, open_b=False)
+    cshadow(fr, cam, hx, fy + 10, 280)
+    puppet(lay, cam, hero, s, t)
+    mouth = rig.head_point(live(hero), s, (95, 50))
+    ip.breath(fx, cam, mouth, t, 0.9, 1, frozen=0.8, size=1.3 + 0.3 * math.sin(t * 3), seed=31)
+    ip.frost_clumps(fx, cam, live(hero), s, 0.8, seed=32)
+    ip.blow_snow(fx, cam, t, 1800, 2200, n=26, speed=1500, alpha=110, seed=33, length=360)
+    flatten(fr, lay, fx=fx)
+    vignette(fr, 0.3)
+    return fr, {}
+
+
 DOOR = (716, 1472, 856, 1752)
 DUSK_FLOOR = 1790
 
@@ -670,19 +693,19 @@ def shot_run(t):
     t0, t1 = T["run"] - LEAD, T["inside"] - LEAD
     f = seg(t, t0 + 0.1, t1 - 0.1, "io")
     hx = lerp(1390, 905, f)
-    cam = cam_keys(t, [(t0, 1100, 1650, 1000, "lin"), (t1 - 0.5, 1000, 1640, 800, "io"), (t1, 880, 1630, 640, "io")])
+    cam = Cam(hx - 70, 1500, 760 - 40 * seg(t, t0, t1, "io"))
     fr = bg("P_dusk", cam)
     cam = clamp_cam(cam)
     lay, d = layer()
     fx = layer()[0]
-    s = 0.52
+    s = 0.85
     ip.door_open(lay, cam, *DOOR, u=seg(t, t0 + 0.2, t0 + 0.8))
     if t > t0 + 0.8:
-        ms = 0.5
-        mate = base(x=785, y=1750 - rig.HIP_H * ms, facing=1, lean=4, hf=(80, -210 + 40 * math.sin(t * 8)), hb=(-40, 30), face="joy", look=(1, 0),
+        ms = 0.8
+        mate = base(x=775, y=1750 - rig.HIP_H * ms, facing=1, lean=4, hf=(80, -210 + 40 * math.sin(t * 8)), hb=(-40, 30), face="joy", look=(1, 0),
                     style=MATE, open_f=True)
         puppet(lay, cam, mate, ms, t)
-    ff, fb, bob, sw_, spd = walk(t, stride=150, period=0.42, lift=70)
+    ff, fb, bob, sw_, spd = walk(t, stride=210, period=0.4, lift=95)
     run = base(x=hx, y=DUSK_FLOOR - rig.HIP_H * s - 8 * abs(math.sin(t * 7.5)), facing=-1, lean=14, ff=ff, fb=fb,
                hf=(60 + 90 * sw_, -40), hb=(-40 - 90 * sw_, -20), face="scared", look=(-1, 0), style=HERO, goggles=0.5, blink=0)
     cshadow(fr, cam, hx, DUSK_FLOOR + 8, 150, 0.3, (30, 40, 90))
@@ -772,7 +795,7 @@ def shot_asleep(t):
 
 def shot_nap(t):
     """The gag: he tucks the phone in a tiny blanket by the heater, deadpan to us; then the station under the stars."""
-    t0, t1 = T["minus2"] - LEAD, T["end"] + 0.15
+    t0, t1 = T["minus2"] - LEAD, DUR + 9
     if t >= t1:
         cam = cam_keys(t, [(t1, 780, 1500, 760, "lin"), (DUR, 780, 1560, 1060, "lin")])
         fr = bg("P_dusk", cam)
@@ -786,7 +809,7 @@ def shot_nap(t):
         overlay(fr, (20, 12, 8), a)
         vignette(fr, 0.3, (4, 8, 30))
         return fr, {}
-    cam = cam_keys(t, [(t0, 1170, 1700, 740, "lin"), (T["nap"], 1170, 1720, 720, "io")])
+    cam = cam_keys(t, [(t0, 1170, 1700, 740, "lin"), (T["nap"], 1170, 1720, 720, "io"), (DUR, 1150, 1760, 1000, "io")])
     fr = bg("P_inside", cam)
     cam = clamp_cam(cam)
     lay, d = layer()
@@ -812,11 +835,12 @@ def shot_nap(t):
     return fr, {}
 
 
+SHIV = (min(T["sixty"] + 0.3, T["run"] - LEAD - 1.4), T["run"] - LEAD)
 SHOTS = [
     (0, shot_hook), (T["vostok"] - LEAD, shot_aerial), (T["step"] - LEAD, shot_hatch), (T["breathe"] - LEAD, shot_breath),
     (T["siberia"] - LEAD, shot_siberia), (T["lashes"] - LEAD, shot_lashes), (T["now"] - LEAD, shot_throw),
     (T["bursts"] - LEAD, shot_burst), (T["phone"] - LEAD, shot_phone), (T["cold"] - LEAD, shot_cell),
-    (T["station"] - LEAD, shot_altitude), (T["run"] - LEAD, shot_run), (T["inside"] - LEAD, shot_inside),
+    (T["station"] - LEAD, shot_altitude), (SHIV[0], shot_shiver), (T["run"] - LEAD, shot_run), (T["inside"] - LEAD, shot_inside),
     (T["killed"] - LEAD, shot_asleep), (T["minus2"] - LEAD, shot_nap),
 ]
 
