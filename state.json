@@ -2176,7 +2176,7 @@
      "id": "ep37",
      "idea": "i34",
      "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
@@ -2281,14 +2281,18 @@
       [
        1796806974,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1796806976,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1796806976
     }
    },
-   "queue": [
-    "ep37"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep37",
    "last_ideas_date": "2026-12-09",
    "counter": 37,
    "ledger": [
