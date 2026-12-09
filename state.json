@@ -219,6 +219,14 @@
    "note": "Today's other video is: What if you stepped outside at -89°C, the coldest place on Earth?. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "owner": "48297413070",
    "started": 1796824805
+  },
+  "script-ep43-1": {
+   "id": "script-ep43-1",
+   "kind": "script",
+   "ep": "ep43",
+   "status": "queued",
+   "notes": "",
+   "created": 1796828471
   }
  },
  "channels": {
@@ -642,7 +650,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~130 words ≈ 800 characters), $0 cash",
      "score": 88,
      "id": "i38",
-     "status": "offered",
+     "status": "selected",
      "created": 1796824868,
      "slot": 1,
      "date": "2026-12-09"
@@ -2619,12 +2627,33 @@
      "run_id": "48285075307",
      "auto_fixed": true,
      "publish_target": 1796817600
+    },
+    "ep43": {
+     "id": "ep43",
+     "idea": "i38",
+     "title": "What if a bridge started dancing while you drove across?",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796828471,
+     "notes": [],
+     "slot": 1,
+     "slot_target": 1796842800,
+     "history": [
+      [
+       1796828471,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-09",
-   "counter": 42,
+   "counter": 43,
    "ledger": [
     {
      "ep": "ep12",
