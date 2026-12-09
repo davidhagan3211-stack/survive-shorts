@@ -2176,7 +2176,7 @@
      "id": "ep37",
      "idea": "i34",
      "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
@@ -2385,10 +2385,14 @@
       [
        1796813363,
        "v1 failed the quality gate: automatic correction queued"
+      ],
+      [
+       1796813365,
+       "production v2 dispatched"
       ]
      ],
-     "stage": "assembly",
-     "dispatched_at": 1796806976,
+     "stage": null,
+     "dispatched_at": 1796813365,
      "stage_at": 1796811933,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48266742943",
      "run_id": "48266742943",
@@ -2400,10 +2404,8 @@
      }
     }
    },
-   "queue": [
-    "ep37"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep37",
    "last_ideas_date": "2026-12-09",
    "counter": 37,
    "ledger": [
