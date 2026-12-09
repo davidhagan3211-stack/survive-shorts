@@ -2176,7 +2176,7 @@
      "id": "ep37",
      "idea": "i34",
      "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
@@ -2252,7 +2252,82 @@
        "created": 1796806974
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "What if you stepped outside at -89°C, the coldest place on Earth?",
+       "description": "At Vostok Station, Antarctica, the air hit -89.2°C on 21 July 1983, the coldest air temperature ever recorded on Earth. Fine drops of boiling water freeze almost instantly in air that cold, and cold slows a phone battery's chemistry until the phone shuts down, then wakes again once it is warm. Sources: https://wmo.int/asu-map?map=Temp_020 https://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng https://www.livescience.com/32951-how-can-boiling-water-turn-snow.html https://www.livescience.com/61334-batteries-die-cold-weather.html https://arctic-russia.ru/article/yakutia-a-journey-into-the-cold/",
+       "hashtags": [
+        "#shorts",
+        "#antarctica",
+        "#vostok",
+        "#coldest",
+        "#science",
+        "#whatif"
+       ],
+       "sources": [
+        {
+         "claim": "-89.2 C at Vostok on 21 July 1983 is the lowest recorded air temperature on Earth",
+         "url": "https://wmo.int/asu-map?map=Temp_020"
+        },
+        {
+         "claim": "Vostok altitude about 3,488 m; winter average about -66.7 C",
+         "url": "https://www.aari.ru/expeditions/russian-antarctic-expedition/vostok-eng"
+        },
+        {
+         "claim": "Boiling water thrown in extreme cold turns to ice crystals / snow (a spectacle, not advice)",
+         "url": "https://www.livescience.com/32951-how-can-boiling-water-turn-snow.html"
+        },
+        {
+         "claim": "Boiling water to snow, polar vortex science",
+         "url": "https://www.nationalgeographic.com/science/article/140108-polar-vortex-cold-weather-viral-videos-explained-science"
+        },
+        {
+         "claim": "Frozen breath crackles, called the whisper of stars, in Yakutia (Siberia); eyelashes freeze",
+         "url": "https://arctic-russia.ru/article/yakutia-a-journey-into-the-cold/"
+        },
+        {
+         "claim": "Cold slows battery chemistry so a phone shuts down, and recovers when warmed",
+         "url": "https://www.livescience.com/61334-batteries-die-cold-weather.html"
+        },
+        {
+         "claim": "Lithium phone batteries in the cold",
+         "url": "https://www.theweathernetwork.com/ca/news/article/lithium-and-your-cell-phone-battery-cold-weather-brave-the-elements"
+        }
+       ],
+       "issues": "No second fix round was run. Hook and altitude shots are fairly static; the ice-crystal cloud is a soft stylised puff; goggle ice makes his eyes hard to read in the deadpan shot; 'SLOW' / 'CHEMISTRY' labels in the battery cutaway are simple text. Narration unchanged (135 wpm, no slowing needed).",
+       "ref": {
+        "run_id": "48266742943",
+        "artifact": "studio-video-ep37-v1"
+       },
+       "duration": 62.6,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "No wrong claims. -89.2°C at Vostok on 21 July 1983 is the WMO-recognised air-temperature record. The altitude (about 3,488 m) and winter average (about -66.7°C) match AARI. The whisper of stars is a Yakutia (Siberia) phenomenon, and the video correctly shows it as a Siberia cutaway. The battery and phone claims are supported.",
+         "Minor: the boiling-water throw is shown as a spectacle with no burn or safety warning in the video or description. Both cited sources warn about burns, so one line in the description would be safer."
+        ],
+        "creative_score": 72,
+        "creative_problems": [
+         "0-5.5 s: the hook is one near-static pose (hero arms out, same face) held for about 11 sheet frames. The premise is clear, but there is little movement for the first 5 seconds.",
+         "About 41-49 s: the 3.5 km altitude diagram holds for roughly 8 s with little change. It reads like a slideshow infographic after the energetic phone sequence.",
+         "About 26-32 s: the boiling-water throw shows the hero tiny and distant. The ice-crystal cloud is a soft white puff, so the best visual moment of the story is weak. The close-up of the hero's face in the goggles, shot during the throw, is also hard to read.",
+         "About 47-50 s: 'So you run for the door' is shown as a small, far-off house exterior, not a clear run with a hero close up. The cause-and-effect beat is weak.",
+         "The battery cutaway (about 34-41 s) is a plain rectangle with 'SLOW' and 'CHEMISTRY' text. It is a pasted-on box and clearly less polished than the painted scenes.",
+         "The like + subscribe overlay is not clearly visible near the top in the 1-4 s frames of the sheet. I could not verify it, and the owner's rule requires it.",
+         "The last line, 'where even your phone needs a nap', plays over an exterior house shot with the phone and hero not in view. The final frame is black. The payoff would land better on the sleeping phone.",
+         "Strengths: the heater, phone-wakes-up sequence with a face on the phone is charming and a good payoff. The Siberia cutaway, the battery 100%->0% beat and the consistent hero make the video roughly baseline level, but not clearly better."
+        ],
+        "fix_notes": "Pictures, timing, captions and metadata only; the narration stays the same. (1) 0-5 s: add visible motion to the hook, such as a slow push-in, shivering and a breath plume that changes. (2) About 26-32 s: cut closer on the hero for the throw, and make the burst a larger, sparkly crystal cloud with falling ice. (3) About 47-50 s: show the hero actually running to the door, at a medium size. (4) About 41-49 s: shorten or animate the altitude diagram, for example with a climbing marker, and cut back to the hero once. (5) About 57-60 s: end on the heater with the phone asleep, and drop the black last frame. (6) Make sure the subscribe overlay is small and visible near the top at about 1-4 s. (7) Add a one-line 'don't try this, boiling water can burn' note to the description.",
+        "summary": "Facts are supported (-89.2°C Vostok record, altitude, winter average, whisper of stars, battery); the description lacks a burn warning. Creative scores 72, under the 75 bar: static hook and altitude shots, weak water-throw payoff, subscribe overlay not visible, black last frame. One picture-only fix needed.",
+        "pass": false
+       },
+       "created": 1796813363,
+       "cost_text": "810 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -2266,7 +2341,12 @@
      "youtube": {},
      "analytics": {},
      "created": 1796806912,
-     "notes": [],
+     "notes": [
+      {
+       "for": "video v1",
+       "text": "quality gate: Pictures, timing, captions and metadata only; the narration stays the same. (1) 0-5 s: add visible motion to the hook, such as a slow push-in, shivering and a breath plume that changes. (2) About 26-32 s: cut closer on the hero for the throw, and make the burst a larger, sparkly crystal cloud with falling ice. (3) About 47-50 s: show the hero actually running to the door, at a medium size. (4) About 41-49 s: shorten or animate the altitude diagram, for example with a climbing marker, and cut back to the hero once. (5) About 57-60 s: end on the heater with the phone asleep, and drop the black last frame. (6) Make sure the subscribe overlay is small and visible near the top at about 1-4 s. (7) Add a one-line 'don't try this, boiling water can burn' note to the description."
+      }
+     ],
      "slot": 0,
      "slot_target": 1796817600,
      "history": [
@@ -2297,17 +2377,33 @@
       [
        1796811933,
        "stage assembly"
+      ],
+      [
+       1796813363,
+       "video v1 ready"
+      ],
+      [
+       1796813363,
+       "v1 failed the quality gate: automatic correction queued"
       ]
      ],
      "stage": "assembly",
      "dispatched_at": 1796806976,
      "stage_at": 1796811933,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48266742943",
-     "run_id": "48266742943"
+     "run_id": "48266742943",
+     "auto_fixed": true,
+     "revision": {
+      "of": 1,
+      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing, captions and metadata only; the narration stays the same. (1) 0-5 s: add visible motion to the hook, such as a slow push-in, shivering and a breath plume that changes. (2) About 26-32 s: cut closer on the hero for the throw, and make the burst a larger, sparkly crystal cloud with falling ice. (3) About 47-50 s: show the hero actually running to the door, at a medium size. (4) About 41-49 s: shorten or animate the altitude diagram, for example with a climbing marker, and cut back to the hero once. (5) About 57-60 s: end on the heater with the phone asleep, and drop the black last frame. (6) Make sure the subscribe overlay is small and visible near the top at about 1-4 s. (7) Add a one-line 'don't try this, boiling water can burn' note to the description.",
+      "auto": true
+     }
     }
    },
-   "queue": [],
-   "active": "ep37",
+   "queue": [
+    "ep37"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-09",
    "counter": 37,
    "ledger": [
@@ -2358,6 +2454,14 @@
      "usd": 0.0,
      "item": "video v1",
      "at": 1796783479
+    },
+    {
+     "ep": "ep37",
+     "month": "2026-12",
+     "credits": 810,
+     "usd": 0.0,
+     "item": "video v1",
+     "at": 1796813363
     }
    ],
    "youtube_channel": {
