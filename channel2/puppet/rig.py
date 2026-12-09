@@ -451,8 +451,9 @@ def _draw(img, p, T_world, s, cam_scale, t):
     J = solve(p); J["_T"] = T
     fa = p.get("foot_ang", (0, 0))
     _arm(pen, J, "b", False, p.get("open_b", False))
-    _leg(pen, J, "b", False, fa[1])
-    _leg(pen, J, "f", True, fa[0])
+    if not p.get("no_legs"):                    # (ep19) legs drawn by giant_props.giant_legs instead
+        _leg(pen, J, "b", False, fa[1])
+        _leg(pen, J, "f", True, fa[0])
     _torso(pen, J)
     _head(pen, J, p, t)
     _arm(pen, J, "f", True, p.get("open_f", False))
