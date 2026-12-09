@@ -257,3 +257,74 @@ def sign_board(d, T, k, x, y, w, h, text, size=64, bg=(250, 244, 220), fg=INK):
     f = font(max(10, int(size * k)))
     c = T((x, y - 70 - h / 2))
     d.text((c[0], c[1]), text, font=f, fill=fg + (255,), anchor="mm")
+
+
+# ------------------------------------------------------------------ ep43 revision additions (sharper collapse detail, feathered truss)
+def spray_burst(lay, cam, x, y, u, s=1.0, seed=3):
+    """Hard-edged splash: a jagged white crown plus ballistic droplets with ink outlines (u 0..1 = time since impact)."""
+    if u <= 0:
+        return
+    d = ImageDraw.Draw(lay, "RGBA")
+    T, k = cam.T, cam.k
+    a = int(255 * max(0.0, min(1.0, 1.6 - u * 1.3)))
+    if a <= 0:
+        return
+    up = min(1.0, u * 3.0)
+    for i in range(26):                                                   # the crown: spikes that rise then fall
+        h = 120 + 330 * h01(i, seed) ** 0.7
+        ox = (i / 25.0 - 0.5) * 520 * s
+        top = h * s * up * (1 - 0.55 * max(0.0, u - 0.35))
+        w = (16 + 26 * h01(i, seed + 1)) * s
+        base = (x + ox, y)
+        tip = (x + ox * 1.25 + 30 * (h01(i, seed + 2) - 0.5) * s, y - top)
+        _poly(d, T, [(base[0] - w, base[1]), tip, (base[0] + w, base[1])], (240, 248, 252), k, ow=3)
+    for i in range(70):                                                   # droplets
+        v = 700 + 900 * h01(i, seed + 3)
+        ang = math.radians(-90 + (h01(i, seed + 4) - 0.5) * 120)
+        tt = u * 1.6
+        px = x + math.cos(ang) * v * tt * 0.7 * s
+        py = y + math.sin(ang) * v * tt * s + 900 * tt * tt * s
+        r = (7 + 13 * h01(i, seed + 5)) * s
+        c = T((px, py)); R = r * k
+        d.ellipse((c[0] - R, c[1] - R * 1.25, c[0] + R, c[1] + R * 1.25), fill=(244, 250, 254, a), outline=INK + (a,), width=max(1, int(2 * k)))
+
+
+def cable_whip(d, T, k, x, y, t, sgn=1, power=1.0, length=420):
+    """A snapped suspension cable thrashing from its anchor: a travelling wave along a thick grey rope with an ink outline."""
+    pts = []
+    for i in range(0, 21):
+        u = i / 20.0
+        amp = 120 * power * u ** 1.2
+        pts.append((x + sgn * length * u * (0.7 + 0.3 * math.cos(t * 9)), y + amp * math.sin(t * 24 - u * 9 + sgn) - 60 * power * u))
+    d.line([T(p) for p in pts], fill=INK + (255,), width=max(5, int(22 * k)), joint="curve")
+    d.line([T(p) for p in pts], fill=(150, 156, 168, 255), width=max(2, int(8 * k)), joint="curve")
+    e = pts[-1]
+    for j in range(4):                                                    # frayed strands at the tip
+        a = t * 30 + j * 1.7
+        d.line([T(e), T((e[0] + sgn * 36 * math.cos(a), e[1] + 36 * math.sin(a)))], fill=INK + (255,), width=max(2, int(5 * k)))
+
+
+def truss_ghost(size, amount, col=(214, 242, 255)):
+    """A deep lattice truss (ghost overlay) as an RGBA image of `size`, edges feathered by an elliptical mask (no hard seams)."""
+    W, H = size
+    ov = Image.new("RGBA", size, (0, 0, 0, 0)); dd = ImageDraw.Draw(ov)
+    cx = W / 2
+    for j in range(9):
+        y0 = H * 0.17 + j * H * 0.073
+        wd = W * 0.33 - j * W * 0.02
+        dd.line([(cx - wd, y0), (cx + wd, y0 + H * 0.073)], fill=col + (210,), width=9)
+        dd.line([(cx + wd, y0), (cx - wd, y0 + H * 0.073)], fill=col + (210,), width=9)
+        dd.line([(cx - wd, y0), (cx + wd, y0)], fill=col + (240,), width=11)
+    dd.rectangle((cx - W * 0.35, H * 0.15, cx - W * 0.335, H * 0.83), fill=col + (240,))
+    dd.rectangle((cx + W * 0.335, H * 0.15, cx + W * 0.35, H * 0.83), fill=col + (240,))
+    m = Image.new("L", size, 0)
+    ImageDraw.Draw(m).ellipse((W * 0.12, H * 0.10, W * 0.88, H * 0.88), fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(W * 0.06))
+    a = ImageChops_mul(ov.getchannel("A"), m)
+    ov.putalpha(a.point(lambda v: int(v * 0.85 * amount)))
+    return ov.filter(ImageFilter.GaussianBlur(1.5))
+
+
+def ImageChops_mul(a, b):
+    from PIL import ImageChops
+    return ImageChops.multiply(a, b)

@@ -4,7 +4,7 @@ python3 channel2/stories/bridge_started_dancing_ep43/film.py VOICE_DIR OUT_DIR [
 
 Script + storyboard: SCRIPT_STORYBOARD.md. Same method as the approved baseline: painted plates (plates/, free CPU generator)
 + the cut-out hero and props drawn in code (channel2/puppet incl. bridge_props), every cut anchored to the words of Joey's take.
-VOICE_DIR holds vo.mp3 + words.json already slowed to 0.94x (the raw take was 151 wpm); the word times are the final ones.
+VOICE_DIR holds the final vo.mp3 + words.json (151 wpm, 53.3 s; used as delivered: narration unchanged); every cut is timed to those words.
 """
 import json, math, os, pathlib, subprocess, sys
 from multiprocessing import Pool
@@ -28,7 +28,7 @@ ARGS = sys.argv[1:]
 VOICE = pathlib.Path(ARGS[0]); OUT = pathlib.Path(ARGS[1])
 WORDS = json.load(open(VOICE / "words.json"))
 PLATES = HERE / "plates"
-TAIL = 2.2
+TAIL = 0.7
 DUR = WORDS[-1]["e"] + TAIL
 INK = rig.INK
 
@@ -50,10 +50,13 @@ T = dict(
     fortytwo=at("fortytwo"), slams=at("Your car slams"), kerb=at("kerb"), climb=at("climb"), crawl=at("crawl"), tower=at("The tower"),
     yards=at("fifty yards"), onesid=at("One side"), lifts=at("lifts"), other=at("the other"), feet=at("twentyeight"), gertie=at("Galloping"),
     deck=at("The deck"), weak=at("weak"), once=at("Once it twists"), feeds=at("each swing"), swing=at("A swing"), pushes=at("pushes itself"),
-    eleven=at("1102"), chunk=at("sixhundredfoot"), tears=at("tears free"), falls=at("falls"), narrows2=at("Narrows", after=45),
+    eleven=at("1102"), chunk=at("sixhundredfoot"), tears=at("tears free"), falls=at("falls"), narrows2=at("Narrows", after=40),
     car=at("Your car goes"), engineers=at("Engineers"), tunnels=at("wind tunnels"), lesson=at("Gertie's lesson".replace("'", "")),
-    thewind=at("The wind", after=53), strong=at("strong"), end=WORDS[-1]["e"],
+    thewind=at("The wind", after=49), strong=at("strong"), end=WORDS[-1]["e"],
 )
+# revision v2 shot boundaries (user/gate notes): collapse 37.5-43.5, car 43.5, lab 46.4, lesson 49.5, plaque 22.5, kid gag 35.2-37.5
+T.update(tow=7.9, plaque=22.45, under=T["weak"] - 0.15, sw1=at("Once it twists") - 0.5, sw2=32.0,
+         kidgag=at("each swing") + 1.2, coll=37.5, sink=43.5, lab=46.4, pay=49.5)
 
 
 # ------------------------------------------------------------------ helpers (as in the plane baseline)
@@ -109,7 +112,14 @@ _PL = {}
 
 def plate(name):
     if name not in _PL:
-        _PL[name] = Image.open(PLATES / f"{name}.png").convert("RGB").resize((RW, RH), Image.LANCZOS)
+        im = Image.open(PLATES / f"{name}.png").convert("RGB").resize((RW, RH), Image.LANCZOS)
+        if name in ("P_tower_wide", "P_deck_side"):                      # Tacoma-like: the red steel becomes dull grey
+            h, sat, v = im.convert("HSV").split()
+            red = h.point(lambda x: 255 if (x <= 16 or x >= 238) else 0).filter(ImageFilter.GaussianBlur(1.2))
+            sat2 = Image.composite(sat.point(lambda x: int(x * 0.10)), sat, red)
+            v2 = Image.composite(v.point(lambda x: int(min(255, x * 1.18 + 14))), v, red)
+            im = Image.merge("HSV", (h, sat2, v2)).convert("RGB")
+        _PL[name] = im
     return _PL[name]
 
 
@@ -305,7 +315,12 @@ def shot_still(t):
         rain(fr, t, 1.0, 0.4)
         vignette(fr, 0.3)
         return fr, dict(sfx=[(t0 + 0.05, "gasp")])
-    cam = Cam(768, 1500, lerp(1536, 1380, seg(t, tw, T["year"] + 0.5, "lin")))
+    return shot_side(t)
+
+
+def shot_side(t):
+    """Side-on wide of the whole deck rolling like a ribbon (cars bobbing), pushing in; the 1940 / Tacoma Narrows tag."""
+    cam = cam_keys(t, [(T["still"] + 1.35, 768, 1500, 1500, "lin"), (T["tow"], 768, 1520, 1050, "io")])
     fr = bg("P_deck_side", cam)
     y0 = cam.S((0, DECK_SIDE_Y - 40))[1]; y1 = cam.S((0, DECK_SIDE_Y + 40))[1]
     fr = bp.band_warp(fr, y0, y1, 22, t, wavelength=330, speed=2.2, feather=60)
@@ -318,20 +333,33 @@ def shot_still(t):
     flatten(fr, lay, tint=STORM, shadow=0.0)
     rain(fr, t, 0.8, 0.5)
     vignette(fr, 0.3)
-    return fr, dict(sfx=[(tw, "whoosh")])
+    if t >= T["year"]:
+        tag(fr, "TACOMA NARROWS · 1940", y=1480)
+    return fr, dict(sfx=[(T["still"] + 1.35, "whoosh")])
 
 
 def shot_establish(t):
-    """1940, Tacoma Narrows, the wind is only about forty-two mph: tilt up the tower; the anemometer swings to 42."""
-    t0, t1 = T["year"], T["slams"]
-    cam = cam_keys(t, [(t0, 768, 1560, 1250, "lin"), (t1, 768, 1330, 1150, "io")])
-    fr = bg("P_tower_wide", cam, shake=shake_xy(t, 2.5))
+    """~3 s: tilt up the grey tower; the flag snaps straight and the anemometer reaches 42 on 'forty-two'."""
+    t0, t1 = T["tow"], T["slams"] - 0.4
+    cam = cam_keys(t, [(t0, 768, 1850, 1300, "lin"), (T["fortytwo"] + 0.2, 768, 1130, 1150, "io"), (t1, 768, 1100, 1120, "lin")])
+    fr = bg("P_tower_wide", cam, shake=shake_xy(t, 2.5 + 3 * seg(t, t0, T["fortytwo"])))
     y0 = cam.S((0, 1560))[1] - 30; y1 = cam.S((0, 1660))[1] + 30
     fr = bp.band_warp(fr, y0, y1, 6, t, wavelength=500, speed=2.0, feather=50)
+    rd = seg(t, T["wind"] + 0.1, T["fortytwo"] + 0.3)
+    # replace the painted drooping flag with a code flag that snaps straight as the wind rises
+    a0 = cam.S((760, 380)); a1 = cam.S((960, 470)); s0 = cam.S((550, 380))
+    sx0, sy0, sx1, sy1 = int(a0[0]), int(a0[1]), int(a1[0]), int(a1[1])
+    patch = fr.crop((int(s0[0]), sy0, int(s0[0]) + (sx1 - sx0), sy1))
+    pm = Image.new("L", patch.size, 0); ImageDraw.Draw(pm).rectangle((6, 6, patch.width - 6, patch.height - 6), fill=255)
+    fr.paste(patch, (sx0, sy0), pm.filter(ImageFilter.GaussianBlur(5)))
     lay, d = layer()
     k = cam.k
-    rd = seg(t, T["wind"] + 0.1, T["fortytwo"] + 0.9)
-    bp.anemometer(d, cam.T, k, 260, 2460, s=1.0, t=t, reading=rd)
+    ang = math.radians(lerp(70, 4, rd) + 6 * math.sin(t * 17) * (0.3 + rd))
+    L = 200
+    tip = (762 + L * math.cos(ang), 350 + L * math.sin(ang))
+    flap = 18 * math.sin(t * 22) * rd
+    pp._poly(d, cam.T, [(762, 345), tip, (tip[0] - 20, tip[1] + 60 + flap), (762, 410)], (236, 232, 222), k, ow=5)
+    bp.anemometer(d, cam.T, k, 480, 1640, s=1.2, t=t, reading=rd)
     flatten(fr, lay, tint=STORM, shadow=0.25)
     dd = ImageDraw.Draw(fr, "RGBA")
     for i in range(14):                                                          # gusts streaking across
@@ -340,9 +368,7 @@ def shot_establish(t):
         dd.line([(x, y), (x + 220 * (0.6 + rd), y - 6)], fill=(235, 242, 250, 90), width=4)
     rain(fr, t, 0.7, 0.6)
     vignette(fr, 0.3)
-    if t < T["wind"] + 0.6:
-        tag(fr, "TACOMA NARROWS · 1940", y=1560)
-    return fr, dict(sfx=[(T["fortytwo"] + 0.9, "tick")])
+    return fr, dict(sfx=[(T["fortytwo"] + 0.3, "tick")])
 
 
 def shot_slam(t):
@@ -484,36 +510,38 @@ def shot_twist(t):
 
 
 def shot_gertie(t):
-    """'They call it Galloping Gertie': a stalled driver gapes at the rail, a newspaper blows past, he crawls by and waves politely."""
-    t0 = T["gertie"]
+    """'They call it Galloping Gertie': the plaque pops up fully in frame while a stalled driver gapes and he crawls by, waving politely."""
+    t0 = T["plaque"]
     cam = Cam(640, 2150, 1000)
     fr = bg("P_deck_road", cam, shake=shake_xy(t, 3))
     fr = bp.roll_warp(fr, t, amp=14, wavelength=500, speed=600, horizon_fade=OH * 0.5)
     lay, d = layer()
     k = cam.k
-    sx = 330
-    nv = seg(t, t0, t0 + 1.2, "in")
+    sx = 250
+    nv = seg(t, t0 + 0.6, t0 + 1.8, "in")
     drv = base(x=sx, y=ROAD_Y - rig.HIP_H * 0.8, facing=1, style=adult_style(2), face="shock", mouth="O", look=(1, 0.1), lean=-6,
                hf=(110, -200), hb=(80, -210), open_f=True, blink=blink(t, 0.4), rot=3 * math.sin(t * 5))
     rig.draw(lay, drv, cam.T, 0.8, cam.k, t)
     d = ImageDraw.Draw(lay, "RGBA")
-    bp.sign_board(d, cam.T, k, 720, ROAD_Y + 30, 560, 130, "GALLOPING GERTIE", size=40)
-    hx = lerp(150, 1180, seg(t, t0 - 0.3, T["deck"] + 0.3, "lin"))
+    pop = seg(t, t0 + 0.05, t0 + 0.45, "snap")
+    if pop > 0.02:
+        bp.sign_board(d, cam.T, k, 640, ROAD_Y - 270 + 250 * (1 - pop), 620, 150, "GALLOPING GERTIE", size=46)
+    hx = lerp(150, 1180, seg(t, t0 - 0.1, T["deck"] + 0.3, "lin"))
     wave = 40 * math.sin(t * 9)
-    q = crawl_pose(t, hx, ROAD_Y + 90, 0.8, face="happy", hb=(-10, -420 + wave), look=(1, 0))
+    q = crawl_pose(t, hx, ROAD_Y + 110, 0.8, face="happy", hb=(-10, -420 + wave), look=(1, 0))
     rig.draw(lay, q, cam.T, 0.8, cam.k, t)
     d = ImageDraw.Draw(lay, "RGBA")
-    nx = lerp(1300, -100, nv); ny = 2000 + 80 * math.sin(nv * 9)
+    nx = lerp(1300, -100, nv); ny = 1950 + 80 * math.sin(nv * 9)
     bp.newspaper(d, cam.T, k, nx, ny, ang=nv * 900, s=1.2)
     flatten(fr, lay, tint=STORM, shadow=0.3)
     rain(fr, t, 1.0, 0.6)
     vignette(fr, 0.3)
-    return fr, dict(sfx=[(t0 + 0.1, "whoosh")])
+    return fr, dict(sfx=[(t0 + 0.1, "whoosh"), (t0 + 0.2, "tick")])
 
 
 def shot_cables(t):
-    """The deck is long, shallow and weak: cables thrum, then the underside with a ghost deep truss beside the thin girder."""
-    t0, t1 = T["deck"], T["weak"] - 0.15
+    """The deck is long, shallow and weak: cables thrum, then the underside with a feathered ghost deep truss and the hero in it (~1.8 s)."""
+    t0, t1 = T["deck"], T["under"]
     if t < t1:
         u = seg(t, t0, t1, "lin")
         cam = Cam(768, lerp(1500, 2000, u), 1200)
@@ -521,7 +549,7 @@ def shot_cables(t):
         fr = bp.shake_rows(fr, t, amp=14, y0=0, y1=OH, freq=26)
         lay, d = layer()
         wind_a = [(cam.x0 + 100, cam.cy + (i - 3) * 240) for i in range(7)]
-        bp.wind_arrows(d, cam.T, cam.k, wind_a, 500, t)
+        bp.wind_arrows(d, cam.T, cam.k, wind_a, 500, t, bend=0.2)
         flatten(fr, lay, tint=STORM, shadow=0)
         rain(fr, t, 0.8, 0.6)
         vignette(fr, 0.4)
@@ -529,213 +557,177 @@ def shot_cables(t):
     cam = Cam(768, 1050, 1250)
     fr = bg("P_underside", cam, shake=shake_xy(t, 3))
     fr = bp.band_warp(fr, 0, OH * 0.9, 16, t, wavelength=700, speed=2.6, feather=200)
+    gh = seg(t, t1 + 0.25, t1 + 0.8)
+    if gh > 0:                                                                    # ghost deep truss beside the thin girder, feathered
+        fr.alpha_composite(bp.truss_ghost(fr.size, gh))
     lay, d = layer()
-    gh = seg(t, T["weak"] + 0.2, T["twist"] if "twist" in T else T["weak"] + 1.4)
-    if gh > 0:                                                                    # the ghost deep truss: lattice beside the thin girder
-        ov = Image.new("RGBA", fr.size, (0, 0, 0, 0)); dd = ImageDraw.Draw(ov)
-        cx = OW / 2
-        for j in range(9):
-            y0_ = 330 + j * 140
-            wdt = 360 - j * 22
-            dd.line([(cx - wdt, y0_), (cx + wdt, y0_ + 140)], fill=(210, 240, 255, 200), width=9)
-            dd.line([(cx + wdt, y0_), (cx - wdt, y0_ + 140)], fill=(210, 240, 255, 200), width=9)
-            dd.line([(cx - wdt, y0_), (cx + wdt, y0_)], fill=(210, 240, 255, 230), width=11)
-        dd.rectangle((cx - 380, 300, cx - 360, 1600), fill=(210, 240, 255, 230)); dd.rectangle((cx + 360, 300, cx + 380, 1600), fill=(210, 240, 255, 230))
-        ov = ov.filter(ImageFilter.GaussianBlur(2.5))
-        ov.putalpha(ov.getchannel("A").point(lambda v: int(v * 0.8 * gh)))
-        fr.alpha_composite(ov)
-    flatten(fr, lay, tint=STORM, shadow=0)
+    k = cam.k
+    if gh > 0:                                                                    # the hero clings to the thin girder in front of it
+        q = base(x=768 + 8 * math.sin(t * 7), y=1180, facing=1, rot=4 * math.sin(t * 6), lean=-6, face="shock", mouth="O", look=(0.6, -0.4),
+                 hf=(110, -230), hb=(60, -240), open_f=True, ff=(30, 212), fb=(-26, 212), blink=blink(t, 0.3), style=HERO)
+        rig.draw(lay, q, cam.T, 0.62, cam.k, t)
+    flatten(fr, lay, tint=STORM, shadow=0.25)
     rain(fr, t, 0.6, 0.5)
     vignette(fr, 0.35)
     return fr, dict(sfx=[(T["weak"] - 0.1, "whoosh")])
 
 
-def shot_swing(t):
-    """Once it twists, that motion changes how the wind pushes it, each swing feeds the next: wind arrows bend and grow as the
-    deck twists, and a ghost swing beside it arcs higher with every push."""
-    t0, t1 = T["once"], T["swing"]
-    A = lerp(6, 30, seg(t, t0, t1, "lin"))
-    ang = A * math.sin((t - t0) * 2.6)
-    cam = Cam(768, 1850, 1280)
-    fr = bg("P_cables", cam, shake=shake_xy(t, 2 + 4 * seg(t, t0, t1)))
+def shot_swing(t, variant=0):
+    """Once it twists, that motion changes how the wind pushes it, each swing feeds the next: wind arrows bend and grow as the deck
+    twists. variant 0: wide, slow push; variant 1: a different angle (tight, low, from the right) with the swings growing."""
+    t0, t1 = (T["sw1"], T["sw2"]) if variant == 0 else (T["sw2"], T["kidgag"])
+    A = lerp(6, 18, seg(t, T["sw1"], T["sw2"], "lin")) if variant == 0 else lerp(18, 34, seg(t, t0, t1, "lin"))
+    ang = A * math.sin((t - T["sw1"]) * 2.6)
+    if variant == 0:
+        cam = cam_keys(t, [(t0, 768, 1850, 1450, "lin"), (t1, 800, 1900, 1100, "io")])
+    else:
+        cam = cam_keys(t, [(t0, 1050, 2150, 900, "lin"), (t1, 880, 2060, 1050, "io")])
+    fr = bg("P_cables", cam, shake=shake_xy(t, 2 + 4 * seg(t, T["sw1"], T["kidgag"])))
     lay, d = layer()
     k = cam.k
     cx, cy, w = 768, 2180, 1500
     bp.deck_section(d, cam.T, k, cx, cy, ang, w=w, th=90)
-    u = -0.5
+    u = -0.5 if variant == 0 else 0.35
     hx, hy = bp.deck_xy(cx, cy, ang, u, w, 90, 0)
-    hero = base(x=hx + 30 * math.sin(math.radians(ang)) - 6, y=hy - rig.HIP_H * 0.9 * math.cos(math.radians(ang)), facing=1, rot=ang * 0.6, lean=-6,
-                hf=(150, -170), hb=(110, -190), face="worried", look=(1, -0.2), open_f=True, ff=(30, 212), fb=(-26, 212), blink=blink(t, 0.3), style=HERO)
+    hero = base(x=hx + 30 * math.sin(math.radians(ang)) - 6, y=hy - rig.HIP_H * 0.9 * math.cos(math.radians(ang)), facing=1 if variant == 0 else -1,
+                rot=ang * 0.6, lean=-6, hf=(150, -170), hb=(110, -190), face="worried" if variant == 0 else "shock", look=(1, -0.2), open_f=True,
+                ff=(30, 212), fb=(-26, 212), blink=blink(t, 0.3), style=HERO)
     rig.draw(lay, hero, cam.T, 0.9, cam.k, t)
     d = ImageDraw.Draw(lay, "RGBA")
     bend = abs(ang) / 30.0
-    lo = seg(t, t0 + 0.6, t0 + 1.2)
+    lo = seg(t, T["sw1"] + 1.1, T["sw1"] + 1.7)
     ys = [1250 + 150 * i for i in range(5)]
     bp.wind_arrows(d, cam.T, k, [(120, y) for y in ys], 620 + 300 * bend, t, bend=bend * 0.5 * lo, thick=0.8 + 0.8 * bend)
+    if variant == 1:                                                              # the next swing: a second, bigger arrow loop above, feeding in
+        bp.wind_arrows(d, cam.T, k, [(120, 1000 + 120 * i) for i in range(3)], 900, t * 1.4, bend=0.8, thick=1.5)
     flatten(fr, lay, tint=STORM, shadow=0.3)
-    gh = Image.new("RGBA", (OW * SS, OH * SS), (0, 0, 0, 0)); gd = ImageDraw.Draw(gh, "RGBA")
-    sx, sy = bp.swing_set(gd, cam.T, k, 1050, 760, L=560, ang=A * 1.8 * math.sin((t - t0) * 2.6 - 0.6), w=380)
-    kid = base(x=sx, y=sy - rig.HIP_H * 0.6 + 4, facing=-1, rot=0, style=props.kid_style(3), face="happy", look=(-1, 0), hf=(120, -160), hb=(90, -170),
-               ff=(-100, 150), fb=(-70, 160), open_f=True, blink=0)
-    rig.draw(gh, kid, cam.T, 0.6, cam.k, t)
-    gh = gh.resize((OW, OH), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
-    gh.putalpha(gh.getchannel("A").point(lambda v: int(v * 0.62)))
-    sh_ = Image.new("RGBA", fr.size, (0, 0, 0, 0))
-    fr.alpha_composite(gh)
+    if variant == 0:
+        gh = Image.new("RGBA", (OW * SS, OH * SS), (0, 0, 0, 0)); gd = ImageDraw.Draw(gh, "RGBA")
+        sx, sy = bp.swing_set(gd, cam.T, k, 1050, 760, L=560, ang=A * 1.8 * math.sin((t - T["sw1"]) * 2.6 - 0.6), w=380)
+        kid = base(x=sx, y=sy - rig.HIP_H * 0.6 + 4, facing=-1, rot=0, style=props.kid_style(3), face="happy", look=(-1, 0), hf=(120, -160), hb=(90, -170),
+                   ff=(-100, 150), fb=(-70, 160), open_f=True, blink=0)
+        rig.draw(gh, kid, cam.T, 0.6, cam.k, t)
+        gh = gh.resize((OW, OH), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
+        gh.putalpha(gh.getchannel("A").point(lambda v: int(v * 0.62)))
+        fr.alpha_composite(gh)
     rain(fr, t, 0.8, 0.6)
     vignette(fr, 0.35)
     return fr, dict(sfx=[(t0 + 0.2, "whoosh")])
 
 
+def shot_swing2(t):
+    return shot_swing(t, 1)
+
+
 def shot_kid(t):
-    """'A swing that pushes itself': a cartoon kid on a swing hauls himself higher by pulling on his own seat; then the deadpan hero."""
-    t0, t1 = T["swing"], T["eleven"] - 0.95
-    if t < t1:
-        cam = Cam(900, 2100, 1250)
-        fr = bg("P_shore", cam)
-        lay, d = layer()
-        k = cam.k
-        A = 40 * ease((t - t0) / 1.0, "out")
-        ang = A * math.sin((t - t0) * 4.2)
-        sx, sy = bp.swing_set(d, cam.T, k, 800, 1250, L=640, ang=ang, w=330)
-        grip = 40 * math.sin((t - t0) * 4.2 + 1.2)
-        kid = base(x=sx, y=sy - rig.HIP_H * 0.8 + 6, facing=-1, rot=ang * 0.5, face="happy", look=(-1, 0), lean=-10 + 8 * math.sin((t - t0) * 4.2),
-                   hf=(60, 130), hb=(50, 130 + grip * 0.5), ff=(-120, 120), fb=(-90, 140), open_f=True, blink=0, style=props.kid_style(3))
-        rig.draw(lay, kid, cam.T, 0.8, cam.k, t)
-        d = ImageDraw.Draw(lay, "RGBA")
-        flatten(fr, lay, tint=STORM, shadow=0.3)
-        rain(fr, t, 0.8, 0.5)
-        vignette(fr, 0.3)
-        return fr, dict(sfx=[(t0 + 0.2, "whoosh")])
-    cam = Cam(780, 2200, 560)
-    fr = bg("P_kerb_crawl", cam, shake=shake_xy(t, 1.5))
-    lay, d = layer()
-    hero = base(x=700, y=2180, facing=1, rot=0, lean=-4, face="annoyed", look=(0.2, 0.0), blink=blink(t, 0.6), hf=(60, 100), hb=(-40, 120), style=HERO,
-                ff=(40, 212), fb=(-30, 212))
-    hero["sy"] = 1.0
-    rig.draw(lay, hero, cam.T, 0.62, cam.k, t)
-    flatten(fr, lay, tint=STORM, shadow=0.3)
-    rain(fr, t, 1.0, 0.3)
-    vignette(fr, 0.4)
-    return fr, dict(sfx=[(t1 + 0.05, "whoosh")])
-
-
-def shot_eleven(t):
-    """He reaches the tower base; the shop clock says 11:02; the deck groans behind him: shaking, dust, debris."""
-    t0, t1 = T["eleven"], T["tears"] - 0.1
-    u = seg(t, t0, t1, "lin")
-    cam = cam_keys(t, [(t0, 500, 2250, 1000, "lin"), (t1, 460, 2050, 800, "io")])
-    amp = 3 + 14 * u
-    fr = bg("P_tower_base", cam, shake=shake_xy(t, amp))
+    """'A swing that pushes itself' (35.1-37.5): a cartoon kid hauls himself higher by pulling on his own seat while the deadpan hero watches."""
+    t0 = T["kidgag"]
+    cam = Cam(900, 2100, 1250)
+    fr = bg("P_shore", cam)
     lay, d = layer()
     k = cam.k
-    stp.street_clock(d, cam.T, k, 150, GROUND_BASE + 40, hours=11 + 2 / 60.0, s=1.1)
-    x = lerp(-60, 420, ease(u, "out"))
-    q = crawl_pose(t, x, GROUND_BASE + 70, 1.1, speed=1.0, face="scared" if u < 0.9 else "worried")
-    rig.draw(lay, q, cam.T, 1.1, cam.k, t)
-    d = ImageDraw.Draw(lay, "RGBA")
-    for i in range(10):                                                           # debris shaking loose
-        gx = 700 + 600 * h01(i, 1); gy = 2000 + ((t * 700 * (0.5 + h01(i, 2)) + 400 * h01(i, 3)) % 900) * 0.8
-        if u > 0.2:
-            pp._poly(d, cam.T, [(gx, gy), (gx + 24, gy + 6), (gx + 8, gy + 28)], (120, 124, 130), k, ow=3)
-    stp.dust(lay, cam, 900, 2180, 260, 0.35 * u, col=(190, 190, 195))
-    flatten(fr, lay, tint=STORM, shadow=0.35)
-    rain(fr, t, 0.9, 0.4)
-    vignette(fr, 0.4)
-    return fr, dict(sfx=[(t0 - 0.1, "rumble2")])
+    A = 16 * ease((t - t0) / 0.6, "out") + 34 * seg(t, T["swing"], T["swing"] + 1.0, "out")
+    ang = A * math.sin((t - t0) * 4.2)
+    sx, sy = bp.swing_set(d, cam.T, k, 800, 1250, L=640, ang=ang, w=330)
+    grip = 40 * math.sin((t - t0) * 4.2 + 1.2)
+    kid = base(x=sx, y=sy - rig.HIP_H * 0.8 + 6, facing=-1, rot=ang * 0.5, face="happy", look=(-1, 0), lean=-10 + 8 * math.sin((t - t0) * 4.2),
+               hf=(60, 130), hb=(50, 130 + grip * 0.5), ff=(-120, 120), fb=(-90, 140), open_f=True, blink=0, style=props.kid_style(3))
+    rig.draw(lay, kid, cam.T, 0.8, cam.k, t)
+    hero = base(x=1220, y=2440, facing=-1, rot=0, lean=-3, face="annoyed", look=(-1, -0.1), blink=blink(t, 0.6), hf=(60, 100), hb=(-40, 120), style=HERO_TORN,
+                ff=(40, 212), fb=(-30, 212))
+    rig.draw(lay, hero, cam.T, 0.62, cam.k, t)
+    flatten(fr, lay, tint=STORM, shadow=0.3)
+    rain(fr, t, 0.8, 0.5)
+    vignette(fr, 0.3)
+    return fr, dict(sfx=[(T["swing"] + 0.1, "whoosh")])
 
 
 def shot_collapse(t):
-    """From the shore: the 600 ft section tears free, cables whip, the road falls and the Narrows erupt."""
-    t0, t1, t2 = T["tears"] - 0.1, T["narrows2"], T["car"]
-    fall = seg(t, t0, T["narrows2"], "in")
-    cam = cam_keys(t, [(t0 - 0.1, 640, 1450, 900, "lin"), (t2, 640, 1500, 700, "io")])
-    sh = 30 * math.exp(-3 * (t - T["narrows2"])) if t > T["narrows2"] else 3
+    """37.5-43.5 from the shore: the clock says 11:02, the deck thrashes, cables snap and whip, the 600 ft section tears free and falls
+    with a car on it; hard-edged spray bursts on impact."""
+    t0 = T["coll"]
+    fall = seg(t, T["tears"], T["narrows2"] - 0.6, "in")
+    cam = cam_keys(t, [(t0, 700, 1560, 1250, "lin"), (T["tears"], 640, 1520, 1020, "io"), (T["narrows2"] + 1.0, 640, 1560, 1000, "io")])
+    sh = 30 * math.exp(-3 * (t - T["narrows2"] + 0.6)) if t > T["narrows2"] - 0.6 else 3 + 6 * seg(t, t0, T["tears"])
     fr = bg("P_shore", cam, shake=shake_xy(t, sh))
-    lay, d = layer()
-    k = cam.k
-    if fall < 1:                                                                  # hide the real thin deck where the piece falls: paint it dark water-line in code
-        pass
-    px, py = 640, 1346
-    spanw = 420
-    if fall > 0.02:                                                               # the real deck leaves its gap: patch it with the sky strip above
-        x0_, y0_ = cam.S((px - spanw / 2 + 10, py - 34)); x1_, y1_ = cam.S((px + spanw / 2 - 10, py + 40))
+    px, py, spanw = 590, 1346, 540
+    stress = seg(t, t0, T["tears"], "lin")
+    if fall < 0.02:                                                               # the real deck twists harder and harder before it goes
+        y0_ = cam.S((0, py - 90))[1]; y1_ = cam.S((0, py + 70))[1]
+        fr = bp.band_warp(fr, y0_, y1_, 5 + 36 * stress, t, wavelength=260, speed=3.0, feather=40)
+    else:                                                                         # the deck leaves its gap: patch with the sky above
+        x0_, y0_ = cam.S((px - spanw / 2 + 10, py - 40)); x1_, y1_ = cam.S((px + spanw / 2 - 10, py + 40))
         x0_, y0_, x1_, y1_ = int(x0_), int(y0_), int(x1_), int(y1_)
         hh = y1_ - y0_
         src = fr.crop((x0_, y0_ - hh - 6, x1_, y1_ - hh - 6))
         m = Image.new("L", src.size, 0); ImageDraw.Draw(m).rectangle((10, 10, src.width - 10, src.height - 10), fill=255)
         fr.paste(src, (x0_, y0_), m.filter(ImageFilter.GaussianBlur(8)))
-    ov = Image.new("RGBA", fr.size, (0, 0, 0, 0))
-    if fall > 0:
-        # cables whip from the broken ends
+    lay, d = layer()
+    k = cam.k
+    if t > T["eleven"] + 0.3:                                                     # cables snap and whip from the stressed span
+        pw = 0.5 + 0.7 * stress if fall < 0.02 else 1.4
         for sgn in (-1, 1):
-            ex = px + sgn * spanw / 2
-            pts = [(ex, py), (ex + sgn * 60, py - 90 * math.sin(t * 22 + sgn)), (ex + sgn * 140, py + 40 * fall * 6 * math.sin(t * 15))]
-            d.line([cam.T(p) for p in pts], fill=INK + (255,), width=max(2, int(6 * k)), joint="curve")
-        bp.falling_span(d, cam.T, k, px, py, fall, w=spanw, t=t) if False else None
-        ang = 70 * fall ** 1.5 * (1 if True else -1)
-        bp.deck_section(d, cam.T, k, px, py + 1500 * fall * fall, ang, w=spanw, th=18, rails=False)
-    water_y = 1470
-    ps = seg(t, T["narrows2"] - 0.55, T["narrows2"] + 2.0, "lin")
-    flatten(fr, lay, tint=STORM, shadow=0.0)
-    if ps > 0:
+            bp.cable_whip(d, cam.T, k, px + sgn * spanw / 2, py - 20, t, sgn=-sgn, power=pw, length=300)
+    if fall > 0:
+        ang = 70 * fall ** 1.5
+        cx_, cy_ = px, py + 150 * fall * fall
+        bp.deck_section(d, cam.T, k, cx_, cy_, ang, w=spanw, th=22, rails=False)
+        car = bp.deck_xy(cx_, cy_, ang, 0.1, spanw, 22, 6)
+        stp.car_side(d, cam.T, k, car[0], car[1], s=0.1, col=(226, 70, 56), facing=1, tilt=ang)
+    # the shop clock in the foreground, 11:02 fully in frame, shaking with the ground
+    stp.street_clock(d, cam.T, k, 320, 2330, hours=11 + 2 / 60.0, s=1.35)
+    hero = base(x=1010, y=2330 - 130, facing=-1, rot=0, lean=-4 - 6 * stress, style=HERO_TORN, face="shock", mouth="O" if t < T["tears"] else "scream",
+                look=(-1, -0.3), ff=(-60, 150), fb=(-110, 180), hf=(-40, -230), hb=(-90, -210), blink=0, open_f=True)
+    rig.draw(lay, hero, cam.T, 1.0, cam.k, t)
+    flatten(fr, lay, tint=STORM, shadow=0.2)
+    u = (t - (T["narrows2"] - 0.6)) / 1.3
+    if u > 0:
         l2, _ = layer()
-        bp.spray_plume(l2, cam, px, water_y + 30, ps, s=1.4)
+        bp.spray_burst(l2, cam, px, 1475, u, s=0.8)
         fr.alpha_composite(l2.resize((OW, OH), Image.LANCZOS))
-    if t > T["narrows2"] - 0.2:
-        fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, int(110 * math.exp(-9 * (t - T["narrows2"] + 0.2))))))
+    if t > T["narrows2"] - 0.6:
+        fr.alpha_composite(Image.new("RGBA", fr.size, (255, 255, 255, int(110 * math.exp(-9 * (t - T["narrows2"] + 0.6))))))
     rain(fr, t, 0.6, 0.5)
     vignette(fr, 0.35)
-    return fr, dict(sfx=[(t0, "rumble2"), (T["tears"], "impact"), (T["narrows2"] - 0.5, "splash_big")])
+    return fr, dict(sfx=[(t0, "rumble2"), (T["eleven"] + 0.3, "clink"), (T["tears"], "impact"), (T["narrows2"] - 0.6, "splash_big")])
 
 
 def shot_sink(t):
-    """Underwater, looking up: his car sinks in a column of bubbles; then the hero deadpan at the tower base."""
-    t0, t1 = T["car"], T["engineers"] - 0.8
-    if t < t1:
-        cam = Cam(768, 1700, 1300)
-        fr = bg("P_deep_water", cam)
-        fr = Image.blend(fr.convert("RGB"), Image.new("RGB", fr.size, (8, 60, 82)), 0.82).convert("RGBA")
-        gr = Image.new("L", (1, OH)); gr.putdata([int(210 * (y / OH)) for y in range(OH)])
-        dk = Image.new("RGBA", fr.size, (2, 18, 30, 255)); dk.putalpha(gr.resize(fr.size))
-        fr.alpha_composite(dk)
-        lay, d = layer()
-        k = cam.k
-        for i in range(5):                                                        # light shafts from the surface
-            x0 = 100 + 280 * i + 30 * math.sin(t * 0.7 + i)
-            d.polygon([cam.T((x0, 200)), cam.T((x0 + 90, 200)), cam.T((x0 + 520, 3300)), cam.T((x0 + 160, 3300))], fill=(150, 235, 235, 26))
-        u = seg(t, t0, t1, "io")
-        cy_ = lerp(1000, 2100, u); tilt = lerp(-8, -52, u)
-        pp_d = ImageDraw.Draw(lay, "RGBA")
-        rp.car_side2(pp_d, cam.T, k, 768 + 30 * math.sin(t * 1.4), cy_, s=1.8, tilt=tilt, facing=1)
-        for i in range(7):                                                        # deck chunks sinking too
-            gx = 220 + 160 * i + 40 * math.sin(i + t); gy = ((t - t0) * 320 * (0.6 + h01(i, 1)) + 200 * h01(i, 2)) % 2200 + 100
-            pp._poly(pp_d, cam.T, [(gx, gy), (gx + 90, gy + 12), (gx + 70, gy + 40), (gx - 6, gy + 30)], (90, 96, 106), k, ow=4)
-        sp.bubbles(pp_d, cam, 768, cy_ - 80, t, t0, n=40, spread=300, rise=900)
-        flatten(fr, lay, tint=(0.55, 0.85, 0.9), shadow=0.0)
-        vignette(fr, 0.5, (2, 14, 26))
-        return fr, dict(sfx=[(t0, "splash"), (t0 + 0.15, "bubbles")])
-    cam = Cam(320, 2300, 640)
-    fr = bg("P_tower_base", cam, shake=shake_xy(t, 1.2))
+    """43.5-46.4 underwater, looking up: his car sinks in a column of bubbles with deck chunks (no cutaway)."""
+    t0, t1 = T["sink"], T["lab"]
+    cam = Cam(768, 1700, 1300)
+    fr = bg("P_deep_water", cam)
+    fr = Image.blend(fr.convert("RGB"), Image.new("RGB", fr.size, (8, 60, 82)), 0.82).convert("RGBA")
+    gr = Image.new("L", (1, OH)); gr.putdata([int(210 * (y / OH)) for y in range(OH)])
+    dk = Image.new("RGBA", fr.size, (2, 18, 30, 255)); dk.putalpha(gr.resize(fr.size))
+    fr.alpha_composite(dk)
     lay, d = layer()
-    hero = base(x=300, y=GROUND_BASE - 130, facing=1, rot=0, lean=-2, face="annoyed", look=(1, 0.0), blink=blink(t, 0.6), hf=(40, 120), hb=(-40, 120),
-                style=HERO_TORN, ff=(40, 212), fb=(-30, 212))
-    rig.draw(lay, hero, cam.T, 0.62, cam.k, t)
-    flatten(fr, lay, tint=STORM, shadow=0.3)
-    rain(fr, t, 0.8, 0.3)
-    vignette(fr, 0.4)
-    return fr, dict(sfx=[(t1 + 0.1, "whoosh")])
+    k = cam.k
+    for i in range(5):                                                            # light shafts from the surface
+        x0 = 100 + 280 * i + 30 * math.sin(t * 0.7 + i)
+        d.polygon([cam.T((x0, 200)), cam.T((x0 + 90, 200)), cam.T((x0 + 520, 3300)), cam.T((x0 + 160, 3300))], fill=(150, 235, 235, 26))
+    u = seg(t, t0, t1, "io")
+    cy_ = lerp(900, 2100, u); tilt = lerp(-8, -52, u)
+    pp_d = ImageDraw.Draw(lay, "RGBA")
+    rp.car_side2(pp_d, cam.T, k, 768 + 30 * math.sin(t * 1.4), cy_, s=1.8, tilt=tilt, facing=1)
+    for i in range(7):                                                            # deck chunks sinking too
+        gx = 220 + 160 * i + 40 * math.sin(i + t); gy = ((t - t0) * 320 * (0.6 + h01(i, 1)) + 200 * h01(i, 2)) % 2200 + 100
+        pp._poly(pp_d, cam.T, [(gx, gy), (gx + 90, gy + 12), (gx + 70, gy + 40), (gx - 6, gy + 30)], (90, 96, 106), k, ow=4)
+    sp.bubbles(pp_d, cam, 768, cy_ - 80, t, t0, n=40, spread=300, rise=900)
+    flatten(fr, lay, tint=(0.55, 0.85, 0.9), shadow=0.0)
+    vignette(fr, 0.5, (2, 14, 26))
+    return fr, dict(sfx=[(t0, "splash"), (t0 + 0.15, "bubbles")])
 
 
 def shot_lab(t):
     """Engineers now test bridges in wind tunnels: a model bridge in front of a fan twists; the engineer wags his pencil at us."""
-    t0, t1 = T["engineers"], T["lesson"] - 0.1
+    t0, t1 = T["lab"], T["pay"]
     cam = cam_keys(t, [(t0, 800, 1850, 1450, "lin"), (t1, 900, 1750, 1000, "io")])
     fr = bg("P_tunnel_lab", cam)
     lay, d = layer()
     k = cam.k
-    fan_on = seg(t, t0 + 0.3, t0 + 0.9)
-    tw = 24 * fan_on * math.sin((t - t0) * 7) * (0.4 + 0.6 * seg(t, t0 + 0.6, T["tunnels"], "lin"))
+    fan_on = seg(t, T["engineers"] - 0.3, T["engineers"] + 0.4)
+    tw = 24 * fan_on * math.sin((t - t0) * 7) * (0.4 + 0.6 * seg(t, T["engineers"], T["tunnels"], "lin"))
     bp.toy_bridge(d, cam.T, k, 1030, 1690, s=0.95, twist=tw, t=t)
     bp.tunnel_fan_streaks(d, cam.T, k, 620, 1480, t * fan_on, n=8, length=330) if fan_on > 0 else None
     # the engineer in front of the bench, pencil wagging at the lens
@@ -748,30 +740,30 @@ def shot_lab(t):
     d.line([cam.T((hp[0] - 8, hp[1] + 50)), cam.T((hp[0] + 30, hp[1] - 90 + wag))], fill=(240, 190, 40, 255), width=max(3, int(11 * k)))
     flatten(fr, lay, tint=WARM, shadow=0.3)
     vignette(fr, 0.3, (20, 12, 6))
-    return fr, dict(sfx=[(t0 + 0.3, "whoosh"), (T["tunnels"], "tick")])
+    return fr, dict(sfx=[(T["engineers"] - 0.2, "whoosh"), (T["tunnels"], "tick")])
 
 
 def shot_payoff(t):
     """Gertie's lesson: wrapped in a foil blanket on the shore, he watches a paper flag lift in a tiny puff, then a toy bridge on a rock
     twist itself apart in the same breath of wind; deadpan to us."""
-    t0, tp, tb = T["lesson"], T["thewind"], T["strong"]
-    cam = cam_keys(t, [(t0, 800, 2000, 1500, "lin"), (tp, 760, 2100, 1250, "io"), (tb + 0.6, 700, 2200, 960, "io"), (DUR, 700, 2200, 900, "lin")])
+    t0, tp, tb = T["pay"], T["thewind"], T["strong"]
+    cam = cam_keys(t, [(t0, 800, 2000, 1500, "lin"), (tp, 760, 2100, 1250, "io"), (tb + 0.3, 640, 2200, 1060, "io"), (DUR, 640, 2200, 1020, "lin")])
     fr = bg("P_shore", cam, shake=shake_xy(t, 1.2))
     lay, d = layer()
     k = cam.k
     gy = 2300
     puff = seg(t, tp - 0.2, tp + 0.5) * (1 - seg(t, tb + 0.4, tb + 1.2))
-    bp.sign_board(d, cam.T, k, 400, gy + 60, 280, 110, "GERTIE", size=56)
-    bp.paper_flag(d, cam.T, k, 1110, gy + 50, s=1.2, lift=puff, t=t)
-    wob = 4 + 32 * seg(t, tp + 0.1, tb) * (math.sin(t * 8))
-    gone = seg(t, tb + 0.2, tb + 1.0, "in")
-    bp.toy_bridge(d, cam.T, k, 720, gy + 40, s=0.85, twist=wob, t=t)
+    bp.sign_board(d, cam.T, k, 330, gy + 60, 300, 120, "GERTIE", size=60)
+    bp.paper_flag(d, cam.T, k, 1110, gy + 50, s=1.5, lift=puff, t=t)
+    wob = 4 + 32 * seg(t, T["strong"] - 0.9, tb) * (math.sin(t * 8))
+    gone = seg(t, tb - 0.1, tb + 0.6, "in")
+    bp.toy_bridge(d, cam.T, k, 700, gy + 40, s=1.1, twist=wob, t=t)
     if gone > 0:                                                                  # the toy deck lets go and plops down the rocks
         bd = ImageDraw.Draw(lay, "RGBA")
         pp._poly(bd, cam.T, [(720 - 190 + 90 * gone, gy - 30 + 260 * gone * gone), (720 + 190 + 90 * gone, gy - 6 + 260 * gone * gone),
                               (720 + 190 + 90 * gone, gy + 8 + 260 * gone * gone), (720 - 190 + 90 * gone, gy - 16 + 260 * gone * gone)], (200, 200, 210), k, ow=4)
     point = seg(t, tp + 0.3, tp + 0.7)
-    shrug = seg(t, tb + 0.9, tb + 1.2)
+    shrug = seg(t, tb + 0.5, tb + 0.7)
     hero = base(x=1000, y=gy - 130, facing=-1, rot=0, lean=-6 + 6 * point, style=HERO_TORN,
                 face="annoyed" if point < 0.5 else "smug" if shrug < 0.5 else "annoyed", look=(-1, 0.1) if shrug < 0.5 else (0.3, 0.0),
                 ff=(-60, 150), fb=(-110, 180), hf=(lerp(60, -300, point) * 1, lerp(60, -90, point) - 40 * shrug), hb=(40, 60), blink=blink(t, 0.5), open_f=True)
@@ -784,13 +776,13 @@ def shot_payoff(t):
     flatten(fr, lay, tint=STORM, shadow=0.3)
     rain(fr, t, 0.5, 0.3)
     vignette(fr, 0.35)
-    return fr, dict(sfx=[(tp + 0.3, "whoosh"), (tb + 0.9, "thud")])
+    return fr, dict(sfx=[(tp + 0.3, "whoosh"), (tb + 0.5, "thud")])
 
 
 SHOTS = [
-    (0, shot_hook), (T["still"], shot_still), (T["year"], shot_establish), (T["slams"], shot_slam), (T["crawl"], shot_crawl),
-    (T["onesid"], shot_twist), (T["gertie"], shot_gertie), (T["deck"], shot_cables), (T["once"], shot_swing), (T["swing"], shot_kid),
-    (T["eleven"], shot_eleven), (T["tears"] - 0.1, shot_collapse), (T["car"], shot_sink), (T["engineers"], shot_lab), (T["lesson"], shot_payoff),
+    (0, shot_hook), (T["still"], shot_still), (T["year"], shot_side), (T["tow"], shot_establish), (T["slams"] - 0.4, shot_slam), (T["crawl"], shot_crawl),
+    (T["onesid"], shot_twist), (T["plaque"], shot_gertie), (T["deck"], shot_cables), (T["sw1"], shot_swing), (T["sw2"], shot_swing2),
+    (T["kidgag"], shot_kid), (T["coll"], shot_collapse), (T["sink"], shot_sink), (T["lab"], shot_lab), (T["pay"], shot_payoff),
 ]
 
 
@@ -871,9 +863,9 @@ def main():
         for typ, extra in SFX_MAP[kind]:
             ev.append(dict(f=int(ts * FPS) + 1, type=typ, **extra))
     (OUT / "events.json").write_text(json.dumps(ev))
-    beds = [[0, "storm"], [T["engineers"] - 0.1, "room"], [T["lesson"] - 0.1, "storm"]]
-    cues = [[0, "tense"], [T["year"], "mystery"], [T["slams"], "tense"], [T["tears"] - 0.1, "hit"], [T["car"], "mystery"],
-            [T["engineers"], "playful"], [T["end"] + 0.4, "stop"]]
+    beds = [[0, "storm"], [T["lab"], "room"], [T["pay"], "storm"]]
+    cues = [[0, "tense"], [T["year"], "mystery"], [T["slams"], "tense"], [T["tears"] - 0.1, "hit"], [T["sink"], "mystery"],
+            [T["lab"], "playful"], [T["end"] + 0.4, "stop"]]
     (OUT / "board.json").write_text(json.dumps({"duration": round(DUR, 3), "storm": 0.6, "beds": beds, "music": {"bpm": 84, "cues": cues}}))
     run = lambda *a: subprocess.run([str(x) for x in a], check=True)       # noqa: E731
     run(sys.executable, ROOT / "studio/director/sound.py", OUT / "events.json", OUT / "board.json", OUT / "sfx.wav")
