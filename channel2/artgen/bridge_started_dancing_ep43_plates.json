@@ -1,0 +1,87 @@
+{
+ "_doc": "Ep43 bridge dancing: background plates (FREE CPU), same model/style suffix as cruise_plates. Hero, car, characters, props, water, effects, diagrams are drawn in code.",
+ "style": "",
+ "chars": {},
+ "jobs": [
+  {
+   "id": "P_deck_road",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43010,
+   "p": "Low road-level view along the roadway of a long suspension bridge in a gale, the empty asphalt deck with a raised kerb and tall curved streetlights stretching away toward a distant tower, steel cables sweeping down, heavy dark stormy grey sky, churning grey-green water far below, 1940s era, no vehicles. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_deck_side",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43020,
+   "p": "Side-on wide view of a very long slender 1940s suspension bridge between two tall steel towers over a grey stormy strait, the thin shallow deck sagging in a gentle curve, evergreen hills on both shores, low heavy storm clouds, choppy dark water, no vehicles, no people. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_tower_wide",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43030,
+   "p": "Wide establishing view of a 1940s suspension bridge tower and its cables rising into a heavy grey windy sky, a bare flagpole on the tower top, whitecaps on the dark water below, wooded shoreline, moody storm light. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_kerb_crawl",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43040,
+   "p": "Low angle close view along a rain-damp concrete kerb and wet asphalt of a bridge roadway, a steel rail and lamp posts receding to a tower far ahead in grey haze, strong wind, dark stormy sky, empty road. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_cables",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43050,
+   "p": "Close view of thick steel suspension cables and vertical hanger ropes against a dark stormy sky, rust-streaked, with the bridge deck edge far below and misty water, empty, dramatic. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_underside",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43060,
+   "p": "View from below of the long thin steel underside of a bridge deck and girders spanning dark stormy water, rivets and beams in deep perspective, grey-teal light, spray and mist, empty. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_shore",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43070,
+   "p": "Rocky pebble shoreline of a wide strait under a heavy grey sky, a distant long bridge and its towers in mist, dark choppy water, driftwood, windswept evergreens, empty, calm after the storm feeling. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_deep_water",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43080,
+   "p": "Dark churning grey-green sea water seen from just above the surface, big swells and foam, heavy overcast storm light, a hint of distant towers silhouetted in mist at the top, nothing else. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_tunnel_lab",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43090,
+   "p": "Cosy 1940s engineering workshop interior, a wooden workbench with a small wind tunnel box with a glass window and a big fan at one end, drafting table with blueprints, wall shelves of tools and models, warm lamp light, empty room. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  },
+  {
+   "id": "P_tower_base",
+   "model": "klein4b",
+   "w": 768,
+   "h": 1344,
+   "seed": 43100,
+   "p": "The concrete base of a tall bridge tower beside the roadway, a stone pier and steel rail, wet grey ground, a windswept cloudy sky, rolling hills across the water, empty, quiet after the storm. Hand-painted 2D cartoon background art in a cinematic storybook style: rich colours, painterly textures, deep layered depth, atmospheric haze, highly detailed lived-in environment with small believable details, film-like composition, vertical 9:16 frame, no people, no text, no lettering, no signs, no logos"
+  }
+ ]
+}
