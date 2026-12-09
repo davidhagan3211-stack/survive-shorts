@@ -1386,14 +1386,18 @@
       [
        1796774703,
        "production v1 dispatched"
+      ],
+      [
+       1796774737,
+       "stage started"
       ]
      ],
      "failed_job": "script-ep19-1",
-     "stage": null,
+     "stage": "started",
      "dispatched_at": 1796774703,
-     "stage_at": 1796771041,
-     "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48171641416",
-     "run_id": "48171641416",
+     "stage_at": 1796774737,
+     "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48192734618",
+     "run_id": "48192734618",
      "resume_run": "48171641416",
      "take_ledgered": true
     },
