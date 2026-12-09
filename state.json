@@ -1258,7 +1258,7 @@
      "id": "ep19",
      "idea": "i18",
      "title": "What if your legs doubled in size with every step?",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "What if your legs doubled in size with every step?",
@@ -1329,7 +1329,77 @@
        "created": 1796722184
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "What if your legs doubled in size with every step?",
+       "description": "What if every step you took doubled the size of your legs? Assuming a leg of about one metre, it takes just 23 steps for one leg to outgrow the radius of the Earth, and Galileo's square-cube law says your bones would likely give way long before that. Sources: https://scientificamerican.com/article/388-years-ago-galileo-worked-out-why-human-giants-cant-exist-and-explained-a-law-of-nature https://wikipedia.com/wiki/Cube-square_law https://www.britannica.com/science/Karman-line https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html?level=1 https://www.guinnessworldrecords.com/records-3000/tallest-building/",
+       "hashtags": [
+        "#shorts",
+        "#whatif",
+        "#science",
+        "#space",
+        "#galileo",
+        "#facts"
+       ],
+       "sources": [
+        {
+         "claim": "Galileo's Two New Sciences (1638): giants need thicker bones (square-cube argument)",
+         "url": "https://scientificamerican.com/article/388-years-ago-galileo-worked-out-why-human-giants-cant-exist-and-explained-a-law-of-nature"
+        },
+        {
+         "claim": "Galileo 1638, giant humans cannot exist without monstrous proportions",
+         "url": "https://www.iflscience.com/in-1638-galileo-showed-giant-humans-cant-exist-or-at-least-not-without-being-truly-monstrous-84386"
+        },
+        {
+         "claim": "Doubling size: area x4, volume x8, so weight x8 but bone strength (cross-section) x4",
+         "url": "https://wikipedia.com/wiki/Cube-square_law"
+        },
+        {
+         "claim": "Burj Khalifa is 828 m; a 1 m leg doubled ten times is 1,024 m",
+         "url": "https://www.guinnessworldrecords.com/records-3000/tallest-building/"
+        },
+        {
+         "claim": "Step 17 = 131 km, above the 100 km Karman line, the usual edge of space",
+         "url": "https://www.britannica.com/science/Karman-line"
+        },
+        {
+         "claim": "Step 23 = 8,389 km, longer than Earth's mean radius of 6,371 km",
+         "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html?level=1"
+        }
+       ],
+       "issues": "Leg length is an assumed 1 m (stated in the description). The 'Burj Khalifa' is the painted needle tower plate, not a likeness. The giant legs are stylised (thickness grows slower than length) and the hero's face is not visible in the climb shot. The 100 km label is briefly overlapped by the boot at the start of the climb.",
+       "ref": {
+        "run_id": "48192734618",
+        "artifact": "studio-video-ep19-v1"
+       },
+       "duration": 57.166667,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "No wrong claim. The arithmetic is consistent with an assumed 1 m leg: step 10 = 1,024 m (more than 828 m), step 17 = 131 km (past the 100 km Karman line), step 23 = 8,389 km (more than the 6,371 km mean radius). The 1 m leg is an assumption, stated only in the description, not in the narration. 'Close to a kilometre of leg' is slightly under the real 1.024 km but fine.",
+         "Minor wording: 'your feet pass a hundred kilometres up' is loosely true. The leg is 131 km long, so the feet only rise that high when lifted mid-step. The visual shows this as a raised boot, so it reads acceptably.",
+         "The title says 'doubled in size', but the script and sources only support doubling in length. The description clarifies this, so it is acceptable."
+        ],
+        "creative_score": 77,
+        "creative_problems": [
+         "I could not check the burned-in captions or the like+subscribe overlay: the sheet is pre-caption and was apparently built before the overlay, and I did not render frames myself. film.py adds both (pop captions, subscribe.py at 1.0 s), but they are unverified.",
+         "~35-37 s: the boot overlaps the '100 km' label at the start of the climb (known issue).",
+         "~16-18 s: the hero's face is not visible during the climb shot and the legs are stylised. The Burj Khalifa is a generic needle-tower plate, not a likeness.",
+         "~38-44 s: the space section reuses the same standing pose across about 5 s with only small changes. The Earth/satellite shots are static-ish but readable.",
+         "~18-27 s: the Galileo classroom run (~9 s) is mostly a talking-head setup with props. It is acceptable and each sentence has a visual (1638, cube, bones), but the pace dips.",
+         "The ~55 s runtime is slightly under the ~60 s target. The premise reads in the first 3 s (hero squatting and shocked, onlookers). The ending payoff (tiny Earth, 'No Parking' sign) is clear and funny."
+        ],
+        "fix_notes": "",
+        "summary": "Facts check out: the numbers are consistent with an assumed 1 m leg, and the Galileo, Burj Khalifa, Kármán line and Earth radius claims are sourced. Creative score is 77. The pictures are varied, every sentence has a visual and the payoff is good. Caveat: I couldn't confirm the captions or the subscribe overlay on the review sheet, and the 100 km label is briefly covered by a boot.",
+        "pass": false
+       },
+       "created": 1796777413,
+       "cost_text": "725 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -1398,6 +1468,10 @@
       [
        1796775540,
        "stage assembly"
+      ],
+      [
+       1796777413,
+       "video v1 ready"
       ]
      ],
      "failed_job": "script-ep19-1",
@@ -1405,9 +1479,7 @@
      "dispatched_at": 1796774703,
      "stage_at": 1796775540,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48192734618",
-     "run_id": "48192734618",
-     "resume_run": "48171641416",
-     "take_ledgered": true
+     "run_id": "48192734618"
     },
     "ep25": {
      "id": "ep25",
@@ -1813,7 +1885,7 @@
    "queue": [
     "ep31"
    ],
-   "active": "ep19",
+   "active": null,
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
