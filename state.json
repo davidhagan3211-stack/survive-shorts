@@ -1258,7 +1258,7 @@
      "id": "ep19",
      "idea": "i18",
      "title": "What if your legs doubled in size with every step?",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "What if your legs doubled in size with every step?",
@@ -1382,11 +1382,15 @@
       [
        1796771045,
        "Claude usage limit at film: waits until Wed 09 Dec 00:05"
+      ],
+      [
+       1796774703,
+       "production v1 dispatched"
       ]
      ],
      "failed_job": "script-ep19-1",
-     "stage": "assets",
-     "dispatched_at": 1796767260,
+     "stage": null,
+     "dispatched_at": 1796774703,
      "stage_at": 1796771041,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48171641416",
      "run_id": "48171641416",
@@ -1795,10 +1799,9 @@
     }
    },
    "queue": [
-    "ep19",
     "ep31"
    ],
-   "active": null,
+   "active": "ep19",
    "last_ideas_date": "2026-12-08",
    "counter": 31,
    "ledger": [
