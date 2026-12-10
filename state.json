@@ -233,7 +233,7 @@
  },
  "channels": {
   "c2": {
-   "paused": true,
+   "paused": false,
    "settings": {
     "public_allowed": true,
     "test_mode": false
@@ -3010,6 +3010,7 @@
   "visibility-404-1",
   "plates-ref-1",
   "claude-limit-1",
-  "history-pivot-1"
+  "history-pivot-1",
+  "history-resume-1"
  ]
 }
