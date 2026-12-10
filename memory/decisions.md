@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-10 [MM] ElevenLabs balance reading not needed (user): the 401 from credits.py is accepted; productions rely on the studio's own monthly cap (10,000 credits).
 - 2026-12-10 [MM] Historical integration approved: ideas/scripts/production/gate use the history engine (channel2/history); old what-if videos retired unpublished; studio merged to main and runs from main; slots 09:00/14:00 ideas, 12:00/19:00 public; limits unchanged; never remake Prague (user uploaded it).
 - 2026-12-09 [MM] Pig War demo ~7.8/10: keep the history engine; no Pig War revision. Future episodes follow the direction rules in channel2/history/STYLE_GUIDE.md section 9 (turned poses, interaction, full-body acting, immersive views, story jokes, fewer labels, frame-0 hook, motivated transitions, subscribe overlay in a quiet gap after the hook).
 - 2026-12-09 [MM] Historical pivot explored (reference @heyhistorically, own identity, same channel name/login): MM automatic production PAUSED via studio state; nothing deleted; ATW unaffected; plan + tech evaluation in channel2/history/PLAN.md; private demo first, no public upload or spending without approval.
