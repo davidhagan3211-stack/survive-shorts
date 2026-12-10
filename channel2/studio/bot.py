@@ -18,7 +18,7 @@ Safety rules built in (user, 2026-12-07):
 - Every update is processed once (update ids remembered); every button names the episode AND version it acts on and
   only works while the episode is in the state that button belongs to, so a double tap or an old button can never
   start a second production, upload or payment.
-- Paid work (one narrator take) starts only inside the monthly credit cap (10,000 ElevenLabs credits, $0 cash) and
+- Paid work (one narrator take) starts only inside the monthly credit cap (60,000 ElevenLabs credits (user, 2026-12-10), $0 cash) and
   only if the ElevenLabs account really has the credits; otherwise the slot is skipped and the user is told. The bot
   never raises a limit by itself.
 - Automatic uploads only for real productions whose quality gate passed, never mock videos, test cards or

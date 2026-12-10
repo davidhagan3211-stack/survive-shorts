@@ -59,7 +59,7 @@
    },
    "budget": {
     "monthly_usd": 0,
-    "monthly_elevenlabs_credits": 10000,
+    "monthly_elevenlabs_credits": 60000,
     "_doc": "Hard caps: no production starts if the month's spend plus the estimate would pass them, nor if the real ElevenLabs balance is too low; the slot is skipped and the user is told. The bot never raises a cap or buys credits. USD 0 = nothing paid."
    },
    "cost_model": {
