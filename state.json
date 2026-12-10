@@ -264,6 +264,14 @@
    "note": "Today's other video is: France Invaded Mexico Over Some Stolen Pastries (1838). Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "owner": "48534360980",
    "started": 1796911228
+  },
+  "script-ep55-1": {
+   "id": "script-ep55-1",
+   "kind": "script",
+   "ep": "ep55",
+   "status": "queued",
+   "notes": "",
+   "created": 1796914888
   }
  },
  "channels": {
@@ -827,7 +835,7 @@
      "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
      "score": 90,
      "id": "i50",
-     "status": "offered",
+     "status": "selected",
      "created": 1796911279,
      "slot": 1,
      "date": "2026-12-10"
@@ -3379,12 +3387,33 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48520707427",
      "run_id": "48520707427",
      "auto_fixed": true
+    },
+    "ep55": {
+     "id": "ep55",
+     "idea": "i50",
+     "title": "Britain Fooled Hitler With a Dead Man and a Fake Fiancée",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796914888,
+     "notes": [],
+     "slot": 1,
+     "slot_target": 1796929200,
+     "history": [
+      [
+       1796914888,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-10",
-   "counter": 54,
+   "counter": 55,
    "ledger": [
     {
      "ep": "ep12",
