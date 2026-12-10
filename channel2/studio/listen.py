@@ -217,6 +217,20 @@ def migrate(studio):
                                f"(never published; nothing deleted from YouTube). Ideas, scripts, animation and the "
                                f"quality gate now use the historical format and the approved 2D history engine. "
                                f"Production stays paused until the new pipeline passes its verification run.", None)])
+    def v(st):                 # 2026-12-10: the historical pipeline passed its verification run: resume production
+        done = st.setdefault("migrations", [])
+        if "history-resume-1" in done or "history-pivot-1" not in done:
+            return None
+        done.append("history-resume-1")
+        c = st["channels"].get("c2") or {}
+        c["paused"] = False
+        return True
+    if studio.store.transact(v, "studio: migration history-resume-1"):
+        studio.flush([("send", "▶️ The historical pipeline passed its verification run (built on GitHub with the "
+                               "approved 2D history engine, quality gate run; nothing uploaded). Automatic production is "
+                               "ON again: 5 history ideas at 09:00 and 14:00 UK, no reply in 60 min = the top-rated "
+                               "one, public at 12:00 and 19:00 if it passes the quality gate. Limits unchanged. "
+                               "/pause stops it at any time.", None)])
     for t in resumed or []:
         studio.flush([("send", f"🔧 Script bug fix deployed (structured output + validation + repair). Your "
                                f"selection was kept: writing the script for \"{t}\" again now (a few minutes); it "
