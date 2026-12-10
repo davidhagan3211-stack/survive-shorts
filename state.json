@@ -233,12 +233,14 @@
   "ideas-1796893204-16": {
    "id": "ideas-1796893204-16",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1796893204,
    "slot": 0,
    "date": "2026-12-10",
-   "note": ""
+   "note": "",
+   "owner": "48484899817",
+   "started": 1796893206
   }
  },
  "channels": {
