@@ -44,7 +44,7 @@ const PRIEST = { costume: 'doublet', tint: { ruff: null, torso: '#1d1b24', sleev
 const SOLDIER = k => ({ costume: 'bluecoat', tint: { epaulettes: '#e2b84a', legs: '#f4efe4' }, hat: 'shako', skin: [2, 3, 1, 4][k % 4], bw: 0.9 + (k % 3) * 0.1 });
 const CROWD = k => ({ costume: 'farmer', tint: { torso: '#232a52', sleeve: '#232a52', overalls: '#232a52', legs: '#1b1d2b' }, skin: 1 + k % 4, hairCol: k % 3, back: true, bw: 0.9 + (k % 3) * 0.12 });
 
-const badge = (c, text, x, y, col = PAL.teal) => { c.save(); c.font = '900 34px "Inter", sans-serif'; const w = c.measureText(text).width + 40; c.beginPath(); c.roundRect(x - w / 2, y - 30, w, 60, 30); fillStroke(c, u, col, 5); c.fillStyle = '#fff6df'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y + 2); c.restore(); };
+const badge = (c, text, x, y, col = PAL.teal, fs = 34) => { c.save(); c.font = `900 ${fs}px "Inter", sans-serif`; const w = c.measureText(text).width + fs * 1.2, hh = fs * 1.8; c.beginPath(); c.roundRect(x - w / 2, y - hh / 2, w, hh, hh / 2); fillStroke(c, u, col, 5); c.fillStyle = '#fff6df'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, x, y + fs * 0.06); c.restore(); };
 const sfx = (t, k, g = 1) => SFX.push([+t.toFixed(3), k, g]);
 const shot = (a, b, meter, f) => SHOTS.push({ a, b, meter, f });
 function tumble(c, p, x, y, h, rot, pose = {}) { c.save(); c.translate(x, y); c.rotate(rot); P(c, u, { ...p, x: 0, y: h * 0.5, h, pose: { ...pose } }); c.restore(); }
@@ -65,23 +65,25 @@ function bowWipe(c, t, a = 5.95, d = 0.9) { const k = seg(t, a, a + d); if (k <=
 // ------------------------------------------------------------------ the hook (also the loop)
 function fleet(c, t, fin = 0, tPlop = 0) {
   const bob = Math.sin(t * 1.7) * 9; c.save(); c.translate(0, bob);
+  const pz = (fin ? lerp(1.0, 1.3, ease.io(seg(t, END - 1.4, END - 0.1))) : lerp(1.3, 1.38, seg(t, 0, 5.9))); c.translate(900, 1750); c.rotate(Math.sin(t * 2.1) * 0.035); c.scale(pz, pz); c.translate(-900, -1750);
   sky(c, 0, -40, W, 1300, '#7cc7ee', '#e6f6ff'); c.beginPath(); c.arc(840, 330, 120, 0, 7); c.fillStyle = '#ffe9a0'; c.fill(); cloud(c, 230, 330, 330); cloud(c, 700, 560, 260, '#fff'); cloud(c, 980, 780, 200);
   c.fillStyle = '#5fa8d8'; c.fillRect(0, 1180, W, 900);
-  const drift = fin * 110;
+  const ret = fin ? seg(t, END - 1.4, END - 0.1) : 0, drift = fin * 110 * (1 - ret);
   warship(c, u, 120 + drift, 1215, 400, t, { ensign: false, seed: 2, guns: 1 }); warship(c, u, 640 + drift, 1235, 470, t, { ensign: false, seed: 4, guns: 1 }); if (fin) warship(c, u, -300 + drift * 3, 1200, 380, t, { ensign: false, seed: 7, guns: 1 });
   waves(c, t, 1262, 8, '#4d9cc6', 3, false);
   for (let i = 0; i < 2; i++) { const k = ((t * 0.7 + i * 0.5) % 1); smokePuffs(c, 300 + i * 420, 1170, t + i, 3, 28, 'rgba(255,255,255,0.8)'); }
   const x = 360, y = 1780, L = 1560; warship(c, u, x, y, L, t, { ensign: false, seed: 0, guns: 1.4 });
   tricolour(c, u, x + 0.36 * L, y - L * 0.66, 120, t, false);
   for (const gx of [-0.34, -0.02, 0.3]) smokePuffs(c, x + gx * L, y - L * 0.055, t * 1.3 + gx * 9, 3, 26, 'rgba(255,255,255,0.85)');
+  for (const gx of [-0.34, -0.02, 0.3]) { const k = ((t * 0.8 + gx * 4 + 5) % 1.5); if (k < 0.3) burst(c, u, x + gx * L, y - L * 0.055, 150, k / 0.3, PAL.mustard, 10); }
   const deck = y - L * 0.1;
   const ph = t * 1.5, w = walk(ph, 1), sw = Math.sin(t * 2.6) * 0.04 + (fin ? 0 : 0);
-  const trayTilt = fin ? lerp(0.05, 0.42, ease.io(seg(t, tPlop - 1.2, tPlop - 0.1))) : sw;
+  const trayTilt = fin ? lerp(lerp(0.05, 0.42, ease.io(seg(t, tPlop - 1.2, tPlop - 0.1))), sw, ret) : sw;
   const sx = 400 + (fin ? Math.sin(t * 1.2) * 20 : Math.sin(t * 1.5) * 24), sh = 560;
   P(c, u, { ...SAILOR, turn: 1, x: sx, y: deck - w.bob, h: sh, expr: fin && t > tPlop - 0.5 ? 'gasp' : 'proud', pose: { ...w, armL: [-1.7, 0.05], armR: [1.65, 0.05], lean: 0.03 } });
   const hx = sx + 250, hy = deck - w.bob - sh * 0.5 + 40;
-  eclairTray(c, u, hx, hy, 0.75, trayTilt, fin ? 5 : -1);
-  if (fin) { const kk = t - (tPlop - 0.3); if (kk > 0) { const ex = hx + 50 + kk * 330, ey = hy - 100 + 600 * kk * kk + kk * 60; if (ey < 1830) eclair(c, u, ex, ey, 0.85, 0.5 + kk * 3); } }
+  eclairTray(c, u, hx, hy, 0.75, trayTilt, fin && ret < 0.5 ? 5 : -1);
+  if (fin && ret < 0.3) { const kk = t - (tPlop - 0.3); if (kk > 0) { const ex = hx + 50 + kk * 330, ey = hy - 100 + 600 * kk * kk + kk * 60; if (ey < 1830) eclair(c, u, ex, ey, 0.85, 0.5 + kk * 3); } }
   P(c, u, { ...ADMIRAL, turn: 1, x: 910, y: deck - Math.abs(Math.sin(t * 1.5 + 1)) * 5, h: 600, expr: 'proud', pose: { armL: [-1.55, 0], armR: [0.2, 0.1], lean: -0.04 } });
   waves(c, t, 1800, 14, '#2f86ab', 5); waves(c, t, 1880, 18, '#256f92', 8);
   if (fin) { const k = t - tPlop; if (k > 0 && k < 1.4) { for (let i = 0; i < 3; i++) { const r = 40 + k * 120 + i * 40; c.beginPath(); c.ellipse(800, 1840, r, r * 0.25, 0, 0, 7); c.save(); c.globalAlpha = (1 - k / 1.4) * (1 - i * 0.25); stroke(c, u, 6, '#fff'); c.restore(); }
@@ -101,8 +103,8 @@ function buildShots() {
   const tCut = T('cut'), tOff = T('off'), tPeace = T('peace'), tMonths = T('months'), tPower = T('power'), tDug = T('dug'), tUp = T('up', 52), tFun = T('funeral'), tALeg = T('leg', 55), tPar = T('parade'), tFleetE = T('fleet', 59);
 
   // 1 HOOK: mid-action from frame 0, camera low on the waves: a French frigate, an eclair tray carried aloft, the admiral pointing the way
-  shot(0, b.a, 1, (c, t, lt) => { const z = lerp(1, 1.14, ease.io(seg(t, 0, b.a))); c.save(); c.translate(560, 1200); c.scale(z, z); c.translate(-560, -1200); fleet(c, t); c.restore(); stampText(c, u, 540, 450, '1838', Math.max(0.3, seg(t, 0.15, 0.5)), PAL.coral, -0.08); bowWipe(c, t); });
-  sfx(0.05, 'whoosh', 0.7); sfx(0.9, 'horn', 0.5); sfx(2.7, 'bang', 0.4); sfx(4.9, 'thump', 0.5); sfx(5.95, 'whoosh', 0.9);
+  shot(0, b.a, 1, (c, t, lt) => { fleet(c, t); stampText(c, u, 540, 450, '1838', Math.max(0.3, seg(t, 0.15, 0.5)), PAL.coral, -0.08); bowWipe(c, t); });
+  sfx(0.05, 'whoosh', 0.7); sfx(0.4, 'bang', 0.5); sfx(1.3, 'bang', 0.5); sfx(2.1, 'horn', 0.5); sfx(2.7, 'bang', 0.5); sfx(3.9, 'bang', 0.5); sfx(4.9, 'thump', 0.5); sfx(5.95, 'whoosh', 0.9);
 
   // 2 INSIDE THE SHOP: Remontel proud among his cakes (foreground basket and cake stand frame the view)
   shot(b.a, b.mex, 2, (c, t, lt) => {
@@ -183,7 +185,7 @@ function buildShots() {
     P(c, u, { ...REMONTEL, turn: 1, x: px, y: 1700 - wk.bob * (1 - walkK), h: 760, expr: slap > 0 ? 'rage' : 'furious', pose: { ...wk, lean: 0.08 + 0.1 * slap, armL: slap > 0.9 ? [-1.45, 0.1] : [-2.4 + slap * 1.0, 0.1], armR: [0.3, 0.2] } });
     const fx = slap < 1 ? lerp(px + 260, 480, slap) : 480, fy = slap < 1 ? lerp(1090, 1290, slap) : 1290; claimForm(c, u, fx, fy, 250, slap < 1 ? -0.3 + slap * 0.3 : 0.05, slap >= 1 && slap < 1.01 ? 1 : 0);
     if (slap >= 1) burst(c, u, 480, 1260, 130, seg(t, tSixty + 0.1, tSixty + 0.5), PAL.mustard, 10);
-    if (t > tSixty - 0.1) badge(c, '60,000 PESOS', 540, 500, '#7a2a2a');
+    if (t > tSixty - 0.1) badge(c, '60,000 PESOS', 540, 430, '#7a2a2a', 84);
   });
   sfx(b.he + 0.05, 'thump', 0.4); sfx(b.he + 0.4, 'thump', 0.4); sfx(tSixty + 0.1, 'bang', 0.9); sfx(tSixty + 0.15, 'whoosh', 0.5);
 
@@ -199,7 +201,7 @@ function buildShots() {
     if (slam > 0) { burst(c, u, rx, ry, 190, seg(t, hit, hit + 0.45), PAL.mustard, 12); dust(c, rx - 100, ry, seg(t, hit, hit + 0.8), 3, 8, 90); }
     const jump = seg(t, hit, hit + 0.3) * (1 - seg(t, hit + 0.3, hit + 0.8));
     P(c, u, { ...REMONTEL, turn: 0.6, x: 540, y: 1860 - jump * 80, h: 600, expr: slam > 0 ? 'gasp' : 'sheepish', gaze: [0, slam > 0 ? -0.8 : 0], pose: { lean: -0.05, armL: [-2.2 * slam, 0.2], armR: [2.3 * slam, 0.2] } });
-    if (t > tWorth + 0.05) badge(c, 'SHOP VALUE: UNDER 1,000', 540, 470, '#2a9d8f');
+    if (t > tWorth + 0.05) badge(c, 'SHOP VALUE: UNDER 1,000', 540, 430, '#2a9d8f', 54);
     if (slam > 0 && slam < 1) { const [sx, sy2] = shake(t, 16 * (1 - slam), 40); c.translate(sx, sy2); }
   });
   sfx(tUnder - 0.1, 'whoosh', 0.6); sfx(tUnder + 0.65, 'clonk', 1.0); sfx(tUnder + 0.7, 'boing', 0.8); sfx(tUnder + 1.1, 'pop', 0.4);
@@ -257,6 +259,7 @@ function buildShots() {
     P(c, u, { ...KING, back: true, x: 640, y: 2330, h: 900, pose: { armL: [-0.2, 0], armR: [0, 0] }, hat: 'crown' });
     c.save(); c.translate(540, sy); c.beginPath(); c.rect(-18, -700, 36, 600); fillStroke(c, u, '#7a4a2e'); rrC(c, -170, -120, 340, 120, '#e2b84a'); rrC(c, -210, 0, 420, 54, '#7a4a2e'); c.restore();
     if (hitK > 0) { const k = hitK; stampText(c, u, 540, 760, '600,000 PESOS', Math.min(1, k * 2.2), PAL.coral, -0.07); burst(c, u, 540, 760, 420, k, PAL.mustard, 14); const [sx, sy2] = shake(t, 18 * (1 - k), 40); c.translate(sx, sy2); }
+    for (const [cx, cs, fl, k] of [[930, 'noble17', true, 0], [60, 'clerk17', false, 1]]) { const sc = Math.sin(t * 10 + k * 2); P(c, u, { ...(k ? CLERK : OFF_B), costume: cs, tint: k ? CLERK.tint : { torso: '#7a2a2a', sleeve: '#7a2a2a', legs: '#2a1e14' }, hat: k ? 'eyeshade' : null, flip: fl, turn: 1, x: cx, y: 1500 + k * 0, h: 560, expr: hitK > 0 ? 'gasp' : 'smug', pose: { lean: 0.12, armL: [-1.3 + sc * 0.25, 0.3], armR: [0.4, 0.4] } }); }
     const bw = seg(t, tSix + 0.35, tSix + 0.9); P(c, u, { ...REMONTEL, turn: 0.4, x: 170, y: 1960, h: 700, expr: bw > 0 ? 'gasp' : 'sheepish', pose: { lean: 0.05 - bw * 0.05, armL: [0.3 + 2.0 * bw, 0.5], armR: [0.3, 1.2] } });
   });
   sfx(tSix - 0.35, 'whoosh', 0.6); sfx(tSix + 0.28, 'stamp', 1.0); sfx(tSix + 0.3, 'thump', 0.7);
@@ -368,13 +371,12 @@ function buildShots() {
     rrC(c, 60, 1330, 960, 70, '#8a5a34'); rrC(c, 140, 1400, 60, 350, '#6e4a2c'); rrC(c, 880, 1400, 60, 350, '#6e4a2c');
     c.save(); c.translate(540, 1318); c.rotate(-0.04); c.beginPath(); c.rect(-150, -30, 300, 40); fillStroke(c, u, '#fbf3df'); c.beginPath(); c.arc(0, -10, 14, 0, 7); fillStroke(c, u, FRR, 3); c.restore(); bottleShip(c, u, 850, 1320, 1.0);
     const m = shk;
-    P(c, u, { ...BRIT, turn: 0.5, x: 540, y: 1790, h: 760, expr: m > 0.6 ? 'proud' : 'smug', pose: { lean: 0, armL: [-1.1 - m * 0.5, 0.3], armR: [1.1 + m * 0.5, 0.3] } });
-    P(c, u, { ...ADMIRAL, turn: 1, x: 260 + m * 80, y: 1800, h: 800, expr: 'furious', pose: { lean: 0.08 * m, armL: [-1.5, 0.02], armR: [0.3, 0.2] } });
-    P(c, u, { ...OFF_B, flip: true, turn: 1, x: 820 - m * 80, y: 1800, h: 760, expr: 'furious', pose: { lean: -0.08 * m, armL: [-1.5, 0.02], armR: [0.3, 0.2] } });
+    P(c, u, { ...BRIT, flip: true, turn: 0.5, x: 540, y: 1700, h: 560, expr: m > 0.6 ? 'proud' : 'smug', pose: { lean: 0, armL: [-2.6 - Math.sin(t * 9) * 0.15 * m, 0.3], armR: [2.6, 0.3] } });
+    P(c, u, { ...ADMIRAL, turn: 1, x: 230 + m * 110, y: 1800, h: 800, expr: m > 0.6 ? 'proud' : 'furious', pose: { lean: 0.08 * m, armL: [-1.5 + Math.sin(t * 14) * 0.12 * m, 0.02], armR: [0.3, 0.2] } });
+    P(c, u, { ...OFF_B, flip: true, turn: 1, x: 850 - m * 110, y: 1800, h: 760, expr: m > 0.6 ? 'proud' : 'furious', pose: { lean: -0.08 * m, armL: [-1.5 + Math.sin(t * 14) * 0.12 * m, 0.02], armR: [0.3, 0.2] } });
     if (m > 0.8) burst(c, u, 540, 1240, 90, seg(m, 0.8, 1), PAL.mustard, 8);
     umbrella(c, u, 740, 1960, 1.4, 0.15);
-    calendar(c, u, 860, 480, 1.0, cal < 0.5 ? 'NOV 1838' : 'MARCH 1839', cal < 0.5 ? 1 - cal * 2 : cal * 2 - 1);
-    if (cal > 0.5 && cal < 1) burst(c, u, 860, 480, 220, seg(cal, 0.5, 1), PAL.mustard, 10);
+    calendar(c, u, 860, 480, 1.0, 'MARCH 1839', 1);
   });
   sfx(tPeace - 0.1, 'thump', 0.5); sfx(tPeace + 0.3, 'clink', 0.7); sfx(tMonths - 0.1, 'rip', 0.4); sfx(tMonths + 0.3, 'ding', 0.6);
 
