@@ -96,8 +96,8 @@ def technical(out, slug, info=None, filt=None):
         ov = b.get("overlay_at")
         if ov is None:
             probs.append("no like + subscribe overlay record (build.json from make_video.sh is missing)")
-        elif not 6 <= float(ov) <= 18:              # after the hook, in a quiet gap (user, 2026-12-09)
-            probs.append(f"the subscribe overlay starts at {ov} s; it must come after the hook, at about 8-16 s")
+        elif not 14 <= float(ov) <= 26:             # 15-25 s, after the first act (user, 2026-12-10)
+            probs.append(f"the subscribe overlay starts at {ov} s; it must come after the first act, at about 15-25 s")
         if not (Path(out) / "sheet.png").exists():
             probs.append("the review sheet (sheet.png) is missing")
     elif not film.exists() or "subscribe" not in film.read_text():

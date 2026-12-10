@@ -21,7 +21,7 @@ Write:
    characters, poses (front / three-quarter / profile / back), the interaction, set, camera, the visual joke,
    transition into the next shot | the words it lands on), the cast list (distinct silhouettes per STYLE_GUIDE),
    the new sets/props needed (reuse channel2/history/engine first), and the quiet moment for the subscribe overlay
-   (after the hook, about 8-16 s, never over a reveal, payoff, key number or name badge).
+   (after the hook, about 15-25 s, after the first act, never over a reveal, payoff, key number or name badge).
 4. If this is a revision whose notes require DIFFERENT NARRATION, do not change plan.json: write
    channel2/stories/{SLUG}/needs_revoice.txt explaining why (a new take costs credits and needs the user's OK).
 

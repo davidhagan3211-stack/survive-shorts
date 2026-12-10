@@ -35,8 +35,12 @@ mid-action and readable with the sound off; characters turned (profile/three-qua
 standing square to camera explaining; full-body acting; at least two shots inside the setting; at least three
 story-only visual jokes; varied compositions and sets (no run of centred, repeated layouts); at most one label at a
 time, all text fully in frame and readable; faces not covered; motivated transitions; every sentence shown on
-screen; captions readable; the like + subscribe overlay small near the top, after the hook, not over a reveal,
+screen; captions readable; the like + subscribe overlay small near the top, at 15-25 s, not over a reveal,
 payoff, key number or name badge; a true punchline ending that loops; about 60 s; no slideshow of still pictures.
+Section 9 rules 13-17 (subtract at least 8 points for each one broken): the Mayhem Meter on screen for more than
+2-4 short escalation beats; a frame 0 that is not extraordinary or repeats another episode's opening layout (a
+fleet, a map or a date stamp over a wide shot); nothing moving in the first second; plain or empty environments
+(flat backgrounds, no period detail, no background life); long stretches (> 10 s) without a visual gag.
 Score {MIN} or more ONLY if it is as good as the Prague demo or better and a viewer would enjoy and learn something.
 List the concrete problems (with seconds) in creative_problems.
 

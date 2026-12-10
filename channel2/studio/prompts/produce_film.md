@@ -15,15 +15,21 @@ If channel2/history/episodes/{SLUG}.js already exists, an earlier attempt was in
 Claude usage limit): continue from that work, check it, and finish it rather than starting over.
 
 Build channel2/history/episodes/{SLUG}.js in the same structure as prague_window.js: shots anchored to the spoken
-words with T(word, after), captions, mayhem meter, SFX events, music cues, `export const WORLD` if a map needs the
+words with T(word, after), captions, SFX events, music cues, `export const WORLD` if a map needs the
 10m world, and `export const overlayAt = () => <seconds>` (the quiet moment for the like + subscribe overlay: after
-the hook, about 8-16 s, never over a reveal, a payoff, a key number or a name badge). Never redesign the engine,
+the hook, 15-25 s, after the first act, never over a reveal, a payoff, a key number or a name badge). Never redesign the engine,
 the characters' look, the narrator or the visual identity. New sets, props and costumes go into the engine only as
 additions (new functions, or a new engine/<period>.js like prague.js); never change how an existing function draws.
 SFX kinds must exist in audio.py (add new synthesised kinds there only by additions). Follow STYLE_GUIDE section 9
 point by point (frame 0 mid-action; turned poses and interaction; full-body acting; two shots inside the setting;
 three story-only jokes; the key object; varied compositions; at most one label at a time; motivated transitions;
-accuracy: comedy only in pictures, every number and quote as in FACTS_{SLUG}.md).
+accuracy: comedy only in pictures, every number and quote as in FACTS_{SLUG}.md) AND section 9 rules 13-17:
+the Mayhem Meter only on 2-4 escalation beats (about 2 s each, never in frame 0, never on every shot); frame 0 an
+extraordinary action image whose composition differs from the openings of the last three episodes in
+channel2/history/episodes/ (read their first shot; no fleet/map/stamp-on-wide-shot repeat); a character in motion
+within the first second; detailed sets (foreground, midground, background, period props, people or animals busy in
+the background); and a visual gag at least every ~8 s. Prague is the quality bar, not a template to copy: take its
+standard, not its meter, its opening layout or its sets.
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg

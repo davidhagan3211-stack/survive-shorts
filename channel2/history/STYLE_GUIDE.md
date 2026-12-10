@@ -94,3 +94,13 @@ Before the full render, check every shot against this list in a `--frames` strip
     in the pictures; disputed details left out.
 12. **Efficiency:** reuse the cast, sets and props; new assets only when the story needs them; check stills, not full
     renders, until the last pass.
+13. **Mayhem Meter (user, 2026-12-10, after Pastry War 7.6 vs Prague 8.2):** never permanent. Show it only on 2-4
+    escalation beats, about 2 s each, never in frame 0. The rest of the time the frame belongs to the story.
+14. **Openings:** frame 0 is extraordinary and new: never the same layout as the last three episodes (no repeated
+    fleet / map / date-stamp-over-a-wide-shot hook). A character is in motion within the first second.
+15. **Environments:** every set has foreground, midground and background, period props, and background life
+    (people, animals, smoke, flags) that reacts to the action. No flat or empty backdrops.
+16. **Comedy and acting:** a visual gag at least every ~8 s; reactions are big and physical (rule 3), with
+    anticipation and follow-through; background characters react too.
+17. **Subscribe overlay timing (user, 2026-12-10):** 15-25 s, after the first act, in a quiet gap (replaces the
+    8-16 s window in rule 10).

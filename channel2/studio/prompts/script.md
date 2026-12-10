@@ -28,7 +28,10 @@ Do this:
    interacting; full-body acting; at least two shots inside the setting; at least three jokes only this story has;
    the key object of the story; varied compositions; at most one label at a time (names on first appearance, key
    numbers, FACT/PARAPHRASED/ACCOUNTS VARY markers); motivated transitions (map dives, match cuts, whip pans).
-   Name the quiet moment after the hook (about 8-16 s) where the like + subscribe overlay goes.
+   And rules 13-17: an extraordinary opening unlike the last three episodes' (no fleet/map/date-stamp hook), a
+   character moving in the first second, detailed sets with background life, a visual gag every ~8 s, the Mayhem
+   Meter only on 2-4 escalation beats.
+   Name the quiet moment after the hook (about 15-25 s, after the first act) where the like + subscribe overlay goes.
 
 Return the final answer in the structured output format you are given (the CLI checks it against a schema):
 title, narration (plain text, 135-150 words), voice_text (exactly the narration's words with [tags] added, nothing

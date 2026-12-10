@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-10 [MM] After Pastry War 7.6 vs Prague 8.2: STYLE_GUIDE section 9 rules 13-17 (Mayhem Meter only on 2-4 beats, new extraordinary opening unlike the last 3, motion in 1st s, detailed sets with background life, gag every ~8 s, subscribe overlay 15-25 s); wired into script/film/gate prompts + gate.py; meter was mandated by produce_film.md.
 - 2026-12-10 [all] Ponytail skill (official SKILL.md, full mode default, no hooks/scripts) installed at .claude/skills/ponytail/ and merged to main (user approved).
 - 2026-12-10 [MM] Studio credit cap raised 10,000 -> 60,000 ElevenLabs credits/month (user approved; account plan 120,000, ~95,000 left); $0 cash unchanged.
 - 2026-12-10 [MM] ElevenLabs balance reading not needed (user): the 401 from credits.py is accepted; productions rely on the studio's own monthly cap (10,000 credits).
