@@ -2663,7 +2663,15 @@
       "uploaded_at": 1796815618,
       "published_at": 1796817600
      },
-     "analytics": {},
+     "analytics": {
+      "24 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1796904625
+      }
+     },
      "created": 1796806912,
      "notes": [
       {
