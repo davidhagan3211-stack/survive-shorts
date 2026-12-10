@@ -242,6 +242,14 @@
    "note": "",
    "owner": "48484899817",
    "started": 1796893206
+  },
+  "script-ep49-1": {
+   "id": "script-ep49-1",
+   "kind": "script",
+   "ep": "ep49",
+   "status": "queued",
+   "notes": "",
+   "created": 1796895223
   }
  },
  "channels": {
@@ -735,7 +743,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
      "score": 88,
      "id": "i44",
-     "status": "offered",
+     "status": "selected",
      "created": 1796893242,
      "slot": 0,
      "date": "2026-12-10"
@@ -3004,12 +3012,33 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48356092060",
      "run_id": "48356092060",
      "auto_fixed": true
+    },
+    "ep49": {
+     "id": "ep49",
+     "idea": "i44",
+     "title": "France Invaded Mexico Over Some Stolen Pastries",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1796895223,
+     "notes": [],
+     "slot": 0,
+     "slot_target": 1796904000,
+     "history": [
+      [
+       1796895223,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-10",
-   "counter": 48,
+   "counter": 49,
    "ledger": [
     {
      "ep": "ep12",
