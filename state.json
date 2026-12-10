@@ -3109,10 +3109,17 @@
       [
        1796895300,
        "production v1 dispatched"
+      ],
+      [
+       1796895341,
+       "stage started"
       ]
      ],
-     "stage": null,
-     "dispatched_at": 1796895300
+     "stage": "started",
+     "dispatched_at": 1796895300,
+     "stage_at": 1796895341,
+     "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48516030272",
+     "run_id": "48516030272"
     }
    },
    "queue": [],
