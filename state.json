@@ -3394,7 +3394,7 @@
      "id": "ep55",
      "idea": "i50",
      "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
@@ -3495,17 +3495,25 @@
       [
        1796915230,
        "stage assets"
+      ],
+      [
+       1796915510,
+       "Claude usage limit at film: waits until Sun 13 Dec 16:05"
       ]
      ],
      "stage": "assets",
      "dispatched_at": 1796914993,
      "stage_at": 1796915230,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48575377821",
-     "run_id": "48575377821"
+     "run_id": "48575377821",
+     "resume_run": "48575377821",
+     "take_ledgered": true
     }
    },
-   "queue": [],
-   "active": "ep55",
+   "queue": [
+    "ep55"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-10",
    "counter": 55,
    "ledger": [
@@ -3580,6 +3588,14 @@
      "usd": 0.0,
      "item": "video v1",
      "at": 1796896909
+    },
+    {
+     "ep": "ep55",
+     "month": "2026-12",
+     "at": 1796915510,
+     "credits": 855,
+     "usd": 0.0,
+     "item": "voice take (production run 48575377821)"
     }
    ],
    "youtube_channel": {
@@ -3607,7 +3623,7 @@
     "0": "2026-12-10",
     "1": "2026-12-10"
    },
-   "claude_wait_until": 1796774700
+   "claude_wait_until": 1797177900
   }
  },
  "migrations": [
