@@ -3019,7 +3019,7 @@
      "id": "ep49",
      "idea": "i44",
      "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
@@ -3130,6 +3130,61 @@
        },
        "created": 1796896909,
        "cost_text": "848 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
+       "description": "In 1838 a French pastry cook's complaint about looted cakes grew into a French naval blockade of Mexico, the Pastry War. Santa Anna lost a leg defending Veracruz, Britain brokered peace in 1839, and the leg later got a state funeral. Cartoon visuals are comedy only; the facts are as sourced.\nhttps://en.wikipedia.org/wiki/Pastry_War\nhttps://www.history.com/topics/mexico/pastry-war",
+       "hashtags": [
+        "#shorts",
+        "#history",
+        "#pastrywar",
+        "#mexico",
+        "#france",
+        "#funfacts"
+       ],
+       "sources": [
+        {
+         "claim": "1838 French blockade and bombardment of Veracruz; Remontel's 60,000 peso claim; total 600,000 pesos; British-brokered peace; Santa Anna's leg and funeral",
+         "url": "https://en.wikipedia.org/wiki/Pastry_War"
+        },
+        {
+         "claim": "Pastry War overview, Santa Anna's rise after the war",
+         "url": "https://www.history.com/topics/mexico/pastry-war"
+        }
+       ],
+       "issues": "Hook sailor/admiral is cropped slightly at the right edge at frame 0; funeral/parade crowd shots still show some backs of soldiers (inside-the-ranks view); the 'ate the cakes' beat is labelled LEGEND as in the facts file.",
+       "ref": {
+        "run_id": "48520707427",
+        "artifact": "studio-video-ep49-v2"
+       },
+       "duration": 63.666667,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "Minor: meta.json description links history.com/topics/mexico/pastry-war, but the researched source was history.com/articles/pastry-war-france-mexico. Use the verified URL. No spoken claim is wrong.",
+         "Minor: 'The war carried him back to power' is a simplification. He was given command in 1838-39 and became dictator in 1841, and the funeral was in 1842. This is acceptable as narrated, and 'Legend says' correctly flags the cakes."
+        ],
+        "creative_score": 68,
+        "creative_problems": [
+         "0-6 s: frame 0 and the hook are still two figures standing near-square to camera, with the sailor cropped at the right edge. The ship and tray are small and there is little action. The hook is weak compared with Prague.",
+         "12-15 s ('Legend says they ate the cakes'): two huge front-facing officer heads fill the frame, square to camera and static apart from the cream gag. This is the explaining-to-camera pose the guide bans.",
+         "11-14 s: the subscribe overlay is on screen over the shop beat, and the badge and officer action are close to it. It should be small and clear of the action.",
+         "20-22 s: the sack-vs-doll-shop gag is readable, but the small cropped 'SHOP VALUE' pill and the second label compete. Keep one label at a time and make it larger.",
+         "45-50 s: the peace beat is a front-facing line-up with little interaction (no handshake or paper). The Santa Anna cutaways (head with a '?') are near-static.",
+         "51-58 s: funeral and parade show mostly soldiers' backs and a wall of hats, so the key objects are hard to read. 'A leg' is a near-static card, so the punchline lacks full-body acting.",
+         "Many beats (shop, king, scroll, map) rely on slow pans or small movements of near-centred layouts, which makes it a little slideshow-like in the middle. Several compositions repeat: centred pair of characters over a bottom caption.",
+         "Ending: it loops back to the opening ship scene. The distinct change, the éclair sliding into the sea, is hard to see in the sheet, and the last frames are visually almost identical to frame 0.",
+         "Some captions on bright backgrounds (the sea and sky shots) are low-contrast against busy lower areas."
+        ],
+        "fix_notes": "Pictures, timing, captions and metadata only (narration unchanged).\n(1) 0-5 s: re-stage the hook with the camera lower and tighter. Put the admiral in profile pointing and a sailor hoisting the éclair tray, keep the cannon fire and ship pitching, and keep the sailor fully inside the frame (no right-edge crop).\n(2) 12-15 s: pull the camera back and turn both officers to profile or three-quarter. Show them tussling over the cake and licking the sword, with bodies visible rather than two giant heads.\n(3) 11-14 s: keep the subscribe overlay small at the top and move it off the name-badge and action moment, for example ~8-10 s.\n(4) 17-20 s: show one label at a time, 'SHOP VALUE: UNDER 1,000' then '60,000 pesos', each at least caption size and fully in frame.\n(5) 45-50 s: stage the peace as a profile handshake or signing across a table. Give Santa Anna's 'And Santa Anna' beat movement, such as him hopping on a crutch.\n(6) 51-58 s: show the leg's funeral from outside the ranks, in profile or from the side. Show a visible coffin or leg and the parade moving past. Make 'A leg' a moving shot, not a still card.\n(7) 57-62 s: make the ending clearly show the éclair sliding into the sea and the fleet sailing away, finishing on a frame that matches frame 0.\n(8) Put a caption backing or outline on the bright sea and sky shots. Add a different layout, such as a wide shot or a low angle, in the middle section to break up the centred pairs.\n(9) Metadata: replace the second source URL with https://www.history.com/articles/pastry-war-france-mexico.",
+        "summary": "Facts pass: the narration is sourced and the legend is flagged. Creative scores 68 and is not ready to publish: the hook and the officers at 12-15 s are still static and front-facing, the peace and funeral beats are weak, and the ending barely differs from the opening. A picture-only fix pass is needed.",
+        "pass": false
+       },
+       "created": 1796897515,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -3205,6 +3260,10 @@
       [
        1796897174,
        "stage assembly"
+      ],
+      [
+       1796897515,
+       "video v2 ready"
       ]
      ],
      "stage": "assembly",
@@ -3212,16 +3271,11 @@
      "stage_at": 1796897174,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48520707427",
      "run_id": "48520707427",
-     "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only; the narration is fine. (1) 0-5 s: re-stage frame 0 with the camera lower and tighter. Put the admiral in profile pointing and a sailor hoisting the éclair tray, with cannons firing and the ship pitching, so something is moving from the first frame. Keep the '1838' stamp. (2) 57-63 s: make the loop ending clearly different from the opening: the éclair slides into the sea and the fleet sails away, ending on a frame that matches frame 0. (3) 17-20 s: enlarge the 'SHOP VALUE: UNDER 1,000' label and the '60,000 pesos' label to at least caption size, one label at a time, fully in frame. (4) Turn the front-facing groups, the officers at 13-15 s and the peace line-up at 45-47 s, to profile or three-quarter and give them interaction, for example a handshake across the table. (5) 45-47 s: drop the NOV 1838 flip, or show only 'MARCH 1839'. (6) 24-28 s: add the king or courtiers to the scroll beat so it is not an empty page.",
-      "auto": true
-     }
+     "auto_fixed": true
     }
    },
    "queue": [],
-   "active": "ep49",
+   "active": null,
    "last_ideas_date": "2026-12-10",
    "counter": 49,
    "ledger": [
