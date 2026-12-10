@@ -252,6 +252,16 @@
    "created": 1796895223,
    "owner": "48484899817",
    "started": 1796895227
+  },
+  "ideas-1796911215-18": {
+   "id": "ideas-1796911215-18",
+   "kind": "ideas",
+   "status": "queued",
+   "reason": "daily",
+   "created": 1796911215,
+   "slot": 1,
+   "date": "2026-12-10",
+   "note": "Today's other video is: France Invaded Mexico Over Some Stolen Pastries (1838). Make all 5 clearly different topics (different setting, kind of danger and kind of science)."
   }
  },
  "channels": {
@@ -3384,7 +3394,7 @@
    },
    "slots_done": {
     "0": "2026-12-10",
-    "1": "2026-12-09"
+    "1": "2026-12-10"
    },
    "claude_wait_until": 1796774700
   }
