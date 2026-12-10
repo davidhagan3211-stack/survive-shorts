@@ -16,7 +16,7 @@ Fortean Times, History Today). Every spoken claim is sourced; comedy is visual o
 | 27 Nov 1838 bombardment of the Veracruz fortress (San Juan de Ulúa) | confirmed | "27 NOV 1838" |
 | Santa Anna led the defence | confirmed | badge "GENERAL SANTA ANNA" |
 | A shot shattered his leg; doctors amputated | confirmed (grapeshot/cannon fire, leg amputated below the knee) | |
-| Britain brokered peace within months | confirmed (peace agreed March 1839; French withdrew 9 March 1839; Mexico agreed to pay 600,000) | calendar "MARCH 1839" |
+| Britain brokered peace within months | confirmed (peace agreed March 1839; French withdrew 9 March 1839; Mexico agreed to pay 600,000) | calendar showing only "MARCH 1839" (v2: no NOV 1838 flip) |
 | The war carried him back to power | confirmed in substance: the defence restored his reputation; he returned to office (command in 1838-39, dictator 1841) | |
 | He had the leg dug up and gave it a full state funeral | confirmed (exhumed and reburied with honours, 1842, procession to Mexico City) | |
 
@@ -24,3 +24,5 @@ Comic invention (pictures only, never narrated as fact): the éclair tray on the
 off a sword, the sack-vs-doll-shop scale, the scroll growing down the steps, the leg sitting in the sand and hopping,
 the ship in a bottle, the saluting coffin, the éclair sliding off into the sea. The exact set of Remontel's shop and
 the ship types are stylised.
+
+v2 revision (pictures only): the peace calendar shows only MARCH 1839; labels enlarged; added comic inventions: the officers tussling over the last cake, a gull stealing the fallen éclair. Spoken claims unchanged.
