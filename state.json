@@ -3019,7 +3019,7 @@
      "id": "ep49",
      "idea": "i44",
      "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
@@ -3189,10 +3189,14 @@
       [
        1796896909,
        "v1 failed the quality gate: automatic correction queued"
+      ],
+      [
+       1796896911,
+       "production v2 dispatched"
       ]
      ],
-     "stage": "assembly",
-     "dispatched_at": 1796895300,
+     "stage": null,
+     "dispatched_at": 1796896911,
      "stage_at": 1796895564,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48516030272",
      "run_id": "48516030272",
@@ -3204,10 +3208,8 @@
      }
     }
    },
-   "queue": [
-    "ep49"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep49",
    "last_ideas_date": "2026-12-10",
    "counter": 49,
    "ledger": [
