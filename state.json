@@ -3019,7 +3019,7 @@
      "id": "ep49",
      "idea": "i44",
      "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
@@ -3105,14 +3105,18 @@
       [
        1796895299,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1796895300,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1796895300
     }
    },
-   "queue": [
-    "ep49"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep49",
    "last_ideas_date": "2026-12-10",
    "counter": 49,
    "ledger": [
