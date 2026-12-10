@@ -233,7 +233,7 @@
   "ideas-1796893204-16": {
    "id": "ideas-1796893204-16",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796893204,
    "slot": 0,
@@ -724,6 +724,76 @@
      "created": 1796824868,
      "slot": 1,
      "date": "2026-12-09"
+    },
+    "i44": {
+     "title": "France Invaded Mexico Over Some Stolen Pastries",
+     "hook": "In 1838, France sent a battle fleet to Mexico, because soldiers had eaten a pastry cook's cakes ten years earlier.",
+     "concept": "In 1828 the French baker Monsieur Remontel claimed Mexican officers wrecked his Mexico City shop and ate his pastries without paying. In 1838 France added this to its list of complaints, blockaded Veracruz and bombarded the fort. General Santa Anna lost a leg to French cannon fire there. He later had the leg dug up and buried with full military honours, and he rode back to power on the war.",
+     "why": "The tiny cause and the huge response set up the joke. The leg funeral is an ending nobody sees coming, and it is also true. The Veracruz battle gives the minute a fast middle.",
+     "visuals": "1830s Mexico City bakery, a French fleet, a frigate, Veracruz fort, Santa Anna's dramatic missing leg. Jokes: warships lined up carrying a tray of éclairs; the claim form growing into a scroll of grievances; a leg in a tiny coffin with a full military funeral.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 88,
+     "id": "i44",
+     "status": "offered",
+     "created": 1796893242,
+     "slot": 0,
+     "date": "2026-12-10"
+    },
+    "i45": {
+     "title": "He Kept Fighting WWII Until 1974, Waiting for an Order",
+     "hook": "In 1974, a Japanese officer was still fighting World War Two in the Philippine jungle, twenty-nine years after it ended.",
+     "concept": "Lieutenant Hiroo Onoda was sent to Lubang Island in 1944 with orders never to surrender. He treated leaflets, newspapers and family appeals as enemy tricks. In 1974 a young traveller, Norio Suzuki, found him. Onoda would only stop when his old commander, now a bookseller, flew out and formally ordered him to. He handed over his sword, and the Philippine president pardoned him.",
+     "why": "Viewers want to know how anyone could miss the end of a war. Each failed rescue adds tension, and the bookseller's order is a strong, true punchline.",
+     "visuals": "Jungle hut, stacks of leaflets, a tiny calendar, a lone soldier in a tattered uniform, an old man in a bookshop. Jokes: Onoda reading a surrender leaflet through a magnifying glass and deciding it is fake; each year marked on a growing tally of sticks; the 'commander' arriving in a bookshop apron.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 84,
+     "id": "i45",
+     "status": "offered",
+     "created": 1796893242,
+     "slot": 0,
+     "date": "2026-12-10"
+    },
+    "i46": {
+     "title": "The Smell So Bad It Forced Parliament to Flee",
+     "hook": "In the summer of 1858, London stank so badly that members of Parliament ran out of the House of Commons holding handkerchiefs.",
+     "concept": "A hot summer baked the Thames, which was full of the city's sewage. The stench hit Parliament so hard that curtains were soaked in chloride of lime and MPs considered moving out of London. After years of delay, they passed the sewer bill in about 18 days. Engineer Joseph Bazalgette then built the sewer system that London still uses today.",
+     "why": "Everyone knows a smell they can't escape, and the powerful finally suffer from it. It ends with a useful, lasting fix, so the story has a clear payoff.",
+     "visuals": "Victorian Parliament, top-hatted MPs, the brown Thames, Bazalgette with huge plans. Jokes: green stink lines drawn with a ruler; MPs fleeing with hankies on their faces like bandits; the Prime Minister holding a lime-soaked curtain like a flag.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 80,
+     "id": "i46",
+     "status": "offered",
+     "created": 1796893242,
+     "slot": 0,
+     "date": "2026-12-10"
+    },
+    "i47": {
+     "title": "Italy's Cities Went to War Over a Stolen Wooden Bucket",
+     "hook": "In 1325, thousands of Italian soldiers fought a battle because some men from Modena stole a bucket from Bologna.",
+     "concept": "Modenese raiders sneaked into Bologna and took an oak bucket from a well. Bologna demanded it back, Modena refused, and the Battle of Zappolino followed in 1325. Modena won and kept the bucket. It is still displayed in Modena's Ghirlandina tower, and Bologna never got it back. A copy hangs in the tower too.",
+     "why": "The silly cause leads to a real battle, and the ending is true and checkable: you can still see the bucket today. The story is quick and has a clear villain and underdog.",
+     "visuals": "Medieval Italian city walls, knights, towers, a plain wooden bucket treated like treasure. Jokes: guards standing in front of a well with serious faces; an army marching with the bucket on a throne; the bucket in a glass case guarded by a tiny knight.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 75,
+     "id": "i47",
+     "status": "offered",
+     "created": 1796893242,
+     "slot": 0,
+     "date": "2026-12-10"
+    },
+    "i48": {
+     "title": "The Summer That Never Came and the Monster It Created",
+     "hook": "In 1816, snow fell in June, and a group of bored friends in Switzerland dared each other to write ghost stories.",
+     "concept": "The 1815 eruption of Mount Tambora darkened skies worldwide and caused the 'Year Without a Summer'. Stuck indoors by the rain at Lake Geneva, Lord Byron, Percy and Mary Shelley, and John Polidori held a ghost-story contest. Nineteen-year-old Mary Shelley dreamed up Frankenstein, and Polidori wrote the first modern vampire story. The volcano also affected crops and wider history.",
+     "why": "A volcano on the other side of the world creates two classic monsters. It has a clear cause and effect, a small cast, and a satisfying creative twist.",
+     "visuals": "Indonesian volcano, grey sky over Lake Geneva, a villa full of dramatic poets, Mary with her notebook. Jokes: a June snowman at a picnic; Byron declaring the challenge with huge drama; Mary's bolt-necked doodle appearing beside her candle.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 70,
+     "id": "i48",
+     "status": "offered",
+     "created": 1796893242,
+     "slot": 0,
+     "date": "2026-12-10"
     }
    },
    "batches": [
@@ -832,6 +902,21 @@
      "slot": 1,
      "date": "2026-12-09",
      "closed": "no reply: top-rated"
+    },
+    {
+     "id": "ideas-1796893204-16",
+     "ids": [
+      "i44",
+      "i45",
+      "i46",
+      "i47",
+      "i48"
+     ],
+     "at": 1796893242,
+     "reason": "daily",
+     "sent_at": 1796893242,
+     "slot": 0,
+     "date": "2026-12-10"
     }
    ],
    "episodes": {
@@ -2922,7 +3007,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-10",
-   "counter": 43,
+   "counter": 48,
    "ledger": [
     {
      "ep": "ep12",
