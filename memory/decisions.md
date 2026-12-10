@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-10 [all] Ponytail skill (official SKILL.md, full mode default, no hooks/scripts) installed at .claude/skills/ponytail/ and merged to main (user approved).
 - 2026-12-10 [MM] Studio credit cap raised 10,000 -> 60,000 ElevenLabs credits/month (user approved; account plan 120,000, ~95,000 left); $0 cash unchanged.
 - 2026-12-10 [MM] ElevenLabs balance reading not needed (user): the 401 from credits.py is accepted; productions rely on the studio's own monthly cap (10,000 credits).
 - 2026-12-10 [MM] Historical integration approved: ideas/scripts/production/gate use the history engine (channel2/history); old what-if videos retired unpublished; studio merged to main and runs from main; slots 09:00/14:00 ideas, 12:00/19:00 public; limits unchanged; never remake Prague (user uploaded it).
