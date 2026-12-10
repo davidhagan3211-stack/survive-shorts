@@ -256,7 +256,7 @@
   "ideas-1796911215-18": {
    "id": "ideas-1796911215-18",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796911215,
    "slot": 1,
@@ -817,6 +817,76 @@
      "created": 1796893242,
      "slot": 0,
      "date": "2026-12-10"
+    },
+    "i50": {
+     "title": "Britain Fooled Hitler With a Dead Man and a Fake Fiancée",
+     "hook": "In 1943, Britain dressed a corpse as a Royal Marine officer, chained a briefcase to him, and dropped him in the sea off Spain.",
+     "concept": "MI5 planners Ewen Montagu and Charles Cholmondeley invented 'Major William Martin', giving him love letters, theatre ticket stubs, an overdue bill and a photo of a fiancée (really an MI5 clerk). Spanish officials passed the briefcase's fake plans, which pointed to an Allied invasion of Greece, to the Germans. Hitler moved forces away from Sicily, and the real landing in July 1943 met far less resistance. The twist ending: Churchill's cable read 'Mincemeat swallowed whole', and the man's real name stayed secret until 1996.",
+     "why": "A heist-style con with a ticking plan, tiny believable details and a payoff at the invasion. Viewers want to see whether the spies get caught, then get the ironic name reveal at the end.",
+     "visuals": "1940s London war-room and a Spanish beach in flat 2D. Gags: the fake fiancée photo with a tiny 'MI5 clerk' badge, the planners fussing over a bank overdraft letter to make him believable, and a German officer holding the briefcase upside down with a huge magnifying glass. The final shot is a gravestone with the real name added.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 90,
+     "id": "i50",
+     "status": "offered",
+     "created": 1796911279,
+     "slot": 1,
+     "date": "2026-12-10"
+    },
+    "i51": {
+     "title": "A Giraffe Arrived in China and Was Declared a Unicorn",
+     "hook": "In 1414, a giraffe walked into the Chinese emperor's court, and the whole palace bowed to it as a mythical unicorn.",
+     "concept": "The Sultan of Bengal sent a giraffe as a gift to the Yongle Emperor, whose treasure fleets under Zheng He were making China a diplomatic power. Court officials matched the animal to the 'qilin' of legend, a sign of a virtuous ruler, and they wrote poems and had it painted. The emperor, who needed all the legitimacy he could get, accepted the praise. Ending: the court painting by Shen Du survives, and the giraffe was the star of the diplomatic world's first zoo craze.",
+     "why": "It is a fish-out-of-water comedy with an escalating cast of flattering courtiers. The twist is that everyone knows it is a giraffe but nobody says so.",
+     "visuals": "A red-and-gold Ming palace, giraffe ducking under a doorway, courtiers bowing lower and lower. Gags: a scholar holding a unicorn-description scroll up against the giraffe's long neck, a tall hat that doesn't reach its knees, and the emperor trying to look like it was all his plan.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 84,
+     "id": "i51",
+     "status": "offered",
+     "created": 1796911279,
+     "slot": 1,
+     "date": "2026-12-10"
+    },
+    "i52": {
+     "title": "Two Girls Fooled Sherlock Holmes's Creator With Paper Fairies",
+     "hook": "In 1917, two English cousins photographed fairies at the bottom of the garden, and the creator of Sherlock Holmes believed them.",
+     "concept": "Elsie Wright, 16, and Frances Griffiths, 9, made photos in Cottingley, Yorkshire, using paper cut-outs copied from a children's book. Arthur Conan Doyle publicised them in The Strand in 1920 and Kodak experts could not find evidence of tampering. Millions believed the pictures for decades. Only in 1983 did the women admit they were fakes, though Frances insisted the last photograph was real.",
+     "why": "It is a David-and-Goliath prank where kids outsmart experts. Viewers stay to see how the fakes were made and for the last twist that one cousin never gave up.",
+     "visuals": "A 1910s Yorkshire garden, a box camera, paper fairies on hatpins. Gags: Conan Doyle examining a photo with a giant magnifying glass while the hatpin shows, the girls with straight faces at a stream, and a Kodak expert declaring 'Genuine' while a paper fairy winks.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 80,
+     "id": "i52",
+     "status": "offered",
+     "created": 1796911279,
+     "slot": 1,
+     "date": "2026-12-10"
+    },
+    "i53": {
+     "title": "A King Gave Away So Much Gold That Cairo's Money Crashed",
+     "hook": "In 1324, a king from Mali rode into Cairo and gave away so much gold that its value collapsed for over a decade.",
+     "concept": "Mansa Musa of the Mali Empire travelled to Mecca on pilgrimage with a huge caravan carrying gold and gave it to the poor and spent it in Cairo's markets. Gold flooded the city and, according to the historian al-Umari, its price fell and stayed low for about twelve years. Musa ran short and had to borrow money for the trip home. Ending: he returned with scholars and architects who helped build Timbuktu into a centre of learning.",
+     "why": "It is a super-rich cartoon king, a funny economic accident, and a surprising end where the biggest spender had to borrow. The twist lands in the last ten seconds.",
+     "visuals": "Golden-sand Sahara caravan, Cairo's busy market, camels piled with gold bars. Gags: a gold price chart falling off the screen, merchants with too much gold to carry, and the king's pockets turned inside out as he asks a moneylender for a loan.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 76,
+     "id": "i53",
+     "status": "offered",
+     "created": 1796911279,
+     "slot": 1,
+     "date": "2026-12-10"
+    },
+    "i54": {
+     "title": "San Francisco Had an Emperor, and Everyone Went Along With It",
+     "hook": "In 1859, a bankrupt man walked into a San Francisco newspaper office and declared himself Emperor of the United States.",
+     "concept": "Joshua Norton lost his fortune in a rice speculation, then proclaimed himself Emperor Norton I and ordered Congress dissolved. Instead of locking him up, the city embraced him: restaurants gave him free meals, theatres kept seats for him, and he printed his own money that shops actually accepted. When he died in 1880, thousands lined the streets for his funeral. Ending: his ideas for a bridge across San Francisco Bay came true decades later.",
+     "why": "A funny, warm underdog story and the gentle punchline that a city decided to play along. Viewers stay to see how far the joke goes.",
+     "visuals": "Gold Rush San Francisco, a faded blue uniform with huge epaulettes and a feathered hat. Gags: police saluting him, a waiter bowing before the 'imperial' meal, and a restaurant sign saying 'Emperor's Table, Reserved' next to his money, a paper note that reads '50 cents'.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 70,
+     "id": "i54",
+     "status": "offered",
+     "created": 1796911279,
+     "slot": 1,
+     "date": "2026-12-10"
     }
    },
    "batches": [
@@ -941,6 +1011,21 @@
      "slot": 0,
      "date": "2026-12-10",
      "closed": "you picked #1"
+    },
+    {
+     "id": "ideas-1796911215-18",
+     "ids": [
+      "i50",
+      "i51",
+      "i52",
+      "i53",
+      "i54"
+     ],
+     "at": 1796911279,
+     "reason": "daily",
+     "sent_at": 1796911280,
+     "slot": 1,
+     "date": "2026-12-10"
     }
    ],
    "episodes": {
@@ -3298,7 +3383,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-10",
-   "counter": 49,
+   "counter": 54,
    "ledger": [
     {
      "ep": "ep12",
