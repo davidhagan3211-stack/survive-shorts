@@ -3394,7 +3394,7 @@
      "id": "ep55",
      "idea": "i50",
      "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
@@ -3483,14 +3483,18 @@
       [
        1796914991,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1796914993,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1796914993
     }
    },
-   "queue": [
-    "ep55"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep55",
    "last_ideas_date": "2026-12-10",
    "counter": 55,
    "ledger": [
