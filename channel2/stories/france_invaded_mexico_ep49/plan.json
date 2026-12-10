@@ -1,0 +1,21 @@
+{
+ "_doc": "Minute Mayhem history episode (automatic production).",
+ "engine": "history",
+ "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
+ "narration": "In 1838, France sent a fleet of warships to Mexico over some stolen pastries. A French pastry cook, Monsieur Remontel, said Mexican officers had looted his shop. Legend says they ate the cakes. He demanded sixty thousand pesos. The shop was worth under one thousand. So he complained to the king of France. The king added it to a list of grievances. Total bill: six hundred thousand pesos. So French warships blockaded the coast. On the twenty-seventh of November, they bombarded the fortress at Veracruz. General Santa Anna led the defence. A cannon shot shattered his leg. Doctors cut it off. Britain brokered peace within months. And Santa Anna? The war carried him back to power. Then he had the leg dug up, and gave it a full state funeral. A leg. With a parade. So in 1838, a whole fleet crossed an ocean, over some pastries.",
+ "voice_text": "[dramatic] In 1838, France sent a fleet of warships to Mexico over some stolen pastries. [storytelling] A French pastry cook, Monsieur Remontel, said Mexican officers had looted his shop. [amused] Legend says they ate the cakes. [matter-of-fact] He demanded sixty thousand pesos. [deadpan] The shop was worth under one thousand. [curious] So he complained to the king of France. [dry] The king added it to a list of grievances. [building tension] Total bill: six hundred thousand pesos. [dramatic] So French warships blockaded the coast. On the twenty-seventh of November, they bombarded the fortress at Veracruz. [serious] General Santa Anna led the defence. A cannon shot shattered his leg. [pause] Doctors cut it off. [matter-of-fact] Britain brokered peace within months. [curious] And Santa Anna? [dry] The war carried him back to power. [amazed] Then he had the leg dug up, and gave it a full state funeral. [deadpan] A leg. With a parade. [amused] So in 1838, a whole fleet crossed an ocean, over some pastries.",
+ "sources": [
+  {
+   "claim": "Remontel, a French pastry cook, said Mexican officers looted his shop; he asked 60,000 pesos for a shop valued at under 1,000; he appealed to King Louis-Philippe; France demanded 600,000 pesos; blockade of Gulf ports 1838; French warships bombarded the Veracruz fortress San Juan de Ulúa on 27 Nov 1838; Santa Anna's leg wounded by grapeshot and amputated; 1842 exhumed and given an elaborate state funeral; British-brokered peace and Mexico agreed to pay 600,000 pesos; French withdrew 9 March 1839",
+   "url": "https://www.history.com/articles/pastry-war-france-mexico"
+  },
+  {
+   "claim": "Remontel's shop in Tacubaya looted by officers; war ran 27 Nov 1838 to 9 March 1839; Rear Admiral Baudin led the fleet; Santa Anna wounded by grapeshot and leg buried with military honours (the Wikipedia article dates the looting to 1832, other accounts to 1828, so the script gives no year for it)",
+   "url": "https://en.wikipedia.org/wiki/Pastry_War"
+  },
+  {
+   "claim": "Santa Anna's leg shattered by French fire at Veracruz and amputated; congress placed him in command and crowds cheered; he became supreme dictator in 1841",
+   "url": "https://www.historynet.com/santa-anna-rides-againand"
+  }
+ ]
+}
