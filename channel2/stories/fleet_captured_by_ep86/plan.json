@@ -1,0 +1,21 @@
+{
+ "_doc": "Minute Mayhem history episode (automatic production).",
+ "engine": "history",
+ "title": "The Fleet Captured by Cavalry (1795)",
+ "narration": "In January 1795, French horsemen rode across the sea and captured a fleet. That winter was brutal. The Dutch navy, about fourteen warships, sat frozen in the ice at Den Helder. French hussars were close. The old story says they wrapped their horses' hooves in cloth, to creep across the ice. Legend says sailors woke up to find cavalry beside their ships. But here's the twist. Nobody fired a shot. The Dutch ruler had already fled, and the fleet had been ordered not to resist the French. So the captain talked. Historians argue about the rest. One says only a few hussars came, to negotiate. Accounts vary. But days later, the crews swore to follow French orders. It is the only known time cavalry captured a fleet. Beaten not by cannon, but by cold. In 1795, French horsemen rode across the sea, and captured a fleet.",
+ "voice_text": "[dramatic] In January 1795, French horsemen rode across the sea and captured a fleet. [deadpan] That winter was brutal. [storytelling] The Dutch navy, about fourteen warships, sat frozen in the ice at Den Helder. [building tension] French hussars were close. [conspiratorial] The old story says they wrapped their horses' hooves in cloth, to creep across the ice. [pause] [amused] Legend says sailors woke up to find cavalry beside their ships. [curious] But here's the twist. [deadpan] Nobody fired a shot. [matter-of-fact] The Dutch ruler had already fled, and the fleet had been ordered not to resist the French. [dry] So the captain talked. [serious] Historians argue about the rest. One says only a few hussars came, to negotiate. [matter-of-fact] Accounts vary. [serious] But days later, the crews swore to follow French orders. [amazed] It is the only known time cavalry captured a fleet. [deadpan] Beaten not by cannon, but by cold. [dramatic] In 1795, French horsemen rode across the sea, and captured a fleet.",
+ "sources": [
+  {
+   "claim": "Night of 23 January 1795: French 8th Hussars under de Winter/Lahure reached the Dutch fleet at Nieuwediep near Den Helder, frozen in; about 14 warships; hooves covered with fabric (traditional account); Dutch ordered on 21 January not to resist; Stadtholder fled, Batavian Republic proclaimed 19 Jan; no casualties; de Jonge's revisionist view that only a few hussars crossed to negotiate",
+   "url": "https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder"
+  },
+  {
+   "claim": "Only known case of cavalry capturing a fleet; no battle or shots; crews swore an oath to follow French orders days later while keeping the Dutch flag",
+   "url": "https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/"
+  },
+  {
+   "claim": "Popular account vs. de Jonge: Dolfijn log of hussars crossing the ice; no authentic references to hostilities; 21 January order of the Council of State of Holland not to resist; Stadtholder fled 18 January; oath five days later; accounts differ on ship count and details",
+   "url": "https://www.napoleon-series.org/military-info/battles/c_jonge.html"
+  }
+ ]
+}
