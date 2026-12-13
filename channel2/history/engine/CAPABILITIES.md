@@ -71,6 +71,30 @@ episode used to copy (word timing, 3-word captions with key words in colour, sho
   - Kinds: argue, whisper, handover (with `prop(c,x,y,k)` passed hand to hand), shove, handshake, conspire, accuse, plead.
 - `blend(actA, actB, k)`: eased transitions between poses (no popping).
 
+## Motion and composition kit 2 (NEW, stage 4): `engine/motion.js`
+- **Timing:**
+  - `steps(t, 12)`: characters on twos while the camera stays smooth.
+  - `sakuga(t, at, 10)`: on threes, then smooth from the climax.
+  - `spring(t, at, freq, damp)`: overshoot keyframes for hops, lunges, pops and landings.
+  - `windup(t, at)`: a trembling hold before a strike. `squash(t, at)` returns `[sx, sy]` for landings.
+- **Impact grammar:**
+  - `impactFrame(c, t, at, x, y)`: a 2-frame ink-invert with focus lines. A climax marker: at most 2 per film.
+  - `focusLines(c, x, y, k, seed)` (manga speed lines), `motionArcs(c, x, y, r, a0, a1, k)`.
+  - `knockOff(t, at)` returns `{x, y, rot}` for a hat or object flying off and back.
+- **Depth:** `layers(c, cam, [{d, draw, blur, haze, sat}])`: multi-plane parallax. Far layers d about 0.3 with blur and haze, the action plane d = 1 sharp, near foreground d about 1.6 with blur.
+- **Comic panels:** `panels(c, LAYOUT.two|three|bigTop|side, [fn...], {k})` for parallel scenes, before/after and reaction splits.
+- Bullet-time = `time: freeze(at)` plus a camera move (the camera keeps real time). Pull-back isolation = `camMove` out while `darkness()` shrinks to one light.
+
+## Board-game maps (NEW, stage 4): `engine/mapfx.js`
+Territory changes by a physical action, never a plain recolour.
+- `ringOf(geom, P)` and `centerOf(ring)` locate a region.
+- `patch(c, path, ring, 'flat'|'lift'|'slap'|'peel', k, {col, dashed})`: lift and slap move the region as a piece of paper; its shadow shows the height.
+- `slapFX(c, x, y, k)`: scraps and an ink burst on landing.
+- `cutLine(c, ring, k, {t})` cuts along a border with `scissors(...)`.
+- `token(c, pts, k, {hops, col})`: a game piece hopping along a route.
+- `plantFlag(c, x, y, k, cols, {t, s, horizontal})`.
+- Colour rule: a new patch is one step lighter or darker than its owner's colour. Serious or violent moments get no comedy: use a darker grade.
+
 ## Variety rules (so reusable parts don't make every episode look the same)
 - Vary the seed, colours, position and timing every time. Never copy a whole shot from another episode.
 - At most 2 uses of the same backdrop kind and the same transition kind per episode. Rotate the crowd reactions.

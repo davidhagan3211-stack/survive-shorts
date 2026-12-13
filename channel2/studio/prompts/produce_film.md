@@ -36,7 +36,9 @@ standard, not its meter, its opening layout or its sets. Rule 18: at least a thi
 hand or key object about half the frame), dramatic colour/light backgrounds, low/high/top-down/over-the-shoulder angles. Rule 19: a signature shot, at least four camera moves, one held
 breath, at most ~3 whole-frame impacts, and at least 4 of 6 choices different from the last three episodes. Rule 20:
 perspective interiors (room(), new angle per shot, foreground objects), motivated light and shadows (light.js),
-suspense through darkness and silhouettes, face-to-face choreography (duo()); show, don't diagram.
+suspense through darkness and silhouettes, face-to-face choreography (duo()); show, don't diagram. Maps change by
+physical actions (mapfx.js: cut, lift, slap, peel, tokens, flags); acting with spring/squash/windup, impact frames
+(max 2), multi-plane depth (motion.js layers) and comic panels where a split shows parallel action.
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg
