@@ -127,3 +127,41 @@ V2 answer: a permanent library, so an episode becomes choreography data instead 
 - The rewind is understood only by its visual effect (icon + scan lines), with no text.
 
 **Unattended suitability:** better than PoC 1. Moves and reactions are named, so a written plan maps almost 1:1 onto library calls, and the timings drive the shots (shot boundaries are read from the actor timeline). Sets come from the kit. It still needs a still-frame review pass: three fixes were needed here (roof fill hid the facade, crowd covered Pip, the clone cap starved the tag). The audit catches darkness and text, but not "hero hidden". A suggested gate addition is a hero-visibility check: a dry-run of the hero's joints against the drawn crowd.
+
+## V3 (owner brief 2026-12-13: PoC 2 scored ~72/100; "exceptional professional animation, not a basic 2D platform game")
+
+No new demonstration (owner: not until production efficiency is established). Reusable capabilities only, checked with
+cheap stills (`episodes/stick_lab.js`, a permanent motion-study sheet: ghost poses along each move's arc).
+
+**What was built** (all additions; PoC 1 and 2 render exactly as before, checked):
+- **Rig** (`stick.js`):
+  - `solid` volume silhouette: tapered thick limbs, a capsule torso, round hands, shoe feet.
+  - `knockout` sticker outline: the figure is drawn first, wider, in one colour. Overlapping crowds and busy backgrounds stay readable. Faces, the tuft and the scarf are unchanged.
+- **Looks** (`LOOK.hero` / `LOOK.clone`): the hero is near-black with a bright orange scarf and a cream outline. Clones are blue-grey with a muted scarf. The main character can be told apart at a glance.
+- **Physics-timed `leap`:**
+  - Air time comes from gravity and the apex height. The anticipation crouch and the arm swing-back scale with the jump size, and the arms drive up at take-off.
+  - Landing compression depends on impact speed and settles with a spring overshoot.
+  - Air shapes: stride, tuck, dive, star. Flips. Landings: stick, roll-out, faceplant.
+- **Parkour:** `vault` (hand plant on the obstacle), `wallKick` (foot plant, push-off the other way), `ledge` (grab, hang wobble, mantle).
+- **Physical comedy:** `bonk` (head squash, snap-back recoil, dizzy), `trip` (windmill arms, faceplant, legs wobble), `getUp`.
+- **Camera** `follow`: a deterministic operator. It trails the actor (averaged over a lag), leads the direction of travel, and shakes on landings in proportion to impact speed.
+- **Crowds** `spots`: well-spaced jittered-grid positions, front rows drawn last. This avoids stacked limbs; the knockout outline separates the rest.
+- Code: stickmove.js +105 lines (300 total), stick.js +7 (132), stick_lab.js 51.
+
+**Still weak (honest):** the vault's leg swing-through, the roll's contact with the ground, and the ledge mantle are readable but simple. There are no secondary-character interactions yet (grab, throw, carry another stickman). Faces are still the plain-head style, not the reference art's look. Lighting is still flat on the figures (no rim light).
+
+## Measured cost of both demonstrations (and this round)
+
+| | PoC 1 Button | PoC 2 Clone | V3 capabilities (no demo) |
+|---|---|---|---|
+| Claude (this interactive Opus session; transcript, Opus-weighted eq) | 26 calls, 83k out, 8.0M cache-read = **3.8 eq** | 36 calls, 67k out, 6.2M cache-read = **3.4 eq** | ~2.0 eq so far (stills only) |
+| render (container, full video) | 55 s for 26.5 s | 89 s for 32.1 s | 0 (stills: ~3 s each) |
+| cash / ElevenLabs | $0 / 0 | $0 / 0 | $0 / 0 |
+| for comparison, an automated production video | MM ~0.8 eq; ATW ~1.5 eq (measured) | | |
+
+The demos cost **2-5x an automated production video**. The cause is mostly context, not animation: each call re-reads ~250k cached tokens of a very long session.
+
+**Production efficiency (estimate, NOT measured):** a stickman episode written by one automated pass would compose library moves into choreography data from a compact library index, rather than reading the source. Then come deterministic stills, the audit and a single score pass.
+- By analogy with ATW's measured draft (0.83-1.05) and score (0.10) passes, it should land around **1-1.5 eq per video**.
+- Rendering is ~90 s per 30 s video in the container.
+- Measuring it needs one real automated dry-run pass, which spends ~1 eq. Waiting for the owner's go-ahead.

@@ -192,3 +192,4 @@ for direction).
   - `drawActors` (depth sort, perspective, pop-in), `popBurst`, `cloneCascade` ("every time X, a Y appears").
 - `stickset.js`: palettes (dusk, candy), skyGrad, sun, clouds, skyline (parallax, lit windows), room (one-point perspective, window view, lamp pool, rug, bulge), lightShaft, lightPool, facade, roof, washLine, trampoline, balloon, bunting, haze, rimGlow, contactShadow.
 - Reference: `episodes/every_jump_clone.js`. Report: `empire/STICKMAN_DIVISION.md` (V2).
+- V3 (2026-12-13, Tested on stills): stick.js `solid` + `knockout`; stickmove.js `leap` (physics-timed; stride/tuck/dive/star, flips, stick/roll/faceplant), `vault`, `wallKick`, `ledge`, `bonk`, `trip`, `getUp`, `follow` (camera operator), `spots` (crowd layout), `LOOK.hero/clone`. Review sheet: `episodes/stick_lab.js` (stills only).

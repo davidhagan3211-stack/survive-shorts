@@ -28,7 +28,12 @@ export function ik2(ax, ay, tx, ty, L1, L2, bend = 1) {
 
 export function stick(c, p) {
   p = { ...p };
-  const h = p.h || 600, ink = p.ink || STICK_INK, lw = (p.lw || 0.034) * h, f = p.flip ? -1 : 1;
+  // knockout outline (sticker edge): the same figure drawn first in one colour and wider, so overlapping crowds and busy
+  // backgrounds stay readable (p.knockout = colour, p.koW = extra width as a share of h)
+  if (p.knockout && !p._ko && !p.dryRun) stick(c, { ...p, _ko: true, ink: p.knockout, farInk: p.knockout, scarf: p.knockout, headCol: p.knockout, shadow: false, wet: 0, point: false });
+  const h = p.h || 600, ink = p.ink || STICK_INK, f = p.flip ? -1 : 1, ko = p._ko ? (p.koW ?? 0.03) * h : 0;
+  // p.solid: volume silhouette (tapered thick limbs, capsule torso, round hands, shoe feet); else the thin classic line
+  const lw = (p.solid ? 0.072 : (p.lw || 0.034)) * h + ko, wLow = p.solid ? 0.8 : 1, wArm = p.solid ? 0.78 : 0.92, wT = p.solid ? (0.13 * h + ko) : lw * 1.12;
   const pose = { lean: 0, tilt: 0, armL: [0.25, -0.2], armR: [0.15, -0.25], legL: [0.12, -0.05], legR: [-0.12, -0.05], ...(p.pose || {}) };
   const LL = h * 0.24, AL = h * 0.18, T = h * 0.3, R = h * 0.105 * (p.hr || 1), NECK = h * 0.03, lean = pose.lean;
   const toL = ([wx, wy]) => [(wx - p.x) * f, wy];                                       // world -> local x (feet origin)
@@ -61,33 +66,35 @@ export function stick(c, p) {
   if (p.shadow !== false) { const sh = clamp(1 - (-hy - drop) / (h * 1.6), 0.25, 1); c.beginPath(); c.ellipse(p.x + hx * f, p.shadowY ?? p.y, h * 0.2 * sh, h * 0.028 * sh, 0, 0, TAU); c.fillStyle = `rgba(20,20,30,${0.22 * sh})`; c.fill(); }
   c.save(); c.translate(p.x, p.y); c.scale(f * sq[0], sq[1]); if (rot) { c.translate(piv[0], piv[1]); c.rotate(rot); c.translate(-piv[0], -piv[1]); }
   c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = ink;
-  const seg = (x, y, a, L1, L2, w) => { const kx = x + Math.sin(a[0]) * L1, ky = y + Math.cos(a[0]) * L1; c.beginPath(); c.moveTo(x, y); c.lineTo(kx, ky); c.lineTo(kx + Math.sin(a[1]) * L2, ky + Math.cos(a[1]) * L2); c.lineWidth = w; c.stroke(); return [kx + Math.sin(a[1]) * L2, ky + Math.cos(a[1]) * L2]; };
+  const seg = (x, y, a, L1, L2, w) => { const kx = x + Math.sin(a[0]) * L1, ky = y + Math.cos(a[0]) * L1, ex = kx + Math.sin(a[1]) * L2, ey = ky + Math.cos(a[1]) * L2;
+    c.beginPath(); c.moveTo(x, y); c.lineTo(kx, ky); c.lineWidth = w; c.stroke(); c.beginPath(); c.moveTo(kx, ky); c.lineTo(ex, ey); c.lineWidth = w * wLow + (wLow < 1 ? ko * (1 - wLow) : 0); c.stroke(); return [ex, ey]; };
+  const shoe = (fx, fy, w) => { if (p.solid) { c.beginPath(); c.ellipse(fx + h * 0.03, fy - w * 0.1, h * 0.055 + ko / 2, w * 0.45, 0, 0, TAU); c.fillStyle = c.strokeStyle; c.fill(); } else { c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx + h * 0.045, fy); c.lineWidth = w; c.stroke(); } };
   // far limbs a touch lighter for depth
   c.globalAlpha = p.alpha ?? 1; c.strokeStyle = p.farInk || '#3a3d52';
-  const fL = seg(hx, hy, aL, LL, LL, lw); const hL = seg(shx, shy, aAL, AL, AL, lw * 0.92);
-  c.beginPath(); c.moveTo(fL[0], fL[1]); c.lineTo(fL[0] + h * 0.045, fL[1]); c.lineWidth = lw; c.stroke();
-  c.beginPath(); c.arc(hL[0], hL[1], lw * 0.62, 0, TAU); c.fillStyle = c.strokeStyle; c.fill();
+  const fL = seg(hx, hy, aL, LL, LL, lw); const hL = seg(shx, shy, aAL, AL, AL, lw * wArm);
+  shoe(fL[0], fL[1], lw);
+  c.beginPath(); c.arc(hL[0], hL[1], lw * (p.solid ? 0.55 : 0.62), 0, TAU); c.fillStyle = c.strokeStyle; c.fill();
   c.strokeStyle = ink;
-  c.beginPath(); c.moveTo(hx, hy); c.lineTo(shx, shy); c.lineWidth = lw * 1.12; c.stroke();                        // spine
+  c.beginPath(); c.moveTo(hx, hy); c.lineTo(shx, shy); c.lineWidth = wT; c.stroke();                               // spine / torso capsule
   // scarf: knot at the neck, tail trailing behind with follow-through (p.wind = how much it streams)
   if (p.scarf !== false) { const sc = p.scarf || '#ef6a2e', wind = p.wind ?? 0.2, tt = p.t || 0, kx = shx + Math.sin(lean) * NECK * 0.4, ky = shy - Math.cos(lean) * NECK * 0.4;
     c.beginPath(); c.ellipse(kx, ky, R * 0.62, R * 0.24, lean, 0, TAU); c.fillStyle = sc; c.fill(); c.lineWidth = lw * 0.35; c.stroke();
     c.beginPath(); c.moveTo(kx - R * 0.3, ky); for (let i = 1; i <= 6; i++) { const q = i / 6; c.lineTo(kx - R * (0.3 + q * (0.6 + wind * 2.2)), ky + R * q * (1.6 - wind * 1.5) + Math.sin(tt * 14 + i) * R * 0.18 * (0.3 + wind) * q); }
-    c.lineWidth = R * 0.42; c.strokeStyle = sc; c.stroke(); c.strokeStyle = ink; }
+    c.lineWidth = R * 0.42 + ko; c.strokeStyle = sc; c.stroke(); c.strokeStyle = ink; }
   const fR = seg(hx, hy, aR, LL, LL, lw);
-  c.beginPath(); c.moveTo(fR[0], fR[1]); c.lineTo(fR[0] + h * 0.045, fR[1]); c.lineWidth = lw; c.stroke();
+  shoe(fR[0], fR[1], lw);
   // head (+ face)
   c.save(); c.translate(hcx, hcy); c.rotate(hd);
   if (p.headSq) c.scale(p.headSq[0], p.headSq[1]);
-  c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fillStyle = p.headCol || '#fffdf7'; c.fill(); c.lineWidth = lw * 0.95; c.stroke();
+  c.beginPath(); c.arc(0, 0, R + (p._ko ? ko * 0.5 : 0), 0, TAU); c.fillStyle = p.headCol || '#fffdf7'; c.fill(); c.lineWidth = (p.solid ? 0.034 * h : lw * 0.95) + ko; c.stroke();
   // signature tuft (three orange strands); flattens when wet
-  if (p.tuft !== false) { const wet = p.wet || 0, tt = p.t || 0; c.strokeStyle = p.scarf || '#ef6a2e'; c.lineWidth = lw * 0.7;
+  if (p.tuft !== false) { const wet = p.wet || 0, tt = p.t || 0; c.strokeStyle = p.scarf || '#ef6a2e'; c.lineWidth = (p.solid ? 0.03 * h : lw * 0.7 - ko) + ko;
     for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(i * R * 0.18, -R * 0.95); c.quadraticCurveTo(i * R * 0.35 + R * 0.25 * (1 - wet), -R * (1.45 - wet * 0.5), i * R * 0.5 + R * (0.1 + wet * 0.5) + Math.sin(tt * 6 + i) * R * 0.04, -R * (1.6 - wet * 0.9) + wet * R * 0.4); c.stroke(); }
     c.strokeStyle = ink; }
-  face(c, R, lw, p.expr || 'neutral', p.gaze || [0.35, 0], p.t || 0, p.blink);
+  if (!p._ko) face(c, R, p.solid ? 0.034 * h : lw, p.expr || 'neutral', p.gaze || [0.35, 0], p.t || 0, p.blink);
   c.restore();
-  const hR = seg(shx, shy, aAR, AL, AL, lw * 0.95);
-  c.beginPath(); c.arc(hR[0], hR[1], lw * 0.66, 0, TAU); c.fillStyle = ink; c.fill();
+  const hR = seg(shx, shy, aAR, AL, AL, lw * (p.solid ? wArm : 0.95));
+  c.beginPath(); c.arc(hR[0], hR[1], lw * (p.solid ? 0.58 : 0.66), 0, TAU); c.fillStyle = ink; c.fill();
   if (p.point) { c.beginPath(); c.moveTo(hR[0], hR[1]); c.lineTo(hR[0] + Math.sin(aAR[1]) * lw * 2.2, hR[1] + Math.cos(aAR[1]) * lw * 2.2); c.lineWidth = lw * 0.55; c.stroke(); }
   if (p.wet) for (let i = 0; i < 6; i++) { const q = ((p.t || 0) * 1.6 + i / 6) % 1, sx = lerp(-R, R, (i * 0.37) % 1) + hcx, sy = hcy + R + q * h * 0.7; c.beginPath(); c.ellipse(sx, sy, lw * 0.35, lw * 0.6, 0, 0, TAU); c.fillStyle = `rgba(90,160,230,${p.wet * (1 - q)})`; c.fill(); }
   c.restore();

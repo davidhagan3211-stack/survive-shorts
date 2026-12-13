@@ -109,6 +109,86 @@ export function actor(o = {}) {
       return { ...ground({ ...s, x: toX, y: toY, face: dir > 0 ? 'r' : 'l' }, 'crouch'), hipH: lerp(1.25, 1.88, ease.out(k)), sq: [1 + 0.18 * sq, 1 - 0.2 * sq], expr: op.landExpr || 'determined', pose: { lean: lerp(0.5, 0.05, k), tilt: 0, armL: [lerp(1.6, 0.25, k), 0.3], armR: [lerp(1.8, 0.15, k), 0.3] } };
     }, s => ({ ...ground({ ...s, x: toX, y: toY, face: dir > 0 ? 'r' : 'l' }, 'stand'), expr: op.landExpr || 'determined' }));
   };
+  // LEAP: the physics-timed jump (V3). Air time comes from gravity and the apex height, so big jumps take longer and
+  // land harder; anticipation depth and length scale with the jump; arms swing back in the crouch and drive up at
+  // take-off; the landing compresses by impact speed and settles with a spring. op: { apex (px above the higher
+  // ground), shape: 'stride'|'tuck'|'dive'|'star', flip (turns, + forward), twist, land: 'stick'|'roll'|'faceplant',
+  // expr, landExpr, noEvent }. Returns the actor; A.events gets takeoff/land (land carries v = impact speed).
+  A.leap = (toX, toY, op = {}) => {
+    const s0 = last, g = 3200 * A.h / 520, dir = Math.sign(toX - s0.x) || (s0.face === 'l' ? -1 : 1), up = Math.max(0, s0.y - toY);
+    const apex = op.apex ?? Math.max(60, Math.abs(toX - s0.x) * 0.22) + up, vy0 = Math.sqrt(2 * g * apex), tu = vy0 / g, td = Math.sqrt(2 * Math.max(1, apex - up + Math.max(0, toY - s0.y)) / g);
+    const air = tu + td, big = clamp(apex / 400), ant = op.ant ?? 0.1 + 0.12 * big, vImp = g * td, comp = clamp(vImp / 2600), land = op.land === 'roll' ? 0.55 : op.land === 'faceplant' ? 0.9 : 0.14 + 0.2 * comp;
+    const face = dir > 0 ? 'r' : 'l', shape = op.shape || (op.flip ? 'tuck' : Math.abs(toX - s0.x) > 250 ? 'stride' : 'tuck');
+    if (!op.noEvent) A.events.push({ kind: 'takeoff', t: A.cur + ant, x: s0.x, y: s0.y }, { kind: 'land', t: A.cur + ant + air, x: toX, y: toY, v: vImp });
+    const crouch = { feet: [-90, 80], hipH: lerp(1.6, 1.15, big), pose: { lean: 0.35 + 0.25 * big, tilt: -0.15, armL: [-1.1 - 0.4 * big, 0.5], armR: [-0.9 - 0.4 * big, 0.5] } };
+    return add(ant + air + land, (lt, s) => {
+      if (lt < ant) { const k = ease.io(lt / ant); return blendState(s, { ...ground(s, crouch), face, sq: [1 + 0.08 * k * big, 1 - 0.1 * k * big], expr: op.expr || 'determined' }, k); }
+      if (lt < ant + air) { const ta = lt - ant, k = ta / air, x = lerp(s.x, toX, k), hy = s.y - L * 1.85 - (vy0 * ta - 0.5 * g * ta * ta);
+        const out = clamp(ta / 0.12), q = Math.sin(clamp(k) * Math.PI), rot = (op.flip || 0) * TAU * ease.io(clamp((k - 0.1) / 0.8)) + (shape === 'dive' ? 1.1 * q : 0);
+        const P = shape === 'stride' ? { lean: 0.3, tilt: -0.1, armL: [lerp(2.9, -0.8, q), 0.6], armR: [lerp(2.9, 1.9, q), 0.3], legL: [lerp(-0.3, 1.5, q), lerp(-0.2, -1.6, q)], legR: [lerp(-0.2, -0.9, q), lerp(-0.1, -1.3, q)] }
+          : shape === 'star' ? { lean: 0, tilt: -0.2, armL: [lerp(2.9, 2.2, q), 0], armR: [lerp(2.9, -2.2, q), 0], legL: [0.7 * q, 0], legR: [-0.7 * q, 0] }
+          : shape === 'dive' ? { lean: 0.2, tilt: -0.2, armL: [2.9, 0], armR: [2.9, 0], legL: [-0.2, 0], legR: [-0.35, 0] }
+          : { lean: 0.2, tilt: -0.1, armL: [lerp(2.8, 1.3, q), lerp(0.2, 1.2, q)], armR: [lerp(2.9, 1.5, q), lerp(0.2, 1.1, q)], legL: [lerp(0.2, 1.8, q), lerp(-0.1, -2.3, q)], legR: [lerp(-0.1, 1.5, q), lerp(-0.1, -2.2, q)] };
+        return { x, y: Math.max(s.y, toY), air: [x, hy], rot, face, sq: [lerp(0.86, 1, out), lerp(1.2, 1, out)], expr: op.expr || (op.flip ? 'happy' : 'determined'), wind: 1 + 0.6 * k, pose: P }; }
+      const lk = (lt - ant - air), k = lk / land, at = { ...s, x: toX, y: toY, face };
+      if (op.land === 'roll') { const r = ease.io(clamp(lk / 0.42)), rx = toX + dir * L * 1.6 * r;
+        return lk < 0.42 ? { x: rx, y: toY, face, air: [rx, toY - L * 0.75], rot: TAU * r, expr: 'determined', wind: 1, pose: { lean: 0.6, tilt: 0.4, armL: [1.4, 1.6], armR: [1.5, 1.5], legL: [1.9, -2.4], legR: [1.7, -2.3] } }
+          : { ...ground({ ...at, x: toX + dir * L * 1.6 }, 'crouch'), hipH: lerp(1.2, 1.85, ease.out((lk - 0.42) / 0.13)), expr: op.landExpr || 'smug' }; }
+      if (op.land === 'faceplant') { const sl = ease.out(clamp(lk / 0.25)), wob = Math.exp(-lk * 5) * Math.sin(lk * 30), fx = toX + dir * 50 * sl;
+        return { x: fx, y: toY, face, air: [fx, toY - L * 0.35], rot: 1.45, sq: [1 + 0.25 * Math.exp(-lk * 9), 1 - 0.25 * Math.exp(-lk * 9)], expr: 'pain', wind: 0.2,
+          pose: { lean: 0, tilt: 0.1, armL: [0.2, 0], armR: [0.1, 0], legL: [-0.5 - 0.3 * wob, -1.4 + wob], legR: [-0.4 + 0.3 * wob, -1.6 - wob] } }; }
+      const spring = 1 - Math.exp(-k * 5) * Math.cos(k * 9);           // settles with one small overshoot
+      return { ...ground(at, 'crouch'), hipH: lerp(1.85 - 0.75 * comp, 1.88, spring), sq: [1 + 0.16 * comp * (1 - spring), 1 - 0.18 * comp * (1 - spring)], expr: op.landExpr || 'determined',
+        pose: { lean: lerp(0.55 * comp + 0.1, 0.04, spring), tilt: lerp(0.2, 0, spring), armL: [lerp(1.7, 0.25, spring), 0.4], armR: [lerp(2.0, 0.15, spring), 0.3] } };
+    }, s => op.land === 'faceplant' ? { x: toX + dir * 50, y: toY, face, air: [toX + dir * 50, toY - L * 0.35], rot: 1.45, pose: { lean: 0, tilt: 0.1, armL: [0.2, 0], armR: [0.1, 0], legL: [-0.5, -1.4], legR: [-0.4, -1.6] }, expr: 'pain' }
+      : { ...ground({ ...s, x: toX + (op.land === 'roll' ? dir * L * 1.6 : 0), y: toY, face }, 'stand'), expr: op.landExpr || 'determined' });
+  };
+  // VAULT over an obstacle (top edge at [ox, oy]): hand plants on the top, legs swing through sideways, lands beyond
+  A.vault = (ox, oy, toX, op = {}) => { const s0 = last, d = op.d ?? 0.55, dir = Math.sign(toX - s0.x) || 1, face = dir > 0 ? 'r' : 'l';
+    if (!op.noEvent) A.events.push({ kind: 'plant', t: A.cur + d * 0.4, x: ox, y: oy });
+    return add(d, (lt, s) => { const k = lt / d, x = lerp(s.x, toX, ease.io(k)), q = Math.sin(k * Math.PI), hy = lerp(s.y - L * 1.75, oy - L * 0.55, q);
+      return { x, y: s.y, face, air: [x, hy], rot: -0.35 * q, reachR: k > 0.2 && k < 0.65 ? [ox, oy] : undefined, elbow: 1, expr: op.expr || 'determined', wind: 1.3,
+        pose: { lean: 0.5 * q, tilt: -0.2, armL: [2.4, 0.3], armR: [1.6, 0], legL: [0.4 + 1.3 * q, -1.2 * q], legR: [0.2 + 1.1 * q, -0.9 * q] } }; },
+      s => ({ ...ground({ ...s, x: toX, face }, 'stand'), expr: op.expr || 'determined' })); };
+  // WALL KICK: run-up jump at a wall at wallX, foot plants on it, pushes off up and back the other way to (toX, toY)
+  A.wallKick = (wallX, toX, toY, op = {}) => { const s0 = last, dir = Math.sign(wallX - s0.x) || 1, plantY = (op.plantY ?? s0.y - L * 2.2), t1 = op.t1 ?? 0.32, t2 = op.t2 ?? 0.55;
+    A.events.push({ kind: 'takeoff', t: A.cur + 0.06, x: s0.x, y: s0.y }, { kind: 'plant', t: A.cur + t1, x: wallX, y: plantY }, { kind: 'land', t: A.cur + t1 + 0.08 + t2, x: toX, y: toY });
+    return add(t1 + 0.08 + t2 + 0.18, (lt, s) => {
+      if (lt < t1) { const k = lt / t1, x = lerp(s.x, wallX - dir * L * 0.9, k), hy = lerp(s.y - L * 1.8, plantY - L * 0.6, ease.out(k));
+        return { x, y: s.y, face: dir > 0 ? 'r' : 'l', air: [x, hy], expr: 'determined', wind: 1.2, pose: { lean: 0.25, tilt: -0.2, armL: [2.6, 0.3], armR: [-0.6, 0.6], legL: [0.9, -1.4], legR: [-0.3, -0.3] } }; }
+      if (lt < t1 + 0.08) { const x = wallX - dir * L * 0.9; return { x, y: s.y, face: dir > 0 ? 'r' : 'l', air: [x, plantY - L * 0.6], footR: [wallX, plantY], expr: 'determined', sq: [0.9, 1.05], pose: { lean: -0.1, tilt: -0.3, armL: [2.2, 0.4], armR: [2.6, 0.2], legL: [0.4, -1.6], legR: [1.4, -1.2] } }; }
+      const ta = lt - t1 - 0.08, k = clamp(ta / t2), x = lerp(wallX - dir * L * 0.9, toX, k), hy = lerp(plantY - L * 0.6, toY - L * 1.85, k) - 4 * (op.apex ?? 160) * k * (1 - k);
+      if (k < 1) return { x, y: Math.max(s.y, toY), face: dir > 0 ? 'l' : 'r', air: [x, hy], rot: -0.6 * Math.sin(k * Math.PI), expr: 'happy', wind: 1.4, pose: { lean: 0.2, tilt: -0.2, armL: [2.8, 0.2], armR: [1.2, 0.8], legL: [1.2, -1.6], legR: [-0.4, -0.4] } };
+      const lk = (ta - t2) / 0.18; return { ...ground({ ...s, x: toX, y: toY, face: dir > 0 ? 'l' : 'r' }, 'crouch'), hipH: lerp(1.3, 1.85, ease.out(lk)), expr: 'smug' };
+    }, s => ({ ...ground({ ...s, x: toX, y: toY, face: dir > 0 ? 'l' : 'r' }, 'stand'), expr: 'smug' })); };
+  // LEDGE: jump up to hang from an edge at (ex, ey), then mantle onto it (hands planted, knee up, stand)
+  A.ledge = (ex, ey, op = {}) => { const s0 = last, dir = Math.sign(ex - s0.x) || 1, hangX = ex - dir * L * 0.35, dj = op.d ?? 0.4, dm = op.mantle ?? 0.6;
+    A.events.push({ kind: 'takeoff', t: A.cur + 0.08, x: s0.x, y: s0.y }, { kind: 'grab', t: A.cur + dj, x: ex, y: ey });
+    return add(dj + (op.hold ?? 0.25) + dm, (lt, s) => { const face = dir > 0 ? 'r' : 'l';
+      if (lt < dj) { const k = ease.out(lt / dj), x = lerp(s.x, hangX, k), hy = lerp(s.y - L * 1.8, ey + L * 2.7, k); return { x, y: s.y, face, air: [x, hy], expr: 'determined', wind: 1.2, reachR: k > 0.6 ? [ex, ey] : undefined, elbow: 1, pose: { lean: 0.1, tilt: -0.3, armL: [2.9, 0], armR: [2.9, 0], legL: [0.3, -0.6], legR: [-0.2, -0.3] } }; }
+      if (lt < dj + (op.hold ?? 0.25)) { const w = Math.sin((lt - dj) * 18) * Math.exp(-(lt - dj) * 6); return { x: hangX, y: s.y, face, air: [hangX, ey + L * 2.7 + 12 * w], reachR: [ex, ey], reachL: [ex - dir * 18, ey], elbow: 1, expr: op.hangExpr || 'scared', pose: { lean: 0, tilt: -0.3, armL: [3, 0], armR: [3, 0], legL: [0.2 + w, -0.4], legR: [-0.1 - w, -0.3] }, shadow: false }; }
+      const k = ease.io((lt - dj - (op.hold ?? 0.25)) / dm);
+      if (k < 0.55) { const q = k / 0.55; return { x: lerp(hangX, ex, q * 0.5), y: s.y, face, air: [lerp(hangX, ex, q * 0.5), lerp(ey + L * 2.7, ey - L * 0.2, q)], reachR: [ex + dir * 10, ey], reachL: [ex, ey], elbow: 1, expr: 'determined', pose: { lean: 0.5 * q, tilt: -0.2, armL: [3, 0], armR: [3, 0], legL: [lerp(0.2, 1.9, q), lerp(-0.4, -2.2, q)], legR: [-0.2, -0.4] }, shadow: false }; }
+      const q = (k - 0.55) / 0.45; return { ...ground({ ...s, x: ex + dir * L * 0.6, y: ey, face }, 'crouch'), hipH: lerp(1.1, 1.85, q), expr: op.landExpr || 'smug' };
+    }, s => ({ ...ground({ ...s, x: ex + dir * L * 0.6, y: ey, face: dir > 0 ? 'r' : 'l' }, 'stand'), expr: op.landExpr || 'smug' })); };
+  // COMEDY: BONK (head hits something: snap back, recoil, dizzy), TRIP (foot catches: windmill, faceplant), SPLAT (into a wall)
+  A.bonk = (d = 1.0) => { A.events.push({ kind: 'bonk', t: A.cur + 0.03, x: last.x, y: last.y });
+    return add(d, (lt, s) => { const k = lt / d, snap = Math.exp(-lt * 7) * Math.cos(lt * 22);
+      return { ...ground(s, 'stand'), x: s.x - (s.face === 'l' ? -1 : 1) * 40 * ease.out(clamp(lt / 0.15)), hipH: 1.8, headSq: [1 + 0.25 * Math.exp(-lt * 14), 1 - 0.25 * Math.exp(-lt * 14)], expr: lt < 0.12 ? 'pain' : 'dizzy', wind: 0.2,
+        pose: { lean: -0.35 * snap - 0.1, tilt: -0.5 * snap + 0.15 * Math.sin(lt * 8), armL: [0.6 + 0.4 * Math.sin(lt * 9), 0.6], armR: [0.5 - 0.4 * Math.sin(lt * 9), 0.5] }, dx: 10 * Math.sin(lt * 6) * (1 - k) }; },
+      s => ({ ...ground({ ...s, x: s.x - (s.face === 'l' ? -1 : 1) * 40 }, 'stand'), expr: 'dizzy' })); };
+  A.trip = (toX, op = {}) => { const s0 = last, dir = Math.sign(toX - s0.x) || 1;
+    A.events.push({ kind: 'trip', t: A.cur, x: s0.x, y: s0.y }, { kind: 'thud', t: A.cur + 0.5, x: toX, y: s0.y });
+    return add(1.1, (lt, s) => { const face = dir > 0 ? 'r' : 'l';
+      if (lt < 0.5) { const k = lt / 0.5, x = lerp(s.x, toX, ease.out(k)), hy = s.y - L * lerp(1.7, 0.35, k * k), rot = 1.45 * k * k;
+        return { x, y: s.y, face, air: [x, hy], rot, expr: 'shock', wind: 1.2, pose: { lean: 0.2, tilt: -0.4, armL: [lt * 26, 0], armR: [lt * 26 + 3, 0], legL: [-0.3 - k, -0.2], legR: [0.8, -0.6] } }; }
+      const lk = lt - 0.5, wob = Math.exp(-lk * 5) * Math.sin(lk * 28);
+      return { x: toX, y: s.y, face, air: [toX, s.y - L * 0.35], rot: 1.45, sq: [1 + 0.22 * Math.exp(-lk * 10), 1 - 0.22 * Math.exp(-lk * 10)], expr: 'pain', pose: { lean: 0, tilt: 0.1, armL: [0.2, 0], armR: [0.1, 0], legL: [-0.6 - 0.3 * wob, -1.3 + wob], legR: [-0.5 + 0.3 * wob, -1.5 - wob] } }; },
+      s => ({ x: toX, y: s.y, face: dir > 0 ? 'r' : 'l', air: [toX, s.y - L * 0.35], rot: 1.45, pose: { lean: 0, tilt: 0.1, armL: [0.2, 0], armR: [0.1, 0], legL: [-0.6, -1.3], legR: [-0.5, -1.5] }, expr: 'pain' })); };
+  A.getUp = (d = 0.7) => add(d, (lt, s) => { const k = ease.io(lt / d); if (!s.air) return s;
+      return k < 0.5 ? { ...s, rot: lerp(s.rot || 0, 0.6, k * 2), air: [s.x, lerp(s.air[1], s.y - L * 0.9, k * 2)], pose: { lean: 0.6, tilt: 0.2, armL: [1.4, 0.8], armR: [1.2, 0.6], legL: [1.6, -2.2], legR: [1.2, -2.0] } }
+        : blendState({ ...ground(s, 'crouch') }, { ...ground(s, 'stand'), expr: s.expr }, (k - 0.5) * 2); },
+    s => ({ ...ground(s, 'stand'), expr: 'deadpan' }));
   A.hop = (d = 0.45, op = {}) => A.jump(last.x + (op.dx || 0), last.y, { d, h: op.h ?? 110, ant: 0.08, land: 0.12, ...op });
   // FALL from the current height (or a given start) to the ground at toY: flailing, scarf streaming; land on feet or flat
   A.fall = (toY, d, op = {}) => { const s0 = last, x1 = op.toX ?? s0.x, y0 = op.fromY ?? (s0.air ? s0.air[1] : s0.y - L * 1.85);
@@ -193,3 +273,28 @@ export function cloneCascade(roots, behave, o = {}) {
     b.born = best.t; b.gen = (owner.gen || 0) + 1; b.parent = owner; b.tag = o.tag || owner.tag; behave(b, all.length, rand, owner, best); all.push(b); }
   return all;
 }
+
+// CAMERA FOLLOW (V3): a deterministic operator. Averages the actor's position over the last `lag` s (the camera trails
+// and eases instead of being glued on), leads in the direction of travel, and shakes on landings/bonks scaled by the
+// impact speed. o: { z, ay, lag, lead, dx, dy, shake, rot }. Returns cam(t) for shot({ cam: (lt, t) => f(t) }).
+export function follow(a, o = {}) {
+  const pos = t => { const s = a.at(t); return s.air ? s.air : [s.x, s.y - a.h * 0.55]; };
+  return t => { const n = 8, lag = o.lag ?? 0.3; let x = 0, y = 0;
+    for (let i = 0; i < n; i++) { const p = pos(t - lag * i / n); x += p[0] / n; y += p[1] / n; }
+    const vx = (pos(t)[0] - pos(t - 0.1)[0]) / 0.1; x += clamp(vx * (o.lead ?? 0.25), -260, 260);
+    const cam = { x: x + (o.dx || 0), y: y + (o.dy || 0), z: o.z ?? 1, ay: o.ay ?? 0.5, rot: o.rot || 0 };
+    for (const e of a.events) if (/land|bonk|thud|plant/.test(e.kind) && t >= e.t && t < e.t + 0.4) { const k = t - e.t, amp = (o.shake ?? 22) * clamp((e.v ?? 1400) / 1800, 0.3, 1.5) * Math.exp(-k * 10); cam.x += Math.sin(k * 70) * amp; cam.y += Math.cos(k * 55) * amp; }
+    return cam; };
+}
+// CROWD LAYOUT (V3): n well-spaced spots in a box (jittered grid, seeded), front rows last: crowd targets that do not
+// stack limbs on top of each other. Use with drawActors(..., { knockout }) for clean overlaps.
+export function spots(n, x0, x1, y0, y1, rand = Math.random) {
+  const cols = Math.max(1, Math.round(Math.sqrt(n * (x1 - x0) / Math.max(1, (y1 - y0) * 3)))), rows = Math.ceil(n / cols), cw = (x1 - x0) / cols, ch = (y1 - y0) / rows, out = [];
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols && out.length < n; q++) out.push([x0 + (q + 0.5 + (r % 2 ? 0.25 : -0.25) + (rand() - 0.5) * 0.3) * cw, y0 + (r + 0.5 + (rand() - 0.5) * 0.3) * ch]);
+  return out.sort((a, b) => a[1] - b[1]);
+}
+// LOOKS (V3): the hero and the clone styles for the solid rig; knockout keeps overlaps readable
+export const LOOK = {
+  hero:  { solid: true, ink: '#15161f', farInk: '#2c2f45', scarf: '#ff6a1f', headCol: '#fffaf0', knockout: '#fff6e8', koW: 0.022 },
+  clone: { solid: true, ink: '#3f4a6e', farInk: '#56628a', scarf: '#d9874f', headCol: '#e9edf5', knockout: 'rgba(255,246,232,0.85)', koW: 0.018 },
+};

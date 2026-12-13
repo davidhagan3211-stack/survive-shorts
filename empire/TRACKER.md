@@ -206,3 +206,7 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
   ai.py usage logging (listener/gate passes, closes the A8 gap) = Tested on branch; workflow SLUG edits need merge.
   Findings: dev ~33 eq/day vs MM ~0.8 + ATW ~1.5 per video; 5 h cap >= ~17-20 eq (calibrated lower bound); 13 Dec
   limit came from outside this container. Open: ATW limit resume. Report: empire/USAGE_PRIORITY.md.
+- 2026-12-13 STICKMAN V3 (PoC 2 scored ~72): solid rig + knockout outlines, physics-timed leap, parkour (vault, wall
+  kick, ledge), comedy (bonk, trip), camera follow, crowd spots, hero/clone looks = Tested (stills, stick_lab.js);
+  no new demo. Measured: PoC1 3.8 eq, PoC2 3.4 eq (interactive), vs MM 0.8 / ATW 1.5 per automated video.
+  Next: one automated dry-run pass to MEASURE eq/video (owner go-ahead needed).
