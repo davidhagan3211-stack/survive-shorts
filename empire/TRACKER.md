@@ -177,3 +177,10 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
 - Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
   (4) count the listener's ai.py passes (ideas/script/gate) in usage.
+- 2026-12-13 ep86 v3 PRIVATE redo (branch, owner review pending; nothing uploaded, studio state untouched): first real
+  episode using steed() (every horse), manOfWar/iceField/railCrew (opening ice cracks under the hooves, rail reactions,
+  14-ship pan), readable moonlit night (no silhouettes), varied winter skies (each kind <= 2, no sunburst), no meter,
+  Dutch flag kept (FACTS), wax seal instead of a 2nd label, one label at a time. Narration: the unsupported "So the
+  captain talked." cut from the existing take (no new credits). Evidence: composition audit "no problems", gate
+  technical [] (with v2 meta), source check clean; paid Claude review not run. Status of naval/animals/audit:
+  Tested in a real episode; "Verified in production" only after the owner approves and it is published.

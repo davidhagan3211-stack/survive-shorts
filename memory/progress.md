@@ -19,4 +19,4 @@ Updated 2026-12-08 (handover before /clear).
 - [all] Memory system: on main in both repos (2026-12-08). Channel 2 (Minute Mayhem) runs from main since 2026-12-10 (studio merged with the user OK).
 
 ## Outstanding
-- (none for Never Solved / Minute Mayhem right now)
+- [MM] ep86 v3 private redo sent to the owner for review (2026-12-13; video local only, private_review/, scratchpad out3). Waiting: approve -> publish via studio, or changes.
