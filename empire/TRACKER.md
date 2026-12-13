@@ -196,3 +196,6 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
   interiors (props, practical light, atmosphere); dramatic lighting/volumetrics; camera choreography (orbit/track/crane
   moves, motivated cuts); advanced acting (multi-character beats, reactions, holds); entertaining explanatory
   sequences (diagram-in-world, maps with characters). External repos: continue (librosa, Manim under investigation).
+- 2026-12-13 STICKMAN DIVISION PoC (owner brief): engine/stick.js (stickman rig on the shared pose format, two-bone IK,
+  planted feet, squash/stretch, smears, 15 faces) = Tested; "The Button That Should Never Be Pressed" 26.5 s wordless
+  loop, 55 s render, 0 credits, audit clean; sent privately (c2-review-send). Report: empire/STICKMAN_DIVISION.md.

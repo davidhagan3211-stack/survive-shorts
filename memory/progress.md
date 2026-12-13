@@ -20,4 +20,5 @@ Updated 2026-12-08 (handover before /clear).
 
 ## Outstanding
 - [MM] ep86 v3: owner approved visuals (~80/100, 2026-12-13, one-off manual review; gate stays 75). Facts + technical pass. Staged in the studio as ep86 v3 (review); publishes only when the owner replies "post"/"schedule" in Telegram. Then mark naval/animals/audit Verified in production (empire/TRACKER.md).
+- [ALL] Stickman Division PoC "The Button That Should Never Be Pressed" sent privately for owner review 2026-12-13 (stick.js + episodes/button_never_pressed.js; report empire/STICKMAN_DIVISION.md). No channel/bot yet; waiting for the owner's verdict.
 - [MM] Next: Animation Empire stage 7 (perspective/depth, environments, interiors, lighting, camera choreography, acting, explanatory sequences): see TRACKER NEXT.
