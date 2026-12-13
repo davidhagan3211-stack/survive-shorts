@@ -326,12 +326,14 @@
   "ideas-1797152404-24": {
    "id": "ideas-1797152404-24",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1797152404,
    "slot": 0,
    "date": "2026-12-13",
-   "note": ""
+   "note": "",
+   "owner": "49121403847",
+   "started": 1797178092
   },
   "ideas-1797170412-25": {
    "id": "ideas-1797170412-25",
