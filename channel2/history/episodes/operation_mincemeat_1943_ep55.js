@@ -43,6 +43,13 @@ function pool(c, t, x, y, s = 1, who_ = C.TYPIST, flip = false, seed = 0) {     
   rr(c, -130, -30, 260, 22, 4, '#a87a4a', 5); ln(c, -110, -8, -110, 80, 6); ln(c, 110, -8, 110, 80, 6); M.typewriter(c, 30 * (flip ? -1 : 1), -34, 0.7, t, Math.abs(Math.sin(t * 14 + seed))); c.restore(); }
 function desk(c, x, y, w, col = '#a87a4a') { rr(c, x - w / 2, y, w, 34, 6, col, 6); ln(c, x - w / 2 + 30, y + 34, x - w / 2 + 30, y + 190, 8); ln(c, x + w / 2 - 30, y + 34, x + w / 2 - 30, y + 190, 8); }
 const hold = (c, a, b, cx) => 0;
+function cobwebs(c, t, lt) {   // gag for "secret for over fifty years": webs and dust gather, a calendar flips fast, a spider drops
+  const k = clamp(lt / 1.6);
+  c.save(); c.globalAlpha = 0.85 * k; for (const [x, y, d] of [[350, 960, 1], [730, 960, -1]]) { for (let i = 0; i < 4; i++) ln(c, x, y, x + d * 140 * Math.cos(i * 0.4), y + 140 * Math.sin(i * 0.4 + 0.1) * 1.1, 2.5, '#f2f2f2'); for (let r = 1; r < 4; r++) { c.beginPath(); for (let i = 0; i < 4; i++) c.lineTo(x + d * 40 * r * Math.cos(i * 0.4), y + 40 * r * Math.sin(i * 0.4 + 0.1) * 1.1); stroke(c, u, 2, '#f2f2f2'); } } c.restore();
+  const sy = 700 + ease.out(k) * 240; ln(c, 350, 960, 350, sy, 2, '#f2f2f2'); ell(c, 350, sy + 10, 12, 10, '#2a2a30', 3);
+  c.save(); c.translate(900, 560); c.rotate(0.05); rr(c, -80, -90, 160, 180, 10, '#fffaf0', 6); rr(c, -80, -90, 160, 44, 8, '#c8323a', 6); const yr = 1943 + Math.floor(k * 54); txt(c, String(yr), 0, 10, 44, '#2c3d6b', {}); const fl = (t * 9) % 1; c.save(); c.translate(0, -44); c.scale(1, 1 - fl); rr(c, -76, 0, 152, 100, 6, '#f6f1e6', 4); c.restore(); c.restore();
+  for (let i = 0; i < 14; i++) { const x = 300 + ((i * 97) % 480), y = 880 + ((t * 70 + i * 53) % 560); ell(c, x, y, 5, 5, 'rgba(200,190,170,0.8)', 0); }
+}
 
 // ------------------------------------------------------------------ 1: THE HOOK (also the loop): the canister, mid-heave
 function dock(c, t, lt) {
@@ -128,19 +135,21 @@ function buildShots() {
 
   // 4 (8.4-12.9) the chalk figure: Montagu draws the moustache with ceremony; MAJOR WILLIAM MARTIN appears, letter by letter.
   shot(tInv, tThey, (c, t, lt) => {
-    c.drawImage(M.warRoom(), -120, 0); ZOOM(c, 540, 700, lerp(1.0, 1.28, sq(t, tInv, tThey)));
+    c.drawImage(M.warRoom(), -120, 0); wash(c, '#c8642a', 0.28); ZOOM(c, 540, 720, lerp(1.35, 1.6, sq(t, tInv, tThey)));
+    const arg = seg(t, tMaj + 0.3, tMart + 1.3), argA = Math.abs(Math.sin(arg * Math.PI * 3)) * (arg > 0 && arg < 1 ? 1 : 0), wk = seg(t, tMart + 0.6, tMart + 1.0) * (1 - seg(t, tMart + 1.0, tMart + 1.4));
     const fig = seg(t, tInv + 0.3, T('officer') + 0.6), cap = seg(t, T('royal'), T('marines') + 0.5), mo = seg(t, tMaj - 0.5, tMaj + 0.3), name = seg(t, tMaj, tMart + 0.6);
     M.blackboard(c, 540, 640, 640, 560, ch => { M.chalkStick(ch);
-      if (fig > 0) { ch.beginPath(); ch.arc(540, 600, 70 * Math.min(1, fig * 2), 0, 7); ch.stroke(); ch.beginPath(); ch.moveTo(540, 670); ch.lineTo(540, 790 * Math.min(1, fig) + 0 * 1); ch.stroke(); if (fig > 0.5) { ch.beginPath(); ch.moveTo(460, 720); ch.lineTo(620, 720); ch.moveTo(540, 790); ch.lineTo(470, 880); ch.moveTo(540, 790); ch.lineTo(610, 880); ch.stroke(); } if (fig > 0.8) { ch.beginPath(); ch.arc(515, 590, 6, 0, 7); ch.arc(565, 590, 6, 0, 7); ch.stroke(); } }
-      if (cap > 0) { ch.beginPath(); ch.ellipse(540, 540, 84, 24, 0, Math.PI, 0); ch.stroke(); ch.beginPath(); ch.moveTo(470, 540); ch.lineTo(610, 540); ch.lineTo(650, 552); ch.stroke(); }
-      if (mo > 0) { ch.lineWidth = 9; ch.beginPath(); ch.moveTo(500, 636); ch.quadraticCurveTo(540 - 10, 620 + 6, 540, 636); ch.quadraticCurveTo(540 + 10, 620 + 6, 580, 636 + (1 - mo) * 0); ch.stroke(); ch.lineWidth = 6; }
+      if (fig > 0) { ch.beginPath(); ch.arc(540, 600, 70 * Math.min(1, fig * 2), 0, 7); ch.stroke(); ch.beginPath(); ch.moveTo(540, 670); ch.lineTo(540, 790 * Math.min(1, fig) + 0 * 1); ch.stroke(); if (fig > 0.5) { ch.beginPath(); ch.moveTo(460, 720); ch.lineTo(620, 720); ch.moveTo(540, 790); ch.lineTo(470, 880); ch.moveTo(540, 790); ch.lineTo(610, 880); ch.stroke(); } if (fig > 0.8) { ch.beginPath(); ch.arc(515, 590, 6, 0, 7); ch.stroke(); if (wk > 0) { ch.beginPath(); ch.moveTo(550, 590); ch.lineTo(580, 590); ch.stroke(); } else { ch.beginPath(); ch.arc(565, 590, 6, 0, 7); ch.stroke(); } } }
+      if (cap > 0) { ch.save(); ch.translate(wk * 30, -wk * 30); ch.rotate(wk * 0.25); ch.beginPath(); ch.ellipse(540, 540, 84, 24, 0, Math.PI, 0); ch.stroke(); ch.beginPath(); ch.moveTo(470, 540); ch.lineTo(610, 540); ch.lineTo(650, 552); ch.stroke(); ch.restore(); }
+      if (mo > 0) { ch.lineWidth = 9; const mw = 40 + 70 * argA; ch.beginPath(); ch.moveTo(540 - mw, 636 + argA * 10); ch.quadraticCurveTo(540 - 10, 620 - argA * 14, 540, 636); ch.quadraticCurveTo(540 + 10, 620 - argA * 14, 540 + mw, 636 + argA * 10); ch.stroke(); ch.lineWidth = 6; }
     });
     // chalk caption written letter by letter
     { const full = 'MAJOR WILLIAM MARTIN', n = Math.floor(full.length * seg(t, tMaj, tMart + 0.5)); if (n > 0) { txt(c, full.slice(0, n), 540, 880, 42, '#f6f1e6', {}); } }
     // Montagu flourishes the chalk (profile), Cholmondeley admires with folded arms (three-quarter, other side)
     const flo = Math.sin(t * 9) * 0.25 * seg(t, tMaj - 0.5, tMaj + 0.4) * (1 - seg(t, tMaj + 0.6, tMaj + 0.9));
-    P(c, C.MONTAGU, { x: 250, y: 1470, h: 760, turn: 1, expr: 'proud', gaze: [0.5, -0.5], pose: { lean: 0.05, armL: [0.1, 0], armR: [2.4 + flo, 0.3 + flo], tilt: -0.05 } });
-    P(c, C.CHOL, { x: 860, y: 1480, h: 560, turn: 1, flip: true, expr: tMaj > t ? 'smug' : 'laughing', gaze: [-0.5, -0.4], pose: { lean: -0.04, armL: [1.0, 1.7], armR: [1.2, 1.6] } });
+    P(c, C.MONTAGU, { x: 230, y: 1470, h: 760, turn: 1, expr: argA > 0.3 ? 'furious' : 'proud', gaze: [0.5, -0.5], pose: { lean: 0.05 + argA * 0.08, armL: [0.1, 0], armR: [2.4 + flo + argA * 0.5, 0.3 + flo], tilt: -0.05 } });
+    P(c, C.CHOL, { x: 860, y: 1480, h: 560, turn: 1, flip: true, expr: argA > 0.3 ? 'furious' : (tMaj > t ? 'smug' : 'laughing'), gaze: [-0.5, -0.4], pose: { lean: -0.04 - argA * 0.08, armL: [1.0, 1.7], armR: [2.2 + argA * 0.6, 0.5] } });
+    if (argA > 0.4) { txt(c, '!?', 540, 400, 90, '#ef5b4c', { out: 14, rot: Math.sin(t * 20) * 0.1 }); }
     // foreground: a typist's wheeled chair and a paper stack sliding past
     rr(c, -40, 1700, 380, 60, 14, '#3f6b4a', 7); ln(c, 150, 1760, 150, 1850, 8); M.paper(c, 100, 1690, 180, 20, 0, 0);
     if (mo > 0 && mo < 1) sparkle(c, 560, 700, 1.4, t); if (cap > 0 && cap < 1) sparkle(c, 700, 560, 1.0, t + 1);
@@ -149,7 +158,7 @@ function buildShots() {
 
   // 5 (12.9-15.3) "a fiancée called Pam": the photo is pinned beside the chalk man; a typist waves from the back.
   shot(tThey, tHer, (c, t, lt) => {
-    c.drawImage(M.warRoom(), -300, 0); ZOOM(c, 600, 750, lerp(1.35, 1.2, sq(t, tThey, tHer)));
+    c.drawImage(M.warRoom(), -300, 0); wash(c, '#7a2a5a', 0.3); ZOOM(c, 600, 750, lerp(1.35, 1.2, sq(t, tThey, tHer)));
     M.blackboard(c, 470, 650, 560, 520, ch => { M.chalkStick(ch); ch.beginPath(); ch.arc(400, 620, 60, 0, 7); ch.stroke(); ch.moveTo(400, 680); ch.lineTo(400, 810); ch.moveTo(330, 720); ch.lineTo(470, 720); ch.moveTo(400, 810); ch.lineTo(340, 890); ch.moveTo(400, 810); ch.lineTo(460, 890); ch.stroke(); ch.beginPath(); ch.ellipse(400, 560, 70, 20, 0, Math.PI, 0); ch.stroke();
       const hr = seg(t, T('fiance') + 0.3, tPam + 0.4); ch.strokeStyle = 'rgba(239,91,76,0.95)'; ch.lineWidth = 8; ch.beginPath(); ch.moveTo(570, 600); ch.bezierCurveTo(540, 560, 590, 520, 600, 560 + (1 - hr) * 0); ch.bezierCurveTo(610, 520, 660, 560, 630, 600 + 0); if (hr > 0) ch.stroke(); });
     const pin = ease.back(seg(t, T('fiance') + 0.1, tPam + 0.1)), swing = Math.sin((t - tPam) * 6) * 0.05;
@@ -162,6 +171,7 @@ function buildShots() {
     desk(c, 600, 1560, 760, '#a87a4a'); M.paper(c, 380, 1550, 120, 14, 0, 0); void wave;
   });
   sfx(T('fiance') + 0.1, 'pop', 0.6); sfx(tPam, 'ding', 0.5); sfx(tPam + 0.4, 'harp', 0.3);
+  METER.push([tPam - 0.3, tPam + 1.7, 3]);
 
   // 6 (15.3-18.0) "Her photo was really an MI5 clerk": Montagu does a triple take between photo and clerk. Badge FACT.
   shot(tHer, tThey2, (c, t, lt) => {
@@ -185,7 +195,7 @@ function buildShots() {
 
   // 7 (18.0-20.5) over Montagu's shoulder: letters aged in a teacup, ticket stubs stamped; stubs fly in from the sneeze.
   shot(tThey2, tOver - 0.5, (c, t, lt) => {
-    c.drawImage(M.warRoom(), -100, -60); ZOOM(c, 600, 1050, 1.1 + lt * 0.02);
+    c.drawImage(M.basement(), -100, -60); wash(c, '#e8a43a', 0.18); ZOOM(c, 600, 1050, 1.1 + lt * 0.02);
     desk(c, 640, 1250, 1000, '#a87a4a');
     // the teacup: letters dunked, then pegged to dry on a string
     const dunk = Math.max(0, Math.sin((t - tLove) * 4.5)) * seg(t, tLove - 0.3, tThe - 0.1);
@@ -203,7 +213,7 @@ function buildShots() {
 
   // 8 (20.5-22.7) the bank letter: OVERDUE stamped, then again, then once more; the ink blot lands on Montagu's nose.
   shot(tOver - 0.5, tThen, (c, t, lt) => {
-    c.drawImage(M.warRoom(), -500, 0); ZOOM(c, 540, 1000, 1.18);
+    c.drawImage(M.basement(), -500, 0); wash(c, '#2a6a8a', 0.3); ZOOM(c, 540, 1000, 1.18);
     desk(c, 560, 1330, 1000, '#a87a4a');
     const n = (t > tOver) + (t > tBank + 0.1) + (t > tLet2 - 0.05);
     // the letter: a big sheet with a bank crest and a red OVERDUE stamp piling up
@@ -262,23 +272,22 @@ function buildShots() {
 
   // 11 (27.9-32.1) night sea, low at the waterline: a submarine surfaces; two sailors ease the stiff Major down; salute; the gull flees.
   shot(tOn, tA, (c, t, lt) => {
-    c.drawImage(M.nightSea(), 0, 0);
+    c.drawImage(M.nightSea(), 0, 0); wash(c, '#5a9ad8', 0.3); { const mg = c.createRadialGradient(540, 1150, 40, 540, 1150, 700); mg.addColorStop(0, 'rgba(200,230,255,0.45)'); mg.addColorStop(1, 'rgba(200,230,255,0)'); c.fillStyle = mg; c.fillRect(0, 700, W, 900); }
     const sur = ease.out(seg(t, tOn, tApril + 0.2)), hatch = seg(t, tSub - 0.1, tSub + 0.3), slip = seg(t, tSlip - 0.2, tInto + 0.4);
-    c.save(); c.translate(0, 1220); M.submarine(c, 560, lerp(120, 0, sur), 1.35, t, hatch); c.restore();
+    c.save(); c.translate(0, 1220); c.filter = 'brightness(1.9) saturate(1.3)'; M.submarine(c, 400, lerp(120, 0, sur), 1.35, t, hatch); c.filter = 'none'; c.restore();
     // hatch pops
     // sailors on deck, profile, easing the Major (bundle) down a plank; one salutes; the other tips his own cap and loses it
     const salute = seg(t, tInto + 0.3, tSpain - 0.2);
-    const bx = lerp(780, 1040, slip), by = lerp(1080, 1260, ease.in(slip)) + sur * 0 - 0;
-    if (t > tSub + 0.1) { c.save(); c.translate(bx, by + (1 - sur) * 120); c.rotate(lerp(-0.1, 0.9, ease.in(slip))); M.stretcher(c, 0, 0, 300, 0.7, 0); c.restore(); }
-    for (let i = 0; i < 2; i++) { const sx = i ? 900 : 700; if (t > tSub - 0.2) P(c, C.SAILOR, { x: sx, y: 1128 + (1 - sur) * 120, h: 520, turn: 1, flip: i === 0 && false, expr: i ? 'calm' : 'sheepish', gaze: [0.5, 0.4], pose: { lean: 0.1 - slip * 0.1, armL: [0.2, 0], armR: [i ? 2.6 * salute + 1.0 * (1 - salute) : 1.1 + slip * 0.6, i ? 1.0 : 0.5] } }); }
+    const bx = lerp(800, 1000, slip), by = lerp(1080, 1260, ease.in(slip)) + sur * 0 - 0;
+    if (t > tSub + 0.1) { c.save(); c.translate(bx, by + (1 - sur) * 120); c.rotate(lerp(-0.1, 0.9, ease.in(slip))); c.filter = 'brightness(1.6)'; M.stretcher(c, 0, 0, 300, 0.8, 0); c.filter = 'none'; c.restore(); }
+    for (let i = 0; i < 2; i++) { const sx = i ? 960 : 700; if (t > tSub - 0.2) P(c, C.SAILOR, { x: sx, y: 1128 + (1 - sur) * 120, h: 400, turn: 1, flip: i === 0 && false, expr: i ? 'calm' : 'sheepish', gaze: [0.5, 0.4], pose: { lean: 0.1 - slip * 0.1, armL: [0.2, 0], armR: [i ? 2.6 * salute + 1.0 * (1 - salute) : 1.1 + slip * 0.6, i ? 1.0 : 0.5] } }); }
     // water foreground
-    c.beginPath(); c.moveTo(0, 1250); for (let x = 0; x <= 1080; x += 60) c.lineTo(x, 1250 + Math.sin(x * 0.02 + t * 2) * 12); c.lineTo(1080, 1920); c.lineTo(0, 1920); c.closePath(); c.fillStyle = 'rgba(16,40,80,0.86)'; c.fill(); stroke(c, u, 5);
+    c.beginPath(); c.moveTo(0, 1250); for (let x = 0; x <= 1080; x += 60) c.lineTo(x, 1250 + Math.sin(x * 0.02 + t * 2) * 12); c.lineTo(1080, 1920); c.lineTo(0, 1920); c.closePath(); c.fillStyle = 'rgba(40,96,170,0.84)'; c.fill(); stroke(c, u, 5);
     for (let i = 0; i < 6; i++) { const y = 1330 + i * 90; c.beginPath(); for (let x = 0; x <= 1080; x += 40) c.lineTo(x, y + Math.sin(x * 0.03 + t * 2 + i) * 8); stroke(c, u, 3, 'rgba(180,220,255,0.35)'); }
     if (slip > 0.7) { burst(c, u, 1040, 1280, 120, seg(slip, 0.7, 1), '#cfe6ff', 12); }
     // the startled gull
     const g0 = seg(t, tSpain - 0.4, tA); M.gull(c, lerp(300, 120, g0), lerp(520, -100, ease.in(g0)), 1 + g0, t, 0.1 + g0 * -0.4);
     if (t > tApril - 0.2) badge(c, '30 APRIL 1943 · HUELVA, SPAIN', 540, 330, '#26357a', seg(t, tApril - 0.2, tApril + 0.05));
-    wash(c, '#0a1020', 0.18);
   });
   sfx(tOn, 'whoosh', 0.5); sfx(tApril, 'splash', 0.9); sfx(tSub - 0.1, 'bang', 0.5); sfx(tSub + 0.3, 'clonk', 0.5); sfx(tInto + 0.2, 'splash', 1.0); sfx(tSpain - 0.2, 'pop', 0.4); sfx(tSpain, 'birds', 0.4);
 
@@ -353,6 +362,11 @@ function buildShots() {
     // landing craft, ramp dropping
     const ramp = ease.out(seg(t, tIn + 0.1, tAllies + 0.2));
     c.save(); c.translate(200, 1040); poly(c, [[-180, -120], [260, -120], [330, 40], [-160, 60]], '#6b7a4a', 7); c.save(); c.translate(260, -100); c.rotate(ramp * 1.0); rr(c, 0, -10, 200, 24, 4, '#4a4f3a', 5); c.restore(); rr(c, -130, -170, 150, 60, 8, '#58663a', 5); c.restore();
+    // two more landing craft further out, ramps down, troops streaming off
+    for (const [cx, cy, cs] of [[600, 1000, 0.6], [880, 950, 0.5]]) { c.save(); c.translate(cx, cy); c.scale(cs, cs); poly(c, [[-180, -120], [260, -120], [330, 40], [-160, 60]], '#6b7a4a', 8); c.save(); c.translate(260, -100); c.rotate(ramp * 1.0); rr(c, 0, -10, 200, 24, 4, '#4a4f3a', 6); c.restore(); rr(c, -130, -170, 150, 60, 8, '#58663a', 6); c.restore(); }
+    for (let i = 0; i < 6; i++) { const k = (t * 0.5 + i * 0.17) % 1; if (t > tAllies) P(c, C.SOLDIER, { x: lerp(i % 2 ? 640 : 900, 520 + i * 90, ease.out(k)), y: lerp(1010, 1130, k), h: lerp(130, 230, k), turn: 1, expr: 'calm', pose: { ...walk(t * 2 + i, 0.8), armR: [0.5, 1.4], armL: [0.2, 0.6] } }); }
+    // gag: a soldier plants the flag in a sandcastle
+    { const fl = seg(t, tLanded, tSic), cx = 480; poly(c, [[cx - 90, 1180], [cx - 60, 1110], [cx + 60, 1110], [cx + 90, 1180]], '#d9b878', 6); rr(c, cx - 22, 1060, 44, 50, 4, '#d9b878', 5); ln(c, cx, 1060 - 10 * 0, cx, 960 + (1 - ease.out(fl)) * -120 + 40, 5); if (fl > 0.3) poly(c, [[cx, 960], [cx + 70, 985 + Math.sin(t * 8) * 6], [cx, 1010]], '#c8323a', 5); }
     // soldiers stride up the beach, in profile, helmets, rifles on shoulders
     for (let i = 0; i < 5; i++) { const sx = lerp(300, 380 + i * 160, ease.out(seg(t, tAllies + i * 0.12, tSic + 0.6))), w = walk(t * 1.8 + i * 0.3, 0.9); P(c, C.SOLDIER, { x: sx, y: 1220 + i * 70, h: 320 + i * 40, turn: 1, expr: 'calm', pose: { ...w, armR: [0.5, 1.4], armL: [0.2, 0.6] } }); }
     // the lone sentry in a deck chair with a coffee
@@ -364,6 +378,7 @@ function buildShots() {
     c.restore();
   });
   sfx(tIn, 'whoosh', 0.4); sfx(tAllies + 0.1, 'clonk', 0.8); sfx(tLanded, 'drum', 0.5); sfx(tSic + 0.3, 'clink', 0.6); sfx(tSic + 0.4, 'boing', 0.4);
+  METER.push([tSic - 0.2, tSic + 1.5, 5]);
 
   // 16 (42.7-45.7) "far fewer lives than feared": a storm cloud of dread over the staff deflates into a puff; CLOSED sign flaps; a relieved sigh.
   shot(tFirst - 0.1, tMsg, (c, t, lt) => {
@@ -406,9 +421,9 @@ function buildShots() {
 
   // 18 (50.6-52.7) cemetery at dusk: push toward the white stone; a question mark; the ghost peeks; a hand chisels a second line.
   shot(tAnd2, tGly, (c, t, lt) => {
-    c.drawImage(M.cemetery(), 0, 0); const z = lerp(1.0, 1.5, sq(t, tAnd2, tGly)); ZOOM(c, 540, 1200, z);
+    c.drawImage(M.cemetery(), 0, 0); const z = lerp(1.0, 1.25, sq(t, tAnd2, tGly)); ZOOM(c, 540, 1100, z);
     const peek = ease.back(seg(t, tName - 0.2, tName + 0.4)); M.ghost(c, 800 - peek * 20, 1460 - (1 - peek) * 80, 1.4, t, -1);
-    M.gravestone(c, 540, 1600, 1.05, 'x', '', 0); const q = seg(t, tName - 0.4, tName + 0.3);
+    M.gravestone(c, 540, 1500, 1.05, 'x', '', 0); const q = seg(t, tName - 0.4, tName + 0.3);
     if (q > 0) txt(c, '?', 540 + Math.sin(t * 2) * 12, 560 - q * 60, 220, '#fff6df', { out: 20 });
     const ck = Math.max(0, Math.sin(t * 16)); c.save(); c.translate(980 - seg(t, tName, tName + 0.3) * 0, 1220); ln(c, 0, 0, -170, 60, 34, '#3f6b78'); ell(c, -190, 70, 30, 30, '#f6d2b8', 5);
     ln(c, -200, 90, -300, 140 + ck * 10, 9, '#9aa0ad'); c.save(); c.translate(-250 + ck * 12, 60 - ck * 40); c.rotate(-0.5); rr(c, -10, -60, 36, 60, 6, '#7a5534', 5); ln(c, 8, 0, 8, 80, 10, '#7a5534'); c.restore(); c.restore();
@@ -419,39 +434,38 @@ function buildShots() {
 
   // 19 (52.7-54.4) the chisel finishes: GLYNDWR MICHAEL appears in the stone as the dust flies.
   shot(tGly, tSecret - 0.1, (c, t, lt) => {
-    c.drawImage(M.cemetery(), -80, 0); ZOOM(c, 540, 1000, 1.9); const k2 = ease.io(seg(t, tGly - 0.2, tMich + 0.55));
-    M.gravestone(c, 540, 1650, 1.2, 'x', 'y', k2); const ck = Math.max(0, Math.sin(t * 17));
-    c.save(); c.translate(540 + k2 * 220 - 110, 1180); c.rotate(-0.4); ln(c, 0, 0, 0, 80, 12, '#9aa0ad'); c.save(); c.translate(26 + ck * 10, -52 - ck * 30); c.rotate(0.5); rr(c, -16, -32, 40, 60, 6, '#7a5534', 5); c.restore(); c.restore();
-    dust(c, 540 + k2 * 220 - 110, 1200, (t * 3) % 1, 6, 6, 40);
-    const sp = seg(t, tMich + 0.4, tMich + 0.9); for (let i = 0; i < 6 * sp; i++) sparkle(c, 380 + i * 60, 1140 + Math.sin(i * 2 + t * 4) * 60 - sp * 60, 1.0, t + i);
-    P(c, C.CHOL, { x: 160, y: 1900, h: 760, turn: 0.9, expr: 'calm', gaze: [0.7, -0.4], pose: { lean: 0.04, armL: [0.1, 0], armR: [0.6, 1.3] } });
+    c.drawImage(M.cemetery(), 0, 0); ZOOM(c, 540, 1100, 1.3); const k2 = ease.io(seg(t, tGly - 0.2, tMich + 0.55));
+    M.gravestone(c, 540, 1500, 1.05, 'x', 'y', k2); const ck = Math.max(0, Math.sin(t * 17));
+    c.save(); c.translate(540 + k2 * 160 - 80, 1230); c.rotate(-0.4); ln(c, 0, 0, 0, 80, 12, '#9aa0ad'); c.save(); c.translate(26 + ck * 10, -52 - ck * 30); c.rotate(0.5); rr(c, -16, -32, 40, 60, 6, '#7a5534', 5); c.restore(); c.restore();
+    dust(c, 540 + k2 * 160 - 80, 1250, (t * 3) % 1, 6, 6, 40);
+    const sp = seg(t, tMich + 0.4, tMich + 0.9); for (let i = 0; i < 6 * sp; i++) sparkle(c, 400 + i * 50, 1000 + Math.sin(i * 2 + t * 4) * 40 - sp * 60, 1.0, t + i);
+    P(c, C.CHOL, { x: 90, y: 1900, h: 620, turn: 0.9, expr: 'calm', gaze: [0.7, -0.4], pose: { lean: 0.04, armL: [0.1, 0], armR: [0.6, 1.3] } });
   });
   sfx(tGly - 0.2, 'clink', 0.5); for (let i = 0; i < 6; i++) sfx(tGly + i * 0.22, 'clink', 0.4); sfx(tMich + 0.55, 'ding', 0.5);
 
   // 20 (54.4-56.8) "Secret for over fifty years": the planners, either side of the stone, finger on lips, then tip their hats; ghost grins. Badge: name added 1997.
   shot(tSecret - 0.1, tSo, (c, t, lt) => {
-    c.drawImage(M.cemetery(), 0, 0); ZOOM(c, 540, 1300, lerp(1.25, 1.0, sq(t, tSecret - 0.1, tSo)));
-    M.gravestone(c, 540, 1620, 1.0, 'x', 'y', 1); const shh = seg(t, tSecret, tSecret + 0.3), hat = seg(t, tYears - 0.3, tYears + 0.3), nod = Math.sin(hat * Math.PI);
-    P(c, C.MONTAGU, { x: 180, y: 1760, h: 800, turn: 0.8, expr: 'calm', gaze: [0.6, 0], pose: { lean: 0.03 + nod * 0.08, armL: [0.1, 0], armR: [2.4 * shh * (1 - hat) + hat * 2.9, 1.4 * (1 - hat) + hat * 0.2] } });
-    P(c, C.CHOL, { x: 900, y: 1770, h: 600, turn: 0.8, flip: true, expr: 'smug', gaze: [-0.6, 0], pose: { lean: -0.03 - nod * 0.08, armL: [0.1, 0], armR: [2.4 * shh * (1 - hat) + hat * 2.9, 1.4 * (1 - hat) + hat * 0.2] } });
-    if (shh > 0.3 && hat < 0.5) { txt(c, 'shh', 360, 1000, 70, '#fff6df', { out: 14, rot: -0.12 }); txt(c, 'shh', 740, 1040, 70, '#fff6df', { out: 14, rot: 0.1 }); }
-    M.ghost(c, 800, 1300, 1.2, t, -1); rr(c, 900, 1220, 0, 0, 0, '#fff', 0);
-    if (t > tSecret + 0.05) badge(c, 'NAME ADDED TO THE GRAVE · 1997', 540, 330, '#26357a', seg(t, tSecret + 0.05, tSecret + 0.25));
+    c.drawImage(M.cemetery(), 0, 0); ZOOM(c, 540, 1100, lerp(1.15, 1.0, sq(t, tSecret - 0.1, tSo)));
+    M.gravestone(c, 540, 1500, 1.0, 'x', 'y', 1); cobwebs(c, t, lt); const shh = seg(t, tSecret, tSecret + 0.3), hat = seg(t, tYears - 0.3, tYears + 0.3), nod = Math.sin(hat * Math.PI);
+    P(c, C.MONTAGU, { x: 110, y: 1760, h: 760, turn: 0.8, expr: 'calm', gaze: [0.6, 0], pose: { lean: 0.03 + nod * 0.08, armL: [0.1, 0], armR: [2.4 * shh * (1 - hat) + hat * 2.9, 1.4 * (1 - hat) + hat * 0.2] } });
+    P(c, C.CHOL, { x: 970, y: 1770, h: 580, turn: 0.8, flip: true, expr: 'smug', gaze: [-0.6, 0], pose: { lean: -0.03 - nod * 0.08, armL: [0.1, 0], armR: [2.4 * shh * (1 - hat) + hat * 2.9, 1.4 * (1 - hat) + hat * 0.2] } });
+    if (shh > 0.3 && hat < 0.5) { txt(c, 'shh', 230, 1100, 70, '#fff6df', { out: 14, rot: -0.12 }); txt(c, 'shh', 850, 1040, 70, '#fff6df', { out: 14, rot: 0.1 }); }
+    M.ghost(c, 810, 1180, 1.0, t, -1);
+    if (t > tSecret + 0.05) badge(c, 'NAME ADDED TO THE GRAVE · 1997', 540, 200, '#26357a', seg(t, tSecret + 0.05, tSecret + 0.25));
   });
   sfx(tSecret, 'pop', 0.5); sfx(tYears - 0.2, 'whoosh', 0.3); sfx(tYears + 0.1, 'harp', 0.5);
 
   // 21 (56.8-END-0.7) "So in 1943, a dead man fooled Hitler": the camera pulls out of the cemetery; the dock waits behind. Meter beat 3.
   shot(tSo, LASTF, (c, t, lt) => {
-    c.drawImage(M.cemetery(), 0, 0); const z = lerp(1.35, 0.9, sq(t, tSo, LASTF)); ZOOM(c, 540, 1300, z);
-    M.gravestone(c, 540, 1620, 1.0, 'x', 'y', 1);
-    const w = Math.sin(t * 3) * 0.02; P(c, C.MONTAGU, { x: 180, y: 1760, h: 800, turn: 0.8, expr: 'proud', pose: { lean: 0.02 + w, armR: [2.8, 0.2], armL: [0.1, 0] } }); P(c, C.CHOL, { x: 900, y: 1770, h: 600, turn: 0.8, flip: true, expr: 'laughing', pose: { lean: -0.02 - w, armR: [2.8, 0.2], armL: [0.1, 0] } });
-    const g = seg(t, tFooled - 0.2, tHit2 + 0.5); M.ghost(c, 800, 1300 - g * 20, 1.2 + g * 0.3, t, -1);
+    c.drawImage(M.cemetery(), 0, 0); const z = lerp(1.1, 0.9, sq(t, tSo, LASTF)); ZOOM(c, 540, 1100, z);
+    M.gravestone(c, 540, 1500, 1.0, 'x', 'y', 1);
+    const w = Math.sin(t * 3) * 0.02; P(c, C.MONTAGU, { x: 110, y: 1760, h: 760, turn: 0.8, expr: 'proud', pose: { lean: 0.02 + w, armR: [2.8, 0.2], armL: [0.1, 0] } }); P(c, C.CHOL, { x: 970, y: 1770, h: 580, turn: 0.8, flip: true, expr: 'laughing', pose: { lean: -0.02 - w, armR: [2.8, 0.2], armL: [0.1, 0] } });
+    const g = seg(t, tFooled - 0.2, tHit2 + 0.5); M.ghost(c, 810, 1180 - g * 20, 1.0 + g * 0.2, t, -1);
     for (let i = 0; i < 8 * g; i++) { const a = i * 0.78 + t, d = 300 + g * 120; sparkle(c, 540 + Math.cos(a) * d, 1000 + Math.sin(a) * d * 0.5, 1.2, t + i); }
     // the final wipe: the sea of the first frame floods in from the left
-    const fl = seg(t, END - 1.5, LASTF); if (fl > 0) { c.fillStyle = '#12182a'; c.fillRect(0, 0, W * ease.in(fl), H); }
+    
   });
   sfx(tSo, 'harp', 0.5); sfx(tFooled, 'drum', 0.6); sfx(tHit2, 'stamp', 0.7); sfx(tHit2 + 0.5, 'cheer', 0.4);
-  METER.push([tFooled - 0.1, tFooled + 1.3, 8]);
 
   // 22 (the last 0.7 s): the first frame again, so the video loops into the heave.
   shot(LASTF, END + 1, (c, t, lt) => { dock(c, 0.02 + lt * 0.0, 0); });
