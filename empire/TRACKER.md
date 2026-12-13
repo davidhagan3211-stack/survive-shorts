@@ -172,6 +172,8 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
   same faults the reviewer and the owner named); on the approved test scenes it raises nothing false
   (_ice_board, _stage3/4 clean; _stage5's sparse night scene flagged as empty, fair). Meter retired; rule 20 darkness
   rewritten; rule 21 (anatomy, legs-only frames, backdrop cap, labels, legends); per-shot corrections; test_bot ALL OK.
+- 2026-12-13 DEPLOYED to main faf0b9e (owner approved): stages 5 + 6, naval.js, animals.js, composition audit, retired
+  meter, rules 20-21. Next real production is the first test; nothing is Verified in production yet.
 - Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
   (4) count the listener's ai.py passes (ideas/script/gate) in usage.
