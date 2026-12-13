@@ -36,6 +36,11 @@ episode used to copy (word timing, 3-word captions with key words in colour, sho
 - **Crowds (background life):** `crowd(c, t, { x0, x1, y, n, rows, h, react, seed, spec, back, fleeDir })`.
   - `react`: cheer, gasp, boo, flee, laugh, shout, cower or idle, or a function `(i,row)` returning one of them.
   - Costumes, hats, skins and sizes vary by seed; pass `spec(i)` for period costumes.
+- **Timing tricks** (shot option `time: lt -> local time`; `bg`/`over` keep real time):
+  - `freeze(at)`: a comic freeze-frame; add a record-scratch or stamp.
+  - `slowmo(at, rate, dur)`: slow motion for a beat.
+  - `crashZoom(camA, camB, lt, at, d)`: a punch-in.
+  - Use whole-frame impacts (crash zoom, kick, flash) at most about 3 times per film.
 - **Comic effects:**
   - `emote(c,x,y,'!'|'?'|'anger'|'hearts'|'zzz'|'sweat'|'idea',k,s)`, `dizzy`.
   - `confetti(c,t,{seed,cols,n})`, `debris(c,x,y,k,{n,seed,cols,spread})`, `smoke(c,x,y,t,{rise,drift,rgb})`, `rain`, `snow`, `impactRings`.

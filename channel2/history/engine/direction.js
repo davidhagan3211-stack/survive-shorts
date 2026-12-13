@@ -130,4 +130,11 @@ export function snow(c, t, k = 1, o = {}) { const r = rng(o.seed || 22); c.fillS
 export function impactRings(c, x, y, k, col = '#fff') { if (k <= 0 || k >= 1) return; for (let i = 0; i < 3; i++) { const q = clamp(k * 1.4 - i * 0.15); if (q <= 0) continue; c.beginPath(); c.ellipse(x, y, 60 + q * 380, 20 + q * 110, 0, 0, TAU); stroke(c, 1, 14 * (1 - q), col); } }
 // a label-free scale comparison bar row (honest scale: values drawn proportional): items [{v, col, label}]
 export function compareBars(c, x, y, w, h, items, k = 1) { const mx = Math.max(...items.map(i => i.v)); items.forEach((it, i) => { const bw = w / items.length * 0.7, bx = x + i * w / items.length + bw * 0.2, bh = h * it.v / mx * ease.out(clamp(k * 1.3 - i * 0.15)); c.beginPath(); c.rect(bx, y - bh, bw, bh); fillStroke(c, 1, it.col || PAL.teal, LINE.inner); }); }
+// ------------------------------------------------------------------ timing tricks (shot option `time: lt -> local time`)
+// freeze(at): the action stops at local time `at` (a comedic freeze-frame; pair with a record-scratch sfx and a stamp/label)
+export const freeze = at => lt => Math.min(lt, at);
+// slowmo(at, rate, dur): normal speed, then `rate` x speed from `at` for `dur` s, then normal again
+export const slowmo = (at, rate = 0.25, dur = 1) => lt => lt < at ? lt : lt < at + dur ? at + (lt - at) * rate : at + dur * rate + (lt - at - dur);
+// crash zoom: a fast punch-in from cam a to cam b over d seconds starting at local time at (use at most ~3 whole-frame impacts per film)
+export const crashZoom = (a, b, lt, at = 0, d = 0.18) => camMove(a, b, (lt - at) / d, ease.in);
 export { seg };

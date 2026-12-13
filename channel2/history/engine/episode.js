@@ -47,7 +47,8 @@ export function episode(cfg) {
     const [tk, td] = o.in || ['cut', 0], tp = td ? clamp(lt / td) : 1;
     if (tk === 'whip' && tp < 1) c.translate((o.dir || 1) * W * 0.9 * (1 - ease.out(tp)), 0);
     if (o.cam) applyCam(c, o.cam(lt, t, k));
-    s.f(c, t, lt, k);
+    const tt = o.time ? s.a + o.time(lt) : t;                        // time remap: freeze frames, slow motion (direction.js)
+    s.f(c, tt, tt - s.a, k);
     c.restore();
     if (tp < 1) transition(c, tk, tp, o);
     if (o.over) o.over(c, t, lt, k);                                // screen-space overlays (rain, confetti) above the world

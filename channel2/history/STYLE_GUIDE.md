@@ -110,3 +110,9 @@ Before the full render, check every shot against this list in a `--frames` strip
     flag-coloured field) instead of plain walls and skies. Use low angles for power, high or top-down angles over
     maps, over-the-shoulder and peeking shots. Put characters on or over maps. Our own look stays: never copy
     another channel's character design.
+19. **Directing checks (2026-12-13, from the study of Lemo Opuscar's DIRECTOR.md and Video ShotCraft;
+    empire/EXTERNAL_STUDY.md):** one signature shot at the emotional peak that only animation can do; at least four
+    different camera moves (push, pull, pan, track, crash zoom, top-down); vary the pace with at least one held breath
+    (a pause or freeze-frame) and give every gag time to read; at most about 3 whole-frame impacts; one quiet moment
+    before the turn. Compared with the last three episodes, at least 4 of these 6 must differ: structure, opening,
+    signature shot, camera path, music shape, ending.
