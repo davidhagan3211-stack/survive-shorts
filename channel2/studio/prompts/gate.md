@@ -41,7 +41,8 @@ Section 9 rules 13-17 (subtract at least 8 points for each one broken): the Mayh
 2-4 short escalation beats; a frame 0 that is not extraordinary or repeats another episode's opening layout (a
 fleet, a map or a date stamp over a wide shot); nothing moving in the first second; plain or empty environments
 (flat backgrounds, no period detail, no background life); long stretches (> 10 s) without a visual gag; rule 18: fewer than a third of the shots are close-ups, or plain
-flat backgrounds and eye-level medium shots throughout.
+flat backgrounds and eye-level medium shots throughout; rule 19: no signature shot, fewer than four camera moves,
+no pause anywhere, or the same structure/opening/ending as a recent episode.
 Score {MIN} or more ONLY if it is as good as the Prague demo or better and a viewer would enjoy and learn something.
 List the concrete problems (with seconds) in creative_problems.
 

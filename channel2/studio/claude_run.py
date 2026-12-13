@@ -40,7 +40,8 @@ def parse_run(stdout, stderr):
     usage = {k: u.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
                                       "output_tokens")}
     usage.update(turns=d.get("num_turns"), seconds=round((d.get("duration_ms") or 0) / 1000),
-                 api_usd_equiv=d.get("total_cost_usd"))     # an API-price estimate only: the plan is not billed per token
+                 api_usd_equiv=d.get("total_cost_usd"), models=sorted((d.get("modelUsage") or {}).keys()),
+                 error=bool(d.get("is_error")))     # api_usd_equiv: an API-price estimate only; the plan is not billed per token
     return str(d.get("result") or "") + "\n" + stderr, usage
 
 
@@ -55,6 +56,11 @@ def main():
     if usage:
         line = json.dumps({"stage": stage, "ep": os.environ.get("EP", ""), **usage})
         print("CLAUDE_USAGE " + line)
+        if os.environ.get("SLUG"):                   # kept with the episode, like town-story-engine's videos/*/usage.jsonl
+            f = Path("channel2/stories") / os.environ["SLUG"] / "usage.jsonl"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            with open(f, "a") as fh:
+                fh.write(line + "\n")
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
                 f.write(f"Claude usage ({stage}): `{line}`\n")

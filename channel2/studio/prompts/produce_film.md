@@ -2,10 +2,10 @@ You are animating a Minute Mayhem HISTORY episode with our APPROVED engine, unat
 cores, no GPU, ~4 hours left). The bar is the approved Defenestration of Prague demo: match or beat it.
 
 Read first: channel2/history/STYLE_GUIDE.md (section 9 is binding), channel2/stories/{SLUG}/SCRIPT_STORYBOARD.md
-(this episode's plan), channel2/history/FACTS_{SLUG}.md, and study the approved reference episode
-channel2/history/episodes/prague_window.js (also pig_war.js) and the engine it uses: channel2/history/engine/*.js
-(style, character with person({turn, back, flip, expr, pose, tint}), cast, kit, map, sets, pnw, prague),
-player.html, render_video.mjs, audio.py, make_video.sh.
+(this episode's plan), channel2/history/FACTS_{SLUG}.md, and channel2/history/engine/CAPABILITIES.md (the index of
+every engine function: open a source file only for the functions you use, not the whole engine). Study the approved
+reference episode channel2/history/episodes/prague_window.js for the standard of direction (not as a template), and
+episodes/_direction_test.js for the compact scaffold. Tools: render_video.mjs, audio.py, make_video.sh.
 
 Inputs ready for you:
 - voice take (already timed to ~140 wpm; never commit it): {VOICE}/vo.mp3 + {VOICE}/words.json
@@ -14,7 +14,10 @@ Inputs ready for you:
 If channel2/history/episodes/{SLUG}.js already exists, an earlier attempt was interrupted (for example by the
 Claude usage limit): continue from that work, check it, and finish it rather than starting over.
 
-Build channel2/history/episodes/{SLUG}.js in the same structure as prague_window.js: shots anchored to the spoken
+Build channel2/history/episodes/{SLUG}.js with the scaffold engine/episode.js (`episode({key, overlayAt, build})`,
+the meter only via `meter(a, b, level)` on 2-4 escalation beats) and the direction kit engine/direction.js (camOn
+close-ups, backdrops, act() poses, reacting crowds, emotes, transitions), following the variety rules in
+CAPABILITIES.md; spend the effort saved on story-specific sets, props, acting and jokes. Shots anchored to the spoken
 words with T(word, after), captions, SFX events, music cues, `export const WORLD` if a map needs the
 10m world, and `export const overlayAt = () => <seconds>` (the quiet moment for the like + subscribe overlay: after
 the hook, 15-25 s, after the first act, never over a reveal, a payoff, a key number or a name badge). Never redesign the engine,
@@ -30,7 +33,8 @@ channel2/history/episodes/ (read their first shot; no fleet/map/stamp-on-wide-sh
 within the first second; detailed sets (foreground, midground, background, period props, people or animals busy in
 the background); and a visual gag at least every ~8 s. Prague is the quality bar, not a template to copy: take its
 standard, not its meter, its opening layout or its sets. Rule 18: at least a third of the shots close-ups (a face,
-hand or key object about half the frame), dramatic colour/light backgrounds, low/high/top-down/over-the-shoulder angles.
+hand or key object about half the frame), dramatic colour/light backgrounds, low/high/top-down/over-the-shoulder angles. Rule 19: a signature shot, at least four camera moves, one held
+breath, at most ~3 whole-frame impacts, and at least 4 of 6 choices different from the last three episodes.
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg
