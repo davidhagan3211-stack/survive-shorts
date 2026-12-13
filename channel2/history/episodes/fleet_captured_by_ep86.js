@@ -67,6 +67,7 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
     shot(0, b.s2, (c, t, lt) => {
       ridge(c, -50, 1130, 960, 20, '#d5e5f0', 5); iceGround(c, 990, t, { glitter: 55, seed: 6 });
       iceShip(c, 800, 1010, 520, t, { seed: 2 }); iceShip(c, 120, 1020, 360, t);
+      for (let i = 0; i < 14; i++) { const a = -Math.PI * (0.05 + 0.9 * (i / 13)), g = clamp((lt * 1.6 - 0.1) * (0.6 + (i % 3) * 0.25)), L = (260 + (i % 4) * 150) * g; c.beginPath(); c.moveTo(640, 1560); c.lineTo(640 + Math.cos(a) * L * 1.4, 1560 + Math.sin(a) * L * 0.25 + (i % 2) * 14); c.lineTo(640 + Math.cos(a + 0.12) * L * 1.9, 1560 + Math.sin(a) * L * 0.5); stroke(c, 1, 5, '#1f2340'); }
       const hx = 600 + Math.sin(t * 3.8) * 0 + lt * 18, hy = 1470 + Math.abs(Math.sin(t * 7.4)) * -34;
       spray(c, hx + 330, hy + 20, t, { s: 1.4, n: 26 }); spray(c, hx - 290, hy + 20, t, { seed: 3, dir: -0.6, n: 14 });
       rider(c, hx, hy, 2.05, t, { rear: 0.08, expr: 'proud', lean: 0.2 });
@@ -75,8 +76,8 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
       person(c, 1, { ...SAILOR, back: true, h: 900, ...place(drop > 0 ? { pose: { armR: [1.7 + drop * 0.8, 0.2], armL: [2.2, 0.6], lean: -0.1 * drop }, dx: 0, dy: 0 } : { pose: { armR: [2.6, 1.2], armL: [0.3, -0.3] }, dx: 0, dy: 0 }, 220, 1960) });
       if (lt < 1.7) mug(c, mx - 80, my, 1.4, lt * 5);
       emote(c, 250, 960, '!', seg(lt, 0.95, 1.2));
-    }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#7fa8d6', '#e6b9c9', '#f6c99a', '#ffe3b0'], x: 360, y: 980 }), cam: (lt, t) => handheld(camMove(camAt(560, 1000, 1.0, { ay: 0.5 }), camAt(600, 1120, 1.18, { ay: 0.5 }), lt / 3.6), t, 4), vignette: 0.2,
-      over: (c, t) => badge(c, 'JANUARY 1795', t, 0.9, 3.4) });
+    }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#7fa8d6', '#e6b9c9', '#f6c99a', '#ffe3b0'], x: 360, y: 980 }), cam: (lt, t) => handheld(camMove(camAt(560, 1180, 1.0, { ay: 0.5 }), camAt(600, 1020, 1.2, { ay: 0.5 }), lt / 3.6), t, 4), vignette: 0.2,
+      over: (c, t) => { if (t < 1.2 || t > 3.5) return; c.save(); c.translate(230, 150); c.scale(0.42, 0.42); stampText(c, 1, 0, 0, 'JANUARY 1795', (t - 1.2) / 0.5, PAL.coral, -0.05); c.restore(); } });
     sfx(0.05, 'drum', 0.7); sfx(0.4, 'skid', 0.5); sfx(1.0, 'clink', 0.8);
 
     // ---- 2: wide bay, ships frozen in, sailor hacks ice with an oar, gulls skid, horsemen cross far away
@@ -106,22 +107,28 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
     }
     sfx(b.s3 + 0.02, 'whoosh', 0.6); sfx(b.s3 + 0.97, 'pop', 1); sfx(b.s3 + 1.1, 'clink', 0.9);
 
-    // ---- 4: TOP-DOWN map push; 14 ship tokens frozen in a white patch; a hussar token trots in
-    shot(b.s4, b.s5, (c, t, lt) => {
-      c.fillStyle = PAL.paper; c.fillRect(-300, -300, 1700, 2500); sea(c, 1, -300, -300, 1180, 2500, t * 0.3);
-      c.beginPath(); c.moveTo(1500, -300); c.lineTo(860, -300); c.lineTo(840, 300); c.lineTo(760, 500); c.lineTo(700, 640); c.lineTo(650, 720); c.lineTo(690, 790); c.lineTo(780, 760); c.lineTo(900, 700); c.lineTo(1500, 700); c.lineTo(1500, 2400); c.lineTo(700, 2400); c.lineTo(740, 1700); c.lineTo(660, 1300); c.lineTo(720, 1000); c.lineTo(760, 880); c.lineTo(700, 810); c.closePath();
-      const lp = new Path2D(); lp.moveTo(1500, -300); lp.lineTo(860, -300); lp.lineTo(840, 300); lp.lineTo(760, 500); lp.lineTo(700, 640); lp.lineTo(650, 720); lp.lineTo(690, 790); lp.lineTo(780, 760); lp.lineTo(900, 700); lp.lineTo(1500, 700); lp.lineTo(1500, 2400); lp.lineTo(700, 2400); lp.lineTo(740, 1700); lp.lineTo(660, 1300); lp.lineTo(720, 1000); lp.lineTo(760, 880); lp.lineTo(700, 810); lp.closePath();
-      land(c, 1, lp, '#f4e9d2'); coast(c, 1, lp);
-      c.beginPath(); c.moveTo(250, 520); for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; c.lineTo(450 + Math.cos(a) * (230 + (i % 2) * 40), 640 + Math.sin(a) * (190 + (i % 3) * 18)); } c.closePath(); fillStroke(c, 1, '#f4fbff', 8);
-      const r = rng(5), n = Math.floor(14 * clamp((lt - 0.6) / 1.6));
-      for (let i = 0; i < 14; i++) { const x = 340 + (i % 5) * 62 + (r() - 0.5) * 20, y = 540 + Math.floor(i / 5) * 70 + (r() - 0.5) * 20; if (i >= n) continue; const q = ease.back(clamp((lt - 0.6 - i * 0.11) / 0.2));
-        c.save(); c.translate(x, y); c.scale(q, q); c.rotate((r() - 0.5) * 0.5); c.beginPath(); c.moveTo(-26, 0); c.lineTo(26, 0); c.lineTo(18, 22); c.lineTo(-18, 22); c.closePath(); fillStroke(c, 1, '#4b3526', 4); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -40); stroke(c, 1, 4); c.beginPath(); c.moveTo(0, -38); c.lineTo(20, -8); c.lineTo(0, -8); c.closePath(); fillStroke(c, 1, '#fff', 3); c.restore(); }
-      c.beginPath(); c.arc(660, 720, 20, 0, TAU); fillStroke(c, 1, PAL.coral, 5); c.beginPath(); c.moveTo(1000, 1500); c.quadraticCurveTo(860, 1000, 690, 740); c.setLineDash([26, 22]); stroke(c, 1, 9, PAL.coral); c.setLineDash([]);
-      const q = clamp((lt - 0.2) / 2.3), px = lerp(1000, 690, ease.io(q)) + Math.sin(q * 6) * 30, py = lerp(1500, 740, ease.io(q)) - Math.abs(Math.sin(q * 20)) * 36;
-      horse(c, 1, px, py + 60, 0.38, { ph: t * 1.6 });
-      for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(520 + i * 130, 1200 + i * 190, 60, 0, TAU); c.fillStyle = 'rgba(31,35,64,0.05)'; c.fill(); }
-    }, { bg: () => {}, cam: lt => camMove(camAt(640, 1050, 0.92, { ay: 0.5 }), camAt(470, 700, 1.5, { ay: 0.46 }), lt / 2.6), in: ['whip', 0.3], dir: 1, over: (c, t) => { badge(c, 'ABOUT 14 WARSHIPS', t, T('about'), T('about') + 1.9, 330, PAL.navy); snow(c, t, 0.4, { seed: 31 }); } });
-    sfx(b.s4 + 0.03, 'whoosh', 0.6); for (let i = 0; i < 6; i++) sfx(b.s4 + 0.7 + i * 0.2, 'pop', 0.4); sfx(T('about'), 'stamp', 0.5);
+    // ---- 4: SHIP-BY-SHIP PAN along the frozen hulls; a sailor counts on his fingers, runs out, borrows a mate's hand (ABOUT 14)
+    {
+      const D4 = b.s5 - b.s4, cx4 = lt => lerp(560, 2480, ease.io(clamp(lt / D4)));
+      shot(b.s4, b.s5, (c, t, lt) => {
+        const cx = cx4(lt);
+        ridge(c, -200, 3400, 900, 22, '#d5e5f0', 3); iceGround(c, 960, t, { glitter: 50, cracks: 8, seed: 14 });
+        iceGround(c, 960, t, { glitter: 0, cracks: 0, top: 'rgba(0,0,0,0)', bot: '#b7d6e8' });
+        for (let i = 0; i < 7; i++) iceShip(c, 330 + i * 330 + (i % 2) * 30, 1010 + (i % 2) * 14, 300 + (i % 3) * 30, t, { seed: i + 20 });
+        for (let i = 0; i < 7; i++) iceShip(c, 170 + i * 380, 1150 + (i % 2) * 20, 470 + (i % 3) * 40, t, { seed: i + 40, flip: i % 2 === 1 });
+        // sailors chipping at the nearest hulls with axes
+        for (let i = 0; i < 6; i++) { const sw = Math.sin(t * 7 + i * 1.7); person(c, 1, { ...[SAILOR, TALL, SHORT][i % 3], turn: 0.8, flip: i % 2 === 1, h: 300, x: 330 + i * 430, y: 1330 + (i % 2) * 30, expr: 'neutral', pose: { armR: [2.3 + 0.5 * sw, 0.5], armL: [1.0, 0.3], lean: 0.1 * sw } }); }
+        // two foreground sailors, backs to us, glued to the screen: the counter and the mate who lends a hand
+        const n = Math.floor(clamp(lt / D4) * 14), fing = (Math.floor(lt * 5) % 2) * 0.2;
+        const out = clamp(n - 10);       // after ten fingers: the mate's hand rises
+        person(c, 1, { ...SAILOR, back: true, h: 1000, x: cx - 250, y: 2010, pose: { armR: [2.2 + fing, 0.6], armL: [out > 0 ? 2.4 : 0.3, 0.4], lean: 0.04 } });
+        if (n < 11) emote(c, cx - 250, 960, '?', seg(lt, 0.2, 0.4) * (n < 10 ? 1 : 0)); else emote(c, cx - 250, 960, 'sweat', 1);
+        person(c, 1, { ...TALL, back: true, h: 920, x: cx + 230, y: 2030, pose: { armR: [out > 0 ? 2.5 : 0.3, 0.2], armL: [0.3, -0.2] } });
+        snow(c, t, 0.35, { seed: 5 });
+      }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#8fb8d6', '#cfe3f0', '#f7dcc0', '#fff0d6'], x: 700, y: 900 }), cam: lt => camAt(cx4(lt), 1040, 1.0), in: ['whip', 0.3], dir: 1,
+        over: (c, t) => badge(c, 'ABOUT 14 WARSHIPS', t, T('about'), T('about') + 2.2, 330, PAL.navy) });
+    }
+    sfx(b.s4 + 0.03, 'whoosh', 0.6); for (let i = 0; i < 6; i++) sfx(b.s4 + 0.4 + i * 0.35, 'tick', 0.35); sfx(T('about'), 'stamp', 0.5);
 
     // ---- 5: INSIDE on deck, over-the-shoulder style: a sailor salutes an ice-furred cannon; frozen crew mate; push to the ridge
     shot(b.s5, b.s6, (c, t, lt) => {
@@ -176,9 +183,9 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
 
     // ---- 8: ICE-LEVEL tracking: socked hooves tiptoe in slow motion, the quiet gap (signature shot). overlay here
     shot(b.s8, b.s9, (c, t, lt) => {
-      iceGround(c, 1060, t, { glitter: 34, cracks: 7, top: '#6c8cb8', bot: '#a9c6e2', seed: 12 });
+      iceGround(c, 1060, t, { glitter: 34, cracks: 7, top: '#d6ecf7', bot: '#a9d0e6', seed: 12 });
       // far ships as dark shapes, a horse behind, then four tiptoeing legs in the foreground
-      for (const [x, s] of [[200, 380], [820, 460]]) { c.save(); c.globalAlpha = 0.9; silhouette(c, cc => iceShip(cc, x, 1090, s, t, { flag: false }), '#1c2650'); c.restore(); }
+      for (const [x, s] of [[200, 380], [820, 460]]) { c.save(); c.globalAlpha = 0.9; iceShip(c, x, 1090, s, t, { flag: false }); c.restore(); }
       const sl = lt * 0.45;
       const legs = (x0, y0, sc, ph, a) => { for (let i = 0; i < 4; i++) { const pp = (sl * 1.0 + ph + i * 0.25) % 1, lift = Math.max(0, Math.sin(pp * Math.PI * 2)) * 150 * sc, x = x0 + i * 120 * sc + pp * 40 * sc;
         horseLeg(c, x - 10 * sc, y0 - 760 * sc, x + (i % 2 ? 30 : -10) * sc, y0 - lift, { w: 64 * sc, bend: (i % 2 ? 50 : -40) * sc, col: i % 2 ? '#8a5a30' : '#9a6a3c', hoof: 40 * sc }); } };
@@ -186,8 +193,8 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
       legs(80, 1900, 1.15, 0.1, 1);
       
       for (let i = 0; i < 3; i++) { const pp = (sl * 2 + i * 0.33) % 1; c.beginPath(); c.arc(870 + i * 15, 1850 - pp * 160, 6 + pp * 12, 0, TAU); c.fillStyle = `rgba(255,255,255,${0.6 * (1 - pp)})`; c.fill(); }
-      darkness(c, [{ x: 540, y: 1500, r: 900, soft: 0.9 }], 0.35, '#0a1030'); grade(c, 'night', 0.35);
-    }, { bg: (c, t) => backdrop(c, 'night', t, { cols: ['#070b24', '#17214e', '#2f4278'], x: 780, y: 360 }), cam: lt => camMove(camAt(420, 1080, 1.0), camAt(660, 1080, 1.05), lt / 2.5), in: ['cut', 0], vignette: 0.45 });
+      snow(c, t, 0.25, { seed: 8 });
+    }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#a9cfe6', '#d8ecf6', '#fbe9d0'], x: 780, y: 760 }), cam: lt => camMove(camAt(420, 1080, 1.0), camAt(660, 1080, 1.05), lt / 2.5), in: ['cut', 0], vignette: 0.12 });
 
     // ---- 9: captain's cabin (perspective room), lantern; KNOCK-KNOCK, he bolts upright (LEGEND SAYS)
     {
@@ -216,7 +223,7 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
     }
 
     // ---- 10: deck looking out over the rail: nightshirt sailors peer; hussar tips shako; horse nibbles a rope
-    shot(b.s10, b.s11, (c, t, lt) => {
+    shot(b.s10, b.s10 + 1.7, (c, t, lt) => {
       bayFar(c, t, 860, { glitter: 18, seed: 9 });
       iceGround(c, 900, t, { glitter: 0, cracks: 0, top: 'rgba(0,0,0,0)', bot: '#b6d8ea' });
       rider(c, 250, 1230, 1.0, t, { still: true, expr: 'smug', lean: 0.0 });
@@ -229,8 +236,16 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
       rail(c, 1480, { seed: 2 });
       emote(c, 540, 700, '!', seg(lt, 0.35, 0.6) * (lt < 1.4 ? 1 : 0));
       snow(c, t, 0.3, { seed: 2 });
-    }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#8fb8d6', '#cfe3f0', '#f9dcc0', '#fff0d6'], x: 540, y: 880 }), cam: lt => camMove(camAt(540, 1040, 1.0), camAt(500, 1010, 1.07), lt / 2.1), in: ['whip', 0.3], dir: 1 });
+    }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#8fb8d6', '#cfe3f0', '#f9dcc0', '#fff0d6'], x: 540, y: 880 }), cam: lt => camMove(camAt(540, 1040, 1.0), camAt(500, 1010, 1.07), lt / 1.7), in: ['whip', 0.3], dir: 1 });
     sfx(b.s10 + 0.45, 'pop', 0.6);
+    // ---- 10b: XCU: the horse chews the rope, deadpan; a wide-eyed sailor behind
+    shot(b.s10 + 1.7, b.s11, (c, t, lt) => {
+      person(c, 1, { ...NIGHTSHIRT, skin: 2, turn: 0.3, expr: 'shocked', h: 700, x: 200, y: 1500, pose: { armL: [0.9, 0.3], armR: [1.0, 0.4] } });
+      c.beginPath(); c.moveTo(420, -100); c.lineTo(500 + Math.sin(t * 9) * 14, 1000); stroke(c, 1, 34, '#8a6a46');
+      horseHead(c, 700, 1000, 1.7, { lid: 0.55, look: -10, snort: 0.2 + 0.2 * Math.sin(t * 9), rot: 0.0 });
+      emote(c, 300, 760, '!', seg(lt, 0.2, 0.4));
+    }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#8fb8d6', '#cfe3f0', '#f9dcc0'], x: 540, y: 880 }), cam: lt => camMove(camAt(560, 1000, 1.0), camAt(600, 1020, 1.1), lt / 1.5), in: ['cut', 0], vignette: 0.25 });
+    sfx(b.s10 + 2.0, 'tick', 0.4);
 
     // ---- 11a: HELD BREATH, freeze on deck: a cannon at a horse's nose; hard push to the cannon
     shot(b.s11, b.s11b, (c, t, lt) => {
@@ -271,6 +286,9 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
         const hh = headOf({ ...OFFICIAL, h: 700 * sc, x: px, y: fy });
         if (lt >= 0.9) { c.save(); c.translate(hh.x + kn.x * sc - (lt - 0.9) * 90, hh.y + (lt < 1.9 ? kn.y * sc : 0) + (lt > 1.9 ? 0 : 0)); c.rotate(kn.rot * 0.6); hat(c, 1, hh.r, 'wig', '#fff'); c.restore(); }
         c.save(); c.translate(px - 80 * sc, fy - 350 * sc); c.beginPath(); c.roundRect(-70 * sc, 0, 140 * sc, 100 * sc, 10); fillStroke(c, 1, '#7a4a2a', 6); c.restore();
+        // background life: clerks at a desk, a dog scratching
+        for (const [x, e] of [[360, 'neutral'], [470, 'gasp']]) person(c, 1, { ...CLERK, turn: 0.4, flip: x > 400, expr: e, h: 250, x, y: R.floorY(0.18), pose: { armR: [1.2 + Math.sin(t * 8 + x) * 0.3, 0.5] } });
+        c.save(); c.translate(660, R.floorY(0.3)); c.beginPath(); c.ellipse(0, -26, 54, 28, 0, 0, TAU); fillStroke(c, 1, '#8a6a46', 5); c.beginPath(); c.arc(-52, -48, 22, 0, TAU); fillStroke(c, 1, '#8a6a46', 5); c.beginPath(); c.moveTo(-60 + Math.sin(t * 20) * 14, -30); c.lineTo(-30, 10); stroke(c, 1, 6, '#8a6a46'); c.restore();
         // clerk in the foreground, back to the camera, watching
         person(c, 1, { ...CLERK, back: true, h: 900, x: 110, y: 2100, expr: 'shocked', pose: { armL: [0.5, -0.4], armR: [2.1, 1.0] } });
         pool(c, 700, 820, 600, '255,214,150', 0.35); if (lt > 1.9) emote(c, 540, 460, '?', seg(lt, 1.9, 2.1));
@@ -286,7 +304,7 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
       pool(c, 400, 600, 700, '255,200,120', 0.45 * flicker(t, 2));
       const hold = ease.out(seg(lt, 0, 0.5)), st = seg(lt, 2.0, 2.2);
       c.save(); c.translate(540, 1000 + (1 - hold) * 400); c.rotate(-0.04);
-      paper(c, 0, 0, 720, 900, ['IN THE NAME OF', 'THE STATES:', 'DO NOT', 'RESIST'], { fs: 72 }); if (lt > 2.0) { c.save(); c.translate(120, 250); stampText(c, 0.6, 0, 0, 'RECEIVED', Math.min(1, (lt - 2.0) / 0.6), PAL.navy, 0.1); c.restore(); } c.restore();
+      paper(c, 0, 0, 720, 900, ['IN THE NAME OF', 'THE STATES:', 'DO NOT', 'RESIST'], { fs: 72 }); if (lt > 2.0) { c.save(); c.translate(150, 430); stampText(c, 0.6, 0, 0, 'RECEIVED', Math.min(1, (lt - 2.0) / 0.6), PAL.navy, 0.1); c.restore(); } c.restore();
       person(c, 1, { ...OFFICIAL, hat: 'wig', turn: 0.8, expr: 'sheepish', h: 760, x: 910, y: 1840, pose: { armL: [1.4, 0.4], armR: [1.9, 0.5] } });
       person(c, 1, { ...CLERK, turn: 0.8, flip: true, expr: 'deadpan', h: 700, x: 170, y: 1860, pose: { armR: [1.5 + 0.7 * Math.sin(Math.min(1, st) * Math.PI), 0.2], lean: 0.1 } });
       candleFlame(c, 880, 700, t); foreground(c, 'bottle', -1, { x: 40, y: 1980, s: 0.8, col: '#1a1214' });
@@ -320,28 +338,32 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
       sfx(b.s13b + 0.3, 'whoosh', 0.3);
     }
 
-    // ---- 13c: parchment vignette: the quill crosses out a row of horsemen until only three are left (ACCOUNTS VARY)
-    shot(b.s13c, b.s13d, (c, t, lt) => {
-      c.fillStyle = '#6a4a32'; c.fillRect(-100, 0, 1300, 2000);
-      c.save(); c.translate(540, 980); c.rotate(-0.03); c.beginPath(); c.roundRect(-460, -700, 920, 1400, 14); fillStroke(c, 1, '#f1e6c8', 8); c.restore();
-      c.font = '900 76px "Inter", sans-serif'; c.fillStyle = INK; c.textAlign = 'center'; c.fillText('THE CROSSING', 540, 400);
-      const kill = i => seg(lt, 0.4 + i * 0.22, 0.65 + i * 0.22);
-      for (let i = 0; i < 12; i++) { const x = 250 + (i % 4) * 190, y = 640 + Math.floor(i / 4) * 330, gone = i >= 3 ? kill(i - 3) : 0;
-        horse(c, 1, x + 70, y + 130, 0.36, { ph: 0, rider: (cc, sx, sy) => person(cc, 1, { ...HUSSAR, turn: 0.8, h: 160, x: sx, y: sy + 50, pose: { legL: [1.0, -0.9], legR: [0.8, -0.9] } }) });
-        if (gone > 0) { c.beginPath(); c.moveTo(x - 90, y - 40 + 0); c.lineTo(lerp(x - 90, x + 150, gone), lerp(y - 40, y + 140, gone)); stroke(c, 1, 14, '#15161c'); c.beginPath(); c.moveTo(x + 150, y - 40); c.lineTo(lerp(x + 150, x - 90, gone), lerp(y - 40, y + 140, gone)); stroke(c, 1, 14, '#15161c'); } }
-      const qx = lt < 3 ? lerp(300, 780, (lt * 2.2) % 1) : 700, qy = lt < 3 ? 700 + Math.floor((lt - 0.4) / 0.8) * 150 : 1600;
-      c.save(); c.translate(qx, qy); c.rotate(0.6); c.beginPath(); c.moveTo(0, 0); c.lineTo(50, -380); c.lineTo(110, -360); c.lineTo(20, 10); c.closePath(); fillStroke(c, 1, '#f6f2ea', 5); c.restore();
-      if (lt > 2.7) { person(c, 1, { ...HISTORIAN, turn: 0.8, expr: 'smug', h: 560, x: 900, y: 1960, pose: { armR: [2.2, 1.3] } }); }
-    }, { bg: () => {}, cam: lt => camMove(camAt(540, 1100, 1.15, { ay: 0.5 }), camAt(540, 880, 1.0, { ay: 0.5 }), lt / 4.5), in: ['ink', 0.3], vignette: 0.4 });
-    sfx(b.s13c + 0.45, 'rip', 0.5); sfx(b.s13c + 0.9, 'rip', 0.5); sfx(b.s13c + 1.4, 'rip', 0.5); sfx(b.s13c + 1.9, 'rip', 0.5);
-
-    shot(b.s13d, b.s14, (c, t, lt) => {
-      c.fillStyle = '#5a3e2b'; c.fillRect(-100, 0, 1300, 2000);
-      for (let i = 0; i < 7; i++) { const r = rng(i + 20); paper(c, 120 + r() * 840, 700 + r() * 800, 360, 240, ['?'], { rot: (r() - 0.5) * 0.6, fs: 120, col: '#f1e6c8' }); }
-      person(c, 1, { ...HISTORIAN, turn: 0.5, expr: 'deadpan', h: 1100, x: 540, y: 1750, ...place(blend(act('idle', t), act('shrug', t), seg(lt, 0, 0.3)), 540, 1750) });
-      emote(c, 740, 600, '?', seg(lt, 0.3, 0.5), 1.2);
-    }, { bg: () => {}, cam: lt => camMove(camAt(540, 1000, 1.0), camAt(540, 1000, 1.1), lt / 1.4), in: ['cut', 0], over: (c, t) => badge(c, 'ACCOUNTS VARY', t, b.s13d + 0.1, b.s14 - 0.1, 360, PAL.plum) });
-    sfx(b.s13d + 0.1, 'pop', 0.5);
+    // ---- 13c: a few hussars sneak across the ice and walk up a ship's gangway, hats raised; the army waits far behind (ACCOUNTS VARY)
+    {
+      const D = b.s14 - b.s13c;
+      shot(b.s13c, b.s14, (c, t, lt) => {
+        ridge(c, -50, 1130, 800, 22, '#d5e5f0', 9); iceGround(c, 880, t, { glitter: 30, cracks: 4, seed: 33 });
+        // the army waits: a tiny dark line of horsemen far behind, one horse waving them on
+        for (let i = 0; i < 16; i++) { const x = 40 + i * 26, w = i === 14 ? Math.sin(t * 5) * 8 : 0; c.save(); c.translate(x, 842); c.scale(0.06, 0.06); c.fillStyle = '#26315e'; dark(c, 0, 0, 1, 0); c.restore(); if (w) { c.beginPath(); c.moveTo(x, 800); c.lineTo(x + 20 + w, 770); stroke(c, 1, 3); } }
+        iceShip(c, 800, 1090, 760, t, { seed: 6 });
+        // gangway from the ice up to the deck
+        c.save(); c.translate(330, 1300); c.rotate(-0.34); c.beginPath(); c.roundRect(0, -22, 620, 40, 8); fillStroke(c, 1, '#a8793a', 6); c.restore();
+        // sailors on deck watch politely
+        for (let i = 0; i < 3; i++) person(c, 1, { ...[SAILOR, SHORT, TALL][i], turn: 0.6, flip: true, expr: 'gasp', h: 330, x: 760 + i * 120, y: 1040 + i * 8, pose: { armL: [0.6, 0.2], armR: [0.4, 0.2] } });
+        // three hussars sneak in a row, then climb
+        for (let i = 0; i < 3; i++) {
+          const q = clamp((lt - i * 0.35) / (D - 1.2)), ix = lerp(-120, 330, ease.out(clamp(q * 1.6))), climb = clamp((q - 0.6) / 0.4);
+          const x = ix + climb * 560 * 0.94 * 0.9, y = lerp(1340 + i * 18, 1250 - 0.34 * 0 + 0, 0) - climb * 330 + i * 6 * (1 - climb), s = 0.9 - i * 0.04;
+          castShadow(c, cc => person(cc, 1, { ...HUSSAR, turn: 1, h: 400 * s, x, y }), x, y + 4, { dir: -1, len: 0.3, a: 0.2 });
+          const tip = lt > D - 1.5 ? Math.sin(clamp((lt - (D - 1.5) - i * 0.15) / 0.5) * Math.PI) : 0;
+          person(c, 1, { ...HUSSAR, turn: 1, expr: climb > 0 ? 'smug' : 'sheepish', h: 400 * s, x, y, ...place(act('sneak', t * 1.2 + i, i), x, y), pose: { ...act('sneak', t * 1.2 + i, i).pose, ...(tip > 0 ? { armR: [2.7 * tip + 0.3, 0.6] } : {}) } });
+          if (i === 0 && lt > 0.3 && lt < 1.4) emote(c, x, y - 440, '?', 1, 0.8);
+        }
+        snow(c, t, 0.3, { seed: 12 });
+      }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#8fb8d6', '#cfe3f0', '#f7dcc0'], x: 300, y: 860 }), cam: lt => camMove(camAt(520, 1030, 1.0), camAt(600, 1100, 1.12), lt / D), in: ['ink', 0.3], vignette: 0.2,
+        over: (c, t) => badge(c, 'ACCOUNTS VARY', t, T('accounts'), b.s14 - 0.1, 360, PAL.plum) });
+      sfx(b.s13c + 0.2, 'tick', 0.3); sfx(b.s13c + 3.4, 'pop', 0.4); sfx(T('accounts'), 'pop', 0.5);
+    }
 
     // ---- 14a: tricolour hoisted up a frozen mast (low angle), sailors raise right hands (METER)
     shot(b.s14, b.s14b, (c, t, lt) => {
@@ -381,17 +403,26 @@ export const { T, setup, duration, events, draw, overlayAt } = episode({
     }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#8fb8d6', '#cfe3f0', '#f4e0cc'] }), cam: lt => camMove(camAt(540, 1050, 1.0), camAt(760, 1200, 1.35), lt / 1.7), in: ['whip', 0.3], dir: -1, vignette: 0.35 });
     sfx(b.s14c + 0.6, 'tick', 0.5);
 
-    // ---- 14d: the callback: the frost sailor sneezes at "cold" (three-quarter, tilted)
-    {
-      const P4 = PP(SAILOR, { turn: 0.5, flip: true, h: 1000, x: 540, y: 1560 });
-      shot(b.s14d, b.s15, (c, t, lt) => {
-        const sn = lt > 0.35 && lt < 0.9, p = { ...P4, expr: sn ? 'shout' : 'disgusted', gaze: [0, 1], pose: { tilt: sn ? 0.2 : 0.02, lean: sn ? 0.14 : 0, armL: [0.5, -1.6], armR: [0.5, -1.6] } };
-        person(c, 1, p); frost(c, p, 1); const h = headOf(p);
-        if (sn) debris(c, h.x - 50, h.y + h.r * 0.7, (lt - 0.35) / 0.55, { n: 12, cols: ['#fff'], spread: 3, seed: 8, size: 14 }); else breath(c, h.x - 70, h.y + h.r * 0.7, t, 2.0, -1);
-        icicles(c, h.x - 60, h.x + 60, h.y + h.r * 0.15, 2, 6, 80);
-      }, { bg: (c, t) => backdrop(c, 'sunburst', t, { cols: ['#26357a', '#3a4f9a'], x: 540, y: 760, spin: -0.05 }), cam: (lt, t) => dutch(camMove(camOn(P4, 'face', 0.95, { dy: 50 }), camOn(P4, 'face', 1.15, { dy: 50 }), lt / 1.8), 0.08), in: ['cut', 0] });
-      sfx(b.s14d + 0.35, 'pop', 0.7);
-    }
+    // ---- 14d: by cold: a cannon frozen solid, growing an icicle beard and a frosty hat (new gag, no face repeat)
+    shot(b.s14d, b.s15, (c, t, lt) => {
+      const shiver = Math.sin(t * 60) * 3 * (lt < 1.6 ? 1 : 0), grow = ease.out(seg(lt, 0.2, 1.8));
+      bayFar(c, t, 800, { glitter: 0, seed: 7 }); deck(c, 1180, 540, { drifts: [[40, 1260, 240]] });
+      c.save(); c.translate(shiver, 0);
+      frostCannon(c, 120, 1360, 1.7, { seed: 11, plug: false });
+      // the beard: a long fringe of icicles under the muzzle, growing; a tiny hat on top of the barrel
+      c.save(); c.translate(120, 1360); c.scale(1.7, 1.7); c.rotate(-0.06);
+      for (let i = 0; i < 7; i++) { const x = 205 + i * 9, L = (30 + (i % 3) * 22) * grow + 4; c.beginPath(); c.moveTo(x - 6, 48); c.lineTo(x + 6, 48); c.lineTo(x, 48 + L); c.closePath(); fillStroke(c, 1, '#e6f5fb', 3); }
+      c.save(); c.translate(120, -52); c.rotate(-0.12); hat(c, 1, 46, 'bicorne', '#222'); c.restore();
+      c.restore();
+      // the touch-hole shows a droplet that freezes
+      c.save(); c.translate(120 + 1.7 * 5, 1360 - 1.7 * 88); c.beginPath(); c.arc(0, 0, 9 + 4 * seg(lt, 0.6, 1.6), 0, TAU); fillStroke(c, 1, '#bfe6f6', 3); c.restore();
+      c.restore();
+      // snow gathers on the barrel; a tiny sailor tiptoes past with a shawl
+      const wx = lerp(1250, -200, seg(lt, 0.3, 3.2));
+      person(c, 1, { ...SHORT, turn: 1, flip: true, expr: 'sheepish', h: 360, x: wx, y: 1700, pose: { armL: [0.9, -1.4], armR: [0.9, -1.4], lean: 0.06 } });
+      snow(c, t, 0.7, { seed: 22 });
+    }, { bg: (c, t) => backdrop(c, 'dawn', t, { cols: ['#4a6a9a', '#a9c4dc', '#f1dcc4'], x: 760, y: 780 }), cam: lt => camMove(camAt(560, 1060, 1.05), camAt(420, 1300, 1.75), lt / 2.1, ease.io), in: ['cut', 0], vignette: 0.3 });
+    sfx(b.s14d + 0.2, 'tick', 0.5); sfx(b.s14d + 0.9, 'clink', 0.4);
 
     // ---- 15: loop: frame-0 gallop in slow motion, socks on, snow curling; the title lands
     shot(b.s15, E, (c, t, lt) => {
