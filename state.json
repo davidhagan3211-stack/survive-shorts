@@ -4539,7 +4539,9 @@
        "privacy": "public"
       }
      ],
-     "youtube": {},
+     "youtube": {
+      "sha": "b644d2b689ce6ceb"
+     },
      "analytics": {},
      "created": 1797181818,
      "notes": [
