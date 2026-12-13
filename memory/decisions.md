@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-13 [all] Stickman V2 (owner): "simple character design does not mean simple animation"; build a permanent choreography library, no bespoke per-episode animation code; keep Pip's orange scarf/tuft, faces, transformations, loops; colourful lit sets, never grey; still private only.
 - 2026-12-13 [all] Stickman Division investigated (owner): wordless 15-35 s stickman comedy on the shared Canvas engine; no new bot/channel/upload/spending until the owner decides.
 - 2026-12-13 ep86 v3 visuals approved by the owner (~80/100; v2 ~68) for publication after fact + technical checks; long-term target far higher; master package continues.
 - 2026-12-13 ep86 v3: owner reviews it manually in Telegram as a ONE-OFF exception; the 75/100 automatic creative gate stays for every future production; no publish until the owner approves.

@@ -199,3 +199,6 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
 - 2026-12-13 STICKMAN DIVISION PoC (owner brief): engine/stick.js (stickman rig on the shared pose format, two-bone IK,
   planted feet, squash/stretch, smears, 15 faces) = Tested; "The Button That Should Never Be Pressed" 26.5 s wordless
   loop, 55 s render, 0 credits, audit clean; sent privately (c2-review-send). Report: empire/STICKMAN_DIVISION.md.
+- 2026-12-13 STICKMAN V2 (owner brief, PoC 1 scored ~64): choreography library engine/stickmove.js + set kit engine/stickset.js =
+  Tested; PoC 2 "Every Time He Jumps, He Creates a Clone" 32.1 s wordless loop, 89 s build, audit clean, 0 credits;
+  sent privately for review. Next library items: skyFall, carry(prop), spill(); gate idea: hero-visibility check.

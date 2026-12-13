@@ -69,3 +69,61 @@ One more channel entry in the existing studio (`channel2/studio/channels.json`):
 same gate (min 75), its own YouTube login added later via the existing iPhone connect flow, only with the owner's
 explicit go. Production path: `c2-studio-produce.yml` with a `stick` engine flag that skips research + voice. Start
 with 3-4 private test films, then a weekly cadence, before any daily slot, so MM and ATW keep their capacity.
+
+## V2 (owner brief "Stickman Division V2", 2026-12-13): choreography library + PoC 2 "Every Time He Jumps, He Creates a Clone"
+
+Owner score for PoC 1: ~64/100 (opening not exciting, escalation too small, grey "demo" room, movement too simple).
+V2 answer: a permanent library, so an episode becomes choreography data instead of drawing code.
+
+**New reusable code (addition only, nothing existing changed):**
+- `engine/stickmove.js` (195 lines): `actor()` timelines, so an episode writes `pip.walk(330, 1.35).jump(450, FY, {h: 380}).react('doubleTake', 0.9)`.
+  - Moves:
+    - On the ground: walk, run, sprint, sneak, shuffle. They use planted-feet gaits with no foot sliding, can travel in depth (`toY`), walk backwards (`facing`) and skid to a stop.
+    - Jumps and falls: jump (anticipation crouch → stretch → arc with tuck or flips → squash landing), hop, fall, tumble (ballistic, spinning), skydive.
+    - Other movement: slide, slip, climb (hand over hand), swing, hang, zip line, crawl, squeeze, teleport.
+    - Escape hatch: `act` for one-off motions.
+  - Full-body reactions: 17 (`REACT`), including shock, doubleTake, laugh, cheer, panic, facepalm, think, idea, gulp, freeze, sneeze, proud, wave, sigh and windmill. 13 static poses (`POSES`).
+  - Every take-off and landing is logged as an event, which drives sound, dust and clones automatically.
+  - `drawActors`: depth-sorted crowds with perspective scale and a pop-in on birth. `popBurst`.
+  - `cloneCascade`: the "every time X, Y appears" rule. Each jump spawns an actor who runs a behaviour that can jump again, earliest first, seeded and capped. It works for any premise of this shape.
+- `engine/stickset.js` (92 lines): a lit, colourful set kit.
+  - Palettes: dusk and candy.
+  - Pieces: sky gradient, sun, clouds, parallax skyline with lit windows, one-point-perspective room (wallpaper, window view, lamp light pool, rug, picture, walls that bulge), light shaft with dust motes, brick facade, roof, washing line, trampoline, balloon, bunting, haze, rim glow.
+
+**PoC 2** (`episodes/every_jump_clone.js`, 212 lines, 20.7 KB): 32.1 s, wordless, loops (the last frame is the first).
+- Opens mid-fall with 23 Pips in a sunset sky.
+- A rewind to "earlier".
+- A balloon jump makes the first clone.
+- Hops for fun, then the clones start jumping themselves: 57 in the room.
+- The freeze, the sneeze-hop, and a mass jump that bulges the walls.
+- A crawl to the window, a clone waterfall, the ledge, a drainpipe climb, and a roof run with a skid stop.
+- A zip line across the gap (not a jump). The clones jump it, and every jump makes more of them.
+- Cornered: a sigh, a salute, a leap.
+- Twist: he lands on a fair trampoline, and the bounce is a jump. Everyone bounces into the sky, which is where the opening came from. Tag: he sits deadpan, and even his tiny bounces still pop clones.
+- Clarity with crowds: clones have softer ink and a darker scarf, the lane in front of Pip is kept clear, he has a warm rim glow, and close-ups go to Pip.
+
+**Measurements (honest):**
+
+| | PoC 1 (Button) | PoC 2 (Clone) |
+|---|---|---|
+| length | 26.5 s | 32.1 s |
+| full build (container) | 55 s | 89 s (964 frames, up to ~110 actors per frame) |
+| file | 18 MB, -15.9 LUFS | 33 MB, -15.7 LUFS |
+| composition audit | no problems | no problems |
+| episode code | 291 lines / 32.4 KB, all bespoke | 212 lines / 20.7 KB: choreography data, set placement, shot list (~-36% bytes) |
+| new reusable library code | stick.js 125 lines | stickmove.js 195 + stickset.js 92 lines |
+| reusable capabilities used | rig + ~12 engine helpers | rig + 16 moves + 12 reactions + cascade + 14 set pieces + ~10 camera/FX helpers |
+| Claude (this session, subscription) | ~20 calls, 57k out / 95k cache-write / 5.9M cache-read | ~30 calls, ~60k out / ~155k cache-write / ~4.5M cache-read (measured up to the final build) |
+| ElevenLabs / cash | 0 / $0 | 0 / $0 |
+
+**What is still bespoke in the episode (not yet library):** the sky-fall scroll, the balloon hand-off, the window waterfall and the clone-crammed window. These are the next library candidates (`skyFall`, `carry(prop, hand)`, `spill(from, n)`).
+- The episode is not yet a "few lines" script. Most of it is choreography and placement data, which a creative director (Claude in the studio) can write from the library index.
+
+**Creative weaknesses I can see (self-review, not the owner's score):**
+- Exterior shots are wide, so faces are small. The roof chase reads as a crowd, not as acting.
+- Crowd scenes in the room get busy, and Pip is identifiable only by his darker ink and glow.
+- Locomotion is good for walk and run. Climb, crawl and zip are simpler (sine-driven limbs), and there are no hand contacts on ledges yet.
+- No dedicated SFX for sneeze or crowd murmur (the shared library has none). Music is the existing mood beds.
+- The rewind is understood only by its visual effect (icon + scan lines), with no text.
+
+**Unattended suitability:** better than PoC 1. Moves and reactions are named, so a written plan maps almost 1:1 onto library calls, and the timings drive the shots (shot boundaries are read from the actor timeline). Sets come from the kit. It still needs a still-frame review pass: three fixes were needed here (roof fill hid the facade, crowd covered Pip, the clone cap starved the tag). The audit catches darkness and text, but not "hero hidden". A suggested gate addition is a hero-visibility check: a dry-run of the hero's joints against the drawn crowd.

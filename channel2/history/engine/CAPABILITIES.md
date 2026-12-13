@@ -183,3 +183,12 @@ ship close-up; crew at the rail as cavalry trots up; horses tiptoeing in cloth s
 
 Worked examples: `episodes/_direction_test.js` (the new kit, short) and `episodes/prague_window.js` (the quality bar
 for direction).
+
+## Stickman Division (2026-12-13, V2) - status: Tested (private PoC, not in production)
+- `stickmove.js`: `actor()` choreography timelines.
+  - Moves: walk / run / sprint / sneak / shuffle (planted feet, depth travel, backwards, skid stop), jump (anticipation, arc, flips, squash), hop, fall, tumble, skydive, slide, slip, climb, swing, hang, zip, crawl, squeeze, teleport, act.
+  - `REACT` (17 full-body reactions), `POSES` (13).
+  - Events (takeoff / land / skid / thud) for SFX and FX.
+  - `drawActors` (depth sort, perspective, pop-in), `popBurst`, `cloneCascade` ("every time X, a Y appears").
+- `stickset.js`: palettes (dusk, candy), skyGrad, sun, clouds, skyline (parallax, lit windows), room (one-point perspective, window view, lamp pool, rug, bulge), lightShaft, lightPool, facade, roof, washLine, trampoline, balloon, bunting, haze, rimGlow, contactShadow.
+- Reference: `episodes/every_jump_clone.js`. Report: `empire/STICKMAN_DIVISION.md` (V2).
