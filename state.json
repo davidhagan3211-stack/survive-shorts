@@ -1340,7 +1340,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
      "score": 88,
      "id": "i81",
-     "status": "selected",
+     "status": "produced",
      "created": 1797178205,
      "slot": 1,
      "date": "2026-12-13"
@@ -4299,7 +4299,7 @@
      "id": "ep86",
      "idea": "i81",
      "title": "The Fleet Captured by Cavalry (1795)",
-     "status": "uploading",
+     "status": "published",
      "scripts": [
       {
        "title": "The Fleet Captured by Cavalry (1795)",
@@ -4540,7 +4540,11 @@
       }
      ],
      "youtube": {
-      "sha": "b644d2b689ce6ceb"
+      "sha": "b644d2b689ce6ceb",
+      "video_id": "4JSNZCqNuLw",
+      "privacy": "public",
+      "uploaded_at": 1797199774,
+      "published_at": 1797199774
      },
      "analytics": {},
      "created": 1797181818,
@@ -4616,6 +4620,10 @@
       [
        1797199714,
        "posted v3 (public)"
+      ],
+      [
+       1797199774,
+       "youtube published 4JSNZCqNuLw"
       ]
      ],
      "stage": "assembly",
