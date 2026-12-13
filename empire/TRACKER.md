@@ -18,17 +18,17 @@ status is.
 | 7 | Multi-character interaction | Deployed (duo(), 8 kinds, stage 3) | Deployed (relationship staging) | not yet in a real MM episode |
 | 7 | Object interaction, physical comedy | Tested (physics.js: ballistic, topple/chain, slip, shatter, collapse, rope; hitStop) | Deployed (props + falls rules in STORY_PIPELINE) | - |
 | 7 | Procedural crowds + background activity | Deployed (crowd(), stage 2); Tested (life.js bgLife, stage 5) | Deployed (extras) | - |
-| 7 | Weather and atmosphere | Deployed (rain/snow/fog/haze, stages 2-3); Tested (lightning, slanted storm, gusts, stage 5) | Deployed (storm + golden looks: pending ATW main push) | ATW runs 49136705100/49136706959 |
+| 7 | Weather and atmosphere | Deployed (rain/snow/fog/haze, stages 2-3); Tested (lightning, slanted storm, gusts, stage 5) | Deployed (storm + golden looks, ATW main e6cc93f) | ATW runs 49136705100/49136706959 |
 | 7 | Water, fire, smoke, dust, environmental movement | Tested (weather.js waves/bigWave/splash/ripples, flame/embers/torch/blaze, dustKick, birds, sway) | Not started (no water/fire FX in the Roblox sets) | ATW: investigate EEVEE particles |
 | 7 | Physics, collisions, destruction | Tested (closed-form, deterministic) | Under investigation (Blender rigid body; Rapier rejected) | - |
 | 7 | Camera moves and transitions | Deployed (camOn/camMove/handheld/kick/crash zoom/whip/iris/ink/drop) | Deployed (shot types/angles) | - |
 | 7 | Layered historical environments | Deployed (interiors.js 6 rooms, layers(), foreground) ; Tested (market: stalls, bunting, life) | n/a | - |
 | 7 | Maps and information design | Deployed (mapfx.js physical map actions) | n/a | - |
-| 7 | Lighting and colour | Deployed (light.js: darkness, pools, shafts, silhouettes, rim, grades) | In development -> Tested (storm/golden) | ATW main push waiting for approval |
+| 7 | Lighting and colour | Deployed (light.js: darkness, pools, shafts, silhouettes, rim, grades) | Deployed (storm/golden on ATW main e6cc93f) | first ATW video that uses one |
 | 8 | Audio-first choreography, sound sync | Tested (sync.js hit/lead/pauses/stresses/hitStop) ; Not started: J/L cuts in audio.py | Deployed (sfx per action) | audio.py backlog |
 | 12 | Professional composition checks | Deployed (rules 18-20 in film + gate prompts) | Deployed (critic.md) | - |
 | 17 | Reusable story-specific components | Deployed (period modules: pastry.js, mincemeat.js, prague.js ...) | Deployed (sets_*.py) | - |
-| 7 | Capabilities known to the automatic director | Deployed (CAPABILITIES.md index incl. "when / not when"; produce_film.md); stage 5 lines on branch | Deployed (STORY_PIPELINE.md); storm/golden line pending | - |
+| 7 | Capabilities known to the automatic director | Deployed (CAPABILITIES.md index incl. "when / not when"; produce_film.md); stage 5 lines on branch | Deployed (STORY_PIPELINE.md incl. when to use storm/golden) | - |
 | 9 | Scene manifest / data contract | Under investigation (episodes are JS, word-anchored) | Deployed (plan.json) | - |
 | 10 | State machine, checkpoints, idempotent uploads | Deployed (studio) | Deployed | - |
 | 14 | Claude usage measured | Deployed (write + film); listener ai.py passes Not started | Deployed (usage.jsonl) | - |
@@ -124,7 +124,7 @@ status is.
   branch `claude/keen-knuth-amfuv4`; evidence: private `scene-test.yml` runs 49136705100 (storm) + 49136706959
   (golden), park set, 3 angles each: storm = slate overcast sky, cool flat light, faces still readable; golden =
   warm sunset sky, long warm shadows, readable. Both pass.
-  Not merged to ATW main (needs the owner); the ATW write prompt is not told about them until the stills pass.
+  Merged to ATW main e6cc93f (owner approved 12-13) with a STORY_PIPELINE line on when to use them.
 - 2026-12-13 stage 5 (branch): `rig.js` (8 viewing angles, gaze, walk/run/tiptoe/march/stagger/pace cycles, ground
   poses, acting performances with blended keys + 11 ready gestures, lip-sync), `physics.js` (closed-form bouncing,
   toppling, domino chains, pendulums, slips, shatter of 5 materials, block collapse, ropes, impact shake),
