@@ -4298,7 +4298,7 @@
      "id": "ep86",
      "idea": "i81",
      "title": "The Fleet Captured by Cavalry (1795)",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "The Fleet Captured by Cavalry (1795)",
@@ -4357,7 +4357,63 @@
        "created": 1797181898
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "The Time Cavalry Captured a Fleet (1795)",
+       "description": "In January 1795, French hussars reached the Dutch fleet frozen into the ice at Den Helder, and the fleet was taken without a shot. The hoof-cloth and sleeping-sailors details are traditional accounts, and historians disagree on how many hussars came. Sources: https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/ https://www.napoleon-series.org/military-info/battles/c_jonge.html",
+       "hashtags": [
+        "#shorts",
+        "#history",
+        "#napoleon",
+        "#funnyhistory",
+        "#netherlands"
+       ],
+       "sources": [
+        {
+         "claim": "Night of 23 January 1795, 8th Hussars, about 14 warships frozen in, hooves covered in cloth (traditional), no casualties, de Jonge's revisionist view",
+         "url": "https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder"
+        },
+        {
+         "claim": "Only known case of cavalry capturing a fleet; no shots fired; oath days later",
+         "url": "https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/"
+        },
+        {
+         "claim": "Popular account vs de Jonge; 21 January order not to resist; Stadtholder fled 18 January",
+         "url": "https://www.napoleon-series.org/military-info/battles/c_jonge.html"
+        }
+       ],
+       "issues": "Only the key stills and the final contact sheet were checked, not every frame. Known weak spots: the tiptoe shot (legs read as simple sticks), the horse head close-ups are cropped and blocky, frost blotches on faces are crude, the map coastline is stylised rather than geographic, and the official's flee in the council room is small behind the foreground clerk. Pictures are staging: ship and horse counts and all uniforms are generic.",
+       "ref": {
+        "run_id": "49138843652",
+        "artifact": "studio-video-ep86-v1"
+       },
+       "duration": 63.4,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 66,
+        "creative_problems": [
+         "0-3s: frame 0 is a hussar on a horse with a fleet behind and a 'JANUARY 1795' date stamp over a wide shot. Rule 14 flags this layout, and the shot is not extraordinary.",
+         "7-10s: the map with a dotted line and tiny horse, then '14 warships' icons, explains by diagram instead of action (rule 20).",
+         "40-44s: the 'THE CROSSING' tally board with crossed-out horsemen is a diagram. It also covers the 'one says only a few hussars' beat with little action.",
+         "Many shots are flat or repeated: the same cannon and deck set recurs at 11-14s, 26-29s and 52-56s, and the council room is plain.",
+         "The sheet shows no obvious long camera moves or pause beats, so rule 19 (four or more camera moves, a pause) is not clearly met.",
+         "Gags are decent but small. Examples are the hoof sock, the cannon hat and the sneeze. The 'SHOTS FIRED: 0' meter beat is fine but brief.",
+         "The 'beaten by cold' close-up (about 56s) repeats the 'brutal' face close-up from about 7s with a frost-covered face, so the payoff feels repetitive.",
+         "The surrender and 'captain talked' scene (about 35-37s) is small and crowded in a circular vignette, and the key beat is hard to read.",
+         "The like + subscribe overlay at about 17-19s is acceptable in size and position, but it sits over a dark night shot that the narration is still using, so it competes with the caption."
+        ],
+        "fix_notes": "Pictures, timing, captions and metadata only; the narration is unchanged.\n1) 0-5s: replace the opening with a mid-action extraordinary shot, such as hussars galloping over ice towards masted ships with ice cracking and a camera push-in. Drop the date stamp over the wide shot, or move it to a small corner badge after the first second.\n2) 7-10s: replace the map and icons with in-scene action, such as ships locked in ice, sailors chipping at the hull, and a pan across the frozen fleet. Show 'about 14' with a quick ship-by-ship pan or count gag.\n3) 40-44s: replace the tally board with a scene. Show a few hussars sneaking onto the ice and walking up to a ship's gangway while the rest of the army waits behind. Keep 'ACCOUNTS VARY' as a small single label.\n4) Vary the sets. Use a different angle on the deck (low angle, over the shoulder) and a richer council room with background life. Add at least two more close-ups and one slow camera move. Add a deliberate pause beat before 'Nobody fired a shot' and on the punchline.\n5) Do not reuse the frost-face close-up for 'by cold'. Use a new gag, such as a frozen cannon or a sailor frozen mid-sneeze.\n6) Keep the subscribe overlay at 15-25 s, but place it over a calmer, brighter shot.\n7) Keep the metadata, but state in the description that 'captain talked' is a simplification of the surrender.",
+        "summary": "Facts check out against the three sources, and disputed or legend details are labelled. Creative scores 66/100, below the 75 bar. Frame 0 is a date-stamped fleet shot (rule 14), two diagram scenes replace action, and sets and close-ups repeat. Fix the pictures and resubmit.",
+        "pass": false
+       },
+       "created": 1797182912,
+       "cost_text": "837 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -4371,7 +4427,12 @@
      "youtube": {},
      "analytics": {},
      "created": 1797181818,
-     "notes": [],
+     "notes": [
+      {
+       "for": "video v1",
+       "text": "quality gate: Pictures, timing, captions and metadata only; the narration is unchanged.\n1) 0-5s: replace the opening with a mid-action extraordinary shot, such as hussars galloping over ice towards masted ships with ice cracking and a camera push-in. Drop the date stamp over the wide shot, or move it to a small corner badge after the first second.\n2) 7-10s: replace the map and icons with in-scene action, such as ships locked in ice, sailors chipping at the hull, and a pan across the frozen fleet. Show 'about 14' with a quick ship-by-ship pan or count gag.\n3) 40-44s: replace the tally board with a scene. Show a few hussars sneaking onto the ice and walking up to a ship's gangway while the rest of the army waits behind. Keep 'ACCOUNTS VARY' as a small single label.\n4) Vary the sets. Use a different angle on the deck (low angle, over the shoulder) and a richer council room with background life. Add at least two more close-ups and one slow camera move. Add a deliberate pause beat before 'Nobody fired a shot' and on the punchline.\n5) Do not reuse the frost-face close-up for 'by cold'. Use a new gag, such as a frozen cannon or a sailor frozen mid-sneeze.\n6) Keep the subscribe overlay at 15-25 s, but place it over a calmer, brighter shot.\n7) Keep the metadata, but state in the description that 'captain talked' is a simplification of the surrender."
+      }
+     ],
      "slot": 1,
      "slot_target": 1797188400,
      "history": [
@@ -4402,17 +4463,33 @@
       [
        1797182510,
        "stage assembly"
+      ],
+      [
+       1797182912,
+       "video v1 ready"
+      ],
+      [
+       1797182912,
+       "v1 failed the quality gate: automatic correction queued"
       ]
      ],
      "stage": "assembly",
      "dispatched_at": 1797181899,
      "stage_at": 1797182510,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49138843652",
-     "run_id": "49138843652"
+     "run_id": "49138843652",
+     "auto_fixed": true,
+     "revision": {
+      "of": 1,
+      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing, captions and metadata only; the narration is unchanged.\n1) 0-5s: replace the opening with a mid-action extraordinary shot, such as hussars galloping over ice towards masted ships with ice cracking and a camera push-in. Drop the date stamp over the wide shot, or move it to a small corner badge after the first second.\n2) 7-10s: replace the map and icons with in-scene action, such as ships locked in ice, sailors chipping at the hull, and a pan across the frozen fleet. Show 'about 14' with a quick ship-by-ship pan or count gag.\n3) 40-44s: replace the tally board with a scene. Show a few hussars sneaking onto the ice and walking up to a ship's gangway while the rest of the army waits behind. Keep 'ACCOUNTS VARY' as a small single label.\n4) Vary the sets. Use a different angle on the deck (low angle, over the shoulder) and a richer council room with background life. Add at least two more close-ups and one slow camera move. Add a deliberate pause beat before 'Nobody fired a shot' and on the punchline.\n5) Do not reuse the frost-face close-up for 'by cold'. Use a new gag, such as a frozen cannon or a sailor frozen mid-sneeze.\n6) Keep the subscribe overlay at 15-25 s, but place it over a calmer, brighter shot.\n7) Keep the metadata, but state in the description that 'captain talked' is a simplification of the surrender.",
+      "auto": true
+     }
     }
    },
-   "queue": [],
-   "active": "ep86",
+   "queue": [
+    "ep86"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-13",
    "counter": 86,
    "ledger": [
@@ -4495,6 +4572,14 @@
      "credits": 855,
      "usd": 0.0,
      "item": "voice take (production run 48575377821)"
+    },
+    {
+     "ep": "ep86",
+     "month": "2026-12",
+     "credits": 837,
+     "usd": 0.0,
+     "item": "video v1",
+     "at": 1797182912
     }
    ],
    "youtube_channel": {
