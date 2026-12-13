@@ -4005,7 +4005,7 @@
      "id": "ep55",
      "idea": "i50",
      "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
@@ -4065,7 +4065,64 @@
        "created": 1796914991
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
+       "description": "In 1943 British intelligence officers Ewen Montagu and Charles Cholmondeley invented a Royal Marines officer, Major William Martin, and let a dead man's body wash ashore in Spain with fake plans. The deception pointed German forces at Greece while the Allies landed in Sicily in July 1943. The man's real name, Glyndwr Michael, stayed secret for decades. Comedy is in the pictures only; the cable wording is paraphrased. Sources: https://en.wikipedia.org/wiki/Operation_Mincemeat https://www.nationalww2museum.org https://www.history.com",
+       "hashtags": [
+        "#shorts",
+        "#history",
+        "#ww2",
+        "#operationmincemeat",
+        "#spy"
+       ],
+       "sources": [
+        {
+         "claim": "Operation Mincemeat, Major William Martin, Spain 30 April 1943, Sicily landing July 1943",
+         "url": "https://en.wikipedia.org/wiki/Operation_Mincemeat"
+        },
+        {
+         "claim": "Background on the deception and the Sicily landings",
+         "url": "https://www.nationalww2museum.org"
+        },
+        {
+         "claim": "Overview of the operation",
+         "url": "https://www.history.com"
+        }
+       ],
+       "issues": "Source URLs are the section-level approved sites from plan.json; check exact page URLs there. The cable strip and the submarine shot are the weakest drawings. Hitler is a silhouette only; the Churchill figure is an unnamed stand-in; the gravestone text is stylised.",
+       "ref": {
+        "run_id": "49131818200",
+        "artifact": "studio-video-ep55-v1"
+       },
+       "duration": 61.2,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "No clear factual errors in the narration. Caveats only: 'Hitler believed them / sent troops to Greece' is simplified (Hitler reinforced Greece and Sardinia on 14 May; historians disagree on how much the ruse contributed to Sicily). 'The first week cost far fewer lives than feared' rests on Macintyre's estimate (about a seventh of the 10,000 expected). The description does not say that part is disputed. 'Secret for over fifty years' fits 1943 to the 1996 identification. The cable-strip wording ('SWALLOWED, ROD, LINE AND SINKER') is a paraphrase and is flagged as such in the description. The source URLs for nationalww2museum and history.com are section-level, not the exact pages."
+        ],
+        "creative_score": 64,
+        "creative_problems": [
+         "Mayhem Meter is on screen for long stretches from about 36 s to 60 s (Hitler/Greece, Sicily, Churchill cable, grave). Rule 13 allows only 2-4 short escalation beats. Subtract at least 8 points.",
+         "About 6-22 s is one chalkboard classroom set. The layout is repeated (two officers, board, Pam) with few story-only gags (the stick-figure drawing, the clerk and the stamped OVERDUE are the main ones). Characters often stand frontal and explain. There is a gag-light stretch of about 8-10 s around 6-14 s.",
+         "The grave finale (about 50-60 s) is one static, centred, repeated layout. 'GLYNDWR MICHAEL' text overflows or overlaps the stone and the characters, so it is not cleanly framed. A second label ('NAME ADDED TO THE GRAVE - 1997') stacks on the Mayhem Meter and the captions.",
+         "The Sicily landing (about 41-44 s) is thin: a few soldiers on a beach. The submarine and sea shot at 30-33 s is dark and flat, and the submarine is barely readable (the issues note admits this). The cable strip is crude.",
+         "The Hitler shot is only a silhouette with a magnifier gag. It is acceptable, but it is a small pay-off for 'Hitler believed them'.",
+         "Final frame at about 60 s shows a dark vertical strip on the left (a render or transition glitch). The loop back to frame 0 is fine, but this artefact is visible.",
+         "The subscribe overlay at about 22.9 s is in the allowed window, but it sits on a dark briefcase beat where it shifts the key object. It is acceptable but busy.",
+         "Frame 0 has real action (thrown objects, a 1943 badge) but it is a wide, dim room with a small 1943 stamp. It is only moderately extraordinary."
+        ],
+        "fix_notes": "Pictures, timing and captions only. (1) Show the Mayhem Meter only at 3-4 short beats (for example at the Pam photo, at 'Hitler believed them', at the Sicily landing and at the cable). Remove it from the rest of 36-60 s. (2) 6-22 s: break up the board scene. Cut to a different angle or set for 'invented a Royal Marines officer' (for example a close-up of the men making the file) and add 2 story-only gags, such as the officers arguing over the officer's moustache or the marine's drawing coming alive. Turn the characters three-quarter or into profile. (3) 50-60 s: re-frame the gravestone so 'GLYNDWR MICHAEL' fits fully on the stone and covers no faces. Drop the second label or move it to the top. Add a gag for 'Secret for over fifty years' (for example cobwebs or dust and a calendar flipping) so the shot is not static. (4) 30-33 s: brighten the submarine and sea so the sub and the body bundle are readable. (5) 41-44 s: add landing craft and more soldiers with a gag. (6) Fix the dark strip on the left of the final frame near 60 s. (7) In the description, note that historians disagree on how much the deception contributed, and give the exact page URLs.",
+        "summary": "The facts hold up: the narration is supported and the caveats are minor. It fails on creative, at about 64 out of 75 needed. The Mayhem Meter stays on screen for roughly the last 25 s, the classroom and grave sets are static and repetitive, the grave text overflows the stone, and the final frame has a visible glitch.",
+        "pass": false
+       },
+       "created": 1797179072,
+       "cost_text": "855 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -4079,7 +4136,12 @@
      "youtube": {},
      "analytics": {},
      "created": 1796914888,
-     "notes": [],
+     "notes": [
+      {
+       "for": "video v1",
+       "text": "quality gate: Pictures, timing and captions only. (1) Show the Mayhem Meter only at 3-4 short beats (for example at the Pam photo, at 'Hitler believed them', at the Sicily landing and at the cable). Remove it from the rest of 36-60 s. (2) 6-22 s: break up the board scene. Cut to a different angle or set for 'invented a Royal Marines officer' (for example a close-up of the men making the file) and add 2 story-only gags, such as the officers arguing over the officer's moustache or the marine's drawing coming alive. Turn the characters three-quarter or into profile. (3) 50-60 s: re-frame the gravestone so 'GLYNDWR MICHAEL' fits fully on the stone and covers no faces. Drop the second label or move it to the top. Add a gag for 'Secret for over fifty years' (for example cobwebs or dust and a calendar flipping) so the shot is not static. (4) 30-33 s: brighten the submarine and sea so the sub and the body bundle are readable. (5) 41-44 s: add landing craft and more soldiers with a gag. (6) Fix the dark strip on the left of the final frame near 60 s. (7) In the description, note that historians disagree on how much the deception contributed, and give the exact page URLs."
+      }
+     ],
      "slot": 1,
      "slot_target": 1796929200,
      "history": [
@@ -4126,6 +4188,14 @@
       [
        1797178625,
        "stage assembly"
+      ],
+      [
+       1797179072,
+       "video v1 ready"
+      ],
+      [
+       1797179072,
+       "v1 failed the quality gate: automatic correction queued"
       ]
      ],
      "stage": "assembly",
@@ -4133,12 +4203,18 @@
      "stage_at": 1797178625,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49131818200",
      "run_id": "49131818200",
-     "resume_run": "48575377821",
-     "take_ledgered": true
+     "auto_fixed": true,
+     "revision": {
+      "of": 1,
+      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only. (1) Show the Mayhem Meter only at 3-4 short beats (for example at the Pam photo, at 'Hitler believed them', at the Sicily landing and at the cable). Remove it from the rest of 36-60 s. (2) 6-22 s: break up the board scene. Cut to a different angle or set for 'invented a Royal Marines officer' (for example a close-up of the men making the file) and add 2 story-only gags, such as the officers arguing over the officer's moustache or the marine's drawing coming alive. Turn the characters three-quarter or into profile. (3) 50-60 s: re-frame the gravestone so 'GLYNDWR MICHAEL' fits fully on the stone and covers no faces. Drop the second label or move it to the top. Add a gag for 'Secret for over fifty years' (for example cobwebs or dust and a calendar flipping) so the shot is not static. (4) 30-33 s: brighten the submarine and sea so the sub and the body bundle are readable. (5) 41-44 s: add landing craft and more soldiers with a gag. (6) Fix the dark strip on the left of the final frame near 60 s. (7) In the description, note that historians disagree on how much the deception contributed, and give the exact page URLs.",
+      "auto": true
+     }
     }
    },
-   "queue": [],
-   "active": "ep55",
+   "queue": [
+    "ep55"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-13",
    "counter": 85,
    "ledger": [
