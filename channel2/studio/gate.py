@@ -153,9 +153,30 @@ def check_review(r):
     return errs
 
 
-def decide(tech, review, min_score=None):
+def composition(out, slug):
+    """Deterministic picture-layout defects (history engine): the render audit (render_video.mjs --audit: text cut off,
+    overlapping text, several labels at once, the retired Mayhem Meter, too-dark or empty stretches) plus source checks
+    of the episode file (variety: a backdrop kind used more than twice, more than one sunburst)."""
+    probs = []
+    try:
+        probs += json.loads((Path(out) / "audit.json").read_text()).get("problems", [])
+    except (OSError, ValueError):
+        pass
+    src = ROOT / "channel2/history/episodes" / f"{slug}.js"
+    if src.exists():
+        code = src.read_text()
+        kinds = re.findall(r"backdrop\(\s*\w+\s*,\s*'(\w+)'", code)
+        for k in sorted(set(kinds)):
+            n, cap = kinds.count(k), (1 if k == "sunburst" else 2)
+            if n > cap:
+                probs.append(f"backdrop '{k}' used {n} times (max {cap}): vary the backgrounds (real sets, light, depth)")
+    return probs
+
+
+def decide(tech, review, min_score=None, comp=None):
     min_score = CFG["min_creative_score"] if min_score is None else min_score
-    g = {"technical_problems": tech, "min_score": min_score}
+    comp = comp or []
+    g = {"technical_problems": tech, "composition_problems": comp, "min_score": min_score}
     if review.get("error"):
         g.update(error=review["error"], **{"pass": False})
         return g
@@ -164,7 +185,11 @@ def decide(tech, review, min_score=None):
         g["facts_ok"] = False
     if review["creative_score"] < min_score and not review["creative_problems"]:
         g["creative_problems"] = [f"scored below {min_score}"]
-    g["pass"] = bool(not tech and g["facts_ok"] and review["creative_score"] >= min_score)
+    g["pass"] = bool(not tech and not comp and g["facts_ok"] and review["creative_score"] >= min_score)
+    g["failures"] = [k for k, bad in (("technical", tech), ("factual", not g["facts_ok"]), ("composition", comp),
+                                      ("creative", review["creative_score"] < min_score)) if bad]
+    if comp:
+        g["fix_notes"] = "Fix these composition problems (automatic audit, with times): " + "; ".join(comp) + ". " + (g["fix_notes"] or "")
     if tech and not g["fix_notes"]:
         g["fix_notes"] = "Fix these technical problems: " + "; ".join(tech)
     elif tech:
@@ -183,10 +208,11 @@ def main():
     else:
         e = episode(eid)
     tech = technical(out, slug)
+    comp = composition(out, slug)
     try:
         ai = ClaudeAI(max_turns=60, timeout=2400)
         ai.RESEARCH_TOOLS = "Read,Glob,Grep,WebFetch,WebSearch"
-        review = ai.run(f"gate-{eid}", review_prompt(e, slug, out, voice), REVIEW_SCHEMA, check_review)
+        review = ai.run(f"gate-{eid}", review_prompt(e, slug, out, voice) + ("\n\nThe automatic composition audit found (count them as creative problems too): " + "; ".join(comp) if comp else ""), REVIEW_SCHEMA, check_review)
     except ClaudeLimit as ex:                   # the finished video waits; only the checks run after the reset
         from claude_run import LIMITED, report_limit
         report_limit("gate", ex.reset, str(ex), True)
@@ -195,7 +221,7 @@ def main():
         review = {"error": f"the independent review failed: {ex}"[:400]}
     except Exception as ex:
         review = {"error": f"the independent review could not run: {type(ex).__name__}: {ex}"[:400]}
-    g = decide(tech, review)
+    g = decide(tech, review, comp=comp)
     (Path(out) / "gate.json").write_text(json.dumps(g, indent=1, ensure_ascii=False))
     print(json.dumps(g, indent=1, ensure_ascii=False))
 

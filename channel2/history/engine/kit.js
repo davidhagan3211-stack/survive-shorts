@@ -1,5 +1,5 @@
 // Motion helpers, props and effects for the history engine (reusable; style: ../STYLE_GUIDE.md).
-import { INK, PAL, LINE, stroke, fillStroke, rng } from './style.js';
+import { INK, PAL, LINE, stroke, fillStroke, rng, noteBox } from './style.js';
 
 // ---------------------------------------------------------------- motion
 export const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -82,6 +82,7 @@ export function burst(c, u, x, y, r0, k, col = PAL.mustard, spikes = 12) {   // 
 }
 export function bubble(c, u, x, y, w, h, text, k = 1, tail = [0, 1]) {   // speech bubble that pops in
   if (k <= 0) return; c.save(); c.translate(x, y); c.scale(ease.back(Math.min(1, k)), ease.back(Math.min(1, k)));
+  if (k > 0.5) noteBox(c, 'bubble', -w / 2, -h / 2, w / 2, h / 2);
   c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 30); c.moveTo(tail[0] * w * 0.2 - 20, h / 2 - 2); c.lineTo(tail[0] * w * 0.35, h / 2 + 60 * tail[1]); c.lineTo(tail[0] * w * 0.2 + 25, h / 2 - 2);
   fillStroke(c, u, '#fffaf0'); let fs = h * 0.36; c.font = `900 ${fs}px "Inter", sans-serif`; const tw = c.measureText(text).width; if (tw > w - 50) { fs *= (w - 50) / tw; c.font = `900 ${fs}px "Inter", sans-serif`; } c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 4); c.restore();
 }
@@ -91,6 +92,6 @@ export function vignette(c, a = 0.35) { const W = c.canvas.width, H = c.canvas.h
 export function stampText(c, u, x, y, text, k, col = PAL.coral, rot = -0.12) {   // slammed rubber stamp
   if (k <= 0) return; const s = k < 0.25 ? 2.2 - 1.2 * ease.out(k / 0.25) : 1;
   c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.globalAlpha = Math.min(1, k * 4);
-  c.font = `900 ${90}px "Inter", sans-serif`; const w = c.measureText(text).width + 70; c.beginPath(); c.roundRect(-w / 2, -70, w, 140, 18);
+  c.font = `900 ${90}px "Inter", sans-serif`; const w = c.measureText(text).width + 70; if (k > 0.25) noteBox(c, 'label', -w / 2, -70, w / 2, 70); c.beginPath(); c.roundRect(-w / 2, -70, w, 140, 18);
   c.lineWidth = 12; c.strokeStyle = col; c.stroke(); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 6); c.restore();
 }

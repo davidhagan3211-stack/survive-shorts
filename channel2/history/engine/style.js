@@ -31,12 +31,17 @@ export function halftone(c, path, col, step, rad) {           // dot pattern ins
 }
 
 // Captions: 1-4 words, cream capitals, thick navy outline, the key word in coral, a small pop-in scale.
+// composition audit (render_video.mjs --audit): text elements report their on-screen box; no effect on the picture
+export function noteBox(c, kind, x0, y0, x1, y1) { const L = globalThis.__LBL; if (!L) return; const m = c.getTransform();
+  const P = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+  L.push({ kind, x0: Math.min(...P.map(p => p[0])), y0: Math.min(...P.map(p => p[1])), x1: Math.max(...P.map(p => p[0])), y1: Math.max(...P.map(p => p[1])) }); }
 export function caption(c, u, cx, cy, words, key = [], pop = 1) {
   c.save(); c.translate(cx, cy); c.scale(pop, pop); c.rotate(-0.025);
   c.font = `900 ${78 * u}px "Inter", "Arial Black", sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'left';
   const gap = 26 * u, parts = words.split(' '), ws = parts.map(p => c.measureText(p).width + gap), tot = ws.reduce((a, b) => a + b, 0);
   const fit = Math.min(1, 960 * u / (tot - gap)); c.scale(fit, fit);
   let x = -(tot - gap) / 2;
+  noteBox(c, 'caption', x, -48 * u, x + tot - gap, 48 * u);
   parts.forEach((p, i) => {
     c.lineWidth = 16 * u; c.strokeStyle = INK; c.lineJoin = 'round'; c.strokeText(p, x, 0);
     c.fillStyle = key.includes(i) ? PAL.coral : '#fff6df'; c.fillText(p, x, 0); x += ws[i];
@@ -46,7 +51,7 @@ export function caption(c, u, cx, cy, words, key = [], pop = 1) {
 
 // The channel's own recurring gag device: the MAYHEM METER (a dial that climbs as the story escalates).
 export function mayhemMeter(c, u, x, y, level) {
-  c.save(); c.translate(x, y);
+  c.save(); c.translate(x, y); noteBox(c, 'meter', -150 * u, -40 * u, 150 * u, 70 * u);
   c.beginPath(); c.roundRect(-150 * u, -40 * u, 300 * u, 110 * u, 26 * u); fillStroke(c, u, PAL.paper);
   const segs = 8;
   for (let i = 0; i < segs; i++) {

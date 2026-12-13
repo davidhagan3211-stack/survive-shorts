@@ -19,6 +19,21 @@ const p0 = await page(), dur = await p0.evaluate(() => window.duration), fps = +
 console.log(`duration ${dur.toFixed(2)} s, ${N} frames`);
 if (opt('events')) {                                   // --events OUT.json -> the episode's SFX + music cues for audio.py
   fs.writeFileSync(opt('events'), JSON.stringify({ ...(await p0.evaluate(() => window.events())), duration: dur, overlay_at: await p0.evaluate(() => window.overlayAt()) })); console.log('wrote', opt('events'));
+} else if (opt('audit')) {                                     // --audit OUT.json -> composition problems with times (gate.py)
+  const R = []; for (let t = 0.05; t < dur; t += 0.25) R.push(await p0.evaluate(t => window.audit(t), t));
+  const probs = [], hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1, fmt = x => x.toFixed(1);
+  const runs = (pred, min, what) => { let a = null; for (const [i, r] of R.entries()) { const on = pred(r); if (on && a === null) a = r.t; if ((!on || i === R.length - 1) && a !== null) { const e = on ? r.t : R[i - 1].t; if (e - a + 0.25 >= min) probs.push(`${what} at ${fmt(a)}-${fmt(e + 0.25)} s`); a = null; } } };
+  for (const r of R) { const L = r.labels.filter(b => b.kind !== 'caption'), C = r.labels.filter(b => b.kind === 'caption');
+    for (const b of r.labels) if (b.x0 < 20 || b.x1 > 1060 || b.y0 < 20 || b.y1 > 1900) r.clip = `${b.kind} cut off by the frame edge`;
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) if (hit(L[i], L[j])) r.overlap = `two ${L[i].kind === L[j].kind ? L[i].kind + 's' : 'text elements'} overlap`;
+    for (const a of L) for (const b of C) if (hit(a, b)) r.overlap = `a ${a.kind} covers the caption`;
+    if (L.filter(b => b.kind === 'label').length > 1) r.many = true; r.meter = r.labels.some(b => b.kind === 'meter'); }
+  runs(r => r.clip, 0.25, 'text cut off by the frame edge'); runs(r => r.overlap, 0.25, 'overlapping text');
+  runs(r => r.many, 0.5, 'more than one label at a time'); runs(r => r.meter, 0.25, 'Mayhem Meter on screen (retired: use a story-specific counter only when it carries real information)');
+  runs(r => r.mid < +opt('dark', 48), 1.25, 'too dark to read (centre brightness under ' + opt('dark', 48) + '/255)');
+  runs(r => r.detail < +opt('empty', 0.05), 1.5, 'nearly empty picture (very little detail)');
+  fs.writeFileSync(opt('audit'), JSON.stringify({ problems: probs, samples: R.map(({ t, luma, mid, detail, labels }) => ({ t: +t.toFixed(2), luma: Math.round(luma), mid: Math.round(mid), detail: +detail.toFixed(4), labels: labels.length })) }, null, 0));
+  console.log(probs.length ? probs.join('\n') : 'composition audit: no problems'); console.log('wrote', opt('audit'));
 } else if (opt('frames')) {                                    // --frames 1.0,5.3,... -> one strip of half-size stills
   const ts = opt('frames').split(',').map(Number), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fr'));
   for (const [i, t] of ts.entries()) fs.writeFileSync(path.join(tmp, `f${i}.jpg`), Buffer.from((await p0.evaluate(([t]) => window.frame(t, 0.5, 0.9), [t])).split(',')[1], 'base64'));

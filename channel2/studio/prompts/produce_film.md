@@ -52,7 +52,13 @@ Work loop (keep within the time; stills cost little, full renders take ~10 min):
 2. Report the stage: python3 channel2/studio/cli.py progress {EP} assembly
 3. Build the finished video: bash channel2/history/make_video.sh {SLUG} {VOICE} {OUT}  (renders, mixes sound,
    adds the overlay at overlayAt, compresses under 48 MB, writes {OUT}/video.mp4, {OUT}/sheet.png, {OUT}/build.json).
-4. Read {OUT}/sheet.png (one frame per 0.5 s); fix the weakest shots with stills, then rebuild. Maximum two rebuilds.
+4. Read {OUT}/audit.json (automatic composition audit: text cut off or overlapping, more than one label, the
+   retired Mayhem Meter, too-dark or empty stretches, with times) and {OUT}/sheet.png (one frame per 0.5 s); fix every
+   audit problem and the weakest shots with stills, then rebuild. The quality gate fails any audit problem left.
+   Maximum two rebuilds.
+Corrections (when the notes above list problems with times or shots): change ONLY the shots inside those time ranges
+(and a helper they need); leave every other shot exactly as it is; check stills of the changed shots; one rebuild.
+Do not redesign scenes that passed.
 5. Write {OUT}/meta.json: {"title": "<YouTube title, <= 70 chars, true, no clickbait lies>", "description": "<2-4
    sentences + the sources as plain URLs>", "hashtags": ["#shorts", "#history", ...4-6], "sources":
    [{"claim":"","url":""}], "issues": "<honest known issues, or empty>"}.

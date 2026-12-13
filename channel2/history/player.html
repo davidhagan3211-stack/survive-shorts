@@ -13,5 +13,15 @@ window.overlayAt = () => ep.overlayAt ? ep.overlayAt() : null;
 window.frame = (t, scale = 1, q2 = 0.9) => { ep.draw(c, t);
   if (scale === 1) return cv.toDataURL('image/jpeg', q2);
   const o = document.createElement('canvas'); o.width = 1080 * scale; o.height = 1920 * scale; o.getContext('2d').drawImage(cv, 0, 0, o.width, o.height); return o.toDataURL('image/jpeg', q2); };
+// composition audit: text boxes drawn this frame + brightness and detail of a 1/8-size copy (render_video.mjs --audit)
+const small = document.createElement('canvas'); small.width = 135; small.height = 240; const sc = small.getContext('2d', { willReadFrequently: true });
+window.audit = t => { globalThis.__LBL = []; ep.draw(c, t); const labels = globalThis.__LBL; globalThis.__LBL = null;
+  sc.drawImage(cv, 0, 0, 135, 240); const d = sc.getImageData(0, 0, 135, 240).data, Y = new Float32Array(135 * 240);
+  for (let i = 0; i < Y.length; i++) Y[i] = 0.2126 * d[i * 4] + 0.7152 * d[i * 4 + 1] + 0.0722 * d[i * 4 + 2];
+  let all = 0, mid = 0, nm = 0, busy = 0, nb = 0;
+  for (let y = 0; y < 240; y++) for (let x = 0; x < 135; x++) { const v = Y[y * 135 + x]; all += v;
+    if (x > 20 && x < 115 && y > 40 && y < 200) { mid += v; nm++; }
+    if (x > 0 && y > 0 && y < 200) { nb++; if (Math.abs(v - Y[y * 135 + x - 1]) + Math.abs(v - Y[(y - 1) * 135 + x]) > 18) busy++; } }
+  return { t, labels, luma: all / Y.length, mid: mid / nm, detail: busy / nb }; };
 document.title = 'ready';
 </script>
