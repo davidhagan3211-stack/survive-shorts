@@ -1,0 +1,32 @@
+# Channel 2: put an owner-reviewed video that is already an Actions artifact into the studio as the episode's next
+# version (status review, NOT published: the owner's "post"/"schedule" in Telegram publishes it through
+# c2-studio-publish.yml). Started by a push that changes channel2/review/stage.json. Free.
+name: c2-review-stage
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/review/stage.json"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the artifact and stage it
+        run: |
+          set -euo pipefail
+          EP=$(jq -r .ep channel2/review/stage.json); RUN=$(jq -r .run channel2/review/stage.json); ART=$(jq -r .artifact channel2/review/stage.json)
+          [[ "$EP" =~ ^ep[0-9]+$ && "$RUN" =~ ^[0-9]+$ && "$ART" =~ ^[a-z0-9-]+$ ]] || { echo "::error::bad input"; exit 1; }
+          gh run download "$RUN" -n "$ART" -D vid
+          ls -la vid
+          python3 channel2/review/stage_version.py "$EP" vid/video.mp4 "$(jq -r .meta channel2/review/stage.json)" "$RUN" "$ART"

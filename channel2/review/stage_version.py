@@ -11,7 +11,7 @@ from cli import studio, duration  # noqa: E402
 eid, video, meta_p, run_id, artifact = sys.argv[1:6]
 s = studio()
 meta = json.loads(Path(meta_p).read_text())
-meta["duration"] = duration(video)
+meta["duration"] = meta.get("duration") or duration(video)
 meta["ref"] = {"run_id": run_id, "artifact": artifact}
 
 
