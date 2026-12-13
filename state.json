@@ -338,12 +338,14 @@
   "ideas-1797170412-25": {
    "id": "ideas-1797170412-25",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1797170412,
    "slot": 1,
    "date": "2026-12-13",
-   "note": ""
+   "note": "",
+   "owner": "49121403847",
+   "started": 1797178159
   }
  },
  "channels": {
