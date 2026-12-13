@@ -10,7 +10,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
   const f = u === '/words.json' ? path.resolve(words) : path.join(root, u);
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0);
-const url = `http://127.0.0.1:${srv.address().port}/player.html?ep=${ep}&words=/words.json`;
+const url = `http://127.0.0.1:${srv.address().port}/player.html?ep=${ep}&words=/words.json${opt('story') ? '&story=' + encodeURIComponent(opt('story')) : ''}`;
 const b = await chromium.launch();
 async function page() { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', e => console.log('error:', e.message)); p.on('console', m => m.type() === 'error' && console.log('page:', m.text()));

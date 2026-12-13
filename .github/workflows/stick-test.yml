@@ -1,0 +1,63 @@
+# Stickman Division: ONE measured automatic-production test (owner-approved 2026-12-13). A push that changes
+# channel2/stickman/test_request.json starts it. A fresh Claude Code context (the production method: claude -p with
+# CLAUDE_CODE_OAUTH_TOKEN, nothing paid) reads only LIBRARY.md and writes a STICKSCRIPT story; the runner validates it,
+# renders a few stills and a timing sheet (no full video, no upload) and pushes the measurements to channel2/stickman/test_run/.
+name: stick-test
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/test_request.json"]
+permissions:
+  contents: write
+concurrency: {group: stick-test, cancel-in-progress: false}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ github.ref_name }}"}
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          npm install -g @anthropic-ai/claude-code
+          bash channel2/history/ci_setup.sh
+      - name: Write the story (fresh context, measured)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          set -uo pipefail
+          mkdir -p channel2/stickman/test_run
+          s=$(date +%s)
+          claude -p "$(cat channel2/stickman/test_prompt.md)" --output-format json --max-turns 20 \
+            --allowedTools "Read,Write,Edit,Bash(node channel2/stickman/check.mjs:*)" > "$RUNNER_TEMP/out.json" 2> "$RUNNER_TEMP/err.txt" || true
+          echo "wall_s=$(( $(date +%s) - s ))" > channel2/stickman/test_run/wall.txt
+          python3 - "$RUNNER_TEMP/out.json" <<'PY'
+          import json, sys
+          raw = open(sys.argv[1]).read().strip().splitlines()
+          d = json.loads(raw[-1]) if raw else {}
+          keep = {k: d.get(k) for k in ("num_turns", "duration_ms", "duration_api_ms", "total_cost_usd", "usage", "modelUsage", "is_error", "subtype", "result")}
+          json.dump(keep, open("channel2/stickman/test_run/usage.json", "w"), indent=1)
+          print(json.dumps({k: keep[k] for k in ("num_turns", "total_cost_usd", "usage", "is_error")}))
+          PY
+          tail -5 "$RUNNER_TEMP/err.txt" || true
+      - name: Validate, stills, timing (no full render)
+        run: |
+          set -uo pipefail
+          R=channel2/stickman/test_run
+          cp channel2/history/stickstories/current.json $R/story.json || exit 0
+          node channel2/stickman/check.mjs $R/story.json > $R/check.json; echo "check exit $?"; cat $R/check.json | head -40
+          echo '[]' > "$RUNNER_TEMP/w.json"; cd channel2/history
+          D=$(python3 -c "import json;print(json.load(open('../stickman/test_run/check.json'))['duration'])")
+          node render_video.mjs stickscript "$RUNNER_TEMP/w.json" ../stickman/test_run/stills.jpg --story stickstories/current.json \
+            --frames "$(python3 -c "d=$D;print(','.join(f'{d*k/8:.2f}' for k in range(8)))")" || true
+          s=$(date +%s%N)
+          node render_video.mjs stickscript "$RUNNER_TEMP/w.json" "$RUNNER_TEMP/sheet.jpg" --story stickstories/current.json --sheet --every 0.25 --cols 10 || true
+          e=$(date +%s%N); python3 -c "import json;n=int($D/0.25)+1;ms=($e-$s)/1e6;json.dump({'sheet_frames':n,'sheet_ms':round(ms),'ms_per_frame':round(ms/n,1),'film_frames':int($D*30)},open('../stickman/test_run/timing.json','w'))"
+          cat ../stickman/test_run/timing.json
+      - name: Push the measurements
+        run: |
+          git config user.name "stick-test" && git config user.email "actions@users.noreply.github.com"
+          git add channel2/stickman/test_run channel2/history/stickstories/current.json
+          git commit -q -m "stick-test: measured automatic stickman production test (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done

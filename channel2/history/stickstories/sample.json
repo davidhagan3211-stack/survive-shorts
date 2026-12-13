@@ -1,0 +1,307 @@
+{
+ "title": "sample: the star on the shelf",
+ "palette": "candy",
+ "world": {
+  "kind": "room",
+  "w": 1400
+ },
+ "props": [
+  {
+   "type": "box",
+   "x": 620,
+   "w": 200,
+   "h": 220
+  },
+  {
+   "type": "shelf",
+   "x": 1000,
+   "y": 980,
+   "w": 300
+  },
+  {
+   "type": "item",
+   "kind": "star",
+   "x": 1040,
+   "y": 940,
+   "glow": true,
+   "do": [
+    [
+     "hold",
+     "pip",
+     "pip.grab1",
+     "pip.takeoff3"
+    ],
+    [
+     "toss",
+     "pip.takeoff3",
+     1100,
+     1560,
+     0.7,
+     200
+    ]
+   ]
+  }
+ ],
+ "cast": [
+  {
+   "id": "pip",
+   "x": 150,
+   "face": "r"
+  },
+  {
+   "id": "cat",
+   "look": "clone",
+   "x": 1250,
+   "face": "l",
+   "h": 300
+  }
+ ],
+ "moves": {
+  "pip": [
+   [
+    "walk",
+    380,
+    1.2
+   ],
+   [
+    "react",
+    "think",
+    0.8
+   ],
+   [
+    "leap",
+    600,
+    1380,
+    {
+     "shape": "tuck"
+    }
+   ],
+   [
+    "mark",
+    "top"
+   ],
+   [
+    "react",
+    "idea",
+    0.7
+   ],
+   [
+    "ledge",
+    1000,
+    980,
+    {
+     "d": 0.45,
+     "mantle": 0.6
+    }
+   ],
+   [
+    "react",
+    "proud",
+    0.8
+   ],
+   [
+    "react",
+    "windmill",
+    1.0
+   ],
+   [
+    "leap",
+    1250,
+    1600,
+    {
+     "land": "faceplant"
+    }
+   ],
+   [
+    "getUp",
+    0.7
+   ],
+   [
+    "react",
+    "sigh",
+    1.0
+   ],
+   [
+    "walk",
+    700,
+    1.6
+   ],
+   [
+    "react",
+    "cheer",
+    2.0
+   ],
+   [
+    "leap",
+    300,
+    1600,
+    {
+     "shape": "star",
+     "flip": 1,
+     "land": "roll"
+    }
+   ],
+   [
+    "react",
+    "laugh",
+    3
+   ],
+   [
+    "idle",
+    6
+   ]
+  ],
+  "cat": [
+   [
+    "until",
+    "top"
+   ],
+   [
+    "react",
+    "shock",
+    0.8
+   ],
+   [
+    "idle",
+    20
+   ]
+  ]
+ },
+ "shots": [
+  {
+   "to": "pip.takeoff1",
+   "cam": [
+    "move",
+    [
+     500,
+     1250,
+     0.9
+    ],
+    [
+     560,
+     1200,
+     1.05
+    ]
+   ]
+  },
+  {
+   "to": "top+0.5",
+   "cam": [
+    "follow",
+    "pip",
+    1.2,
+    {
+     "ay": 0.55
+    }
+   ],
+   "in": "whip"
+  },
+  {
+   "to": "pip.takeoff3",
+   "cam": [
+    "fix",
+    900,
+    1150,
+    0.85
+   ],
+   "kick": "pip.grab1"
+  },
+  {
+   "to": "pip.land2+1.5",
+   "cam": [
+    "follow",
+    "pip",
+    1.4
+   ],
+   "impact": "pip.land2"
+  },
+  {
+   "to": "pip.takeoff4",
+   "cam": [
+    "move",
+    [
+     900,
+     1250,
+     0.95
+    ],
+    [
+     750,
+     1250,
+     1.05
+    ]
+   ]
+  },
+  {
+   "to": "pip.land3+2",
+   "cam": [
+    "follow",
+    "pip",
+    1.1
+   ],
+   "slowmo": [
+    "pip.takeoff4",
+    0.35,
+    0.5
+   ]
+  },
+  {
+   "to": "end",
+   "cam": [
+    "move",
+    [
+     600,
+     1250,
+     0.85
+    ],
+    [
+     400,
+     1250,
+     1.15
+    ]
+   ]
+  }
+ ],
+ "fx": [
+  [
+   "emote",
+   "top",
+   "pip",
+   "idea",
+   0.8
+  ],
+  [
+   "emote",
+   "pip.land2",
+   "pip",
+   "sweat",
+   1
+  ],
+  [
+   "rings",
+   "pip.land3",
+   "pip"
+  ]
+ ],
+ "sound": {
+  "music": [
+   [
+    0,
+    "playful"
+   ],
+   [
+    "pip.land2",
+    "hit"
+   ],
+   [
+    "pip.land2+0.6",
+    "playful"
+   ]
+  ],
+  "sfx": [
+   [
+    0.05,
+    "whoosh"
+   ]
+  ]
+ }
+}
