@@ -1,0 +1,54 @@
+# Channel 2: PRIVATE owner review of a finished, unpublished video (no upload anywhere public). A push that changes
+# channel2/review/request.json starts it: the runner makes a key pair, pushes only the public key, waits for the
+# session to push the MP4 sealed to that key, opens it in memory, sends it to the studio bot, then removes the sealed
+# file and the key from the branch. The private key never leaves the runner. Free (no Claude, no ElevenLabs).
+name: c2-review-send
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/review/request.json"]
+permissions:
+  contents: write
+concurrency: {group: c2-review-send, cancel-in-progress: false}
+jobs:
+  send:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Key pair (public half pushed, private half stays here)
+        run: |
+          set -euo pipefail
+          pip install -q cryptography
+          mkdir -p "$RUNNER_TEMP/k" && chmod 700 "$RUNNER_TEMP/k"
+          python3 channel2/review/sealed_send.py keygen channel2/review/pubkey.pem "$RUNNER_TEMP/k/priv.pem"
+          git config user.name "c2-review-send" && git config user.email "actions@users.noreply.github.com"
+          git add channel2/review/pubkey.pem && git commit -q -m "c2-review-send: public key for the sealed hand-over (run ${{ github.run_id }})"
+          for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
+      - name: Wait for the sealed video, open it, send it
+        env:
+          STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 100); do
+            git pull -q --rebase origin "${{ github.ref_name }}" || true
+            [ -f channel2/review/video.sealed ] && break
+            sleep 15
+          done
+          [ -f channel2/review/video.sealed ] || { echo "no sealed video arrived"; exit 1; }
+          python3 channel2/review/sealed_send.py open channel2/review/video.sealed "$RUNNER_TEMP/k/priv.pem" "$RUNNER_TEMP/k/video.mp4"
+          ls -la "$RUNNER_TEMP/k/video.mp4"
+          python3 channel2/review/sealed_send.py send channel2/review/request.json "$RUNNER_TEMP/k/video.mp4"
+      - name: Clean up (sealed file + public key off the branch; key destroyed with the runner)
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/k"
+          git pull -q --rebase origin "${{ github.ref_name }}" || true
+          git rm -q --ignore-unmatch channel2/review/video.sealed channel2/review/pubkey.pem
+          git diff --cached --quiet || { git commit -q -m "c2-review-send: remove the sealed hand-over files (run ${{ github.run_id }})"; for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done; }
