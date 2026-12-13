@@ -302,12 +302,14 @@
   "ideas-1797066003-22": {
    "id": "ideas-1797066003-22",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1797066003,
    "slot": 0,
    "date": "2026-12-12",
-   "note": ""
+   "note": "",
+   "owner": "49121403847",
+   "started": 1797178016
   },
   "ideas-1797084033-23": {
    "id": "ideas-1797084033-23",
