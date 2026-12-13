@@ -1,0 +1,41 @@
+# Channel 2 (Minute Mayhem) pivot to stickman, 2026-12-14 (owner's executive decision): pause new historical productions
+# through the studio's own /pause (same code path and Telegram notice as the command) and report what is outstanding.
+# A push that changes channel2/studio/pause_request.json starts it. Nothing is deleted, unlisted or uploaded.
+name: c2-pause
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/studio/pause_request.json"]
+permissions:
+  contents: read
+concurrency: {group: c2-pause, cancel-in-progress: false}
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+jobs:
+  pause:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write          # the studio state lives on the studio-state branch (written by the studio's own store)
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Pause + report outstanding episodes
+        run: |
+          git config --global user.name studio-bot && git config --global user.email studio-bot@users.noreply.github.com
+          cd channel2/studio && python3 - <<'PY'
+          from cli import studio
+          s = studio()
+          s.cmd_pause(None)
+          st = s.store.load() if hasattr(s.store, "load") else None
+          c = (st or {}).get("channels", {}).get("c2", {})
+          print("paused:", c.get("paused"), "| active:", c.get("active"), "| queue:", c.get("queue"))
+          for e in c.get("episodes", {}).values():
+              if e["status"] in ("researching", "script_ready", "queued", "producing", "review", "publish_confirm", "uploading", "scheduled"):
+                  print("OUTSTANDING", e["id"], e["status"], (e.get("youtube") or {}).get("publish_at"), "|", e.get("title"))
+          PY
