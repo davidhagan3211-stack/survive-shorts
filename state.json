@@ -4005,7 +4005,7 @@
      "id": "ep55",
      "idea": "i50",
      "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
@@ -4196,10 +4196,14 @@
       [
        1797179072,
        "v1 failed the quality gate: automatic correction queued"
+      ],
+      [
+       1797179074,
+       "production v2 dispatched"
       ]
      ],
-     "stage": "assembly",
-     "dispatched_at": 1797177937,
+     "stage": null,
+     "dispatched_at": 1797179074,
      "stage_at": 1797178625,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49131818200",
      "run_id": "49131818200",
@@ -4211,10 +4215,8 @@
      }
     }
    },
-   "queue": [
-    "ep55"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep55",
    "last_ideas_date": "2026-12-13",
    "counter": 85,
    "ledger": [
