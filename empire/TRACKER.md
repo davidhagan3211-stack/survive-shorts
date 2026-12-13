@@ -26,7 +26,7 @@ status is.
 | 7 | Maps and information design | Deployed (mapfx.js physical map actions) | n/a | - |
 | 7 | Lighting and colour | Deployed (light.js: darkness, pools, shafts, silhouettes, rim, grades) | Deployed (storm/golden on ATW main e6cc93f) | first ATW video that uses one |
 | 8 | Audio-first choreography, sound sync | Tested (sync.js hit/lead/pauses/stresses/hitStop) ; Not started: J/L cuts in audio.py | Deployed (sfx per action) | audio.py backlog |
-| 12 | Professional composition checks | Deployed (rules 18-20 in film + gate prompts) | Deployed (critic.md) | - |
+| 12 | Professional composition checks | Deployed (rules 18-20); Tested (automatic audit + gate composition checks, stage 6) | Deployed (critic.md) | first real build with audit.json |
 | 17 | Reusable story-specific components | Deployed (period modules: pastry.js, mincemeat.js, prague.js ...) | Deployed (sets_*.py) | - |
 | 7 | Capabilities known to the automatic director | Deployed (CAPABILITIES.md index incl. "when / not when"; produce_film.md); stage 5 lines on branch | Deployed (STORY_PIPELINE.md incl. when to use storm/golden) | - |
 | 9 | Scene manifest / data contract | Under investigation (episodes are JS, word-anchored) | Deployed (plan.json) | - |
@@ -35,6 +35,21 @@ status is.
 | 13 | Retention analytics loop | Not started for history (no public history video yet) | Deployed | E1 |
 | 21 | External repos | see EXTERNAL_STUDY.md: Lemo, ShotCraft, PixelFX principles adopted; librosa, Manim under investigation; Rapier, Blender MCP rejected for live bots | | - |
 | - | Any of the above **Verified in production** | none yet | none yet | first episode on the new kit: compare gate score/usage with ep49 (7.6) / ep55 (7.3) |
+
+## Recurring problems (owner reviews + gate; cause -> permanent fix; status)
+| problem | seen in | root cause | permanent fix | status |
+|---|---|---|---|---|
+| Mayhem Meter too often | ep49, ep55, ep86 | rule allowed 2-4 beats, not checked | meter retired (draws nothing) + audit fails any meter | In development (branch) |
+| repeated backgrounds / layouts | ep49, ep55, ep86 (dawn x13) | variety cap only in the prompt | gate source check: a backdrop kind > 2 (sunburst > 1) fails | In development |
+| overlapping / cut-off labels | ep86 (33-36, 50-53 s) | no check | audit: text cut off, overlap, > 1 label -> gate fail | Tested (audit reproduces ep86's faults) |
+| dark, unreadable scenes | ep86 (14-18 s) | rule 20 asked for darkness + silhouettes | rule 20 rewritten (lit subject); audit fails dark stretches | Tested |
+| awkward horse anatomy, legs-only frames | ep86 | no horse rig; improvised limbs | animals.js steed(); rule 21 | Tested (stills) |
+| small repeated ships | ep86 | no ship asset | naval.js manOfWar() | Tested (stills) |
+| characters facing camera, few poses | ep55, ep86 | stage-2 arm poses only | duo(), rig.js perform/GESTURES/cycles, view() | Tested |
+| unsupported narration claim | ep86 v2 | gate treated it as "minor" | script: legends spoken as legends; gate: unsupported claim = fact failure | In development |
+| whole film rewritten for a small fault | ep55 v2, ep86 v2 | correction prompt had no scope | corrections change only the failed time ranges | In development |
+| film usage under-counted | ep86 v1 | a late background-task turn replaces the usage fields | note; cost (cumulative) is right | Under investigation |
+Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
 
 ## Phase A baseline: 2026-12-13 (read-only; main 5eb753e)
 
@@ -147,6 +162,16 @@ status is.
   hoof spray). Evidence: `_ice_board_test` stills (4 shots from the board); fixes from the stills: furled sails read
   as plates -> bundles; ice horizon -> far shore band; thin legs; overlapping horses. Boards saved (downscaled) in
   references/original_concepts/. Redo of ep86 waits for: stage 5 + this on main, then the owner's "changes" reply.
+- 2026-12-13 stage 6 (branch), owner review of ep86 (~68/100, agrees with the gate's 70; not published, threshold
+  unchanged): investigation report (empire/reviews/ep86_fleet_investigation.md: commit, engine, per-capability
+  selected/rendered/effect from the code, logs, sheet and an audit). Automatic composition audit
+  (`render_video.mjs --audit`: text boxes recorded by caption/stampText/bubble/meter, brightness and detail per
+  0.25 s) in make_video.sh; gate.py `composition_problems` + source check of backdrop repetition; gate.json
+  `failures` = technical / factual / composition / creative. Evidence: on ep86's real code + words the audit finds
+  the meter at 29.6 and 46.8 s, too dark at 14.6-16.3 s, text cut off at 33.8 and 50.5 s, two labels at 34.3 s (the
+  same faults the reviewer and the owner named); on the approved test scenes it raises nothing false
+  (_ice_board, _stage3/4 clean; _stage5's sparse night scene flagged as empty, fair). Meter retired; rule 20 darkness
+  rewritten; rule 21 (anatomy, legs-only frames, backdrop cap, labels, legends); per-shot corrections; test_bot ALL OK.
 - Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
   (4) count the listener's ai.py passes (ideas/script/gate) in usage.

@@ -94,8 +94,10 @@ Before the full render, check every shot against this list in a `--frames` strip
     in the pictures; disputed details left out.
 12. **Efficiency:** reuse the cast, sets and props; new assets only when the story needs them; check stills, not full
     renders, until the last pass.
-13. **Mayhem Meter (user, 2026-12-10, after Pastry War 7.6 vs Prague 8.2):** never permanent. Show it only on 2-4
-    escalation beats, about 2 s each, never in frame 0. The rest of the time the frame belongs to the story.
+13. **No Mayhem Meter (owner, 2026-12-13, after The Fleet Captured by Cavalry ~68; replaces "2-4 beats" of
+    2026-12-10):** the meter is retired. A story-specific counter (ships captured, shots fired, days frozen) only when
+    it carries real information from FACTS, drawn into the world (a chalk tally on a hull, a ledger), never a UI badge
+    in a corner. `meter()` draws nothing now; the composition audit fails any meter on screen.
 14. **Openings:** frame 0 is extraordinary and new: never the same layout as the last three episodes (no repeated
     fleet / map / date-stamp-over-a-wide-shot hook). A character is in motion within the first second.
 15. **Environments:** every set has foreground, midground and background, period props, and background life
@@ -119,6 +121,14 @@ Before the full render, check every shot against this list in a `--frames` strip
 20. **Light, depth, choreography (owner review of Operation Mincemeat ~7.3, 2026-12-13: basic repetitive interiors,
     characters facing the audience, little lighting or suspense):** every interior is a perspective set (engine
     `room()` or equivalent, a new angle per shot) with foreground framing; every scene has a motivated light (lamp,
-    window shaft, fire, moonlight) and characters cast shadows; suspense beats use darkness, silhouettes, a slow
-    push-in and a held silence; two-person beats are staged face to face with physical interaction (`duo()`), not
+    window shaft, fire, moonlight) and characters cast shadows; suspense beats use shadow, a slow push-in and a held
+    silence, but the subject stays LIT and readable (a key light pool on the face or the action; ambient darkness
+    at most ~0.45; silhouettes only against a bright sky or window, never black on dark blue); two-person beats are staged face to face with physical interaction (`duo()`), not
     side by side to camera. Explanation is shown through what characters do in the world, not diagrams.
+21. **Anatomy, framing and layout (owner review of The Fleet Captured by Cavalry ~68, 2026-12-13):** characters and
+    animals are whole, believable bodies in our cartoon style: horses only with `animals.js steed()` (or another rig
+    in the engine), never improvised loose legs or heads; a close-up frames a FACE, a hand or a key object doing
+    something, never a frame of legs only; each backdrop kind at most twice (a sunburst at most once), real sets
+    with depth instead; one label at a time, fully in frame, never on a subject; comedy is drawn as comedy (legend
+    or joke clearly marked) and never changes a fact. The automatic composition audit (`render_video.mjs --audit`,
+    gate.py) fails text cut off or overlapping, more than one label, any meter, stretches too dark or empty.

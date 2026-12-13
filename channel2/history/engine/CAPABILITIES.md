@@ -16,7 +16,10 @@ episode used to copy (word timing, 3-word captions with key words in colour, sho
   - `over(c,t,lt,k)`: screen-space effects.
   - `push`: the 0.04 push-in on every cut.
   - `vignette`, and `noCaption`.
-- `meter(a, b, level)`: the Mayhem Meter only between a and b (2-4 beats, about 2 s each, never frame 0; rule 13).
+- `meter()`: retired (draws nothing). A story-specific counter only when it carries real information, drawn into the
+  world (chalk tally, ledger), never a corner badge (rule 13).
+- Composition audit: `node render_video.mjs SLUG WORDS x --audit out.json` lists text cut off/overlapping, several
+  labels, any meter, too-dark or empty stretches with times; make_video.sh runs it and the gate fails what it finds.
 - `sfx(t, kind, gain)` uses the kinds in audio.py. `music(t, mood)`: playful, tense, mystery, hit or stop.
 
 ## Direction kit (NEW): `engine/direction.js`

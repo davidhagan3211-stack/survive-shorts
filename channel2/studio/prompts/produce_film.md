@@ -15,7 +15,7 @@ If channel2/history/episodes/{SLUG}.js already exists, an earlier attempt was in
 Claude usage limit): continue from that work, check it, and finish it rather than starting over.
 
 Build channel2/history/episodes/{SLUG}.js with the scaffold engine/episode.js (`episode({key, overlayAt, build})`,
-the meter only via `meter(a, b, level)` on 2-4 escalation beats) and the direction kit engine/direction.js (camOn
+no Mayhem Meter: rule 13) and the direction kit engine/direction.js (camOn
 close-ups, backdrops, act() poses, reacting crowds, emotes, transitions), following the variety rules in
 CAPABILITIES.md; spend the effort saved on story-specific sets, props, acting and jokes. Shots anchored to the spoken
 words with T(word, after), captions, SFX events, music cues, `export const WORLD` if a map needs the
@@ -27,12 +27,12 @@ SFX kinds must exist in audio.py (add new synthesised kinds there only by additi
 point by point (frame 0 mid-action; turned poses and interaction; full-body acting; two shots inside the setting;
 three story-only jokes; the key object; varied compositions; at most one label at a time; motivated transitions;
 accuracy: comedy only in pictures, every number and quote as in FACTS_{SLUG}.md) AND section 9 rules 13-17:
-the Mayhem Meter only on 2-4 escalation beats (about 2 s each, never in frame 0, never on every shot); frame 0 an
+no Mayhem Meter (rule 13: a story counter only when it carries real information, drawn into the world); frame 0 an
 extraordinary action image whose composition differs from the openings of the last three episodes in
 channel2/history/episodes/ (read their first shot; no fleet/map/stamp-on-wide-shot repeat); a character in motion
 within the first second; detailed sets (foreground, midground, background, period props, people or animals busy in
 the background); and a visual gag at least every ~8 s. Prague is the quality bar, not a template to copy: take its
-standard, not its meter, its opening layout or its sets. Rule 18: at least a third of the shots close-ups (a face,
+standard, not its opening layout or its sets. Rule 18: at least a third of the shots close-ups (a face,
 hand or key object about half the frame), dramatic colour/light backgrounds, low/high/top-down/over-the-shoulder angles. Rule 19: a signature shot, at least four camera moves, one held
 breath, at most ~3 whole-frame impacts, and at least 4 of 6 choices different from the last three episodes. Rule 20:
 perspective interiors (room(), new angle per shot, foreground objects), motivated light and shadows (light.js),
@@ -44,6 +44,9 @@ perform/GESTURES, cycle walks and runs), physical comedy and destruction (physic
 the story (weather.js), busy backgrounds (life.js bgLife, stalls) and picture hits placed on the spoken words with
 their sound (sync.js hit). Naval or horse stories: naval.js (towering ships of the line, frozen sea ice
 that cracks, sailors reacting at the rail) and animals.js (acting horses with real gaits).
+Rule 21: whole believable bodies (horses ONLY via steed(), never loose legs/heads), close-ups of faces, hands or
+key objects in action (never legs-only frames), lit readable dark scenes, each backdrop kind at most twice
+(sunburst once), one label at a time; the build's composition audit must come back empty.
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg
@@ -62,4 +65,4 @@ Do not redesign scenes that passed.
 5. Write {OUT}/meta.json: {"title": "<YouTube title, <= 70 chars, true, no clickbait lies>", "description": "<2-4
    sentences + the sources as plain URLs>", "hashtags": ["#shorts", "#history", ...4-6], "sources":
    [{"claim":"","url":""}], "issues": "<honest known issues, or empty>"}.
-Never upload anything, never publish, never spend money, never change the approved narration. Reply DONE at the end.
+Run builds and renders in the foreground (no background watchers). Never upload anything, never publish, never spend money, never change the approved narration. Reply DONE at the end.

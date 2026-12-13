@@ -1,13 +1,13 @@
 // The episode scaffold every Minute Mayhem episode used to copy (~100 lines): word timing T(), caption chunks,
 // the shot list, SFX/music cues, the draw loop (camera, push-in, transitions, vignette, captions, grain) and the
-// Mayhem Meter ONLY on the beats the episode names (STYLE_GUIDE rule 13). Addition only: older episodes keep their own.
+// no Mayhem Meter (retired 2026-12-13, STYLE_GUIDE rule 13). Addition only: older episodes keep their own.
 //
 //   import { episode } from '../engine/episode.js';
 //   const ep = episode({ key: /^(1838|pastries)$/i, overlayAt: 18.4, build });
 //   export const { T, setup, duration, events, draw, overlayAt } = ep;
 //   function build({ T, shot, sfx, music, meter, words }) {   // returns the end time (s)
 //     shot(0, T('fleet'), (c, t, lt, k) => { ... }, { cam: lt => camOn(SANTA, 'face', 0.5), in: ['whip', 0.3] });
-//     meter(T('war'), T('war') + 2, 6);  sfx(T('bang'), 'bang');  music(0, 'playful');  return words.at(-1).e + 1.2;
+//     sfx(T('bang'), 'bang');  music(0, 'playful');  return words.at(-1).e + 1.2;
 //   }
 import { PAL, rng, caption, mayhemMeter } from './style.js';
 import { clamp, ease, vignette, wash } from './kit.js';
@@ -26,7 +26,7 @@ export function episode(cfg) {
     shot: (a, b, f, o = {}) => SHOTS.push({ a, b, f, o }),
     sfx: (t, k, g = 1) => SFX.push([+t.toFixed(3), k, g]),
     music: (t, mood) => MUSIC.push([+t.toFixed(3), mood]),
-    meter: (a, b, level) => METER.push({ a, b, level }),           // 2-4 short beats per episode, never frame 0
+    meter: () => {},                    // retired (owner, 2026-12-13): the Mayhem Meter is no longer drawn (STYLE_GUIDE rule 13)
   };
   const duration = () => { if (!END) { END = cfg.build({ ...api, words: WORDS }); SHOTS.sort((x, y) => x.a - y.a); } return END; };
   function setup(data) {

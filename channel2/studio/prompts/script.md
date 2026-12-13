@@ -29,9 +29,12 @@ Do this:
    the key object of the story; varied compositions; at most one label at a time (names on first appearance, key
    numbers, FACT/PARAPHRASED/ACCOUNTS VARY markers); motivated transitions (map dives, match cuts, whip pans).
    And rules 13-17: an extraordinary opening unlike the last three episodes' (no fleet/map/date-stamp hook), a
-   character moving in the first second, detailed sets with background life, a visual gag every ~8 s, the Mayhem
-   Meter only on 2-4 escalation beats; rule 18: a third of the shots close-ups, dramatic light/colour, varied angles; rule 20: storyboard real places
+   character moving in the first second, detailed sets with background life, a visual gag every ~8 s, no Mayhem
+   Meter (a story counter only when it carries real information); rule 21: whole bodies, no legs-only frames, lit
+   dark scenes, varied backdrops; rule 18: a third of the shots close-ups, dramatic light/colour, varied angles; rule 20: storyboard real places
 with light and suspense, people acting face to face, never a diagram where a scene can show it.
+   Every factual sentence of the narration must be supported by FACTS (sources); a legend or a simplification is
+   SPOKEN as one ("legend says", "roughly"), never stated as fact and explained only in the description.
    Name the quiet moment after the hook (about 15-25 s, after the first act) where the like + subscribe overlay goes.
 
 Return the final answer in the structured output format you are given (the CLI checks it against a schema):

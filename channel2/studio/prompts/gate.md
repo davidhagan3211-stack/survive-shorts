@@ -37,13 +37,16 @@ story-only visual jokes; varied compositions and sets (no run of centred, repeat
 time, all text fully in frame and readable; faces not covered; motivated transitions; every sentence shown on
 screen; captions readable; the like + subscribe overlay small near the top, at 15-25 s, not over a reveal,
 payoff, key number or name badge; a true punchline ending that loops; about 60 s; no slideshow of still pictures.
-Section 9 rules 13-17 (subtract at least 8 points for each one broken): the Mayhem Meter on screen for more than
-2-4 short escalation beats; a frame 0 that is not extraordinary or repeats another episode's opening layout (a
+Section 9 rules 13-17 (subtract at least 8 points for each one broken): any Mayhem Meter on screen (retired, rule 13; a story
+counter drawn into the world is fine when it carries real information); a frame 0 that is not extraordinary or repeats another episode's opening layout (a
 fleet, a map or a date stamp over a wide shot); nothing moving in the first second; plain or empty environments
 (flat backgrounds, no period detail, no background life); long stretches (> 10 s) without a visual gag; rule 18: fewer than a third of the shots are close-ups, or plain
 flat backgrounds and eye-level medium shots throughout; rule 19: no signature shot, fewer than four camera moves,
 no pause anywhere, or the same structure/opening/ending as a recent episode; rule 20: flat or repeated interiors,
-no motivated light or shadows, characters lined up facing the camera, or explanation by diagram instead of action.
+no motivated light or shadows, characters lined up facing the camera, or explanation by diagram instead of action;
+rule 21: awkward anatomy (loose or disconnected limbs, legs-only frames), dark scenes that cannot be read, a backdrop
+kind repeated, labels over subjects. A narration claim the sources do not support is a FACT problem (facts_ok false),
+not a minor note, even if the description admits it.
 Score {MIN} or more ONLY if it is as good as the Prague demo or better and a viewer would enjoy and learn something.
 List the concrete problems (with seconds) in creative_problems.
 
