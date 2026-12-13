@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-13 ep86 v3: owner reviews it manually in Telegram as a ONE-OFF exception; the 75/100 automatic creative gate stays for every future production; no publish until the owner approves.
 - 2026-12-13 [MM] ep86 Fleet ~68 (owner) agrees with gate 70: not published, threshold unchanged; Mayhem Meter retired (story counters only when informative); automatic composition checks; unsupported narration = fact failure; corrections fix only failed scenes; evidence empire/reviews/ep86_fleet_investigation.md.
 - 2026-12-13 [all] Owner: build the full capability library in controlled stages (rigs/angles, acting, interactions, physical comedy, crowds, weather, water/fire, physics, camera, layered sets, audio-first sync, composition, story components); tracker uses six statuses (Not started .. Verified in production); deployed != proven; no forced templates; no spending.
 - 2026-12-13 [MM] Operation Mincemeat ~7.3 (owner, subjective, not retention): interiors, facing camera, light, suspense, meter -> STYLE_GUIDE rule 20 + engine light.js/interiors.js/duo(). Baseline for the master brief.

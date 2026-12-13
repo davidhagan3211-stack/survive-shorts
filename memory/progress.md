@@ -19,4 +19,4 @@ Updated 2026-12-08 (handover before /clear).
 - [all] Memory system: on main in both repos (2026-12-08). Channel 2 (Minute Mayhem) runs from main since 2026-12-10 (studio merged with the user OK).
 
 ## Outstanding
-- [MM] ep86 v3 private redo sent to the owner for review (2026-12-13; video local only, private_review/, scratchpad out3). Waiting: approve -> publish via studio, or changes.
+- [MM] ep86 v3 private redo: sent to the owner's studio bot 2026-12-13 (sealed hand-over run 49169275436; commit 0528212). NOT published; waiting for approve/changes. Rebuild identical video free: channel2/review/ep86_v3_rebuild.sh (voice artifact 16687322717 kept until 2027-03-13).
