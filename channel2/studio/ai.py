@@ -20,6 +20,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -250,6 +251,30 @@ def envelope(stdout):
     return env.get("result") or "", None
 
 
+def log_usage(name, raw):
+    """Usage of one listener/gate pass (ideas, script, repairs, gate review): printed as CLAUDE_USAGE like
+    claude_run.py, and appended to stories/SLUG/usage.jsonl when SLUG is set (the gate). Never raises."""
+    try:
+        env = json.loads(raw.strip().splitlines()[-1]) if isinstance(raw, str) and raw.strip() else None
+        if not isinstance(env, dict) or "usage" not in env:
+            return None
+        u = env.get("usage") or {}
+        rec = {"stage": name, "ep": os.environ.get("EP", ""),
+               **{k: u.get(k, 0) for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")},
+               "turns": env.get("num_turns"), "seconds": round((env.get("duration_ms") or 0) / 1000),
+               "api_usd_equiv": env.get("total_cost_usd"), "models": sorted((env.get("modelUsage") or {}).keys()),
+               "error": bool(env.get("is_error"))}
+        print("CLAUDE_USAGE " + json.dumps(rec), file=sys.stderr)
+        if os.environ.get("SLUG"):
+            f = ROOT / "channel2/stories" / os.environ["SLUG"] / "usage.jsonl"
+            f.parent.mkdir(parents=True, exist_ok=True)
+            with open(f, "a") as fh:
+                fh.write(json.dumps(rec) + "\n")
+        return rec
+    except Exception:          # measurement must never break a production
+        return None
+
+
 # ------------------------------------------------------------------ history for the idea prompt
 def history(c, cfg):
     """Topics already produced, offered, rejected or saved, plus what performed: never repeat, learn from data."""
@@ -295,6 +320,7 @@ class ClaudeAI:
     def _attempt(self, name, prompt, schema, check, tools, turns):
         raw = self.runner(prompt, schema, tools, turns)
         self.debug(name, raw if isinstance(raw, str) else json.dumps(raw))
+        log_usage(name, raw)
         if isinstance(raw, str) and len(raw) < 4000:
             reset = limit_reset(raw)
             if reset:                                    # never "repair" a usage-limit answer: wait and resume

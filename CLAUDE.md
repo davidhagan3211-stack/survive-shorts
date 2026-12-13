@@ -51,6 +51,11 @@ itself as soon as a session reads anything under `studio/`. Read it before any s
 - Each channel keeps its own login: never copy a YouTube token between channels; Never Solved is refused for Channel 2.
 - Branches: work on the branch the session names; merge into `main` only with the user's explicit permission.
 - Never publish mock videos, test cards or unfinished productions. Never re-upload the cruise video.
+- **Production has priority over development (user, 2026-12-13).** All channels share one Claude subscription. Before
+  any heavy development (renders, long builds, multi-hour sessions) run `python3 empire/usage.py guard`: STOP = defer;
+  SLOW = small essential work only. Near a production slot keep development under the guard's budget, start fresh
+  sessions instead of growing one huge context, and read only what the task needs (`memory/recall.py`). Measured
+  numbers and what is/isn't enforceable: `empire/USAGE_PRIORITY.md`.
 
 ## Project memory (read only what the task needs)
 

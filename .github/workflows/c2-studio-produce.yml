@@ -237,7 +237,7 @@ jobs:
           set -euo pipefail
           mkdir -p out
           python3 channel2/studio/produce.py film-prompt "$EP" "$SLUG" "$PWD/voice" "$PWD/plates_raw" "$PWD/out" > prompt.md
-          python3 channel2/studio/claude_run.py film prompt.md 600 --resumable
+          SLUG="$SLUG" python3 channel2/studio/claude_run.py film prompt.md 600 --resumable   # usage kept with the episode
       - name: Check the film
         run: python3 channel2/studio/produce.py check-film out
       - uses: actions/upload-artifact@v4
@@ -250,7 +250,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
           set +e
-          python3 channel2/studio/gate.py "$EP" "$SLUG" out voice > gate.log 2>&1
+          SLUG="$SLUG" python3 channel2/studio/gate.py "$EP" "$SLUG" out voice > gate.log 2>&1   # SLUG: the review's usage goes to usage.jsonl
           RC=$?
           tail -40 gate.log
           [ "$RC" = 75 ] && exit 75          # Claude usage limit: the film waits in this run's artifact

@@ -202,3 +202,7 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
 - 2026-12-13 STICKMAN V2 (owner brief, PoC 1 scored ~64): choreography library engine/stickmove.js + set kit engine/stickset.js =
   Tested; PoC 2 "Every Time He Jumps, He Creates a Clone" 32.1 s wordless loop, 89 s build, audit clean, 0 credits;
   sent privately for review. Next library items: skyFall, carry(prop), spill(); gate idea: hero-visibility check.
+- 2026-12-13 USAGE PRIORITY (owner brief): empire/usage.py ledger+guard, CLAUDE.md rule "production has priority",
+  ai.py usage logging (listener/gate passes, closes the A8 gap) = Tested on branch; workflow SLUG edits need merge.
+  Findings: dev ~33 eq/day vs MM ~0.8 + ATW ~1.5 per video; 5 h cap >= ~17-20 eq (calibrated lower bound); 13 Dec
+  limit came from outside this container. Open: ATW limit resume. Report: empire/USAGE_PRIORITY.md.
