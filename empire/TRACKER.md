@@ -184,3 +184,15 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
   captain talked." cut from the existing take (no new credits). Evidence: composition audit "no problems", gate
   technical [] (with v2 meta), source check clean; paid Claude review not run. Status of naval/animals/audit:
   Tested in a real episode; "Verified in production" only after the owner approves and it is published.
+- 2026-12-13 EVIDENCE (owner visual review): ep86 v3 ~80/100 vs v2 ~68/100: "meaningful improvement in horse anatomy,
+  ship detail, character perspectives, environmental activity, nighttime readability and overall visual composition".
+  First real-episode proof for: animals.js steed (+hoofSpray), naval.js manOfWar/iceField/crack/railCrew, rig BODY
+  poses, readable-night rule 20, backdrop cap, label rule 21, the composition audit. Visuals approved for publication
+  (one-off manual review; automatic gate stays at 75). Fact check vs FACTS (updated for v3) and technical checks pass;
+  staged as studio ep86 v3 (artifact run 49170206689, kept to 2027-03-13), waiting for the owner's "post"/"schedule".
+  Status: these capabilities -> "Verified in production" once v3 is live on YouTube. The master package is NOT complete.
+- NEXT (owner priorities 2026-12-13, target far above the gate): stage 7 = perspective + depth (3/4 and low/high angle
+  sets, layered parallax, foreground framing, fewer flat side views); immersive historical environments + richer
+  interiors (props, practical light, atmosphere); dramatic lighting/volumetrics; camera choreography (orbit/track/crane
+  moves, motivated cuts); advanced acting (multi-character beats, reactions, holds); entertaining explanatory
+  sequences (diagram-in-world, maps with characters). External repos: continue (librosa, Manim under investigation).

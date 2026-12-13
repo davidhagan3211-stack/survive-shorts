@@ -19,4 +19,5 @@ Updated 2026-12-08 (handover before /clear).
 - [all] Memory system: on main in both repos (2026-12-08). Channel 2 (Minute Mayhem) runs from main since 2026-12-10 (studio merged with the user OK).
 
 ## Outstanding
-- [MM] ep86 v3 private redo: sent to the owner's studio bot 2026-12-13 (sealed hand-over run 49169275436; commit 0528212). NOT published; waiting for approve/changes. Rebuild identical video free: channel2/review/ep86_v3_rebuild.sh (voice artifact 16687322717 kept until 2027-03-13).
+- [MM] ep86 v3: owner approved visuals (~80/100, 2026-12-13, one-off manual review; gate stays 75). Facts + technical pass. Staged in the studio as ep86 v3 (review); publishes only when the owner replies "post"/"schedule" in Telegram. Then mark naval/animals/audit Verified in production (empire/TRACKER.md).
+- [MM] Next: Animation Empire stage 7 (perspective/depth, environments, interiors, lighting, camera choreography, acting, explanatory sequences): see TRACKER NEXT.
