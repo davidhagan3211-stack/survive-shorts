@@ -1,0 +1,12 @@
+ANIMATION EMPIRE — START HERE
+1. Upload MASTER_PROMPT.md to Claude Code. It is the canonical master brief.
+2. Upload the reference pack, or individual reference boards if your mobile client cannot accept a ZIP. Ask Claude to read only the relevant boards, not every image every time.
+3. Paste: Read MASTER_PROMPT.md as our studio operating specification. Inspect existing live systems and references, begin Phase A, then implement only evidence-backed, authorised, low-risk improvements in the specified stages. Keep current production working and respect all budgets. Do not rewrite the studio. Report evidence, limitations and next actions.
+
+Reference folders:
+Historically: actual frames sampled from the owner's screen recording, for private creative study only; not production assets. Includes four contact sheets.
+Original_Concepts: AI-generated aspirational images and storyboard boards, not approved redesigns or verified historical reconstructions.
+Tutorials: sampled frames and contact sheets from supplied tutorials, not transcripts.
+Studio_Reviews: sampled frames from our previous productions, not audience analytics or continuous audiovisual assessments.
+
+Do not make the entire brief or every image part of every generation request. Index the lessons, load only relevant sections, and retain the canonical brief for future sessions. Never store credentials in this pack.
