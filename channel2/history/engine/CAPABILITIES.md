@@ -193,3 +193,16 @@ for direction).
 - `stickset.js`: palettes (dusk, candy), skyGrad, sun, clouds, skyline (parallax, lit windows), room (one-point perspective, window view, lamp pool, rug, bulge), lightShaft, lightPool, facade, roof, washLine, trampoline, balloon, bunting, haze, rimGlow, contactShadow.
 - Reference: `episodes/every_jump_clone.js`. Report: `empire/STICKMAN_DIVISION.md` (V2).
 - V3 (2026-12-13, Tested on stills): stick.js `solid` + `knockout`; stickmove.js `leap` (physics-timed; stride/tuck/dive/star, flips, stick/roll/faceplant), `vault`, `wallKick`, `ledge`, `bonk`, `trip`, `getUp`, `follow` (camera operator), `spots` (crowd layout), `LOOK.hero/clone`. Review sheet: `episodes/stick_lab.js` (stills only).
+
+## Stickman STICKSCRIPT (2026-12-13): choreography instead of code
+- `engine/stickscript.js`: compiles a JSON story onto the library, so an episode needs no JavaScript:
+  - cast, `[move, ...args]` lists, time labels (`mark`, `until`, automatic `id.land2`, `"label+0.3"`);
+  - props (box/wall/platform/shelf/roof/trampoline/balloon, plus key items that can be held, tossed or dropped);
+  - shots (follow/fix/move + whip, kick, impact, slowmo, focus), fx (emote/rings/dust), music and SFX (event sounds are automatic).
+- `episodes/stickscript.js`: the generic player. Render with `node render_video.mjs stickscript WORDS OUT --story stickstories/X.json`.
+- `channel2/stickman/check.mjs`: validates without rendering:
+  - moves and arg counts, labels, NaN, duration;
+  - support (no standing in mid-air), shot coverage and length;
+  - hero on screen (sampled every 0.1 s);
+  - also prints the time-label table and a render-time estimate.
+- `channel2/stickman/LIBRARY.md`: the ~1.4k-token reference that a fresh writer context reads instead of the engine code.
