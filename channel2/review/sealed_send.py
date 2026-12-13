@@ -35,7 +35,7 @@ def send(req, mp4):
     r = json.load(open(req)); cfg = json.load(open(os.path.join(os.path.dirname(__file__), "..", "studio", "channels.json")))
     prefix = cfg["channels"][cfg["default"]]["telegram_prefix"]
     chat = os.environ.get("STUDIO_ADMIN_ID") or os.environ["TELEGRAM_CHAT_ID"]
-    bot = tg.Bot(timeout=300)
+    bot = tg.Telegram(timeout=300)
     bot.send(chat, f"{prefix}\n{r['text']}")
     bot.send_file(chat, "video", mp4, f"{prefix}\n{r['caption']}")
     print("sent")
