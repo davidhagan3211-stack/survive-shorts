@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-13 [all] Owner: build the full capability library in controlled stages (rigs/angles, acting, interactions, physical comedy, crowds, weather, water/fire, physics, camera, layered sets, audio-first sync, composition, story components); tracker uses six statuses (Not started .. Verified in production); deployed != proven; no forced templates; no spending.
 - 2026-12-13 [MM] Operation Mincemeat ~7.3 (owner, subjective, not retention): interiors, facing camera, light, suspense, meter -> STYLE_GUIDE rule 20 + engine light.js/interiors.js/duo(). Baseline for the master brief.
 - 2026-12-13 [all] Animation Empire master brief v1.1 = canonical studio reference (empire/MASTER_PROMPT.md, unchanged); read via empire/INDEX.md; status in empire/TRACKER.md. Competitor/tutorial frames not committed (public repo).
 - 2026-12-10 [MM] After Pastry War 7.6 vs Prague 8.2: STYLE_GUIDE section 9 rules 13-17 (Mayhem Meter only on 2-4 beats, new extraordinary opening unlike the last 3, motion in 1st s, detailed sets with background life, gag every ~8 s, subscribe overlay 15-25 s); wired into script/film/gate prompts + gate.py; meter was mandated by produce_film.md.
