@@ -346,6 +346,14 @@
    "note": "",
    "owner": "49121403847",
    "started": 1797178159
+  },
+  "script-ep86-1": {
+   "id": "script-ep86-1",
+   "kind": "script",
+   "ep": "ep86",
+   "status": "queued",
+   "notes": "",
+   "created": 1797181818
   }
  },
  "channels": {
@@ -1329,7 +1337,7 @@
      "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
      "score": 88,
      "id": "i81",
-     "status": "offered",
+     "status": "selected",
      "created": 1797178205,
      "slot": 1,
      "date": "2026-12-13"
@@ -4282,12 +4290,33 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49133838139",
      "run_id": "49133838139",
      "auto_fixed": true
+    },
+    "ep86": {
+     "id": "ep86",
+     "idea": "i81",
+     "title": "A Fleet Was Captured by Cavalry. The Sea Was Frozen.",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797181818,
+     "notes": [],
+     "slot": 1,
+     "slot_target": 1797188400,
+     "history": [
+      [
+       1797181818,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-13",
-   "counter": 85,
+   "counter": 86,
    "ledger": [
     {
      "ep": "ep12",
