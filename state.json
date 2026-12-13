@@ -314,7 +314,7 @@
   "ideas-1797084033-23": {
    "id": "ideas-1797084033-23",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797084033,
    "slot": 1,
@@ -1175,6 +1175,76 @@
      "created": 1797178050,
      "slot": 0,
      "date": "2026-12-12"
+    },
+    "i71": {
+     "title": "Students Stole Britain's Coronation Stone and Broke It in Half",
+     "hook": "On Christmas Day 1950, four students stole the 150-kilogram Stone of Scone from Westminster Abbey, and dropped it so it cracked in two.",
+     "concept": "Four Scottish students sneak into Westminster Abbey at night to take the Stone of Scone, the coronation stone seized by England in 1296. The Stone is far heavier than expected, the car's engine and a watchman cause trouble, and it snaps in two on the floor. They hide the pieces, the police search all of Britain and close the border, and in April 1951 the Stone turns up at Arbroath Abbey, wrapped in a Scottish flag. It was later returned to Scotland officially in 1996.",
+     "why": "A heist with a fixed goal, repeated failures and escalating pressure. Every beat is visual, and the ending, with the stone in two pieces under a flag, is true and funny.",
+     "visuals": "1950 London in fog, the Abbey interior, four students in scarves and duffel coats. Visual jokes: the stone drags the car's rear axle to the ground; a watchman wanders by while a student hides behind a royal tomb; a police map with the border barriers drawn in red.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 88,
+     "id": "i71",
+     "status": "offered",
+     "created": 1797178089,
+     "slot": 1,
+     "date": "2026-12-12"
+    },
+    "i72": {
+     "title": "A Cobbler Dressed as a Captain and Robbed a Whole Town Hall",
+     "hook": "In 1906, a jobless German shoemaker bought a used army captain's uniform, and with it took over the town hall of Köpenick.",
+     "concept": "Wilhelm Voigt, just out of prison, buys a second-hand captain's uniform. He stops a squad of soldiers in the street, orders them to follow him, arrests the mayor and takes the town's cash box. Nobody asks for a single paper, because Germany obeys the uniform. He is caught days later, but the public loves the story, and the Kaiser reportedly laughed and pardoned him. Voigt becomes a celebrity.",
+     "why": "A clever trick that makes a whole society look silly. The viewer is curious to see how far the lie goes, and the punchline is that he became a star.",
+     "visuals": "Imperial Germany, spiked helmets, a small-town square, a stiff mayor with a huge moustache. Visual jokes: the uniform is far too big and the cap sits on his ears; soldiers snap to attention for a man with shoemaker's hands; the rolled-up pay bag is bigger than he is.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 84,
+     "id": "i72",
+     "status": "offered",
+     "created": 1797178089,
+     "slot": 1,
+     "date": "2026-12-12"
+    },
+    "i73": {
+     "title": "Russia's Navy Opened Fire on English Fishermen by Mistake",
+     "hook": "In 1904, a Russian battle fleet fired on a fleet of British fishing boats in the fog, and then began shooting at each other.",
+     "concept": "A Russian Baltic Fleet is sailing to fight Japan, and the crews are sure that Japanese torpedo boats are hiding in the North Sea. At Dogger Bank at night they open fire on Hull trawlers, sinking one and killing two fishermen, and in the confusion hit their own cruisers too. Britain nearly declares war, but an inquiry and a payment of compensation settle it. The fleet then sails on to a total defeat at Tsushima.",
+     "why": "Panic builds with each beat, a near-war blows up from a mistake, and the sad sailing-on to Tsushima gives the ending an ironic weight.",
+     "visuals": "Foggy North Sea at night, grey Russian battleships, small orange trawlers with fishing nets. Visual jokes: Russian gunners aim at a net full of cod; two Russian ships fire on each other; a British admiral's face turning red over a teacup.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 78,
+     "id": "i73",
+     "status": "offered",
+     "created": 1797178089,
+     "slot": 1,
+     "date": "2026-12-12"
+    },
+    "i74": {
+     "title": "The First Flight Passengers Were a Sheep, a Duck and a Rooster",
+     "hook": "In 1783, before any human dared to fly, France sent a sheep, a duck and a rooster up in a hot-air balloon in front of the king.",
+     "concept": "The Montgolfier brothers had built a paper-and-fabric balloon, but nobody knew if air at height would kill a living thing. At Versailles on 19 September 1783, in front of Louis XVI and Marie Antoinette, they send a sheep named Montauciel, a duck and a rooster up for about eight minutes. The balloon lands safely, the rooster is slightly hurt (probably kicked by the sheep), and two months later the first humans fly.",
+     "why": "Cute and surprising, with a real question of life and death, and a satisfying payoff: the animals survive and open the age of flight.",
+     "visuals": "Versailles gardens, powdered wigs, a huge painted blue-and-gold balloon. Visual jokes: the sheep wearing a tiny hat in the basket; the duck refusing to look down; the king peeking through a spyglass held upside down.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 74,
+     "id": "i74",
+     "status": "offered",
+     "created": 1797178089,
+     "slot": 1,
+     "date": "2026-12-12"
+    },
+    "i75": {
+     "title": "Engineers Blew Up a Dead Whale and Flattened Their Own Cars",
+     "hook": "In 1970, Oregon engineers used half a ton of dynamite to blow up a dead 8-ton whale on a beach, and the blubber came down on the crowd.",
+     "concept": "A dead sperm whale washes up at Florence, Oregon, and the highway division decides to get rid of it with dynamite so seagulls and the sea will finish the job. The blast sends chunks of whale up and over the watching crowd, flattening a nearby car, while the biggest piece stays on the beach. In the end workers have to bury what is left, and the town still has a whale-shaped legend.",
+     "why": "An absurd cause-and-effect disaster everyone can see coming except the officials. The viewer waits for the explosion and the payoff delivers.",
+     "visuals": "1970 Oregon coast, a grey whale-shaped beach pile, officials in hard hats and flared trousers, a crowd on a dune with sandwiches. Visual jokes: the dynamite stack with a tiny sign saying 'SAFE'; a spectator's umbrella opened too late; the new car covered in blubber.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 70,
+     "id": "i75",
+     "status": "offered",
+     "created": 1797178089,
+     "slot": 1,
+     "date": "2026-12-12"
     }
    },
    "batches": [
@@ -1361,6 +1431,22 @@
      "reason": "daily",
      "sent_at": 1797178051,
      "slot": 0,
+     "date": "2026-12-12",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1797084033-23",
+     "ids": [
+      "i71",
+      "i72",
+      "i73",
+      "i74",
+      "i75"
+     ],
+     "at": 1797178089,
+     "reason": "daily",
+     "sent_at": 1797178089,
+     "slot": 1,
      "date": "2026-12-12"
     }
    ],
@@ -3874,7 +3960,7 @@
    "queue": [],
    "active": "ep55",
    "last_ideas_date": "2026-12-13",
-   "counter": 70,
+   "counter": 75,
    "ledger": [
     {
      "ep": "ep12",
