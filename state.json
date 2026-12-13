@@ -4298,7 +4298,7 @@
      "id": "ep86",
      "idea": "i81",
      "title": "The Fleet Captured by Cavalry (1795)",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Fleet Captured by Cavalry (1795)",
@@ -4386,14 +4386,18 @@
       [
        1797181898,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1797181899,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797181899
     }
    },
-   "queue": [
-    "ep86"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep86",
    "last_ideas_date": "2026-12-13",
    "counter": 86,
    "ledger": [
