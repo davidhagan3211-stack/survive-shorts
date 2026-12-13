@@ -278,7 +278,7 @@
   "ideas-1796979635-20": {
    "id": "ideas-1796979635-20",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796979635,
    "slot": 0,
@@ -959,6 +959,76 @@
      "created": 1796911279,
      "slot": 1,
      "date": "2026-12-10"
+    },
+    "i56": {
+     "title": "A War Ended in 38 Minutes, the Shortest in History",
+     "hook": "In 1896, a war began at 9:02 in the morning and was over by 9:40, the shortest war ever recorded.",
+     "concept": "When Sultan Hamad of Zanzibar died, his cousin Khalid seized the palace, though Britain had wanted a friendlier ruler. The British gave an ultimatum and, when it ran out, warships shelled the palace; Khalid's tiny navy, one old royal yacht, was sunk. Khalid fled to the German consulate, the war ended after 38 minutes, and the British billed Zanzibar for the shells.",
+     "why": "A ticking clock, a ridiculous ultimatum and a bill at the end. The viewer wants to see how fast it falls apart, and the punchline is true.",
+     "visuals": "1896 Zanzibar palace, white-uniformed British officers, a sultan's yacht that is basically a bathtub toy. Gags: an on-screen stopwatch in the corner, the whole navy sinking with only its masts showing, an invoice for shells handed over with a polite bow.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 88,
+     "id": "i56",
+     "status": "offered",
+     "created": 1797177963,
+     "slot": 0,
+     "date": "2026-12-11"
+    },
+    "i57": {
+     "title": "The Mona Lisa Vanished and Nobody Noticed for a Day",
+     "hook": "In 1911, the Mona Lisa was stolen from the Louvre, and the museum didn't notice until the next day.",
+     "concept": "Vincenzo Peruggia, a Louvre worker, hid in a closet over the weekend and walked out with the painting under his smock. Paris panicked, Picasso was questioned, and the empty wall drew crowds. Two years later Peruggia tried to sell it to an art dealer in Florence and was caught. The theft made the painting world-famous.",
+     "why": "A heist so simple it is funny, famous suspects, and a twist that the crime made the victim a star.",
+     "visuals": "1911 Louvre, bored guards, a mustached thief in a work smock. Gags: crowds queuing to stare at the empty wall, a detective interrogating Picasso, the Mona Lisa peeking out of a trunk in a cheap Florence room.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 85,
+     "id": "i57",
+     "status": "offered",
+     "created": 1797177963,
+     "slot": 0,
+     "date": "2026-12-11"
+    },
+    "i58": {
+     "title": "A Newspaper Said There Were Bat-Men on the Moon",
+     "hook": "In 1835, a New York newspaper told millions that astronomers had found winged bat-people living on the Moon.",
+     "concept": "The New York Sun ran six articles claiming Sir John Herschel had seen unicorns, bison and bat-winged people on the Moon through a giant new telescope. Sales soared, New Yorkers believed it, and even Herschel, in South Africa, knew nothing about it. The Sun eventually admitted it was a hoax, and readers mostly laughed and kept buying.",
+     "why": "The viewer keeps watching to see how far the lies go and who gets fooled, and the newspaper's shrug of an ending is true.",
+     "visuals": "1835 New York street, newsboys, a telescope as long as a building. Gags: moon bat-men sunbathing, crowds fighting over papers, Herschel in Cape Town baffled by his own fame.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 80,
+     "id": "i58",
+     "status": "offered",
+     "created": 1797177963,
+     "slot": 0,
+     "date": "2026-12-11"
+    },
+    "i59": {
+     "title": "A Woman Gave Birth to Rabbits and Fooled the King's Doctors",
+     "hook": "In 1726, a woman in Surrey convinced the king's own surgeons that she was giving birth to rabbits.",
+     "concept": "Mary Toft, a poor servant, claimed she had given birth to rabbit parts. Local doctors believed her, and King George I sent his surgeon, who also bought it. It collapsed when a porter was caught delivering rabbits to her room, and she confessed. Mary was briefly jailed and the doctors became a joke across London.",
+     "why": "Escalating belief by more and more important people, then a funny exposure. Documented in letters, pamphlets and satirical prints.",
+     "visuals": "1726 Guildford cottage, powdered-wig doctors, a worried royal surgeon. Gags: a rabbit-filled bedroom, a porter sneaking a bunny under his coat, Hogarth-style satirical prints of the shamed doctors.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 76,
+     "id": "i59",
+     "status": "offered",
+     "created": 1797177963,
+     "slot": 0,
+     "date": "2026-12-11"
+    },
+    "i60": {
+     "title": "Britain Planted a 2,500-Mile Hedge to Tax Salt",
+     "hook": "In the 1800s, the British in India grew a thorny hedge more than 2,000 miles long, just to stop people smuggling salt.",
+     "concept": "To avoid paying a salt tax, Indians would carry salt across a customs line, so the East India Company built a Great Hedge of India: thorny bushes, ditches and guards stretching across the country, with thousands of staff. It worked as a barrier for decades, until the tax rules changed in the 1870s and the hedge was abandoned and forgotten for a century. It was only rediscovered by a researcher in the 1990s.",
+     "why": "A ridiculous scale and a mystery ending: the hedge that vanished from memory and then was found again.",
+     "visuals": "19th-century India, colonial officers in pith helmets, salt traders with baskets. Gags: guards with tiny pruning shears, a smuggler squeezing through the one gap, a modern researcher finding a single bush on a map.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 72,
+     "id": "i60",
+     "status": "offered",
+     "created": 1797177963,
+     "slot": 0,
+     "date": "2026-12-11"
     }
    },
    "batches": [
@@ -1099,6 +1169,21 @@
      "slot": 1,
      "date": "2026-12-10",
      "closed": "no reply: top-rated"
+    },
+    {
+     "id": "ideas-1796979635-20",
+     "ids": [
+      "i56",
+      "i57",
+      "i58",
+      "i59",
+      "i60"
+     ],
+     "at": 1797177963,
+     "reason": "daily",
+     "sent_at": 1797177964,
+     "slot": 0,
+     "date": "2026-12-11"
     }
    ],
    "episodes": {
@@ -3603,7 +3688,7 @@
    "queue": [],
    "active": "ep55",
    "last_ideas_date": "2026-12-13",
-   "counter": 55,
+   "counter": 60,
    "ledger": [
     {
      "ep": "ep12",
