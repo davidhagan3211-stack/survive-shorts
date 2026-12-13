@@ -4298,7 +4298,7 @@
      "id": "ep86",
      "idea": "i81",
      "title": "The Fleet Captured by Cavalry (1795)",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Fleet Captured by Cavalry (1795)",
@@ -4471,10 +4471,14 @@
       [
        1797182912,
        "v1 failed the quality gate: automatic correction queued"
+      ],
+      [
+       1797182914,
+       "production v2 dispatched"
       ]
      ],
-     "stage": "assembly",
-     "dispatched_at": 1797181899,
+     "stage": null,
+     "dispatched_at": 1797182914,
      "stage_at": 1797182510,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49138843652",
      "run_id": "49138843652",
@@ -4486,10 +4490,8 @@
      }
     }
    },
-   "queue": [
-    "ep86"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep86",
    "last_ideas_date": "2026-12-13",
    "counter": 86,
    "ledger": [
