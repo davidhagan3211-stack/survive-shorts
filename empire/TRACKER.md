@@ -39,7 +39,15 @@ Never mark PASS without evidence. Live = `main` (the bots run from main). Branch
 - ATW per video (3 videos, 12-10..12-13, Sonnet): draft 23-26 turns, 1.6-2.0 M cache-read, 29-41 k output, $0.83-1.05;
   critic $0.10-0.12; final 6-8 turns, 0.7-1.1 M cache-read, $0.32-0.42; score $0.10-0.11 -> **$1.36-1.64 per video**,
   draft = ~60 % (matches the brief's earlier report). Plus the pick pass (not logged).
-- MM: none yet (first: ep55 v2).
+- MM ep55 Operation Mincemeat v2 (picture-only correction, run 49133838139, 12-13): write 4 turns, 29 s, 142 k
+  cache-read, 4.3 k out, $0.16; film 27 turns, 488 s, 1.06 M cache-read, 16.8 k out, $0.62 -> $0.79 for the
+  correction (v1's full film pass was not measured: it started before the logging went live). Gate: creative 66.
+
+## Subjective creative reviews (owner's visual review; NOT audience retention data)
+| episode | score | main notes |
+|---|---|---|
+| Pastry War ep49 (12-10) | ~7.6 | early repeated compositions, meter + early overlay, later events + loop stronger |
+| Operation Mincemeat ep55 (12-13, baseline for the master brief) | ~7.3 | excellent topic; basic repetitive interiors, characters facing the audience, few poses, little cinematic light/shadow, explanation instead of immersion, weak opening, little depth, repetitive compositions, little suspense, meter still in several scenes |
 
 ## Stage log
 - 2026-12-13 stage 1 (branch `claude/keen-knuth-amfuv4`): brief stored (`empire/`), index, references summary,
@@ -57,6 +65,15 @@ Never mark PASS without evidence. Live = `main` (the bots run from main). Branch
   + point/cower, storm crash zoom + freeze, 20-pose grid) all render; `--events` gives duration/overlay/sfx;
   `test_bot.py` ALL OK. Not yet used by a real episode. Study of Lemo Opuscar + Video ShotCraft ->
   `empire/EXTERNAL_STUDY.md`, STYLE_GUIDE rule 19, prompts.
-- Next: (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
+- 2026-12-13 stage 3 (branch): engine `light.js` (darkness with light holes, lamp pools, window shafts with dust,
+  flicker, colour grades, floor + noir wall shadows, silhouettes, rim light, contact shadows, haze, fog) and
+  `interiors.js` (one-point perspective rooms: 6 period presets, 12 wall items on back and side walls, beams, tiles,
+  boards, carpet, window light shafts, movable vanishing point; foreground framing objects x9); `duo()` two-person
+  choreography (8 kinds) and `blend()` pose easing; STYLE_GUIDE rule 20 (from the Mincemeat review); prompts.
+  Evidence: stills of `episodes/_stage3_test.js` (noir 1940s office hand-over with lamp + wall shadow + typewriter
+  foreground; palace argument with crowd reacting and curtain foreground; tavern firelight with rim light; cell
+  with a silhouette in the doorway, darkness and fog); two bugs found and fixed in stills (darkness/grade zoomed by
+  the camera; room edges visible on zoom). Not yet used by a real episode.
+- Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
   (4) count the listener's ai.py passes (ideas/script/gate) in usage.

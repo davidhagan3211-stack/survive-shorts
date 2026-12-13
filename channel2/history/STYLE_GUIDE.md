@@ -116,3 +116,9 @@ Before the full render, check every shot against this list in a `--frames` strip
     (a pause or freeze-frame) and give every gag time to read; at most about 3 whole-frame impacts; one quiet moment
     before the turn. Compared with the last three episodes, at least 4 of these 6 must differ: structure, opening,
     signature shot, camera path, music shape, ending.
+20. **Light, depth, choreography (owner review of Operation Mincemeat ~7.3, 2026-12-13: basic repetitive interiors,
+    characters facing the audience, little lighting or suspense):** every interior is a perspective set (engine
+    `room()` or equivalent, a new angle per shot) with foreground framing; every scene has a motivated light (lamp,
+    window shaft, fire, moonlight) and characters cast shadows; suspense beats use darkness, silhouettes, a slow
+    push-in and a held silence; two-person beats are staged face to face with physical interaction (`duo()`), not
+    side by side to camera. Explanation is shown through what characters do in the world, not diagrams.

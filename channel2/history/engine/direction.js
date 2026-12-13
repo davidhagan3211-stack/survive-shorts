@@ -130,6 +130,31 @@ export function snow(c, t, k = 1, o = {}) { const r = rng(o.seed || 22); c.fillS
 export function impactRings(c, x, y, k, col = '#fff') { if (k <= 0 || k >= 1) return; for (let i = 0; i < 3; i++) { const q = clamp(k * 1.4 - i * 0.15); if (q <= 0) continue; c.beginPath(); c.ellipse(x, y, 60 + q * 380, 20 + q * 110, 0, 0, TAU); stroke(c, 1, 14 * (1 - q), col); } }
 // a label-free scale comparison bar row (honest scale: values drawn proportional): items [{v, col, label}]
 export function compareBars(c, x, y, w, h, items, k = 1) { const mx = Math.max(...items.map(i => i.v)); items.forEach((it, i) => { const bw = w / items.length * 0.7, bx = x + i * w / items.length + bw * 0.2, bh = h * it.v / mx * ease.out(clamp(k * 1.3 - i * 0.15)); c.beginPath(); c.rect(bx, y - bh, bw, bh); fillStroke(c, 1, it.col || PAL.teal, LINE.inner); }); }
+// blend two act() results (k 0..1): smooth pose changes instead of popping between poses
+export function blend(a, b, k) { const q = ease.io(clamp(k)), pose = {}; for (const key of new Set([...Object.keys(a.pose), ...Object.keys(b.pose)])) { const x = a.pose[key] ?? (Array.isArray(b.pose[key]) ? [0.2, -0.15] : 0), y = b.pose[key] ?? (Array.isArray(x) ? [0.2, -0.15] : 0);
+  pose[key] = Array.isArray(x) ? [lerp(x[0], y[0], q), lerp(x[1], y[1], q)] : lerp(x, y, q); } return { pose, dx: lerp(a.dx, b.dx, q), dy: lerp(a.dy, b.dy, q) }; }
+
+// ------------------------------------------------------------------ two-person choreography (faces each other, never the viewer)
+// duo(c, t, { a: specA, b: specB, x, y, gap, h, kind, k, seed, prop(c, x, y, k) }): A stands left facing right, B right facing left.
+// kind: argue, whisper, handover, shove, handshake, conspire, accuse, plead. k 0..1 = progress of the beat (default from t).
+export function duo(c, t, o) {
+  const k = clamp(o.k ?? 0.5), gap = o.gap ?? 380, h = o.h || 720, x = o.x ?? 540, y = o.y ?? 1650, s = o.seed || 0;
+  let A = act('idle', t, s), B = act('idle', t, s + 1), ea = 'neutral', eb = 'neutral', ax = x - gap / 2, bx = x + gap / 2, lean = 0;
+  const K = o.kind || 'argue';
+  if (K === 'argue') { const turnA = Math.sin(t * 2.2 + s) > 0; A = act(turnA ? 'shout' : 'point', t, s); B = act(turnA ? 'recoil' : 'shout', t, s + 1); ea = turnA ? 'furious' : 'rage'; eb = turnA ? 'shocked' : 'furious'; ax += 20 * Math.sin(t * 2.2); bx -= 20 * Math.sin(t * 2.2 + 1); }
+  else if (K === 'whisper') { A = { pose: { armR: [1.9, 1.7], lean: 0.25, tilt: 0.15 }, dx: 0, dy: 10 }; B = act(k > 0.5 ? 'recoil' : 'idle', t, s); ea = 'scheming'; eb = k > 0.5 ? 'gasp' : 'calm'; ax = x - gap * 0.3; }
+  else if (K === 'handover') { A = blend(act('idle', t), { pose: { armR: [1.55, -0.1] }, dx: 0, dy: 0 }, k * 3); B = blend(act('idle', t), { pose: { armR: [1.55, -0.1] }, dx: 0, dy: 0 }, k * 3 - 1); ea = 'smug'; eb = k > 0.7 ? 'shocked' : 'neutral'; }
+  else if (K === 'shove') { A = blend(act('idle', t), { pose: { armL: [1.6, 0.1], armR: [1.6, 0.1], lean: 0.2 }, dx: 30, dy: 0 }, k * 4); B = blend(act('idle', t), act('flail', t, s), k * 3 - 0.3); bx += 260 * ease.out(clamp(k * 1.5 - 0.3)); ea = 'furious'; eb = 'panic'; }
+  else if (K === 'handshake') { const pump = Math.sin(t * 14) * 0.12 * (k > 0.3 ? 1 : 0); A = { pose: { armR: [1.45 + pump, -0.2] }, dx: 0, dy: 0 }; B = { pose: { armR: [1.45 - pump, -0.2] }, dx: 0, dy: 0 }; ea = 'proud'; eb = o.ebHandshake || 'smug'; ax = x - gap * 0.38; bx = x + gap * 0.38; }
+  else if (K === 'conspire') { A = { pose: { armR: [1.2, 1.4], lean: 0.18 }, dx: 0, dy: 15 }; B = { pose: { armR: [1.2, 1.4], lean: 0.18 }, dx: 0, dy: 15 }; ea = eb = 'scheming'; ax = x - gap * 0.32; bx = x + gap * 0.32; }
+  else if (K === 'accuse') { A = act('point', t, s); B = act(k > 0.4 ? 'cower' : 'recoil', t, s + 1); ea = 'furious'; eb = 'sheepish'; }
+  else if (K === 'plead') { A = act('plead', t, s); B = act('think', t, s + 1); ea = 'crying'; eb = 'deadpan'; }
+  const pa = { turn: 0.85, expr: ea, ...o.a, h, ...place(A, ax, y) }, pb = { turn: 0.85, flip: true, expr: eb, ...o.b, h, ...place(B, bx, y) };
+  if (o.bFirst) { person(c, 1, pb); person(c, 1, pa); } else { person(c, 1, pa); person(c, 1, pb); }
+  if (o.prop && K === 'handover') { const hx = lerp(ax + h * 0.2, bx - h * 0.2, ease.io(clamp(k * 1.6 - 0.3))); o.prop(c, hx, y - h * 0.52, k); }
+  return { ax, bx, headA: headOf({ ...pa, x: pa.x, y: pa.y }), headB: headOf({ ...pb }) };
+}
+
 // ------------------------------------------------------------------ timing tricks (shot option `time: lt -> local time`)
 // freeze(at): the action stops at local time `at` (a comedic freeze-frame; pair with a record-scratch sfx and a stamp/label)
 export const freeze = at => lt => Math.min(lt, at);

@@ -34,7 +34,9 @@ within the first second; detailed sets (foreground, midground, background, perio
 the background); and a visual gag at least every ~8 s. Prague is the quality bar, not a template to copy: take its
 standard, not its meter, its opening layout or its sets. Rule 18: at least a third of the shots close-ups (a face,
 hand or key object about half the frame), dramatic colour/light backgrounds, low/high/top-down/over-the-shoulder angles. Rule 19: a signature shot, at least four camera moves, one held
-breath, at most ~3 whole-frame impacts, and at least 4 of 6 choices different from the last three episodes.
+breath, at most ~3 whole-frame impacts, and at least 4 of 6 choices different from the last three episodes. Rule 20:
+perspective interiors (room(), new angle per shot, foreground objects), motivated light and shadows (light.js),
+suspense through darkness and silhouettes, face-to-face choreography (duo()); show, don't diagram.
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg

@@ -46,6 +46,31 @@ episode used to copy (word timing, 3-word captions with key words in colour, sho
   - `confetti(c,t,{seed,cols,n})`, `debris(c,x,y,k,{n,seed,cols,spread})`, `smoke(c,x,y,t,{rise,drift,rgb})`, `rain`, `snow`, `impactRings`.
   - `compareBars` (honest scale only).
 
+## Cinematic light (NEW, stage 3): `engine/light.js`
+- `darkness(c, [{x,y,r,soft}], amb, col)`: darkness with light holes. Lights use the drawing's own coordinates, so it works under a camera.
+- `pool(c,x,y,r,'r,g,b',a)`: lamp, candle or fire glow. `shaft(c, quad, dx, dy, {t})`: a window beam with dust.
+- `flicker(t)`: varies the radius of fire light.
+- `grade(c, mood, a)`: a full-screen colour grade. Moods: noir, candle, dusk, night, tense, golden, cold, sepia.
+- `castShadow(c, draw, footX, footY, {dir, len, a})`: a floor shadow. With `{wall: true, scale, dx, dy}`: a noir shadow thrown up the wall.
+- `silhouette(c, draw, col)`: a figure in a doorway or against a fire, for suspense.
+- `rimLit(c, draw, dx, col)`: rim light; it draws the figure itself.
+- `contact(c,x,y,w)`: a soft contact shadow under feet.
+- `depthHaze`, `fogBand`.
+- Order inside a shot: set, then characters (and their shadows), then `darkness`/`pool`/`shaft`, then `grade`, then `foreground`.
+
+## Perspective interiors (NEW, stage 3): `engine/interiors.js`
+- `room(c, {...ROOMS.preset, vp:[x,y], rect:[x0,y0,x1,y1], seed, t, night, doorOpen, shafts})` draws a one-point room with depth.
+  - Presets: office1940, palace, tavern, study, cell, hall. Override `wall`, `floorCol`, `items`, `left`, `right` per story.
+  - Items: window, portrait, map, clock, filing, shelf, curtain, door, fireplace, banner, barrels, chains.
+  - Returns `{ floorY(d), scaleAt(d), P }` for staging people at depth d (0 = back wall, 1 = camera).
+- Move `vp`/`rect` between shots for new angles in the same room (wide, then reverse angle, then low angle): variety from the camera, not new code.
+- `foreground(c, kind, side, {x,y,s,col,t})`: a dark framing object for depth. Kinds: chairBack, lampShade, curtainEdge, doorFrame, bottle, typewriter, plant, banister, crowdHeads.
+
+## Choreography (NEW, stage 3, in direction.js)
+- `duo(c, t, {a, b, kind, k, x, y, gap, h, prop})`: two people facing each other, never the viewer.
+  - Kinds: argue, whisper, handover (with `prop(c,x,y,k)` passed hand to hand), shove, handshake, conspire, accuse, plead.
+- `blend(actA, actB, k)`: eased transitions between poses (no popping).
+
 ## Variety rules (so reusable parts don't make every episode look the same)
 - Vary the seed, colours, position and timing every time. Never copy a whole shot from another episode.
 - At most 2 uses of the same backdrop kind and the same transition kind per episode. Rotate the crowd reactions.
