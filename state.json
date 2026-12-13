@@ -278,12 +278,14 @@
   "ideas-1796979635-20": {
    "id": "ideas-1796979635-20",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1796979635,
    "slot": 0,
    "date": "2026-12-11",
-   "note": ""
+   "note": "",
+   "owner": "49121403847",
+   "started": 1797177929
   },
   "ideas-1796997606-21": {
    "id": "ideas-1796997606-21",
