@@ -302,7 +302,7 @@
   "ideas-1797066003-22": {
    "id": "ideas-1797066003-22",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797066003,
    "slot": 0,
@@ -1103,6 +1103,76 @@
      "created": 1797178013,
      "slot": 1,
      "date": "2026-12-11"
+    },
+    "i66": {
+     "title": "A Severed Ear in a Jar Started a War Between Britain and Spain",
+     "hook": "In 1738, a British captain pulled a pickled human ear out of a jar in front of Parliament, and it started a war.",
+     "concept": "In 1731 Spanish coastguards boarded Robert Jenkins's ship off Cuba and, he said, sliced off his ear. Seven years later he told Parliament, ear in a jar, while trade tensions and public outrage built. Britain declared the War of Jenkins' Ear in 1739. It dragged into the huge War of the Austrian Succession, and it is still known by its silly name.",
+     "why": "The prop is gross and funny. It escalates from one man's ear to a world war, and the punchline is that the war carries the ear's name to this day.",
+     "visuals": "1730s Caribbean ship and a wigged House of Commons. Visual jokes: the ear jar grows in every scene until it is the size of a barrel. MPs recoil in unison. The map fills with flags as the ear shrinks to a tiny icon in the corner.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 88,
+     "id": "i66",
+     "status": "offered",
+     "created": 1797178050,
+     "slot": 0,
+     "date": "2026-12-12"
+    },
+    "i67": {
+     "title": "A Butcher Claimed to Be a Lost Lord and Fooled His Mother",
+     "hook": "In 1866 a butcher from Australia walked into a London mansion and a grieving mother said: that is my drowned son.",
+     "concept": "Sir Roger Tichborne was lost at sea in 1854. His mother never believed it and advertised for him. Arthur Orton, a heavy butcher from Wagga Wagga, turned up claiming to be him. She accepted him, even though he was far larger and did not speak French, Roger's native tongue. The longest trial in English history followed. The claimant lost and was jailed for perjury, but crowds still cheered him.",
+     "why": "It is a whodunit with a twist at every trial day. Viewers keep wondering whether he really is the heir, and the ending is that thousands kept believing him anyway.",
+     "visuals": "Victorian Wapping butcher shop to a grand manor. Visual jokes: the claimant grows wider every time a scene returns to him. A French phrasebook stays upside down in his hand. A trial clock calendar flips for 188 days.",
+     "cost": "~870 ElevenLabs credits (one take, ~140 words ≈ 870 characters), $0 cash",
+     "score": 84,
+     "id": "i67",
+     "status": "offered",
+     "created": 1797178050,
+     "slot": 0,
+     "date": "2026-12-12"
+    },
+    "i68": {
+     "title": "A Polish Army Bear Carried Artillery Shells in World War II",
+     "hook": "In 1944, at the Battle of Monte Cassino, a bear named Wojtek carried crates of artillery shells for the Polish army.",
+     "concept": "Polish soldiers in Iran bought an orphaned bear cub in 1942 and raised it. To get him onto a British transport ship to Italy, the army officially enlisted him as a private with a rank, pay book and rations. At Monte Cassino he carried heavy ammo boxes and was later promoted to corporal. After the war he retired to Edinburgh Zoo, where old comrades still visited and spoke Polish to him.",
+     "why": "It is warm, absurd and entirely true, with a clear rule-bending trick. The ending is a gentle, surprising bear retirement in Scotland.",
+     "visuals": "Desert camp, a troop ship, the ruined hill of Monte Cassino. Visual jokes: a tiny army helmet that sits between his ears. He salutes with the wrong paw. A queue of soldiers in a line holding shells, and one bear holds four at once.",
+     "cost": "~830 ElevenLabs credits (one take, ~140 words ≈ 830 characters), $0 cash",
+     "score": 81,
+     "id": "i68",
+     "status": "offered",
+     "created": 1797178050,
+     "slot": 0,
+     "date": "2026-12-12"
+    },
+    "i69": {
+     "title": "A French Town Put Rats on Trial and Gave Them a Lawyer",
+     "hook": "In the 1500s, a French court summoned a town's rats to trial, and gave them a defence lawyer who nearly won.",
+     "concept": "The rats of Autun were accused of ruining the barley crop. Lawyer Bartholomew Chassenée was appointed to defend them. He argued the rats could not travel safely to court because of the town's cats, and asked for a longer summons. Rodent and insect trials like this are well recorded in medieval and early modern Europe, and Chassenée's career grew from the case.",
+     "why": "Courtroom comedy with a real legal trick: the defence stalls and gets the rats more time. Viewers want to see the verdict and the rats' excuses.",
+     "visuals": "Cartoon medieval court with a judge in a tall hat. Visual jokes: a tiny empty witness stand for the rats, and a nervous cat parade on the road outside. The lawyer pleads to a mouse hole as a rat peeks out wearing a wig.",
+     "cost": "~840 ElevenLabs credits (one term, ~140 words ≈ 840 characters), $0 cash",
+     "score": 74,
+     "id": "i69",
+     "status": "offered",
+     "created": 1797178050,
+     "slot": 0,
+     "date": "2026-12-12"
+    },
+    "i70": {
+     "title": "A British Governor Demanded to Sit on a Golden Throne That Wasn't Meant for Sitting",
+     "hook": "In 1900, a British governor demanded the Golden Stool of the Ashanti so he could sit on it, and he started a war.",
+     "concept": "Governor Frederic Hodgson asked the Ashanti where the Golden Stool was, so that he could sit on it as the Queen's representative. To the Ashanti it held the soul of the nation, and no one ever sat on it. Queen mother Yaa Asantewaa rallied the chiefs, and the Ashanti besieged the fort at Kumasi, with Hodgson trapped inside. Britain won in the end and annexed Ashanti, but never found the stool, which stayed hidden until the 1920s and is still honoured today.",
+     "why": "A big misunderstanding with a brave heroine and a satisfying ending: the stool is never captured and the Ashanti keep it.",
+     "visuals": "Golden-hued Kumasi, a British fort and a colourful durbar. Visual jokes: the governor keeps trying to sit on a golden stool-shaped object and is stopped by a chain of stern elders. A map shows a fort slowly surrounded.",
+     "cost": "~870 ElevenLabs credits (one take, ~140 words ≈ 870 characters), $0 cash",
+     "score": 70,
+     "id": "i70",
+     "status": "offered",
+     "created": 1797178050,
+     "slot": 0,
+     "date": "2026-12-12"
     }
    },
    "batches": [
@@ -1273,7 +1343,23 @@
      "reason": "daily",
      "sent_at": 1797178013,
      "slot": 1,
-     "date": "2026-12-11"
+     "date": "2026-12-11",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1797066003-22",
+     "ids": [
+      "i66",
+      "i67",
+      "i68",
+      "i69",
+      "i70"
+     ],
+     "at": 1797178050,
+     "reason": "daily",
+     "sent_at": 1797178051,
+     "slot": 0,
+     "date": "2026-12-12"
     }
    ],
    "episodes": {
@@ -3782,7 +3868,7 @@
    "queue": [],
    "active": "ep55",
    "last_ideas_date": "2026-12-13",
-   "counter": 65,
+   "counter": 70,
    "ledger": [
     {
      "ep": "ep12",
