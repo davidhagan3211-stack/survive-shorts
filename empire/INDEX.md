@@ -8,6 +8,7 @@ Read one section: `sed -n '/^## 5\./,/^## 6\./p' empire/MASTER_PROMPT.md` (chang
 
 | task | sections |
 |---|---|
+| **Minute Mayhem = stickman (owner pivot 2026-12-14; overrides MM history items below)** | `ROADMAP_STICKMAN.md`, `STICKMAN_DIVISION.md`, `channel2/stickman/LIBRARY.md`; history archive `channel2/history/ARCHIVE.md` |
 | any studio work (start here) | 0, 18 (phases), 19 (reports), then `TRACKER.md` |
 | Minute Mayhem ideas / research / script | 4, 5 (editorial bible, research dossier, art direction) |
 | Minute Mayhem animation / art | 5 "Art direction", 7, `REFERENCES.md`; binding rules: `channel2/history/STYLE_GUIDE.md` section 9 |

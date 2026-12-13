@@ -165,3 +165,56 @@ The demos cost **2-5x an automated production video**. The cause is mostly conte
 - By analogy with ATW's measured draft (0.83-1.05) and score (0.10) passes, it should land around **1-1.5 eq per video**.
 - Rendering is ~90 s per 30 s video in the container.
 - Measuring it needs one real automated dry-run pass, which spends ~1 eq. Waiting for the owner's go-ahead.
+
+## Automatic production test 1 (2026-12-13, owner-approved, ONE run): STICKSCRIPT
+
+**Method.** The same production method as MM and ATW:
+- one `claude -p --output-format json` call on a GitHub runner with the subscription token;
+- a fresh context, which read only `channel2/stickman/LIBRARY.md` (~1.4k tokens; the repo's CLAUDE.md also auto-loads);
+- Claude wrote a JSON choreography and `check.mjs` validated it;
+- the runner rendered 8 stills and a timing sheet;
+- no full video, no upload, $0.
+
+Workflow `stick-test.yml`, run 49181269930. Measurements are in `channel2/stickman/test_run/`.
+
+### Measured, side by side
+All rows use the CLI's own usage block; eq = API list-price equivalent, a weight only, because the plan is not billed per token. Every row ran on the same model (Sonnet 5.5).
+
+| per video | Claude calls / turns | uncached in | cache write | cache read | output | eq | new lines Claude wrote | ElevenLabs | cash |
+|---|---|---|---|---|---|---|---|---|---|
+| **Stickman (STICKSCRIPT test)** | 1 / 18 | 20 | 22.0k | 270k | 5.7k | **0.17** | **41 lines JSON (1.6 KB)** | 0 | $0 |
+| Minute Mayhem history (ep55: write + film) | 2 / 31 | 44 | 114k | 1.18M | 21.1k | 0.79 | 437-491 lines JS per episode | ~2k credits | $0 |
+| And Then What (mean of 3: draft, critic, final, score) | 4 / 33 | 64 | 167k | 2.69M | 60k | 1.54 | story + scene files | its own voice | $0 |
+
+- **Wall time.** Claude took 40 s, and the story passed the checker on its first try. MM's film step alone takes ~6-8 min.
+- **Render.** About 840 frames (28 s), estimated at **~75-100 s** on one free runner: PoC 2 measured 0.092 s per frame locally; `check.mjs` estimates 101 s.
+- **Reuse.** The engine library did all the drawing; no new code was written:
+  - 15 move kinds (idle, pose, hop, face, react, run, sprint, vault, leap, getUp, wallKick, mark, walk, slip, fall);
+  - 5 prop types, 8 shots.
+- **Ratio.** Writing step against writing step, stickman is **4.6x cheaper than MM** and **9x cheaper than ATW**.
+  - Not yet counted: an idea pass and a quality-gate pass (MM's are logged since 2026-12-13).
+  - Realistic full stickman cost: ~0.3-0.4 eq per video, which is still 2-4x cheaper than either channel.
+
+### Quality of the test story (honest)
+The story is valid but thin:
+- one actor, no side characters;
+- follow-cam only; no fx, a single music cue;
+- the cookie "hold" used a hard-coded time and sits at hip height (the arm hangs).
+
+Fix these with deterministic code (zero tokens per video), not with longer prompts:
+1. **Auto-director pass in the compiler:**
+   - emotes and impact frames on faceplants, bonks and trips;
+   - music hits on big falls;
+   - kicks on hard landings;
+   - a carry pose (arm raised) whenever an item is held.
+2. **Quality lint in check.mjs** (as warnings that the writer must clear):
+   - at least 2 camera kinds and at least 3 music cues;
+   - a reaction after every fall;
+   - item times given as labels, not numbers;
+   - at least 1 side character for rivalry or comedy;
+   - an opening shot that is not a plain wide.
+3. **Recurring-cast presets:** looks, gait styles and reaction sets per character, so the writer names a character and gets the personality for free.
+4. **Better sets:** the wide-room geometry and the floating platforms look cheap. Use proper furniture props (kitchen counter, fridge, shelf unit) and a city/rooftop kit.
+
+### Conclusion
+Writing choreography instead of code works. It is the efficiency path to follow: a fresh context, a 1.4k-token library index, ~40 JSON lines and deterministic validation. Quality now depends on the library, the auto-director and the lint, which cost development once and nothing per video.

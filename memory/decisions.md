@@ -1,5 +1,7 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-14 [MM] EXECUTIVE PIVOT (owner): Minute Mayhem permanently becomes ORIGINAL STICKMAN ANIMATION (same YouTube channel, login, Telegram bot); history archived not deleted (channel2/history/ARCHIVE.md); ATW unaffected; no 3rd channel; recurring cast (Pip + rival + clumsy best friend + mysterious world-bender); 20-40 s wordless, 0 ElevenLabs, $0; Claude writes choreography, not code; staged rollout, private approval before public: empire/ROADMAP_STICKMAN.md.
+
 - 2026-12-13 [all] Stickman: PoC 2 ~72/100; target = professional animation (clean silhouettes, parkour, weight, physical comedy, cinematic camera, clear crowds); keep the orange-scarf hero; no new demo/channel until production efficiency is established; $0.
 - 2026-12-13 [all] Production has priority over development (owner): reserve Claude usage for scheduled productions; dev runs `empire/usage.py guard` first; no paid API, no lower quality.
 - 2026-12-13 [all] Stickman V2 (owner): "simple character design does not mean simple animation"; build a permanent choreography library, no bespoke per-episode animation code; keep Pip's orange scarf/tuft, faces, transformations, loops; colourful lit sets, never grey; still private only.

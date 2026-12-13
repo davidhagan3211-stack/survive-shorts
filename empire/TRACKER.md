@@ -210,3 +210,12 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
   kick, ledge), comedy (bonk, trip), camera follow, crowd spots, hero/clone looks = Tested (stills, stick_lab.js);
   no new demo. Measured: PoC1 3.8 eq, PoC2 3.4 eq (interactive), vs MM 0.8 / ATW 1.5 per automated video.
   Next: one automated dry-run pass to MEASURE eq/video (owner go-ahead needed).
+- 2026-12-13 STICKSCRIPT efficiency test (owner-approved, ONE run, stick-test.yml run 49181269930):
+  - What it is: a choreography language (engine/stickscript.js compiler, check.mjs validator, LIBRARY.md 1.4k-token index) = Tested.
+  - Measured: fresh context 1 call / 18 turns / 0.17 eq / 40 s / 41 JSON lines / 0 credits / $0. That is 4.6x cheaper than MM (0.79) and 9x cheaper than ATW (1.54).
+  - Story quality is thin; fixes are deterministic (auto-director, lint, cast presets, sets).
+  - Report: empire/STICKMAN_DIVISION.md.
+- 2026-12-14 EXECUTIVE PIVOT (owner): Minute Mayhem = original stickman animation; ATW unchanged; history archived (channel2/history/ARCHIVE.md).
+  - Studio paused (stage 0 done).
+  - Staged roadmap and cast bible: empire/ROADMAP_STICKMAN.md. NEXT = stage 2 library upgrade (stills-tested), then stage 3 studio integration, stage 4 private end-to-end run for the owner's approval, stage 5 deploy (merge needs the owner's permission).
+  - All V1.1 capabilities stay in the shared engine core.

@@ -1,0 +1,91 @@
+# Minute Mayhem = original stickman animation: the staged pivot (owner's executive decision, 2026-12-14)
+
+**Active divisions.**
+- **MINUTE MAYHEM:** original stickman animation. Same YouTube channel `UCIvYzCDl30jmX1rMyHDcEpw` and login, same studio Telegram bot.
+- **AND THEN WHAT:** Roblox storytelling, completely unaffected.
+- **Never Solved:** preserved (dormant).
+
+The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
+
+**Hard rules.**
+- $0 and no new limits.
+- No new channel, account or bot.
+- Nothing deleted or unlisted without the owner's approval.
+- The quality gate is not lowered.
+- No public upload until the owner approves the first integrated production.
+- Each stage is tested before the next. Run cheap capability tests (stills, sheets), not repeated full demos.
+
+## Stages
+| # | stage | status |
+|---|---|---|
+| 0 | Pause new historical productions (studio /pause via `c2-pause.yml`). Outstanding: ep49 + ep55 in review (only a manual "post" publishes them), nothing scheduled. | DONE 2026-12-13 23:53 UTC |
+| 1 | Efficiency test: STICKSCRIPT (Claude writes JSON choreography, a deterministic compiler animates it). Result: 0.17 eq, 18 turns, 40 s, 41 JSON lines; 4.6x cheaper than MM, 9x cheaper than ATW. See `STICKMAN_DIVISION.md`. | DONE |
+| 2 | Library upgrade, zero tokens per video. Details below. Prove each item on stills or sheets. | NEXT |
+| 3 | Studio integration. Details below. `python3 channel2/studio/test_bot.py` must stay ALL OK. | todo |
+| 4 | Private end-to-end run. Details below. | todo |
+| 5 | Deploy. Details below. | todo |
+
+**Stage 2: library upgrade.**
+- Auto-director in `stickscript.js`:
+  - reactions, emotes and impacts on falls;
+  - music hits;
+  - a carry pose for held items.
+- Quality lint in `check.mjs`.
+- Recurring-cast presets: look, silhouette, gait, reaction set per character (cast bible below).
+- Proper set kits: kitchen, rooftops, park, lab, obstacle course, portal and dimension fx.
+- New capabilities:
+  - grab/lift/throw objects;
+  - two-character interactions (push, high-five, chase, carry);
+  - gravity flip and portals;
+  - transformations (grow, shrink, stretch);
+  - environmental destruction and particles.
+
+**Stage 3: studio integration.**
+- `channels.json` `engine: "stickman"`, plus four prompts:
+  - ideas: 5 per slot, from the catalogue, never repeating a premise;
+  - stickscript writer;
+  - gate: the owner's 12 criteria;
+  - correction.
+- Wordless path: no ElevenLabs call and no credits check (0 credits).
+- `make_video.sh` path: stickscript render, `audio.py` events, music.
+- Shot-level corrections: edit one shot or beat in the JSON and rebuild; no full regeneration.
+
+**Stage 4: private end-to-end run.**
+- One full automated run in verify mode: ideas → pick → write → check → render → gate.
+- The MP4 is sent privately via Telegram for the owner's approval.
+
+**Stage 5: deploy.**
+- Merge to main (owner permission), then /resume.
+- Automatic public uploads at 12:00 and 19:00 UK, subject to the measured usage capacity.
+
+## Cast bible (draft; to be fixed in stage 2)
+| role | working name | silhouette / look | movement | personality |
+|---|---|---|---|---|
+| protagonist | Pip | black ink, orange scarf + tuft (existing) | quick, springy, momentum | curious, mischievous |
+| rival | (tbd) | taller, angular, red headband | precise, show-off flips | competitive, vain |
+| best friend | (tbd) | round head, short, green beanie | clumsy shuffle, late reactions | lovable, loyal |
+| mysterious one | (tbd) | thin, long coat, glowing eyes | glides, teleports | bends the world (gravity, portals) |
+
+Every character is original. Never copy Alan Becker's or any other creator's characters or designs.
+
+## Content catalogue (rotate; never repeat a premise, room, transformation or ending)
+- impossible challenges;
+- transformations;
+- gravity manipulation;
+- portals and dimensions;
+- parkour courses;
+- competitions;
+- unexpected superpowers;
+- rivalries;
+- physical comedy;
+- mysterious objects;
+- cloning;
+- strange inventions;
+- escalating chaos;
+- adventure and suspense;
+- emotional and satisfying stories.
+
+## Open questions for the owner
+Ask them when stage 3 starts.
+- Keep the like + subscribe overlay on wordless stickman videos (MM rule since 2026-12-10)?
+- Publish ep49 and ep55, which still sit in review, or leave them?
