@@ -4298,7 +4298,7 @@
      "id": "ep86",
      "idea": "i81",
      "title": "The Fleet Captured by Cavalry (1795)",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "The Fleet Captured by Cavalry (1795)",
@@ -4412,6 +4412,66 @@
        },
        "created": 1797182912,
        "cost_text": "837 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "The Time Cavalry Captured a Fleet (1795)",
+       "description": "In January 1795, French hussars took the Dutch fleet frozen in the ice at Den Helder without a shot. The hoof-cloth and sleeping-sailors details are legend, and historians still debate how many hussars came. 'The captain talked' is a simplification of the surrender: the Dutch fleet was ordered not to resist, and its officers and crews submitted to the French. Sources: https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/ https://www.napoleon-series.org/military-info/battles/c_jonge.html",
+       "hashtags": [
+        "#shorts",
+        "#history",
+        "#napoleon",
+        "#1795",
+        "#funnyhistory"
+       ],
+       "sources": [
+        {
+         "claim": "Capture of the Dutch fleet at Den Helder, January 1795",
+         "url": "https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder"
+        },
+        {
+         "claim": "Only known time cavalry captured a fleet",
+         "url": "https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/"
+        },
+        {
+         "claim": "Revisionist view: only a few hussars, to negotiate",
+         "url": "https://www.napoleon-series.org/military-info/battles/c_jonge.html"
+        }
+       ],
+       "issues": "Comedy is staged in pictures only (ship, horse and hussar counts are staging). Hoof-cloth and cavalry-beside-the-ships details are legend and labelled. The tiptoeing-horse shot shows legs only. Final 1795 stamp slightly overlaps the hero's hat.",
+       "ref": {
+        "run_id": "49140651063",
+        "artifact": "studio-video-ep86-v2"
+       },
+       "duration": 63.4,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": false,
+        "fact_problems": [
+         "Minor, not blocking: 'So the captain talked' states a specific act that the sources do not support. They describe an order not to resist and a submission. The description admits it is a simplification, but the narration still states it as fact. It is acceptable only if the screen shows it as a loose gag.",
+         "Minor: 'Dutch ruler had already fled' is correct (Stadtholder, 18 Jan). The ruler is not named, so no issue."
+        ],
+        "creative_score": 70,
+        "creative_problems": [
+         "0-5s: the opening is strong (hussar galloping, ice cracking, small date badge). But the fleet-on-horizon backdrop plus a date stamp is close to the earlier-episode opening layout, and the horse-and-hero frame repeats exactly as the ending (loop intended, but frame 0 still reads as a generic hero pose).",
+         "Mayhem Meter: it appears in several places (~29s 'SHOTS FIRED: 0', ~40-48s over the crews/flag shot, ~50s). The 40-48s stretch looks like a persistent meter rather than 2-4 short beats. Rule 13: -8.",
+         "~14-18s 'French hussars were close': a dark, almost empty night silhouette shot. It is hard to read with the sound off and has no gag or action. Rule 17 risk.",
+         "~19-24s: the 'OLD STORY / LEGEND SAYS' label sits on top of the horse head and legs, and the shot shows only cropped legs (legs-only framing, no face or acting). The label is partly unreadable.",
+         "~21-23s: a distinct shot on the tilt-up stretch where the frame is mostly horse legs hanging down; it reads as an odd composition and not as a clear joke.",
+         "~33-36s: the 'PARAPHRASED ORDER' label and the 'RECEIVED' stamp clutter the paper shot. Two text elements compete at once, and the label is faint.",
+         "~40-44s: the 'ACCOUNTS VARY' label is partly hidden against the ship rigging, and the hussars on the gangway are tiny. The gag is weak.",
+         "~44-52s: the crews are shown from behind in a row facing the flag (backs to camera, lined up). It is repeated layouts of ice-and-ships over the second half.",
+         "~52-55s: the sunburst 'THE ONLY KNOWN CASE' shot is bright but static in layout, and the final stamp '1795' overlaps the hero's hat at the end.",
+         "The deck and ice environments repeat across ~10 shots (ice plus ships on the horizon). There is little new period detail beyond the council room.",
+         "Visual jokes exist (frozen sneezer, icicle cannon, tiptoe horses, wig-losing official) but are small and several are cropped or briefly shown. The 25-35s stretch has few clear gags."
+        ],
+        "fix_notes": "[\"Pictures, timing, captions and metadata only. The narration stays unchanged.\", \"(1) Meter: keep the Mayhem Meter to 2-3 short beats only. Remove it from 40-50s, keep it at 'Nobody fired a shot' (~27-30s), and keep one at the end if needed.\", \"(2) 14-18s: replace the dark silhouette shot with a lit, readable scene. For example, a hussar peeks over a snowy ridge toward the ships and ducks back, with a cartoon horse breath puff. Add a visible gag.\", \"(3) 19-25s: show the horse with a face and acting, such as it looks at its cloth-wrapped hoof and tiptoes away. Move the 'LEGEND SAYS' label to a clean sky area so it covers no subject. Keep the subscribe overlay at 15-25s over this calmer shot.\", \"(4) 33-36s: drop the 'PARAPHRASED ORDER' label, or put it as one clean small label above the paper. Make the paper text clear.\", \"(5) 40-44s: enlarge the three-hussars-on-the-gangway shot with a closer camera, put 'ACCOUNTS VARY' in clear sky, and add one close-up of a sailor's puzzled face.\", \"(6) 44-52s: vary the crews shot. Use a three-quarter angle and show faces, not a row of backs. Show a hand raised for the oath, and add a close-up.\", \"(7) Ending: move the final '1795' stamp off the hero's hat and vary the loop frame slightly, for example with a different ice crack or a wink.\", \"(8) Add 1-2 clear visual gags in 25-35s, and vary the deck set with a low angle.\"]",
+        "summary": "Facts hold up (legends are labelled, with minor caveats about 'the captain talked'). Creative scores 70 and fails the 75 bar: the Mayhem Meter is overused, there are murky or cropped shots at 14-24s and 33-44s, there are label clashes, and the second half repeats its layouts. Fix pictures only.",
+        "pass": false
+       },
+       "created": 1797183544,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -4487,6 +4547,10 @@
       [
        1797183222,
        "stage assembly"
+      ],
+      [
+       1797183544,
+       "video v2 ready"
       ]
      ],
      "stage": "assembly",
@@ -4494,16 +4558,11 @@
      "stage_at": 1797183222,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49140651063",
      "run_id": "49140651063",
-     "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing, captions and metadata only; the narration is unchanged.\n1) 0-5s: replace the opening with a mid-action extraordinary shot, such as hussars galloping over ice towards masted ships with ice cracking and a camera push-in. Drop the date stamp over the wide shot, or move it to a small corner badge after the first second.\n2) 7-10s: replace the map and icons with in-scene action, such as ships locked in ice, sailors chipping at the hull, and a pan across the frozen fleet. Show 'about 14' with a quick ship-by-ship pan or count gag.\n3) 40-44s: replace the tally board with a scene. Show a few hussars sneaking onto the ice and walking up to a ship's gangway while the rest of the army waits behind. Keep 'ACCOUNTS VARY' as a small single label.\n4) Vary the sets. Use a different angle on the deck (low angle, over the shoulder) and a richer council room with background life. Add at least two more close-ups and one slow camera move. Add a deliberate pause beat before 'Nobody fired a shot' and on the punchline.\n5) Do not reuse the frost-face close-up for 'by cold'. Use a new gag, such as a frozen cannon or a sailor frozen mid-sneeze.\n6) Keep the subscribe overlay at 15-25 s, but place it over a calmer, brighter shot.\n7) Keep the metadata, but state in the description that 'captain talked' is a simplification of the surrender.",
-      "auto": true
-     }
+     "auto_fixed": true
     }
    },
    "queue": [],
-   "active": "ep86",
+   "active": null,
    "last_ideas_date": "2026-12-13",
    "counter": 86,
    "ledger": [
