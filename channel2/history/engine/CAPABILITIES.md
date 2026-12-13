@@ -95,6 +95,53 @@ Territory changes by a physical action, never a plain recolour.
 - `plantFlag(c, x, y, k, cols, {t, s, horizontal})`.
 - Colour rule: a new patch is one step lighter or darker than its owner's colour. Serious or violent moments get no comedy: use a darker grade.
 
+## Character rig (NEW, stage 5): `engine/rig.js`
+Spec patches to spread into `person()`; nothing in character.js changes.
+- `view(yaw)`: 0 front, 0.5 three-quarter, 1 profile, 1.5 three-quarter back, 2 back (negative = facing left);
+  `turnTo(t, at, dur, from, to)` animated turn; `TURNAROUND` (8 angles); `lookAt(p, target)` gaze.
+  When: two people facing each other (0.6-1), a walk-away (2), a reveal turn (2 -> 0). Not: everyone at 0.
+- `cycle(kind, t, speed, k, seed)`: walk, run, tiptoe, march, stagger, pace, breathe (full body, legs + arms + bob).
+- `BODY`: sit, kneel, crouch, bow, lunge, lie, sprawl (poses with ground contact).
+- `perform(t, at, perf)` plays an acting beat = keys `[[secs, pose, expr], ...]` with holds and eased blends;
+  `GESTURES`: take, doubleTake, slowBurn, eureka, faint, triumph, sneakPeek, stomp, bowDeep, shrugOff, pratfall.
+  When: one per key reaction; change durations and mix your own keys; the face changes with the body.
+- `speak(expr, t, words, a, b)`: mouth flaps on the word times for a character "saying" a quoted line.
+
+## Physics and physical comedy (NEW, stage 5): `engine/physics.js`
+Closed-form (any frame renders alone). Returned impact times are SFX points and shake times.
+- `ballistic(t, {t0, x0, y0, vx, vy, floor, e, mu, spin})` -> {x, y, rot, hits}: thrown hats, cakes, cannonballs, bouncing.
+- `topple(t, at, {dur, to})`, `chain(t, at, n, {gap})` dominoes; `swing()` pendulum/signs; `wobble()` jelly settle;
+  `impactShake(t, hits, amp)`; `slip(t, at, {h, dir})` banana-peel pratfall.
+- `shatter(c, t, at, x, y, {kind: glass|wood|stone|paper|china, n, floor, power})`; `collapse(c, t, at, [x, y, w, h], {rows, cols, draw})`
+  walls, towers, cake stacks; `rope(c, a, b, t)`.
+  When: the story's turning point or a gag (max ~2 destruction moments per episode). Not: deaths or real violence
+  as slapstick (serious moments get a darker grade, no comedy).
+
+## Weather, water, fire (NEW, stage 5): `engine/weather.js`
+- Storm: `flashAt(t, strikes)` + `lightning(c, t, strikes, x, y0, y1)`, `storm(c, t, {slant, ground})` slanted rain with
+  splashes, `gust()` blown leaves/papers, `sway(t, x, strength)` for trees/flags/coats.
+- Water: `waves(c, t, {y, amp, chop 0..1, cols, from, to})` layered sea (draw back layers, the ship, then front
+  layers), `wavesY(t, x, o)` to float things, `bigWave(c, x, y, k)`, `splash(c, t, at, x, y)`, `ripples()`.
+- Fire: `flame()`, `embers()`, `glow()`, `torch()`, `candle()`, `blaze(c, t, roofPoints)`; use with light.js darkness().
+- Ground and sky life: `dustKick()` at running feet/hooves, `birds(c, t, {scatterAt})` (scatter on a bang).
+  Rule: the weather matches the story (a storm is a dark sky, never sunny).
+
+## Living environments (NEW, stage 5): `engine/life.js`
+- `bgLife(c, t, {y, n, h, seed, kinds: walk|chat|sweep|carry|kid|dog|sit|idle, hats, spec, react: {at, look}})`:
+  procedural background activity; `react` makes the street turn and gasp at a moment.
+- `stall(c, t, x, y, {goods: fruit|fish|cloth|pots|bread|spice, col})`, `bunting()`, `dog()`.
+  When: every outdoor wide shot that would otherwise be empty. Keep it small and behind the action (layers() haze).
+
+## Audio-first choreography (NEW, stage 5): `engine/sync.js`
+- `hit(api, word, sfx)`: the time of a spoken word with its SFX registered there; put the picture's contact on it.
+- `lead(at, 0.2)` wind-up before the word; `accent(t, times)` pulses; `beats(bpm, a, b)`; `wordAt()`;
+  `stresses(words)` natural hit points; `pauses(words, 0.35)` = where a held breath fits; `stagger()`; `cutsOn()`.
+- `hitStop(lt, hits, 0.12)` as a shot's `time` option: the picture freezes on contact (sound runs on), then
+  `rockBack(t, at)` for the one who was hit. Wind-up -> contact + hit-stop -> rock back -> recover.
+
+Worked example of stage 5: `episodes/_stage5_test.js` (turnaround, double-take/triumph/pratfall, collapse +
+glass + bouncing hat + dominoes, storm at sea, night fire, market with background life).
+
 ## Variety rules (so reusable parts don't make every episode look the same)
 - Vary the seed, colours, position and timing every time. Never copy a whole shot from another episode.
 - At most 2 uses of the same backdrop kind and the same transition kind per episode. Rotate the crowd reactions.

@@ -39,3 +39,12 @@ hooks or skills ran. Registry status: both are **REFERENCE_ONLY**.
 - Their styles' look: our visual identity stays.
 - Next candidates per the brief: librosa (music beats; we have no licensed beat-driven music yet, so low value now)
   and React Three Rapier (3D physics; town-story-engine only, needs its own session).
+
+## The other five §21 candidates (2026-12-13; README + LICENCE only, sparse clone into scratch, nothing run)
+| candidate | commit | licence | fit | decision |
+|---|---|---|---|---|
+| PixelFX (patch-gg/pixelfx) | 5294518 | MIT (font excluded) | pixel aesthetic is not ours; its acting method is: wind-up, freeze on contact (~0.14 s), target rocks back, recovery; poses on 12 fps steps while particles run at full rate; separate additive light layer | ADOPTED as principles: `sync.js hitStop/rockBack`, `motion.js steps()`, light.js `pool` (screen). No code copied. |
+| librosa | 684ed31 | ISC | beat/onset times of music beds -> cue timestamps; narration word timing stays primary | UNDER INVESTIGATION: one offline run per music bed later (numpy/numba install in CI is free); `sync.js beats()` covers fixed-tempo beds now |
+| Manim (Community) | 637c86f | MIT | scale comparisons/graphs; heavy (cairo, LaTeX), a second visual style | UNDER INVESTIGATION, low: `compareBars()` in Canvas keeps one style; revisit if an episode needs a real chart |
+| React Three Rapier | ae5c3fe | MIT | needs React Three Fiber; neither engine uses it | REJECTED: MM uses closed-form 2D physics (`physics.js`); ATW has Blender rigid bodies |
+| Blender MCP (mcp-for-blender) | 7bb4106 | GPL-3 from 2.4.0 (MIT up to 2.3.4) | lets an LLM run code inside desktop Blender | REJECTED for bots (unrestricted code execution, desktop service); optional for owner-supervised offline asset modelling only |

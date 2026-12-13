@@ -39,6 +39,10 @@ perspective interiors (room(), new angle per shot, foreground objects), motivate
 suspense through darkness and silhouettes, face-to-face choreography (duo()); show, don't diagram. Maps change by
 physical actions (mapfx.js: cut, lift, slap, peel, tokens, flags); acting with spring/squash/windup, impact frames
 (max 2), multi-plane depth (motion.js layers) and comic panels where a split shows parallel action.
+Stage 5 kit (choose what the story needs; never all of it): turning characters and acting beats (rig.js view,
+perform/GESTURES, cycle walks and runs), physical comedy and destruction (physics.js), weather/water/fire matching
+the story (weather.js), busy backgrounds (life.js bgLife, stalls) and picture hits placed on the spoken words with
+their sound (sync.js hit).
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg

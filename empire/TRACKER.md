@@ -3,6 +3,39 @@
 Status words: PASS (evidence shown), FAIL, PARTIAL, UNVERIFIED, PENDING (fix made, awaiting evidence), N/A.
 Never mark PASS without evidence. Live = `main` (the bots run from main). Branch work is not live.
 
+## Requirement matrix (owner's six statuses, 2026-12-13; update after every stage)
+
+Statuses: **Not started** · **Under investigation** · **In development** (code on a branch) · **Tested** (stills/tests
+pass, evidence named) · **Deployed** (on `main`, where the bots run) · **Verified in production** (used by a real
+published/gated episode AND judged better by gate score or owner review). Deployed is NOT proven: only the last
+status is.
+
+| § | requirement | MM (history, 2D Canvas) | ATW (Roblox, Blender) | evidence / next |
+|---|---|---|---|---|
+| 7 | Rig: multiple viewing angles, consistent identity | Tested (rig.js view/TURNAROUND, stage 5) | Deployed (3D models turn by nature) | `_stage5_test` 8-angle turnaround |
+| 7 | Full-body acting, gestures, anticipation/follow-through | Tested (20 poses Deployed; perform/GESTURES/BODY/cycles stage 5) | Deployed (actions in plan.json) | first real episode |
+| 7 | Eye-lines, gaze, blink, lip-sync | Tested (lookAt, speak) | Deployed (face actions) | - |
+| 7 | Multi-character interaction | Deployed (duo(), 8 kinds, stage 3) | Deployed (relationship staging) | not yet in a real MM episode |
+| 7 | Object interaction, physical comedy | Tested (physics.js: ballistic, topple/chain, slip, shatter, collapse, rope; hitStop) | Deployed (props + falls rules in STORY_PIPELINE) | - |
+| 7 | Procedural crowds + background activity | Deployed (crowd(), stage 2); Tested (life.js bgLife, stage 5) | Deployed (extras) | - |
+| 7 | Weather and atmosphere | Deployed (rain/snow/fog/haze, stages 2-3); Tested (lightning, slanted storm, gusts, stage 5) | Deployed (storm + golden looks: pending ATW main push) | ATW runs 49136705100/49136706959 |
+| 7 | Water, fire, smoke, dust, environmental movement | Tested (weather.js waves/bigWave/splash/ripples, flame/embers/torch/blaze, dustKick, birds, sway) | Not started (no water/fire FX in the Roblox sets) | ATW: investigate EEVEE particles |
+| 7 | Physics, collisions, destruction | Tested (closed-form, deterministic) | Under investigation (Blender rigid body; Rapier rejected) | - |
+| 7 | Camera moves and transitions | Deployed (camOn/camMove/handheld/kick/crash zoom/whip/iris/ink/drop) | Deployed (shot types/angles) | - |
+| 7 | Layered historical environments | Deployed (interiors.js 6 rooms, layers(), foreground) ; Tested (market: stalls, bunting, life) | n/a | - |
+| 7 | Maps and information design | Deployed (mapfx.js physical map actions) | n/a | - |
+| 7 | Lighting and colour | Deployed (light.js: darkness, pools, shafts, silhouettes, rim, grades) | In development -> Tested (storm/golden) | ATW main push waiting for approval |
+| 8 | Audio-first choreography, sound sync | Tested (sync.js hit/lead/pauses/stresses/hitStop) ; Not started: J/L cuts in audio.py | Deployed (sfx per action) | audio.py backlog |
+| 12 | Professional composition checks | Deployed (rules 18-20 in film + gate prompts) | Deployed (critic.md) | - |
+| 17 | Reusable story-specific components | Deployed (period modules: pastry.js, mincemeat.js, prague.js ...) | Deployed (sets_*.py) | - |
+| 7 | Capabilities known to the automatic director | Deployed (CAPABILITIES.md index incl. "when / not when"; produce_film.md); stage 5 lines on branch | Deployed (STORY_PIPELINE.md); storm/golden line pending | - |
+| 9 | Scene manifest / data contract | Under investigation (episodes are JS, word-anchored) | Deployed (plan.json) | - |
+| 10 | State machine, checkpoints, idempotent uploads | Deployed (studio) | Deployed | - |
+| 14 | Claude usage measured | Deployed (write + film); listener ai.py passes Not started | Deployed (usage.jsonl) | - |
+| 13 | Retention analytics loop | Not started for history (no public history video yet) | Deployed | E1 |
+| 21 | External repos | see EXTERNAL_STUDY.md: Lemo, ShotCraft, PixelFX principles adopted; librosa, Manim under investigation; Rapier, Blender MCP rejected for live bots | | - |
+| - | Any of the above **Verified in production** | none yet | none yet | first episode on the new kit: compare gate score/usage with ep49 (7.6) / ep55 (7.3) |
+
 ## Phase A baseline: 2026-12-13 (read-only; main 5eb753e)
 
 | # | requirement (brief §) | evidence | status | next / smallest fix |
@@ -92,6 +125,20 @@ Never mark PASS without evidence. Live = `main` (the bots run from main). Branch
   (golden), park set, 3 angles each: storm = slate overcast sky, cool flat light, faces still readable; golden =
   warm sunset sky, long warm shadows, readable. Both pass.
   Not merged to ATW main (needs the owner); the ATW write prompt is not told about them until the stills pass.
+- 2026-12-13 stage 5 (branch): `rig.js` (8 viewing angles, gaze, walk/run/tiptoe/march/stagger/pace cycles, ground
+  poses, acting performances with blended keys + 11 ready gestures, lip-sync), `physics.js` (closed-form bouncing,
+  toppling, domino chains, pendulums, slips, shatter of 5 materials, block collapse, ropes, impact shake),
+  `weather.js` (lightning + flash, slanted storm rain with splashes, gusts, sway, layered sea + floating, big wave,
+  splash, ripples, flames, embers, glow, torch, candle, burning roofs, dust kicks, birds that scatter), `life.js`
+  (procedural background people: walkers, chatting pairs, sweepers, carriers, kids, dogs, sitters, street that
+  reacts; market stalls, bunting), `sync.js` (hits on spoken words with their SFX, wind-up lead, pauses, stresses,
+  beat grid, cuts on words, hit-stop + rock-back). Evidence: `episodes/_stage5_test.js` stills at 1.5-16.9 s all
+  render (one bug found + fixed: ship hidden behind the sea -> waves `from/to` layers); node checks of sync/physics
+  maths. CAPABILITIES.md has "when / not when" per module; produce_film.md names the stage 5 kit. Not used by a
+  real episode yet.
+- 2026-12-13 §21 registry finished (reference only, README + LICENCE read, nothing installed): PixelFX (MIT) ->
+  hit-stop/rock-back adopted; librosa (ISC) and Manim (MIT) under investigation; React Three Rapier (MIT) and
+  Blender MCP (GPL-3 since 2.4.0, code execution) rejected for live bots. Details: EXTERNAL_STUDY.md.
 - Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
   (4) count the listener's ai.py passes (ideas/script/gate) in usage.
