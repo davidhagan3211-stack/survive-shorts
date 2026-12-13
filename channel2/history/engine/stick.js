@@ -1,0 +1,125 @@
+// Stickman rig for the Stickman Division (Animation Empire): simple design, not simple animation. Same pose format as
+// character.js / rig.js (lean, tilt, armL/armR [shoulder, elbow], legL/legR [hip, knee]; angles from straight down,
+// positive = forward), so cycle(), BODY, GESTURES, perform(), act() and physics.js drive it unchanged. Additions:
+//   - two-bone IK: reachR/reachL/footR/footL = world [x, y] targets (hands on buttons, feet on steps)
+//   - auto-grounding: the lowest foot stands on p.y (crouches lower the hips by themselves); p.air = free hip position
+//   - squash & stretch about the feet (p.sq = [sx, sy]), whole-body rotation (p.rot, tumbling), smear trails (smear())
+//   - an acting face on a plain head (eyes, lids, brows, mouth), a signature tuft and a scarf with follow-through
+// Index: engine/CAPABILITIES.md. Facing right; p.flip faces left. Returns world joint positions for props.
+import { clamp, lerp } from './kit.js';
+
+const TAU = Math.PI * 2;
+export const STICK_INK = '#1b1d2a';
+// expressions: [eye h scale, lid 0..1, brow angle, brow lift, mouth: 'line'|'smile'|'grin'|'O'|'frown'|'wavy'|'smirk', pupils 'dot'|'x'|'spiral'|'shut']
+const FACE = {
+  neutral: [1, 0, 0, 0, 'line', 'dot'], sly: [0.8, 0.5, 0.25, 0, 'smirk', 'dot'], shock: [1.45, 0, -0.35, 0.5, 'O', 'dot'],
+  angry: [0.9, 0.25, 0.55, -0.2, 'frown', 'dot'], furious: [0.85, 0.3, 0.75, -0.3, 'grit', 'dot'], smug: [1, 0, 0.1, 0.1, 'grin', 'shut'],
+  happy: [1.1, 0, -0.15, 0.25, 'grin', 'dot'], scared: [1.3, 0, -0.45, 0.45, 'wavy', 'dot'], dizzy: [1, 0, 0, 0.1, 'wavy', 'x'],
+  deadpan: [0.75, 0.55, 0, 0, 'line', 'dot'], determined: [0.9, 0.2, 0.5, -0.1, 'line', 'dot'], squint: [0.5, 0.6, 0.35, -0.1, 'line', 'dot'],
+  curious: [1.15, 0, -0.25, 0.35, 'smirk', 'dot'], dazed: [1, 0.3, -0.1, 0.1, 'O', 'spiral'], pain: [0.6, 0.0, -0.4, 0.2, 'wavy', 'shut'],
+};
+
+// two-bone IK in the limb convention (angle from straight down, sin -> x, cos -> y): returns [upper, lower] world angles
+export function ik2(ax, ay, tx, ty, L1, L2, bend = 1) {
+  const dx = tx - ax, dy = ty - ay, d = clamp(Math.hypot(dx, dy), Math.abs(L1 - L2) + 1e-3, L1 + L2 - 1e-3), phi = Math.atan2(dx, dy);
+  const al = Math.acos(clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1)), a1 = phi + bend * al;
+  const kx = ax + Math.sin(a1) * L1, ky = ay + Math.cos(a1) * L1; return [a1, Math.atan2(tx - kx, ty - ky)];
+}
+
+export function stick(c, p) {
+  p = { ...p };
+  const h = p.h || 600, ink = p.ink || STICK_INK, lw = (p.lw || 0.034) * h, f = p.flip ? -1 : 1;
+  const pose = { lean: 0, tilt: 0, armL: [0.25, -0.2], armR: [0.15, -0.25], legL: [0.12, -0.05], legR: [-0.12, -0.05], ...(p.pose || {}) };
+  const LL = h * 0.24, AL = h * 0.18, T = h * 0.3, R = h * 0.105 * (p.hr || 1), NECK = h * 0.03, lean = pose.lean;
+  const toL = ([wx, wy]) => [(wx - p.x) * f, wy];                                       // world -> local x (feet origin)
+  // legs: world angles straight from the pose (not rotated by lean); hip height from the lowest foot
+  const legA = (L, tgt, side) => tgt ? null : [L[0], L[0] + L[1]];
+  const foot = a => [Math.sin(a[0]) * LL + Math.sin(a[1]) * LL, Math.cos(a[0]) * LL + Math.cos(a[1]) * LL];
+  let aL = legA(pose.legL, p.footL), aR = legA(pose.legR, p.footR);
+  const drop = Math.max(aL ? foot(aL)[1] : 0, aR ? foot(aR)[1] : 0, (aL || aR) ? 0 : LL * 2);
+  let hx = (p.dx || 0), hy = p.air ? toL(p.air)[1] - p.y : -drop - (p.dy || 0);
+  if (p.air) hx = toL(p.air)[0];
+  if (p.feet) {                       // planted feet: hip height p.hipH, feet at local x offsets p.feet = [back, front], lifts p.lift
+    hy = -(p.hipH ?? LL * 1.92) - (p.dy || 0); const lift = p.lift || [0, 0];
+    p = { ...p, footL: [p.x + p.feet[0] * f, p.y - lift[0]], footR: [p.x + p.feet[1] * f, p.y - lift[1]] };
+  }
+  if (p.footL) { const [tx, ty] = toL(p.footL); aL = ik2(hx, hy, tx, ty - p.y, LL, LL, 1); }
+  if (p.footR) { const [tx, ty] = toL(p.footR); aR = ik2(hx, hy, tx, ty - p.y, LL, LL, 1); }
+  const shx = hx + Math.sin(lean) * T, shy = hy - Math.cos(lean) * T;
+  const armWorld = (A, tgt) => { if (tgt) { const [tx, ty] = toL(tgt); return ik2(shx, shy, tx, ty - p.y, AL, AL, p.elbow ?? -1); } return [A[0] - lean, A[0] + A[1] - lean]; };
+  const aAR = armWorld(pose.armR, p.reachR), aAL = armWorld(pose.armL, p.reachL);
+  const hd = lean + pose.tilt, hcx = shx + Math.sin(hd) * (NECK + R), hcy = shy - Math.cos(hd) * (NECK + R);
+  const sq = p.sq || [1, 1], rot = p.rot || 0, piv = p.air || p.rot ? [hx, hy] : [0, 0];
+  // world joints (for props; squash/rotation applied)
+  const W = (x, y) => { let X = x - piv[0], Y = y - piv[1]; const cr = Math.cos(rot), sr = Math.sin(rot); [X, Y] = [X * cr - Y * sr, X * sr + Y * cr]; X += piv[0]; Y += piv[1];
+    return [p.x + X * sq[0] * f, p.y + Y * sq[1]]; };
+  const end = (x, y, a) => [x + Math.sin(a[0]) * AL + Math.sin(a[1]) * AL, y + Math.cos(a[0]) * AL + Math.cos(a[1]) * AL];
+  const J = { hip: W(hx, hy), sh: W(shx, shy), head: { x: W(hcx, hcy)[0], y: W(hcx, hcy)[1], r: R * sq[1] }, handR: W(...end(shx, shy, aAR)), handL: W(...end(shx, shy, aAL)),
+              footL: W(...[hx + foot(aL)[0], hy + foot(aL)[1]]), footR: W(...[hx + foot(aR)[0], hy + foot(aR)[1]]) };
+  if (p.dryRun) return J;
+  // shadow on the floor (stays on the floor when he jumps; shrinks with height)
+  if (p.shadow !== false) { const sh = clamp(1 - (-hy - drop) / (h * 1.6), 0.25, 1); c.beginPath(); c.ellipse(p.x + hx * f, p.shadowY ?? p.y, h * 0.2 * sh, h * 0.028 * sh, 0, 0, TAU); c.fillStyle = `rgba(20,20,30,${0.22 * sh})`; c.fill(); }
+  c.save(); c.translate(p.x, p.y); c.scale(f * sq[0], sq[1]); if (rot) { c.translate(piv[0], piv[1]); c.rotate(rot); c.translate(-piv[0], -piv[1]); }
+  c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = ink;
+  const seg = (x, y, a, L1, L2, w) => { const kx = x + Math.sin(a[0]) * L1, ky = y + Math.cos(a[0]) * L1; c.beginPath(); c.moveTo(x, y); c.lineTo(kx, ky); c.lineTo(kx + Math.sin(a[1]) * L2, ky + Math.cos(a[1]) * L2); c.lineWidth = w; c.stroke(); return [kx + Math.sin(a[1]) * L2, ky + Math.cos(a[1]) * L2]; };
+  // far limbs a touch lighter for depth
+  c.globalAlpha = p.alpha ?? 1; c.strokeStyle = p.farInk || '#3a3d52';
+  const fL = seg(hx, hy, aL, LL, LL, lw); const hL = seg(shx, shy, aAL, AL, AL, lw * 0.92);
+  c.beginPath(); c.moveTo(fL[0], fL[1]); c.lineTo(fL[0] + h * 0.045, fL[1]); c.lineWidth = lw; c.stroke();
+  c.beginPath(); c.arc(hL[0], hL[1], lw * 0.62, 0, TAU); c.fillStyle = c.strokeStyle; c.fill();
+  c.strokeStyle = ink;
+  c.beginPath(); c.moveTo(hx, hy); c.lineTo(shx, shy); c.lineWidth = lw * 1.12; c.stroke();                        // spine
+  // scarf: knot at the neck, tail trailing behind with follow-through (p.wind = how much it streams)
+  if (p.scarf !== false) { const sc = p.scarf || '#ef6a2e', wind = p.wind ?? 0.2, tt = p.t || 0, kx = shx + Math.sin(lean) * NECK * 0.4, ky = shy - Math.cos(lean) * NECK * 0.4;
+    c.beginPath(); c.ellipse(kx, ky, R * 0.62, R * 0.24, lean, 0, TAU); c.fillStyle = sc; c.fill(); c.lineWidth = lw * 0.35; c.stroke();
+    c.beginPath(); c.moveTo(kx - R * 0.3, ky); for (let i = 1; i <= 6; i++) { const q = i / 6; c.lineTo(kx - R * (0.3 + q * (0.6 + wind * 2.2)), ky + R * q * (1.6 - wind * 1.5) + Math.sin(tt * 14 + i) * R * 0.18 * (0.3 + wind) * q); }
+    c.lineWidth = R * 0.42; c.strokeStyle = sc; c.stroke(); c.strokeStyle = ink; }
+  const fR = seg(hx, hy, aR, LL, LL, lw);
+  c.beginPath(); c.moveTo(fR[0], fR[1]); c.lineTo(fR[0] + h * 0.045, fR[1]); c.lineWidth = lw; c.stroke();
+  // head (+ face)
+  c.save(); c.translate(hcx, hcy); c.rotate(hd);
+  if (p.headSq) c.scale(p.headSq[0], p.headSq[1]);
+  c.beginPath(); c.arc(0, 0, R, 0, TAU); c.fillStyle = p.headCol || '#fffdf7'; c.fill(); c.lineWidth = lw * 0.95; c.stroke();
+  // signature tuft (three orange strands); flattens when wet
+  if (p.tuft !== false) { const wet = p.wet || 0, tt = p.t || 0; c.strokeStyle = p.scarf || '#ef6a2e'; c.lineWidth = lw * 0.7;
+    for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(i * R * 0.18, -R * 0.95); c.quadraticCurveTo(i * R * 0.35 + R * 0.25 * (1 - wet), -R * (1.45 - wet * 0.5), i * R * 0.5 + R * (0.1 + wet * 0.5) + Math.sin(tt * 6 + i) * R * 0.04, -R * (1.6 - wet * 0.9) + wet * R * 0.4); c.stroke(); }
+    c.strokeStyle = ink; }
+  face(c, R, lw, p.expr || 'neutral', p.gaze || [0.35, 0], p.t || 0, p.blink);
+  c.restore();
+  const hR = seg(shx, shy, aAR, AL, AL, lw * 0.95);
+  c.beginPath(); c.arc(hR[0], hR[1], lw * 0.66, 0, TAU); c.fillStyle = ink; c.fill();
+  if (p.point) { c.beginPath(); c.moveTo(hR[0], hR[1]); c.lineTo(hR[0] + Math.sin(aAR[1]) * lw * 2.2, hR[1] + Math.cos(aAR[1]) * lw * 2.2); c.lineWidth = lw * 0.55; c.stroke(); }
+  if (p.wet) for (let i = 0; i < 6; i++) { const q = ((p.t || 0) * 1.6 + i / 6) % 1, sx = lerp(-R, R, (i * 0.37) % 1) + hcx, sy = hcy + R + q * h * 0.7; c.beginPath(); c.ellipse(sx, sy, lw * 0.35, lw * 0.6, 0, 0, TAU); c.fillStyle = `rgba(90,160,230,${p.wet * (1 - q)})`; c.fill(); }
+  c.restore();
+  return J;
+}
+
+function face(c, R, lw, expr, gaze, t, blink) {
+  const [eh, lid, bA, bL, mouth, pup] = FACE[expr] || FACE.neutral, gx = gaze[0] * R * 0.25, gy = gaze[1] * R * 0.2, ex = R * 0.32;
+  const shut = pup === 'shut' || (blink ?? (Math.sin(t * 2.3) > 0.985));
+  for (const s of [-1, 1]) { const x = s * ex * 0.8 + R * 0.18 + gx, y = -R * 0.12 + gy;
+    if (pup === 'x') { c.beginPath(); for (const d of [-1, 1]) { c.moveTo(x - R * 0.12, y - d * R * 0.12); c.lineTo(x + R * 0.12, y + d * R * 0.12); } c.lineWidth = lw * 0.45; c.stroke(); }
+    else if (pup === 'spiral') { c.beginPath(); for (let k = 0; k < 18; k++) { const a = k * 0.7 + t * 8 * s, r = k * R * 0.009; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.lineWidth = lw * 0.3; c.stroke(); }
+    else if (shut) { c.beginPath(); c.arc(x, y + R * 0.05, R * 0.1, Math.PI * 1.1, Math.PI * 1.9); c.lineWidth = lw * 0.45; c.stroke(); }
+    else { c.beginPath(); c.ellipse(x, y, R * 0.075 * (1 + (eh - 1) * 0.5), R * 0.13 * eh * (1 - lid * 0.6), 0, 0, TAU); c.fillStyle = STICK_INK; c.fill();
+      if (lid > 0) { c.beginPath(); c.moveTo(x - R * 0.13, y - R * 0.13 * eh * (1 - lid) ); c.lineTo(x + R * 0.13, y - R * 0.13 * eh * (1 - lid)); c.lineWidth = lw * 0.35; c.stroke(); } }
+    c.save(); c.translate(x, y - R * (0.32 + 0.12 * eh) - bL * R * 0.25); c.rotate(-bA * s * 0.9); c.beginPath(); c.moveTo(-R * 0.13, 0); c.lineTo(R * 0.13, 0); c.lineWidth = lw * 0.42; c.stroke(); c.restore(); }
+  const mx = R * 0.22 + gx * 0.5, my = R * 0.42;
+  c.beginPath(); c.lineWidth = lw * 0.4;
+  if (mouth === 'O') { c.ellipse(mx, my, R * 0.11, R * 0.15, 0, 0, TAU); c.fillStyle = '#3a1520'; c.fill(); c.stroke(); }
+  else if (mouth === 'grin') { c.moveTo(mx - R * 0.25, my - R * 0.05); c.quadraticCurveTo(mx, my + R * 0.28, mx + R * 0.25, my - R * 0.05); c.closePath(); c.fillStyle = '#3a1520'; c.fill(); c.stroke(); }
+  else if (mouth === 'grit') { c.rect(mx - R * 0.22, my - R * 0.06, R * 0.44, R * 0.14); c.fillStyle = '#fff'; c.fill(); c.stroke(); c.beginPath(); for (let i = 1; i < 4; i++) { c.moveTo(mx - R * 0.22 + i * R * 0.11, my - R * 0.06); c.lineTo(mx - R * 0.22 + i * R * 0.11, my + R * 0.08); } c.stroke(); }
+  else if (mouth === 'smile') { c.arc(mx, my - R * 0.12, R * 0.18, 0.3, Math.PI - 0.3); c.stroke(); }
+  else if (mouth === 'smirk') { c.moveTo(mx - R * 0.15, my); c.quadraticCurveTo(mx + R * 0.05, my + R * 0.06, mx + R * 0.2, my - R * 0.1); c.stroke(); }
+  else if (mouth === 'frown') { c.arc(mx, my + R * 0.18, R * 0.16, Math.PI + 0.4, -0.4); c.stroke(); }
+  else if (mouth === 'wavy') { c.moveTo(mx - R * 0.2, my); for (let i = 1; i <= 4; i++) c.lineTo(mx - R * 0.2 + i * R * 0.1, my + (i % 2 ? -1 : 1) * R * 0.05); c.stroke(); }
+  else { c.moveTo(mx - R * 0.14, my); c.lineTo(mx + R * 0.14, my); c.stroke(); }
+}
+
+// smear / motion trail: draw(k) is called for ghost copies k = 1..n (older = fainter) before the real frame
+export function smear(c, draw, n = 4, a = 0.16) { for (let i = n; i >= 1; i--) { c.save(); c.globalAlpha = a * (1 - i / (n + 1)); draw(i); c.restore(); } }
+// speed lines behind a fast mover (world space)
+export function speedLines(c, x, y, dir, len = 300, n = 6, seed = 1, col = 'rgba(27,29,42,0.35)') {
+  for (let i = 0; i < n; i++) { const yy = y + (i - n / 2) * 26 + Math.sin(seed * 7 + i * 3) * 10, l = len * (0.5 + ((i * 37 + seed) % 10) / 20);
+    c.beginPath(); c.moveTo(x - dir * 40, yy); c.lineTo(x - dir * (40 + l), yy); c.lineWidth = 5; c.strokeStyle = col; c.lineCap = 'round'; c.stroke(); }
+}

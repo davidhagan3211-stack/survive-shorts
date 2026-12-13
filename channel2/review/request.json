@@ -1,9 +1,6 @@
 {
- "mode": "stage",
- "ep": "ep86",
- "meta": "channel2/review/ep86_v3_meta.json",
- "commit": "0528212",
- "attempt": 3,
- "text": "(stage mode: the studio sends the video and the review message itself)",
- "caption": ""
+ "mode": "send",
+ "text": "PRIVATE REVIEW - STICKMAN DIVISION proof of concept: \"The Button That Should Never Be Pressed\" (not uploaded anywhere; no new bot or channel)\n\n26.5 s, wordless (sound effects + music only), loops (last frame = first frame).\nCast: Pip (orange tuft + scarf) and the Big One (giant stickman).\n\nBuilt on the existing Minute Mayhem 2D engine (Canvas), no new stack: new stickman rig (engine/stick.js) with inverse kinematics (hands on the button/broom, planted feet), squash & stretch, smear trails, 15 facial expressions, scarf follow-through; reuses the existing walk/run cycles, physics (ballistic, wobble, shake), cameras (push-ins, crane, whip, crash zoom, slow motion, 0.16x reveal pull-back), particles, impact frames, sound mix and composition audit (no problems).\n\nRendering time: 55 s for the full build (795 frames) in the Claude Code container.\nClaude: this interactive session on your subscription, about 20 calls, 57k output / 95k cache-write / 5.9M cache-read tokens. No studio runs.\nElevenLabs: 0 credits. Cash: $0.\n\nComparison, technology choice and integration proposal: empire/STICKMAN_DIVISION.md (branch claude/keen-knuth-amfuv4). Nothing changes in the live channels until you decide.",
+ "caption": "Stickman Division PoC - The Button That Should Never Be Pressed (PRIVATE review, 26.5 s, wordless, loops)",
+ "attempt": 4
 }

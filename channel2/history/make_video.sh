@@ -14,7 +14,7 @@ read -r DUR OV < <(python3 -c "import json,sys;e=json.load(open(sys.argv[1]));pr
 python3 audio.py "$W/events.json" "$VOICE/vo.mp3" "$DUR" "$W/mix.wav"
 node render_video.mjs "$SLUG" "$VOICE/words.json" "$W/silent.mp4"
 ffmpeg -y -loglevel error -i "$W/silent.mp4" -i "$W/mix.wav" -c:v copy -af apad -c:a aac -b:a 192k -t "$DUR" "$W/muxed.mp4"
-python3 "$ROOT/channel2/overlay/subscribe.py" "$W/muxed.mp4" "$W/ov.mp4" --start "$OV"
+if [ "${OVERLAY:-1}" = 0 ]; then cp "$W/muxed.mp4" "$W/ov.mp4"; else python3 "$ROOT/channel2/overlay/subscribe.py" "$W/muxed.mp4" "$W/ov.mp4" --start "$OV"; fi   # OVERLAY=0: no subscribe overlay (private demos)
 for CRF in 22 25 28; do
   ffmpeg -y -loglevel error -i "$W/ov.mp4" -c:v libx264 -crf $CRF -preset medium -pix_fmt yuv420p -c:a copy -movflags +faststart "$OUT/video.mp4"
   [ "$(stat -c %s "$OUT/video.mp4")" -lt $((47 * 1024 * 1024)) ] && break
