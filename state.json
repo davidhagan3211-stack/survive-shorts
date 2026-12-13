@@ -4005,7 +4005,7 @@
      "id": "ep55",
      "idea": "i50",
      "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
-     "status": "producing",
+     "status": "review",
      "scripts": [
       {
        "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
@@ -4121,6 +4121,64 @@
        },
        "created": 1797179072,
        "cost_text": "855 ElevenLabs credits, $0.00"
+      },
+      {
+       "title": "Operation Mincemeat: The Dead Man Who Fooled Hitler",
+       "description": "In 1943 Britain used a dead man with fake papers to trick Hitler into expecting an invasion of Greece, while the Allies landed in Sicily. Historians disagree on how much the deception contributed to the outcome. Comedy is in the pictures only; the cable wording is paraphrased. Sources:\nhttps://en.wikipedia.org/wiki/Operation_Mincemeat\nhttps://www.nationalww2museum.org/war/articles/secret-agents-secret-armies-operation-mincemeat\nhttps://www.history.com/news/what-was-operation-mincemeat\nhttps://plymouth.ac.uk/discover/what-was-operation-mincemeat",
+       "hashtags": [
+        "#shorts",
+        "#history",
+        "#ww2",
+        "#operationmincemeat",
+        "#historyfacts"
+       ],
+       "sources": [
+        {
+         "claim": "Operation Mincemeat: Montagu, Cholmondeley, Major William Martin, Pam photo, briefcase, Huelva, Sicily",
+         "url": "https://en.wikipedia.org/wiki/Operation_Mincemeat"
+        },
+        {
+         "claim": "Operation Mincemeat: Montagu, Cholmondeley, Major William Martin, Pam photo, briefcase, Huelva, Sicily",
+         "url": "https://www.nationalww2museum.org/war/articles/secret-agents-secret-armies-operation-mincemeat"
+        },
+        {
+         "claim": "Operation Mincemeat: Montagu, Cholmondeley, Major William Martin, Pam photo, briefcase, Huelva, Sicily",
+         "url": "https://www.history.com/news/what-was-operation-mincemeat"
+        },
+        {
+         "claim": "Operation Mincemeat: Montagu, Cholmondeley, Major William Martin, Pam photo, briefcase, Huelva, Sicily",
+         "url": "https://plymouth.ac.uk/discover/what-was-operation-mincemeat"
+        }
+       ],
+       "issues": "Full local render not re-checked frame by frame; cobweb/calendar gag in the gravestone shot is subtle; Sicily landing craft partly hidden behind soldiers.",
+       "ref": {
+        "run_id": "49133838139",
+        "artifact": "studio-video-ep55-v2"
+       },
+       "duration": 61.2,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 66,
+        "creative_problems": [
+         "Mayhem Meter is on screen for most of ~36-50 s (Hitler believed, Sicily landing, casualties, Churchill cable) and again around 17-20 s (Pam photo). That is far more than 2-4 short beats, and the v1 note asked for this to be fixed (STYLE_GUIDE rule 13, -8).",
+         "Frame 0 is a wide office shot with a '1943' date stamp, which is close to the banned 'date stamp over a wide shot' opening. It is not extraordinary and is hard to read as a hook with the sound off.",
+         "Few close-ups overall. Most shots are eye-level medium shots with the same two men beside a board or desk (about 6-27 s), which is below rule 18's one-third close-ups. The 26-29 s map is a flat, plain background.",
+         "Meter and label clutter: the top-left Meter overlaps the small label text at 17-20 s and 37-50 s. The 'FACT: photo = MI5 clerk Jean Leslie' label is tiny and hard to read on a phone. The paraphrase tag and the 'SWALLOWED, ROD, LINE, AND SINKER' stack at 45-50 s are crowded and cover the Churchill figure's face.",
+         "50-57 s: the gravestone and two stacked name labels cover or crowd the characters. The cobweb and calendar gag for 'secret for over fifty years' is small and subtle (meta.json admits this), so the shot reads as nearly static.",
+         "30-33 s: the submarine scene is still dark. The sub and the body bundle are hard to read, so the key action (the body slipped into the sea) is unclear.",
+         "41-44 s: the Sicily landing has little action. The landing craft are partly hidden behind the soldiers, and the beach scene is mostly a line of soldiers.",
+         "out/meta.json 'issues' says the full render was not re-checked frame by frame, so the 'dark strip on the left of the final frame' fix from v1 is not confirmed. The sheet's last frame also looks like frame 0, so the loop wink is weak."
+        ],
+        "fix_notes": "Pictures, timing, captions and metadata only; the narration is unchanged.\n1. Mayhem Meter: show it only at about 4 short beats (the Pam photo at ~17 s, 'Hitler believed them' at ~36 s, the Sicily landing at ~41 s, the Churchill cable at ~49 s), each 1-2 s. Hide it for the rest of 17-50 s.\n2. Frame 0 (0-1 s): replace the wide office plus '1943' stamp with a close or mid-shot of action, for example a body-shaped bundle being hauled or a dead man's boot sticking out, with moving props. Keep '1943' as small corner text, or drop it.\n3. 6-27 s: add 3-4 close-ups, for example an extreme close-up of the officers' hands pinning the photo, of the chalk-figure face, of the stamped OVERDUE letter and of the chained briefcase handcuff. Change the angle (low or three-quarter) between beats. Give the 26-29 s map a textured, period-detail background or a close-up of a pin or a finger.\n4. Labels: at most one at a time, larger and fully in frame. Move the Pam label away from the Meter. At 45-50 s show only one phrase at a time ('SWALLOWED' -> 'ROD' -> 'LINE AND SINKER') and keep the Churchill figure's face clear.\n5. 30-33 s: brighten the sea and sky (moonlit blues) and add rim light on the sub and the body bundle. Add a splash and a gag.\n6. 41-44 s: make the landing craft large in the foreground with ramps dropping, add extra soldiers and a gag (a sandcastle flag or a soldier with a bucket).\n7. 50-57 s: re-frame the gravestone so 'GLYNDWR MICHAEL' sits fully on the stone and covers no faces. Keep one label, placed at the top. Make the 'secret for fifty years' gag big and clear: a large flipping calendar and thick cobwebs growing across the stone.\n8. Make sure the last frame has no dark strip on the left and matches frame 0 so the loop is clean. Then check the full render frame by frame before publishing.\n9. Keep the like + subscribe overlay in the 15-25 s window, small and near the top, clear of the Meter and labels. Description: keep the historians-disagree note and the four exact URLs.",
+        "summary": "The facts hold up: the details are accurate and the caveats are labelled. It fails on creative at about 66/100 (needs 75). The Mayhem Meter is on screen for most of 36-50 s (and again at ~17-20 s), frame 0 is a wide shot with a date stamp, there are too few close-ups, and the submarine, Sicily and gravestone shots are weak. A picture-only correction is needed.",
+        "pass": false
+       },
+       "created": 1797179781,
+       "cost_text": "0 ElevenLabs credits, $0.00"
       }
      ],
      "approvals": [
@@ -4212,6 +4270,10 @@
       [
        1797179367,
        "stage assembly"
+      ],
+      [
+       1797179781,
+       "video v2 ready"
       ]
      ],
      "stage": "assembly",
@@ -4219,16 +4281,11 @@
      "stage_at": 1797179367,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49133838139",
      "run_id": "49133838139",
-     "auto_fixed": true,
-     "revision": {
-      "of": 1,
-      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Pictures, timing and captions only. (1) Show the Mayhem Meter only at 3-4 short beats (for example at the Pam photo, at 'Hitler believed them', at the Sicily landing and at the cable). Remove it from the rest of 36-60 s. (2) 6-22 s: break up the board scene. Cut to a different angle or set for 'invented a Royal Marines officer' (for example a close-up of the men making the file) and add 2 story-only gags, such as the officers arguing over the officer's moustache or the marine's drawing coming alive. Turn the characters three-quarter or into profile. (3) 50-60 s: re-frame the gravestone so 'GLYNDWR MICHAEL' fits fully on the stone and covers no faces. Drop the second label or move it to the top. Add a gag for 'Secret for over fifty years' (for example cobwebs or dust and a calendar flipping) so the shot is not static. (4) 30-33 s: brighten the submarine and sea so the sub and the body bundle are readable. (5) 41-44 s: add landing craft and more soldiers with a gag. (6) Fix the dark strip on the left of the final frame near 60 s. (7) In the description, note that historians disagree on how much the deception contributed, and give the exact page URLs.",
-      "auto": true
-     }
+     "auto_fixed": true
     }
    },
    "queue": [],
-   "active": "ep55",
+   "active": null,
    "last_ideas_date": "2026-12-13",
    "counter": 85,
    "ledger": [
