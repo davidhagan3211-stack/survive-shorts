@@ -40,7 +40,8 @@ payoff, key number or name badge; a true punchline ending that loops; about 60 s
 Section 9 rules 13-17 (subtract at least 8 points for each one broken): the Mayhem Meter on screen for more than
 2-4 short escalation beats; a frame 0 that is not extraordinary or repeats another episode's opening layout (a
 fleet, a map or a date stamp over a wide shot); nothing moving in the first second; plain or empty environments
-(flat backgrounds, no period detail, no background life); long stretches (> 10 s) without a visual gag.
+(flat backgrounds, no period detail, no background life); long stretches (> 10 s) without a visual gag; rule 18: fewer than a third of the shots are close-ups, or plain
+flat backgrounds and eye-level medium shots throughout.
 Score {MIN} or more ONLY if it is as good as the Prague demo or better and a viewer would enjoy and learn something.
 List the concrete problems (with seconds) in creative_problems.
 

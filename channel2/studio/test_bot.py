@@ -754,7 +754,24 @@ def test_claude_limit_resume():
     print("claude limit / resume / watchdog ok")
 
 
+def test_claude_run_usage():
+    from claude_run import parse_run
+    from ai import limit_reset
+    ok = '{"type":"result","result":"DONE","num_turns":40,"duration_ms":61000,"total_cost_usd":3.2,' \
+         '"usage":{"input_tokens":10,"cache_read_input_tokens":900000,"output_tokens":20000}}'
+    text, u = parse_run(ok, "")
+    assert text.startswith("DONE") and u["turns"] == 40 and u["output_tokens"] == 20000 and u["seconds"] == 61
+    assert limit_reset(text) is None
+    lim = '{"type":"result","is_error":true,"result":"You\'ve hit your weekly limit · resets 4pm (UTC)","usage":{}}'
+    text, u = parse_run(lim, "")
+    assert limit_reset(text)                       # the limit is still detected through the JSON answer
+    text, u = parse_run("plain old text", "err")
+    assert u is None and text == "plain old texterr"
+    print("claude_run usage ok")
+
+
 if __name__ == "__main__":
+    test_claude_run_usage()
     test_claude_limit_resume()
     test_two_slots_autopublish()
     test_credits_and_mock()

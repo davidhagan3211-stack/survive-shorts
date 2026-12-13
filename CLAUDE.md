@@ -61,6 +61,7 @@ itself as soon as a session reads anything under `studio/`. Read it before any s
 | `memory/problems.md` | known problems and the fixes that worked (symptom -> cause -> fix -> where) |
 | `memory/progress.md` | current state and outstanding tasks: update it before ending a session |
 | `memory/README.md` | how the memory works and how to keep it small |
+| `empire/INDEX.md` | Animation Empire master brief (canonical, `empire/MASTER_PROMPT.md`): which section for which task; `empire/TRACKER.md` = status + backlog |
 
 Search instead of reading whole files: `python3 memory/recall.py WORD [WORD ...]` prints only the matching entries
 (`--all` = every .md in the repo; `--check` = secret scan, run before committing memory). When the user decides

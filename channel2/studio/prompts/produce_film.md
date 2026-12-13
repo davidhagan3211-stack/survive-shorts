@@ -29,7 +29,8 @@ extraordinary action image whose composition differs from the openings of the la
 channel2/history/episodes/ (read their first shot; no fleet/map/stamp-on-wide-shot repeat); a character in motion
 within the first second; detailed sets (foreground, midground, background, period props, people or animals busy in
 the background); and a visual gag at least every ~8 s. Prague is the quality bar, not a template to copy: take its
-standard, not its meter, its opening layout or its sets.
+standard, not its meter, its opening layout or its sets. Rule 18: at least a third of the shots close-ups (a face,
+hand or key object about half the frame), dramatic colour/light backgrounds, low/high/top-down/over-the-shoulder angles.
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg

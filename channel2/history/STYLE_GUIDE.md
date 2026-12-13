@@ -104,3 +104,9 @@ Before the full render, check every shot against this list in a `--frames` strip
     anticipation and follow-through; background characters react too.
 17. **Subscribe overlay timing (user, 2026-12-10):** 15-25 s, after the first act, in a quiet gap (replaces the
     8-16 s window in rule 10).
+18. **Shot scale, light, angles (owner's master brief + reference study, 2026-12-13; empire/REFERENCES.md):** at
+    least a third of the shots are close-ups or extreme close-ups where a face, hand or key object fills about half
+    the frame; wide shots are short. Use dramatic colour and light for mood (sunset gradient, night, sunburst, a
+    flag-coloured field) instead of plain walls and skies. Use low angles for power, high or top-down angles over
+    maps, over-the-shoulder and peeking shots. Put characters on or over maps. Our own look stays: never copy
+    another channel's character design.
