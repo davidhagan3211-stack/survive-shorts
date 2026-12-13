@@ -74,6 +74,22 @@ Never mark PASS without evidence. Live = `main` (the bots run from main). Branch
   foreground; palace argument with crowd reacting and curtain foreground; tavern firelight with rim light; cell
   with a silhouette in the doorway, darkness and fog); two bugs found and fixed in stills (darkness/grade zoomed by
   the camera; room edges visible on zoom). Not yet used by a real episode.
+- 2026-12-13 stage 4 (branch): engine `motion.js` (stepped "on twos" timing, sakuga holds, springs, wind-up,
+  squash; impact frame (inverted flash + focus lines), motion arcs, knock-off; multi-plane depth `layers()` with blur,
+  haze and saturation per plane; comic `panels()` + 4 layouts) and `mapfx.js` (paper-map actions: flat/lift/slap/peel
+  a country with a height shadow, cut along a border with scissors, hopping tokens, planted flags). Evidence: stills of
+  `episodes/_stage4_test.js` (map cut + lift + slap + flag + token on the 50m world; multiplane street; impact frame +
+  knock-off; three panels) all render; `test_bot.py` ALL OK. Not yet used by a real episode.
+- 2026-12-13 deeper study notes (Lemo / ShotCraft, principles only, nothing installed): one world-to-screen function
+  for camera and props; characters stepped on twos while the camera moves smoothly (now `steps()`); a read-check
+  for captions (each caption on screen >= its reading time); voice about 10 dB over music; grain added once in
+  ffmpeg instead of per frame (possible size win: not adopted, identity risk, test first); tension moves (slow push,
+  held breath, sudden cut), sakuga peaks only at story beats, depth layers.
+- 2026-12-13 ATW (Roblox, town-story-engine) audit: it already has an EEVEE look system (8 looks, per-beat
+  `"look"`), depth of field, bloom and grading; gaps: no storm or golden-hour look, no dramatic rim/spot light rig.
+  Added `LOOKS["storm"]` and `LOOKS["golden"]` (data only, used only when a set or beat names them) on the ATW
+  branch `claude/keen-knuth-amfuv4`; private `scene-test.yml` stills of the park set under both looks dispatched.
+  Not merged to ATW main (needs the owner); the ATW write prompt is not told about them until the stills pass.
 - Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
   (4) count the listener's ai.py passes (ideas/script/gate) in usage.
