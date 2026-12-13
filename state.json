@@ -290,7 +290,7 @@
   "ideas-1796997606-21": {
    "id": "ideas-1796997606-21",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1796997606,
    "slot": 1,
@@ -1031,6 +1031,76 @@
      "created": 1797177963,
      "slot": 0,
      "date": "2026-12-11"
+    },
+    "i61": {
+     "title": "He Stole the Crown Jewels, Then the King Rewarded Him",
+     "hook": "In 1671, a man dressed as a priest walked out of the Tower of London with the Crown Jewels, one of them squashed flat with a mallet.",
+     "concept": "Colonel Thomas Blood befriends the elderly Jewel House keeper, Talbot Edwards, in a parson's disguise, then overpowers him. He flattens the crown with a mallet, stuffs the orb down his breeches and saws the sceptre in half to fit it in a bag. The guards catch him at the gate. Blood will talk only to King Charles II, who pardons him and gives him land in Ireland.",
+     "why": "It is a heist where everything goes wrong, with a ridiculous costume and a mallet. The viewer stays to find out how he got away with it, and the real ending is the king giving him a prize.",
+     "visuals": "1671 London, the Tower, a fake-priest disguise with a beard slipping, a giant wooden mallet flattening a crown, the orb in his trousers making him waddle, and a stern Charles II with an enormous curly wig deciding whether to be cross.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 88,
+     "id": "i61",
+     "status": "offered",
+     "created": 1797178013,
+     "slot": 1,
+     "date": "2026-12-11"
+    },
+    "i62": {
+     "title": "A Pope Put His Dead Predecessor on Trial",
+     "hook": "In the year 897, Pope Stephen VI dug up a dead pope, sat him on a throne and put him on trial.",
+     "concept": "Pope Stephen VI has the corpse of Formosus exhumed and dressed in papal robes. A frightened deacon is made to answer for the body. Formosus is found guilty, his papal acts are cancelled, and the body is thrown into the Tiber. Stephen is then imprisoned and dies, and later popes quash the verdict and rebury Formosus with honour.",
+     "why": "The premise is so absurd that viewers have to see how it ends. It escalates from the trial to the verdict to the backlash, and the true aftermath is a neat reversal.",
+     "visuals": "A dim 9th-century Roman basilica, a skeleton propped on a throne in oversized robes with a tilted mitre, a sweating deacon who shrugs in answer to each question, a tiny gavel, and a Tiber splash gag. It is played comic and bloodless.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 82,
+     "id": "i62",
+     "status": "offered",
+     "created": 1797178013,
+     "slot": 1,
+     "date": "2026-12-11"
+    },
+    "i63": {
+     "title": "The Fossil Fake That Fooled Scientists for 40 Years",
+     "hook": "In 1912, scientists announced the missing link between apes and humans, and it turned out to be an orangutan's jaw stained with chemicals.",
+     "concept": "Amateur archaeologist Charles Dawson 'finds' skull pieces and a jaw in a gravel pit at Piltdown, England, and top British scientists celebrate Piltdown Man. For decades it confuses research as real fossils are found elsewhere. In 1953, fluorine testing and closer study show the bones were planted fakes: a medieval skull, an orangutan jaw, filed teeth and staining. Nobody has ever proved for certain who did it.",
+     "why": "It is a real whodunit with a pompous cast and an unsolved ending. Viewers get the fun of watching experts fall for a fake, then the reveal.",
+     "visuals": "Edwardian scientists with huge moustaches, a muddy gravel pit, a jaw being painted brown with a tea-stained brush, a museum label saying 'MISSING LINK', and a monocle popping out when the fake is exposed.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 79,
+     "id": "i63",
+     "status": "offered",
+     "created": 1797178013,
+     "slot": 1,
+     "date": "2026-12-11"
+    },
+    "i64": {
+     "title": "Two US States Nearly Went to War Over Honey",
+     "hook": "In 1839, thousands of armed men marched to a border over three trees full of bees.",
+     "concept": "Missouri and Iowa Territory disagree about where their border lies. A Missouri tax collector goes to the disputed strip and cuts down three bee trees for the honey. Iowa arrests the Missouri sheriff, and both sides call out thousands of militia. Nobody fires a shot, and the dispute is settled by negotiation and later by the US Supreme Court in Iowa's favour.",
+     "why": "It is a miniature Pig War with a clear escalation from trees to honey to armies. The ending is pleasantly anticlimactic and true.",
+     "visuals": "1839 frontier, a cartoon map with a wobbly border, angry bees, a tax collector with a giant axe and a honey-covered hat, two militias with farm tools and tiny drums, and a standoff where everyone just stands there.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 74,
+     "id": "i64",
+     "status": "offered",
+     "created": 1797178013,
+     "slot": 1,
+     "date": "2026-12-11"
+    },
+    "i65": {
+     "title": "A Sultan Built a Tiger That Eats a British Soldier",
+     "hook": "In 1799, British troops stormed a sultan's palace in India and found a life-size wooden tiger mauling a European, and it roared.",
+     "concept": "Tipu Sultan of Mysore, a fierce enemy of the British East India Company, has an automaton built: a tiger on top of a man in European dress. A crank works an organ inside, giving growls and screams, while the victim's arm flaps. After the British capture Seringapatam in 1799 and Tipu dies, the tiger is shipped to London as loot. Crowds flock to hear it, and it is now in the V&A.",
+     "why": "It is a weird object with a clear villain-versus-victim joke. A palace-capture story, a surprising machine and a surprising afterlife keep people watching.",
+     "visuals": "A colourful 1790s Mysore palace, a stripe-patterned wooden tiger with a crank, a soldier's flapping arm, startled redcoats jumping, and crowds in a London museum covering their ears and laughing.",
+     "cost": "~800 ElevenLabs credits (one take, ~140 words ≈ 800 characters), $0 cash",
+     "score": 68,
+     "id": "i65",
+     "status": "offered",
+     "created": 1797178013,
+     "slot": 1,
+     "date": "2026-12-11"
     }
    },
    "batches": [
@@ -1185,6 +1255,22 @@
      "reason": "daily",
      "sent_at": 1797177964,
      "slot": 0,
+     "date": "2026-12-11",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1796997606-21",
+     "ids": [
+      "i61",
+      "i62",
+      "i63",
+      "i64",
+      "i65"
+     ],
+     "at": 1797178013,
+     "reason": "daily",
+     "sent_at": 1797178013,
+     "slot": 1,
      "date": "2026-12-11"
     }
    ],
@@ -3694,7 +3780,7 @@
    "queue": [],
    "active": "ep55",
    "last_ideas_date": "2026-12-13",
-   "counter": 60,
+   "counter": 65,
    "ledger": [
     {
      "ep": "ep12",
