@@ -142,6 +142,20 @@ Closed-form (any frame renders alone). Returned impact times are SFX points and 
 Worked example of stage 5: `episodes/_stage5_test.js` (turnaround, double-take/triumph/pratfall, collapse +
 glass + bouncing hat + dominoes, storm at sea, night fire, market with background life).
 
+## Ships, frozen seas, horses (NEW, from the owner's ep86 board): `engine/naval.js`, `engine/animals.js`
+- `manOfWar(c, t, x, y, L, {winter, frozen, flag: dutch|france|spain|plain, sails: 'set'|furled, list, seed, crew})`:
+  a three-masted ship of the line with shrouds, ratlines, stays, yards, two gun decks, stern windows; winter = snow
+  on yards and rails + icicles; frozen = ice collar. Show it HUGE from a low camera so it towers over people.
+- `iceField(c, t, {y0, seed, cracks: [{x, y, at, len}], drifts, shore})` perspective sea ice; `crack()` grows from
+  an impact with flying shards. `shipFlag()`.
+- `railCrew(c, t, x0, x1, y, {n, s, snow, react: i -> {expr, pose: point|scratch|scope|shout|lean, look, turn}})`:
+  sailors leaning over a rail reacting (the board's "character reactions").
+- `steed(c, t, x, y, s, {gait: gallop|trot|walk|tiptoe|stand, expr: calm|determined|panic|smug|happy|confused|sneaky,
+  socks, breath, sweat, rear, gaze, shabraque, rider(c, sx, sy)})`: an acting horse with a real gallop cycle;
+  `hoofSpray()` snow/ice kicked up behind it.
+Worked example: `episodes/_ice_board_test.js` (opening gallop over cracking ice under towering frozen ships; frozen
+ship close-up; crew at the rail as cavalry trots up; horses tiptoeing in cloth socks, one slips).
+
 ## Variety rules (so reusable parts don't make every episode look the same)
 - Vary the seed, colours, position and timing every time. Never copy a whole shot from another episode.
 - At most 2 uses of the same backdrop kind and the same transition kind per episode. Rotate the crowd reactions.

@@ -42,7 +42,8 @@ physical actions (mapfx.js: cut, lift, slap, peel, tokens, flags); acting with s
 Stage 5 kit (choose what the story needs; never all of it): turning characters and acting beats (rig.js view,
 perform/GESTURES, cycle walks and runs), physical comedy and destruction (physics.js), weather/water/fire matching
 the story (weather.js), busy backgrounds (life.js bgLife, stalls) and picture hits placed on the spoken words with
-their sound (sync.js hit).
+their sound (sync.js hit). Naval or horse stories: naval.js (towering ships of the line, frozen sea ice
+that cracks, sailors reacting at the rail) and animals.js (acting horses with real gaits).
 
 Work loop (keep within the time; stills cost little, full renders take ~10 min):
 1. Check stills of every shot: cd channel2/history && node render_video.mjs {SLUG} {VOICE}/words.json /tmp/s.jpg

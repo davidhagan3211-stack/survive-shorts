@@ -19,7 +19,7 @@ status is.
 | 7 | Object interaction, physical comedy | Tested (physics.js: ballistic, topple/chain, slip, shatter, collapse, rope; hitStop) | Deployed (props + falls rules in STORY_PIPELINE) | - |
 | 7 | Procedural crowds + background activity | Deployed (crowd(), stage 2); Tested (life.js bgLife, stage 5) | Deployed (extras) | - |
 | 7 | Weather and atmosphere | Deployed (rain/snow/fog/haze, stages 2-3); Tested (lightning, slanted storm, gusts, stage 5) | Deployed (storm + golden looks, ATW main e6cc93f) | ATW runs 49136705100/49136706959 |
-| 7 | Water, fire, smoke, dust, environmental movement | Tested (weather.js waves/bigWave/splash/ripples, flame/embers/torch/blaze, dustKick, birds, sway) | Not started (no water/fire FX in the Roblox sets) | ATW: investigate EEVEE particles |
+| 7 | Water, fire, smoke, dust, environmental movement | Tested (naval.js frozen sea + cracking ice; weather.js waves/bigWave/splash/ripples, flame/embers/torch/blaze, dustKick, birds, sway) | Not started (no water/fire FX in the Roblox sets) | ATW: investigate EEVEE particles |
 | 7 | Physics, collisions, destruction | Tested (closed-form, deterministic) | Under investigation (Blender rigid body; Rapier rejected) | - |
 | 7 | Camera moves and transitions | Deployed (camOn/camMove/handheld/kick/crash zoom/whip/iris/ink/drop) | Deployed (shot types/angles) | - |
 | 7 | Layered historical environments | Deployed (interiors.js 6 rooms, layers(), foreground) ; Tested (market: stalls, bunting, life) | n/a | - |
@@ -139,6 +139,14 @@ status is.
 - 2026-12-13 §21 registry finished (reference only, README + LICENCE read, nothing installed): PixelFX (MIT) ->
   hit-stop/rock-back adopted; librosa (ISC) and Manim (MIT) under investigation; React Three Rapier (MIT) and
   Blender MCP (GPL-3 since 2.4.0, code execution) rejected for live bots. Details: EXTERNAL_STUDY.md.
+- 2026-12-13 ep86 board (owner's reference: dramatic opening over cracking ice under towering warships, immersive
+  frozen fleet, crew reactions at the rail, expressive horses): ep86 v1/v2 gate creative 70 (meter overused, murky
+  14-24 s, labels, repeated ice-and-distant-ships layouts) -> `review`. New reusable `naval.js` (man-of-war with
+  rigging, winter snow/icicles, ice collar, flags; perspective ice with growing cracks; sailors reacting at a rail)
+  and `animals.js` (acting horse: gallop/trot/walk/tiptoe gaits, 7 expressions, cloth socks, breath, rider point;
+  hoof spray). Evidence: `_ice_board_test` stills (4 shots from the board); fixes from the stills: furled sails read
+  as plates -> bundles; ice horizon -> far shore band; thin legs; overlapping horses. Boards saved (downscaled) in
+  references/original_concepts/. Redo of ep86 waits for: stage 5 + this on main, then the owner's "changes" reply.
 - Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
   (4) count the listener's ai.py passes (ideas/script/gate) in usage.
