@@ -88,7 +88,9 @@ Never mark PASS without evidence. Live = `main` (the bots run from main). Branch
 - 2026-12-13 ATW (Roblox, town-story-engine) audit: it already has an EEVEE look system (8 looks, per-beat
   `"look"`), depth of field, bloom and grading; gaps: no storm or golden-hour look, no dramatic rim/spot light rig.
   Added `LOOKS["storm"]` and `LOOKS["golden"]` (data only, used only when a set or beat names them) on the ATW
-  branch `claude/keen-knuth-amfuv4`; private `scene-test.yml` stills of the park set under both looks dispatched.
+  branch `claude/keen-knuth-amfuv4`; evidence: private `scene-test.yml` runs 49136705100 (storm) + 49136706959
+  (golden), park set, 3 angles each: storm = slate overcast sky, cool flat light, faces still readable; golden =
+  warm sunset sky, long warm shadows, readable. Both pass.
   Not merged to ATW main (needs the owner); the ATW write prompt is not told about them until the stills pass.
 - Next (old list): (1) read ep55 v2 result + its usage.jsonl/CLAUDE_USAGE; (2) first episode on the scaffold: compare its film
   usage and gate score with ep49/ep55; (3) audio.py: J/L-cuts and silences before the turn (rule 19 sound);
