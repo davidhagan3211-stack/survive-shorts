@@ -351,7 +351,7 @@
    "id": "script-ep86-1",
    "kind": "script",
    "ep": "ep86",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797181818,
    "owner": "49137389601",
@@ -4297,11 +4297,77 @@
     "ep86": {
      "id": "ep86",
      "idea": "i81",
-     "title": "A Fleet Was Captured by Cavalry. The Sea Was Frozen.",
-     "status": "researching",
-     "scripts": [],
+     "title": "The Fleet Captured by Cavalry (1795)",
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Fleet Captured by Cavalry (1795)",
+       "narration": "In January 1795, French horsemen rode across the sea and captured a fleet. That winter was brutal. The Dutch navy, about fourteen warships, sat frozen in the ice at Den Helder. French hussars were close. The old story says they wrapped their horses' hooves in cloth, to creep across the ice. Legend says sailors woke up to find cavalry beside their ships. But here's the twist. Nobody fired a shot. The Dutch ruler had already fled, and the fleet had been ordered not to resist the French. So the captain talked. Historians argue about the rest. One says only a few hussars came, to negotiate. Accounts vary. But days later, the crews swore to follow French orders. It is the only known time cavalry captured a fleet. Beaten not by cannon, but by cold. In 1795, French horsemen rode across the sea, and captured a fleet.",
+       "voice_text": "[dramatic] In January 1795, French horsemen rode across the sea and captured a fleet. [deadpan] That winter was brutal. [storytelling] The Dutch navy, about fourteen warships, sat frozen in the ice at Den Helder. [building tension] French hussars were close. [conspiratorial] The old story says they wrapped their horses' hooves in cloth, to creep across the ice. [pause] [amused] Legend says sailors woke up to find cavalry beside their ships. [curious] But here's the twist. [deadpan] Nobody fired a shot. [matter-of-fact] The Dutch ruler had already fled, and the fleet had been ordered not to resist the French. [dry] So the captain talked. [serious] Historians argue about the rest. One says only a few hussars came, to negotiate. [matter-of-fact] Accounts vary. [serious] But days later, the crews swore to follow French orders. [amazed] It is the only known time cavalry captured a fleet. [deadpan] Beaten not by cannon, but by cold. [dramatic] In 1795, French horsemen rode across the sea, and captured a fleet.",
+       "plan": [
+        "0.0s | FRAME 0, mid-action, low angle: a hussar in a fur-trimmed pelisse gallops straight at camera across glittering ice, snow spraying, a frozen three-masted warship looming behind him in a pink-orange dawn; a sailor in the foreground drops his mug | In January 1795, French horsemen rode across the sea and captured a fleet (label: 'JANUARY 1795')",
+        "3.5s | Match cut on the galloping hooves to a wide: the whole frozen bay, ships locked in white ice like toys in a cake, icicles on rigging, gulls skidding on the ice, a sailor hacking uselessly at the ice with an oar | That winter was brutal",
+        "6.0s | Extreme close-up: a frost-furred sailor's face, icicle on his nose, teeth chattering, eyes cross-eyed at it; he sneezes and the icicle snaps off | brutal",
+        "8.0s | Slow top-down push over a map-board of the Dutch coast at Den Helder (parchment, real coastline), 14 tiny ship tokens frozen in a white patch; labelled 'ABOUT 14 WARSHIPS' | The Dutch navy, about fourteen warships, sat frozen in the ice at Den Helder",
+        "11.0s | Inside the setting, over-the-shoulder on deck: a sailor salutes a cannon furred with ice; it creaks, he salutes harder, his breath makes a cloud; ice-glazed ropes and a stiff frozen flag frame the shot | sat frozen",
+        "13.5s | Silhouettes on a snowy ridge at blue dusk: a row of hussars on horseback, plumes and pelisses against a cold moon, one horse stamps and snorts steam | French hussars were close",
+        "16.0s | Extreme close-up: a hussar's gloved hands wrapping a cloth sock around a horse's hoof; the horse looks down at its own sock, deeply unimpressed (label: 'LEGEND SAYS' marker) | wrapped their horses' hooves in cloth",
+        "19.0s | QUIET GAP (like + subscribe overlay here, ~20 s): tracking shot at ice level, hooves in socks tiptoeing in slow motion over the ice, one horse lifting each leg comically high, soft blue moonlight, no sound but a held silence | to creep across the ice",
+        "22.0s | Interior of a captain's cabin, warm lantern light, frosted porthole: a Dutch captain in a nightcap sleeps; a gentle KNOCK-KNOCK on the hull; a gloved fist taps the porthole from outside; his eyes snap open (label: 'LEGEND SAYS') | sailors woke up to find cavalry beside their ships",
+        "25.0s | Whip pan up the hull to the deck: sailors in nightshirts peer over the rail at horses standing beside the ship; a hussar tips his shako; a horse nibbles a ship's rope | cavalry beside their ships",
+        "28.0s | Held breath: freeze-frame on the deck, everyone staring, a cannon pointing at a horse's nose; then a hard push-in to the loaded cannon, a lit fuse that is simply a frozen stick | But here's the twist",
+        "30.5s | Extreme close-up of the cannon's mouth with a tiny icicle plug; a Dutch hand gently puts a hat over it. Mayhem Meter flicks to 'SHOTS FIRED: 0' (one beat only) | Nobody fired a shot",
+        "34.0s | Dutch council room, candle and window light: an official hurries out the back door with a suitcase and a wig falling off (the ruler fleeing); another waves a paper marked 'DO NOT RESIST' (label: 'PARAPHRASED ORDER'); a clerk stamps it | The Dutch ruler had already fled, and the fleet had been ordered not to resist the French",
+        "38.0s | Face to face in profile on the ice-bound deck: the Dutch captain and a French officer shake hands, steam from both mouths, a sailor serves hot tea; crews watching | So the captain talked",
+        "41.0s | Split between two small vignettes on parchment: a historian with a quill scratches out a big charge and draws a few hussars on a notepad; a thought bubble shows only three horses (label: 'ACCOUNTS VARY') | Historians argue about the rest ... Accounts vary",
+        "46.0s | Medium shot, French tricolour hoisted up a frozen mast, sailors in a ragged line raising right hands to swear; background cavalry horses wearing their socks as they leave | days later, the crews swore to follow French orders",
+        "49.0s | Hero shot, sunburst: a hussar rides a horse up the gangplank of a ship, proudly; the horse steps on the ice and slides, then recovers with dignity (label: 'THE ONLY KNOWN CASE') | the only known time cavalry captured a fleet",
+        "53.0s | Final loop: same low-angle gallop as frame 0, now slow-motion, hooves with socks, the ice glittering, snow curling behind him as the title text slams in | In 1795, French horsemen rode across the sea, and captured a fleet"
+       ],
+       "sources": [
+        {
+         "claim": "Night of 23 January 1795: French 8th Hussars under de Winter/Lahure reached the Dutch fleet at Nieuwediep near Den Helder, frozen in; about 14 warships; hooves covered with fabric (traditional account); Dutch ordered on 21 January not to resist; Stadtholder fled, Batavian Republic proclaimed 19 Jan; no casualties; de Jonge's revisionist view that only a few hussars crossed to negotiate",
+         "url": "https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder"
+        },
+        {
+         "claim": "Only known case of cavalry capturing a fleet; no battle or shots; crews swore an oath to follow French orders days later while keeping the Dutch flag",
+         "url": "https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/"
+        },
+        {
+         "claim": "Popular account vs. de Jonge: Dolfijn log of hussars crossing the ice; no authentic references to hostilities; 21 January order of the Council of State of Holland not to resist; Stadtholder fled 18 January; oath five days later; accounts differ on ship count and details",
+         "url": "https://www.napoleon-series.org/military-info/battles/c_jonge.html"
+        }
+       ],
+       "youtube_title": "The Fleet Captured by Cavalry (1795)",
+       "youtube_description": "In January 1795, French horsemen rode across frozen ice and took a Dutch war fleet without a shot. The legend is wilder than the facts, and historians still argue about it. We tell the famous version and the careful one. Sources: https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/ https://www.napoleon-series.org/military-info/battles/c_jonge.html",
+       "hashtags": [
+        "#shorts",
+        "#history",
+        "#napoleonic",
+        "#funnyhistory",
+        "#minutemayhem"
+       ],
+       "words": 146,
+       "seconds": 62,
+       "cost": {
+        "credits": 837,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~837 ElevenLabs credits from your existing plan (one narrator take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797181898
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797181898,
+       "auto": true,
+       "credits": 837,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797181818,
@@ -4312,11 +4378,21 @@
       [
        1797181818,
        "idea selected"
+      ],
+      [
+       1797181898,
+       "script v1 ready"
+      ],
+      [
+       1797181898,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep86"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-13",
    "counter": 86,
