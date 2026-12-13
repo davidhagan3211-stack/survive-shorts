@@ -4299,7 +4299,7 @@
      "id": "ep86",
      "idea": "i81",
      "title": "The Fleet Captured by Cavalry (1795)",
-     "status": "review",
+     "status": "uploading",
      "scripts": [
       {
        "title": "The Fleet Captured by Cavalry (1795)",
@@ -4531,6 +4531,12 @@
        "auto": true,
        "credits": 837,
        "usd": 0.0
+      },
+      {
+       "kind": "publish",
+       "version": 3,
+       "at": 1797199714,
+       "privacy": "public"
       }
      ],
      "youtube": {},
@@ -4604,6 +4610,10 @@
       [
        1797199684,
        "video v3 staged after the owner's manual review (one-off; not published)"
+      ],
+      [
+       1797199714,
+       "posted v3 (public)"
       ]
      ],
      "stage": "assembly",
