@@ -326,7 +326,7 @@
   "ideas-1797152404-24": {
    "id": "ideas-1797152404-24",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797152404,
    "slot": 0,
@@ -1247,6 +1247,76 @@
      "created": 1797178089,
      "slot": 1,
      "date": "2026-12-12"
+    },
+    "i76": {
+     "title": "The Roman Empire Was Sold at an Auction. He Won.",
+     "hook": "In 193 AD, the guards who had just murdered the Emperor of Rome stood on a wall and sold the whole empire to the highest bidder.",
+     "concept": "After the Praetorian Guard murders Emperor Pertinax, they offer the throne for cash. Two rich men bid against each other, and Didius Julianus wins by promising each soldier 25,000 sesterces. Rome hates him, generals in three provinces declare themselves emperor, and Septimius Severus marches on the city. The Senate votes Julianus out after 66 days, and his bought empire ends with the bill barely paid.",
+     "why": "The hook is a literal auction, there is a bidding war with rising numbers, and the buyer's regret comes with a ticking clock. The ending, where the empire is the worst purchase ever made, lands as a punchline.",
+     "visuals": "Roman camp wall with a guard in a crested helmet acting as auctioneer, and two fat senators holding bid paddles shaped like wax tablets. Gag: a price counter that keeps rising. Gag: Julianus eating a lavish dinner while a rival army appears on the map. Gag: a 'SOLD!' stamp on a laurel crown, followed by a 'Day 66' calendar that has torn off all its pages.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 90,
+     "id": "i76",
+     "status": "offered",
+     "created": 1797178156,
+     "slot": 0,
+     "date": "2026-12-13"
+    },
+    "i77": {
+     "title": "America Passed a Law to Claim Any Island Covered in Bird Poop",
+     "hook": "In 1856, the United States made it legal for any citizen to claim a faraway island, as long as it was covered in bird poop.",
+     "concept": "Bird droppings (guano) make powerful fertiliser, so the US Guano Islands Act of 1856 lets any American who finds an unclaimed guano island claim it for the nation. Captains rush across the Pacific and Caribbean and claim about 100 islands, and some fights break out over them. The Supreme Court upholds the law in 1890. The twist is that the law is still in force, and one of the islands it claimed, Howland Island, was Amelia Earhart's destination in 1937.",
+     "why": "The hook is silly, the escalation is a race to plant flags on poop-covered rocks, and the ending ties it to a famous story the viewer already knows. It is also true that the law is still on the books.",
+     "visuals": "1850s sailing ships and sea captains with huge mutton-chop sideburns planting the Stars and Stripes in white, glistening piles. Gag: a flag-planting race with gulls dive-bombing the captains. Gag: a map where tiny islands pop up with 'USA' labels one after another. Gag: a fertiliser-sack mountain bigger than the ship. Gag: a pilot's plane circling a tiny island at the end.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 86,
+     "id": "i77",
+     "status": "offered",
+     "created": 1797178156,
+     "slot": 0,
+     "date": "2026-12-13"
+    },
+    "i78": {
+     "title": "Peter the Great Taxed Beards and Gave Receipts",
+     "hook": "In 1698, the tsar of Russia grabbed a pair of scissors at a royal feast and started cutting off his own noblemen's beards.",
+     "concept": "Peter the Great returns from Western Europe determined to modernise Russia, and he starts by shaving the nobles in person. In 1705 he turns it into law: keep your beard and pay a yearly tax, and carry a metal token reading 'the beard is a superfluous burden' as proof. Nobles, merchants and priests protest, some keep their shaved beards to be buried with them, and the tax lasts for decades.",
+     "why": "There is a visual gag in every beat, and a clear cast of the tsar against stubborn beard-owners. It escalates from scissors to taxes to tokens, and the beard token (real museum objects exist) is the payoff.",
+     "visuals": "17th-century Moscow with onion domes, a giant tsar with scissors, and boyars with huge beards clutching them like pets. Gag: a bearded man hiding behind a giant coin. Gag: tax collectors with a 'beard measuring ruler'. Gag: a nobleman putting his cut beard into his coat pocket. Gag: a rack of beard tokens on a gate.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 80,
+     "id": "i78",
+     "status": "offered",
+     "created": 1797178156,
+     "slot": 0,
+     "date": "2026-12-13"
+    },
+    "i79": {
+     "title": "He Read His Own Obituary and Changed the World",
+     "hook": "In 1888, a French newspaper announced that Alfred Nobel had died, and it called him the merchant of death.",
+     "concept": "Alfred Nobel's brother Ludvig dies in Cannes, and a newspaper mistakenly prints an obituary for Alfred, the dynamite inventor. It condemns him as someone who got rich by finding ways to kill more people faster. Shaken, Nobel rewrites his will, and when he dies in 1896 he leaves most of his fortune to fund prizes for peace, science and literature. The Nobel Prizes are first awarded in 1901.",
+     "why": "It starts with a mistake, an inventor sees how the world will remember him, and he decides to change that. The payoff is an actual prize that is still awarded, and the 'what would your obituary say' question makes people think.",
+     "visuals": "1880s Paris and Cannes, a Swedish inventor with a big beard, a newspaper boy shouting the headline, and sticks of dynamite with little faces. Gag: Nobel reading the paper and spilling his coffee in slow motion. Gag: a giant red 'DEAD' stamp that he crosses out. Gag: a will being rewritten on a huge scroll.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 72,
+     "id": "i79",
+     "status": "offered",
+     "created": 1797178156,
+     "slot": 0,
+     "date": "2026-12-13"
+    },
+    "i80": {
+     "title": "The Man Who Held His Own Funeral and Hit His Wife for Not Crying",
+     "hook": "In 1805, a self-styled Lord in Massachusetts staged his own funeral, and 3,000 people came.",
+     "concept": "Timothy Dexter, an uneducated Newburyport leather worker, gets rich by buying up worthless Continental money, calls himself 'Lord', and builds a mansion decorated with statues of himself. He writes a book called A Pickle for the Knowing Ones, with no punctuation, and in the second edition adds a page of commas and full stops so readers can 'pepper it as they please'. To see who would cry, he holds a fake funeral. His wife does not cry enough, so he beats her.",
+     "why": "A fool who keeps getting luckier, escalating self-promotion, and a funeral stunt. Some of the story is cautionary, and the punctuation page is a perfect joke. Some stories about him (like the warming pans) are folklore and would be told as 'the story goes'.",
+     "visuals": "1800s New England harbour, a man in a silly wig with cartoon statues of himself on the roof, and a mansion with wooden figures of famous people. Gag: a book where the words are crammed together and a page of loose commas flies around. Gag: a coffin with a periscope. Gag: a crowd of mourners checking their watches.",
+     "cost": "~850 ElevenLabs credits (one take, ~140 words ≈ 850 characters), $0 cash",
+     "score": 64,
+     "id": "i80",
+     "status": "offered",
+     "created": 1797178156,
+     "slot": 0,
+     "date": "2026-12-13"
     }
    },
    "batches": [
@@ -1449,7 +1519,23 @@
      "reason": "daily",
      "sent_at": 1797178089,
      "slot": 1,
-     "date": "2026-12-12"
+     "date": "2026-12-12",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1797152404-24",
+     "ids": [
+      "i76",
+      "i77",
+      "i78",
+      "i79",
+      "i80"
+     ],
+     "at": 1797178156,
+     "reason": "daily",
+     "sent_at": 1797178157,
+     "slot": 0,
+     "date": "2026-12-13"
     }
    ],
    "episodes": {
@@ -3962,7 +4048,7 @@
    "queue": [],
    "active": "ep55",
    "last_ideas_date": "2026-12-13",
-   "counter": 75,
+   "counter": 80,
    "ledger": [
     {
      "ep": "ep12",
