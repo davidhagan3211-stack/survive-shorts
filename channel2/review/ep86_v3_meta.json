@@ -1,0 +1,41 @@
+{
+ "title": "The Time Cavalry Captured a Fleet (1795)",
+ "description": "In January 1795, French hussars reached the Dutch fleet frozen into the ice at Den Helder, and the fleet was taken without a shot. The hoof-cloth and sleeping-sailors details are traditional accounts, and historians disagree on how many hussars came. Days later the crews swore to follow French orders. Sources: https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/ https://www.napoleon-series.org/military-info/battles/c_jonge.html",
+ "hashtags": [
+  "#shorts",
+  "#history",
+  "#napoleon",
+  "#1795",
+  "#funnyhistory"
+ ],
+ "sources": [
+  {
+   "claim": "Night of 23 January 1795, 8th Hussars, about 14 warships frozen in, hooves covered in cloth (traditional), no casualties, de Jonge's revisionist view",
+   "url": "https://en.wikipedia.org/wiki/Capture_of_the_Dutch_fleet_at_Den_Helder"
+  },
+  {
+   "claim": "Only known case of cavalry capturing a fleet; no shots fired; oath days later",
+   "url": "https://www.smithsonianmag.com/smart-news/only-time-history-when-bunch-men-horseback-captured-naval-fleet-180961824/"
+  },
+  {
+   "claim": "Popular account vs de Jonge; 21 January order not to resist; Stadtholder fled 18 January",
+   "url": "https://www.napoleon-series.org/military-info/battles/c_jonge.html"
+  }
+ ],
+ "issues": "Version 3 (picture redo + one unsupported narration sentence removed from the existing take; no new credits). The owner reviewed it manually (~80/100, approved for publication 2026-12-13) as a one-off exception: the automatic Claude creative review was not run for this version; technical, composition and fact checks pass. Remaining weak spot: the plank the few hussars walk up looks stiff.",
+ "gate": {
+  "pass": false,
+  "manual_owner_review": {
+   "score": 80,
+   "date": "2026-12-13",
+   "note": "one-off exception; the 75/100 automatic gate stays for all automatic productions"
+  },
+  "technical_problems": [],
+  "composition_problems": [],
+  "fact_problems": [],
+  "creative_review": "not run (owner review instead)",
+  "min_score": 75,
+  "summary": "owner manual review ~80/100; technical + composition + fact checks pass"
+ },
+ "version_note": "ep86 v3, commit 0528212"
+}

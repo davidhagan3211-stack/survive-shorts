@@ -29,6 +29,7 @@ jobs:
           git add channel2/review/pubkey.pem && git commit -q -m "c2-review-send: public key for the sealed hand-over (run ${{ github.run_id }})"
           for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
       - name: Wait for the sealed video, open it, send it
+        id: open
         env:
           STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -44,7 +45,27 @@ jobs:
           [ -f channel2/review/video.sealed ] || { echo "no sealed video arrived"; exit 1; }
           python3 channel2/review/sealed_send.py open channel2/review/video.sealed "$RUNNER_TEMP/k/priv.pem" "$RUNNER_TEMP/k/video.mp4"
           ls -la "$RUNNER_TEMP/k/video.mp4"
-          python3 channel2/review/sealed_send.py send channel2/review/request.json "$RUNNER_TEMP/k/video.mp4"
+          if [ "$(jq -r '.mode // "send"' channel2/review/request.json)" = stage ]; then
+            mkdir -p out && mv "$RUNNER_TEMP/k/video.mp4" out/video.mp4 && cp "$(jq -r .meta channel2/review/request.json)" out/meta.json
+            echo "stage=1" >> "$GITHUB_OUTPUT"
+          else
+            python3 channel2/review/sealed_send.py send channel2/review/request.json "$RUNNER_TEMP/k/video.mp4"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.open.outputs.stage == '1'
+        with:
+          name: studio-video-staged
+          path: out/
+          retention-days: 90
+      - name: Stage it in the studio (review; NOT published)
+        if: steps.open.outputs.stage == '1'
+        env:
+          STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 channel2/review/stage_version.py "$(jq -r .ep channel2/review/request.json)" out/video.mp4 out/meta.json "${{ github.run_id }}" studio-video-staged
       - name: Clean up (sealed file + public key off the branch; key destroyed with the runner)
         if: always()
         run: |
