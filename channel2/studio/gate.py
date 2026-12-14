@@ -60,10 +60,20 @@ def stick_build(out):
     return b if b.get("engine") == "stickman" else None
 
 
+def hybrid_build(out):
+    """build.json of a narrated hybrid production (channel2/stickman/hybrid), else None."""
+    try:
+        b = json.loads((Path(out) / "build.json").read_text())
+    except (OSError, ValueError):
+        return None
+    return b if b.get("engine") == "hybrid" else None
+
+
 def technical(out, slug, info=None, filt=None):
     """Defects only; never a judgement of quality. `info`/`filt` are injectable for tests."""
     video = Path(out) / "video.mp4"
     stick = stick_build(out)
+    hyb = hybrid_build(out)
     probs = []
     if not video.exists():
         return ["video.mp4 is missing"]
@@ -83,7 +93,7 @@ def technical(out, slug, info=None, filt=None):
     if abs(fps - CFG["fps"]) > 0.6:
         probs.append(f"{fps:.2f} fps, needs {CFG['fps']}")
     dur = float(d.get("format", {}).get("duration", 0) or 0)
-    lo, hi = CFG["stickman_duration_s"] if stick else CFG["duration_s"]
+    lo, hi = CFG["hybrid_duration_s"] if hyb else CFG["stickman_duration_s"] if stick else CFG["duration_s"]
     if not lo <= dur <= hi:
         probs.append(f"duration {dur:.1f} s, needs {lo}-{hi} s" + ("" if stick else " (about 60)"))
     filt = filt or (lambda args: ffmpeg_filter(video, args))
@@ -98,7 +108,13 @@ def technical(out, slug, info=None, filt=None):
     if blacks and max(blacks) > 1.5:
         probs.append(f"a black stretch of {max(blacks):.1f} s")
     film = ROOT / "channel2/stories" / slug / "film.py"
-    if stick:                      # wordless stickman (owner 2026-12-14): NO overlay, a clean validator, the sheet
+    if hyb:                        # narrated hybrid (owner 2026-12-14): NO overlay, the sheet + cover
+        if hyb.get("overlay_at") is not None:
+            probs.append("a like + subscribe overlay was added: stickman videos never have one")
+        for f in ("sheet.png", "cover.jpg", "timeline.json"):
+            if not (Path(out) / f).exists():
+                probs.append(f"{f} is missing")
+    elif stick:                    # wordless stickman (owner 2026-12-14): NO overlay, a clean validator, the sheet
         if stick.get("overlay_at") is not None:
             probs.append("a like + subscribe overlay was added: stickman videos never have one")
         try:
@@ -154,7 +170,30 @@ def stick_prompt(e, out):
     return p
 
 
+def hybrid_prompt(e, out, voice):
+    s, tl = e["scripts"][-1], json.loads((Path(out) / "timeline.json").read_text())
+    try:
+        wl = json.loads((Path(voice) / "words.json").read_text())
+        spoken = " ".join(w["w"] + (f" [{w['e']:.1f}s]" if w.get("end") else "") for w in wl)
+    except (OSError, ValueError, KeyError):
+        spoken = "(not available)"
+    shots = "\n".join(f"- {x['t0']:.1f}-{x['t1']:.1f} s: {x['desc']}" for x in tl["shots"])
+    try:
+        sfx = json.loads((Path(out) / "sfx.json").read_text())
+        sound = "no music (owner's choice); sound effects: " + ", ".join(f"{k} ({v['title']})" for k, v in sfx["sfx"].items()) + (
+            "; missing: " + ", ".join(sfx["missing"]) if sfx.get("missing") else "")
+    except (OSError, ValueError, KeyError):
+        sound = "(not available)"
+    p = (HERE / "prompts/gate_hybrid.md").read_text()
+    for k, v in {"{TITLE}": e["title"], "{NARRATION}": s.get("narration", ""), "{SPOKEN}": spoken, "{SHOTS}": shots,
+                 "{SOUND}": sound, "{OUT}": str(out), "{MIN}": str(CFG["min_creative_score"])}.items():
+        p = p.replace(k, v)
+    return p
+
+
 def review_prompt(e, slug, out, voice):
+    if hybrid_build(out):
+        return hybrid_prompt(e, out, voice)
     if stick_build(out):
         return stick_prompt(e, out)
     s = e["scripts"][-1]

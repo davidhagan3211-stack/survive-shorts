@@ -1,0 +1,92 @@
+"""Hybrid episode pipeline steps (Minute Mayhem, 2026-12-14) used by .github/workflows/c2-hybrid-demo.yml.
+
+    python3 pipeline.py storygate <episode dir> <out>   pre-production story gate (text only, BEFORE any voice credit
+                                                        or render); exit 0 pass, 1 fail, 75 Claude usage limit
+    python3 pipeline.py voiceplan <episode dir>         plan.json for free/voice.py (the narration text)
+    python3 pipeline.py finish <episode dir> <out>      build.json, meta.json, episode.json (for gate.py), credits
+    python3 pipeline.py send <out>                      the MP4 + gate verdicts PRIVATELY to the owner on Telegram
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "channel2/studio"))
+
+
+def plan(ep):
+    return json.loads((Path(ep) / "shots.json").read_text())
+
+
+def narration(p):
+    return re.sub(r"\s+", " ", re.sub(r"\[[^\]]*\]", "", p["voice_text"])).strip()
+
+
+def storygate(ep, out):
+    from ai import ClaudeAI, ClaudeLimit
+    p, o = plan(ep), Path(out); o.mkdir(parents=True, exist_ok=True)
+    caps = {c["at"]: " ".join(x for x in c["cap"] if x) for c in p["caps"]}
+    story = {"title": p["title"], "logline": p["logline"], "on_screen_label": p["fiction"],
+             "narration": re.split(r"(?<=[.!?])\s+", narration(p)),
+             "shots": [f'[from "{s["at"]}"] {s["desc"]}' for s in p["shots"]],
+             "captions": [f'[from "{k}"] {v}' for k, v in caps.items()],
+             "audio": "narrator Joey (ElevenLabs) at 1.0x, deadpan; NO music (owner's choice); realistic licensed sound "
+                      "effects: " + ", ".join(sorted({x["id"] for x in p.get("sfx", [])}))}
+    try:
+        v = ClaudeAI(max_turns=20, timeout=900).story_gate(story)
+    except ClaudeLimit as e:
+        print("Claude usage limit:", e); sys.exit(75)
+    (o / "story_gate.json").write_text(json.dumps(v, indent=1, ensure_ascii=False))
+    print(json.dumps(v, indent=1, ensure_ascii=False))
+    sys.exit(0 if v["pass"] else 1)
+
+
+def voiceplan(ep):
+    p = plan(ep)
+    (Path(ep) / "plan.json").write_text(json.dumps({"title": p["title"], "voice_text": p["voice_text"]}, indent=1))
+
+
+def finish(ep, out):
+    p, o = plan(ep), Path(out)
+    sfx = json.loads((o / "sfx.json").read_text()) if (o / "sfx.json").exists() else {"sfx": {}}
+    credits = "\n".join(f"Sound: {v['credit']}" for v in sfx["sfx"].values())
+    (o / "build.json").write_text(json.dumps({"engine": "hybrid", "episode": Path(ep).name, "overlay_at": None,
+                                              "music": None, "sfx": list(sfx["sfx"])}, indent=1))
+    (o / "meta.json").write_text(json.dumps({
+        "title": p["title"][:100],
+        "description": f"{p['fiction']}. {p['logline']}\n\nNarration: AI voice. Animation: Minute Mayhem.\n{credits}",
+        "hashtags": ["#shorts", "#animation", "#story"], "private_demo": True}, indent=1, ensure_ascii=False))
+    (o / "episode.json").write_text(json.dumps({"title": p["title"], "notes": [],
+                                                "scripts": [{"narration": narration(p), "plan": [s["desc"] for s in p["shots"]]}]}, indent=1))
+
+
+def send(out):
+    from tg import Telegram
+    o, t = Path(out), Telegram()
+    chat = os.environ.get("STUDIO_ADMIN_ID") or os.environ["TELEGRAM_CHAT_ID"]
+    sg = json.loads((o / "story_gate.json").read_text()) if (o / "story_gate.json").exists() else {}
+    g = json.loads((o / "gate.json").read_text()) if (o / "gate.json").exists() else {}
+    sfx = json.loads((o / "sfx.json").read_text()) if (o / "sfx.json").exists() else {"sfx": {}, "missing": []}
+    rep = json.loads((o / "report.json").read_text()) if (o / "report.json").exists() else {}
+    cap = (f"🗝️ MINUTE MAYHEM · PRIVATE demo (nothing published)\nThe Snowplough Driver · hybrid, narrated, no music\n"
+           f"Story gate: {'PASS' if sg.get('pass') else 'FAIL'} ({sg.get('score', '?')}/100)\n"
+           f"Final gate: {'PASS' if g.get('pass') else 'FAIL'} ({g.get('creative_score', '?')}/100, bar 75)")
+    t.send_file(chat, "video", str(o / "video.mp4"), cap[:1000])
+    probs = g.get("technical_problems", []) + g.get("creative_problems", []) + g.get("fact_problems", [])
+    lines = [f"🗝️ Demo details", f"Final gate summary: {g.get('summary') or g.get('error', '?')}"]
+    if probs:
+        lines.append("Problems the reviewer named:\n- " + "\n- ".join(probs[:8]))
+    lines.append("Sound effects (licence checked per file): " + "; ".join(f"{k}: {v['licence']}" for k, v in sfx["sfx"].items())
+                 + (f" · not found: {', '.join(sfx['missing'])}" if sfx.get("missing") else ""))
+    if rep:
+        lines.append(f"Cost: $0 cash · ElevenLabs {rep.get('elevenlabs_credits', '?')} credits · render {rep.get('render_min', '?')} min")
+    lines.append("Reply to Claude in your session with what you think. Nothing is uploaded or merged without your approval.")
+    t.send(chat, "\n".join(lines)[:3900])
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    {"storygate": lambda: storygate(a[1], a[2]), "voiceplan": lambda: voiceplan(a[1]),
+     "finish": lambda: finish(a[1], a[2]), "send": lambda: send(a[1])}[a[0]]()

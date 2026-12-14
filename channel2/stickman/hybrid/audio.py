@@ -1,0 +1,121 @@
+"""Hybrid episode audio (Minute Mayhem, 2026-12-14): realistic sound effects + the narration, NO music (owner, option 1).
+
+    python3 audio.py fetch <episode dir> <work dir>     -> work/sfx/<id>.wav + work/sfx.json (licence per file)
+    python3 audio.py mix <episode dir> <work dir> <out dir>   -> out/audio.wav (voice + SFX at the timeline's times)
+
+Sound effects come from Freesound via the Openverse API (no key). Each file's licence is read from the item and
+re-checked here: CC0 or CC BY only (share-alike, non-commercial, no-derivatives and sampling+ are refused). The title
+must match the sound asked for, and the length must fit, so a wrong recording is not used just because it is free.
+"""
+import json
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+from pathlib import Path
+
+UA = "minute-mayhem-hybrid/1.0 (GitHub Actions)"
+# id -> (single-word/short queries tried in order, title regex, min s, max s)
+WANT = {
+    "wind": (["blizzard", "wind", "storm wind"], r"wind|blizzard|storm|gust", 12, 600),
+    "birds": (["birds", "birdsong", "morning birds"], r"bird|chirp|dawn|morning|song", 10, 600),
+    "beep": (["beep", "error", "alarm beep"], r"beep|error|alarm|bleep", 0.2, 5),
+    "horn": (["horn", "car horn", "honk"], r"horn|honk", 0.3, 6),
+    "siren": (["siren", "ambulance"], r"siren|ambulance", 2, 60),
+    "vibrate": (["vibrate", "vibration", "phone vibrate"], r"vibrat|buzz", 0.3, 10),
+    "engine": (["diesel", "truck engine", "engine idle"], r"diesel|truck|engine|idle|lorry", 6, 600),
+    "scrape": (["plow", "snow shovel", "scrape"], r"plow|plough|shovel|scrap|snow", 2, 300),
+    "cash": (["cash register", "coins", "money"], r"cash|register|coin|money|till", 0.3, 6),
+    "clunk": (["thud", "clunk", "metal hit"], r"thud|clunk|knock|bang|metal|hit", 0.15, 4),
+}
+OK = re.compile(r"^(cc0|by)$")
+
+
+def curl(url, dst=None, tries=3):
+    for k in range(tries):
+        r = subprocess.run(["curl", "-sL", "--fail", "--max-time", "90", "-A", UA] + (["-o", str(dst)] if dst else []) + [url],
+                           capture_output=True)
+        if r.returncode == 0:
+            return r.stdout
+        time.sleep(4 * (k + 1))
+    raise RuntimeError(f"download failed ({r.returncode}): {url[:90]}")
+
+
+def length(f):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 0.0
+
+
+def fetch(ep, work):
+    plan = json.loads((Path(ep) / "shots.json").read_text())
+    need = sorted({x["id"] for x in plan.get("sfx", [])})
+    d = Path(work) / "sfx"; d.mkdir(parents=True, exist_ok=True)
+    got, missing = {}, []
+    for sid in need:
+        qs, rx, lo, hi = WANT[sid]
+        pick = None
+        for q in qs:
+            url = ("https://api.openverse.org/v1/audio/?page_size=20&source=freesound&license=cc0,by&mature=false&q=" + urllib.parse.quote(q))
+            try:
+                rows = json.loads(curl(url)).get("results", [])
+            except Exception as e:
+                print("openverse:", q, e); continue
+            for r in rows:
+                lic, dur, title = str(r.get("license", "")).lower(), (r.get("duration") or 0) / 1000, str(r.get("title", ""))
+                text = title + " " + " ".join(t.get("name", "") for t in r.get("tags") or [])
+                if not OK.match(lic) or not re.search(rx, title, re.I) or not (lo <= dur <= hi) or not r.get("url"):
+                    continue
+                raw = d / f"{sid}.src"
+                try:
+                    curl(r["url"], raw)
+                except Exception as e:
+                    print("download:", title, e); continue
+                wav = d / f"{sid}.wav"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ac", "2", "-ar", "48000", str(wav)], check=False)
+                if length(wav) < min(lo, 0.15):
+                    continue
+                lname = "CC0 1.0" if lic == "cc0" else f"CC BY {r.get('license_version', '')}".strip()
+                pick = {"id": sid, "title": title, "creator": r.get("creator"), "licence": lname, "licence_url": r.get("license_url"),
+                        "page": r.get("foreign_landing_url"), "seconds": round(length(wav), 2), "query": q, "tags": text[:160],
+                        "credit": f'"{title}" by {r.get("creator")} ({r.get("foreign_landing_url")}), {lname}'}
+                break
+            if pick:
+                break
+            time.sleep(1.5)
+        if pick:
+            got[sid] = pick; print(f"sfx {sid}: {pick['title']} ({pick['licence']}, {pick['seconds']} s)")
+        else:
+            missing.append(sid); print(f"sfx {sid}: NOT FOUND (left out)")
+    (Path(work) / "sfx.json").write_text(json.dumps({"sfx": got, "missing": missing}, indent=1))
+
+
+def mix(ep, work, out):
+    tl = json.loads((Path(out) / "timeline.json").read_text())
+    S = json.loads((Path(work) / "sfx.json").read_text())["sfx"]
+    end = tl["end"]
+    ins, chains, labels = ["-i", str(Path(ep) / "vo.mp3")], [f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={end}[v]"], ["[v]"]
+    n = 1
+    for i, c in enumerate(tl["sfx"]):
+        if c["id"] not in S:
+            continue
+        f = Path(work) / "sfx" / f"{c['id']}.wav"; L = length(f)
+        if c.get("t_end") is not None:            # a bed: loop/trim to the span, fade in and out
+            span = max(0.5, c["t_end"] - c["t"]); fade = min(0.8, span / 3)
+            ins += ["-stream_loop", "-1", "-i", str(f)]
+            chain = f"[{n}:a]atrim=0:{span:.3f},asetpts=N/SR/TB,afade=t=in:d={fade:.2f},afade=t=out:st={span - fade:.3f}:d={fade:.2f}"
+        else:                                     # a one-shot at its word
+            ins += ["-i", str(f)]; mx = min(L, c.get("max", 4))
+            chain = f"[{n}:a]atrim=0:{mx:.3f},asetpts=N/SR/TB,afade=t=out:st={max(0, mx - 0.15):.3f}:d=0.15"
+        ms = int(c["t"] * 1000)
+        chains.append(chain + f",volume={c.get('gain', -12)}dB,adelay={ms}|{ms}[s{i}]"); labels.append(f"[s{i}]"); n += 1
+    fc = ";".join(chains) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,atrim=0:{end},loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", fc, "-map", "[a]", "-ar", "48000", str(Path(out) / "audio.wav")], check=True)
+    print("audio.wav:", round(length(Path(out) / "audio.wav"), 2), "s;", len(labels) - 1, "sound cues")
+
+
+if __name__ == "__main__":
+    {"fetch": lambda: fetch(*sys.argv[2:4]), "mix": lambda: mix(*sys.argv[2:5])}[sys.argv[1]]()

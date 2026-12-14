@@ -1,0 +1,103 @@
+# Minute Mayhem HYBRID demo (owner approved SNOWPLOUGH.md + "make the demo now", 2026-12-14): ONE private e2e run.
+#   story gate (text, before any credit) -> narration (Joey, 1.0x) -> render (2D cards in the 3D kit) -> licensed SFX
+#   (no music, owner) -> mux -> final gate (technical + independent Claude review, 75) -> MP4 PRIVATELY on Telegram.
+#   No YouTube, no studio state. Triggered only by a push changing the request file on the working branch.
+name: c2-hybrid-demo
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/hybrid/snowplough/request.json"]
+permissions:
+  contents: read
+concurrency:
+  group: c2-studio-produce
+  cancel-in-progress: false
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  EP: channel2/stickman/hybrid/snowplough
+  H: channel2/stickman/hybrid
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Tools (Claude Code, ffmpeg, Chromium, three.js; all free)
+        run: |
+          set -euo pipefail
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          npm install -g @anthropic-ai/claude-code
+          (cd lab/threejs && npm ci --no-audit --no-fund)
+          (cd $H && npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install --with-deps chromium)
+          mkdir -p out "$RUNNER_TEMP/log"
+      - name: Pre-production story gate (text only; nothing is voiced or rendered unless it passes)
+        run: |
+          set -uo pipefail
+          python3 $H/pipeline.py storygate $EP out 2>&1 | tee "$RUNNER_TEMP/log/storygate.txt"; rc=${PIPESTATUS[0]}
+          [ "$rc" = 0 ] || { echo "::error::story gate did not pass (rc $rc)"; exit 1; }
+      - name: Narration (Joey, 1.0x; real balance checked first)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -euo pipefail
+          python3 $H/pipeline.py voiceplan $EP
+          NEED=$(python3 -c "import json;print(len(json.load(open('$EP/plan.json'))['voice_text']))")
+          python3 channel2/studio/credits.py check "$NEED"
+          export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
+          export ELEVENLABS_SETTINGS='{"stability": 0.5, "speed": 1.0}'
+          python3 free/voice.py $EP | tee "$RUNNER_TEMP/log/voice.txt"
+      - name: Render (frames in 3 parallel pages; cover + review sheet)
+        run: |
+          set -euo pipefail
+          s=$(date +%s); node $H/render.mjs $EP out --pages 3
+          echo "RENDER_S=$(( $(date +%s) - s ))" >> "$GITHUB_ENV"
+      - name: Sound (licensed SFX, no music) + mux
+        run: |
+          set -euo pipefail
+          python3 $H/audio.py fetch $EP "$RUNNER_TEMP/aud" && cp "$RUNNER_TEMP/aud/sfx.json" out/sfx.json
+          python3 $H/audio.py mix $EP "$RUNNER_TEMP/aud" out
+          ffmpeg -v error -y -i out/silent.mp4 -i out/audio.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/video.mp4
+          cp $EP/words.json out/words.json; rm -rf out/frames
+          python3 $H/pipeline.py finish $EP out
+      - name: Final quality gate (technical + independent Claude review; 75/100)
+        run: |
+          set -uo pipefail
+          VERIFY_EPISODE=out/episode.json python3 channel2/studio/gate.py verify snowplough out $EP 2> >(tee "$RUNNER_TEMP/log/gate.txt" >&2) || true
+          python3 - <<'PY'
+          import json, os, glob, time, re
+          recs = []
+          for f in glob.glob(os.environ["RUNNER_TEMP"] + "/log/*.txt"):
+              for l in open(f, errors="ignore"):
+                  if "CLAUDE_USAGE " in l:
+                      recs.append(json.loads(l.split("CLAUDE_USAGE ", 1)[1]))
+          v = open(os.environ["RUNNER_TEMP"] + "/log/voice.txt").read()
+          m = re.search(r"(\d+) credits", v)
+          rep = {"cash_usd": 0, "elevenlabs_credits": int(m[1]) if m else None, "render_min": round(int(os.environ.get("RENDER_S", 0)) / 60, 1),
+                 "total_min": round((time.time() - int(os.environ["T0"])) / 60, 1), "claude_passes": len(recs)}
+          json.dump(rep, open("out/report.json", "w"), indent=1); print(rep)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hybrid-demo
+          path: out/
+          retention-days: 30
+      - name: Send the MP4 privately (owner review)
+        run: python3 $H/pipeline.py send out
+      - name: Failure notice (private)
+        if: failure()
+        run: |
+          python3 -c "
+          import os,sys,json;sys.path.insert(0,'channel2/studio');from tg import Telegram
+          m='🗝️ MINUTE MAYHEM · The private Snowplough demo run stopped: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}'
+          if os.path.exists('out/story_gate.json'):
+              v=json.load(open('out/story_gate.json'))
+              if not v.get('pass'): m+='\nThe pre-production story gate failed it ('+str(v.get('score'))+'/100; failed: '+(', '.join(v.get('hard_fails',[])) or 'score')+'). Nothing was voiced or rendered.\n'+str(v.get('notes',''))[:1500]
+          Telegram().send(os.environ.get('STUDIO_ADMIN_ID') or os.environ['TELEGRAM_CHAT_ID'],m)" || true

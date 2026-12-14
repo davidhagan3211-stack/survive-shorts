@@ -5,6 +5,7 @@ import { THREE, V, PI, rng, mk, toon, texMat, canvasTex, at } from '/lab/threejs
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export const K = { night: false };
+export const TICK = [];   // per-frame animators f(t seconds into the shot), cleared by the shot builder
 export const rbox = (w, h, d, r = 0.08) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 export const cyl = (a, b, h, n = 20) => new THREE.CylinderGeometry(a, b, h, n);
 const basic = (color, o = {}) => new THREE.MeshBasicMaterial({ color, toneMapped: false, ...o });
@@ -132,11 +133,11 @@ export function robot(o = {}) {   // the autonomous plough: white + blue, lidar 
   const g = new THREE.Group();
   g.add(profile([[-1.8, 0.45], [1.6, 0.45], [1.75, 1.05], [1.2, 1.55], [-1.6, 1.6], [-1.8, 1.2]], 2.0, 0xd5dde8, 0.12));
   add(g, mk(rbox(3.0, 0.3, 2.06, 0.04), 0x2d6fd6, { ol: 0 }), -0.1, 0.85, 0); add(g, mk(rbox(3.0, 0.12, 2.06, 0.03), 0xffb21a, { ol: 0 }), -0.1, 1.25, 0);
-  add(g, mk(new THREE.SphereGeometry(0.28, 18, 10, 0, 2 * PI, 0, PI / 2), 0x222228), -0.2, 1.6, 0);
+  add(g, mk(new THREE.SphereGeometry(0.28, 18, 10, 0, 2 * PI, 0, PI / 2), 0x222228), -0.75, 1.7, 0);
   add(g, mk(rbox(0.12, 0.12, 1.4, 0.03), 0x111114, { ol: 0 }), 1.55, 1.15, 0);
   for (const z of [-0.45, 0, 0.45]) lamp(g, 1.62, 1.15, z, 0x6fe3ff, 0.05);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.5), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('err', 256, 128, (c, w, h) => { c.fillStyle = '#c01818'; c.fillRect(0, 0, w, h); c.fillStyle = '#fff'; c.font = '900 50px Inter, sans-serif'; c.textAlign = 'center'; c.fillText('ERROR', w / 2, 66); c.font = '700 22px Inter, sans-serif'; c.fillText('ROUTE NOT FOUND', w / 2, 104); }) }));
-  scr.rotation.x = -PI / 2; scr.rotation.z = -PI / 2; add(g, scr, 0.2, 1.62, 0);
+  scr.rotation.x = -PI / 2; scr.rotation.z = PI / 2; add(g, scr, 0.35, 1.745, 0);
   const bl = mk(rbox(0.16, 0.7, 2.8, 0.04), 0x2d6fd6); bl.rotation.y = 0.2; add(g, bl, 2.2, 0.5, 0);
   for (const x of [-1.1, 1.0]) for (const s of [-1, 1]) wheel(g, x, 0.42, s * 0.92, 0.42, 0.34, 0x2d6fd6);
   shadowBlob(g, 4.6, 2.8);
@@ -247,7 +248,10 @@ export function snowfall(scene, cam, o = {}) {   // two layers: near big soft fl
     for (let i = 0; i < n; i++) { const d = 1.5 + r() * depth, s = (r() - 0.5) * spread * (0.3 + d / depth), u = (r() - 0.4) * spread * 1.4 * (0.3 + d / depth);
       const q = cam.position.clone().addScaledVector(f, d).addScaledVector(side, s); q.y += u; p.set([q.x, q.y, q.z], i * 3); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3));
-    scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size, map: TX.flake(), transparent: true, depthWrite: false, color: 0xffffff, opacity: o.opacity ?? 0.95, toneMapped: false }))); };
+    scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size, map: TX.flake(), transparent: true, depthWrite: false, color: 0xffffff, opacity: o.opacity ?? 0.95, toneMapped: false })));
+    const base = p.slice(), span = spread * 1.4 * 1.3, fall = (o.fall ?? 1.4) * (size > 0.05 ? 1 : 1.6), wind = o.wind ?? 0.5, ph = new Float32Array(n).map(() => r() * 6.28);
+    TICK.push(t => { for (let i = 0; i < n; i++) { const k = i * 3; let dy = (t * fall) % span; let y = base[k + 1] - dy; if (y < base[k + 1] - span / 2) y += span;
+      p[k] = base[k] + wind * t + Math.sin(t * 1.3 + ph[i]) * 0.15; p[k + 1] = y; } geo.attributes.position.needsUpdate = true; }); };
   mk1(o.far ?? 2600, o.spread ?? 30, o.depth ?? 60, 0.09, 21); mk1(o.near ?? 90, 5, 6, 0.045, 22);
 }
 export function headBeam(scene, from, to, o = {}) {   // a headlight: spot light + a soft additive cone

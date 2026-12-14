@@ -74,6 +74,10 @@
      45,
      80
     ],
+    "hybrid_duration_s": [
+     30,
+     50
+    ],
     "stickman_duration_s": [
      20,
      40
