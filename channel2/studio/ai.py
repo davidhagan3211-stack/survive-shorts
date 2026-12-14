@@ -358,6 +358,20 @@ def gate_verdict(v, min_score=GATE_MIN):
             "notes": v.get("notes", ""), "reasons": {k: (v.get("checks", {}).get(k) or v.get(k) or {}).get("note", "") for k in fails}}
 
 
+
+def combine_verdicts(vs, min_score=GATE_MIN):
+    """Several independent reviews -> one verdict, computed here: the MEDIAN score; a check (or would_watch) fails only
+    if a majority of reviews fail it; pass = no majority fail and median >= the bar. Every review is kept."""
+    one = [gate_verdict(v, min_score) for v in vs]
+    scores = sorted(x["score"] for x in one)
+    med = scores[len(scores) // 2] if len(scores) % 2 else (scores[len(scores) // 2 - 1] + scores[len(scores) // 2]) / 2
+    keys = GATE_CHECKS + ["would_watch"]
+    fails = [k for k in keys if sum(k in x["hard_fails"] for x in one) * 2 > len(one)]
+    reasons = {k: " | ".join(x["reasons"][k] for x in one if k in x["reasons"]) for k in fails}
+    return {"pass": not fails and med >= min_score, "hard_fails": fails, "score": med, "scores": [x["score"] for x in one],
+            "notes": "\n".join(f"Review {i + 1} ({x['score']}): {x['notes']}" for i, x in enumerate(one)),
+            "reasons": reasons, "reviews": one}
+
 def _gate_prompt(mode, material):
     return (HERE / "prompts/story_gate.md").read_text().replace("{MODE}", mode).replace("{MATERIAL}", material)
 
@@ -440,10 +454,14 @@ class ClaudeAI:
         mat = "THE 5 IDEAS:\n" + json.dumps([{"index": i + 1, **{k: x.get(k) for k in ("title", "hook", "concept", "why", "visuals")}} for i, x in enumerate(ideas)], ensure_ascii=False, indent=1)
         return self.run("idea-gate", _gate_prompt("idea (judge each idea as a pitch)", mat), IDEA_GATE_SCHEMA, lambda o: [], repairs=1)["verdicts"]
 
-    def story_gate(self, story):
-        """story = {logline, narration (list of lines), shots (list), audio}; returns gate_verdict(...)."""
+    def story_gate(self, story, n=3):
+        """story = {logline, narration (list of lines), shots (list), audio}. Owner 2026-12-14: one review is too noisy
+        (the same script scored 64-74), so n independent reviews are combined by combine_verdicts (median score,
+        a check fails only if most reviews fail it)."""
         mat = "THE STORY (narration script + shot list + audio plan):\n" + json.dumps(story, ensure_ascii=False, indent=1)
-        return gate_verdict(self.run("story-gate", _gate_prompt("story (the full script and storyboard)", mat), STORY_GATE_SCHEMA, lambda o: [], repairs=1)["verdict"])
+        vs = [self.run(f"story-gate-{i + 1}", _gate_prompt("story (the full script and storyboard)", mat), STORY_GATE_SCHEMA,
+                       lambda o: [], repairs=1)["verdict"] for i in range(n)]
+        return combine_verdicts(vs)
 
     def ideas(self, c, cfg, note="", draft=None):
         p = (HERE / ("prompts/ideas_stickman.md" if engine(cfg) == "stickman" else "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")

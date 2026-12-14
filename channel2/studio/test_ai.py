@@ -184,3 +184,22 @@ def test_story_gate_verdict():
 
 test_story_gate_verdict()
 print("story gate OK")
+
+
+def test_combine_verdicts():
+    import ai as A
+    ok = {"checks": {k: {"ok": True, "note": ""} for k in A.GATE_CHECKS}, "would_watch": {"ok": True, "note": ""}, "score": 80, "notes": "n"}
+    def v(score, fail=None):
+        x = json.loads(json.dumps(ok)); x["score"] = score
+        if fail: x["checks"][fail] = {"ok": False, "note": "bad " + fail}
+        return x
+    c = A.combine_verdicts([v(64, "logic"), v(78), v(81)])          # one outlier review cannot fail it
+    assert c["pass"] and c["score"] == 78 and c["hard_fails"] == [] and c["scores"] == [64, 78, 81]
+    c = A.combine_verdicts([v(90, "payoff"), v(88, "payoff"), v(95)])  # a majority fail always fails
+    assert not c["pass"] and c["hard_fails"] == ["payoff"] and "bad payoff" in c["reasons"]["payoff"]
+    c = A.combine_verdicts([v(74), v(72), v(99)])                    # one generous review cannot pass it
+    assert not c["pass"] and c["score"] == 74
+
+
+test_combine_verdicts()
+print("combine OK")

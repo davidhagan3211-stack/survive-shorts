@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-14: MM story gate: owner chose a steadier gate (option 3): 3 independent reviews, median score, a check fails only if most reviews fail it (ai.combine_verdicts). Snowplough v1-v4 scored 64/72/74/66 on single reviews.
 - 2026-12-14: MM: owner APPROVED hybrid/SNOWPLOUGH.md (script + storyboard) as written; next = ONE private e2e demo, no music, narration + licensed SFX, private to Telegram only.
 - 2026-12-14: MM music: owner chose option 1 = no music for now; the Snowplough demo uses narration + realistic licensed SFX only; music can be added later.
 - 2026-12-14: MM music: owner rejected the Openverse breakbeat batch too and declined a wider batch ("Neither"); stop automated music searches. Remaining options: no music (voice + SFX) or the owner picks from the YouTube Audio Library.
