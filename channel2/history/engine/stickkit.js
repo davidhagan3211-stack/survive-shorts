@@ -6,6 +6,7 @@
 // The floor line is y = 1600 everywhere; the camera sees x = 0..W (W = world.w) and some margin around it.
 import { rng } from './style.js';
 import { clamp, lerp, ease } from './kit.js';
+import { GRAY_KITS, GRAY_POST, GRAY_KINDS } from './stickgray.js';
 import { skyGrad, sun, clouds, skyline, haze, lightPool, lightShaft, rimGlow, bunting } from './stickset.js';
 
 const FY = 1600, TAU = Math.PI * 2, INK = '#1b1d2a';
@@ -83,8 +84,11 @@ const KITS = {
     c.fillStyle = '#ff5ac8'; c.fillRect(X0, FY - 4, X1 - X0, 8);
   },
 };
+Object.assign(KITS, GRAY_KITS);                                 // the approved grayscale worlds (stickgray.js)
 export const KIT_KINDS = Object.keys(KITS);
-export function kit(c, kind, W, t) { (KITS[kind] || KITS.kitchen)(c, W, t); }
+export { GRAY_KINDS };
+export function kit(c, kind, W, t, w) { (KITS[kind] || KITS.kitchen)(c, W, t, w); }
+export function kitPost(c, kind, W, t, w) { if (GRAY_POST[kind]) GRAY_POST[kind](c, W, t, w || {}); }
 
 // ------------------------------------------------------------------ solid furniture (stand on top: y = floor - h)
 export const SOLIDS = ['box', 'wall', 'crate', 'counter', 'fridge', 'table', 'desk', 'pillar', 'machine', 'bench', 'hurdle', 'stack'];

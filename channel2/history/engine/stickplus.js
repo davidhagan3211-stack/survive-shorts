@@ -24,9 +24,18 @@ export const CAST = {
   hush: { name: 'Hush', role: 'mysterious', h: 1.05, sig: 'think',
           style: { solid: true, ink: '#120e1c', farInk: '#2a2140', headCol: '#2b2340', scarf: false, tuft: false, coat: '#3a2d5c', eyes: 'glow', eyeCol: '#7df9ff', bulk: 0.78, knockout: 'rgba(200,190,255,0.9)', koW: 0.02 },
           gait: { lift: 0.15, bob: 0, arm: 0.2, lean: 0.02, wind: 0.8 }, react: { fall: null, bonk: null, win: null, lose: null, see: null } },
+  // ---- the APPROVED simple cast (owner, 2026-12-14; channel2/stickman/simple/cast_sheet_v2.jpg). Pip/Vex/Bo/Hush above are archived.
+  sam:  { name: 'Sam', role: 'hero', h: 1, sig: 'idea', style: { skin: 'simple', shirt: '#e5762f', hair: 'curl' },
+          gait: {}, react: { fall: 'sweat', bonk: 'stars', win: 'hearts', lose: 'sweat', see: '!' } },
+  lou:  { name: 'Lou', role: 'rival', h: 1.16, sig: 'proud', style: { skin: 'simple', shirt: null, tie: '#2c3e70', hair: 'none', shr: 0.9 },
+          gait: { lean: 0.04, tilt: -0.08, arm: 0.7, bob: 0.6, lift: 1.1 }, react: { fall: 'anger', bonk: 'anger', win: '!', lose: 'anger', see: '?' } },
+  mia:  { name: 'Mia', role: 'friend', h: 0.9, sig: 'laugh', style: { skin: 'simple', shirt: '#3c9a6a', hair: 'pony', tieCol: '#e0b43a', shr: 1.04 },
+          gait: { bob: 1.3, arm: 1.2, stride: 0.9 }, react: { fall: 'sweat', bonk: 'stars', win: 'hearts', lose: '?', see: '!' } },
+  gus:  { name: 'Gus', role: 'friend', h: 0.96, sig: 'think', style: { skin: 'simple', shirt: '#3d6db3', hair: 'tuft', glasses: true, shr: 1.1 },
+          gait: { bob: 0.8, lift: 0.7, arm: 0.8, stride: 0.85, lean: -0.02 }, react: { fall: '?', bonk: 'stars', win: '!', lose: 'sweat', see: '?' }, late: 0.25 },
   clone: { name: 'clone', role: 'extra', h: 1, style: { ...LOOK.clone }, sig: 'wave', gait: {}, react: { fall: 'sweat', bonk: 'stars', win: 'hearts', lose: 'sweat', see: '!' } },
 };
-CAST.hero = CAST.pip;
+CAST.hero = CAST.sam;   // the approved hero (Pip is archived)
 // gait options for a character: the base gait with the character's offsets (lean, tilt) and multipliers (the rest)
 export function gaitFor(look, name, op = {}) {
   const g = GAIT_TABLE[name], m = (CAST[look] || CAST.pip).gait, o = {};

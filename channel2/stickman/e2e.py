@@ -20,8 +20,8 @@ if step == "plan":
     t0 = time.time()
     claude = ai.ClaudeAI(max_turns=12, timeout=1200)
     claude.RESEARCH_TOOLS = "Read"                        # LIBRARY.md only: no web research for fiction
-    ideas = claude.ideas({"episodes": {}, "ideas": {}}, cfg, note="the first episode of the new series: introduce Pip, "
-                         "a rival or friend, and end on a hook for the series")
+    ideas = claude.ideas({"episodes": {}, "ideas": {}}, cfg, note="the first episode of the new series in the approved simple style: introduce Sam and "
+                         "one or two of Lou, Mia, Gus in a relatable situation with a strong visual punchline")
     top = max(ideas, key=lambda i: i["score"])
     ep = {"id": "e2e", "title": top["title"], "idea": top, "scripts": [], "notes": []}
     s = claude.script(top, ep)

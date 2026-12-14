@@ -35,7 +35,7 @@
    "engine": "stickman",
    "_engine_doc": "stickman = original wordless stickman animation (owner pivot 2026-12-14; c2-stick-produce.yml, channel2/stickman/, 0 credits, no overlay). history = the code-drawn 2D history engine in channel2/history (user, 2026-12-10: historical stories replace the what-if format; plates and the puppet film are not used). Anything else = the old what-if puppet pipeline.",
    "history_extra": [
-    "STICKMAN: The Donut on the Fridge (the reference episode: Pip, Vex, Bo, Hush; kitchen; donut; mid-air snatch; Hush steals it through a portal)",
+    "STICKMAN: The Last Donut (the reference episode: Sam, Lou, Gus, Mia; house; donut on the fridge; a lift-and-throw snatch; Mia walks off with it)",
     "STICKMAN: The Last Cookie on the Top Shelf (test story)",
     "HISTORY: The Defenestration of Prague (1618) - already uploaded by the user, never make it again",
     "HISTORY: The Pig War (1859) - demo made",

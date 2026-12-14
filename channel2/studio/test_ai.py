@@ -129,8 +129,8 @@ def test_repair():
 
 
 def test_stickman():
-    good = {"title": "Pip vs. the Gravity Button", "plan": [f"{k * 3} s: Pip does beat {k}" for k in range(9)], "kit": "lab",
-            "cast": ["pip", "hush"], "key_object": "remote", "youtube_title": "Pip vs. the Gravity Button",
+    good = {"title": "Sam and the Last Donut", "plan": [f"{k * 3} s: Sam does beat {k}" for k in range(9)], "kit": "house",
+            "cast": ["sam", "mia"], "key_object": "donut", "youtube_title": "Sam and the Last Donut",
             "youtube_description": "Pip finds a button. Original stickman animation.", "hashtags": ["#shorts"]}
     assert check_stick_script(good) == []
     assert check_stick_script({**good, "cast": ["vex", "bo"]})                       # Pip must be in it
@@ -140,7 +140,7 @@ def test_stickman():
     try:
         s = ClaudeAI(runner=lambda p, sch, t, n: json.dumps({"structured_output": good, "num_turns": 2, "usage": {}})).script(
             {"title": good["title"]}, {"id": "ep1", "scripts": []})
-        assert s["engine"] == "stickman" and s["narration"] == "" and s["voice_text"] == "" and s["kit"] == "lab"
+        assert s["engine"] == "stickman" and s["narration"] == "" and s["voice_text"] == "" and s["kit"] == "house"
     finally:
         AI.engine = old
     print("stickman ok")

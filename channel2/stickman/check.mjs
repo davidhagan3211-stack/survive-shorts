@@ -4,16 +4,16 @@
 // grounded actor (floor, solid prop tops, platforms, ceilings for upside-down actors).
 // QUALITY LINT (Stage 2; also errors unless --lenient, the writer must clear them): >= 2 camera kinds, >= 3 music
 // cues, a reaction after every fall, item times as labels, >= 1 side character, an opening shot that is not a plain
-// wide, no overlay / CTA / on-screen text, a key object, the recurring hero (Pip).
+// wide, no overlay / CTA / on-screen text, a key object, the recurring hero (Sam), the approved cast + grayscale worlds (owner 2026-12-14).
 import fs from 'fs';
 import { compile, FY } from '../history/engine/stickscript.js';
 import { joints, camProxy } from '../history/engine/stickplus.js';
 import { SOLIDS } from '../history/engine/stickkit.js';
 
 const file = process.argv[2], S = JSON.parse(fs.readFileSync(file, 'utf8')), P = compile(S), E = [...P.errs], W = [], Q = [], TINY = [];
-const isHero = c => ['hero', 'pip', undefined].includes(c.look);
+const isHero = c => ['hero', 'sam', undefined].includes(c.look);
 const heroId = process.argv.includes('--hero') ? process.argv[process.argv.indexOf('--hero') + 1] : (S.cast || []).find(isHero)?.id;
-if (!heroId || !P.cast[heroId]) E.push('no hero in cast (look "pip")');
+if (!heroId || !P.cast[heroId]) E.push('no hero in cast (look "sam")');
 if (!(P.end >= 20 && P.end <= 40)) E.push(`duration ${P.end?.toFixed(1)} s: must be 20-40 s`);
 if ((S.cast || []).length > 14) E.push('more than 14 actors: crowds become unreadable');
 for (const a of P.actors) for (let t = a.seq[0]?.t0 ?? 0; t < P.end; t += 0.05) { const s = a.at(t); if (!s || [s.x, s.y, ...(s.air || [])].some(v => !Number.isFinite(v))) { E.push(`${a.id}: bad state at ${t.toFixed(2)} s`); break; } }
@@ -56,7 +56,7 @@ if (heroId && P.cast[heroId]) {
 // ---------------------------------------------------------------- quality lint
 // readability (gate finding 2026-12-14: tiny wide shots fail): the hero must be >= 320 px tall on screen (measured from the joints) in most shots
 const tinyS = TINY.reduce((n, [, a, b]) => n + b - a, 0);
-for (const [i, a, b] of TINY) if (b - a > 2 || tinyS > 4) Q.push(`shot ${i} (${a.toFixed(1)}-${b.toFixed(1)} s) is too wide: Pip is under 320 px tall on screen (measured from his joints; raise the zoom to >= 1.2, or follow him); wide shots only for a quick establishing beat (< 2 s, < 4 s in total)`);
+for (const [i, a, b] of TINY) if (b - a > 2 || tinyS > 4) Q.push(`shot ${i} (${a.toFixed(1)}-${b.toFixed(1)} s) is too wide: Sam is under 320 px tall on screen (measured from his joints; raise the zoom to >= 1.2, or follow him); wide shots only for a quick establishing beat (< 2 s, < 4 s in total)`);
 const kinds = new Set(shots.map(s => (s.cam || [])[0]).filter(Boolean));
 if (kinds.size < 2) Q.push(`only ${kinds.size} camera kind (${[...kinds]}): use at least 2 of follow / fix / move`);
 if ((S.sound?.music || []).length < 3) Q.push(`${(S.sound?.music || []).length} music cues: at least 3 (the score must follow the story: playful / tense / mystery / hit / stop)`);
@@ -70,7 +70,11 @@ for (const a of P.actors) for (const e of a.events) if (['faceplant', 'thud', 'b
   if (!ok) Q.push(`${a.id}: ${e.kind} at ${e.t.toFixed(1)} s has no reaction after it (react / signature within 2.5 s)`); }
 const txt = JSON.stringify(S);
 if (/"(overlay|cta|caption|text|subtitle)"\s*:/i.test(txt) || /subscribe|like and|follow for|link in bio/i.test(txt)) Q.push('overlay / call to action / on-screen text found: stickman videos are wordless, with no overlay and no CTA');
-if (heroId && P.cast[heroId] && !['pip', 'hero'].includes(P.cast[heroId].look)) Q.push('the hero must be Pip (look "pip")');
+if (heroId && P.cast[heroId] && !['sam', 'hero'].includes(P.cast[heroId].look)) Q.push('the hero must be Sam (look "sam")');
+for (const c of S.cast || []) if (!['sam', 'lou', 'mia', 'gus', 'clone', 'hero'].includes(c.look)) Q.push(`${c.id}: look "${c.look}" is not in the approved cast (sam lou mia gus; clone for extras)`);
+if (!['forest', 'river', 'house', 'nightroom', 'street'].includes(S.world?.kind)) Q.push(`world.kind "${S.world?.kind}": use an approved grayscale world (forest river house nightroom street)`);
+for (const s of S.shots || []) if (s.focus) Q.push('no focus/speed lines in the approved simple style: remove the shot "focus" key');
+for (const s of S.shots || []) if (s.impact != null) Q.push('no impact frames in the approved simple style: remove the shot "impact" key');
 if (!process.argv.includes('--lenient')) E.push(...Q.map(q => 'lint: ' + q));
 
 const uniqW = [...new Set(W)].slice(0, 12);

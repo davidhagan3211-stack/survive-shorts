@@ -774,8 +774,8 @@ class StickAI(MockAI):
     """A stickman beat sheet (engine 'stickman'): wordless, 0 credits."""
     def script(self, idea, episode, notes="", draft=None):
         s = super().script(idea, episode, notes, draft)
-        s.update(narration="", voice_text="", sources=[], words=0, seconds=30, engine="stickman", kit="lab",
-                 cast=["pip", "hush"], key_object="remote")
+        s.update(narration="", voice_text="", sources=[], words=0, seconds=30, engine="stickman", kit="house",
+                 cast=["sam", "mia"], key_object="donut")
         return s
 
 

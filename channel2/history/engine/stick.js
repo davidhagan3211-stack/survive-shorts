@@ -7,6 +7,7 @@
 //   - an acting face on a plain head (eyes, lids, brows, mouth), a signature tuft and a scarf with follow-through
 // Index: engine/CAPABILITIES.md. Facing right; p.flip faces left. Returns world joint positions for props.
 import { clamp, lerp } from './kit.js';
+import { simpleSkin } from './simpleskin.js';
 
 const TAU = Math.PI * 2;
 export const STICK_INK = '#1b1d2a';
@@ -16,6 +17,7 @@ const FACE = {
   angry: [0.9, 0.25, 0.55, -0.2, 'frown', 'dot'], furious: [0.85, 0.3, 0.75, -0.3, 'grit', 'dot'], smug: [1, 0, 0.1, 0.1, 'grin', 'shut'],
   happy: [1.1, 0, -0.15, 0.25, 'grin', 'dot'], scared: [1.3, 0, -0.45, 0.45, 'wavy', 'dot'], dizzy: [1, 0, 0, 0.1, 'wavy', 'x'],
   deadpan: [0.75, 0.55, 0, 0, 'line', 'dot'], determined: [0.9, 0.2, 0.5, -0.1, 'line', 'dot'], squint: [0.5, 0.6, 0.35, -0.1, 'line', 'dot'],
+  sad: [0.95, 0.2, -0.4, 0.3, 'wavy', 'dot'], confused: [1, 0, 0.2, 0.2, 'wavy', 'dot'], surprised: [1.45, 0, -0.35, 0.5, 'O', 'dot'],
   curious: [1.15, 0, -0.25, 0.35, 'smirk', 'dot'], dazed: [1, 0.3, -0.1, 0.1, 'O', 'spiral'], pain: [0.6, 0.0, -0.4, 0.2, 'wavy', 'shut'],
 };
 
@@ -61,11 +63,13 @@ export function stick(c, p) {
   const end = (x, y, a) => [x + Math.sin(a[0]) * AL + Math.sin(a[1]) * AL, y + Math.cos(a[0]) * AL + Math.cos(a[1]) * AL];
   const J = { hip: W(hx, hy), sh: W(shx, shy), head: { x: W(hcx, hcy)[0], y: W(hcx, hcy)[1], r: R * sq[1] }, handR: W(...end(shx, shy, aAR)), handL: W(...end(shx, shy, aAL)),
               footL: W(...[hx + foot(aL)[0], hy + foot(aL)[1]]), footR: W(...[hx + foot(aR)[0], hy + foot(aR)[1]]) };
+  if (p.skin === 'simple') { const R2 = 0.15 * h * (p.shr || 1), q = W(shx + Math.sin(hd) * (0.025 * h + R2), shy - Math.cos(hd) * (0.025 * h + R2)); J.head = { x: q[0], y: q[1], r: R2 * sq[1] }; }   // the approved big head
   if (p.dryRun) return J;
   // shadow on the floor (stays on the floor when he jumps; shrinks with height)
   if (p.shadow !== false) { const sh = clamp(1 - (-hy - drop) / (h * 1.6), 0.25, 1); c.beginPath(); c.ellipse(p.x + hx * f, p.shadowY ?? p.y, h * 0.2 * sh, h * 0.028 * sh, 0, 0, TAU); c.fillStyle = `rgba(20,20,30,${0.22 * sh})`; c.fill(); }
   c.save(); c.translate(p.x, p.y); c.scale(f * sq[0], sq[1]); if (rot) { c.translate(piv[0], piv[1]); c.rotate(rot); c.translate(-piv[0], -piv[1]); }
   c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = ink;
+  if (p.skin === 'simple') { if (!p._ko) simpleSkin(c, p, { h, hx, hy, shx, shy, aL, aR, aAL, aAR, LL, AL, lean, hd }); c.restore(); return J; }   // owner-approved simple stickman look
   const seg = (x, y, a, L1, L2, w) => { const kx = x + Math.sin(a[0]) * L1, ky = y + Math.cos(a[0]) * L1, ex = kx + Math.sin(a[1]) * L2, ey = ky + Math.cos(a[1]) * L2;
     c.beginPath(); c.moveTo(x, y); c.lineTo(kx, ky); c.lineWidth = w; c.stroke(); c.beginPath(); c.moveTo(kx, ky); c.lineTo(ex, ey); c.lineWidth = w * wLow + (wLow < 1 ? ko * (1 - wLow) : 0); c.stroke(); return [ex, ey]; };
   const shoe = (fx, fy, w) => { if (p.solid) { c.beginPath(); c.ellipse(fx + h * 0.03, fy - w * 0.1, h * 0.055 + ko / 2, w * 0.45, 0, 0, TAU); c.fillStyle = c.strokeStyle; c.fill(); } else { c.beginPath(); c.moveTo(fx, fy); c.lineTo(fx + h * 0.045, fy); c.lineWidth = w; c.stroke(); } };

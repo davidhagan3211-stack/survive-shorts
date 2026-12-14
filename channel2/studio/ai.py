@@ -57,8 +57,8 @@ STICK_SCRIPT_SCHEMA = {
     "properties": {
         "title": {"type": "string", "minLength": 8, "maxLength": 100},
         "plan": {"type": "array", "minItems": 8, "maxItems": 14, "items": {"type": "string", "minLength": 10}},
-        "kit": {"type": "string", "enum": ["kitchen", "rooftops", "park", "lab", "course", "dimension"]},
-        "cast": {"type": "array", "minItems": 2, "items": {"type": "string", "enum": ["pip", "vex", "bo", "hush", "clone"]}},
+        "kit": {"type": "string", "enum": ["forest", "river", "house", "nightroom", "street"]},
+        "cast": {"type": "array", "minItems": 2, "items": {"type": "string", "enum": ["sam", "lou", "mia", "gus", "clone"]}},
         "key_object": {"type": "string", "minLength": 2},
         "youtube_title": {"type": "string", "minLength": 8, "maxLength": 100},
         "youtube_description": {"type": "string", "minLength": 20},
@@ -74,8 +74,8 @@ def engine(cfg=None):
 
 def check_stick_script(s):
     errs = validate(s, STICK_SCRIPT_SCHEMA)
-    if not errs and "pip" not in s["cast"]:
-        errs.append("$.cast must include pip (the hero)")
+    if not errs and "sam" not in s["cast"]:
+        errs.append("$.cast must include sam (the hero)")
     if not errs and re.search(r"subscribe|like and|follow for|link in bio", json.dumps(s).lower()):
         errs.append("no call to action anywhere (stickman videos are wordless, no overlay, no CTA)")
     return errs

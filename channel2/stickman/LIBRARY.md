@@ -5,10 +5,14 @@ write JavaScript. Validate with `node channel2/stickman/check.mjs STORY.json` (p
 label with its second). Fix until `"ok": true`.
 
 ## World (pixels)
-Frame 1080x1920, 30 fps. Floor y = **1600**. Hero height 480 (legs ~230; a standing jump reaches ~250 px up).
-`"world": {"kind": K, "w": 1080-2400}`. K = a SET KIT (colourful, lit; use these): `kitchen` `rooftops` (sunset city: use
-`roof` props as the ground) `park` `lab` `course` (obstacle course + crowd stand) `dimension` (portal world). Legacy
-`room`/`city` + `"palette"` still work but look cheap. Never repeat the previous episode's kit.
+Frame 1080x1920, 30 fps. Floor y = **1600**. Hero height ~530 with the big head (legs ~230; a standing jump reaches ~250 px up).
+THE LOOK (owner-approved, fixed): simple stickmen in illustrated GRAYSCALE worlds; colour only on the cast's tees, the
+key object and lights. `"world": {"kind": K, "w": 1080-2400}`. K = one of the approved worlds:
+`forest` (trail, trees, mountains; `"night": true` = moonlit) `river` (riverbank, snowy mountains, mist; `"night": true`)
+`house` (calm daytime interior: window, pictures, door) `nightroom` (night interior, moonlit window; one warm light at
+`"light": [x, y]`, put a table + `candle` there) `street` (city at night: warm windows, street lamps every ~1100 px).
+Furniture props are drawn in grayscale automatically. Never repeat the previous episode's world. No impact frames, no
+speed/focus lines (refused by check.mjs).
 
 ## Props (`"props": [...]`)
 - SOLIDS (stand on top at y = 1600-h): `{"type":T,"x":cx,"w":,"h":}`, T = `crate` `counter` `fridge` `table` `desk` `bench`
@@ -20,24 +24,24 @@ Frame 1080x1920, 30 fps. Floor y = **1600**. Hero height 480 (legs ~230; a stand
 - `{"type":"roof","x0":,"x1":,"y":topY}`, `{"type":"trampoline","x":,"w":}` (bounces on landings).
 - `{"type":"balloon","who":id}` follows a hand. `{"type":"balloon","x":,"y":}` is fixed.
 - KEY OBJECT `{"type":"item","kind":K,"x":,"y":,"size":1,"glow":true,"carry":"front"|"overhead","do":[...]}`;
-  K = cookie jar trophy star ball donut gem potion key crown remote.
+  K = cookie jar trophy star ball donut gem potion key crown remote candle map letter gift.
   - `do` steps: `["hold",who,fromT,toT]` (in the hand: the holder's arm carries it automatically), `["toss",T,x,y,dur,arcH]`, `["drop",T,y,dur]`, `["hide",T]` (vanishes).
-  - Item times MUST be labels (e.g. `"pip.pick1"`, `"bo.throw1"`, a `mark`), never numbers.
+  - Item times MUST be labels (e.g. `"sam.pick1"`, `"gus.throw1"`, a `mark`), never numbers.
 - Grounded actors above the floor MUST stand on a prop top: check.mjs refuses "standing in mid-air".
 
-## Cast (`"cast": [...]`, at most 14): the RECURRING CHARACTERS (original; same names every episode)
-`{"id":"pip","look":"pip","x":200,"face":"r"}`; optional `"y"`, `"t0"`, `"born":T` (pops in), `"gone":T`.
-| look | who | silhouette | moves like | reactions (auto emotes) |
+## Cast (`"cast": [...]`, at most 14): the RECURRING CHARACTERS (original; owner-approved, same every episode)
+`{"id":"sam","look":"sam","x":200,"face":"r"}`; optional `"y"`, `"t0"`, `"born":T` (pops in), `"gone":T`.
+| look | who | silhouette | personality | reactions (auto emotes) |
 |---|---|---|---|---|
-| `pip` | **Pip**, the hero (always the hero) | orange scarf + tuft | springy, momentum | curious, mischievous; sweat on falls |
-| `vex` | **Vex**, the rival | tall, angular, red headband, spiky hair | precise, chin up, show-off | vain, competitive; anger on falls |
-| `bo` | **Bo**, Pip's best friend | short, round head, green beanie | bouncy clumsy shuffle | loyal, laughs, reacts a beat late |
-| `hush` | **Hush**, the mysterious one | thin, long coat, glowing eyes | glides; portals, gravity | silent, bends the world |
-| `clone` | extras / clones | blue-grey | | |
-Each look has its own height and gait automatically. Give the side characters wants of their own (Vex wants to win,
-Bo wants to help, Hush tests Pip).
+| `sam` | **Sam**, the hero (always the hero) | orange tee, two hair strands | curious, brave, a bit unlucky | sweat on falls, hearts on wins |
+| `lou` | **Lou** | tall, plain white body, navy tie | proud, bossy, easily annoyed | anger on falls |
+| `mia` | **Mia** | small, green tee, ponytail | quick, clever, mischievous | laughs |
+| `gus` | **Gus** | round glasses, blue tee | anxious, kind, reacts a beat late | ? on surprises |
+| `clone` | extras | | | |
+Each look has its own height and gait automatically. Give the side characters wants of their own. Acting comes from
+`"expr"` on poses/idles: happy sad angry confused scared surprised (plus neutral); every beat shows one.
 
-## Moves (`"moves": {"pip": [[name, ...args], ...]}`, run in order; durations d in seconds)
+## Moves (`"moves": {"sam": [[name, ...args], ...]}`, run in order; durations d in seconds)
 | move | args | notes |
 |---|---|---|
 | walk / run / sprint / sneak / shuffle | toX, d, {stop:"skid", toY, facing} | planted-foot gaits |
@@ -62,7 +66,7 @@ Bo wants to help, Hush tests Pip).
 | gravity | toY, d | falls UP onto a ceiling at toY and stands upside down; again = back down to the floor. Faces the other way after |
 | portal | toX, toY, d | dives into a portal, pops out at (toX, toY); events portalIn, portalOut (rings drawn automatically) |
 | grow | factor, d | grow (2) or shrink (0.5) and stay that size; grow 1 = back to normal |
-| stretch / signature | d / d | rubber-band wobble / the character's own reaction (Pip idea, Vex proud, Bo laugh, Hush think) |
+| stretch / signature | d / d | rubber-band wobble / the character's own reaction (Sam idea, Lou proud, Mia laugh, Gus think) |
 | mark | "label" | names the current time |
 | until | "label" or "label+0.3" | idle until that time (sync with others) |
 
@@ -80,10 +84,8 @@ Prefer `mark` for your own beats. `until` may only use labels of actors listed e
 - Shot options:
   - `"in":"whip"|"flash"|"iris"|"ink"`: transition in;
   - `"kick":T`: camera shake;
-  - `"impact":T`: one-frame flash, at most 3 per film;
   - `"slowmo":[T,rate,dur]`;
   - `"handheld":6`;
-  - `"focus":true`: speed lines.
 - Zoom guide: 0.8 = wide room, 1.2 = medium, 2+ = close-up on a face.
 - The hero's head must stay on screen in every shot (checked). Vary the shots: 0.8-4 s each.
 
@@ -95,16 +97,19 @@ Prefer `mark` for your own beats. `until` may only use labels of actors listed e
   - SFX names: thump whoosh boing ding clonk pop tick drum skid oink creak splash bang birds chain horn thunder clink rip cheer stamp harp rewind.
   - Moves already make their sounds: add only story sounds.
 - AUTO-DIRECTOR (free; your own fx win): each character's emote after falls and bonks, dust, camera kicks on hard landings
-  and breaks, up to 3 impact frames on the biggest moments, a music hit on big falls, carry poses, portal rings.
+  and breaks, a music hit on big falls, carry poses, portal rings.
 
-## Story rules (Stickman Division)
-1. Wordless, 25-35 s, no on-screen text. Frame 0 must already be striking: the hero mid-action, or the key object glowing.
-2. ONE key object drives the plot. Each beat escalates, with a turn at ~60 % and a visual punchline in the last 3 s.
-3. Physical comedy: anticipation, then the action, then the reaction. Let reactions breathe for 0.6-1.2 s, so it is not one move per second.
-4. Momentum: leaps, vaults, wall kicks and ledges chain into each other. Land, then react, then move.
+## Story rules (owner-approved direction: simplify the characters, not the storytelling)
+1. Wordless, 24-34 s, no on-screen text. Frame 0 must already be striking: a face reacting close, or the key object.
+2. ONE key object (in colour) drives the plot. Setup, want, obstacle, escalation, a turn at ~60 %, a visual punchline or
+   a warm emotional payoff in the last 3 s. Any genre: everyday comedy, adventure, mystery, emotional, extraordinary.
+3. Acting: every beat shows an expression (`expr`) and body language. Anticipation, then the action, then the reaction;
+   reactions breathe for 0.6-1.2 s, so it is never one move per second.
+4. Movement chains: land, then react, then move. Physical comedy lands with a setup and a reaction.
 5. Keep the hero readable: side characters stand apart, at most 6 at once; the hero is never hidden.
 6. QUALITY LINT (check.mjs refuses until fixed): >= 2 camera kinds, >= 3 music cues, a react/signature within 2.5 s of
-   every fall or bonk, item times as labels, >= 1 side character, an opening shot that is not a plain wide, Pip as the
-   hero, no overlay / CTA / text. Never a like/subscribe overlay.
-7. Cinematic: open close (zoom >= 1.2) on Pip or the glowing key object; cut wide for the big stunt; push in (`move`)
-   on reactions; one slowmo on the climax; whip/flash transitions between places.
+   every fall or bonk, item times as labels, >= 1 side character, an opening shot that is not a plain wide, Sam as the
+   hero, the approved cast and worlds only, no impact frames or focus lines, no overlay / CTA / text, Sam >= 320 px
+   tall in most shots. Never a like/subscribe overlay.
+7. Calm, readable direction: open close (zoom >= 1.2) on a face or the key object; mid shots for acting; a wide only to
+   establish (< 2 s); push in (`move`) on reactions; at most one slowmo; whip cuts sparingly.

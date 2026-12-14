@@ -11,7 +11,7 @@ import { impactFrame, focusLines } from './motion.js';
 import { stick } from './stick.js';
 import { actor, popBurst, follow, LOOK } from './stickmove.js';
 import { CAST, extend, ride, joints, camProxy, drawCast, gaitFor } from './stickplus.js';
-import { KIT_KINDS, kit, SOLIDS, drawSolid, particles, portalRing } from './stickkit.js';
+import { KIT_KINDS, kit, kitPost, GRAY_KINDS, SOLIDS, drawSolid, particles, portalRing } from './stickkit.js';
 import { PALETTES, skyGrad, sun, clouds, skyline, haze, rimGlow, room, roof, trampoline, balloon, contactShadow } from './stickset.js';
 
 export const FY = 1600, H0 = 480;
@@ -90,7 +90,7 @@ function director(P) {
   for (const [t] of big) if (!A.kicks.some(([k]) => Math.abs(k - t) < 0.1)) A.kicks.push([t, 22]);
   // impact frames: the biggest moments, at most 3 in the film including the writer's own
   const own = (S.shots || []).filter(s => s.impact != null).length;
-  big.sort((p, q) => q[1] - p[1] || p[0] - q[0]); for (const [t] of big) { if (A.impacts.length + own >= 3) break; if (A.impacts.every(x => Math.abs(x - t) > 2)) A.impacts.push(t); }
+  big.sort((p, q) => q[1] - p[1] || p[0] - q[0]); for (const [t] of big) { if (A.impacts.length + own >= 3 || GRAY_KINDS.includes(S.world?.kind)) break;   /* approved simple style: no impact frames */ if (A.impacts.every(x => Math.abs(x - t) > 2)) A.impacts.push(t); }
   // music hit on the big falls (at most one per 4 s), then the previous mood resumes
   const cues = (S.sound?.music || [[0, 'playful']]).map(([t, m]) => [time(t), m]).sort((p, q) => p[0] - q[0]), moodAt = t => (cues.filter(c => c[0] <= t).pop() || [0, 'playful'])[1];
   let lastHit = -9; for (const [t, w] of [...big].sort((p, q) => p[0] - q[0])) { if (w < 2 || t - lastHit < 4 || t > end - 0.5 || cues.some(c => Math.abs(c[0] - t) < 0.6)) continue;
@@ -100,6 +100,14 @@ function director(P) {
 
 // ------------------------------------------------------------------ drawing
 const ITEMS = {
+  candle: (c, s) => { c.fillStyle = '#efe6cf'; c.fillRect(-14 * s, -10 * s, 28 * s, 70 * s); c.lineWidth = 5; c.strokeStyle = '#161616'; c.strokeRect(-14 * s, -10 * s, 28 * s, 70 * s);
+    c.fillStyle = '#ffb347'; c.beginPath(); c.moveTo(0, -62 * s); c.quadraticCurveTo(14 * s, -36 * s, 0, -14 * s); c.quadraticCurveTo(-14 * s, -36 * s, 0, -62 * s); c.fill(); c.fillStyle = '#fff3c2'; c.beginPath(); c.ellipse(0, -28 * s, 5 * s, 10 * s, 0, 0, 6.283); c.fill(); },
+  map: (c, s) => { c.fillStyle = '#efe3c4'; c.fillRect(-60 * s, -44 * s, 120 * s, 88 * s); c.lineWidth = 5; c.strokeStyle = '#161616'; c.strokeRect(-60 * s, -44 * s, 120 * s, 88 * s);
+    c.strokeStyle = '#b55b3a'; c.setLineDash([9, 7]); c.beginPath(); c.moveTo(-40 * s, 24 * s); c.quadraticCurveTo(0, -36 * s, 38 * s, 8 * s); c.stroke(); c.setLineDash([]); c.fillStyle = '#d3483a'; c.font = `bold ${30 * s}px sans-serif`; c.fillText('x', 30 * s, 18 * s); },
+  letter: (c, s) => { c.fillStyle = '#ffffff'; c.fillRect(-50 * s, -32 * s, 100 * s, 64 * s); c.lineWidth = 5; c.strokeStyle = '#161616'; c.strokeRect(-50 * s, -32 * s, 100 * s, 64 * s);
+    c.beginPath(); c.moveTo(-50 * s, -32 * s); c.lineTo(0, 6 * s); c.lineTo(50 * s, -32 * s); c.stroke(); c.fillStyle = '#d3483a'; c.beginPath(); c.arc(0, 6 * s, 9 * s, 0, 6.283); c.fill(); },
+  gift: (c, s) => { c.fillStyle = '#d63a3a'; c.fillRect(-36 * s, -36 * s, 72 * s, 72 * s); c.lineWidth = 5; c.strokeStyle = '#161616'; c.strokeRect(-36 * s, -36 * s, 72 * s, 72 * s);
+    c.fillStyle = '#ffd166'; c.fillRect(-6 * s, -36 * s, 12 * s, 72 * s); c.fillRect(-36 * s, -6 * s, 72 * s, 12 * s); },
   cookie: (c, s) => { c.beginPath(); c.arc(0, 0, 34 * s, 0, 6.283); c.fillStyle = '#d49a5a'; c.fill(); c.lineWidth = 6; c.strokeStyle = '#8a5a2b'; c.stroke(); c.fillStyle = '#4a2c17'; for (const [x, y] of [[-12, -8], [10, -14], [4, 10], [-14, 12], [16, 6]]) { c.beginPath(); c.arc(x * s, y * s, 5 * s, 0, 6.283); c.fill(); } },
   jar: (c, s) => { c.fillStyle = 'rgba(220,240,255,0.75)'; c.fillRect(-40 * s, -70 * s, 80 * s, 100 * s); c.fillStyle = '#ef476f'; c.fillRect(-46 * s, -84 * s, 92 * s, 18 * s); c.strokeStyle = '#1b1d2a'; c.lineWidth = 5; c.strokeRect(-40 * s, -70 * s, 80 * s, 100 * s); },
   trophy: (c, s) => { c.fillStyle = '#ffd166'; c.beginPath(); c.moveTo(-36 * s, -60 * s); c.lineTo(36 * s, -60 * s); c.quadraticCurveTo(30 * s, 0, 0, 6 * s); c.quadraticCurveTo(-30 * s, 0, -36 * s, -60 * s); c.fill(); c.fillRect(-8 * s, 0, 16 * s, 26 * s); c.fillRect(-26 * s, 26 * s, 52 * s, 12 * s); },
@@ -144,7 +152,7 @@ function drawProp(c, P, p, t) {
 }
 function world(c, P, t) {
   const S = P.S, pal = P.pal, W = S.world?.w || 1080, kind = S.world?.kind || 'room';
-  if (KIT_KINDS.includes(kind)) kit(c, kind, W, t);
+  if (KIT_KINDS.includes(kind)) kit(c, kind, W, t, S.world);
   else if (kind === 'room') {
     room(c, { P: pal, back: [W * 0.18, 520, W * 0.82, FY - 240], front: [-500, 40, W + 500, 2900], win: S.world?.window === false ? null : [W * 0.55, 700, W * 0.72, 980],
       view: (c, r) => { skyGrad(c, r[0], r[1], r[2] - r[0], r[3] - r[1], pal.sky.slice(1)); skyline(c, r[0] - 40, r[2] + 40, r[3] + 20, t, { col: pal.city[1], scale: 0.4, seed: 4 }); },
@@ -153,13 +161,16 @@ function world(c, P, t) {
     skyGrad(c, -2000, -1500, W + 4000, FY + 1500, pal.sky); sun(c, W * 0.7, 500, 60, pal.sun); clouds(c, -800, W + 800, 300, t, { col: pal.cloud });
     skyline(c, -1000, W + 1000, FY + 200, t, { col: pal.city[0], scale: 0.8, seed: 2 }); haze(c, -2000, FY - 500, W + 4000, 700);
   }
+  const gray = GRAY_KINDS.includes(kind); if (gray) c.filter = 'grayscale(1)';             // furniture in grayscale: colour stays on the cast + key items
   for (const p of S.props || []) if (p.type !== 'item' && p.type !== 'balloon') drawProp(c, P, p, t);
+  if (gray) c.filter = 'none';
   for (const [t0, x, y, col] of P.auto.rings) portalRing(c, x, y, (t - t0 + 0.45) / 1.05, t, col);
   for (const a of P.actors) { const s = a.at(t); if (s && !s.inv && (a.born ?? -1e9) <= t && (a.gone ?? 1e9) > t && !(a.hidden || []).some(([x, y]) => t >= x && t < y)) contactShadow(c, s.x, s.y + 4, a.h * (s.scale || 1) * 0.2, s.air ? 0.12 : 0.25); }
   const J = drawCast(c, t, P.actors);
   for (const p of S.props || []) if (p.type === 'item' || p.type === 'balloon') drawProp(c, P, p, t);
   for (const a of P.actors) if (a.born != null) { const k = clamp((t - a.born) / 0.3), s = a.at(a.born); if (k > 0 && k < 1) popBurst(c, s.x, s.y - a.h * 0.5, k); }
   for (const f of [...P.auto.fx, ...(S.fx || [])]) fx(c, P, f, t);
+  if (gray) kitPost(c, kind, W, t, S.world);                                               // emotional lighting over everything
   return J;
 }
 function headOf(P, who, t) { const a = P.cast[who]; if (!a) return [540, 900]; const j = joints(a, t); return [j.head.x, j.head.y - (a.at(t).inv ? -2 * j.head.r : 0)]; }
@@ -187,8 +198,8 @@ export function stickEpisode(story) {
   if (P.errs.length) console.error('stickscript:', P.errs.join('; '));
   const build = ({ shot, sfx, music }) => {
     let a = 0;
-    const over = (s, A) => (c, t) => { if (s.impact) impactFrame(c, t, P.time(s.impact), 540, 1000, 0.06); for (const ti of P.auto.impacts) impactFrame(c, t, ti, 540, 1000, 0.05);
-      if (s.focus) focusLines(c, 540, 960, clamp((t - A) / 0.2) * 0.6); };
+    const over = (s, A) => (c, t) => { if (s.impact && !GRAY_KINDS.includes(P.S.world?.kind)) impactFrame(c, t, P.time(s.impact), 540, 1000, 0.06); for (const ti of P.auto.impacts) impactFrame(c, t, ti, 540, 1000, 0.05);
+      if (s.focus && !GRAY_KINDS.includes(P.S.world?.kind)) focusLines(c, 540, 960, clamp((t - A) / 0.2) * 0.6); };
     for (const s of story.shots || []) {
       const b = Math.min(P.end, P.time(s.to)); if (b <= a) continue; const cam0 = camOf(P, s.cam || [], a, b), A = a;
       const cam = (lt, t) => { let k = cam0(lt, t); if (s.handheld) k = handheld(k, t, s.handheld); if (s.kick) k = kick(k, t, P.time(s.kick), 30); for (const [tk, amp] of P.auto.kicks) k = kick(k, t, tk, amp); return k; };
