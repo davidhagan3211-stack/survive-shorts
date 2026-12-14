@@ -1,0 +1,59 @@
+{
+ "id": "e2e",
+ "title": "Pip vs. the Golden Key Race",
+ "idea": {
+  "title": "Pip vs. the Golden Key Race",
+  "hook": "Close-up: a glowing gem key hangs on a high platform, Pip's hand stretching up toward it, Vex's hand reaching from the other side at the same moment.",
+  "concept": "Pip meets his rival Vex when both go for the same glowing key on the park's top shelf-platform. Vex out-poses him, Pip out-improvises with a trampoline bounce and a ledge catch. At 60% the key turns out to be the only way to open a lit-up door nobody noticed, and when Pip finally grabs it, Hush stands in the doorway holding the matching lock and just tilts their head. Pip and Vex share a sweat-drop look: the series begins.",
+  "why": "One glowing goal, instant rivalry, and the final silent stare makes viewers want episode two. The race beats are easy to rewatch for the near-misses.",
+  "visuals": "Kit: park. Key object: glowing key. Gags: Vex strikes a pose for an audience of nobody and misses a jump; Pip's trampoline bounce launches Vex's headband off; the key spins in the air between them for a slowmo tug-of-war.",
+  "cost": "0 ElevenLabs credits, $0 (wordless)",
+  "score": 86
+ },
+ "scripts": [
+  {
+   "title": "Pip vs. the Golden Key Race",
+   "kit": "park",
+   "cast": [
+    "pip",
+    "vex",
+    "hush"
+   ],
+   "key_object": "key",
+   "plan": [
+    "0.0-2.0 s: FRAME 0 striking: extreme close-up (zoom 2.4, fix) on the glowing gem key on a high platform at centre, Pip's hand stretching up from the left, Vex's hand reaching from the right (both on tiptoe, faces visible); music 'mystery', sfx 'harp' shimmer; slow `move` push-in on the key, then both heads snap toward each other (gaze) with emote '!' ('doubleTake').",
+    "2.0-4.0 s: Wide fix of the park: Pip on the left, Vex on the right, key glowing on the platform between them; both `pose` handsHips / glare, Vex `signature` (proud) chin up; emote 'anger' on Vex; music 'playful', sfx 'tick' as they start.",
+    "4.0-7.0 s: Vex runs in, strikes a show-off pose (`pose` star) for an audience of nobody with a `wave` to empty benches, then does a precise `leap` for the platform and MISSES, short by a hair, landing in a `faceplant`; Pip watches with `laugh`; camera `follow` Vex then cut to Pip; sfx 'thump' and 'ding' for the pose.",
+    "7.0-9.5 s: Vex gets up furious (`getUp`, emote 'anger', `stars`); Pip tries a plain `leap` and also falls short, `slip` on the grass with emote 'sweat'; whip transition to the trampoline at the left, Pip's `idea` emote lights up (`signature`); music tense, sfx 'pop'.",
+    "9.5-13.0 s: Pip `crouch` and bounces on the trampoline (sfx 'boing' x2, each higher), then a big `leap` (shape 'tuck', flip) toward the platform edge; camera `follow` up with zoom 1.0, cut wide for the stunt; Vex `run`s in parallel along the ground.",
+    "13.0-15.5 s: Pip `ledge` catch on the platform edge, hands slipping (hang, sweat emote, sfx 'creak'), Vex leaps and lands on the platform's other end with a `vault`; both now stand on the platform with the key spinning between them, music 'tense'.",
+    "15.5-18.5 s: THE TUG OF WAR: both grab, the key spins in the air, `slowmo` [15.8, 0.35, 2.2], close-up push-in on the key and both straining faces, `impact` on the grab, sfx 'clink' and 'chain'; the key tosses up and out of their hands between them (`toss`), hanging in the air.",
+    "18.5-21.0 s: THE TURN (~60%): the key lands/drifts toward the far right and its glow pulses; a lit-up door (portal prop, cyan ring) switches on at the right edge of the park with 'rings' and 'sparks', sfx 'ding' + music 'mystery'; Pip and Vex freeze (`react` freeze), then both look at the door, then back at each other; a beat of silence (reactions breathe).",
+    "21.0-24.5 s: Race again, now together-against-each-other: both `sprint` and `leap` across the park, Vex `vault`s a bench while Pip does a `wallKick`; Vex's pose is ruined as Pip's landing bounce knocks Vex off balance (`trip`, emote 'anger'), so Pip reaches the key first and `pickUp`s it, holding it high (`hold`, `cheer`); sfx 'whoosh', 'cheer', 'boing'.",
+    "24.5-27.0 s: Pip runs to the door with the key; Hush glides out of it (`born`, portalOut rings), long coat swaying, glowing eyes, standing in the doorway holding a matching lock-shaped glow; Pip skids to a stop (`skid`), music 'hit' stinger then 'stop' silence; camera push-in on Hush's glowing eyes.",
+    "27.0-29.5 s: Hush just slowly tilts their head (`signature` think, `idle` with gaze at Pip); Pip and Vex, now standing side by side (Vex arrives panting), share a slow sweat-drop look at each other (emote 'sweat' on both, `react` gulp), reaction held for 1 s; music 'mystery' under, sfx 'creak'.",
+    "29.5-31.0 s: VISUAL PUNCHLINE: the key in Pip's hand `hide`s (pulled into Hush's door with a bright 'flash' transition), the door glows shut, leaving Pip and Vex both reaching for it, then they `shrug` in unison; final wide fix on the two rivals, music 'playful' button; sfx 'pop', end."
+   ],
+   "youtube_title": "Two Rivals, One Glowing Key... Then THIS Showed Up",
+   "youtube_description": "Pip and Vex race for the same glowing key, and the last second changes everything. Who is waiting behind that door? Original stickman animation.",
+   "hashtags": [
+    "#shorts",
+    "#stickman",
+    "#animation",
+    "#rivals",
+    "#funny"
+   ],
+   "narration": "",
+   "voice_text": "",
+   "sources": [],
+   "words": 0,
+   "seconds": 30,
+   "engine": "stickman"
+  }
+ ],
+ "notes": [],
+ "slug": "e2e_pip_vs_the_golden",
+ "revision": {
+  "notes": "1) Shot 0-2 s: make the glowing key the centre of frame 0 at zoom 2.4. Enlarge the key prop with a strong glow, and put both Pip's and Vex's hands and faces in frame from the first frame. Don't let Pip's body drop out of frame at 3.5-4 s.\n2) Wide shots: zoom 1.5-1.8 and follow the active actor. Move the camera in on Pip/Vex for the leaps, the ledge catch and the vault. Make the platform a thick, bright prop and the trampoline a large, saturated prop centred in the 9-13 s shot.\n3) Tug 15.5-18.5 s: keep the close push-in and separate the bodies (Pip left, Vex right) so the limbs don't overlap. Add a visible key glow pulse on the toss.\n4) Turn 18.5-21 s: enlarge the portal (cyan ring, rings and sparks fx) and centre it in a medium shot. Add a 0.6 s held reaction of both looking at it, then back at each other.\n5) Finale 27-32 s: cut the static tail. Use a close push-in on Hush's head tilt (1.5 s). Then do the real punchline: the key in Pip's raised hand `hide`s into the door with a flash transition, and the door shuts. Cut to a medium shot of Pip and Vex with empty hands, then a `shrug` in unison, with a sweat emote and gulp. Hold 1 s and end by 31 s. Keep Hush to one side of the frame so the two rivals stay separate and readable.\n6) Add motion to the last 5 s: the camera drifts, or Vex shoves Pip, so nothing is frozen for more than 1.5 s.\n7) Add a laugh beat for Pip at the faceplant (a laugh with a bounce) and a larger anticipation crouch before the trampoline leaps. Problems found: HOOK 0-2 s: frame 0 is a close-up of Pip's face and fist; the key is a tiny thin icon at the top edge, not the glowing hero object, and Vex's reaching hand is missing. It is readable but not striking. The 3.5-4 s frame has Pip's body dropping out of frame.; READABILITY 2-9 s and 15-30 s: the wide shots show the stick figures at about 1/8 of frame height, so faces and emotes are unreadable. The platform is a thin bar and the trampoline is a tiny blue sliver at the left edge, barely visible at 9-13 s. Between 8.5 and 10 s Pip and Vex overlap in a tangle.; KEY OBJECT 5-24 s: the key is a small yellow glyph that is lost in the wide shots, and the 11-14 s ledge and vault beats don't show it clearly. Its glow never reads as a pulse or a turn.; TURN 18-21 s: the portal appears as a small dark oval at the far right edge, with no big rings, sparks or beat of silence. Pip and Vex's freeze and look at the door are not visible at this scale.; PUNCHLINE and PACING 27.5-32.2 s: about 4.5 s of nearly identical frames of Pip, Vex and Hush standing in a clump. There is no visible flash, no door shutting, no key snatched, and no unison shrug. The video ends on a static, dead tableau (well over the 1.5 s limit) with no payoff.; CHARACTER MOVEMENT 11-15 s and 20-24 s: the trampoline bounces are not readable, and the mid-air sky shots at 20-22 s are floaty flailing with no clear landing. Vex's faceplant at 7-8 s and the trip at 22-23 s do read as the two real laughs, but there is no laugh from Pip.; WORLD: the set is the same green park with a white fence for the whole video, flat with little depth and few props that matter. Only the cut-away sky tower shot gives variety, and the layout repeats in most shots (two small figures centre-frame over the fence).; RECURRING CAST: Hush's long coat and glowing eyes read only in the 25-27 s close-up. After that Hush is lost in the clump, and Bo is absent.; SOUND: the music cues (mystery, playful, tense, hit) are listed in the story but can't be verified from frames. The long static ending suggests a long silent or flat tail."
+ }
+}

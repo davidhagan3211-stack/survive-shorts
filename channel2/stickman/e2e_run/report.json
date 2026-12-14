@@ -1,0 +1,51 @@
+{
+ "claude_eq": 1.47,
+ "claude_passes": [
+  {
+   "stage": "ideas-gen",
+   "turns": 3,
+   "seconds": 20,
+   "output_tokens": 2195,
+   "cache_read_input_tokens": 38169
+  },
+  {
+   "stage": "script-e2e-gen",
+   "turns": 3,
+   "seconds": 25,
+   "output_tokens": 2783,
+   "cache_read_input_tokens": 38017
+  },
+  {
+   "stage": "write",
+   "turns": 10,
+   "seconds": 92,
+   "output_tokens": 12304,
+   "cache_read_input_tokens": 327908
+  },
+  {
+   "stage": "gate-verify-gen",
+   "turns": 5,
+   "seconds": 21,
+   "output_tokens": 2234,
+   "cache_read_input_tokens": 43126
+  },
+  {
+   "stage": "gate-verify-gen",
+   "turns": 5,
+   "seconds": 20,
+   "output_tokens": 2186,
+   "cache_read_input_tokens": 43051
+  },
+  {
+   "stage": "correct",
+   "turns": 11,
+   "seconds": 91,
+   "output_tokens": 11375,
+   "cache_read_input_tokens": 368151
+  }
+ ],
+ "render_s": 145,
+ "total_min": 8.1,
+ "cash_usd": 0,
+ "elevenlabs_credits": 0
+}
