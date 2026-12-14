@@ -1,8 +1,8 @@
 {
  "title": "The Town Replaced Its Snowplough Driver With a Robot",
- "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at a crossroads and blocks everything; the driver charges $120,000 for one night (three years of wages), clears every road by sunrise, the town sells the robot to pay him, and he buys it for $50: it now holds his mailbox.",
+ "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to raise the money the town sells everything it can, starting with the robot, and the only bidder is him, at $50: it now holds his mailbox.",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town fired its only snowplough driver to save forty thousand dollars a year. They bought a robot plough instead. It worked perfectly. In October. Then the blizzard hit. The robot reached the first crossroads, got confused, and stopped sideways. Nothing could get past it. Not the buses. Not the ambulances. Not the mayor. At four a.m., his phone rang. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold the robot. He bought it. For fifty dollars. It holds his mailbox now.",
+ "voice_text": "[deadpan] The town fired its only snowplough driver to save forty thousand dollars a year. They bought a robot plough instead. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold everything it could. Starting with the robot. Only one person bid. Him. Fifty dollars. It holds his mailbox now.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
@@ -60,7 +60,7 @@
    "desc": "sunny autumn street, leaves, the white-and-blue robot plough rolling along smoothly"
   },
   {
-   "at": "then the blizzard",
+   "at": "then the first",
    "scene": "blizzard",
    "opts": {
     "shake": true
@@ -124,16 +124,16 @@
    "desc": "overhead: the robot stopped sideways across the crossroads, traffic queued in every direction"
   },
   {
-   "at": "nothing could get",
+   "at": "by midnight the",
    "scene": "overhead",
    "move": {
     "push": -0.15,
     "rise": 4
    },
-   "desc": "pull back and up: the whole gridlock"
+   "desc": "pull back and up: the gridlock grows, buses queued behind the robot"
   },
   {
-   "at": "not the buses",
+   "at": "the buses were",
    "scene": "overhead",
    "cam": [
     [
@@ -151,10 +151,10 @@
    "move": {
     "push": 0.08
    },
-   "desc": "low angle: the bus nose-to-nose with the robot"
+   "desc": "low angle: the bus stuck nose-to-nose with the robot"
   },
   {
-   "at": "not the ambulances",
+   "at": "by two an",
    "scene": "overhead",
    "cam": [
     [
@@ -172,10 +172,10 @@
    "move": {
     "push": 0.08
    },
-   "desc": "the ambulance stuck behind the robot, lights on"
+   "desc": "2 a.m.: an ambulance, lights on, stuck behind the robot"
   },
   {
-   "at": "not the mayor",
+   "at": "by three the",
    "scene": "buried",
    "cam": [
     [
@@ -193,7 +193,7 @@
    "move": {
     "push": 0.1
    },
-   "desc": "close on the mayor, scared, waist-deep in snow"
+   "desc": "3 a.m.: the mayor himself, scared, waist-deep in snow"
   },
   {
    "at": "at four a.m.",
@@ -201,7 +201,7 @@
    "move": {
     "push": 0.15
    },
-   "desc": "4:00 a.m., dark bedroom: the phone buzzes on the nightstand, MAYOR calling; the driver sits up",
+   "desc": "4:00 a.m., dark bedroom: the phone buzzes on the nightstand, MAYOR calling; the old driver sits up",
    "cam": [
     [
      0.35,
@@ -289,10 +289,31 @@
    "move": {
     "push": 0.1
    },
-   "desc": "the town depot by day: the robot with a big red SOLD sign and a yellow $50 tag, the mayor glum"
+   "desc": "the town depot by day: everything for sale, starting with the robot: a big red SOLD sign and a yellow $50 tag; the mayor glum"
   },
   {
-   "at": "he bought it",
+   "at": "starting with the",
+   "scene": "sold",
+   "cam": [
+    [
+     0.9,
+     2.0,
+     6.5
+    ],
+    [
+     -0.3,
+     1.9,
+     0.5
+    ],
+    40
+   ],
+   "move": {
+    "push": 0.1
+   },
+   "desc": "close: the robot with the red SOLD sign and the $50 tag"
+  },
+  {
+   "at": "only one person",
    "scene": "sold",
    "opts": {
     "pay": true
@@ -313,7 +334,7 @@
    "move": {
     "push": 0.06
    },
-   "desc": "the driver hands the mayor a $50 note, grinning"
+   "desc": "the only bidder: the driver hands the mayor a $50 note, grinning"
   },
   {
    "at": "it holds his",
@@ -397,17 +418,17 @@
    ]
   },
   {
-   "at": "then the blizzard",
+   "at": "then the first",
    "cap": [
-    "THEN THE",
+    "THE FIRST",
     "BLIZZARD",
-    "HIT"
+    ""
    ]
   },
   {
    "at": "the robot reached",
    "cap": [
-    "THE FIRST",
+    "THE MAIN",
     "CROSSROADS",
     ""
    ]
@@ -429,34 +450,34 @@
    ]
   },
   {
-   "at": "nothing could get",
+   "at": "by midnight the",
    "cap": [
-    "NOTHING",
-    "GOT PAST",
+    "BY",
+    "MIDNIGHT",
     ""
    ]
   },
   {
-   "at": "not the buses",
+   "at": "the buses were",
    "cap": [
-    "NOT THE",
     "BUSES",
+    "STUCK",
     ""
    ]
   },
   {
-   "at": "not the ambulances",
+   "at": "by two an",
    "cap": [
-    "NOT THE",
-    "AMBULANCES",
+    "2 A.M.:",
+    "AMBULANCE",
     ""
    ]
   },
   {
-   "at": "not the mayor",
+   "at": "by three the",
    "cap": [
-    "NOT THE",
-    "MAYOR",
+    "3 A.M.:",
+    "THE MAYOR",
     ""
    ]
   },
@@ -469,10 +490,10 @@
    ]
   },
   {
-   "at": "his phone rang",
+   "at": "the mayor called",
    "cap": [
-    "HIS PHONE",
-    "RANG",
+    "THE MAYOR",
+    "CALLED",
     ""
    ]
   },
@@ -519,23 +540,39 @@
   {
    "at": "to pay him",
    "cap": [
-    "THE TOWN",
-    "SOLD",
-    "THE ROBOT"
+    "TO PAY HIM:",
+    "SELL",
+    "EVERYTHING"
    ]
   },
   {
-   "at": "he bought it",
+   "at": "starting with the",
    "cap": [
-    "HE",
-    "BOUGHT IT",
+    "STARTING WITH",
+    "THE ROBOT",
     ""
    ]
   },
   {
-   "at": "for fifty dollars",
+   "at": "only one person",
    "cap": [
-    "FOR",
+    "ONLY ONE",
+    "BIDDER",
+    ""
+   ]
+  },
+  {
+   "at": "him fifty",
+   "cap": [
+    "",
+    "HIM",
+    ""
+   ]
+  },
+  {
+   "at": "fifty dollars",
+   "cap": [
+    "",
     "$50",
     ""
    ]
@@ -553,12 +590,12 @@
   {
    "id": "birds",
    "from": "it worked perfectly",
-   "to": "then the blizzard",
+   "to": "then the first",
    "gain": -24
   },
   {
    "id": "wind",
-   "from": "then the blizzard",
+   "from": "then the first",
    "to": "at four a.m.",
    "gain": -17
   },
@@ -582,13 +619,13 @@
   },
   {
    "id": "horn",
-   "at": "not the buses",
+   "at": "the buses were",
    "offset": 0.05,
    "gain": -14
   },
   {
    "id": "siren",
-   "at": "not the ambulances",
+   "at": "by two an",
    "offset": 0.0,
    "gain": -20,
    "max": 1.6
@@ -602,7 +639,7 @@
   },
   {
    "id": "vibrate",
-   "at": "his phone rang",
+   "at": "the mayor called",
    "offset": 0.1,
    "gain": -8,
    "max": 0.9
@@ -621,7 +658,7 @@
   },
   {
    "id": "cash",
-   "at": "for fifty dollars",
+   "at": "fifty dollars",
    "offset": 0.05,
    "gain": -12,
    "max": 1.5

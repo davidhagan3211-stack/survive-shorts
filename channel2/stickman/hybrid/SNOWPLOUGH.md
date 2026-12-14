@@ -8,7 +8,10 @@ Fiction: frame 0 carries the tag "A fictional story". No names, no dates, no dia
 - **$120,000** = his price to clear the roads for ONE emergency night = three years of his old wage.
 - The town has to raise it, so it sells the useless robot. He buys it for $50. Payoff: the robot is now his mailbox stand.
 
-## Narration (final)
+## Narration (REVISED 2026-12-14, owner-approved after the story gate failed v1 at 64: money logic + escalation)
+The town fired its only snowplough driver to save forty thousand dollars a year. They bought a robot plough instead. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold everything it could. Starting with the robot. Only one person bid. Him. Fifty dollars. It holds his mailbox now.
+
+## Narration v1 (failed the story gate, kept for the record)
 The town fired its only snowplough driver to save forty thousand dollars a year.
 They bought a robot plough instead.
 It worked perfectly. In October.
