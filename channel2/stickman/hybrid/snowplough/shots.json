@@ -2,25 +2,25 @@
  "title": "The Town Replaced Its Snowplough Driver With a Robot",
  "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance with a patient inside at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to pay him the town has to sell the robot, and he buys it with the money they just paid him: now it clears HIS driveway, 'no wages, no sick days', as the mayor's poster promised.",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town had to sell the robot. He bought it. With their money. Now it clears his driveway. No wages. No sick days.",
+ "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It had never seen snow. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town had to sell the robot. He bought it with their money. Now it clears his driveway. No wages. No sick days.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
-  "t": 1.2,
+  "t": 1.0,
   "cap": [
-   "REPLACED BY",
-   "A ROBOT",
+   "FIRED",
+   "FOR A ROBOT",
    ""
   ]
  },
  "shots": [
   {
    "at": "the town replaced",
-   "scene": "buried",
+   "scene": "office",
    "move": {
-    "push": 0.08
+    "push": 0.1
    },
-   "desc": "HOOK: night after the blizzard, the mayor waist-deep in snow among buried cars on a lamp-lit street; slow push in"
+   "desc": "HOOK: the mayor's office: the driver leaving, sad, past the ROBOT PLOUGH / NO WAGES / NO SICK DAYS poster"
   },
   {
    "at": "with a robot",
@@ -28,7 +28,23 @@
    "move": {
     "push": 0.1
    },
-   "desc": "city hall office: the mayor at the ROBOT PLOUGH / NO WAGES / NO SICK DAYS poster, the driver leaving sad"
+   "desc": "close: the ROBOT PLOUGH / NO WAGES / NO SICK DAYS poster",
+   "cam": [
+    [
+     0.6,
+     2.4,
+     0.4
+    ],
+    [
+     0.55,
+     2.5,
+     -2.4
+    ],
+    44
+   ],
+   "opts": {
+    "capY": 0.86
+   }
   },
   {
    "at": "to save forty",
@@ -52,12 +68,12 @@
    "desc": "insert: the SNOW BUDGET chart, red bar, -$40,000/yr"
   },
   {
-   "at": "it worked perfectly",
+   "at": "it had never",
    "scene": "october",
    "move": {
     "pan": 1.6
    },
-   "desc": "sunny autumn street, leaves, the white-and-blue robot plough rolling along smoothly"
+   "desc": "the shiny robot plough on a sunny autumn street: it had never seen snow"
   },
   {
    "at": "then the first",
@@ -218,18 +234,11 @@
   },
   {
    "at": "his price for",
-   "scene": "cab",
-   "move": {
-    "push": 0.05
-   },
-   "desc": "first person in the old orange plough: dashboard -14 C, 04:12, headlights into the buried street, wipers",
-   "opts": {
-    "capY": 0.8
-   }
-  },
-  {
-   "at": "three years of",
    "scene": "bedside",
+   "move": {
+    "push": 0.08
+   },
+   "desc": "the driver on the phone at the edge of his bed, smiling: names his price, $120,000",
    "opts": {
     "up": true
    },
@@ -245,22 +254,52 @@
      0.3
     ],
     40
+   ]
+  },
+  {
+   "at": "three years of",
+   "scene": "bedside",
+   "opts": {},
+   "cam": [
+    [
+     -0.15,
+     1.15,
+     0.95
+    ],
+    [
+     -0.42,
+     0.64,
+     -0.12
+    ],
+    45
    ],
    "move": {
-    "push": 0.08
+    "push": 0.1
    },
-   "desc": "the driver on the edge of the bed, smiling"
+   "desc": "close: the phone glowing, MAYOR on the line"
   },
   {
    "at": "by sunrise",
-   "scene": "plough",
+   "scene": "cab",
    "move": {
-    "track": 1.2
+    "push": 0.05
    },
-   "desc": "the plough pushes a wave of snow down the street at night, amber beacon, snow spraying off the blade"
+   "desc": "first person in the old orange plough: dashboard -14 C, headlights into the buried street",
+   "opts": {
+    "capY": 0.82
+   }
   },
   {
    "at": "every road was",
+   "scene": "plough",
+   "opts": {},
+   "move": {
+    "track": 1.2
+   },
+   "desc": "the plough pushes a wave of snow down the street, amber beacon, snow spraying off the blade"
+  },
+  {
+   "at": "was clear",
    "scene": "plough",
    "opts": {
     "dawn": true
@@ -281,7 +320,7 @@
    "move": {
     "track": 1.4
    },
-   "desc": "sunrise: the plough clears the last street, cleared lane and snow banks behind it"
+   "desc": "sunrise: the last street cleared, snow banks behind the plough"
   },
   {
    "at": "to pay him",
@@ -330,16 +369,16 @@
    },
    "cam": [
     [
-     2.1,
+     2.2,
      1.6,
-     3.6
+     4.8
     ],
     [
      2.2,
-     1.55,
+     1.5,
      1.9
     ],
-    38
+    40
    ],
    "move": {
     "push": 0.08
@@ -424,18 +463,10 @@
    ]
   },
   {
-   "at": "it worked perfectly",
+   "at": "it had never",
    "cap": [
-    "IT WORKED",
-    "PERFECTLY",
-    ""
-   ]
-  },
-  {
-   "at": "in october",
-   "cap": [
-    "IN",
-    "OCTOBER",
+    "NEVER SEEN",
+    "SNOW",
     ""
    ]
   },
@@ -611,7 +642,7 @@
  "sfx": [
   {
    "id": "birds",
-   "from": "it worked perfectly",
+   "from": "it had never",
    "to": "then the first",
    "gain": -24
   },
