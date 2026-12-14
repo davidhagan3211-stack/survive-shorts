@@ -41,6 +41,8 @@ jobs:
         run: |
           set -uo pipefail
           python3 $H/pipeline.py storygate $EP out 2>&1 | tee "$RUNNER_TEMP/log/storygate.txt"; rc=${PIPESTATUS[0]}
+          if [ "$rc" = 1 ] && python3 -c "import json,sys;sys.exit(0 if json.load(open('$EP/request.json')).get('override_story_gate') else 1)"; then
+            echo "::warning::story gate did not pass; the OWNER overrode it for this one demo (request.json). The final 75 gate still runs."; exit 0; fi
           [ "$rc" = 0 ] || { echo "::error::story gate did not pass (rc $rc)"; exit 1; }
       - name: Narration (Joey, 1.0x; real balance checked first)
         env:

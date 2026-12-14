@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-14: MM: owner overrode the pre-production story gate for the ONE Snowplough v7 demo only (74/74/74, no hard fails, plateau after 8 rounds); the final 75 gate still runs; not a precedent for other episodes.
 - 2026-12-14: MM story gate: owner chose a steadier gate (option 3): 3 independent reviews, median score, a check fails only if most reviews fail it (ai.combine_verdicts). Snowplough v1-v4 scored 64/72/74/66 on single reviews.
 - 2026-12-14: MM: owner APPROVED hybrid/SNOWPLOUGH.md (script + storyboard) as written; next = ONE private e2e demo, no music, narration + licensed SFX, private to Telegram only.
 - 2026-12-14: MM music: owner chose option 1 = no music for now; the Snowplough demo uses narration + realistic licensed SFX only; music can be added later.

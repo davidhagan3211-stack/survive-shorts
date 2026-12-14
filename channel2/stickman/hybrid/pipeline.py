@@ -71,7 +71,7 @@ def send(out):
     sfx = json.loads((o / "sfx.json").read_text()) if (o / "sfx.json").exists() else {"sfx": {}, "missing": []}
     rep = json.loads((o / "report.json").read_text()) if (o / "report.json").exists() else {}
     cap = (f"🗝️ MINUTE MAYHEM · PRIVATE demo (nothing published)\nThe Snowplough Driver · hybrid, narrated, no music\n"
-           f"Story gate: {'PASS' if sg.get('pass') else 'FAIL'} ({sg.get('score', '?')}/100)\n"
+           f"Story gate: {'PASS' if sg.get('pass') else 'FAIL, overridden by the owner for this demo'} ({sg.get('score', '?')}/100)\n"
            f"Final gate: {'PASS' if g.get('pass') else 'FAIL'} ({g.get('creative_score', '?')}/100, bar 75)")
     t.send_file(chat, "video", str(o / "video.mp4"), cap[:1000])
     probs = g.get("technical_problems", []) + g.get("creative_problems", []) + g.get("fact_problems", [])
