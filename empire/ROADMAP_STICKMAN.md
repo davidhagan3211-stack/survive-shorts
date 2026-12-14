@@ -13,12 +13,13 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 - Nothing deleted or unlisted without the owner's approval.
 - The quality gate is not lowered.
 - No public upload until the owner approves the first integrated production.
+- NO like + subscribe overlay on stickman videos (owner 2026-12-14): never call `channel2/overlay/subscribe.py`; uninterrupted storytelling.
 - Each stage is tested before the next. Run cheap capability tests (stills, sheets), not repeated full demos.
 
 ## Stages
 | # | stage | status |
 |---|---|---|
-| 0 | Pause new historical productions (studio /pause via `c2-pause.yml`). Outstanding: ep49 + ep55 in review (only a manual "post" publishes them), nothing scheduled. | DONE 2026-12-13 23:53 UTC |
+| 0 | Pause new historical productions (studio /pause via `c2-pause.yml`). Verified LIVE 2026-12-14 00:05 UTC: `studio-state` `c2.paused = true`, queue empty, no open jobs, both pivot migrations already applied (nothing on main can unpause), listener on main honours `paused` (no ideas, no queue, no auto-publish). ep49 + ep55 archived unpublished (owner). | DONE |
 | 1 | Efficiency test: STICKSCRIPT (Claude writes JSON choreography, a deterministic compiler animates it). Result: 0.17 eq, 18 turns, 40 s, 41 JSON lines; 4.6x cheaper than MM, 9x cheaper than ATW. See `STICKMAN_DIVISION.md`. | DONE |
 | 2 | Library upgrade, zero tokens per video. Details below. Prove each item on stills or sheets. | NEXT |
 | 3 | Studio integration. Details below. `python3 channel2/studio/test_bot.py` must stay ALL OK. | todo |
@@ -47,7 +48,7 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
   - gate: the owner's 12 criteria;
   - correction.
 - Wordless path: no ElevenLabs call and no credits check (0 credits).
-- `make_video.sh` path: stickscript render, `audio.py` events, music.
+- `make_video.sh` path: stickscript render, `audio.py` events, music. No subscribe overlay; the gate should fail any overlay/CTA.
 - Shot-level corrections: edit one shot or beat in the JSON and rebuild; no full regeneration.
 
 **Stage 4: private end-to-end run.**
@@ -85,7 +86,6 @@ Every character is original. Never copy Alan Becker's or any other creator's cha
 - adventure and suspense;
 - emotional and satisfying stories.
 
-## Open questions for the owner
-Ask them when stage 3 starts.
-- Keep the like + subscribe overlay on wordless stickman videos (MM rule since 2026-12-10)?
-- Publish ep49 and ep55, which still sit in review, or leave them?
+## Owner answers (2026-12-14)
+- Like + subscribe overlay on stickman videos: NO (removed for all new MM stickman videos).
+- ep49 + ep55: leave unpublished; archived, assets preserved (`channel2/history/ARCHIVE.md`).

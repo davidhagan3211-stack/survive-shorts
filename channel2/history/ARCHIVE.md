@@ -37,9 +37,25 @@ The engine core is shared and stays maintained:
 - `motion.js` (impact frames, speed lines);
 - `render_video.mjs` (render, stills, sheets, events);
 - `audio.py` (music and SFX mix);
-- the subscribe overlay.
+- the subscribe overlay (history only: NOT used on stickman videos, owner 2026-12-14).
 
 The stickman stack builds on that core:
 - `engine/stick.js`, `stickmove.js`, `stickset.js`, `stickscript.js`;
 - `episodes/stickscript.js`;
 - `channel2/stickman/`.
+
+## Unpublished episodes ep49 + ep55 (archived 2026-12-14, owner: leave unpublished)
+Live state (`studio-state`, commit 17ab9b2): status `cancelled`, field `archived`; scripts, sources, gate notes and history stay in `state.json`. Never published; the old Telegram "post" button no longer applies.
+Assets = GitHub Actions artifacts (private to the repo's Actions; NOT copied to a release because the repo is public):
+
+| ep | artifact | id | run | expires | sha256 (zip) |
+|---|---|---|---|---|---|
+| ep49 Pastry War | studio-video-ep49-v1 | 16391690720 | 48516030272 | 2027-03-10 | 97c55d5d0ba90ed8878c4d1cffb51e88da5e9036a8092eae9b9d430582f8dcda |
+| ep49 | studio-video-ep49-v2 (final) | 16393636007 | 48520707427 | 2027-03-10 | 099310ff408795cf56f3cb7e7d648a1103adcc153ac4cb6575cfd3da6301cba8 |
+| ep49 | studio-voice | 16391570158 | 48516030272 | 2027-03-10 | 8c8075e46968a0930515ba41a6ca9ed79c68fdddeea4f02bf3203eb34809ba08 |
+| ep55 Operation Mincemeat | studio-video-ep55-v1 | 16684069599 | 49131818200 | 2027-03-13 | 5e646947e6bb22ae37dd6c4e82a098eb2c05c4eee61d7faa2b83ac746ae49c8f |
+| ep55 | studio-video-ep55-v2 (final) | 16684408462 | 49133838139 | 2027-03-13 | da7857a8384d986a9965a6302e18ce920b46bd93814cb2ca6e3a7df312bae71e |
+| ep55 | studio-voice | 16683858747 | 49131818200 | 2027-03-13 | 013f280a291fd144dc00998a66207c29123d7217dd54bd4984442270c006dcc6 |
+
+Each video zip = video.mp4 + sheet.png + meta.json (title, description, sources). Download: `gh api repos/davidhagan3211-stack/survive-shorts/actions/artifacts/<id>/zip > x.zip`.
+TODO before 2027-03-10: the owner picks permanent private storage (e.g. their Google Drive or a private repo; needs the owner's OK). Never upload them to YouTube without the owner.
