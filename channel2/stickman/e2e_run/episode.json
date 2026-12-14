@@ -1,47 +1,47 @@
 {
  "id": "e2e",
- "title": "Sam and the Umbrella Stranger",
+ "title": "Sam and the Birthday Gift Nobody Wanted to Hold",
  "idea": {
-  "title": "Sam and the Umbrella Stranger",
-  "hook": "Sam stands in a street at night, rain-soaked, hugging a bright yellow umbrella over his head. Lou storms up under a puny newspaper, glaring at it.",
-  "concept": "Sam (orange tee) has the only umbrella on a rainy night street. Lou demands it, Mia sneaks under it, and Gus shyly joins, until all four are crammed under it, shuffling sideways in a conga line. They reach a bus shelter, Sam steps out proudly and the umbrella snaps inside out with a bang, drenching only him, while the other three stay dry under the shelter and wave.",
-  "why": "Instant 2-second read of a relatable situation, and everyone gets introduced through their personality. A clear escalating squeeze, then an unlucky-Sam payoff worth rewatching.",
-  "visuals": "Grayscale night street with warm windows and lamps; the yellow umbrella is the only strong colour. Four stickmen shuffling under one umbrella; the umbrella flipping inside out as Sam gets soaked.",
+  "title": "Sam and the Birthday Gift Nobody Wanted to Hold",
+  "hook": "Close on Sam's wide-eyed face, a bright red gift box in his hands, Lou's finger pointing at him from the left.",
+  "concept": "In the house, Sam is handed Lou's birthday gift and told to guard it. Gus gets anxious and keeps peeking at it, Mia sneaks up to poke the ribbon, and Sam juggles it away from both in escalating dodges. At ~60% Lou arrives, Sam hides the gift behind his back and the box rattles and wobbles. The punchline: Lou opens it and a tiny crown pops out. Lou proudly puts it on, then it slides down over his eyes, and Sam, Mia and Gus quietly fist-bump.",
+  "why": "Everyone knows the dread of being trusted with a surprise. The whole thing is readable on mute, the intro to the cast comes for free, and the crown sliding over Lou's eyes is a clean last-second laugh people replay.",
+  "visuals": "Grayscale house with the window and door. The red gift with a gold ribbon is the only colour besides the tees. Moments: Sam hides the gift behind his back while Mia's ponytail pokes out from behind the fridge, Gus's glasses fogging with sweat, the crown popping out and sliding over Lou's eyes.",
   "cost": "0 ElevenLabs credits, $0 (wordless)",
-  "score": 86
+  "score": 88
  },
  "scripts": [
   {
-   "title": "Sam and the Umbrella Stranger",
-   "plan": [
-    "0.0-2.4 s: FRAME 0 close-up (fix, zoom 2.4) on Sam's smug face, `idle` expr happy, gaze up at the glowing yellow key item (kind star, glow, carry overhead, the umbrella stand-in) held over his head; a tiny `splash` sfx, music `playful` starts, street night with warm windows.",
-    "2.4-4.2 s: Lou `walk`s in from the left, cheap `pose` brace over his own head, expr angry; camera follow Sam at zoom 1.2, then `move` push toward the pair; Lou stops, `face` r, `react` doubleTake at the yellow umbrella; sfx `clonk` as he glares.",
-    "4.2-6.4 s: Lou `pose` point at the umbrella, demanding, expr angry, anger emote; Sam `react` gulp then `pose` shrug (expr sad) hugging the item to his chest; Sam refuses and turns away (`face` l); mid two-shot, handheld 4.",
-    "6.4-8.6 s: Mia `sneak`s in low from the right, quick and mischievous, expr happy; she slips under the umbrella beside Sam, Sam does a `react` doubleTake, Lou `react` shock; sfx `pop`; camera `fix` mid shot pushing in on Sam's confused face.",
-    "8.6-10.8 s: Lou, outraged, `react` facepalm then stomps (`pose` handsHips, expr angry) and also squeezes in on Sam's other side; Sam `react` windmill, squashed, expr scared; sfx `thump`; camera whip-cut to a medium shot, music `tense` under it.",
-    "10.8-13.2 s: Gus arrives late with a beat of delay, `react` freeze then `idle` expr confused with a `?` emote; he gazes at the crowd, `react` gulp, then timidly `squeeze`s in at the end, expr happy and kind; sfx `ding`; camera `move` push in on the cramped group.",
-    "13.2-17.0 s: all four under the umbrella, `shuffle` sideways together in a conga line toward the bus shelter at the right, Sam leading, Lou bossing, Mia giggling (`react` laugh), Gus lagging a step; follow cam zoom 1.0 along the street, lamps drifting past; music `playful`; sfx `tick` footsteps rhythm.",
-    "17.0-19.6 s: wide-ish establishing shot (under 2 s) of the group reaching the lit bus shelter (bench prop, warm light); they stop, `react` sigh together, relieved, expr happy; Mia, Lou and Gus `walk` into the shelter and sit on the bench (`pose` sit).",
-    "19.6-22.6 s: TURN: Sam, proud, `pose` cheer, expr happy, steps out from under the shelter with the umbrella still overhead, `react` proud toward the others; hearts emote; music `mystery`, a sinister rising hush; camera `move` push in on his grin from a low angle; the umbrella item gives a small shake.",
-    "22.6-24.6 s: PUNCHLINE setup: the three on the bench lean forward in expectation (Gus expr scared, Mia expr happy, Lou expr neutral); sfx `creak`; close shot on the umbrella item; at the beat the item pops inside out (item `hide`, replaced by a burst of `sparks`), sfx `bang`, camera `kick`.",
-    "24.6-28.6 s: Sam stands drenched in the cold rain, `react` shock then `pose` sad, expr sad, sweat emote, `splash` fx on him; music `hit` then `playful`; the other three, dry and cosy under the shelter, `react` wave and `react` laugh (Mia), Lou `react` proud, Gus waves kindly; ends on a slow `move` out from Sam's soaked face to the shelter group, then fade/end."
-   ],
-   "kit": "street",
+   "title": "Sam and the Birthday Gift Nobody Wanted to Hold",
+   "kit": "house",
    "cast": [
     "sam",
     "lou",
     "mia",
     "gus"
    ],
-   "key_object": "star",
-   "youtube_title": "One umbrella, four people... what could go wrong? ☔",
-   "youtube_description": "Sam has the only umbrella on a rainy night, and suddenly everyone wants a spot under it. The walk to the bus shelter ends with a very unlucky surprise. Original stickman animation.",
+   "key_object": "gift",
+   "plan": [
+    "0-2 s: FRAME 0 close-up (zoom 2.4) on Sam's wide-eyed face, idle expr surprised, red gift with gold ribbon (the only colour but the tees) held front in his hands; Lou's pointing arm enters from the left. Camera slow push-in; sound: music playful, a short 'ding'.",
+    "2-4 s: Lou (pose point, expr angry, then pose handsHips proud) bosses Sam, who gulps (react gulp) and nods; medium shot with Lou on the left, Sam on the right, gift held front. Lou walks off left to the door and leaves. Sound: 'stamp' on Lou's last step.",
+    "4-7 s: Gus walks in, anxious (idle expr scared, gaze at the gift), sneaks (sneak) around Sam to peek at the gift, glasses leaning in; Sam turns away (face l/r) protecting it, expr confused. Gus does a late react gulp then emote sweat. Medium shot, camera fix. Sound: 'tick' for each peek.",
+    "7-10 s: Mia peeks from behind the fridge prop (ponytail visible), sneaks (sneak) toward the ribbon, mischievous (expr happy), reaches to poke it; Sam spins (pose brace, expr surprised) and hops (hop) away, gift toss-hold overhead. Medium-wide shot, music tense. Sound: 'pop' when Mia's finger nearly touches the ribbon.",
+    "10-14 s: Escalation: Gus on one side peeking, Mia on the other poking; Sam dodges left (hop), right (shrug-and-pivot via face), then a toss of the gift hand to hand with the item 'toss' arc over Mia, catches it with a react panic. Quick varied shots: whip to follow-cam on Sam, then a mid shot. Sound: 'whoosh' on the toss, 'boing' on the catch; Mia laughs, Gus emotes '?'.",
+    "14-17 s: THE TURN: Gus freezes (react freeze) and points; the door opens, Lou strides in (walk, pose handsHips, expr proud). Close-up on Sam's face, expr scared, sweat emote, push in. Music hit then tense. Sound: 'creak' for the door.",
+    "17-21 s: Sam hides the gift behind his back (item hide-in-hands, stiff pose stand, expr happy-fake smile). Mia ducks behind the fridge (only her ponytail pokes out), Gus stands rigid beside him, glasses fogging with sweat (emote sweat). Lou eyes them suspiciously (idle expr confused, gaze at Sam). Medium shot, handheld 6. Sound: 'tick' tick tick.",
+    "21-24 s: Close on Sam's back/behind: the gift rattles and wobbles (stretch wobble on Sam, item toss tiny hops); Sam shudders (react gulp), Gus cringes, Mia covers her mouth to laugh. Lou steps in, extends his hands (pose point then cheer, expr happy). Sam slowly hands over the gift (pickUp/throw reverse), eyes squeezed shut. Sound: 'creak', 'rip' on the ribbon.",
+    "24-27 s: Lou rips the ribbon and opens it: close-up on the gift as a tiny gold crown pops out ('pop' sound, confetti sparks), Lou's eyes lit (expr happy, react proud). Music playful. Camera push-in on Lou's face, then a medium shot.",
+    "27-30 s: PUNCHLINE: Lou places the tiny crown proudly on his head (signature proud, chest out). Then the crown slides down over his eyes (stretch/idle expr surprised). Wide-ish medium shot, Lou centered, others stepping back. Sound: 'boing' then a slide 'whoosh', music stop for 0.3 s beat.",
+    "30-32 s: Lou stumbles blindly (shuffle, arms out) and bumps the fridge (bonk, react facepalm after); Sam, Mia and Gus exchange a quiet fist-bump (highFive) in a medium group shot, expr happy, hearts emote on Sam. Sound: 'clink' on the fist-bump, 'cheer' soft, music playful out."
+   ],
+   "youtube_title": "He Was Told to Guard ONE Gift... Then Everyone Tried to Touch It 🎁",
+   "youtube_description": "Sam is trusted with Lou's birthday gift, and Gus, Mia and a rattling box make guarding it impossible. Wait for the last-second crown. Original stickman animation.",
    "hashtags": [
     "#shorts",
     "#stickman",
     "#animation",
     "#funny",
-    "#rain"
+    "#birthday"
    ],
    "narration": "",
    "voice_text": "",
@@ -52,8 +52,8 @@
   }
  ],
  "notes": [],
- "slug": "e2e_sam_and_the_umbrella",
+ "slug": "e2e_sam_and_the_birthday",
  "revision": {
-  "notes": "1) Make the key item read as an umbrella. Replace kind star with an umbrella prop (a yellow canopy) held in Sam's hand above his head, never resting on the head, and keep it carried in every shot, including the shuffle. 2) Add visible rain: a rain fx layer over the whole street and a dry zone under the shelter. Without rain the drenched punchline has no setup. 3) At the pop (~24 s), hide the umbrella and show a clear inside-out canopy or a sparks burst, with sfx bang, a camera kick and a music hit. Cut straight to Sam's face while rain pours on him alone. 4) Widen the spacing in the shuffle (13-17 s) with a closer follow cam, so the four silhouettes (orange, white and tie, green, blue and glasses) are separable. Make the bus shelter bigger and brighter in shots 17-22 s. 5) Vary the shots between 13 and 19 s: add a low close cut on feet or umbrella and a mid two-shot, to cut the repeated wide side view. 6) Retitle once fixed, or keep the title only if the umbrella and rain are visible. Problems found: KEY OBJECT (0-24 s): the 'umbrella' is a yellow star that sits on or touching Sam's head. It is never carried overhead in a hand and never reads as an umbrella. The others squeeze 'under' a star, so the premise fails the mute test.; PUNCHLINE (22.6-28.6 s): no rain is visible before the pop, and the star has no canopy or rain cover. 'Sam is drenched' (splash droplets at ~24.5 s) is not set up, so the gag is unclear and the reveal weak. The item 'pop inside out' is just a sparks burst.; SOUND: check.json reports music_hits 0, kicks 0 and emotes 0 from the auto-director. The 'hit' cue and the camera kick at the pop (~24 s) may be missing, and the big moments have no emphasis.; DIRECTION/READABILITY (10-19 s): the group is clumped. Lou, Sam, Mia and Gus overlap, the shuffle/conga walk reads as a blob in wide shots, and the shelter and bench are tiny (~14-19 s) with the actors hard to tell apart.; PACING (13-19 s): about 6 s of near-identical wide side-walk framing with little escalation. The beats at 17-19.6 s (sigh, sit) are barely legible.; WORLD: one dark night street for the whole video, with the same buildings and lamp cone. Little shot or layout variety, and no rain or weather to sell the mood.; ACTING: some beats are readable (Lou's angry point, Gus's '?' emote, Sam's sad drenched face at ~25-27 s). The comedy is mostly standing and clustering, with few distinct physical gags (the windmill and facepalm are not visible)."
+  "notes": "1) Shots 10-17 s: replace the wide with a mid shot (zoom ~1.6) and follow-cam on Sam. Keep Mia and Gus visible on either side. Give Sam clear hop-left and hop-right moves with 0.3 s holds between them. Make the 'toss' item arc visible over Mia, with a close-up on the catch plus react panic. 2) Move Mia's mark to about x=0.7 of frame so she is never cropped. Add a visible 'sneak' then a poke at the ribbon (8 s), with a close-up on her finger and the ribbon. 3) Lou's entrance (14.5 s): start him from a mark inside frame, hold a close-up on Sam's scared face for a full 1.5 s with a push-in, then cut to a mid shot with Lou centered. 4) 17-21 s: use a mid shot (zoom 1.5) on Sam hiding the gift behind his back, with Gus rigid beside him and Lou on the other side. Separate the overlapping bodies by about 0.4 body widths. 5) Punchline 24-30 s: use close-ups. Close shot on the gift opening with the crown popping out in gold. Push in on Lou's face for the crown placed on his head. Cut to a tight mid on the crown sliding over his eyes (stretch plus expr surprised), holding about 1 s. Then a mid shot of the bonk into the fridge. 6) Ending 30-31.5 s: keep all four actors in frame. Lou stumbles and bonks, then the others do the fist-bump with the hearts emote, and finish on Lou with the crown over his eyes as the button. 7) Add camera variety: at least 6 distinct framings alternating close, mid and wide, with no wide shot longer than 2.5 s. Problems found: HOOK 0-2 s is good (close-up Sam, red gift, '!' emote), but Lou's pointing arm is only a thin line at the left edge, so the boss setup is weak.; READABILITY / DIRECTION ~10-21 s: a long run of tiny wide shots (about 5 s of near-identical frames, Sam+Gus standing still beside the fridge). Faces are too small to read, so the escalation (dodge, toss, catch, the turn) is invisible. The planned close-up on Sam's scared face at 14-17 s only shows as one brief frame.; ACTING / PHYSICAL COMEDY 10-14 s: the hand-to-hand toss over Mia and the catch are not visible in the frames. Sam and Gus stay clumped holding the gift, so there is no dodge-left/dodge-right gag.; CAST: Mia is mostly cut off at the right frame edge or hidden behind the fridge from about 7 s on, and she never visibly pokes the ribbon. Lou is cropped at the left edge when he enters (~14.5-18 s). Neither side character's goal reads.; KEY OBJECT / WORLD: the gift is clear in colour early on, but from ~17 s it is a tiny orange dot in Sam's and Gus's overlapping bodies. The hide-behind-the-back beat does not read.; STORY / PUNCHLINE 24-30 s: the gold crown, the 'crown slides over his eyes' gag and the fridge bonk are not legible at this scale. The title promises a last-second crown, but it cannot be seen. At 24-26 s the frames are bright and washed out with tiny figures.; ENDING 30-31.5 s: Lou and Mia are gone, leaving only Sam and Gus standing idle. The fist-bump ending is weak and there is no loopable visual button. The last ~1.5 s looks like dead time.; Shot variety: the set of 11 shots is mostly one wide medium layout with 3 close-ups at the start. Repeated layout for most of the video.; Mid-video pacing: roughly 12-21 s is near-static with minimal movement (dead-feeling, over 1.5 s)."
  }
 }

@@ -2,26 +2,24 @@
  "technical_problems": [],
  "composition_problems": [],
  "min_score": 75,
- "facts_ok": false,
- "fact_problems": [
-  "The title and description promise an umbrella and a rainy night, but the sheet shows a yellow star on Sam's head and no rain before the punchline (0-24 s). The story is not what the metadata describes.",
-  "No on-screen text, overlay or CTA was seen in the sheet."
- ],
- "creative_score": 52,
+ "facts_ok": true,
+ "fact_problems": [],
+ "creative_score": 58,
  "creative_problems": [
-  "KEY OBJECT (0-24 s): the 'umbrella' is a yellow star that sits on or touching Sam's head. It is never carried overhead in a hand and never reads as an umbrella. The others squeeze 'under' a star, so the premise fails the mute test.",
-  "PUNCHLINE (22.6-28.6 s): no rain is visible before the pop, and the star has no canopy or rain cover. 'Sam is drenched' (splash droplets at ~24.5 s) is not set up, so the gag is unclear and the reveal weak. The item 'pop inside out' is just a sparks burst.",
-  "SOUND: check.json reports music_hits 0, kicks 0 and emotes 0 from the auto-director. The 'hit' cue and the camera kick at the pop (~24 s) may be missing, and the big moments have no emphasis.",
-  "DIRECTION/READABILITY (10-19 s): the group is clumped. Lou, Sam, Mia and Gus overlap, the shuffle/conga walk reads as a blob in wide shots, and the shelter and bench are tiny (~14-19 s) with the actors hard to tell apart.",
-  "PACING (13-19 s): about 6 s of near-identical wide side-walk framing with little escalation. The beats at 17-19.6 s (sigh, sit) are barely legible.",
-  "WORLD: one dark night street for the whole video, with the same buildings and lamp cone. Little shot or layout variety, and no rain or weather to sell the mood.",
-  "ACTING: some beats are readable (Lou's angry point, Gus's '?' emote, Sam's sad drenched face at ~25-27 s). The comedy is mostly standing and clustering, with few distinct physical gags (the windmill and facepalm are not visible)."
+  "HOOK 0-2 s is good (close-up Sam, red gift, '!' emote), but Lou's pointing arm is only a thin line at the left edge, so the boss setup is weak.",
+  "READABILITY / DIRECTION ~10-21 s: a long run of tiny wide shots (about 5 s of near-identical frames, Sam+Gus standing still beside the fridge). Faces are too small to read, so the escalation (dodge, toss, catch, the turn) is invisible. The planned close-up on Sam's scared face at 14-17 s only shows as one brief frame.",
+  "ACTING / PHYSICAL COMEDY 10-14 s: the hand-to-hand toss over Mia and the catch are not visible in the frames. Sam and Gus stay clumped holding the gift, so there is no dodge-left/dodge-right gag.",
+  "CAST: Mia is mostly cut off at the right frame edge or hidden behind the fridge from about 7 s on, and she never visibly pokes the ribbon. Lou is cropped at the left edge when he enters (~14.5-18 s). Neither side character's goal reads.",
+  "KEY OBJECT / WORLD: the gift is clear in colour early on, but from ~17 s it is a tiny orange dot in Sam's and Gus's overlapping bodies. The hide-behind-the-back beat does not read.",
+  "STORY / PUNCHLINE 24-30 s: the gold crown, the 'crown slides over his eyes' gag and the fridge bonk are not legible at this scale. The title promises a last-second crown, but it cannot be seen. At 24-26 s the frames are bright and washed out with tiny figures.",
+  "ENDING 30-31.5 s: Lou and Mia are gone, leaving only Sam and Gus standing idle. The fist-bump ending is weak and there is no loopable visual button. The last ~1.5 s looks like dead time.",
+  "Shot variety: the set of 11 shots is mostly one wide medium layout with 3 close-ups at the start. Repeated layout for most of the video.",
+  "Mid-video pacing: roughly 12-21 s is near-static with minimal movement (dead-feeling, over 1.5 s)."
  ],
- "fix_notes": "1) Make the key item read as an umbrella. Replace kind star with an umbrella prop (a yellow canopy) held in Sam's hand above his head, never resting on the head, and keep it carried in every shot, including the shuffle. 2) Add visible rain: a rain fx layer over the whole street and a dry zone under the shelter. Without rain the drenched punchline has no setup. 3) At the pop (~24 s), hide the umbrella and show a clear inside-out canopy or a sparks burst, with sfx bang, a camera kick and a music hit. Cut straight to Sam's face while rain pours on him alone. 4) Widen the spacing in the shuffle (13-17 s) with a closer follow cam, so the four silhouettes (orange, white and tie, green, blue and glasses) are separable. Make the bus shelter bigger and brighter in shots 17-22 s. 5) Vary the shots between 13 and 19 s: add a low close cut on feet or umbrella and a mid two-shot, to cut the repeated wide side view. 6) Retitle once fixed, or keep the title only if the umbrella and rain are visible.",
- "summary": "Fails: the 'umbrella' is a star on Sam's head, there is no visible rain, and the drenched punchline is unset-up. The metadata promises something the visuals don't show. Crowded wide shots and a repeated single street world.",
+ "fix_notes": "1) Shots 10-17 s: replace the wide with a mid shot (zoom ~1.6) and follow-cam on Sam. Keep Mia and Gus visible on either side. Give Sam clear hop-left and hop-right moves with 0.3 s holds between them. Make the 'toss' item arc visible over Mia, with a close-up on the catch plus react panic. 2) Move Mia's mark to about x=0.7 of frame so she is never cropped. Add a visible 'sneak' then a poke at the ribbon (8 s), with a close-up on her finger and the ribbon. 3) Lou's entrance (14.5 s): start him from a mark inside frame, hold a close-up on Sam's scared face for a full 1.5 s with a push-in, then cut to a mid shot with Lou centered. 4) 17-21 s: use a mid shot (zoom 1.5) on Sam hiding the gift behind his back, with Gus rigid beside him and Lou on the other side. Separate the overlapping bodies by about 0.4 body widths. 5) Punchline 24-30 s: use close-ups. Close shot on the gift opening with the crown popping out in gold. Push in on Lou's face for the crown placed on his head. Cut to a tight mid on the crown sliding over his eyes (stretch plus expr surprised), holding about 1 s. Then a mid shot of the bonk into the fridge. 6) Ending 30-31.5 s: keep all four actors in frame. Lou stumbles and bonks, then the others do the fist-bump with the hearts emote, and finish on Lou with the crown over his eyes as the button. 7) Add camera variety: at least 6 distinct framings alternating close, mid and wide, with no wide shot longer than 2.5 s.",
+ "summary": "Strong face-and-gift hook and a clean, text-free story, but the middle and the crown punchline play in tiny, cropped wide shots. The gags are hard to read, so it falls below the reference.",
  "pass": false,
  "failures": [
-  "factual",
   "creative"
  ]
 }
