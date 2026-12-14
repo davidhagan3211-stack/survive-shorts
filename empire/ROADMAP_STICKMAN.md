@@ -70,7 +70,7 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 ## FINAL ART DIRECTION 2026-12-14 (owner): FROZEN until approved
 Simple stickmen in illustrated grayscale worlds with selective colour and emotional lighting (memory/decisions.md; refs in channel2/stickman/simple/refs/).
 Sent for approval: channel2/stickman/simple/cast_sheet_v2.jpg and env_sheet_v1.jpg (forest, night room, street, river).
-APPROVED 2026-12-14 and INTEGRATED the same day (reskin on the unchanged motion system: engine/simpleskin.js, engine/stickgray.js; cast sam/lou/mia/gus; worlds forest river house nightroom street; gold example stickman/examples/house_donut.json). Private e2e demo run 49356114423. Stage 5 (merge + /resume) only after the owner approves the demo.
+APPROVED 2026-12-14 and INTEGRATED the same day (reskin on the unchanged motion system: engine/simpleskin.js, engine/stickgray.js; cast sam/lou/mia/gus; worlds forest river house nightroom street; gold example stickman/examples/house_donut.json). Private e2e demos: run 49356114423 (gate 62, 1.79 eq, 9.3 min) and run 49358552521 (gate 58->62, 1.77 eq, render 273 s, 11.3 min); $0; both < 75. Open issues: wide/clumped group shots, edge-cropped characters, few close-ups, cover frame. Stage 5 (merge + /resume) only after the owner approves the demo.
 
 ## CREATIVE CORRECTION 2026-12-14 (owner, earlier the same day; superseded)
 The cast bible below is REJECTED: no scarf, no cartoon designs. The new direction is simple traditional stickmen on off-white simple settings (memory/decisions.md).
