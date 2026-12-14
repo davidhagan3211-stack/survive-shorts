@@ -44,7 +44,7 @@ elif step == "send":
     rep = json.loads((out / "report.json").read_text())
     ep = json.loads((out / "episode.json").read_text())
     cap = (f"🗝️ CHANNEL 2 · PRIVATE stickman demo for your review (nothing uploaded)\n\"{ep['title']}\"\n"
-           + ("(after the automatic shot-level correction)\n" if ep.get("revision") else "")
+           + ("(after the automatic shot-level correction)\n" if ep.get("revision") else "") +
            f"Gate: {'PASS' if g.get('pass') else 'FAIL'} · creative {g.get('creative_score', '?')}/100 (threshold "
            f"{g.get('min_score', 75)})\nClaude {rep['claude_eq']} eq · render {rep['render_s']} s · total "
            f"{rep['total_min']} min · $0 · 0 ElevenLabs credits")
