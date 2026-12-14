@@ -1,0 +1,54 @@
+# The Snowplough Driver: final script + storyboard (for owner approval)
+
+Fiction: frame 0 carries the tag "A fictional story". No names, no dates, no dialogue. Narrator Joey at 1.0x
+(sample measured at 140 wpm). About 103 words, so roughly 36-40 s at that pace (the reference band is 30-40 s).
+
+## The money (logic check)
+- **$40,000 a year** = the driver's yearly wage. The town fires him to save it.
+- **$120,000** = his price to clear the roads for ONE emergency night = three years of his old wage.
+- The town has to raise it, so it sells the useless robot. He buys it for $50. Payoff: the robot is now his mailbox stand.
+
+## Narration (final)
+The town fired its only snowplough driver to save forty thousand dollars a year.
+They bought a robot plough instead.
+It worked perfectly. In October.
+Then the blizzard hit.
+The robot reached the first crossroads, got confused, and stopped sideways.
+Nothing could get past it. Not the buses. Not the ambulances. Not the mayor.
+At 4 a.m., his phone rang.
+His price for one night: a hundred and twenty thousand dollars. Three years of his old wages.
+By sunrise, every road was clear.
+To pay him, the town sold the robot.
+He bought it. For fifty dollars.
+It holds his mailbox now.
+
+## Storyboard (key frames = stills/1-6; a cut every 1-2.5 s between them)
+| # | time | line | shot | key frame / caption |
+|---|---|---|---|---|
+| 1 | 0-3 s | "fired ... forty thousand a year" | Hook: the mayor waist-deep in snow, buried cars, lamp-lit street. Push in | 1_buried: FIRED TO SAVE **$40,000** A YEAR |
+| 2 | 3-6 s | "robot plough instead" | Mayor's office: falling-wage chart, ROBOT PLOUGH poster. Then a cut to the robot rolling out of the depot | 2_office: A **ROBOT** INSTEAD |
+| 3 | 6-8 s | "perfectly. In October." | Robot in sunny autumn leaves, then a hard cut to dark | caption: **OCTOBER** |
+| 4 | 8-10 s | "blizzard hit" | Wide street, the snowfall thickens, wind | caption: **BLIZZARD** |
+| 5 | 10-16 s | "crossroads ... stopped sideways ... not the mayor" | Overhead: the robot is sideways, ERROR on its screen. Buses and an ambulance queue; quick inserts of each | 3_overhead: STOPPED **SIDEWAYS** |
+| 6 | 16-18 s | "4 a.m., his phone rang" | Driver's bedside in the dark, a lit phone buzzing | caption: **4 A.M.** |
+| 7 | 18-23 s | "his price ... three years' wages" | Cab first-person view: dash at -14 C, 04:12, headlights, wipers | 4_cab: HIS PRICE: **$120,000** |
+| 8 | 23-27 s | "by sunrise, every road was clear" | The plough pushing a snow wave, amber beacon, berms. A time-lapse to dawn | 5_plough: EVERY ROAD **CLEAR** BY SUNRISE |
+| 9 | 27-31 s | "sold the robot. He bought it. Fifty dollars." | A SOLD sign on the robot, then $50 notes changing hands | caption: **$50** |
+| 10 | 31-36 s | "holds his mailbox now" | Sunrise at his house: the robot holds a red mailbox, the driver smiles. Hold 1.5 s | 6_payoff: IT HOLDS HIS **MAILBOX** NOW |
+
+Shots 3, 4, 6 and 9 reuse the kit (sky, house, card poses). Nothing new is built per episode.
+
+## Audio
+- Music: one of the 8 verified CC BY 4.0 incompetech previews (owner's pick). Low under the voice, credit in the description.
+- SFX (realistic, licence-verified per file before use):
+  - wind under shots 4-8;
+  - a robot error beep in shot 5;
+  - a car horn in shot 5;
+  - phone vibration in shot 6;
+  - a diesel engine plus blade scrape in shots 7-8;
+  - a soft "clunk" when the mailbox is set in shot 10.
+- Silence for 0.3 s before "For fifty dollars."
+
+## Gate
+Before any voice credit or render, this script + storyboard goes through `channel2/studio/prompts/story_gate.md`. Every
+check must be ok, would_watch must be true, and the score must be at least 75; the verdict is computed in code. The final gate stays at 75.
