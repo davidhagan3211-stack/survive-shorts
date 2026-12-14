@@ -28,4 +28,6 @@ the key object in colour, 2-3 moments only this idea has), cost ("0 ElevenLabs c
 top one is made automatically if the user doesn't answer).
 
 Return the final answer in the structured output format you are given: {"ideas": [5 objects with title, hook,
-concept, why, visuals, cost, score]}. Do not write any files.
+concept, why, visuals, cost, score]}. The key object MUST be one of the library's items (cookie jar trophy star ball donut gem potion key crown remote
+candle map letter gift): never a story that needs an object, weather or vehicle the library cannot draw (no rain, no
+umbrella, no car or boat props). Do not write any files.

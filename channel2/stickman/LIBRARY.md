@@ -111,5 +111,8 @@ Prefer `mark` for your own beats. `until` may only use labels of actors listed e
    every fall or bonk, item times as labels, >= 1 side character, an opening shot that is not a plain wide, Sam as the
    hero, the approved cast and worlds only, no impact frames or focus lines, no overlay / CTA / text, Sam >= 320 px
    tall in most shots. Never a like/subscribe overlay.
+8. Build only what the library draws: the key object is one of the items above; no weather, vehicles or objects it lacks.
+   Cuts are hard cuts in the approved worlds (`in` transitions are ignored).
+9. Spacing: characters stand >= 150 px apart unless they touch on purpose (a hand-off, a lift, a hug), never in a pile.
 7. Calm, readable direction: open close (zoom >= 1.2) on a face or the key object; mid shots for acting; a wide only to
    establish (< 2 s); push in (`move`) on reactions; at most one slowmo; whip cuts sparingly.

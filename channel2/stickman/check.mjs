@@ -53,6 +53,13 @@ if (heroId && P.cast[heroId]) {
     if (tot && small / tot > 0.5) TINY.push([i, a, b]);
   }
 }
+// spacing (gate finding 2026-12-14: characters piled on top of each other): grounded pairs closer than 110 px for > 1.5 s
+{ const vis = (a, t) => (a.born ?? -1e9) <= t && (a.gone ?? 1e9) > t && !(a.hidden || []).some(([x, y]) => t >= x && t < y);
+  const acts = Object.values(P.cast).filter(a => a.at), close = {};
+  for (let t = 0; t < P.end; t += 0.2) for (let i = 0; i < acts.length; i++) for (let j = i + 1; j < acts.length; j++) {
+    const A = acts[i], B = acts[j]; if (!vis(A, t) || !vis(B, t)) continue; const s1 = A.at(t), s2 = B.at(t); if (!s1 || !s2 || s1.air || s2.air) continue;
+    if (Math.abs(s1.x - s2.x) < 110 && Math.abs(s1.y - s2.y) < 40) { const k = (A.id || i) + '/' + (B.id || j); close[k] = (close[k] || 0) + 0.2; } }
+  for (const [k, d] of Object.entries(close)) if (d > 1.5) Q.push(`${k} stand closer than 110 px for ${d.toFixed(1)} s: spread them out (>= 150 px apart) unless they touch on purpose`); }
 // ---------------------------------------------------------------- quality lint
 // readability (gate finding 2026-12-14: tiny wide shots fail): the hero must be >= 320 px tall on screen (measured from the joints) in most shots
 const tinyS = TINY.reduce((n, [, a, b]) => n + b - a, 0);

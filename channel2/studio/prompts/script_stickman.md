@@ -20,4 +20,6 @@ street; night versions where the story wants it). Total 24-34 s. Never any text,
 Return the structured output: title (max 100 chars), plan (the beats), kit (one of forest river house nightroom
 street), cast (ids used), key_object (an item kind from the library), youtube_title (max 100 chars, hooky, honest),
 youtube_description (2 sentences + "Original stickman animation."), hashtags (3-6, starting with #shorts).
-Do not write any files.
+The key object MUST be one of the library's items (cookie jar trophy star ball donut gem potion key crown remote
+candle map letter gift): never a story that needs an object, weather or vehicle the library cannot draw (no rain, no
+umbrella, no car or boat props). Do not write any files.

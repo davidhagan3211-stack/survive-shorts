@@ -59,7 +59,7 @@ STICK_SCRIPT_SCHEMA = {
         "plan": {"type": "array", "minItems": 8, "maxItems": 14, "items": {"type": "string", "minLength": 10}},
         "kit": {"type": "string", "enum": ["forest", "river", "house", "nightroom", "street"]},
         "cast": {"type": "array", "minItems": 2, "items": {"type": "string", "enum": ["sam", "lou", "mia", "gus", "clone"]}},
-        "key_object": {"type": "string", "minLength": 2},
+        "key_object": {"type": "string", "enum": ["cookie", "jar", "trophy", "star", "ball", "donut", "gem", "potion", "key", "crown", "remote", "candle", "map", "letter", "gift"]},
         "youtube_title": {"type": "string", "minLength": 8, "maxLength": 100},
         "youtube_description": {"type": "string", "minLength": 20},
         "hashtags": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#"}},

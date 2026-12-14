@@ -203,7 +203,7 @@ export function stickEpisode(story) {
     for (const s of story.shots || []) {
       const b = Math.min(P.end, P.time(s.to)); if (b <= a) continue; const cam0 = camOf(P, s.cam || [], a, b), A = a;
       const cam = (lt, t) => { let k = cam0(lt, t); if (s.handheld) k = handheld(k, t, s.handheld); if (s.kick) k = kick(k, t, P.time(s.kick), 30); for (const [tk, amp] of P.auto.kicks) k = kick(k, t, tk, amp); return k; };
-      shot(a, b, (c, t) => world(c, P, t), { noCaption: true, push: 0, vignette: 0.2, cam, in: s.in ? [s.in, 0.15] : undefined, time: s.slowmo ? slowmo(P.time(s.slowmo[0]) - A, s.slowmo[1] ?? 0.3, s.slowmo[2] ?? 0.6) : undefined, over: over(s, A) });
+      shot(a, b, (c, t) => world(c, P, t), { noCaption: true, push: 0, vignette: 0.2, cam, in: s.in && !GRAY_KINDS.includes(P.S.world?.kind) ? [s.in, 0.15] : undefined, time: s.slowmo ? slowmo(P.time(s.slowmo[0]) - A, s.slowmo[1] ?? 0.3, s.slowmo[2] ?? 0.6) : undefined, over: over(s, A) });
       a = b;
     }
     if (a < P.end - 0.01) shot(a, P.end, (c, t) => world(c, P, t), { noCaption: true, push: 0, cam: () => camAt(540, 1200, 0.9) });
