@@ -2,24 +2,26 @@
  "technical_problems": [],
  "composition_problems": [],
  "min_score": 75,
- "facts_ok": true,
- "fact_problems": [],
- "creative_score": 56,
- "creative_problems": [
-  "HOOK 0-2 s: frame 0 is a close-up of Pip's face and fist; the key is a tiny thin icon at the top edge, not the glowing hero object, and Vex's reaching hand is missing. It is readable but not striking. The 3.5-4 s frame has Pip's body dropping out of frame.",
-  "READABILITY 2-9 s and 15-30 s: the wide shots show the stick figures at about 1/8 of frame height, so faces and emotes are unreadable. The platform is a thin bar and the trampoline is a tiny blue sliver at the left edge, barely visible at 9-13 s. Between 8.5 and 10 s Pip and Vex overlap in a tangle.",
-  "KEY OBJECT 5-24 s: the key is a small yellow glyph that is lost in the wide shots, and the 11-14 s ledge and vault beats don't show it clearly. Its glow never reads as a pulse or a turn.",
-  "TURN 18-21 s: the portal appears as a small dark oval at the far right edge, with no big rings, sparks or beat of silence. Pip and Vex's freeze and look at the door are not visible at this scale.",
-  "PUNCHLINE and PACING 27.5-32.2 s: about 4.5 s of nearly identical frames of Pip, Vex and Hush standing in a clump. There is no visible flash, no door shutting, no key snatched, and no unison shrug. The video ends on a static, dead tableau (well over the 1.5 s limit) with no payoff.",
-  "CHARACTER MOVEMENT 11-15 s and 20-24 s: the trampoline bounces are not readable, and the mid-air sky shots at 20-22 s are floaty flailing with no clear landing. Vex's faceplant at 7-8 s and the trip at 22-23 s do read as the two real laughs, but there is no laugh from Pip.",
-  "WORLD: the set is the same green park with a white fence for the whole video, flat with little depth and few props that matter. Only the cut-away sky tower shot gives variety, and the layout repeats in most shots (two small figures centre-frame over the fence).",
-  "RECURRING CAST: Hush's long coat and glowing eyes read only in the 25-27 s close-up. After that Hush is lost in the clump, and Bo is absent.",
-  "SOUND: the music cues (mystery, playful, tense, hit) are listed in the story but can't be verified from frames. The long static ending suggests a long silent or flat tail."
+ "facts_ok": false,
+ "fact_problems": [
+  "The title and description promise an umbrella and a rainy night, but the sheet shows a yellow star on Sam's head and no rain before the punchline (0-24 s). The story is not what the metadata describes.",
+  "No on-screen text, overlay or CTA was seen in the sheet."
  ],
- "fix_notes": "1) Shot 0-2 s: make the glowing key the centre of frame 0 at zoom 2.4. Enlarge the key prop with a strong glow, and put both Pip's and Vex's hands and faces in frame from the first frame. Don't let Pip's body drop out of frame at 3.5-4 s.\n2) Wide shots: zoom 1.5-1.8 and follow the active actor. Move the camera in on Pip/Vex for the leaps, the ledge catch and the vault. Make the platform a thick, bright prop and the trampoline a large, saturated prop centred in the 9-13 s shot.\n3) Tug 15.5-18.5 s: keep the close push-in and separate the bodies (Pip left, Vex right) so the limbs don't overlap. Add a visible key glow pulse on the toss.\n4) Turn 18.5-21 s: enlarge the portal (cyan ring, rings and sparks fx) and centre it in a medium shot. Add a 0.6 s held reaction of both looking at it, then back at each other.\n5) Finale 27-32 s: cut the static tail. Use a close push-in on Hush's head tilt (1.5 s). Then do the real punchline: the key in Pip's raised hand `hide`s into the door with a flash transition, and the door shuts. Cut to a medium shot of Pip and Vex with empty hands, then a `shrug` in unison, with a sweat emote and gulp. Hold 1 s and end by 31 s. Keep Hush to one side of the frame so the two rivals stay separate and readable.\n6) Add motion to the last 5 s: the camera drifts, or Vex shoves Pip, so nothing is frozen for more than 1.5 s.\n7) Add a laugh beat for Pip at the faceplant (a laugh with a bounce) and a larger anticipation crouch before the trampoline leaps.",
- "summary": "Fails the gate: the premise is clear and has two laughs, but the figures are tiny in the wide shots, the key is a lost glyph, and about 4.5 s of static ending shows no key-vanishing punchline.",
+ "creative_score": 52,
+ "creative_problems": [
+  "KEY OBJECT (0-24 s): the 'umbrella' is a yellow star that sits on or touching Sam's head. It is never carried overhead in a hand and never reads as an umbrella. The others squeeze 'under' a star, so the premise fails the mute test.",
+  "PUNCHLINE (22.6-28.6 s): no rain is visible before the pop, and the star has no canopy or rain cover. 'Sam is drenched' (splash droplets at ~24.5 s) is not set up, so the gag is unclear and the reveal weak. The item 'pop inside out' is just a sparks burst.",
+  "SOUND: check.json reports music_hits 0, kicks 0 and emotes 0 from the auto-director. The 'hit' cue and the camera kick at the pop (~24 s) may be missing, and the big moments have no emphasis.",
+  "DIRECTION/READABILITY (10-19 s): the group is clumped. Lou, Sam, Mia and Gus overlap, the shuffle/conga walk reads as a blob in wide shots, and the shelter and bench are tiny (~14-19 s) with the actors hard to tell apart.",
+  "PACING (13-19 s): about 6 s of near-identical wide side-walk framing with little escalation. The beats at 17-19.6 s (sigh, sit) are barely legible.",
+  "WORLD: one dark night street for the whole video, with the same buildings and lamp cone. Little shot or layout variety, and no rain or weather to sell the mood.",
+  "ACTING: some beats are readable (Lou's angry point, Gus's '?' emote, Sam's sad drenched face at ~25-27 s). The comedy is mostly standing and clustering, with few distinct physical gags (the windmill and facepalm are not visible)."
+ ],
+ "fix_notes": "1) Make the key item read as an umbrella. Replace kind star with an umbrella prop (a yellow canopy) held in Sam's hand above his head, never resting on the head, and keep it carried in every shot, including the shuffle. 2) Add visible rain: a rain fx layer over the whole street and a dry zone under the shelter. Without rain the drenched punchline has no setup. 3) At the pop (~24 s), hide the umbrella and show a clear inside-out canopy or a sparks burst, with sfx bang, a camera kick and a music hit. Cut straight to Sam's face while rain pours on him alone. 4) Widen the spacing in the shuffle (13-17 s) with a closer follow cam, so the four silhouettes (orange, white and tie, green, blue and glasses) are separable. Make the bus shelter bigger and brighter in shots 17-22 s. 5) Vary the shots between 13 and 19 s: add a low close cut on feet or umbrella and a mid two-shot, to cut the repeated wide side view. 6) Retitle once fixed, or keep the title only if the umbrella and rain are visible.",
+ "summary": "Fails: the 'umbrella' is a star on Sam's head, there is no visible rain, and the drenched punchline is unset-up. The metadata promises something the visuals don't show. Crowded wide shots and a repeated single street world.",
  "pass": false,
  "failures": [
+  "factual",
   "creative"
  ]
 }

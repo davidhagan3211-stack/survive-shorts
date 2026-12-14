@@ -1,47 +1,47 @@
 {
  "id": "e2e",
- "title": "Pip vs. the Golden Key Race",
+ "title": "Sam and the Umbrella Stranger",
  "idea": {
-  "title": "Pip vs. the Golden Key Race",
-  "hook": "Close-up: a glowing gem key hangs on a high platform, Pip's hand stretching up toward it, Vex's hand reaching from the other side at the same moment.",
-  "concept": "Pip meets his rival Vex when both go for the same glowing key on the park's top shelf-platform. Vex out-poses him, Pip out-improvises with a trampoline bounce and a ledge catch. At 60% the key turns out to be the only way to open a lit-up door nobody noticed, and when Pip finally grabs it, Hush stands in the doorway holding the matching lock and just tilts their head. Pip and Vex share a sweat-drop look: the series begins.",
-  "why": "One glowing goal, instant rivalry, and the final silent stare makes viewers want episode two. The race beats are easy to rewatch for the near-misses.",
-  "visuals": "Kit: park. Key object: glowing key. Gags: Vex strikes a pose for an audience of nobody and misses a jump; Pip's trampoline bounce launches Vex's headband off; the key spins in the air between them for a slowmo tug-of-war.",
+  "title": "Sam and the Umbrella Stranger",
+  "hook": "Sam stands in a street at night, rain-soaked, hugging a bright yellow umbrella over his head. Lou storms up under a puny newspaper, glaring at it.",
+  "concept": "Sam (orange tee) has the only umbrella on a rainy night street. Lou demands it, Mia sneaks under it, and Gus shyly joins, until all four are crammed under it, shuffling sideways in a conga line. They reach a bus shelter, Sam steps out proudly and the umbrella snaps inside out with a bang, drenching only him, while the other three stay dry under the shelter and wave.",
+  "why": "Instant 2-second read of a relatable situation, and everyone gets introduced through their personality. A clear escalating squeeze, then an unlucky-Sam payoff worth rewatching.",
+  "visuals": "Grayscale night street with warm windows and lamps; the yellow umbrella is the only strong colour. Four stickmen shuffling under one umbrella; the umbrella flipping inside out as Sam gets soaked.",
   "cost": "0 ElevenLabs credits, $0 (wordless)",
   "score": 86
  },
  "scripts": [
   {
-   "title": "Pip vs. the Golden Key Race",
-   "kit": "park",
-   "cast": [
-    "pip",
-    "vex",
-    "hush"
-   ],
-   "key_object": "key",
+   "title": "Sam and the Umbrella Stranger",
    "plan": [
-    "0.0-2.0 s: FRAME 0 striking: extreme close-up (zoom 2.4, fix) on the glowing gem key on a high platform at centre, Pip's hand stretching up from the left, Vex's hand reaching from the right (both on tiptoe, faces visible); music 'mystery', sfx 'harp' shimmer; slow `move` push-in on the key, then both heads snap toward each other (gaze) with emote '!' ('doubleTake').",
-    "2.0-4.0 s: Wide fix of the park: Pip on the left, Vex on the right, key glowing on the platform between them; both `pose` handsHips / glare, Vex `signature` (proud) chin up; emote 'anger' on Vex; music 'playful', sfx 'tick' as they start.",
-    "4.0-7.0 s: Vex runs in, strikes a show-off pose (`pose` star) for an audience of nobody with a `wave` to empty benches, then does a precise `leap` for the platform and MISSES, short by a hair, landing in a `faceplant`; Pip watches with `laugh`; camera `follow` Vex then cut to Pip; sfx 'thump' and 'ding' for the pose.",
-    "7.0-9.5 s: Vex gets up furious (`getUp`, emote 'anger', `stars`); Pip tries a plain `leap` and also falls short, `slip` on the grass with emote 'sweat'; whip transition to the trampoline at the left, Pip's `idea` emote lights up (`signature`); music tense, sfx 'pop'.",
-    "9.5-13.0 s: Pip `crouch` and bounces on the trampoline (sfx 'boing' x2, each higher), then a big `leap` (shape 'tuck', flip) toward the platform edge; camera `follow` up with zoom 1.0, cut wide for the stunt; Vex `run`s in parallel along the ground.",
-    "13.0-15.5 s: Pip `ledge` catch on the platform edge, hands slipping (hang, sweat emote, sfx 'creak'), Vex leaps and lands on the platform's other end with a `vault`; both now stand on the platform with the key spinning between them, music 'tense'.",
-    "15.5-18.5 s: THE TUG OF WAR: both grab, the key spins in the air, `slowmo` [15.8, 0.35, 2.2], close-up push-in on the key and both straining faces, `impact` on the grab, sfx 'clink' and 'chain'; the key tosses up and out of their hands between them (`toss`), hanging in the air.",
-    "18.5-21.0 s: THE TURN (~60%): the key lands/drifts toward the far right and its glow pulses; a lit-up door (portal prop, cyan ring) switches on at the right edge of the park with 'rings' and 'sparks', sfx 'ding' + music 'mystery'; Pip and Vex freeze (`react` freeze), then both look at the door, then back at each other; a beat of silence (reactions breathe).",
-    "21.0-24.5 s: Race again, now together-against-each-other: both `sprint` and `leap` across the park, Vex `vault`s a bench while Pip does a `wallKick`; Vex's pose is ruined as Pip's landing bounce knocks Vex off balance (`trip`, emote 'anger'), so Pip reaches the key first and `pickUp`s it, holding it high (`hold`, `cheer`); sfx 'whoosh', 'cheer', 'boing'.",
-    "24.5-27.0 s: Pip runs to the door with the key; Hush glides out of it (`born`, portalOut rings), long coat swaying, glowing eyes, standing in the doorway holding a matching lock-shaped glow; Pip skids to a stop (`skid`), music 'hit' stinger then 'stop' silence; camera push-in on Hush's glowing eyes.",
-    "27.0-29.5 s: Hush just slowly tilts their head (`signature` think, `idle` with gaze at Pip); Pip and Vex, now standing side by side (Vex arrives panting), share a slow sweat-drop look at each other (emote 'sweat' on both, `react` gulp), reaction held for 1 s; music 'mystery' under, sfx 'creak'.",
-    "29.5-31.0 s: VISUAL PUNCHLINE: the key in Pip's hand `hide`s (pulled into Hush's door with a bright 'flash' transition), the door glows shut, leaving Pip and Vex both reaching for it, then they `shrug` in unison; final wide fix on the two rivals, music 'playful' button; sfx 'pop', end."
+    "0.0-2.4 s: FRAME 0 close-up (fix, zoom 2.4) on Sam's smug face, `idle` expr happy, gaze up at the glowing yellow key item (kind star, glow, carry overhead, the umbrella stand-in) held over his head; a tiny `splash` sfx, music `playful` starts, street night with warm windows.",
+    "2.4-4.2 s: Lou `walk`s in from the left, cheap `pose` brace over his own head, expr angry; camera follow Sam at zoom 1.2, then `move` push toward the pair; Lou stops, `face` r, `react` doubleTake at the yellow umbrella; sfx `clonk` as he glares.",
+    "4.2-6.4 s: Lou `pose` point at the umbrella, demanding, expr angry, anger emote; Sam `react` gulp then `pose` shrug (expr sad) hugging the item to his chest; Sam refuses and turns away (`face` l); mid two-shot, handheld 4.",
+    "6.4-8.6 s: Mia `sneak`s in low from the right, quick and mischievous, expr happy; she slips under the umbrella beside Sam, Sam does a `react` doubleTake, Lou `react` shock; sfx `pop`; camera `fix` mid shot pushing in on Sam's confused face.",
+    "8.6-10.8 s: Lou, outraged, `react` facepalm then stomps (`pose` handsHips, expr angry) and also squeezes in on Sam's other side; Sam `react` windmill, squashed, expr scared; sfx `thump`; camera whip-cut to a medium shot, music `tense` under it.",
+    "10.8-13.2 s: Gus arrives late with a beat of delay, `react` freeze then `idle` expr confused with a `?` emote; he gazes at the crowd, `react` gulp, then timidly `squeeze`s in at the end, expr happy and kind; sfx `ding`; camera `move` push in on the cramped group.",
+    "13.2-17.0 s: all four under the umbrella, `shuffle` sideways together in a conga line toward the bus shelter at the right, Sam leading, Lou bossing, Mia giggling (`react` laugh), Gus lagging a step; follow cam zoom 1.0 along the street, lamps drifting past; music `playful`; sfx `tick` footsteps rhythm.",
+    "17.0-19.6 s: wide-ish establishing shot (under 2 s) of the group reaching the lit bus shelter (bench prop, warm light); they stop, `react` sigh together, relieved, expr happy; Mia, Lou and Gus `walk` into the shelter and sit on the bench (`pose` sit).",
+    "19.6-22.6 s: TURN: Sam, proud, `pose` cheer, expr happy, steps out from under the shelter with the umbrella still overhead, `react` proud toward the others; hearts emote; music `mystery`, a sinister rising hush; camera `move` push in on his grin from a low angle; the umbrella item gives a small shake.",
+    "22.6-24.6 s: PUNCHLINE setup: the three on the bench lean forward in expectation (Gus expr scared, Mia expr happy, Lou expr neutral); sfx `creak`; close shot on the umbrella item; at the beat the item pops inside out (item `hide`, replaced by a burst of `sparks`), sfx `bang`, camera `kick`.",
+    "24.6-28.6 s: Sam stands drenched in the cold rain, `react` shock then `pose` sad, expr sad, sweat emote, `splash` fx on him; music `hit` then `playful`; the other three, dry and cosy under the shelter, `react` wave and `react` laugh (Mia), Lou `react` proud, Gus waves kindly; ends on a slow `move` out from Sam's soaked face to the shelter group, then fade/end."
    ],
-   "youtube_title": "Two Rivals, One Glowing Key... Then THIS Showed Up",
-   "youtube_description": "Pip and Vex race for the same glowing key, and the last second changes everything. Who is waiting behind that door? Original stickman animation.",
+   "kit": "street",
+   "cast": [
+    "sam",
+    "lou",
+    "mia",
+    "gus"
+   ],
+   "key_object": "star",
+   "youtube_title": "One umbrella, four people... what could go wrong? ☔",
+   "youtube_description": "Sam has the only umbrella on a rainy night, and suddenly everyone wants a spot under it. The walk to the bus shelter ends with a very unlucky surprise. Original stickman animation.",
    "hashtags": [
     "#shorts",
     "#stickman",
     "#animation",
-    "#rivals",
-    "#funny"
+    "#funny",
+    "#rain"
    ],
    "narration": "",
    "voice_text": "",
@@ -52,8 +52,8 @@
   }
  ],
  "notes": [],
- "slug": "e2e_pip_vs_the_golden",
+ "slug": "e2e_sam_and_the_umbrella",
  "revision": {
-  "notes": "1) Shot 0-2 s: make the glowing key the centre of frame 0 at zoom 2.4. Enlarge the key prop with a strong glow, and put both Pip's and Vex's hands and faces in frame from the first frame. Don't let Pip's body drop out of frame at 3.5-4 s.\n2) Wide shots: zoom 1.5-1.8 and follow the active actor. Move the camera in on Pip/Vex for the leaps, the ledge catch and the vault. Make the platform a thick, bright prop and the trampoline a large, saturated prop centred in the 9-13 s shot.\n3) Tug 15.5-18.5 s: keep the close push-in and separate the bodies (Pip left, Vex right) so the limbs don't overlap. Add a visible key glow pulse on the toss.\n4) Turn 18.5-21 s: enlarge the portal (cyan ring, rings and sparks fx) and centre it in a medium shot. Add a 0.6 s held reaction of both looking at it, then back at each other.\n5) Finale 27-32 s: cut the static tail. Use a close push-in on Hush's head tilt (1.5 s). Then do the real punchline: the key in Pip's raised hand `hide`s into the door with a flash transition, and the door shuts. Cut to a medium shot of Pip and Vex with empty hands, then a `shrug` in unison, with a sweat emote and gulp. Hold 1 s and end by 31 s. Keep Hush to one side of the frame so the two rivals stay separate and readable.\n6) Add motion to the last 5 s: the camera drifts, or Vex shoves Pip, so nothing is frozen for more than 1.5 s.\n7) Add a laugh beat for Pip at the faceplant (a laugh with a bounce) and a larger anticipation crouch before the trampoline leaps. Problems found: HOOK 0-2 s: frame 0 is a close-up of Pip's face and fist; the key is a tiny thin icon at the top edge, not the glowing hero object, and Vex's reaching hand is missing. It is readable but not striking. The 3.5-4 s frame has Pip's body dropping out of frame.; READABILITY 2-9 s and 15-30 s: the wide shots show the stick figures at about 1/8 of frame height, so faces and emotes are unreadable. The platform is a thin bar and the trampoline is a tiny blue sliver at the left edge, barely visible at 9-13 s. Between 8.5 and 10 s Pip and Vex overlap in a tangle.; KEY OBJECT 5-24 s: the key is a small yellow glyph that is lost in the wide shots, and the 11-14 s ledge and vault beats don't show it clearly. Its glow never reads as a pulse or a turn.; TURN 18-21 s: the portal appears as a small dark oval at the far right edge, with no big rings, sparks or beat of silence. Pip and Vex's freeze and look at the door are not visible at this scale.; PUNCHLINE and PACING 27.5-32.2 s: about 4.5 s of nearly identical frames of Pip, Vex and Hush standing in a clump. There is no visible flash, no door shutting, no key snatched, and no unison shrug. The video ends on a static, dead tableau (well over the 1.5 s limit) with no payoff.; CHARACTER MOVEMENT 11-15 s and 20-24 s: the trampoline bounces are not readable, and the mid-air sky shots at 20-22 s are floaty flailing with no clear landing. Vex's faceplant at 7-8 s and the trip at 22-23 s do read as the two real laughs, but there is no laugh from Pip.; WORLD: the set is the same green park with a white fence for the whole video, flat with little depth and few props that matter. Only the cut-away sky tower shot gives variety, and the layout repeats in most shots (two small figures centre-frame over the fence).; RECURRING CAST: Hush's long coat and glowing eyes read only in the 25-27 s close-up. After that Hush is lost in the clump, and Bo is absent.; SOUND: the music cues (mystery, playful, tense, hit) are listed in the story but can't be verified from frames. The long static ending suggests a long silent or flat tail."
+  "notes": "1) Make the key item read as an umbrella. Replace kind star with an umbrella prop (a yellow canopy) held in Sam's hand above his head, never resting on the head, and keep it carried in every shot, including the shuffle. 2) Add visible rain: a rain fx layer over the whole street and a dry zone under the shelter. Without rain the drenched punchline has no setup. 3) At the pop (~24 s), hide the umbrella and show a clear inside-out canopy or a sparks burst, with sfx bang, a camera kick and a music hit. Cut straight to Sam's face while rain pours on him alone. 4) Widen the spacing in the shuffle (13-17 s) with a closer follow cam, so the four silhouettes (orange, white and tie, green, blue and glasses) are separable. Make the bus shelter bigger and brighter in shots 17-22 s. 5) Vary the shots between 13 and 19 s: add a low close cut on feet or umbrella and a mid two-shot, to cut the repeated wide side view. 6) Retitle once fixed, or keep the title only if the umbrella and rain are visible. Problems found: KEY OBJECT (0-24 s): the 'umbrella' is a yellow star that sits on or touching Sam's head. It is never carried overhead in a hand and never reads as an umbrella. The others squeeze 'under' a star, so the premise fails the mute test.; PUNCHLINE (22.6-28.6 s): no rain is visible before the pop, and the star has no canopy or rain cover. 'Sam is drenched' (splash droplets at ~24.5 s) is not set up, so the gag is unclear and the reveal weak. The item 'pop inside out' is just a sparks burst.; SOUND: check.json reports music_hits 0, kicks 0 and emotes 0 from the auto-director. The 'hit' cue and the camera kick at the pop (~24 s) may be missing, and the big moments have no emphasis.; DIRECTION/READABILITY (10-19 s): the group is clumped. Lou, Sam, Mia and Gus overlap, the shuffle/conga walk reads as a blob in wide shots, and the shelter and bench are tiny (~14-19 s) with the actors hard to tell apart.; PACING (13-19 s): about 6 s of near-identical wide side-walk framing with little escalation. The beats at 17-19.6 s (sigh, sit) are barely legible.; WORLD: one dark night street for the whole video, with the same buildings and lamp cone. Little shot or layout variety, and no rain or weather to sell the mood.; ACTING: some beats are readable (Lou's angry point, Gus's '?' emote, Sam's sad drenched face at ~25-27 s). The comedy is mostly standing and clustering, with few distinct physical gags (the windmill and facepalm are not visible)."
  }
 }
