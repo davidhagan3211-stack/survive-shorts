@@ -165,8 +165,39 @@ def ccmixter():
     return res
 
 
+def openverse():
+    """Openverse (WordPress Foundation) audio index: music filtered to CC BY / CC0, the licence of each item read from
+    the item itself (license + license_version) and re-checked with OK_LIC/BAD_LIC."""
+    res = []
+    for q in ("upbeat hip hop instrumental", "electronic beat", "funky groove", "trap beat", "lofi hip hop beat",
+              "upbeat electronic", "chill hop", "breakbeat"):
+        url = ("https://api.openverse.org/v1/audio/?page_size=20&category=music&license=by,cc0&mature=false&q="
+               + urllib.parse.quote(q))
+        try:
+            rows = json.loads(get(url)).get("results", [])
+        except Exception as e:
+            print("openverse failed:", q, e); continue
+        print("openverse", q, "results:", len(rows))
+        for r in rows:
+            lic = f'CC {str(r.get("license", "")).upper()} {r.get("license_version", "")}'.strip()
+            if r.get("license") == "cc0":
+                lic = "CC0"
+            ok = bool(OK_LIC.match(lic.lower().replace("cc0 1.0", "cc0"))) and not BAD_LIC.search(lic)
+            d = (r.get("duration") or 0) / 1000
+            text = (str(r.get("title")) + " " + " ".join(t.get("name", "") for t in r.get("tags") or [])).lower()
+            if not r.get("url") or (d and d < 45) or re.search(CC_NOT, text):
+                continue
+            title, artist = r.get("title", "?"), r.get("creator", "?")
+            res.append({"title": f"{title} ({artist})", "url": r["url"], "page": r.get("foreign_landing_url", ""),
+                        "licence": f"{lic} (from the item, via Openverse; source: {r.get('source')})", "verified": ok,
+                        "source": f"{r.get('source')} via Openverse",
+                        "credit": f'"{title}" by {artist}, {lic} ({r.get("license_url", "")}), {r.get("foreign_landing_url", "")}',
+                        "meta": {"tags": text[:200], "genres": r.get("genres")}})
+    return res
+
+
 def music():
-    cands = ccmixter()
+    cands = openverse() + ccmixter()
     seen, picked = set(), []
     for c in cands:
         key = c["title"].lower()
