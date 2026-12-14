@@ -1,8 +1,8 @@
 {
  "title": "The Town Replaced Its Snowplough Driver With a Robot",
- "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance with a patient inside at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to raise the money the town sells everything it can, starting with the robot, and the only bidder is him, at $50: it now holds his mailbox: 'no wages, no sick days', as the mayor's poster promised.",
+ "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to raise the money the town sells everything it can, starting with the robot, and the only bidder is him, at $50: the robot now works for him (it holds his mailbox): 'no wages, no sick days', as the mayor's poster promised.",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold everything it could. Starting with the robot. Only one person bid. Him. Fifty dollars. It holds his mailbox now. No wages. No sick days.",
+ "voice_text": "[deadpan] The town fired its only snowplough driver. For a robot. To save forty thousand dollars a year. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold everything it could. Starting with the robot. Only one person bid. Him. Fifty dollars. It works for him now. No wages. No sick days.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
@@ -15,7 +15,7 @@
  },
  "shots": [
   {
-   "at": "the town replaced",
+   "at": "the town fired",
    "scene": "buried",
    "move": {
     "push": 0.08
@@ -23,7 +23,7 @@
    "desc": "HOOK: night after the blizzard, the mayor waist-deep in snow among buried cars on a lamp-lit street; slow push in"
   },
   {
-   "at": "with a robot",
+   "at": "for a robot",
    "scene": "office",
    "move": {
     "push": 0.1
@@ -337,7 +337,7 @@
    "desc": "the only bidder: the driver hands the mayor a $50 note, grinning"
   },
   {
-   "at": "it holds his",
+   "at": "it works for",
    "scene": "payoff",
    "move": {
     "push": 0.1
@@ -381,18 +381,18 @@
  ],
  "caps": [
   {
-   "at": "the town replaced",
+   "at": "the town fired",
    "cap": [
     "THE TOWN",
-    "REPLACED",
+    "FIRED",
     "ITS DRIVER"
    ],
    "tag": true
   },
   {
-   "at": "with a robot",
+   "at": "for a robot",
    "cap": [
-    "WITH A",
+    "FOR A",
     "ROBOT",
     ""
    ],
@@ -476,14 +476,6 @@
     "2 A.M.:",
     "AMBULANCE",
     ""
-   ]
-  },
-  {
-   "at": "with a patient",
-   "cap": [
-    "WITH A",
-    "PATIENT",
-    "INSIDE"
    ]
   },
   {
@@ -591,10 +583,10 @@
    ]
   },
   {
-   "at": "it holds his",
+   "at": "it works for",
    "cap": [
-    "IT HOLDS HIS",
-    "MAILBOX",
+    "IT WORKS",
+    "FOR HIM",
     "NOW"
    ]
   },
@@ -686,14 +678,14 @@
   },
   {
    "id": "clunk",
-   "at": "it holds his",
+   "at": "it works for",
    "offset": 0.4,
    "gain": -10,
    "max": 1.0
   },
   {
    "id": "birds",
-   "from": "it holds his",
+   "from": "it works for",
    "to": "END",
    "gain": -24
   }
