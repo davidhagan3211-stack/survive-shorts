@@ -1,0 +1,1 @@
+{"stage": "write", "ep": "verify", "input_tokens": 18, "cache_creation_input_tokens": 32121, "cache_read_input_tokens": 327908, "output_tokens": 12304, "turns": 10, "seconds": 92, "api_usd_equiv": 0.28435079999999996, "models": ["claude-sonnet-5-5"], "error": false}
