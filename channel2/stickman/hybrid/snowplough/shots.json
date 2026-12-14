@@ -1,8 +1,8 @@
 {
  "title": "The Town Replaced Its Snowplough Driver With a Robot",
- "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to raise the money the town sells everything it can, starting with the robot, and the only bidder is him, at $50: it now holds his mailbox.",
+ "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance with a patient inside at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to raise the money the town sells everything it can, starting with the robot, and the only bidder is him, at $50: it now holds his mailbox: 'no wages, no sick days', as the mayor's poster promised.",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town fired its only snowplough driver to save forty thousand dollars a year. They bought a robot plough instead. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold everything it could. Starting with the robot. Only one person bid. Him. Fifty dollars. It holds his mailbox now.",
+ "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold everything it could. Starting with the robot. Only one person bid. Him. Fifty dollars. It holds his mailbox now. No wages. No sick days.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
@@ -15,12 +15,20 @@
  },
  "shots": [
   {
-   "at": "the town fired",
+   "at": "the town replaced",
    "scene": "buried",
    "move": {
     "push": 0.08
    },
    "desc": "HOOK: night after the blizzard, the mayor waist-deep in snow among buried cars on a lamp-lit street; slow push in"
+  },
+  {
+   "at": "with a robot",
+   "scene": "office",
+   "move": {
+    "push": 0.1
+   },
+   "desc": "city hall office: the mayor at the ROBOT PLOUGH / NO WAGES / NO SICK DAYS poster, the driver leaving sad"
   },
   {
    "at": "to save forty",
@@ -42,14 +50,6 @@
     "push": 0.12
    },
    "desc": "insert: the SNOW BUDGET chart, red bar, -$40,000/yr"
-  },
-  {
-   "at": "they bought",
-   "scene": "office",
-   "move": {
-    "push": 0.1
-   },
-   "desc": "city hall office: mayor at the ROBOT PLOUGH / NO WAGES poster, the driver leaving sad"
   },
   {
    "at": "it worked perfectly",
@@ -342,7 +342,7 @@
    "move": {
     "push": 0.1
    },
-   "desc": "PAYOFF at sunrise: in front of his red house, the robot holds his red mailbox (No. 12) on a post; the driver waves, happy",
+   "desc": "PAYOFF at sunrise: in front of his red house, the robot holds his red mailbox (No. 12) on a post; the driver waves, happy; NO WAGES painted on the robot's side",
    "cam": [
     [
      4.0,
@@ -356,24 +356,45 @@
     ],
     44
    ]
+  },
+  {
+   "at": "no wages no",
+   "scene": "payoff",
+   "cam": [
+    [
+     1.0,
+     1.6,
+     7.8
+    ],
+    [
+     0.4,
+     1.4,
+     0.9
+    ],
+    44
+   ],
+   "move": {
+    "push": 0.08
+   },
+   "desc": "close: NO WAGES painted on the robot's side, his red mailbox on top, the driver beside it, happy"
   }
  ],
  "caps": [
   {
-   "at": "the town fired",
+   "at": "the town replaced",
    "cap": [
     "THE TOWN",
-    "FIRED",
-    "ITS"
+    "REPLACED",
+    "ITS DRIVER"
    ],
    "tag": true
   },
   {
-   "at": "only snowplough",
+   "at": "with a robot",
    "cap": [
-    "ONLY",
-    "SNOWPLOUGH",
-    "DRIVER"
+    "WITH A",
+    "ROBOT",
+    ""
    ],
    "tag": true
   },
@@ -383,22 +404,6 @@
     "TO SAVE",
     "$40,000",
     "A YEAR"
-   ]
-  },
-  {
-   "at": "they bought",
-   "cap": [
-    "THEY BOUGHT A",
-    "ROBOT",
-    ""
-   ]
-  },
-  {
-   "at": "plough instead",
-   "cap": [
-    "",
-    "INSTEAD",
-    ""
    ]
   },
   {
@@ -471,6 +476,14 @@
     "2 A.M.:",
     "AMBULANCE",
     ""
+   ]
+  },
+  {
+   "at": "with a patient",
+   "cap": [
+    "WITH A",
+    "PATIENT",
+    "INSIDE"
    ]
   },
   {
@@ -583,6 +596,14 @@
     "IT HOLDS HIS",
     "MAILBOX",
     "NOW"
+   ]
+  },
+  {
+   "at": "no wages no",
+   "cap": [
+    "NO WAGES.",
+    "NO SICK DAYS",
+    ""
    ]
   }
  ],

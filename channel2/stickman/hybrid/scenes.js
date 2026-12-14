@@ -183,6 +183,7 @@ const SCENES = {
     for (const [x, z, s] of [[-12, -8, 1.4], [9, -10, 1.6], [12, -6, 1.2]]) KT.pine(scene, x, z, s, true, x + 70); KT.bareTree(scene, 6, -3, 1.2, 5);
     KT.backdrop(scene, { z: -40, hill: 0xf1d6c4 });
     const r = place(KT.robot({ snow: false }), 1.6, 0, 0.1, -0.35);
+    const nw = sign('NO WAGES', 1.5, 0.32, '#2d6fd6', '#ffffff'); at(nw, -0.1, 1.07, 1.045); r.add(nw);
     const post = mk(cyl(0.05, 0.05, 1.0, 8), 0x4a3424, { ol: 0.008 }); at(post, 1.4, 2.1, 0.1); scene.add(post);
     const mb = mk(rbox(0.7, 0.42, 0.42, 0.18), 0xd62a2a, { ol: 0.015 }); at(mb, 1.4, 2.78, 0.1); scene.add(mb);
     const flag = mk(rbox(0.06, 0.34, 0.04, 0.01), 0xffd21f, { ol: 0.006 }); at(flag, 1.7, 3.05, 0.34); scene.add(flag);
