@@ -219,3 +219,7 @@ Evidence for ep86: empire/reviews/ep86_fleet_investigation.md.
   - Studio paused (stage 0 done).
   - Staged roadmap and cast bible: empire/ROADMAP_STICKMAN.md. NEXT = stage 2 library upgrade (stills-tested), then stage 3 studio integration, stage 4 private end-to-end run for the owner's approval, stage 5 deploy (merge needs the owner's permission).
   - All V1.1 capabilities stay in the shared engine core.
+- 2026-12-14 STICKMAN STAGE 2 = Tested (stills/sheets only, 0 credits): recurring cast Pip/Vex/Bo/Hush (look, silhouette, gait, reaction set),
+  new moves (pickUp lift throw push highFive ride gravity portal grow stretch signature), six set kits + breakable solids + particles,
+  auto-director (emotes, dust, kicks, <=3 impact frames, music hits, carry pose, portal rings), check.mjs quality lint, gold example
+  channel2/stickman/examples/donut_fridge.json. Proof: channel2/stickman/stage2/*.jpg. NEXT = stage 3 studio integration.

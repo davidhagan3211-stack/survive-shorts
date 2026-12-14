@@ -1,0 +1,8 @@
+{"title":"lab: gravity, portals, transformations, destruction","world":{"kind":"lab","w":1400},
+"props":[{"type":"ceiling","y":700},{"type":"machine","x":1100,"w":260,"h":320,"breakAt":"pip.grow1+0.4"},{"type":"item","kind":"potion","x":420,"y":1560,"glow":true,"do":[["hold","pip","pip.pick1","pip.grow1"],["drop","pip.grow1",1580,0.4]]}],
+"cast":[{"id":"pip","look":"pip","x":250},{"id":"hush","look":"hush","x":800,"face":"l"}],
+"moves":{"pip":[["walk",400,0.8],["pickUp",0.8],["react","gulp",0.8],["grow",1.8,0.8],["stretch",0.9],["grow",1,0.6],["gravity",700,0.9],["walk",600,1.0],["idle",0.6],["gravity",1600,0.9],["react","shock",0.8]],
+"hush":[["idle",1.5],["portal",1200,1600,0.9],["idle",3],["signature",1]]},
+"fx":[["confetti","pip.end-0.6",[700,1200]]],
+"shots":[{"to":"end","cam":["fix",700,1250,0.72]}],
+"sound":{"music":[[0,"mystery"]]}}

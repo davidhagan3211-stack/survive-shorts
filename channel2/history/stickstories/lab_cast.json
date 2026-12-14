@@ -1,0 +1,11 @@
+{"title":"lab: cast + interactions","world":{"kind":"park","w":1600},
+"props":[{"type":"bench","x":1350,"w":260,"h":110},{"type":"item","kind":"ball","x":620,"y":1565,"do":[["hold","bo","bo.pick1","bo.throw1"],["toss","bo.throw1",1300,1380,0.7,300]]}],
+"cast":[{"id":"pip","look":"pip","x":250},{"id":"vex","look":"vex","x":900,"face":"l"},{"id":"bo","look":"bo","x":520},{"id":"hush","look":"hush","x":1350,"y":1490,"face":"l"}],
+"moves":{
+"pip":[["idle",0.6],["walk",380,1.0],["highFive",0.8],["react","laugh",1.0],["run",700,0.8],["mark","pipcarry"],["idle",2.4],["signature",1.0]],
+"bo":[["until","pip.clap1"],["idle",0.6],["walk",600,0.6],["pickUp",0.8],["throw",0.7],["react","cheer",0.8],["ride","vex",1.6],["fall",1600,0.5,{"land":"flat"}],["getUp",0.8]],
+"vex":[["idle",3.0],["run",720,0.9,{"stop":"skid"}],["face","l"],["lift",1.0],["walk",1000,1.2],["idle",0.6],["react","proud",1.0]],
+"hush":[["idle",2.0],["portal",300,1600,0.9],["idle",1.0],["react","think",1.0]]},
+"fx":[],
+"shots":[{"to":"end","cam":["fix",800,1250,0.62]}],
+"sound":{"music":[[0,"playful"]]}}

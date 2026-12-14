@@ -30,10 +30,10 @@ export function stick(c, p) {
   p = { ...p };
   // knockout outline (sticker edge): the same figure drawn first in one colour and wider, so overlapping crowds and busy
   // backgrounds stay readable (p.knockout = colour, p.koW = extra width as a share of h)
-  if (p.knockout && !p._ko && !p.dryRun) stick(c, { ...p, _ko: true, ink: p.knockout, farInk: p.knockout, scarf: p.knockout, headCol: p.knockout, shadow: false, wet: 0, point: false });
+  if (p.knockout && !p._ko && !p.dryRun) stick(c, { ...p, _ko: true, ink: p.knockout, farInk: p.knockout, scarf: p.scarf === false ? false : p.knockout, headCol: p.knockout, shadow: false, wet: 0, point: false });
   const h = p.h || 600, ink = p.ink || STICK_INK, f = p.flip ? -1 : 1, ko = p._ko ? (p.koW ?? 0.03) * h : 0;
   // p.solid: volume silhouette (tapered thick limbs, capsule torso, round hands, shoe feet); else the thin classic line
-  const lw = (p.solid ? 0.072 : (p.lw || 0.034)) * h + ko, wLow = p.solid ? 0.8 : 1, wArm = p.solid ? 0.78 : 0.92, wT = p.solid ? (0.13 * h + ko) : lw * 1.12;
+  const bulk = p.bulk || 1, lw = (p.solid ? 0.072 : (p.lw || 0.034)) * h * bulk + ko, wLow = p.solid ? 0.8 : 1, wArm = p.solid ? 0.78 : 0.92, wT = p.solid ? (0.13 * h * bulk + ko) : lw * 1.12;
   const pose = { lean: 0, tilt: 0, armL: [0.25, -0.2], armR: [0.15, -0.25], legL: [0.12, -0.05], legR: [-0.12, -0.05], ...(p.pose || {}) };
   const LL = h * 0.24, AL = h * 0.18, T = h * 0.3, R = h * 0.105 * (p.hr || 1), NECK = h * 0.03, lean = pose.lean;
   const toL = ([wx, wy]) => [(wx - p.x) * f, wy];                                       // world -> local x (feet origin)
@@ -75,6 +75,10 @@ export function stick(c, p) {
   shoe(fL[0], fL[1], lw);
   c.beginPath(); c.arc(hL[0], hL[1], lw * (p.solid ? 0.55 : 0.62), 0, TAU); c.fillStyle = c.strokeStyle; c.fill();
   c.strokeStyle = ink;
+  // long coat (cast look): hangs from the shoulders past the hips, hem streams with the wind
+  if (p.coat) { const wind = p.wind ?? 0.2, tt = p.t || 0, hem = hy + LL * 1.15, sw = Math.sin(tt * 5) * R * 0.12 * (0.4 + wind);
+    c.beginPath(); c.moveTo(shx - R * 0.45, shy); c.lineTo(shx + R * 0.45, shy); c.lineTo(hx + R * 0.95 + sw, hem); c.quadraticCurveTo(hx - R * 0.1, hem + R * 0.25, hx - R * (1.05 + wind * 1.6) + sw, hem - wind * R * 0.6); c.closePath();
+    c.fillStyle = p._ko ? ink : p.coat; c.fill(); c.lineWidth = (p.solid ? 0.022 * h : lw * 0.5) + ko; c.stroke(); }
   c.beginPath(); c.moveTo(hx, hy); c.lineTo(shx, shy); c.lineWidth = wT; c.stroke();                               // spine / torso capsule
   // scarf: knot at the neck, tail trailing behind with follow-through (p.wind = how much it streams)
   if (p.scarf !== false) { const sc = p.scarf || '#ef6a2e', wind = p.wind ?? 0.2, tt = p.t || 0, kx = shx + Math.sin(lean) * NECK * 0.4, ky = shy - Math.cos(lean) * NECK * 0.4;
@@ -87,11 +91,23 @@ export function stick(c, p) {
   c.save(); c.translate(hcx, hcy); c.rotate(hd);
   if (p.headSq) c.scale(p.headSq[0], p.headSq[1]);
   c.beginPath(); c.arc(0, 0, R + (p._ko ? ko * 0.5 : 0), 0, TAU); c.fillStyle = p.headCol || '#fffdf7'; c.fill(); c.lineWidth = (p.solid ? 0.034 * h : lw * 0.95) + ko; c.stroke();
+  // hats (cast looks): 'headband' (band + two tails streaming behind), 'beanie' (knit cap + pom-pom)
+  if (p.hat === 'headband') { const hc = p._ko ? ink : (p.hatCol || '#e63946'), wind = p.wind ?? 0.2, tt = p.t || 0;
+    c.save(); c.beginPath(); c.arc(0, 0, R + ko * 0.5 + 2, 0, TAU); c.clip(); c.fillStyle = hc; c.fillRect(-R * 1.2, -R * 0.62, R * 2.4, R * 0.36); c.restore();
+    c.strokeStyle = hc; c.lineWidth = R * 0.2 + ko; for (const k of [0, 1]) { c.beginPath(); c.moveTo(-R * 0.95, -R * 0.45); c.quadraticCurveTo(-R * (1.4 + wind), -R * (0.5 - k * 0.3) + Math.sin(tt * 12 + k) * R * 0.15, -R * (1.6 + wind * 1.8), -R * (0.1 - k * 0.35 - wind * 0.3) + Math.sin(tt * 14 + k * 2) * R * 0.2); c.stroke(); } c.strokeStyle = ink; }
+  if (p.hat === 'beanie') { const hc = p._ko ? ink : (p.hatCol || '#2a9d58');
+    c.beginPath(); c.arc(0, -R * 0.08, R * 1.04 + ko * 0.5, Math.PI + 0.12, -0.12); c.closePath(); c.fillStyle = hc; c.fill(); c.lineWidth = (p.solid ? 0.024 * h : lw * 0.6) + ko; c.stroke();
+    c.fillStyle = p._ko ? ink : 'rgba(255,255,255,0.22)'; c.fillRect(-R * 1.02, -R * 0.36, R * 2.04, R * 0.2);
+    c.beginPath(); c.arc(R * 0.05, -R * 1.18, R * 0.24 + ko * 0.5, 0, TAU); c.fillStyle = p._ko ? ink : (p.pomCol || '#ffe08a'); c.fill(); c.stroke(); }
+  // spiky hair (the rival): three sharp spikes swept back
+  if (p.tuft === 'spikes') { c.beginPath(); c.moveTo(-R * 0.7, -R * 0.72); for (let i = 0; i < 3; i++) { c.lineTo(-R * (0.75 + i * 0.1) - R * 0.5, -R * (1.25 + i * 0.12)); c.lineTo(-R * 0.35 + i * R * 0.42, -R * (0.95 - i * 0.05)); }
+    c.lineTo(R * 0.7, -R * 0.75); c.closePath(); c.fillStyle = p._ko ? ink : (p.hairCol || ink); c.fill(); c.lineWidth = (p.solid ? 0.02 * h : lw * 0.5) + ko; c.stroke(); }
   // signature tuft (three orange strands); flattens when wet
-  if (p.tuft !== false) { const wet = p.wet || 0, tt = p.t || 0; c.strokeStyle = p.scarf || '#ef6a2e'; c.lineWidth = (p.solid ? 0.03 * h : lw * 0.7 - ko) + ko;
+  else if (p.tuft !== false && !p.hat) { const wet = p.wet || 0, tt = p.t || 0; c.strokeStyle = p.scarf || '#ef6a2e'; c.lineWidth = (p.solid ? 0.03 * h : lw * 0.7 - ko) + ko;
     for (let i = -1; i <= 1; i++) { c.beginPath(); c.moveTo(i * R * 0.18, -R * 0.95); c.quadraticCurveTo(i * R * 0.35 + R * 0.25 * (1 - wet), -R * (1.45 - wet * 0.5), i * R * 0.5 + R * (0.1 + wet * 0.5) + Math.sin(tt * 6 + i) * R * 0.04, -R * (1.6 - wet * 0.9) + wet * R * 0.4); c.stroke(); }
     c.strokeStyle = ink; }
-  if (!p._ko) face(c, R, p.solid ? 0.034 * h : lw, p.expr || 'neutral', p.gaze || [0.35, 0], p.t || 0, p.blink);
+  let gz = p.gaze || [0.35, 0]; if (Math.abs(gz[0]) > 3 || Math.abs(gz[1]) > 3) { const [lx, ly] = toL(gz), dx = lx - hcx, dy = ly - p.y - hcy, m = Math.hypot(dx, dy) || 1; gz = [dx / m, dy / m * 0.9]; }   // a world point to look at
+  if (!p._ko) face(c, R, p.solid ? 0.034 * h : lw, p.expr || 'neutral', gz, p.t || 0, p.blink, p.eyes, p.eyeCol);
   c.restore();
   const hR = seg(shx, shy, aAR, AL, AL, lw * (p.solid ? wArm : 0.95));
   c.beginPath(); c.arc(hR[0], hR[1], lw * (p.solid ? 0.58 : 0.66), 0, TAU); c.fillStyle = ink; c.fill();
@@ -101,8 +117,14 @@ export function stick(c, p) {
   return J;
 }
 
-function face(c, R, lw, expr, gaze, t, blink) {
+function face(c, R, lw, expr, gaze, t, blink, eyes, eyeCol = '#7df9ff') {
   const [eh, lid, bA, bL, mouth, pup] = FACE[expr] || FACE.neutral, gx = gaze[0] * R * 0.25, gy = gaze[1] * R * 0.2, ex = R * 0.32;
+  if (eyes === 'glow') {        // the mysterious one: two glowing slits, no mouth unless shocked or amused
+    for (const s of [-1, 1]) { const x = s * ex * 0.8 + R * 0.18 + gx, y = -R * 0.1 + gy, g = c.createRadialGradient(x, y, 0, x, y, R * 0.45);
+      g.addColorStop(0, eyeCol); g.addColorStop(1, 'rgba(125,249,255,0)'); c.fillStyle = g; c.fillRect(x - R * 0.45, y - R * 0.45, R * 0.9, R * 0.9);
+      c.beginPath(); c.ellipse(x, y, R * 0.13, R * 0.07 * eh * (1 - lid * 0.5) + R * 0.02, -s * bA * 0.4, 0, TAU); c.fillStyle = '#fff'; c.fill(); }
+    if (mouth === 'O' || mouth === 'smirk' || mouth === 'grin') { c.beginPath(); c.lineWidth = lw * 0.35; c.strokeStyle = eyeCol; c.moveTo(R * 0.08, R * 0.42); c.quadraticCurveTo(R * 0.25, R * 0.5, R * 0.4, R * 0.36); c.stroke(); }
+    return; }
   const shut = pup === 'shut' || (blink ?? (Math.sin(t * 2.3) > 0.985));
   for (const s of [-1, 1]) { const x = s * ex * 0.8 + R * 0.18 + gx, y = -R * 0.12 + gy;
     if (pup === 'x') { c.beginPath(); for (const d of [-1, 1]) { c.moveTo(x - R * 0.12, y - d * R * 0.12); c.lineTo(x + R * 0.12, y + d * R * 0.12); } c.lineWidth = lw * 0.45; c.stroke(); }

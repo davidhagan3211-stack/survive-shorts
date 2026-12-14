@@ -21,8 +21,8 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 |---|---|---|
 | 0 | Pause new historical productions (studio /pause via `c2-pause.yml`). Verified LIVE 2026-12-14 00:05 UTC: `studio-state` `c2.paused = true`, queue empty, no open jobs, both pivot migrations already applied (nothing on main can unpause), listener on main honours `paused` (no ideas, no queue, no auto-publish). ep49 + ep55 archived unpublished (owner). | DONE |
 | 1 | Efficiency test: STICKSCRIPT (Claude writes JSON choreography, a deterministic compiler animates it). Result: 0.17 eq, 18 turns, 40 s, 41 JSON lines; 4.6x cheaper than MM, 9x cheaper than ATW. See `STICKMAN_DIVISION.md`. | DONE |
-| 2 | Library upgrade, zero tokens per video. Details below. Prove each item on stills or sheets. | NEXT |
-| 3 | Studio integration. Details below. `python3 channel2/studio/test_bot.py` must stay ALL OK. | todo |
+| 2 | Library upgrade, zero tokens per video. DONE 2026-12-14: cast Pip/Vex/Bo/Hush (`engine/stickplus.js` CAST), moves pickUp lift throw push highFive ride gravity portal grow stretch signature, set kits kitchen rooftops park lab course dimension + solids/breakAt/particles (`engine/stickkit.js`), auto-director + carry pose (`engine/stickscript.js`), quality lint (`check.mjs`), gold example `channel2/stickman/examples/donut_fridge.json` (24.6 s, lint clean). Proof stills: `channel2/stickman/stage2/`. | DONE |
+| 3 | Studio integration. Details below. `python3 channel2/studio/test_bot.py` must stay ALL OK. | NEXT |
 | 4 | Private end-to-end run. Details below. | todo |
 | 5 | Deploy. Details below. | todo |
 
@@ -59,13 +59,13 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 - Merge to main (owner permission), then /resume.
 - Automatic public uploads at 12:00 and 19:00 UK, subject to the measured usage capacity.
 
-## Cast bible (draft; to be fixed in stage 2)
+## Cast bible (FIXED 2026-12-14, stage 2; presets in `engine/stickplus.js` CAST)
 | role | working name | silhouette / look | movement | personality |
 |---|---|---|---|---|
-| protagonist | Pip | black ink, orange scarf + tuft (existing) | quick, springy, momentum | curious, mischievous |
-| rival | (tbd) | taller, angular, red headband | precise, show-off flips | competitive, vain |
-| best friend | (tbd) | round head, short, green beanie | clumsy shuffle, late reactions | lovable, loyal |
-| mysterious one | (tbd) | thin, long coat, glowing eyes | glides, teleports | bends the world (gravity, portals) |
+| protagonist | **Pip** (`pip`) | black ink, orange scarf + tuft (existing) | quick, springy, momentum | curious, mischievous |
+| rival | **Vex** (`vex`) | taller, angular, red headband, spiky hair | precise, chin up, show-off | competitive, vain |
+| best friend | **Bo** (`bo`) | round head, short, green beanie | bouncy clumsy shuffle, late reactions | lovable, loyal |
+| mysterious one | **Hush** (`hush`) | thin, long coat, glowing eyes | glides, portals | silent; bends the world (gravity, portals) |
 
 Every character is original. Never copy Alan Becker's or any other creator's characters or designs.
 

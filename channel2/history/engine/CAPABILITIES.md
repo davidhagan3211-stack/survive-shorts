@@ -206,3 +206,12 @@ for direction).
   - hero on screen (sampled every 0.1 s);
   - also prints the time-label table and a render-time estimate.
 - `channel2/stickman/LIBRARY.md`: the ~1.4k-token reference that a fresh writer context reads instead of the engine code.
+
+## Stickman Stage 2 (2026-12-14) - status: Tested (stills: channel2/stickman/stage2/)
+- `stickplus.js`: CAST (pip, vex, bo, hush, clone: style, height, gait offsets, reaction set, signature), `extend(A)` moves
+  pickUp lift throw push highFive signature gravity (upside down on a ceiling) portal grow stretch, `ride()` (carried overhead),
+  `joints()` (scale/upside-down aware), `camProxy()`, `drawCast()`.
+- `stickkit.js`: set kits kitchen rooftops park lab course dimension; SOLIDS counter fridge table desk crate pillar machine
+  bench hurdle stack wall (+ `breakAt` destruction); particles confetti sparks smoke splash; portalRing.
+- `stick.js`: hats (headband, beanie), spiky hair, long coat, glowing eyes, bulk; gaze accepts a world point.
+- `stickscript.js`: auto-director (emotes from reaction sets, dust, kicks, impact frames, music hits, carry pose, rings).

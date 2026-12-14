@@ -56,6 +56,13 @@ export const REACT = {
 
 const resolve = (s, h) => s.air ? s : { ...s, hipH: (s.hipH ?? 1.88) * SL(h) };   // hipH is kept in leg units inside moves; px only for drawing
 
+export const GAIT_TABLE = {
+    walk: { stride: 150, duty: 0.6, lift: 40, hip: 1.84, bob: 0.06, lean: 0.06, arm: 0.45, armBase: 0.1, elbow: -0.3 },
+    run: { stride: 300, duty: 0.38, lift: 90, hip: 1.72, bob: 0.12, lean: 0.32, arm: 1.0, armBase: 0.3, elbow: 1.4, wind: 0.9, accel: true },
+    sprint: { stride: 380, duty: 0.32, lift: 120, hip: 1.66, bob: 0.14, lean: 0.48, arm: 1.2, armBase: 0.35, elbow: 1.6, wind: 1.2, accel: true },
+    sneak: { stride: 110, duty: 0.7, lift: 55, hip: 1.45, bob: 0.05, lean: 0.35, arm: 0.2, armBase: 1.2, elbow: 1.4, wind: 0.1 },
+    shuffle: { stride: 70, duty: 0.75, lift: 12, hip: 1.86, bob: 0.02, lean: -0.05, arm: 0.1, armBase: -1.4, elbow: 0, wind: 0.2 },
+};
 export function actor(o = {}) {
   const A = { h: o.h || 520, seq: [], events: [], cur: o.t0 || 0, style: o.style || {} };
   const L = SL(A.h);
@@ -75,13 +82,7 @@ export function actor(o = {}) {
     return { x: bx, y: by, face: fc, feet: back ? feet.map(v => -v) : feet, lift: moving ? lift : [0, 0], hipH: g.hip + g.bob * bob,
       pose: { lean: g.lean, tilt: g.tilt || 0, armL: [g.arm * sw + g.armBase, g.elbow], armR: [-g.arm * sw + g.armBase, g.elbow] }, expr: g.expr ?? s0.expr, wind: g.wind ?? 0.3 };
   };
-  const GAITS = {
-    walk: { stride: 150, duty: 0.6, lift: 40, hip: 1.84, bob: 0.06, lean: 0.06, arm: 0.45, armBase: 0.1, elbow: -0.3 },
-    run: { stride: 300, duty: 0.38, lift: 90, hip: 1.72, bob: 0.12, lean: 0.32, arm: 1.0, armBase: 0.3, elbow: 1.4, wind: 0.9, accel: true },
-    sprint: { stride: 380, duty: 0.32, lift: 120, hip: 1.66, bob: 0.14, lean: 0.48, arm: 1.2, armBase: 0.35, elbow: 1.6, wind: 1.2, accel: true },
-    sneak: { stride: 110, duty: 0.7, lift: 55, hip: 1.45, bob: 0.05, lean: 0.35, arm: 0.2, armBase: 1.2, elbow: 1.4, wind: 0.1 },
-    shuffle: { stride: 70, duty: 0.75, lift: 12, hip: 1.86, bob: 0.02, lean: -0.05, arm: 0.1, armBase: -1.4, elbow: 0, wind: 0.2 },
-  };
+  const GAITS = GAIT_TABLE;
   for (const [name, g] of Object.entries(GAITS)) A[name] = (toX, d, op = {}) => {
     const s0 = last; const f = gait(s0, toX, d, { ...g, ...op });
     add(d, (lt, s) => { const st0 = f(lt); return lt < 0.12 ? blendState(s, st0, lt / 0.12) : st0; }, s => ({ ...f(d), hipH: g.hip, feet: [-55, 50], lift: [0, 0], pose: POSES.stand.pose }));
@@ -238,6 +239,7 @@ export function actor(o = {}) {
         pose: { lean: 0, tilt: -0.3 + 0.1 * Math.sin(ph * 5), armL: [2.3 + 0.5 * Math.sin(ph * 13), 0.6], armR: [2.4 + 0.5 * Math.cos(ph * 11), 0.5], legL: [0.5 + 0.35 * Math.sin(ph * 9), -0.6], legR: [-0.3 + 0.35 * Math.cos(ph * 10), -0.7] } }; },
     s => ({ ...s, x: s.x + (op.drift?.[0] || 0) * d, air: [s.x + (op.drift?.[0] || 0) * d, (s.air ? s.air[1] : s.y - L * 1.85) + (op.drift?.[1] || 0) * d] }));
   A.act = (d, fn, endFn) => add(d, fn, endFn);
+  A.last = () => last;
   A.wait = d => A.idle(d);
   A.at = t => { let c = A.seq.find(q => t >= q.t0 && t < q.t0 + q.d); if (!c) c = t < (A.seq[0]?.t0 ?? 0) ? A.seq[0] : A.seq[A.seq.length - 1]; if (!c) return null;
     const lt = clamp(t - c.t0, 0, c.d); const s = c.fn(lt, c.s0); return resolve({ ...s, flip: (s.face || 'r') === 'l' }, A.h); };
