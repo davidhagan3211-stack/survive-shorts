@@ -106,3 +106,6 @@ Every character is original. Never copy Alan Becker's or any other creator's cha
 ## Owner answers (2026-12-14)
 - Like + subscribe overlay on stickman videos: NO (removed for all new MM stickman videos).
 - ep49 + ep55: leave unpublished; archived, assets preserved (`channel2/history/ARCHIVE.md`).
+
+## 2026-12-14 EXECUTIVE INTERVENTION (owner) — supersedes the grayscale/wordless plan
+The owner's four reference videos take priority (analysis `channel2/stickman/REFERENCE_ANALYSIS.md`). Narrated stories, simple 2D stickmen in detailed colourful 3D environments, story first, pre-production gate. Proposal for approval: `channel2/stickman/hybrid/PROPOSAL.md`. Next after approval: set/vehicle kit + SHOTSCRIPT + story gate + licensed music previews, then ONE private demo.

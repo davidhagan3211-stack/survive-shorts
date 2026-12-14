@@ -34,7 +34,7 @@
   };
   // fig(c, {x, y (ground), H, ch, pose, expr, face: 1|-1, view: 'front'|'side', shadow}) -> joints; c = null only measures
   function fig(c, o) {
-    const C = CHARS[o.ch], H = o.H * C.h, f = o.face || 1, front = o.view === 'front', p = typeof o.pose === 'string' ? POSES[o.pose] : o.pose;
+    const C = typeof o.ch === 'object' ? o.ch : CHARS[o.ch], H = o.H * C.h, f = o.face || 1, front = o.view === 'front', p = typeof o.pose === 'string' ? POSES[o.pose] : o.pose;
     const r = 0.15 * o.H * C.hr, T = 0.25 * H, U = 0.15 * H, F = 0.14 * H, TH = 0.2 * H, SH = 0.2 * H, lw = 0.011 * o.H;
     const le = (p.lean || 0) * Math.PI / 180, up = [Math.sin(le) * f, -Math.cos(le)], v = [-up[1], up[0]];
     const hipW = front ? 0.035 * H : 0, leg = (q) => { const k = seg([0, 0], q[0], TH, f); return [k, seg(k, q[1], SH, f)]; };
@@ -67,18 +67,27 @@
     if (!front) armD(sF, A.F); else { sleeve(sF, A.F); sleeve(sN, A.N); }
     // torso: a simple outlined shape (tee or plain white body)
     const tp = [P(T, -wS * 0.3), P(T, wS * 0.3), P(T * 0.9, wS / 2), P(-0.03 * T, wH / 2), P(-0.03 * T, -wH / 2), P(T * 0.9, -wS / 2)];
-    c.beginPath(); tp.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fillStyle = C.shirt || PAPER; c.fill(); c.stroke();
+    if (C.body === 'bean') {                     // rounder role-costume torso (uniforms, overalls, vests)
+      const bw = (front ? 0.2 : 0.15) * H, top = P(T * 1.02, 0), bot = P(-0.06 * T, 0);
+      c.beginPath(); c.ellipse((top[0] + bot[0]) / 2, (top[1] + bot[1]) / 2, bw / 2, Math.hypot(top[0] - bot[0], top[1] - bot[1]) / 2, Math.atan2(up[0], -up[1]), 0, 7);
+      c.fillStyle = C.shirt || PAPER; c.fill(); c.stroke();
+      if (C.vest) { c.save(); c.clip(); c.fillStyle = C.vest; c.fillRect(Math.min(top[0], bot[0]) - bw, top[1], 2 * bw + Math.abs(top[0] - bot[0]), bot[1] - top[1]);
+        if (C.under) { c.fillStyle = C.under; c.beginPath(); c.moveTo(P(T * 1.05, -0.03 * H)[0], top[1]); c.lineTo(P(T * 0.55, 0)[0], P(T * 0.55, 0)[1]); c.lineTo(P(T * 1.05, 0.03 * H)[0], top[1]); c.fill(); }
+        c.fillStyle = '#d9dde2'; for (const k of [0.62, 0.3]) { const q = P(T * k, 0); c.fillRect(q[0] - bw, q[1] - 0.012 * H, 2 * bw, 0.024 * H); }
+        c.restore(); c.stroke(); }
+      if (C.badge) { const q = P(T * 0.7, (front ? 0.05 : 0.03) * H * f); c.fillStyle = C.badge; c.beginPath(); c.arc(q[0], q[1], 0.018 * H, 0, 7); c.fill(); c.lineWidth = lw * 0.6; c.stroke(); c.lineWidth = lw; }
+    } else { c.beginPath(); tp.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fillStyle = C.shirt || PAPER; c.fill(); c.stroke(); }
     if (C.tie) { const a = P(T * 0.94, front ? 0 : f * 0.02 * H), b = P(T * 0.38, front ? 0 : f * 0.02 * H), w = 0.025 * H;
       c.beginPath(); c.moveTo(a[0] - w * 0.5, a[1]); c.lineTo(a[0] + w * 0.5, a[1]); c.lineTo(b[0] + w * 0.6, b[1]); c.lineTo(b[0], b[1] + w * 0.8); c.lineTo(b[0] - w * 0.6, b[1]); c.closePath();
       c.fillStyle = C.tie; c.fill(); c.lineWidth = lw * 0.6; c.stroke(); c.lineWidth = lw; }
     if (front) { armD(sF, A.F, false); armD(sN, A.N, false); } else armD(sN, A.N);
     line(c, P(T * 0.97, 0), [hc[0] - up[0] * r * 0.9, hc[1] - up[1] * r * 0.9]);                      // neck
-    head(c, hc[0], hc[1], r, o.ch, o.expr || 'neutral', front ? 0 : f, lw * 1.1, (p.lean || 0) * f * 0.4);
+    head(c, hc[0], hc[1], r, C, o.expr || 'neutral', front ? 0 : f, lw * 1.1, (p.lean || 0) * f * 0.4);
     c.restore(); return J;
   }
   // head(c, cx, cy, r, ch, expr, look (0 = front, +-1 = side), lw, tiltDeg)
   function head(c, cx, cy, r, ch, expr, look, lw, tilt = 0) {
-    const C = CHARS[ch], u = r; lw = lw || r * 0.08;
+    const C = typeof ch === 'object' ? ch : CHARS[ch], u = r; lw = lw || r * 0.08;
     c.save(); c.translate(cx, cy); c.rotate(tilt * Math.PI / 180); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = lw;
     const bk = look || 1;
     if (C.hair === 'pony') { c.fillStyle = INK; c.beginPath(); c.moveTo(-bk * 0.6 * u, -0.78 * u);
@@ -89,6 +98,14 @@
       c.beginPath(); c.moveTo(s + 0.1 * u, -0.99 * u); c.bezierCurveTo(s + 0.12 * u, -1.25 * u, s + 0.42 * u, -1.28 * u, s + 0.44 * u, -1.1 * u); c.stroke(); }
     if (C.hair === 'tuft') for (const [a, l] of [[-104, 0.22], [-90, 0.28], [-76, 0.2]]) { const q = (a - look * 10) * Math.PI / 180; line(c, [Math.cos(q) * u, Math.sin(q) * u], [Math.cos(q) * u * (1 + l), Math.sin(q) * u * (1 + l)]); }
     face(c, u, expr, look, lw, C);
+    if (C.mous) { const mx = look * 0.27 * u, my = 0.24 * u; c.fillStyle = INK; c.beginPath(); c.moveTo(mx, my - 0.06 * u);
+      c.bezierCurveTo(mx - 0.16 * u, my - 0.12 * u, mx - 0.36 * u, my - 0.02 * u, mx - 0.34 * u, my + 0.1 * u); c.quadraticCurveTo(mx - 0.18 * u, my + 0.02 * u, mx, my + 0.04 * u);
+      c.quadraticCurveTo(mx + 0.18 * u, my + 0.02 * u, mx + 0.34 * u, my + 0.1 * u); c.bezierCurveTo(mx + 0.36 * u, my - 0.02 * u, mx + 0.16 * u, my - 0.12 * u, mx, my - 0.06 * u); c.fill(); }
+    if (C.hat) { c.fillStyle = C.hatCol || '#c0392b'; c.lineWidth = lw;
+      c.beginPath(); c.arc(0, -0.05 * u, 1.0 * u, Math.PI * 1.13, Math.PI * 1.87); c.closePath(); c.fill(); c.stroke();     // crown
+      if (C.hat === 'cap') { const d = look || 1; c.beginPath(); c.ellipse(d * 0.72 * u, -0.47 * u, 0.5 * u, 0.11 * u, d * 0.08, 0, 7); c.fill(); c.stroke();
+        if (C.hatBadge) { c.fillStyle = C.hatBadge; c.beginPath(); c.arc(look * 0.25 * u, -0.72 * u, 0.14 * u, 0, 7); c.fill(); c.stroke(); } }
+      else if (C.hat === 'hard') { c.beginPath(); c.ellipse(0, -0.47 * u, 1.18 * u, 0.12 * u, 0, 0, 7); c.fill(); c.stroke(); line(c, [0, -1.05 * u], [0, -0.6 * u]); } }
     c.restore();
   }
   function face(c, u, e, look, w, C) {
