@@ -67,7 +67,12 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 - Merge to main (owner permission), then /resume.
 - Automatic public uploads at 12:00 and 19:00 UK, subject to the measured usage capacity.
 
-## CREATIVE CORRECTION 2026-12-14 (owner): FROZEN
+## FINAL ART DIRECTION 2026-12-14 (owner): FROZEN until approved
+Simple stickmen in illustrated grayscale worlds with selective colour and emotional lighting (memory/decisions.md; refs in channel2/stickman/simple/refs/).
+Sent for approval: channel2/stickman/simple/cast_sheet_v2.jpg and env_sheet_v1.jpg (forest, night room, street, river).
+After approval: wire stickfig.js and scenery.js into the stickscript renderer (replacing the Stage 2 look), update LIBRARY.md and the prompts, then run ONE private e2e (75/100).
+
+## CREATIVE CORRECTION 2026-12-14 (owner, earlier the same day; superseded)
 The cast bible below is REJECTED: no scarf, no cartoon designs. The new direction is simple traditional stickmen on off-white simple settings (memory/decisions.md).
 The next deliverable is the reference sheet in channel2/stickman/simple/, for approval. The pipeline (stages 3 and 4) is kept as-is but frozen.
 

@@ -1,7 +1,7 @@
 // node channel2/stickman/simple/cast_sheet.mjs OUT.jpg : the character reference sheet (one still, no video)
 import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
 import fs from 'fs';
-const here = new URL('.', import.meta.url).pathname, out = process.argv[2] || here + 'cast_sheet_v1.jpg';
+const here = new URL('.', import.meta.url).pathname, out = process.argv[2] || here + 'cast_sheet_v2.jpg';
 const W = 2400, Hh = 3600;
 const draw = (W) => {
   const { fig, head, line, CHARS } = window.StickFig, cv = document.getElementById('c'), c = cv.getContext('2d');
@@ -9,7 +9,7 @@ const draw = (W) => {
   const txt = (s, x, y, px, al = 'center', col = '#151515', wt = 'bold') => { c.fillStyle = col; c.font = `${wt} ${px}px "DejaVu Sans", sans-serif`; c.textAlign = al; c.fillText(s, x, y); };
   const floor = (x0, x1, y) => { c.save(); c.strokeStyle = '#b9b4a8'; c.lineWidth = 4; c.lineCap = 'round'; line(c, [x0, y], [x1, y]); c.restore(); };
   const rule = (y, title) => { c.fillStyle = '#151515'; c.fillRect(60, y, W - 120, 5); txt(title, 60, y + 62, 46, 'left'); };
-  txt('MINUTE MAYHEM · STICK CAST', W / 2, 105, 78); txt('character reference sheet v1, for approval · original simple stickmen · black line, white head, one colour accent at most', W / 2, 160, 30, 'center', '#555', 'normal');
+  txt('MINUTE MAYHEM · STICK CAST', W / 2, 105, 78); txt('character reference sheet v2, for approval · simple stickmen: big round heads, thin line limbs, simple outlined torsos, selective colour', W / 2, 160, 30, 'center', '#555', 'normal');
   const ids = ['sam', 'lou', 'mia', 'gus'];
   const notes = { sam: 'the everyman · nothing extra', lou: 'tall · spiky tuft · red tie', mia: 'small · ponytail · blue hair tie', gus: 'round body · round glasses' };
   // 1. front + side
@@ -18,15 +18,15 @@ const draw = (W) => {
     floor(x0 + 30, x0 + 540, y + 4);
     fig(c, { x: x0 + 170, y, H: 520, ch: id, pose: 'front', view: 'front', expr: 'neutral' });
     fig(c, { x: x0 + 410, y, H: 520, ch: id, pose: 'stand', view: 'side', face: 1, expr: 'neutral' });
-    txt(CHARS[id].name, x0 + 290, y + 75, 44); txt(notes[id], x0 + 290, y + 115, 26, 'center', '#555', 'normal');
+    txt(CHARS[id].name, x0 + 290, y + 75, 44); txt(CHARS[id].note, x0 + 290, y + 115, 26, 'center', '#555', 'normal');
     txt('front', x0 + 170, y + 150, 22, 'center', '#999', 'normal'); txt('side', x0 + 410, y + 150, 22, 'center', '#999', 'normal'); });
   // 2. expressions
   rule(1100, '2 · EXPRESSIONS');
   const ex = ['happy', 'sad', 'angry', 'confused', 'scared', 'surprised'];
   ex.forEach((e, j) => txt(e, 330 + j * 345, 1215, 30, 'center', '#555', 'normal'));
   ids.forEach((id, i) => { const y = 1340 + i * 205; txt(CHARS[id].name, 80, y + 12, 34, 'left');
-    ex.forEach((e, j) => { const x = 330 + j * 345; c.save(); c.strokeStyle = '#151515'; c.lineWidth = 7; c.lineCap = 'round'; line(c, [x, y + 62], [x, y + 98]); c.restore();
-      head(c, x, y, 58, id, e, j % 2 ? 0 : 1, 7.5); }); });
+    ex.forEach((e, j) => { const x = 330 + j * 345; c.save(); c.strokeStyle = '#151515'; c.lineWidth = 5; c.lineCap = 'round'; line(c, [x, y + 64], [x, y + 98]); c.restore();
+      head(c, x, y, 64, id, e, j % 2 ? 0 : 1, 5.5); }); });
   // 3. poses
   rule(2190, '3 · POSES');
   const P = [['standing', 'sam', 'stand', 'neutral'], ['walking', 'lou', 'walk', 'happy'], ['running', 'mia', 'run', 'surprised'], ['sitting', 'gus', 'sit', 'happy'], ['jumping', 'sam', 'jump', 'happy']];
@@ -58,7 +58,7 @@ const draw = (W) => {
     c.save(); c.fillStyle = '#f2cc2e'; c.strokeStyle = '#151515'; c.lineWidth = 5; c.beginPath(); c.moveTo(1800, G - 4); c.quadraticCurveTo(1850, G - 36, 1900, G - 4); c.quadraticCurveTo(1850, G - 14, 1800, G - 4); c.fill(); c.stroke(); c.restore();
     c.save(); c.strokeStyle = '#9a958a'; c.lineWidth = 4; c.lineCap = 'round'; for (const k of [0, 1]) { c.beginPath(); c.arc(1830, G - 120, 140 + k * 26, Math.PI * 1.05, Math.PI * 1.35); c.stroke(); } c.restore();
     txt('HA HA!', 2075, G - 420, 36); }
-  txt('original designs, drawn by our own simple renderer (channel2/stickman/simple/stickfig.js) · no effects, no shading · names are working names', W / 2, 3575, 24, 'center', '#888', 'normal');
+  txt('original designs, drawn by our own simple renderer (channel2/stickman/simple/stickfig.js) · characters stay simple; scenery carries the detail · names are working names', W / 2, 3575, 24, 'center', '#888', 'normal');
   window.done = true;
 };
 const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: Hh } });
