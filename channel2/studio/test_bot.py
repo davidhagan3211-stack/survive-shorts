@@ -770,7 +770,34 @@ def test_claude_run_usage():
     print("claude_run usage ok")
 
 
+class StickAI(MockAI):
+    """A stickman beat sheet (engine 'stickman'): wordless, 0 credits."""
+    def script(self, idea, episode, notes="", draft=None):
+        s = super().script(idea, episode, notes, draft)
+        s.update(narration="", voice_text="", sources=[], words=0, seconds=30, engine="stickman", kit="lab",
+                 cast=["pip", "hush"], key_object="remote")
+        return s
+
+
+def test_stickman_routing():
+    """Stickman episodes (owner pivot 2026-12-14): 0 credits, real mode -> c2-stick-produce.yml, test mode -> the mock job."""
+    s, tg, disp, clock = setup()
+    s.store.transact(lambda st: s.ch(st)["settings"].update(test_mode=False))
+    clock.t = datetime(2026, 12, 8, 9, 0, 30, tzinfo=UK).timestamp()
+    s.tick()
+    s.tick()
+    run_jobs(s, StickAI())
+    msg(s, "1")
+    run_jobs(s, StickAI())
+    prods = [d for d in disp if "produce" in d[0]]
+    assert len(prods) == 1 and prods[0][0] == "c2-stick-produce.yml" and prods[0][1]["mode"] == "real", prods
+    e = next(iter(s.ch(s.store.load())["episodes"].values()))
+    assert e["scripts"][-1]["cost"]["credits"] == 0 and "0 ElevenLabs credits" in e["scripts"][-1]["cost"]["text"]
+    print("stickman routing ok")
+
+
 if __name__ == "__main__":
+    test_stickman_routing()
     test_claude_run_usage()
     test_claude_limit_resume()
     test_two_slots_autopublish()

@@ -22,8 +22,8 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 | 0 | Pause new historical productions (studio /pause via `c2-pause.yml`). Verified LIVE 2026-12-14 00:05 UTC: `studio-state` `c2.paused = true`, queue empty, no open jobs, both pivot migrations already applied (nothing on main can unpause), listener on main honours `paused` (no ideas, no queue, no auto-publish). ep49 + ep55 archived unpublished (owner). | DONE |
 | 1 | Efficiency test: STICKSCRIPT (Claude writes JSON choreography, a deterministic compiler animates it). Result: 0.17 eq, 18 turns, 40 s, 41 JSON lines; 4.6x cheaper than MM, 9x cheaper than ATW. See `STICKMAN_DIVISION.md`. | DONE |
 | 2 | Library upgrade, zero tokens per video. DONE 2026-12-14: cast Pip/Vex/Bo/Hush (`engine/stickplus.js` CAST), moves pickUp lift throw push highFive ride gravity portal grow stretch signature, set kits kitchen rooftops park lab course dimension + solids/breakAt/particles (`engine/stickkit.js`), auto-director + carry pose (`engine/stickscript.js`), quality lint (`check.mjs`), gold example `channel2/stickman/examples/donut_fridge.json` (24.6 s, lint clean). Proof stills: `channel2/stickman/stage2/`. | DONE |
-| 3 | Studio integration. Details below. `python3 channel2/studio/test_bot.py` must stay ALL OK. | NEXT |
-| 4 | Private end-to-end run. Details below. | todo |
+| 3 | Studio integration. DONE 2026-12-14 on the branch: `channels.json` engine `stickman`; prompts `ideas_stickman.md`, `script_stickman.md` (beat sheet, 0 credits), `stick_write.md` (writer + shot-level corrections), `gate_stickman.md` (12 criteria, 75/100); bot routes real stickman productions to `c2-stick-produce.yml` (watchdog watches both workflows); wordless `make_stick.sh` (no overlay; gate fails any overlay/CTA); retries reuse a passing story. Tests ALL OK (test_bot incl. stickman routing, test_ai, test_gate). | DONE |
+| 4 | Private end-to-end run. Details below. Triggered by `channel2/stickman/e2e_request.json` (c2-stick-produce.yml e2e mode); record in `channel2/stickman/e2e_run/`. | RUNNING |
 | 5 | Deploy. Details below. | todo |
 
 **Stage 2: library upgrade.**

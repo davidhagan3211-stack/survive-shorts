@@ -41,7 +41,7 @@ COMMANDS = [          # the visible menu (user, 2026-12-07, later); /ideas /queu
     ("costs", "Credits and spending"), ("settings", "Schedule, limits, YouTube, advanced"),
 ]
 REPLY_HELP = ('Reply in plain words: 1-5 to pick an idea, "new" for 5 fresh ones, "skip" to skip this video, or send '
-              'your own history topic ("The Pig War"). Finished videos that pass the checks publish themselves. For a video '
+              'your own idea ("Pip finds a gravity button"). Finished videos that pass the checks publish themselves. For a video '
               'held back for you: "post", "schedule 6pm", "redo", "reject", or describe the changes.')
 REDO_NOTE = ("Redo: make a better version. Fix the weakest moments you can find (QC notes, pacing, clarity, mute "
              "test, visuals timed to the voice); keep the approved story, narrator, characters and style.")
@@ -396,8 +396,8 @@ class Studio:
 
     def cmd_custom(self, _):
         self.store.transact(lambda st: st.__setitem__("pending_input", {"kind": "custom"}), "studio: wait custom")
-        self.flush([("send", "Send your history topic in one message (for example: The Great Stink of London, "
-                             "1858). /start to cancel.", None)])
+        self.flush([("send", "Send your own idea in one message (for example: Pip finds a button that flips "
+                             "gravity). /start to cancel.", None)])
 
     def cmd_queue(self, _):
         c = self.ch(self.store.load())
@@ -1234,8 +1234,8 @@ class Studio:
             e = c["episodes"][j["ep"]]
             if e["status"] != "researching":
                 return
-            from ai import check_script
-            errs = check_script(script)
+            from ai import check_script, check_stick_script
+            errs = check_stick_script(script) if script.get("engine") == "stickman" else check_script(script)
             if errs:                                   # never pass an invalid script on (defence in depth)
                 j["status"] = "running"
                 return errs
@@ -1713,7 +1713,8 @@ class Studio:
                               "mode": "mock" if self.setting(c, "test_mode") else "real"}
                     if e.get("resume_run") and inputs["mode"] == "real":
                         inputs["resume_run"] = e["resume_run"]
-                    wf = "c2-stick-produce.yml" if e["scripts"][-1].get("engine") == "stickman" else "c2-studio-produce.yml"
+                    wf = ("c2-stick-produce.yml" if e["scripts"][-1].get("engine") == "stickman" and inputs["mode"] == "real"
+                          else "c2-studio-produce.yml")       # stickman (wordless, 0 credits); test mode keeps the mock job
                     out.append(("dispatch", wf, inputs))
             for e in c["episodes"].values():
                 if e["status"] == "scheduled" and e["youtube"].get("publish_at", 9e18) <= self.clock():

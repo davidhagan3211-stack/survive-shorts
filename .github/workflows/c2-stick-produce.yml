@@ -1,0 +1,148 @@
+# Minute Mayhem STICKMAN production (owner pivot 2026-12-14): wordless, 0 ElevenLabs credits, $0, NO subscribe overlay.
+#   real: dispatched by the studio bot for a queued episode -> Claude Code writes the STICKSCRIPT story (or, for a
+#         revision, edits only the shots/beats the notes name) -> check.mjs (errors + quality lint) -> make_stick.sh
+#         (render + wordless mix) -> quality gate (technical + independent Claude review, 75/100) -> the studio
+#         (publishes automatically only if the gate passed and the owner has switched public publishing on).
+#         A retry/resume reuses a story that already passes check.mjs (nothing re-written).
+#   e2e:  a push changing channel2/stickman/e2e_request.json on the pivot branch: ideas -> top pick -> beat sheet ->
+#         write -> check -> render -> gate -> the MP4 PRIVATELY to the owner on Telegram. No studio state, no YouTube.
+name: c2-stick-produce
+run-name: "studio produce ${{ inputs.ep || 'e2e' }} v${{ inputs.version || '1' }} (stickman)"
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "episode id", required: true}
+      version: {description: "video version", required: true}
+      mode: {description: "real", default: "real"}
+      resume_run: {description: "retry/resume (the story is reused when it already passes)", default: ""}
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/e2e_request.json"]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: c2-studio-produce          # one production at a time, shared with the history/puppet workflow
+  cancel-in-progress: false
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+  CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+  E2E: ${{ github.event_name == 'push' }}
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: "${{ github.ref_name }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Tools (Claude Code, ffmpeg, Chromium; all free)
+        run: |
+          set -euo pipefail
+          echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter >/dev/null
+          pip install -q numpy
+          npm install -g @anthropic-ai/claude-code
+          bash channel2/history/ci_setup.sh
+          mkdir -p "$RUNNER_TEMP/log" out
+      - name: Episode
+        run: |
+          set -euo pipefail
+          if [ "$E2E" = true ]; then
+            echo "EP=verify" >> "$GITHUB_ENV"; echo "VER=1" >> "$GITHUB_ENV"
+            echo "VERIFY_EPISODE=$RUNNER_TEMP/e2e/episode.json" >> "$GITHUB_ENV"
+            SLUG=$(python3 channel2/stickman/e2e.py plan "$RUNNER_TEMP/e2e" 2> >(tee "$RUNNER_TEMP/log/plan.txt" >&2) | tail -1)
+          else
+            [[ "${{ inputs.ep }}" =~ ^ep[0-9]+$ ]] || { echo "::error::bad episode id"; exit 1; }
+            echo "EP=${{ inputs.ep }}" >> "$GITHUB_ENV"; echo "VER=${{ inputs.version }}" >> "$GITHUB_ENV"
+            export EP="${{ inputs.ep }}"
+            python3 channel2/studio/cli.py progress "$EP" started "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" "${{ github.run_id }}" || true
+            SLUG=$(python3 channel2/studio/produce.py slug "$EP")
+          fi
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"; echo "slug: $SLUG"
+      - name: Write the story (Claude Code, fresh context; reused if it already passes and no changes were asked)
+        run: |
+          set -uo pipefail
+          D=channel2/stickman/stories/$SLUG
+          if [ -f "$D/story.json" ] && python3 channel2/studio/produce.py check-stick "$SLUG" \
+             && ! python3 -c "import sys,json;sys.path.insert(0,'channel2/studio');from produce import episode;sys.exit(0 if (episode('$EP').get('revision') or {}).get('notes') else 1)"; then
+            echo "story reused"; exit 0
+          fi
+          python3 channel2/studio/produce.py stick-prompt "$EP" > prompt.md
+          python3 channel2/studio/claude_run.py write prompt.md 40 --resumable | tee "$RUNNER_TEMP/log/write.txt"; rc=${PIPESTATUS[0]}
+          [ "$rc" = 75 ] && { echo "Claude usage limit: the studio resumes after the reset"; exit 75; }
+          python3 channel2/studio/produce.py check-stick "$SLUG" || {             # one repair pass on the checker's list
+            node channel2/stickman/check.mjs "$D/story.json" > "$RUNNER_TEMP/check.json" || true
+            { cat prompt.md; echo; echo "The story you wrote does not pass yet. Fix ONLY these (check.mjs output):"; cat "$RUNNER_TEMP/check.json"; } > fix.md
+            python3 channel2/studio/claude_run.py write-fix fix.md 20 --resumable | tee -a "$RUNNER_TEMP/log/write.txt"
+            python3 channel2/studio/produce.py check-stick "$SLUG"; }
+      - name: Commit the story (JSON only)
+        run: |
+          git config user.name "c2-stick-produce" && git config user.email "actions@users.noreply.github.com"
+          git add "channel2/stickman/stories/$SLUG" "channel2/stories/$SLUG" 2>/dev/null || true
+          git commit -q -m "stickman: story $SLUG (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
+      - name: Render (make_stick.sh; wordless mix, no overlay)
+        run: |
+          set -euo pipefail
+          [ "$EP" = verify ] || python3 channel2/studio/cli.py progress "$EP" assets || true
+          s=$(date +%s); bash channel2/stickman/make_stick.sh "channel2/stickman/stories/$SLUG/story.json" out
+          echo "RENDER_S=$(( $(date +%s) - s ))" >> "$GITHUB_ENV"
+          cp "channel2/stickman/stories/$SLUG/meta.json" out/meta.json
+          [ "$EP" = verify ] || python3 channel2/studio/cli.py progress "$EP" assembly || true
+      - name: Quality gate (technical + independent Claude review; 75/100)
+        run: |
+          set -uo pipefail
+          python3 channel2/studio/gate.py "$EP" "$SLUG" out - 2> >(tee "$RUNNER_TEMP/log/gate.txt" >&2); rc=$?
+          [ "$rc" = 75 ] && exit 75; [ -f out/gate.json ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: studio-video-${{ env.EP }}-v${{ env.VER }}
+          path: out/
+          retention-days: 90
+      - name: Report (Claude usage, render time, total time)
+        run: |
+          python3 - <<'PY'
+          import json, os, glob, time
+          recs = []
+          for f in glob.glob(os.environ["RUNNER_TEMP"] + "/log/*.txt"):
+              for l in open(f, errors="ignore"):
+                  if "CLAUDE_USAGE " in l:
+                      recs.append(json.loads(l.split("CLAUDE_USAGE ", 1)[1]))
+          P = {"in": 4, "cw": 5, "cr": 0.2, "out": 20}      # empire/usage.py eq (Opus-priced token equivalent)
+          eq = sum((r.get("input_tokens", 0) * P["in"] + r.get("cache_creation_input_tokens", 0) * P["cw"] + r.get("cache_read_input_tokens", 0) * P["cr"] + r.get("output_tokens", 0) * P["out"]) / 1e6 for r in recs)
+          rep = {"claude_eq": round(eq, 2), "claude_passes": [{k: r.get(k) for k in ("stage", "turns", "seconds", "output_tokens", "cache_read_input_tokens")} for r in recs],
+                 "render_s": int(os.environ.get("RENDER_S", 0)), "total_min": round((time.time() - int(os.environ["T0"])) / 60, 1), "cash_usd": 0, "elevenlabs_credits": 0}
+          json.dump(rep, open("out/report.json", "w"), indent=1); print(json.dumps(rep, indent=1))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f: f.write("```\n" + json.dumps(rep, indent=1) + "\n```\n")
+          PY
+      - name: E2E - keep the run record and send the MP4 privately (owner review)
+        if: env.E2E == 'true'
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/e2e/"*.json out/ ; R=channel2/stickman/e2e_run; mkdir -p $R
+          cp out/report.json out/gate.json out/ideas.json out/episode.json out/check.json out/build.json $R/
+          cp out/sheet.png $R/sheet.png
+          python3 channel2/stickman/e2e.py send out
+          git add $R && git commit -q -m "stickman e2e: run record (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
+      - name: Deliver to the studio (publishes automatically only if the gate passed)
+        if: env.E2E != 'true'
+        run: |
+          set -euo pipefail
+          python3 channel2/studio/produce.py finish-meta out/meta.json "${{ github.run_id }}" "studio-video-$EP-v$VER"
+          python3 channel2/studio/cli.py video-ready "$EP" --video out/video.mp4 --meta out/meta.json --credits 0 --gate out/gate.json
+      - name: Report a failure (the studio retries once, then parks the episode)
+        if: failure() && env.E2E != 'true'
+        run: python3 channel2/studio/cli.py failed "$EP" "stickman production failed (run ${{ github.run_id }})" || true
+      - name: E2E failure notice (private)
+        if: failure() && env.E2E == 'true'
+        run: |
+          python3 -c "
+          import os,sys;sys.path.insert(0,'channel2/studio');from tg import Telegram
+          Telegram().send(os.environ.get('STUDIO_ADMIN_ID') or os.environ['TELEGRAM_CHAT_ID'],'🗝️ CHANNEL 2 · The private stickman e2e run failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}')" || true

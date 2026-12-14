@@ -4,8 +4,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+import ai as AI  # noqa: E402
 from ai import (AIError, ClaudeAI, MockAI, Truncated, check_ideas, check_script, envelope,  # noqa: E402
-                parse_json_text)
+                parse_json_text, check_stick_script)
 
 GOOD = MockAI().script({"title": "What if a meteorite crashed through your roof?"}, {"scripts": []})
 for k in ("words", "seconds", "notes_used"):
@@ -127,9 +128,29 @@ def test_repair():
     print("repair ok")
 
 
+def test_stickman():
+    good = {"title": "Pip vs. the Gravity Button", "plan": [f"{k * 3} s: Pip does beat {k}" for k in range(9)], "kit": "lab",
+            "cast": ["pip", "hush"], "key_object": "remote", "youtube_title": "Pip vs. the Gravity Button",
+            "youtube_description": "Pip finds a button. Original stickman animation.", "hashtags": ["#shorts"]}
+    assert check_stick_script(good) == []
+    assert check_stick_script({**good, "cast": ["vex", "bo"]})                       # Pip must be in it
+    assert check_stick_script({**good, "youtube_description": "Like and subscribe!"})  # no CTA
+    old = AI.engine
+    AI.engine = lambda cfg=None: "stickman"
+    try:
+        s = ClaudeAI(runner=lambda p, sch, t, n: json.dumps({"structured_output": good, "num_turns": 2, "usage": {}})).script(
+            {"title": good["title"]}, {"id": "ep1", "scripts": []})
+        assert s["engine"] == "stickman" and s["narration"] == "" and s["voice_text"] == "" and s["kit"] == "lab"
+    finally:
+        AI.engine = old
+    print("stickman ok")
+
+
 if __name__ == "__main__":
+    AI.engine = lambda cfg=None: "history"      # the legacy narrated-script tests below; test_stickman sets its own
     test_parse()
     test_validate()
     test_envelope()
     test_repair()
+    test_stickman()
     print("ALL OK")

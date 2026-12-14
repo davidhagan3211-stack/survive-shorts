@@ -19,9 +19,8 @@
     "_synthetic_doc": "Stylised cartoon animation with a synthetic narrator voice is not 'realistic altered/synthetic content' under YouTube's disclosure rules; set true for any episode that shows realistic people/events that did not happen.",
     "default_hashtags": [
      "#shorts",
-     "#whatif",
-     "#survival",
-     "#science"
+     "#animation",
+     "#stickman"
     ],
     "expected_title": "Minute Mayhem",
     "forbidden_channel_ids": [
@@ -33,9 +32,11 @@
    "creative_guide": "channel2/CREATIVE_GUIDE.md",
    "baseline": "channel2/BASELINE.md",
    "stories_dir": "channel2/stories",
-   "engine": "history",
-   "_engine_doc": "history = the code-drawn 2D history engine in channel2/history (user, 2026-12-10: historical stories replace the what-if format; plates and the puppet film are not used). Anything else = the old what-if puppet pipeline.",
+   "engine": "stickman",
+   "_engine_doc": "stickman = original wordless stickman animation (owner pivot 2026-12-14; c2-stick-produce.yml, channel2/stickman/, 0 credits, no overlay). history = the code-drawn 2D history engine in channel2/history (user, 2026-12-10: historical stories replace the what-if format; plates and the puppet film are not used). Anything else = the old what-if puppet pipeline.",
    "history_extra": [
+    "STICKMAN: The Donut on the Fridge (the reference episode: Pip, Vex, Bo, Hush; kitchen; donut; mid-air snatch; Hush steals it through a portal)",
+    "STICKMAN: The Last Cookie on the Top Shelf (test story)",
     "HISTORY: The Defenestration of Prague (1618) - already uploaded by the user, never make it again",
     "HISTORY: The Pig War (1859) - demo made",
     "HISTORY: The Great Emu War (1932) - demo made",

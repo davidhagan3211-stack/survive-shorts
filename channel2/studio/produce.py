@@ -11,6 +11,9 @@ from cli import studio  # noqa: E402
 
 
 def episode(eid):
+    if eid == "verify":                    # end-to-end test without a studio record (VERIFY_EPISODE = a JSON file)
+        import os
+        return json.loads(Path(os.environ["VERIFY_EPISODE"]).read_text())
     s = studio()
     return s.ch(s.store.load())["episodes"][eid]
 
