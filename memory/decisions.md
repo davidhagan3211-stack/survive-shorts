@@ -1,6 +1,7 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
 - 2026-12-14 [MM] Owner: NO like + subscribe overlay on any new Minute Mayhem stickman video (uninterrupted visual storytelling, immersion, retention); the stickman path must never call channel2/overlay/subscribe.py.
+- 2026-12-14 [MM] Owner: ep49/ep55 assets go to the owner's Google Drive (saved by hand from the artifact links; no Drive credential is added).
 - 2026-12-14 [MM] Owner: ep49 + ep55 (history) stay UNPUBLISHED; archived in the live state (status cancelled + `archived`), assets preserved (channel2/history/ARCHIVE.md).
 - 2026-12-14 [MM] EXECUTIVE PIVOT (owner): Minute Mayhem permanently becomes ORIGINAL STICKMAN ANIMATION (same YouTube channel, login, Telegram bot); history archived not deleted (channel2/history/ARCHIVE.md); ATW unaffected; no 3rd channel; recurring cast (Pip + rival + clumsy best friend + mysterious world-bender); 20-40 s wordless, 0 ElevenLabs, $0; Claude writes choreography, not code; staged rollout, private approval before public: empire/ROADMAP_STICKMAN.md.
 

@@ -58,4 +58,4 @@ Assets = GitHub Actions artifacts (private to the repo's Actions; NOT copied to 
 | ep55 | studio-voice | 16683858747 | 49131818200 | 2027-03-13 | 013f280a291fd144dc00998a66207c29123d7217dd54bd4984442270c006dcc6 |
 
 Each video zip = video.mp4 + sheet.png + meta.json (title, description, sources). Download: `gh api repos/davidhagan3211-stack/survive-shorts/actions/artifacts/<id>/zip > x.zip`.
-TODO before 2027-03-10: the owner picks permanent private storage (e.g. their Google Drive or a private repo; needs the owner's OK). Never upload them to YouTube without the owner.
+Permanent storage = the owner's GOOGLE DRIVE (owner 2026-12-14). There is no Drive connector or Drive credential, so the owner saves the 6 zips by hand (iPhone: open https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/<run>/artifacts/<id> -> Share -> Drive) before 2027-03-10. Open until the owner confirms. Never upload them to YouTube without the owner.

@@ -103,7 +103,7 @@ heavy work: on STOP, defer the work; on SLOW, do small essential work only.
    - Stage 5 is merge + /resume (owner permission).
 
 ## 6. Outstanding owner items
-- Permanent private storage for the ep49/ep55 artifacts before 2027-03-10.
+- ep49/ep55 artifacts: the owner saves them to Google Drive by hand before 2027-03-10 (links in `channel2/history/ARCHIVE.md`). Ask once whether it's done.
 - ep86 v3 (history) is already PUBLIC (YouTube 4JSNZCqNuLw, published 2026-12-13 22:09 UTC). It is the last history
   upload. Nothing to do.
 - Approve the first private stickman production (stage 4), then the merge to main (stage 5).

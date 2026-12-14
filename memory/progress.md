@@ -21,7 +21,7 @@ Updated 2026-12-14 00:10 UTC (stickman pivot handover). START HERE: empire/HANDO
 
 ## Outstanding
 - [MM] ep86 v3 (history) PUBLISHED 2026-12-13 22:09 UTC (YouTube 4JSNZCqNuLw): the last history upload.
-- [MM] ep49/ep55 artifacts expire 2027-03-10/13: the owner picks permanent PRIVATE storage (the repo is public: no release).
+- [MM] ep49/ep55 artifacts expire 2027-03-10/13: the owner saves them to Google Drive by hand (links in channel2/history/ARCHIVE.md); ask once whether it's done.
 - [ALL] Usage priority 2026-12-13: empire/usage.py (ledger/guard), ai.py logs every listener/gate pass, film+gate SLUG for usage.jsonl (workflow, needs merge to main). Open: ATW limit resume (town-story-engine, needs owner OK).
 - [ALL] Stickman V3 capabilities tested on stills (episodes/stick_lab.js); PoC 2 ~72; efficiency measured 2026-12-13 (STICKSCRIPT test, see ROADMAP_STICKMAN.md).
 - [ALL] Stickman Division: PoC 1 "Button" scored ~64 (owner); V2 = library engine/stickmove.js + engine/stickset.js and PoC 2 "Every Time He Jumps, He Creates a Clone" (episodes/every_jump_clone.js, 32.1 s) sent privately 2026-12-13 for review. No channel/bot/upload yet; waiting for the owner's verdict. Report empire/STICKMAN_DIVISION.md (V2).
