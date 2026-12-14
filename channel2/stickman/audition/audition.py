@@ -17,6 +17,7 @@ import subprocess
 import sys
 import urllib.parse
 import urllib.request
+import urllib.error
 from pathlib import Path
 
 AUD = Path("aud"); AUD.mkdir(exist_ok=True)
@@ -26,12 +27,21 @@ BAD_LIC = re.compile(r"\b(sa|nc|nd)\b|share|noncommercial|noderiv", re.I)
 
 
 def get(url, binary=False, limit=40_000_000):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = r.read(limit + 1)
-        if len(data) > limit:
-            raise ValueError("too large")
-        return (data, r.headers.get("Content-Type", "")) if binary else data.decode("utf-8", "replace")
+    """GET with polite pacing for Wikimedia (1.5 s between calls, back off on 429)."""
+    import time
+    for wait in (0, 15, 40, 90):
+        time.sleep(wait + (1.5 if "wikimedia" in url else 0))
+        req = urllib.request.Request(url, headers=UA)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = r.read(limit + 1)
+                if len(data) > limit:
+                    raise ValueError("too large")
+                return (data, r.headers.get("Content-Type", "")) if binary else data.decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code != 429:
+                raise
+    raise RuntimeError("rate limited (429) after retries")
 
 
 def commons(query, n=6):
@@ -74,9 +84,11 @@ def fetch(c, name):
 
 
 # ---------- music ----------
-MOODS = "suspense|suspenseful|mysterious|mystery|tense|tension|unnerving|dark|eerie|driving|action|intense|epic"
-NOT = "humorous|comedy|comic|silly|bouncy|polka|children|kids|christmas|holiday|elevator|lounge|bright|whimsical|quirky|carnival|circus"
-GENRES = "electronica|electronic|soundtrack|cinematic|modern|ambient|rock|world"
+SENT = {"Gathering Darkness", "Darkening Developments", "Final Battle of the Dark Wizards", "Prelude and Action", "Darkest Child",
+        "Darkness is Coming", "Exciting Trailer", "An Upsetting Theme"}   # batch 1 (too dark for the brief)
+MOODS = "suspenseful|mysterious|driving|grooving|pulse|tension|investigat|curious|sneak|minimal"
+NOT = "humorous|comedy|comic|silly|bouncy|polka|children|kids|christmas|holiday|elevator|lounge|whimsical|quirky|carnival|circus|eerie|unnerving|horror|wizard|epic|aggressive|darkness|creepy|spooky|halloween|medieval|march"
+GENRES = "synth|electric|electronic|drum machine|bass|piano|pulse|modern"
 
 
 def incompetech():
@@ -94,10 +106,14 @@ def incompetech():
     print("pieces.json entries:", len(pieces), "example keys:", list(pieces[0].keys()) if pieces else [])
     scored = []
     for p in pieces:
-        text = " ".join(str(v) for v in p.values() if isinstance(v, (str, int, float))).lower()
-        if re.search(NOT, text) or not re.search(MOODS, text):
+        text = " ".join(str(p.get(k, "")) for k in ("title", "feel", "description", "instruments")).lower()
+        if re.search(NOT, text) or not re.search(MOODS, text) or p.get("title") in SENT:
             continue
-        s = len(re.findall(MOODS, text)) + 2 * bool(re.search(GENRES, text))
+        try:
+            bpm = float(p.get("bpm") or 0)
+        except ValueError:
+            bpm = 0
+        s = len(re.findall(MOODS, text)) + 2 * bool(re.search(GENRES, str(p.get("instruments", "")).lower())) + (1 if 85 <= bpm <= 130 else -1)
         fn = next((v for v in p.values() if isinstance(v, str) and v.lower().endswith(".mp3")), None)
         title = p.get("title") or p.get("Title") or (fn or "").removesuffix(".mp3")
         if title:
@@ -115,12 +131,6 @@ def incompetech():
 
 def music():
     cands = incompetech()
-    for q in ["Kevin MacLeod suspense", "Kevin MacLeod mystery", "Kevin MacLeod tension", "cinematic suspense music",
-              "ambient electronic music"]:
-        try:
-            cands += [c for c in commons(q, 8) if (c.get("size") or 0) > 300_000]
-        except Exception as e:
-            print("commons search failed:", q, e)
     seen, picked = set(), []
     for c in cands:
         key = c["title"].lower()
@@ -143,16 +153,17 @@ def music():
 
 
 # ---------- sound effects (the Snowplough episode's list) ----------
-SFX = [("diesel truck engine", "engine"), ("snow plow", "plough scrape"), ("blizzard wind", "blizzard wind"),
-       ("wind howling", "wind"), ("ambulance siren", "siren"), ("car horn", "horn"), ("phone vibrate", "phone buzz"),
-       ("gavel", "auction gavel"), ("bus engine", "bus"), ("door slam car", "car door")]
+SFX = [("diesel engine", "diesel engine", "diesel|engine|truck"), ("snowplow", "plough / snow scrape", "snow|plow|plough|shovel"),
+       ("wind storm", "blizzard wind", "wind|storm|blizzard"), ("siren", "ambulance siren", "siren|ambulance"),
+       ("car horn", "car horn", "horn"), ("vibration phone", "phone buzz", "phone|vibrat|ring"), ("gavel", "auction gavel", "gavel|hammer"),
+       ("bus", "bus", "bus"), ("car door", "car door", "door")]
 
 
 def sfx():
     picked = []
-    for q, label in SFX:
+    for q, label, must in SFX:
         try:
-            cands = [c for c in commons(q, 10) if c["verified"] and 0 < (c.get("size") or 0) < 25_000_000]
+            cands = [c for c in commons(q, 12) if c["verified"] and 0 < (c.get("size") or 0) < 25_000_000 and re.search(must, c["title"].lower())]
         except Exception as e:
             print("commons failed:", q, e); continue
         for c in cands[:3]:

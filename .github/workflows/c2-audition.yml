@@ -21,13 +21,18 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null
+      - id: req
+        run: echo "steps=$(python3 -c "import json;print(' '.join(json.load(open('channel2/stickman/audition/request.json')).get('steps',['music','sfx','voice'])))")" >> "$GITHUB_OUTPUT"
       - name: Music (licence-checked)
+        if: contains(steps.req.outputs.steps, 'music')
         continue-on-error: true
         run: python3 channel2/stickman/audition/audition.py music
       - name: Sound effects (licence-checked)
+        if: contains(steps.req.outputs.steps, 'sfx')
         continue-on-error: true
         run: python3 channel2/stickman/audition/audition.py sfx
       - name: Narration sample (Joey, 1.0x)
+        if: contains(steps.req.outputs.steps, 'voice')
         continue-on-error: true
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
