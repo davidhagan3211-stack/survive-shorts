@@ -10,7 +10,7 @@ import { compile, FY } from '../history/engine/stickscript.js';
 import { joints, camProxy } from '../history/engine/stickplus.js';
 import { SOLIDS } from '../history/engine/stickkit.js';
 
-const file = process.argv[2], S = JSON.parse(fs.readFileSync(file, 'utf8')), P = compile(S), E = [...P.errs], W = [], Q = [];
+const file = process.argv[2], S = JSON.parse(fs.readFileSync(file, 'utf8')), P = compile(S), E = [...P.errs], W = [], Q = [], TINY = [];
 const isHero = c => ['hero', 'pip', undefined].includes(c.look);
 const heroId = process.argv.includes('--hero') ? process.argv[process.argv.indexOf('--hero') + 1] : (S.cast || []).find(isHero)?.id;
 if (!heroId || !P.cast[heroId]) E.push('no hero in cast (look "pip")');
@@ -36,7 +36,7 @@ const camAt = (x, y, z = 1, o = {}) => ({ x, y, z, ay: o.ay ?? 0.45 });
 if (heroId && P.cast[heroId]) {
   const hero = P.cast[heroId];
   for (const [a, b, s, i] of cams) {
-    const [kind, ...r] = s.cam || []; let off = 0, tot = 0;
+    const [kind, ...r] = s.cam || []; let off = 0, tot = 0, small = 0;
     for (let t = a; t < b; t += 0.1) {
       let cam; if (kind === 'fix') cam = camAt(r[0], r[1], r[2] ?? 1, r[3] || {});
       else if (kind === 'move') { const k = (t - a) / (b - a), q = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2; cam = camAt(r[0][0] + (r[1][0] - r[0][0]) * q, r[0][1] + (r[1][1] - r[0][1]) * q, Math.exp(Math.log(r[0][2] ?? 1) + (Math.log(r[1][2] ?? 1) - Math.log(r[0][2] ?? 1)) * q)); }
@@ -46,11 +46,16 @@ if (heroId && P.cast[heroId]) {
       const px = x => (x - cam.x) * cam.z + 540, py = y => (y - cam.y) * cam.z + cam.ay * 1920, hx = px(j.head.x), hy = py(j.head.y);
       tot++; if (hx < 40 || hx > 1040 || hy < 120 || hy > 1880) off++;
       if (cam.z * hero.h * (hero.at(t).scale || 1) < 140) W.push(`shot ${i} at ${t.toFixed(1)} s: hero only ${Math.round(cam.z * hero.h)} px tall`);
+      if (cam.z * hero.h * (hero.at(t).scale || 1) < 360) small++;
     }
     if (tot && off / tot > 0.25) E.push(`shot ${i} (${a.toFixed(1)}-${b.toFixed(1)} s): hero's head off screen ${Math.round(100 * off / tot)}% of the shot`);
+    if (tot && small / tot > 0.5) TINY.push([i, a, b]);
   }
 }
 // ---------------------------------------------------------------- quality lint
+// readability (gate finding 2026-12-14: tiny wide shots fail): the hero must be >= 360 px tall (zoom >= ~0.75) in most shots
+const tinyS = TINY.reduce((n, [, a, b]) => n + b - a, 0);
+for (const [i, a, b] of TINY) if (b - a > 2 || tinyS > 4) Q.push(`shot ${i} (${a.toFixed(1)}-${b.toFixed(1)} s) is too wide: Pip is under 360 px tall (raise the zoom to >= 0.8, or follow him); wide shots only for a quick establishing beat (< 2 s, < 4 s in total)`);
 const kinds = new Set(shots.map(s => (s.cam || [])[0]).filter(Boolean));
 if (kinds.size < 2) Q.push(`only ${kinds.size} camera kind (${[...kinds]}): use at least 2 of follow / fix / move`);
 if ((S.sound?.music || []).length < 3) Q.push(`${(S.sound?.music || []).length} music cues: at least 3 (the score must follow the story: playful / tense / mystery / hit / stop)`);

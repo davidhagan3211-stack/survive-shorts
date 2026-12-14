@@ -86,7 +86,7 @@ jobs:
           git config user.name "c2-stick-produce" && git config user.email "actions@users.noreply.github.com"
           git add "channel2/stickman/stories/$SLUG" "channel2/stories/$SLUG" 2>/dev/null || true
           git commit -q -m "stickman: story $SLUG (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
       - name: Render (make_stick.sh; wordless mix, no overlay)
         run: |
           set -euo pipefail
@@ -100,6 +100,24 @@ jobs:
           set -uo pipefail
           python3 channel2/studio/gate.py "$EP" "$SLUG" out - 2> >(tee "$RUNNER_TEMP/log/gate.txt" >&2); rc=$?
           [ "$rc" = 75 ] && exit 75; [ -f out/gate.json ]
+      - name: E2E - one shot-level correction if the gate failed (production does this through the studio queue)
+        if: env.E2E == 'true'
+        run: |
+          set -uo pipefail
+          python3 -c "import json,sys;sys.exit(0 if json.load(open('out/gate.json')).get('pass') else 1)" && { echo "gate passed: no correction"; exit 0; }
+          python3 channel2/stickman/e2e.py fixnotes out
+          mkdir -p "$RUNNER_TEMP/first" && cp out/gate.json out/sheet.png "$RUNNER_TEMP/first/"
+          python3 channel2/studio/produce.py stick-prompt "$EP" > prompt.md
+          python3 channel2/studio/claude_run.py correct prompt.md 30 | tee "$RUNNER_TEMP/log/correct.txt"
+          python3 channel2/studio/produce.py check-stick "$SLUG" || exit 1
+          s=$(date +%s); rm -rf out2; bash channel2/stickman/make_stick.sh "channel2/stickman/stories/$SLUG/story.json" out2 || exit 1
+          echo "RENDER_S=$(( RENDER_S + $(date +%s) - s ))" >> "$GITHUB_ENV"
+          cp "channel2/stickman/stories/$SLUG/meta.json" out2/meta.json
+          python3 channel2/studio/gate.py "$EP" "$SLUG" out2 - 2> >(tee "$RUNNER_TEMP/log/gate2.txt" >&2)
+          [ -f out2/gate.json ] && rm -rf out && mv out2 out
+          cp "$RUNNER_TEMP/first/gate.json" out/gate_first.json
+          git add "channel2/stickman/stories/$SLUG"; git commit -q -m "stickman: corrected story $SLUG (run ${{ github.run_id }})" || true
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
       - uses: actions/upload-artifact@v4
         with:
           name: studio-video-${{ env.EP }}-v${{ env.VER }}
@@ -126,11 +144,11 @@ jobs:
         run: |
           set -euo pipefail
           cp "$RUNNER_TEMP/e2e/"*.json out/ ; R=channel2/stickman/e2e_run; mkdir -p $R
-          cp out/report.json out/gate.json out/ideas.json out/episode.json out/check.json out/build.json $R/
+          cp out/report.json out/gate.json out/ideas.json out/episode.json out/check.json out/build.json $R/; cp out/gate_first.json $R/ 2>/dev/null || true
           cp out/sheet.png $R/sheet.png
           python3 channel2/stickman/e2e.py send out
           git add $R && git commit -q -m "stickman e2e: run record (run ${{ github.run_id }})" || exit 0
-          for i in 1 2 3 4; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
+          for i in 1 2 3 4; do git pull -q --rebase --autostash origin "${{ github.ref_name }}" && git push -q origin HEAD:"${{ github.ref_name }}" && break || sleep 5; done
       - name: Deliver to the studio (publishes automatically only if the gate passed)
         if: env.E2E != 'true'
         run: |
