@@ -78,8 +78,10 @@ def length(f):
 
 
 def fetch(c, name):
-    data, ctype = get(c["url"], binary=True)
-    f = AUD / name; f.write_bytes(data)
+    import subprocess
+    f = AUD / name
+    subprocess.run(["curl", "-sL", "--fail", "--max-time", "120", "--max-filesize", "40000000", "-A", UA["User-Agent"],
+                    "-o", str(f), c["url"]], check=True)
     return f if length(f) > 1 else None
 
 
@@ -138,10 +140,12 @@ CC_NOT = "ambient|piano|classical|acoustic|lullaby|ballad|sad|vocal|singing|lyri
 def ccmixter():
     res = []
     for sort in ("rank", "num_scores"):
-        url = ("http://ccmixter.org/api/query?f=json&limit=120&reqtags=instrumental&type=any&sort=" + sort
+        url = ("https://ccmixter.org/api/query?f=json&limit=120&reqtags=instrumental&type=any&sort=" + sort
                + "&tags=" + urllib.parse.quote(CC_TAGS))
         try:
-            rows = json.loads(get(url))
+            import subprocess   # curl: ccmixter sends a header line longer than Python's http.client accepts
+            rows = json.loads(subprocess.run(["curl", "-sL", "--max-time", "60", "-A", UA["User-Agent"], url],
+                                             capture_output=True, check=True).stdout)
         except Exception as e:
             print("ccmixter query failed:", sort, e); continue
         print("ccmixter", sort, "rows:", len(rows), "keys:", list(rows[0].keys())[:25] if rows else [])
