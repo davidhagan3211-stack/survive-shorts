@@ -46,16 +46,17 @@ if (heroId && P.cast[heroId]) {
       const px = x => (x - cam.x) * cam.z + 540, py = y => (y - cam.y) * cam.z + cam.ay * 1920, hx = px(j.head.x), hy = py(j.head.y);
       tot++; if (hx < 40 || hx > 1040 || hy < 120 || hy > 1880) off++;
       if (cam.z * hero.h * (hero.at(t).scale || 1) < 140) W.push(`shot ${i} at ${t.toFixed(1)} s: hero only ${Math.round(cam.z * hero.h)} px tall`);
-      if (cam.z * hero.h * (hero.at(t).scale || 1) < 360) small++;
+      const tall = (Math.max(j.footL[1], j.footR[1], j.hip[1]) - Math.min(j.head.y - j.head.r, j.footL[1], j.footR[1])) * cam.z; // drawn height on screen, from the joints
+      if (Math.abs(tall) < 320) small++;
     }
     if (tot && off / tot > 0.25) E.push(`shot ${i} (${a.toFixed(1)}-${b.toFixed(1)} s): hero's head off screen ${Math.round(100 * off / tot)}% of the shot`);
     if (tot && small / tot > 0.5) TINY.push([i, a, b]);
   }
 }
 // ---------------------------------------------------------------- quality lint
-// readability (gate finding 2026-12-14: tiny wide shots fail): the hero must be >= 360 px tall (zoom >= ~0.75) in most shots
+// readability (gate finding 2026-12-14: tiny wide shots fail): the hero must be >= 320 px tall on screen (measured from the joints) in most shots
 const tinyS = TINY.reduce((n, [, a, b]) => n + b - a, 0);
-for (const [i, a, b] of TINY) if (b - a > 2 || tinyS > 4) Q.push(`shot ${i} (${a.toFixed(1)}-${b.toFixed(1)} s) is too wide: Pip is under 360 px tall (raise the zoom to >= 0.8, or follow him); wide shots only for a quick establishing beat (< 2 s, < 4 s in total)`);
+for (const [i, a, b] of TINY) if (b - a > 2 || tinyS > 4) Q.push(`shot ${i} (${a.toFixed(1)}-${b.toFixed(1)} s) is too wide: Pip is under 320 px tall on screen (measured from his joints; raise the zoom to >= 1.2, or follow him); wide shots only for a quick establishing beat (< 2 s, < 4 s in total)`);
 const kinds = new Set(shots.map(s => (s.cam || [])[0]).filter(Boolean));
 if (kinds.size < 2) Q.push(`only ${kinds.size} camera kind (${[...kinds]}): use at least 2 of follow / fix / move`);
 if ((S.sound?.music || []).length < 3) Q.push(`${(S.sound?.music || []).length} music cues: at least 3 (the score must follow the story: playful / tense / mystery / hit / stop)`);

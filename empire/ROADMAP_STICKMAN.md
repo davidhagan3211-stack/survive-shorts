@@ -23,7 +23,7 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 | 1 | Efficiency test: STICKSCRIPT (Claude writes JSON choreography, a deterministic compiler animates it). Result: 0.17 eq, 18 turns, 40 s, 41 JSON lines; 4.6x cheaper than MM, 9x cheaper than ATW. See `STICKMAN_DIVISION.md`. | DONE |
 | 2 | Library upgrade, zero tokens per video. DONE 2026-12-14: cast Pip/Vex/Bo/Hush (`engine/stickplus.js` CAST), moves pickUp lift throw push highFive ride gravity portal grow stretch signature, set kits kitchen rooftops park lab course dimension + solids/breakAt/particles (`engine/stickkit.js`), auto-director + carry pose (`engine/stickscript.js`), quality lint (`check.mjs`), gold example `channel2/stickman/examples/donut_fridge.json` (24.6 s, lint clean). Proof stills: `channel2/stickman/stage2/`. | DONE |
 | 3 | Studio integration. DONE 2026-12-14 on the branch: `channels.json` engine `stickman`; prompts `ideas_stickman.md`, `script_stickman.md` (beat sheet, 0 credits), `stick_write.md` (writer + shot-level corrections), `gate_stickman.md` (12 criteria, 75/100); bot routes real stickman productions to `c2-stick-produce.yml` (watchdog watches both workflows); wordless `make_stick.sh` (no overlay; gate fails any overlay/CTA); retries reuse a passing story. Tests ALL OK (test_bot incl. stickman routing, test_ai, test_gate). | DONE |
-| 4 | Private end-to-end run. Details below. Triggered by `channel2/stickman/e2e_request.json` (c2-stick-produce.yml e2e mode); record in `channel2/stickman/e2e_run/`. | RUNNING |
+| 4 | Private end-to-end run. Details below. Triggered by `channel2/stickman/e2e_request.json` (c2-stick-produce.yml e2e mode); record in `channel2/stickman/e2e_run/`. | PIPELINE DONE, QUALITY < 75 |
 | 5 | Deploy. Details below. | todo |
 
 **Stage 2: library upgrade.**
@@ -54,6 +54,14 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 **Stage 4: private end-to-end run.**
 - One full automated run in verify mode: ideas → pick → write → check → render → gate.
 - The MP4 is sent privately via Telegram for the owner's approval.
+- 2026-12-14 RESULT (pipeline works; quality bar not yet met, threshold 75 unchanged):
+  - run 49278109199 "Pip vs. the Gravity...": gate 62 FAIL, sent.
+  - run 49280175579 "Pip vs. the Golden Key Race": gate 56, then 58 after the one automatic shot-level correction, FAIL; sent.
+    It took 8.1 min in total, 145 s of render and 1.47 eq of Claude (Sonnet, 6 passes), with $0 cash and 0 ElevenLabs credits.
+    Record: channel2/stickman/e2e_run/.
+  - The gate's recurring findings: wide shots where the figures render small, mid-air shots with no set, the auto impact frame (an inverted white figure) reading as an off-cast glitch, and flat punchlines.
+  - Fix so far: the check.mjs framing lint now measures Pip's drawn height from his joints (>= 320 px).
+  - NEXT (owner's call): the impact-frame look and the ending/punchline rule in script_stickman.md, then one more e2e run.
 
 **Stage 5: deploy.**
 - Merge to main (owner permission), then /resume.
