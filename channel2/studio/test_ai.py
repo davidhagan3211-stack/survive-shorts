@@ -154,3 +154,33 @@ if __name__ == "__main__":
     test_repair()
     test_stickman()
     print("ALL OK")
+
+
+def test_story_gate_verdict():
+    """Hard fails beat any score; the model's own opinion of passing is ignored; the bounded idea retry gives up."""
+    import ai as A
+    good = {"checks": {k: {"ok": True, "note": ""} for k in A.GATE_CHECKS}, "would_watch": {"ok": True, "note": ""}, "score": 82, "notes": ""}
+    assert A.gate_verdict(good)["pass"]
+    bad = json.loads(json.dumps(good)); bad["checks"]["payoff"] = {"ok": False, "note": "no reversal"}; bad["score"] = 97
+    v = A.gate_verdict(bad); assert not v["pass"] and v["hard_fails"] == ["payoff"]
+    low = json.loads(json.dumps(good)); low["score"] = 74; assert not A.gate_verdict(low)["pass"]
+    nw = json.loads(json.dumps(good)); nw["would_watch"]["ok"] = False; assert not A.gate_verdict(nw)["pass"]
+
+    class Fake:
+        calls = 0
+        def ideas(self, c, cfg, note=""):
+            Fake.calls += 1; return [{"title": f"idea {Fake.calls}.{i}"} for i in range(5)]
+        def idea_gate(self, ideas):
+            return [{"index": i + 1, **bad} for i in range(5)]
+    idea, verdict, tried = A.choose_idea(Fake(), {}, {}, rounds=3)
+    assert idea is None and Fake.calls == 3 and len(tried) == 15
+
+    class Fake2(Fake):
+        def idea_gate(self, ideas):
+            return [{"index": 1, **low}, {"index": 2, **good}] + [{"index": i, **bad} for i in (3, 4, 5)]
+    idea, verdict, tried = A.choose_idea(Fake2(), {}, {}, rounds=3)
+    assert idea["title"].endswith(".1") and verdict["pass"]
+
+
+test_story_gate_verdict()
+print("story gate OK")

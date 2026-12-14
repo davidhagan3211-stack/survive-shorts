@@ -333,6 +333,55 @@ def history(c, cfg):
 
 
 # ------------------------------------------------------------------ the runner
+
+# ---------- pre-production story gate (owner 2026-12-14): text only, before any voice credit or render ----------
+GATE_CHECKS = ["premise", "hook", "stakes", "logic", "every_line_new", "escalation", "payoff", "clarity", "visuals", "audio"]
+_CHECK = {"type": "object", "properties": {"ok": {"type": "boolean"}, "note": {"type": "string"}}, "required": ["ok", "note"]}
+_VERDICT = {"type": "object", "properties": {
+    "checks": {"type": "object", "properties": {k: _CHECK for k in GATE_CHECKS}, "required": GATE_CHECKS},
+    "would_watch": _CHECK, "score": {"type": "integer", "minimum": 0, "maximum": 100}, "notes": {"type": "string"}},
+    "required": ["checks", "would_watch", "score", "notes"]}
+STORY_GATE_SCHEMA = {"type": "object", "properties": {"verdict": _VERDICT}, "required": ["verdict"]}
+IDEA_GATE_SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items": {"type": "object", "properties": {
+    "index": {"type": "integer"}, **_VERDICT["properties"]}, "required": ["index"] + _VERDICT["required"]}}}, "required": ["verdicts"]}
+GATE_MIN = 75
+
+
+def gate_verdict(v, min_score=GATE_MIN):
+    """The pass decision is made HERE, never by the model's own 'pass': every check ok (hard fails), the reviewer
+    would watch it, and the score reaches the bar. A high score never overrides a failed check."""
+    fails = [k for k in GATE_CHECKS if not (v.get("checks", {}).get(k) or {}).get("ok")]
+    if not (v.get("would_watch") or {}).get("ok"):
+        fails.append("would_watch")
+    score = int(v.get("score") or 0)
+    return {"pass": not fails and score >= min_score, "hard_fails": fails, "score": score,
+            "notes": v.get("notes", ""), "reasons": {k: (v.get("checks", {}).get(k) or v.get(k) or {}).get("note", "") for k in fails}}
+
+
+def _gate_prompt(mode, material):
+    return (HERE / "prompts/story_gate.md").read_text().replace("{MODE}", mode).replace("{MATERIAL}", material)
+
+
+def choose_idea(claude, c, cfg, note="", rounds=3):
+    """Ideas -> independent idea gate -> the best PASSING idea. If none passes, new ideas with the rejection reasons,
+    at most `rounds` batches in all; then give up (return None + the history) instead of producing a weak story."""
+    tried = []
+    for n in range(rounds):
+        extra = note if not tried else (note + "\nPREVIOUS IDEAS WERE ALL REJECTED by the story gate. Do not reuse them. "
+                                        "Reasons: " + "; ".join(f'"{t["title"]}": {", ".join(t["hard_fails"]) or "score " + str(t["score"])}' for t in tried[-5:]))
+        ideas = claude.ideas(c, cfg, note=extra)
+        res = claude.idea_gate(ideas)
+        ok = []
+        for i, idea in enumerate(ideas):
+            v = gate_verdict(next((r for r in res if r.get("index") == i + 1), {}))
+            tried.append({"title": idea.get("title"), **v})
+            if v["pass"]:
+                ok.append((v["score"], idea, v))
+        if ok:
+            ok.sort(key=lambda x: -x[0])
+            return ok[0][1], ok[0][2], tried
+    return None, None, tried
+
 class ClaudeAI:
     RESEARCH_TOOLS = "WebSearch,WebFetch,Read,Glob,Grep"
 
@@ -386,6 +435,15 @@ class ClaudeAI:
             if not errs:
                 return obj
         raise AIError("; ".join(errs)[:400], draft=text[:60000])
+
+    def idea_gate(self, ideas):
+        mat = "THE 5 IDEAS:\n" + json.dumps([{"index": i + 1, **{k: x.get(k) for k in ("title", "hook", "concept", "why", "visuals")}} for i, x in enumerate(ideas)], ensure_ascii=False, indent=1)
+        return self.run("idea-gate", _gate_prompt("idea (judge each idea as a pitch)", mat), IDEA_GATE_SCHEMA, lambda o: [], repairs=1)["verdicts"]
+
+    def story_gate(self, story):
+        """story = {logline, narration (list of lines), shots (list), audio}; returns gate_verdict(...)."""
+        mat = "THE STORY (narration script + shot list + audio plan):\n" + json.dumps(story, ensure_ascii=False, indent=1)
+        return gate_verdict(self.run("story-gate", _gate_prompt("story (the full script and storyboard)", mat), STORY_GATE_SCHEMA, lambda o: [], repairs=1)["verdict"])
 
     def ideas(self, c, cfg, note="", draft=None):
         p = (HERE / ("prompts/ideas_stickman.md" if engine(cfg) == "stickman" else "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")
