@@ -3759,7 +3759,7 @@
      "id": "ep49",
      "idea": "i44",
      "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
-     "status": "review",
+     "status": "cancelled",
      "scripts": [
       {
        "title": "France Invaded Mexico Over Some Stolen Pastries (1838)",
@@ -4004,6 +4004,10 @@
       [
        1796897515,
        "video v2 ready"
+      ],
+      [
+       1797206645,
+       "archived by owner decision 2026-12-14: left unpublished, assets preserved"
       ]
      ],
      "stage": "assembly",
@@ -4011,13 +4015,18 @@
      "stage_at": 1796897174,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/48520707427",
      "run_id": "48520707427",
-     "auto_fixed": true
+     "auto_fixed": true,
+     "archived": {
+      "at": 1797206645,
+      "by": "owner decision 2026-12-14",
+      "note": "never published; assets kept as Actions artifacts (see channel2/history/ARCHIVE.md)"
+     }
     },
     "ep55": {
      "id": "ep55",
      "idea": "i50",
      "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
-     "status": "review",
+     "status": "cancelled",
      "scripts": [
       {
        "title": "Operation Mincemeat (1943): The Dead Man Who Fooled Hitler",
@@ -4286,6 +4295,10 @@
       [
        1797179781,
        "video v2 ready"
+      ],
+      [
+       1797206645,
+       "archived by owner decision 2026-12-14: left unpublished, assets preserved"
       ]
      ],
      "stage": "assembly",
@@ -4293,7 +4306,12 @@
      "stage_at": 1797179367,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49133838139",
      "run_id": "49133838139",
-     "auto_fixed": true
+     "auto_fixed": true,
+     "archived": {
+      "at": 1797206645,
+      "by": "owner decision 2026-12-14",
+      "note": "never published; assets kept as Actions artifacts (see channel2/history/ARCHIVE.md)"
+     }
     },
     "ep86": {
      "id": "ep86",
