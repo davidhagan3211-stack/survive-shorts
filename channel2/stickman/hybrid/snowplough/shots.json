@@ -1,16 +1,16 @@
 {
  "title": "The Town Replaced Its Snowplough Driver With a Robot",
- "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance with a patient inside at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to raise the money the town sells everything it can, starting with the robot, and the only bidder is him, at $50: it now holds his mailbox: 'no wages, no sick days', as the mayor's poster promised.",
+ "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance with a patient inside at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to pay him the town has to sell the robot, and he buys it with the money they just paid him: now it clears HIS driveway, 'no wages, no sick days', as the mayor's poster promised.",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town sold everything it could. Starting with the robot. Only one person bid. Him. Fifty dollars. It holds his mailbox now. No wages. No sick days.",
+ "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It worked perfectly. In October. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town had to sell the robot. He bought it. With their money. Now it clears his driveway. No wages. No sick days.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
   "t": 1.2,
   "cap": [
-   "FIRED TO SAVE",
-   "$40,000",
-   "A YEAR"
+   "REPLACED BY",
+   "A ROBOT",
+   ""
   ]
  },
  "shots": [
@@ -286,37 +286,21 @@
   {
    "at": "to pay him",
    "scene": "sold",
+   "opts": {
+    "tag": false
+   },
    "move": {
     "push": 0.1
    },
-   "desc": "the town depot by day: everything for sale, starting with the robot: a big red SOLD sign and a yellow $50 tag; the mayor glum"
+   "desc": "the town depot by day: the robot with a big red SOLD sign, the mayor glum"
   },
   {
-   "at": "starting with the",
-   "scene": "sold",
-   "cam": [
-    [
-     0.9,
-     2.0,
-     6.5
-    ],
-    [
-     -0.3,
-     1.9,
-     0.5
-    ],
-    40
-   ],
-   "move": {
-    "push": 0.1
-   },
-   "desc": "close: the robot with the red SOLD sign and the $50 tag"
-  },
-  {
-   "at": "only one person",
+   "at": "he bought it",
    "scene": "sold",
    "opts": {
-    "pay": true
+    "pay": true,
+    "tag": false,
+    "note": "$$$"
    },
    "cam": [
     [
@@ -334,49 +318,82 @@
    "move": {
     "push": 0.06
    },
-   "desc": "the only bidder: the driver hands the mayor a $50 note, grinning"
+   "desc": "the driver hands the mayor a wad of cash, grinning: the buyer is him"
   },
   {
-   "at": "it holds his",
-   "scene": "payoff",
-   "move": {
-    "push": 0.1
+   "at": "with their money",
+   "scene": "sold",
+   "opts": {
+    "pay": true,
+    "tag": false,
+    "note": "$$$"
    },
-   "desc": "PAYOFF at sunrise: in front of his red house, the robot holds his red mailbox (No. 12) on a post; the driver waves, happy; NO WAGES painted on the robot's side",
    "cam": [
     [
-     4.0,
-     1.8,
-     10.5
+     2.1,
+     1.6,
+     3.6
     ],
     [
-     0.6,
-     1.6,
-     0.6
+     2.2,
+     1.55,
+     1.9
     ],
-    44
-   ]
+    38
+   ],
+   "move": {
+    "push": 0.08
+   },
+   "desc": "close: the cash going back into the mayor's hand, the mayor's sour face"
+  },
+  {
+   "at": "now it clears",
+   "scene": "payoff",
+   "opts": {
+    "clear": true
+   },
+   "cam": [
+    [
+     2.0,
+     2.2,
+     13
+    ],
+    [
+     -0.3,
+     1.3,
+     1.2
+    ],
+    46
+   ],
+   "move": {
+    "pan": 1.0
+   },
+   "desc": "PAYOFF at sunrise: the robot ploughs HIS driveway in front of his red house, snow spraying off the blade; he watches, happy"
   },
   {
    "at": "no wages no",
    "scene": "payoff",
+   "opts": {
+    "clear": true,
+    "still": true
+   },
    "cam": [
     [
-     1.0,
      1.6,
-     7.8
+     1.6,
+     8.4
     ],
     [
-     0.4,
-     1.4,
-     0.9
+     1.0,
+     1.25,
+     1.9
     ],
     44
    ],
    "move": {
     "push": 0.08
    },
-   "desc": "close: NO WAGES painted on the robot's side, his red mailbox on top, the driver beside it, happy"
+   "desc": "close: NO WAGES painted on the robot's side as it works; the driver smiling"
   }
  ],
  "caps": [
@@ -553,49 +570,33 @@
   {
    "at": "to pay him",
    "cap": [
-    "TO PAY HIM:",
+    "TO PAY HIM,",
     "SELL",
-    "EVERYTHING"
+    "THE ROBOT"
    ]
   },
   {
-   "at": "starting with the",
+   "at": "he bought it",
    "cap": [
-    "STARTING WITH",
-    "THE ROBOT",
+    "HE",
+    "BOUGHT IT",
     ""
    ]
   },
   {
-   "at": "only one person",
+   "at": "with their money",
    "cap": [
-    "ONLY ONE",
-    "BIDDER",
+    "WITH",
+    "THEIR MONEY",
     ""
    ]
   },
   {
-   "at": "him fifty",
+   "at": "now it clears",
    "cap": [
-    "",
-    "HIM",
+    "NOW IT CLEARS",
+    "HIS DRIVEWAY",
     ""
-   ]
-  },
-  {
-   "at": "fifty dollars",
-   "cap": [
-    "",
-    "$50",
-    ""
-   ]
-  },
-  {
-   "at": "it holds his",
-   "cap": [
-    "IT HOLDS HIS",
-    "MAILBOX",
-    "NOW"
    ]
   },
   {
@@ -679,23 +680,22 @@
   },
   {
    "id": "cash",
-   "at": "fifty dollars",
+   "at": "with their money",
    "offset": 0.05,
    "gain": -12,
    "max": 1.5
   },
   {
-   "id": "clunk",
-   "at": "it holds his",
-   "offset": 0.4,
-   "gain": -10,
-   "max": 1.0
-  },
-  {
    "id": "birds",
-   "from": "it holds his",
+   "from": "now it clears",
    "to": "END",
    "gain": -24
+  },
+  {
+   "id": "scrape",
+   "from": "now it clears",
+   "to": "END",
+   "gain": -20
   }
  ]
 }

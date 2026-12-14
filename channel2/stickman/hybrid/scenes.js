@@ -173,15 +173,24 @@ const SCENES = {
     return { cap: ['EVERY ROAD', 'CLEAR', 'BY SUNRISE'] };
   },
   // 6 PAYOFF (33-37 s): sunrise at his house: the robot he bought for $50, with his mailbox bolted on top
-  payoff() {
+  payoff(o = {}) {
     K.night = false; tint = 0xfff0e0;
     cam(V(4.6, 1.7, 8.6), V(0.4, 1.7, 0), 48); KT.sky(scene, camera, '#3d5fa8', '#f39a5c', '#ffd08a', { clouds: '#f6b38e', sun: [-60, 22, -240, 14, 0xfff2c8] });
     KT.lightRig(scene, { hemi: [0xffe2c4, 0x5a6a8a, 1.3], sun: [0xffb878, 2.6, V(-40, 9, -20)], at: V(0, 0, 0), fog: [0xf0b890, 35, 150], box: 18 });
     KT.ground(scene, true); KT.road(scene, 220, 9, { snowy: false, z: 7 }); KT.berm(scene, -30, -5, 2.9, 0.9, 21); KT.berm(scene, 6, 30, 2.9, 0.9, 22);
     place(KT.house({ seed: 2, wall: '#c9604f', snow: true, smoke: true, w: 8 }), -1.5, 0, -7);
-    KT.fence(scene, -7, 1.2, 15, true); KT.fence(scene, 2.6, 1.2, 15, true);
+    if (!o.clear) { KT.fence(scene, -7, 1.2, 15, true); KT.fence(scene, 2.6, 1.2, 15, true); }
     for (const [x, z, s] of [[-12, -8, 1.4], [9, -10, 1.6], [12, -6, 1.2]]) KT.pine(scene, x, z, s, true, x + 70); KT.bareTree(scene, 6, -3, 1.2, 5);
     KT.backdrop(scene, { z: -40, hill: 0xf1d6c4 });
+    if (o.clear) {   // NEW ENDING (owner 2026-12-14): the robot he bought now clears HIS driveway, for free
+      const r = place(KT.robot({ snow: false }), o.still ? 1.0 : -1.6, 0, 1.9, 0);
+      const nw = sign('NO WAGES', 1.5, 0.32, '#2d6fd6', '#ffffff'); at(nw, -0.1, 1.07, 1.045); r.add(nw);
+      KT.snowCap(r, 2.75, 0, 0, 1.0, 0.55, 1.1, 95); KT.spray(r, V(2.5, 0.6, -0.9), V(1, 0, 0), { side: -1, n: 420, height: 0.8, size: 0.05 });
+      const lane = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.2), texMat(KT.TX.road(false))); lane.rotation.x = -PI / 2; lane.position.set(-8.5, 0.03, 1.9); r.add(lane); lane.position.set(-6.2, 0.03, 0);
+      if (!o.still) KT.TICK.push(t => { r.position.x = -1.6 + t * 0.9; });
+      card({ ch: 'driver', x: 2.3, z: 4.4, h: 1.8, pose: { lean: -3, armN: [150, 160], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] }, expr: 'happy', face: -1, view: 'side' });
+      return { cap: ['NOW IT CLEARS', 'HIS DRIVEWAY', ''] };
+    }
     const r = place(KT.robot({ snow: false }), 1.6, 0, 0.1, -0.35);
     const nw = sign('NO WAGES', 1.5, 0.32, '#2d6fd6', '#ffffff'); at(nw, -0.1, 1.07, 1.045); r.add(nw);
     const post = mk(cyl(0.05, 0.05, 1.0, 8), 0x4a3424, { ol: 0.008 }); at(post, 1.4, 2.1, 0.1); scene.add(post);
@@ -252,10 +261,10 @@ const SCENES = {
     KT.snowCap(scene, -2, 5.0, -7, 8, 0.4, 3.0, 41); KT.backdrop(scene, { z: -40 }); for (let i = 0; i < 5; i++) KT.pine(scene, -20 + i * 10, -14, 1.4, true, i + 60);
     place(KT.robot({ snow: false }), -0.6, 0, -0.3, 0.25);
     const sd = sign('SOLD', 1.4, 0.6, '#d62a2a', '#ffffff'); at(sd, -0.3, 2.45, 0.85); sd.rotation.y = 0.25; scene.add(sd);
-    const tg = sign('$50', 0.7, 0.4, '#ffd21f', '#1a1a1a'); at(tg, 0.75, 2.45, 0.62); tg.rotation.y = 0.25; scene.add(tg);
+    if (o.tag !== false) { const tg = sign('$50', 0.7, 0.4, '#ffd21f', '#1a1a1a'); at(tg, 0.75, 2.45, 0.62); tg.rotation.y = 0.25; scene.add(tg); }
     card({ ch: 'mayor', x: 2.9, z: 1.8, h: 1.9, pose: o.pay ? { lean: 0, armN: [62, 80], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] } : 'stand', expr: 'sad', face: -1, view: 'side' });
     if (o.pay) { card({ ch: 'driver', x: 1.55, z: 1.8, h: 1.8, pose: { lean: 2, armN: [66, 84], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] }, expr: 'happy', face: 1, view: 'side' });
-      const note = sign('$50', 0.36, 0.18, '#7fbf6a', '#1d4a1a', 800); at(note, 2.22, 1.62, 1.95); scene.add(note); KT.TICK.push(t => { note.position.y = 1.62 + Math.sin(t * 3) * 0.02; }); }
+      const note = sign(o.note || '$50', 0.36, 0.18, '#7fbf6a', '#1d4a1a', 800); at(note, 2.22, 1.62, 1.95); scene.add(note); KT.TICK.push(t => { note.position.y = 1.62 + Math.sin(t * 3) * 0.02; }); }
     return { cap: ['THE TOWN', 'SOLD', 'THE ROBOT'] };
   }
 
