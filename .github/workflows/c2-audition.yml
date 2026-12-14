@@ -1,0 +1,52 @@
+# Minute Mayhem audio audition (owner-approved 2026-12-14): licence-checked music + sound-effect previews and a
+# short narration sample, sent privately to Telegram. Trigger: push a change to channel2/stickman/audition/request.json.
+# $0 except ~350 ElevenLabs characters for the narration sample. Audio files are never committed or published.
+name: c2-audition
+on:
+  push:
+    branches: ["claude/keen-knuth-amfuv4"]
+    paths: ["channel2/stickman/audition/request.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg >/dev/null
+      - name: Music (licence-checked)
+        continue-on-error: true
+        run: python3 channel2/stickman/audition/audition.py music
+      - name: Sound effects (licence-checked)
+        continue-on-error: true
+        run: python3 channel2/stickman/audition/audition.py sfx
+      - name: Narration sample (Joey, 1.0x)
+        continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -euo pipefail
+          export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
+          export ELEVENLABS_SETTINGS='{"stability": 0.5, "speed": 1.0}'
+          python3 free/voice.py channel2/stickman/audition/sample
+          cp channel2/stickman/audition/sample/vo.mp3 aud/voice.mp3
+          python3 -c "
+          import json;w=json.load(open('channel2/stickman/audition/sample/words.json'));s=w[-1]['e']-w[0]['s']
+          json.dump({'words':len(w),'seconds':round(s,1),'wpm':round(len(w)/s*60)},open('aud/voice.json','w'));print(open('aud/voice.json').read())"
+      - name: Send to Telegram (private)
+        run: python3 channel2/stickman/audition/audition.py report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audition
+          path: |
+            aud/*.mp3
+            aud/*.json
+          retention-days: 14

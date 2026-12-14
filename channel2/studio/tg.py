@@ -104,7 +104,7 @@ class Telegram:
             pass
 
     def send_file(self, chat, kind, path, caption="", buttons=None):
-        method = {"video": "sendVideo", "photo": "sendPhoto", "document": "sendDocument"}[kind]
+        method = {"video": "sendVideo", "photo": "sendPhoto", "document": "sendDocument", "audio": "sendAudio"}[kind]
         params = dict(chat_id=chat, caption=caption[:1000])
         if kind == "video":
             params["supports_streaming"] = "true"
