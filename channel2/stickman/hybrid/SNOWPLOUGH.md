@@ -8,7 +8,10 @@ Fiction: frame 0 carries the tag "A fictional story". No names, no dates, no dia
 - **$120,000** = his price to clear the roads for ONE emergency night = three years of his old wage.
 - The town has to raise it, so it sells the useless robot. He buys it for $50. Payoff: the robot is now his mailbox stand.
 
-## Narration v6 = CURRENT (owner-approved after v5 scored 74/74/74, majority fail = stakes: 'It had never seen snow.', merged purchase line, shots matched to lines)
+## Narration v7 = CURRENT (owner-approved after v6 scored 74/73/76, no hard fails: open mid-action on the stuck robot, robot sold for exactly $120,000, two phone shots)
+The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It had never seen snow. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town had to sell the robot. For exactly a hundred and twenty thousand. He bought it with their money. Now it clears his driveway. No wages. No sick days.
+
+## Narration v6 (owner-approved after v5 scored 74/74/74, majority fail = stakes: 'It had never seen snow.', merged purchase line, shots matched to lines)
 The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It had never seen snow. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town had to sell the robot. He bought it with their money. Now it clears his driveway. No wages. No sick days.
 
 ## Narration v5 (owner chose the new ending after the steady 3-review gate scored v3 68: he buys the robot with their money; it clears his driveway)

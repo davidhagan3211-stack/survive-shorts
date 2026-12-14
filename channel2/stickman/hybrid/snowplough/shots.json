@@ -1,26 +1,39 @@
 {
  "title": "The Town Replaced Its Snowplough Driver With a Robot",
- "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance with a patient inside at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to pay him the town has to sell the robot, and he buys it with the money they just paid him: now it clears HIS driveway, 'no wages, no sick days', as the mayor's poster promised.",
+ "logline": "A town fires its only snowplough driver to save $40,000 a year and buys a robot plough; in the first blizzard the robot stops sideways at the main crossroads and the gridlock grows hour by hour (buses at midnight, an ambulance with a patient inside at 2, the mayor at 3); at 4 a.m. the mayor calls the old driver, whose price for one night is $120,000 (three years of his wages); he clears every road by sunrise; to pay him the town has to sell the robot, for exactly $120,000, and he buys it with the money they just paid him (so he gets it for nothing): now it clears HIS driveway, 'no wages, no sick days', as the mayor's poster promised.",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It had never seen snow. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town had to sell the robot. He bought it with their money. Now it clears his driveway. No wages. No sick days.",
+ "voice_text": "[deadpan] The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. It had never seen snow. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. With a patient inside. By three, the mayor himself. At four a.m., the mayor called the old driver. His price for one night: a hundred and twenty thousand dollars. Three years of his old wages. By sunrise, every road was clear. To pay him, the town had to sell the robot. For exactly a hundred and twenty thousand. He bought it with their money. Now it clears his driveway. No wages. No sick days.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
-  "t": 1.0,
+  "t": 0.8,
   "cap": [
-   "FIRED",
-   "FOR A ROBOT",
+   "REPLACED BY",
+   "A ROBOT",
    ""
   ]
  },
  "shots": [
   {
    "at": "the town replaced",
-   "scene": "office",
+   "scene": "overhead",
+   "cam": [
+    [
+     12,
+     9,
+     5
+    ],
+    [
+     -0.4,
+     0.8,
+     -0.5
+    ],
+    46
+   ],
    "move": {
     "push": 0.1
    },
-   "desc": "HOOK: the mayor's office: the driver leaving, sad, past the ROBOT PLOUGH / NO WAGES / NO SICK DAYS poster"
+   "desc": "HOOK (mid-action): the robot plough stuck sideways at the crossroads in the blizzard, red ERROR screen, a bus jammed behind it"
   },
   {
    "at": "with a robot",
@@ -28,23 +41,7 @@
    "move": {
     "push": 0.1
    },
-   "desc": "close: the ROBOT PLOUGH / NO WAGES / NO SICK DAYS poster",
-   "cam": [
-    [
-     0.6,
-     2.4,
-     0.4
-    ],
-    [
-     0.55,
-     2.5,
-     -2.4
-    ],
-    44
-   ],
-   "opts": {
-    "capY": 0.86
-   }
+   "desc": "flashback: the mayor's office, the driver leaving sad past the ROBOT PLOUGH / NO WAGES / NO SICK DAYS poster"
   },
   {
    "at": "to save forty",
@@ -258,25 +255,24 @@
   },
   {
    "at": "three years of",
-   "scene": "bedside",
-   "opts": {},
+   "scene": "office",
    "cam": [
     [
-     -0.15,
-     1.15,
-     0.95
+     -1.0,
+     2.35,
+     0.6
     ],
     [
-     -0.42,
-     0.64,
-     -0.12
+     -1.55,
+     2.5,
+     -2.4
     ],
-    45
+    48
    ],
    "move": {
-    "push": 0.1
+    "push": 0.12
    },
-   "desc": "close: the phone glowing, MAYOR on the line"
+   "desc": "callback: the SNOW BUDGET chart, -$40,000/yr: his one-night price equals three years of the wages they cut"
   },
   {
    "at": "by sunrise",
@@ -332,6 +328,30 @@
     "push": 0.1
    },
    "desc": "the town depot by day: the robot with a big red SOLD sign, the mayor glum"
+  },
+  {
+   "at": "for exactly a",
+   "scene": "sold",
+   "opts": {
+    "tagText": "$120,000"
+   },
+   "cam": [
+    [
+     0.9,
+     2.0,
+     6.5
+    ],
+    [
+     -0.3,
+     1.9,
+     0.5
+    ],
+    40
+   ],
+   "move": {
+    "push": 0.1
+   },
+   "desc": "close: the robot's SOLD sign and a yellow $120,000 price tag"
   },
   {
    "at": "he bought it",
@@ -604,6 +624,14 @@
     "TO PAY HIM,",
     "SELL",
     "THE ROBOT"
+   ]
+  },
+  {
+   "at": "for exactly a",
+   "cap": [
+    "FOR EXACTLY",
+    "$120,000",
+    ""
    ]
   },
   {

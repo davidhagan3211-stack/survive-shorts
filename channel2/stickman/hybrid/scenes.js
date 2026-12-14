@@ -261,7 +261,7 @@ const SCENES = {
     KT.snowCap(scene, -2, 5.0, -7, 8, 0.4, 3.0, 41); KT.backdrop(scene, { z: -40 }); for (let i = 0; i < 5; i++) KT.pine(scene, -20 + i * 10, -14, 1.4, true, i + 60);
     place(KT.robot({ snow: false }), -0.6, 0, -0.3, 0.25);
     const sd = sign('SOLD', 1.4, 0.6, '#d62a2a', '#ffffff'); at(sd, -0.3, 2.45, 0.85); sd.rotation.y = 0.25; scene.add(sd);
-    if (o.tag !== false) { const tg = sign('$50', 0.7, 0.4, '#ffd21f', '#1a1a1a'); at(tg, 0.75, 2.45, 0.62); tg.rotation.y = 0.25; scene.add(tg); }
+    if (o.tag !== false) { const tg = sign(o.tagText || '$50', o.tagText ? 1.3 : 0.7, 0.4, '#ffd21f', '#1a1a1a'); at(tg, 0.75, 2.45, 0.62); tg.rotation.y = 0.25; scene.add(tg); }
     card({ ch: 'mayor', x: 2.9, z: 1.8, h: 1.9, pose: o.pay ? { lean: 0, armN: [62, 80], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] } : 'stand', expr: 'sad', face: -1, view: 'side' });
     if (o.pay) { card({ ch: 'driver', x: 1.55, z: 1.8, h: 1.8, pose: { lean: 2, armN: [66, 84], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] }, expr: 'happy', face: 1, view: 'side' });
       const note = sign(o.note || '$50', 0.36, 0.18, '#7fbf6a', '#1d4a1a', 800); at(note, 2.22, 1.62, 1.95); scene.add(note); KT.TICK.push(t => { note.position.y = 1.62 + Math.sin(t * 3) * 0.02; }); }
