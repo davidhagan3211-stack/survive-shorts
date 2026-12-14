@@ -51,9 +51,19 @@ def ffmpeg_filter(video, args):
     return r.stderr
 
 
+def stick_build(out):
+    """build.json of a stickman production (channel2/stickman/make_stick.sh), else None."""
+    try:
+        b = json.loads((Path(out) / "build.json").read_text())
+    except (OSError, ValueError):
+        return None
+    return b if b.get("engine") == "stickman" else None
+
+
 def technical(out, slug, info=None, filt=None):
     """Defects only; never a judgement of quality. `info`/`filt` are injectable for tests."""
     video = Path(out) / "video.mp4"
+    stick = stick_build(out)
     probs = []
     if not video.exists():
         return ["video.mp4 is missing"]
@@ -73,9 +83,9 @@ def technical(out, slug, info=None, filt=None):
     if abs(fps - CFG["fps"]) > 0.6:
         probs.append(f"{fps:.2f} fps, needs {CFG['fps']}")
     dur = float(d.get("format", {}).get("duration", 0) or 0)
-    lo, hi = CFG["duration_s"]
+    lo, hi = CFG["stickman_duration_s"] if stick else CFG["duration_s"]
     if not lo <= dur <= hi:
-        probs.append(f"duration {dur:.1f} s, needs {lo}-{hi} s (about 60)")
+        probs.append(f"duration {dur:.1f} s, needs {lo}-{hi} s" + ("" if stick else " (about 60)"))
     filt = filt or (lambda args: ffmpeg_filter(video, args))
     if not aus:
         probs.append("no audio track")
@@ -88,7 +98,19 @@ def technical(out, slug, info=None, filt=None):
     if blacks and max(blacks) > 1.5:
         probs.append(f"a black stretch of {max(blacks):.1f} s")
     film = ROOT / "channel2/stories" / slug / "film.py"
-    if (ROOT / "channel2/history/episodes" / f"{slug}.js").exists():        # history engine (user, 2026-12-10)
+    if stick:                      # wordless stickman (owner 2026-12-14): NO overlay, a clean validator, the sheet
+        if stick.get("overlay_at") is not None:
+            probs.append("a like + subscribe overlay was added: stickman videos never have one")
+        try:
+            ck = json.loads((Path(out) / "check.json").read_text())
+            if not ck.get("ok"):
+                probs.append("the story does not pass check.mjs: " + "; ".join(ck.get("errors", [])[:4]))
+        except (OSError, ValueError):
+            probs.append("check.json (the story validator) is missing")
+        for f in ("sheet.png", "cover.jpg"):
+            if not (Path(out) / f).exists():
+                probs.append(f"{f} is missing")
+    elif (ROOT / "channel2/history/episodes" / f"{slug}.js").exists():        # history engine (user, 2026-12-10)
         try:
             b = json.loads((Path(out) / "build.json").read_text())
         except (OSError, ValueError):
@@ -120,7 +142,21 @@ def technical(out, slug, info=None, filt=None):
     return probs
 
 
+def stick_prompt(e, out):
+    s = e["scripts"][-1]
+    p = (HERE / "prompts/gate_stickman.md").read_text()
+    story = (json.loads((Path(out) / "build.json").read_text()) or {}).get("story", "")
+    for k, v in {"{TITLE}": e["title"], "{OUT}": str(out), "{STORY}": story,
+                 "{BEATS}": "\n".join(f"- {b}" for b in s.get("plan", [])) or "(none)",
+                 "{NOTES}": json.dumps(e.get("notes", [])[-3:], ensure_ascii=False),
+                 "{MIN}": str(CFG["min_creative_score"])}.items():
+        p = p.replace(k, v)
+    return p
+
+
 def review_prompt(e, slug, out, voice):
+    if stick_build(out):
+        return stick_prompt(e, out)
     s = e["scripts"][-1]
     p = (HERE / "prompts/gate.md").read_text()
     words = ""
@@ -201,7 +237,9 @@ def main():
     eid, slug, out, voice = sys.argv[1:5]
     from produce import episode
     from ai import AIError, ClaudeAI, ClaudeLimit
-    if eid == "verify":           # pipeline test on an existing story (VERIFY_STORY=channel2/stories/<x>): no studio record
+    if eid == "verify" and os.environ.get("VERIFY_EPISODE"):     # stickman end-to-end test: the record is a file
+        e = json.loads(Path(os.environ["VERIFY_EPISODE"]).read_text())
+    elif eid == "verify":           # pipeline test on an existing story (VERIFY_STORY=channel2/stories/<x>): no studio record
         plan = json.loads((ROOT / os.environ["VERIFY_STORY"] / "plan.json").read_text())
         e = {"title": plan["title"], "notes": [], "scripts": [{"narration": plan.get("narration", ""),
                                                              "sources": plan.get("sources", [])}]}

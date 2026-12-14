@@ -84,10 +84,11 @@ def watchdog(studio):
     if time.time() - since < 1200:
         return
     try:
-        for status in ("in_progress", "queued", "waiting", "pending", "requested"):
-            runs = gh.api(f"actions/workflows/c2-studio-produce.yml/runs?status={status}&per_page=20")["workflow_runs"]
-            if any(f"produce {eid} " in (r.get("display_title") or r.get("name") or "") for r in runs):
-                return
+        for wf in ("c2-studio-produce.yml", "c2-stick-produce.yml"):         # history/puppet and stickman productions
+            for status in ("in_progress", "queued", "waiting", "pending", "requested"):
+                runs = gh.api(f"actions/workflows/{wf}/runs?status={status}&per_page=20")["workflow_runs"]
+                if any(f"produce {eid} " in (r.get("display_title") or r.get("name") or "") for r in runs):
+                    return
     except Exception as ex:
         print(f"watchdog: {type(ex).__name__}")
         return

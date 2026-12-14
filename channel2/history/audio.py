@@ -3,7 +3,7 @@
     node render_video.mjs EP WORDS.json x --events EV.json
     python3 channel2/history/audio.py EV.json VO.mp3 DURATION OUT.wav
 """
-import json, subprocess, sys, wave
+import json, os, subprocess, sys, wave
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "studio/director"))
@@ -64,7 +64,7 @@ for at, kind, g in ev["sfx"]:
 
 bed = music.render(DUR, 112, ev["music"]); bed = bed / (np.abs(bed).max() + 1e-9)
 fx = fx / (np.abs(fx).max() + 1e-9)
-mix = bed * 0.16 + fx * 0.45
+mix = bed * float(os.environ.get("BED_GAIN", 0.16)) + fx * float(os.environ.get("FX_GAIN", 0.45))   # wordless stickman: louder bed
 tmp = Path(out).with_suffix(".bed.wav")
 with wave.open(str(tmp), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())

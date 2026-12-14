@@ -1349,6 +1349,9 @@ class Studio:
         text = re.sub(r"\[[^\]]*\]", "", script.get("voice_text") or script.get("narration", ""))
         cm = self.cfg["cost_model"]
         credits = int(len(text) * cm["elevenlabs_credits_per_char"] * cm["retake_margin"] + 0.5)
+        if script.get("engine") == "stickman":       # wordless stickman (owner 2026-12-14): no narrator, 0 credits
+            return {"credits": 0, "usd": 0.0, "text": "$0.00 cash, 0 ElevenLabs credits (wordless stickman animation). "
+                    "Animation, rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."}
         return {"credits": credits, "usd": 0.0,
                 "text": f"${0:.2f} cash. ~{credits:,} ElevenLabs credits from your existing plan (one narrator "
                         f"take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude "
@@ -1710,7 +1713,8 @@ class Studio:
                               "mode": "mock" if self.setting(c, "test_mode") else "real"}
                     if e.get("resume_run") and inputs["mode"] == "real":
                         inputs["resume_run"] = e["resume_run"]
-                    out.append(("dispatch", "c2-studio-produce.yml", inputs))
+                    wf = "c2-stick-produce.yml" if e["scripts"][-1].get("engine") == "stickman" else "c2-studio-produce.yml"
+                    out.append(("dispatch", wf, inputs))
             for e in c["episodes"].values():
                 if e["status"] == "scheduled" and e["youtube"].get("publish_at", 9e18) <= self.clock():
                     e["status"] = "published"

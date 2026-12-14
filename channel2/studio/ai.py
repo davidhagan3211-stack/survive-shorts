@@ -51,6 +51,36 @@ SCRIPT_SCHEMA = {
         "youtube_description": {"type": "string", "minLength": 20},
         "hashtags": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#"}},
     }}
+STICK_SCRIPT_SCHEMA = {
+    "type": "object",
+    "required": ["title", "plan", "kit", "cast", "key_object", "youtube_title", "youtube_description", "hashtags"],
+    "properties": {
+        "title": {"type": "string", "minLength": 8, "maxLength": 100},
+        "plan": {"type": "array", "minItems": 8, "maxItems": 14, "items": {"type": "string", "minLength": 10}},
+        "kit": {"type": "string", "enum": ["kitchen", "rooftops", "park", "lab", "course", "dimension"]},
+        "cast": {"type": "array", "minItems": 2, "items": {"type": "string", "enum": ["pip", "vex", "bo", "hush", "clone"]}},
+        "key_object": {"type": "string", "minLength": 2},
+        "youtube_title": {"type": "string", "minLength": 8, "maxLength": 100},
+        "youtube_description": {"type": "string", "minLength": 20},
+        "hashtags": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#"}},
+    }}
+
+
+def engine(cfg=None):
+    """The channel's production engine (channels.json c2.engine): 'stickman' (wordless, since 2026-12-14), 'history', ..."""
+    cfg = cfg or json.loads((HERE / "channels.json").read_text())["channels"]["c2"]
+    return cfg.get("engine", "puppet")
+
+
+def check_stick_script(s):
+    errs = validate(s, STICK_SCRIPT_SCHEMA)
+    if not errs and "pip" not in s["cast"]:
+        errs.append("$.cast must include pip (the hero)")
+    if not errs and re.search(r"subscribe|like and|follow for|link in bio", json.dumps(s).lower()):
+        errs.append("no call to action anywhere (stickman videos are wordless, no overlay, no CTA)")
+    return errs
+
+
 WORDS = (110, 160)              # narration words: ~60 s at Joey's 135-150 wpm (creative guide: 120-140)
 
 
@@ -358,11 +388,19 @@ class ClaudeAI:
         raise AIError("; ".join(errs)[:400], draft=text[:60000])
 
     def ideas(self, c, cfg, note="", draft=None):
-        p = (HERE / "prompts/ideas.md").read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")
+        p = (HERE / ("prompts/ideas_stickman.md" if engine(cfg) == "stickman" else "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")
         return self.run("ideas", p, IDEAS_SCHEMA, check_ideas, draft)["ideas"]
 
     def script(self, idea, episode, notes="", draft=None):
         prev = episode["scripts"][-1] if episode["scripts"] else None
+        if engine() == "stickman":          # wordless: a beat sheet, no narration, no sources, 0 credits
+            p = (HERE / "prompts/script_stickman.md").read_text()
+            p = p.replace("{IDEA}", json.dumps(idea, ensure_ascii=False, indent=1))
+            p = p.replace("{PREVIOUS}", json.dumps(prev, ensure_ascii=False, indent=1) if prev else "none")
+            p = p.replace("{NOTES}", notes or "none")
+            s = self.run(f"script-{episode['id']}", p, STICK_SCRIPT_SCHEMA, check_stick_script, draft)
+            s.update(narration="", voice_text="", sources=[], words=0, seconds=30, engine="stickman")
+            return s
         p = (HERE / "prompts/script.md").read_text()
         p = p.replace("{IDEA}", json.dumps(idea, ensure_ascii=False, indent=1))
         p = p.replace("{PREVIOUS}", json.dumps(prev, ensure_ascii=False, indent=1) if prev else "none")

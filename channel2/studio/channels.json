@@ -73,6 +73,10 @@
      45,
      80
     ],
+    "stickman_duration_s": [
+     20,
+     40
+    ],
     "width": 1080,
     "height": 1920,
     "fps": 30,

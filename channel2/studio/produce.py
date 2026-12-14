@@ -36,6 +36,35 @@ def main():
         e = episode(args[0])
         p = (HERE / "prompts/produce_write.md").read_text()
         print(p.replace("{EPISODE}", json.dumps(e, indent=1, ensure_ascii=False)).replace("{SLUG}", slug_of(e)))
+    elif cmd == "stick-prompt":                   # stickman writer / correction prompt (Claude Code, fresh context)
+        e = episode(args[0])
+        slug = slug_of(e)
+        d = f"channel2/stickman/stories/{slug}"
+        story = f"{d}/story.json"
+        rev = (e.get("revision") or {}).get("notes", "")
+        if rev and (ROOT / story).exists():          # shot-level correction: edit the existing JSON, no rewrite
+            task = (f"CORRECT the existing story `{story}`: change ONLY the shots, beats, moves, fx or music these notes "
+                    f"name, keep everything else exactly as it is. Notes: {rev}")
+        else:
+            task = f"Write the story to `{story}` (create the folder)."
+        s = e["scripts"][-1]
+        brief = {"title": e["title"], "idea": e.get("idea"), "beats": s.get("plan"), "kit": s.get("kit"),
+                 "cast": s.get("cast"), "key_object": s.get("key_object"), "youtube_title": s.get("youtube_title"),
+                 "youtube_description": s.get("youtube_description"), "hashtags": s.get("hashtags")}
+        p = (HERE / "prompts/stick_write.md").read_text()
+        for k, v in {"{TASK}": task, "{STORY}": story, "{DIR}": d,
+                     "{EPISODE}": json.dumps(brief, indent=1, ensure_ascii=False)}.items():
+            p = p.replace(k, v)
+        print(p)
+    elif cmd == "check-stick":                    # the written story must pass check.mjs (errors + lint) + meta
+        d = ROOT / "channel2/stickman/stories" / args[0]
+        import subprocess
+        r = subprocess.run(["node", str(ROOT / "channel2/stickman/check.mjs"), str(d / "story.json")], capture_output=True, text=True)
+        assert r.returncode == 0, "story fails check.mjs: " + r.stdout[-800:]
+        m = json.loads((d / "meta.json").read_text())
+        for k in ("title", "description", "hashtags"):
+            assert m.get(k), f"meta.json misses {k}"
+        print("stick write ok")
     elif cmd == "engine":
         print(engine())
     elif cmd == "check-write":
