@@ -67,7 +67,11 @@ The history format is archived and recoverable: `channel2/history/ARCHIVE.md`.
 - Merge to main (owner permission), then /resume.
 - Automatic public uploads at 12:00 and 19:00 UK, subject to the measured usage capacity.
 
-## Cast bible (FIXED 2026-12-14, stage 2; presets in `engine/stickplus.js` CAST)
+## CREATIVE CORRECTION 2026-12-14 (owner): FROZEN
+The cast bible below is REJECTED: no scarf, no cartoon designs. The new direction is simple traditional stickmen on off-white simple settings (memory/decisions.md).
+The next deliverable is the reference sheet in channel2/stickman/simple/, for approval. The pipeline (stages 3 and 4) is kept as-is but frozen.
+
+## Cast bible (SUPERSEDED; was fixed 2026-12-14, stage 2; presets in `engine/stickplus.js` CAST)
 | role | working name | silhouette / look | movement | personality |
 |---|---|---|---|---|
 | protagonist | **Pip** (`pip`) | black ink, orange scarf + tuft (existing) | quick, springy, momentum | curious, mischievous |

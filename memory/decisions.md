@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-14 [MM] Owner CREATIVE CORRECTION (overrides earlier stickman art direction): STOP stickman pipeline development; the Pip/Vex/Bo/Hush designs and the orange scarf are NOT approved. Wanted: genuine traditional stickmen (round white heads, thin black line limbs, simple bodies, small dot eyes, simple brows/mouths, minimal hair/accessories, mostly black and white with occasional colour accents, clean hand-drawn look, white/off-white simple settings, no cinematic effects, no game-style platforms). 'Simplicity is the requirement, not a limitation.' Next = ONE character reference sheet (4 characters, front + side, 6 expressions, 5 poses, interactions) for approval; nothing else until approved; no full videos; no spending.
 - 2026-12-14 [MM] Owner: NO like + subscribe overlay on any new Minute Mayhem stickman video (uninterrupted visual storytelling, immersion, retention); the stickman path must never call channel2/overlay/subscribe.py.
 - 2026-12-14 [MM] Owner: ep49/ep55 assets go to the owner's Google Drive (saved by hand from the artifact links; no Drive credential is added).
 - 2026-12-14 [MM] Owner: ep49 + ep55 (history) stay UNPUBLISHED; archived in the live state (status cancelled + `archived`), assets preserved (channel2/history/ARCHIVE.md).
