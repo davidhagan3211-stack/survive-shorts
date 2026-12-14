@@ -129,8 +129,40 @@ def incompetech():
     return res
 
 
+# batch 3 (owner 2026-12-14: all 8 incompetech previews "very boring"): energetic, modern, beat-driven instrumentals
+# from ccMixter. The licence is read per upload from its license_url: CC BY or CC0 only (no NC/SA/ND, no sampling+).
+CC_TAGS = "hip_hop,electronic,funk,funky,upbeat,trip_hop,beat,groove,dubstep,electro"
+CC_NOT = "ambient|piano|classical|acoustic|lullaby|ballad|sad|vocal|singing|lyrics|rap_vocal|spoken|christmas|kids"
+
+
+def ccmixter():
+    res = []
+    for sort in ("rank", "num_scores"):
+        url = ("http://ccmixter.org/api/query?f=json&limit=120&reqtags=instrumental&type=any&sort=" + sort
+               + "&tags=" + urllib.parse.quote(CC_TAGS))
+        try:
+            rows = json.loads(get(url))
+        except Exception as e:
+            print("ccmixter query failed:", sort, e); continue
+        print("ccmixter", sort, "rows:", len(rows), "keys:", list(rows[0].keys())[:25] if rows else [])
+        for r in rows:
+            lic = str(r.get("license_url", ""))
+            tags = str(r.get("upload_tags", "")).lower()
+            ok = bool(re.search(r"creativecommons\.org/(licenses/by/[\d.]+/?$|publicdomain/zero/)", lic))
+            files = [f for f in r.get("files", []) if str(f.get("download_url", "")).lower().endswith(".mp3")]
+            if not files or re.search(CC_NOT, tags):
+                continue
+            title, artist = r.get("upload_name", "?"), r.get("user_real_name") or r.get("user_name", "?")
+            res.append({"title": f"{title} ({artist})", "url": files[0]["download_url"], "page": r.get("file_page_url", ""),
+                        "licence": (r.get("license_name") or lic) + " (read from the upload's licence link)", "verified": ok,
+                        "source": "ccMixter (ccmixter.org)",
+                        "credit": f'"{title}" by {artist} (ccmixter.org), licensed {r.get("license_name") or lic} ({lic})',
+                        "meta": {"tags": tags[:200], "licence_url": lic}})
+    return res
+
+
 def music():
-    cands = incompetech()
+    cands = ccmixter()
     seen, picked = set(), []
     for c in cands:
         key = c["title"].lower()
