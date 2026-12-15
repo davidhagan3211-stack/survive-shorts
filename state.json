@@ -362,7 +362,7 @@
  },
  "channels": {
   "c2": {
-   "paused": true,
+   "paused": false,
    "settings": {
     "public_allowed": true,
     "test_mode": false
