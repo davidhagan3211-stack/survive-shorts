@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-15: MM snowplough script v11 APPROVED by the owner ("1"), overriding the story gate for this episode (74, 72/76/74, no majority hard fails); final 75 gate still applies; the video must use the new licensed-asset sets (pro.js), not the old kit.
 - 2026-12-15: owner approved the realistic-asset route (library: CC0/CC BY only, GLB/glTF, licence + attribution per asset, Sketchfab for specialist vehicles); Sketchfab token stored via the secure cloud form (proxy-injected for api.sketchfab.com, never in repo/chat); script ~33-38 s; still frame + revised script before any new video.
 - 2026-12-15: MM: owner reviewed demo 1 (~70/100): hybrid format + simple stickmen APPROVED and final, no more direction changes; improve execution (realistic vehicles, environments, lighting, character interaction), 33-38 s, logical ending; investigate free legal 3D assets first; no new demo until the assessment is reviewed.
 - 2026-12-14: MM: owner overrode the pre-production story gate for the ONE Snowplough v7 demo only (74/74/74, no hard fails, plateau after 8 rounds); the final 75 gate still runs; not a precedent for other episodes.
