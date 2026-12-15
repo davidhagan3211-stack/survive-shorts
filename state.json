@@ -412,6 +412,14 @@
    "date": null,
    "owner": "49639439695",
    "started": 1797373039
+  },
+  "script-ep101-1": {
+   "id": "script-ep101-1",
+   "kind": "script",
+   "ep": "ep101",
+   "status": "queued",
+   "notes": "",
+   "created": 1797376700
   }
  },
  "channels": {
@@ -1547,7 +1555,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 74,
      "id": "i96",
-     "status": "offered",
+     "status": "selected",
      "created": 1797373066,
      "slot": null,
      "date": null
@@ -5253,12 +5261,33 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49645259127",
      "run_id": "49645259127",
      "failures": 2
+    },
+    "ep101": {
+     "id": "ep101",
+     "idea": "i96",
+     "title": "The Crane Driver Who Couldn't Come Down",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797376700,
+     "notes": [],
+     "slot": null,
+     "slot_target": null,
+     "history": [
+      [
+       1797376700,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-15",
-   "counter": 100,
+   "counter": 101,
    "ledger": [
     {
      "ep": "ep12",
