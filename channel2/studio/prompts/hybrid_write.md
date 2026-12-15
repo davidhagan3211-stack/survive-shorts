@@ -10,8 +10,8 @@ THE APPROVED SCRIPT (from the studio; the story gate already judged the idea):
 {EPISODE}
 
 Read first (and only what you need): `channel2/stickman/hybrid/snowplough/shots.json` (a complete SHOTSCRIPT
-example), `channel2/stickman/hybrid/scenes.js` (the scene interface, `window.shot`/`window.frame`, captions, the old
-kit scenes), `channel2/stickman/hybrid/pro.js` (the realistic set library), `channel2/stickman/hybrid/still.js` (a
+example), `channel2/stickman/hybrid/scenes.js` (the scene interface, `window.shot`/`window.frame`, captions, the
+snowplough scenes on the realistic sets), `channel2/stickman/hybrid/pro.js` (the realistic set library), `channel2/stickman/hybrid/still.js` (a
 pro.js street built from the library), `channel2/stickman/assets/catalog.json` (what the library holds, with licences;
 read it with `python3 -c` and filter, it is long), `channel2/stickman/hybrid/audio.py` (WANT = the sound effects),
 `channel2/stickman/REFERENCE_ANALYSIS.md` (what the owner's references do).
@@ -22,35 +22,39 @@ read it with `python3 -c` and filter, it is long), `channel2/stickman/hybrid/aud
  "voice_text": "[deadpan] The script's narration with its [tags] ...",
  "cover": {"shot": 0, "t": 0.8, "cap": ["LINE ONE", "KEYWORD", "rest"]},        // frame-0 thumbnail caption
  "shots": [{"at": "first words of the line", "scene": "a_scene_name", "opts": {...}, "cam": [[x,y,z],[lx,ly,lz],fov],
-            "move": {"push": 0.08 | "pan": 1.2 | "track": 1.5 | "rise": 2 | "orbit": 0.3 | "zoom": 0.1},
+            "move": {"push": 0.08 | "pan": 1.2 | "track": 1.5, "dir": [0,0,1] | "rise": 2 | "orbit": 0.3 | "zoom": 0.1},
             "desc": "what the viewer sees (the reviewers read this)"}, ...],
  "caps": [{"at": "words", "cap": ["LINE ONE", "KEYWORD (yellow)", "rest"], "tag": true}, ...],
  "sfx": [{"id": "siren", "at": "words", "offset": 0.0, "gain": -20, "max": 1.6},
          {"id": "wind", "from": "words", "to": "words" | "END", "gain": -20}]}
 ```
 - `voice_text` = the approved narration word for word (+ tags). In a story-gate REWRITE you may improve the narration
-  (70-105 words); in a CORRECTION never change it.
+  (70-95 words); in a CORRECTION never change it.
 - `at` = 2-4 consecutive narration words where the shot/caption/sound starts, in narration order. Shot 1 starts on
   the first words (frame 0 = thumbnail = the hook, mid-situation).
 - `cam`/`move` per shot (each shot is built once, the camera moves over its length); `opts` reach the scene function.
 
 ## 2. `{DIR}/sets.js`: this episode's scenes (only when the existing scenes don't fit, which is usual)
 ```js
-export function scenes({ THREE, V, PI, scene, camera, renderer, S, P, KT, card, cam, place, sign, setTint }) {
+export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, bloom, grade, cam, add, veh, shadowUnder,
+                         night, day, blizzard, tick }) {
   return {
-    office_night(o = {}) { ... },          // one scene per line, exactly "name(o = {}) {" (the checker reads it)
-    async depot(o = {}) { await P.catalog(); const t = await P.model('veh_towtruck', { len: 7 }); ... },
+    async office_night(o = {}) { await night(); ... cam(V(2, 1.6, 6), V(0, 1.3, 0), 45); },   // one scene per line,
+    async depot(o = {}) { await day('day'); const t = await veh('veh_towtruck', 0, -4, 0, 7); ... },  // exactly "name(o = {}) {"
   };
 }
 ```
-Same interface as SCENES in scenes.js: build the set into `scene`, set the camera with `cam(V(x,y,z), V(lookx,
-looky,lookz), fov)` (a shot's `cam` overrides it), return nothing. Scenes may be async (models/HDRIs load; the
-renderer waits for `P.settle()`). Animate inside a shot by pushing `t => {...}` onto `KT.TICK` (called every frame
-with the shot-local time in seconds): vehicles drive, doors swing, snow sprays, a card slides or tilts, lights blink.
-Use the REALISTIC library (pro.js) for new sets: `P.hdri(renderer, scene, 'hdri_...')` for light, `P.pbr(id)`
-materials, `P.model(id, {len})` licensed models, `P.street`, `P.house`, `P.lamp`, `P.headlights`, `P.contactShadow`,
-`P.snow`, `P.nightSky`, `P.plowTruck`, `P.card(scene, {ch, x, y, z, h, pose, expr, view, crop, cam, tint})` and
-`P.OUTFIT`. The old kit (KT.*) is a fallback for things the library lacks. A set piece more than one episode could
+Same interface as SCENES in scenes.js (read its scenes: they are the house style): build the set into `scene`, set
+the camera with `cam(V(x,y,z), V(lookx, looky, lookz), fov)` (a shot's `cam` overrides it), return nothing. Scenes are
+async (models/HDRIs load; the renderer waits for `P.settle()`). Light rigs: `await night(o)`, `await day('day' |
+'sunrise', o)` (snowy daylight / sunrise HDRI, sky dome, sun with soft shadows); weather: `blizzard()`; vehicles: `await veh(libraryId, x, z, rotY, length)` (with a contact shadow);
+`shadowUnder(obj)`; `add(obj, x, y, z, rotY)`. Animate inside a shot with `tick((t, dur) => {...})` (called every frame
+with the shot-local time): vehicles drive, doors swing, snow sprays, a card slides or tilts, lights blink.
+Use the REALISTIC library (pro.js) for everything: `P.pbr(id)` materials, `P.model(id, {len})`, `P.prop(scene, id, x, y,
+z, {len})`, `P.street`, `P.house`, `P.driveway`, `P.lamp`, `P.room` (interiors), `P.panel`/`P.display` (signs and
+screens), `P.headlights`, `P.flashers`, `P.chain`, `P.tree`, `P.skyDome`, `P.sun`, `P.snow`, `P.nightSky`,
+`P.plowTruck`, `P.robotPlough`, `P.contactShadow`, `P.card(scene, {ch, x, y, z, h, pose, expr, view, crop, cam, tint})`,
+`P.seat(vehicle, camera, ...)` (a card in a driver's seat) and `P.OUTFIT`; read pro.js for their options. A set piece more than one episode could
 use (a kitchen, a harbour, a classroom, a bus interior) belongs in `pro.js` as an exported function, written generally
 (parameters, no story text); never change what existing pro.js/scenes.js functions do (other episodes use them).
 
@@ -71,12 +75,11 @@ from what the render touched. Sound effects: only ids in audio.py WANT; if the s
 there (short queries, a strict title regex, min/max seconds), it is fetched with its licence checked per file.
 
 ## 4. The owner's focus list (the final gate scores these; a weak one costs the episode)
-1. STICKMAN INTEGRATION: every card stands ON something: a contact shadow under the feet (`P.contactShadow` or the kit
-   blob), the same light as the set (use `tint`: warm under lamps, blue at night, orange at sunrise), never an
+1. STICKMAN INTEGRATION: every card stands ON something: a contact shadow under the feet (`P.contactShadow`), the same light as the set (use `tint`: warm under lamps, blue at night, orange at sunrise), never an
    overexposed pure-white face against a bright sky (tint the card ~0xd8d0c8-0xe8e4dc in bright light, frame the
    head against a darker area). Size matches the set (a person ~1.75 m next to a 3 m truck cab).
-2. REAL INTERACTION: characters touch what the story is about: in the cab with hands on the wheel (crop the card
-   with `crop`), leaning on the car, at the desk with papers, holding the phone, pointing at the robot, pulling the
+2. REAL INTERACTION: characters touch what the story is about: in the cab with hands on the wheel (use `P.seat` or
+   crop the card with `crop`), leaning on the car, at the desk with papers, holding the phone, pointing at the robot, pulling the
    tow chain. Never a card floating beside a vehicle it is supposed to drive.
 3. EXPRESSIVE GESTURES: a pose and an expression that SAY the line (arms up in panic, hand on head, pointing, slumped,
    triumphant); change them between shots; reactions get their own close shot.

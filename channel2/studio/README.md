@@ -33,7 +33,7 @@ only, no like/subscribe overlay. The slot flow is the one above; only the creati
 
 ```
 09:00 / 14:00  5 ideas (prompts/ideas_hybrid.md; not limited by the asset library)  -> pick, or #1 after 60 min
--> script (prompts/script_hybrid.md: 70-105 words, hook line, time jumps in one direction, strong logical ending)
+-> script (prompts/script_hybrid.md: 70-95 words, hook line, time jumps in one direction, strong logical ending)
 -> monthly cap check -> c2-studio-produce.yml, job "hybrid" (dispatched with engine=hybrid), on one runner:
    1. Claude Code writes channel2/stickman/hybrid/episodes/<slug>/shots.json (SHOTSCRIPT) + sets.js (that episode's
       scenes, same interface as scenes.js; reusable set pieces go to pro.js), acquires missing assets (fetch.py ph,

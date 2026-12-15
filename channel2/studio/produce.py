@@ -28,7 +28,7 @@ def slug_of(e):
 
 
 HYB = ROOT / "channel2/stickman/hybrid"
-MOVES = {"push", "pan", "rise", "orbit", "track", "zoom"}
+MOVES = {"push", "pan", "rise", "orbit", "track", "zoom", "dir"}   # dir: the track direction [x, y, z]
 # real brands / protected names a fictional Minute Mayhem story must never show or say (owner 2026-12-15); generic only
 BRANDS = re.compile(r"\b(coca[- ]?cola|pepsi|mcdonald'?s|burger king|kfc|starbucks|nike|adidas|apple|iphone|google|"
                     r"amazon|tesla|ford|toyota|honda|bmw|mercedes|volkswagen|ferrari|disney|marvel|pixar|nintendo|"
@@ -42,7 +42,9 @@ def hybrid_dir(slug):
 
 
 def plain_words(t):
-    return re.sub(r"[^a-z0-9' ]", " ", re.sub(r"\[[^\]]*\]", " ", t.lower())).replace("'", "").split()
+    """Words as render.mjs anchors them: whitespace tokens with everything but a-z0-9 removed ("forty-thousand-dollar"
+    stays one word), [tags] dropped."""
+    return [x for x in (re.sub(r"[^a-z0-9]", "", w) for w in re.sub(r"\[[^\]]*\]", " ", t.lower()).split()) if x]
 
 
 def scene_names(d=None):
@@ -76,8 +78,8 @@ def check_hybrid(d, approved=None):
     if probs:
         return probs, warn
     words = plain_words(p["voice_text"])
-    if not 70 <= len(words) <= 105:
-        probs.append(f"narration has {len(words)} words, needs 70-105 (30-40 s at 1.0x)")
+    if not 70 <= len(words) <= 95:
+        probs.append(f"narration has {len(words)} words, needs 70-95 (30-40 s at 1.0x; demo 2: 95 words = 39.9 s)")
     if approved is not None and words != plain_words(approved):
         probs.append("a correction must keep the voiced narration word for word (voice_text changed)")
     est = len(words) / WPM * 60 + float(p.get("hold_end_s", 1.5))
@@ -186,7 +188,7 @@ def hybrid_prompt(eid, gate_file=""):
         v = json.loads(Path(gate_file).read_text())
         task = (f"REWRITE `{d}/shots.json` (and sets.js if needed): the pre-production story gate rejected it "
                 f"({v.get('score')}/100, bar 75; failed checks: {', '.join(v.get('hard_fails', [])) or 'none, score too low'}). "
-                f"Fix exactly what the reviewers name; you may change the narration (70-105 words) and shots. The "
+                f"Fix exactly what the reviewers name; you may change the narration (70-95 words) and shots. The "
                 f"reviewers said:\n{json.dumps(v.get('reasons', {}), ensure_ascii=False)}\n{str(v.get('notes', ''))[:3000]}")
     elif rev and (ROOT / d / "shots.json").exists():
         task = (f"CORRECT the existing `{d}/shots.json` / `{d}/sets.js`: pictures, timing, captions and sound ONLY. The "

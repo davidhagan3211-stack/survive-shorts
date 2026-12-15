@@ -36,7 +36,7 @@ async function lookAtModel(id) {   // candidate check: one library model, 3/4 vi
   const gr = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), P.pbr('snow_ground', { rep: [20, 20] })); gr.rotation.x = -PI / 2; gr.receiveShadow = true; scene.add(gr);
   const [mid, pick] = id.split('#'); const m = mid === 'plow' ? await P.plowTruck({ ry: +(q.get('ry') || 0) }) : await P.model(mid, { len: 9, pick }); scene.add(m);
   const b = new THREE.Box3().setFromObject(m), c = b.getCenter(V()), sz = b.getSize(V()), r = Math.max(sz.x, sz.y, sz.z);
-  camera.fov = 35; camera.position.set(c.x + r * 0.9, c.y + r * 0.45, c.z + r * 1.6); camera.lookAt(c); camera.near = 0.05; camera.updateProjectionMatrix();
+  camera.fov = 35; const az = +(q.get('az') ?? 0.51), dd = r * 1.84; camera.position.set(c.x + dd * Math.sin(az), c.y + r * 0.45, c.z + dd * Math.cos(az)); camera.lookAt(c); camera.near = 0.05; camera.updateProjectionMatrix();
   await P.settle(); composer.render(); return true;
 }
 window.ready = true;

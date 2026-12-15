@@ -12,7 +12,7 @@ Requested changes: {NOTES}
 
 Rules (the pre-production story gate checks every one of them before any credit is spent: premise, hook, stakes,
 logic, every line new, escalation, payoff, clarity, visuals, audio):
-- narration: 70-105 words (30-40 s at 1.0x with a ~2 s end hold). Short past-tense sentences. Line 1 is the hook: a
+- narration: 70-95 words (30-40 s at 1.0x with a ~2 s end hold). Short past-tense sentences. Line 1 is the hook: a
   situation with stakes, not a setup ("An ambulance was stuck behind a robot."). Then the rule/decision, escalation
   with time jumps that count in ONE direction ("That autumn... By midnight... By three..."), a turn at ~60-70 %, and a
   STRONG, LOGICAL ending in the last line: a reversal or punchline that follows from what was shown (the viewer

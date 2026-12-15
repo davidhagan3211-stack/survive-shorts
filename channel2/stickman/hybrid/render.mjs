@@ -1,6 +1,6 @@
 // Hybrid episode renderer (Minute Mayhem, 2026-12-14): shots.json (SHOTSCRIPT) + words.json (narration timing) -> frames
-// -> out/silent.mp4, out/cover.jpg, out/sheet.png, out/timeline.json. Characters = 2D cards, sets = kit.js (no per-episode code).
-//   node channel2/stickman/hybrid/render.mjs <episode dir> <out dir> [--fps 30] [--w 1080 --h 1920] [--pages 3] [--sheet-only]
+// -> out/silent.mp4, out/cover.jpg, out/sheet.png, out/timeline.json. Characters = 2D cards, sets = pro.js (no per-episode code).
+//   node channel2/stickman/hybrid/render.mjs <episode dir> <out dir> [--fps 30] [--w 1080 --h 1920] [--pages 3] [--sheet-only] [--shots 0,3 (sheet: only these)]
 //        [--words <words.json> (default <episode dir>/words.json)] [--strict (a page error or unknown scene = exit 1)]
 //   An episode's own sets (<episode dir>/sets.js, see scenes.js) are loaded when present. Writes out/assets_used.json.
 import { createRequire } from 'node:module';
@@ -64,11 +64,12 @@ async function draw(page, cur, t, file, capOverride) {
 
 // cover (frame-0 thumbnail with the full hook caption) + review sheet (the middle of every shot)
 { const page = await newPage(), cur = {};
-  const cv = ep.cover || { shot: 0, t: 0.8 }; await draw(page, cur, shots[cv.shot].t0 + cv.t, path.join(out, 'cover.jpg'), cv.cap);
+  const cv = ep.cover || { shot: 0, t: 0.8 }; if (!arg('shots', '')) await draw(page, cur, shots[cv.shot].t0 + cv.t, path.join(out, 'cover.jpg'), cv.cap);
   const sd = path.join(out, 'sheet'); fs.mkdirSync(sd, { recursive: true }); const files = [];
-  for (const [i, s] of shots.entries()) { const f = path.join(sd, `${String(i).padStart(2, '0')}.jpg`); await draw(page, cur, (s.t0 + s.t1) / 2, f); files.push(f); }
+  const pick = arg('shots', '') ? arg('shots', '').split(',').map(Number) : null;
+  for (const [i, s] of shots.entries()) { if (pick && !pick.includes(i)) continue; const f = path.join(sd, `${String(i).padStart(2, '0')}.jpg`); await draw(page, cur, (s.t0 + s.t1) / 2, f); files.push(f); }
   const cols = 5, rows = Math.ceil(files.length / cols), tw = 270, th = 480;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap(f => ['-i', f]), '-filter_complex',
+  if (files.length > 1) execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap(f => ['-i', f]), '-filter_complex',
     files.map((_, i) => `[${i}]scale=${tw}:${th}[s${i}]`).join(';') + ';' + files.map((_, i) => `[s${i}]`).join('') +
     `xstack=inputs=${files.length}:layout=` + files.map((_, i) => `${(i % cols) * tw}_${Math.floor(i / cols) * th}`).join('|') + `:fill=black`, path.join(out, 'sheet.png')]);
   console.log(`cover + sheet (${files.length} shots, ${cols}x${rows})`); await collect(page); await page.close(); }

@@ -80,7 +80,7 @@ HYBRID_SCRIPT_SCHEMA = {
         "youtube_description": {"type": "string", "minLength": 20},
         "hashtags": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#"}},
     }}
-HYBRID_WORDS = (70, 105)        # hybrid narration: 30-40 s at Joey 1.0x (~150-165 wpm) incl. the end hold
+HYBRID_WORDS = (70, 95)         # hybrid narration: 30-40 s at Joey 1.0x (~150 wpm; demo 2: 95 words = 39.9 s incl. the 1.8 s end hold)
 CTA = re.compile(r"subscribe|like and|follow for|link in bio|comment below")
 
 
