@@ -73,7 +73,14 @@ def send(out):
     cap = (f"🗝️ MINUTE MAYHEM · PRIVATE demo (nothing published)\nThe Snowplough Driver · hybrid, narrated, no music\n"
            f"Story gate: {'PASS' if sg.get('pass') else 'FAIL, overridden by the owner for this demo'} ({sg.get('score', '?')}/100)\n"
            f"Final gate: {'PASS' if g.get('pass') else 'FAIL'} ({g.get('creative_score', '?')}/100, bar 75)")
-    t.send_file(chat, "video", str(o / "video.mp4"), cap[:1000])
+    v = o / "video.mp4"
+    if v.stat().st_size > 48_000_000:          # Telegram bots can send at most 50 MB: a lighter copy for review only
+        import subprocess
+        small = o / "video_tg.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(v), "-c:v", "libx264", "-preset", "medium", "-crf", "24",
+                        "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(small)], check=True)
+        v = small
+    t.send_file(chat, "video", str(v), cap[:1000])
     probs = g.get("technical_problems", []) + g.get("creative_problems", []) + g.get("fact_problems", [])
     lines = [f"🗝️ Demo details", f"Final gate summary: {g.get('summary') or g.get('error', '?')}"]
     if probs:
