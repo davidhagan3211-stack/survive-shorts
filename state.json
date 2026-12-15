@@ -387,6 +387,14 @@
    "created": 1797343492,
    "owner": "49546236033",
    "started": 1797343496
+  },
+  "script-ep95-1": {
+   "id": "script-ep95-1",
+   "kind": "script",
+   "ep": "ep95",
+   "status": "queued",
+   "notes": "",
+   "created": 1797367127
   }
  },
  "channels": {
@@ -1509,7 +1517,7 @@
      "why": "",
      "visuals": "",
      "cost": "",
-     "status": "offered",
+     "status": "selected",
      "own": true,
      "created": 1797367125
     }
@@ -5016,12 +5024,33 @@
       "channel": "MinuteMayhemTV"
      },
      "analytics_archived": {}
+    },
+    "ep95": {
+     "id": "ep95",
+     "idea": "i94",
+     "title": "Produce one new original Stick Happens episode immediately.\n\nChoose an exceptionally entertaining story using our approv",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797367127,
+     "notes": [],
+     "slot": null,
+     "slot_target": null,
+     "history": [
+      [
+       1797367127,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-15",
-   "counter": 94,
+   "counter": 95,
    "ledger": [
     {
      "ep": "ep12",
