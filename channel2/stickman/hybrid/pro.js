@@ -124,7 +124,7 @@ export function house(scene, x, z, o = {}) {
     const wood = pbr('wood_floor', { rep: [1.5, 1], rough: 0.7, color: 0xcdb49a }), trim = new THREE.MeshStandardMaterial({ color: 0xf2efe6, roughness: 0.6 }), pd = 2.2, pw = 3.6, ph = 0.5;
     const deck = box(pd, ph, pw, wood); deck.position.set(face * (d / 2 + pd / 2), ph / 2, 0); g.add(deck);
     for (let i = 1; i <= 2; i++) { const st = box(0.36, ph * i / 3, 1.4, wood); st.position.set(face * (d / 2 + pd + 0.18 + (2 - i) * 0.36), ph * i / 6, 0); g.add(st); }
-    for (const zz of [-pw / 2 + 0.12, pw / 2 - 0.12]) { const po = box(0.14, 2.3, 0.14, trim); po.position.set(face * (d / 2 + pd - 0.12), ph + 1.15, zz); g.add(po); }
+    for (const zz of [-pw / 2 + 0.12, pw / 2 - 0.12].filter(zz => !(o.posts === 'pz' && zz < 0))) { const po = box(0.14, 2.3, 0.14, trim); po.position.set(face * (d / 2 + pd - 0.12), ph + 1.15, zz); g.add(po); }
     const pr = box(pd + 0.3, 0.12, pw + 0.4, roofM); pr.position.set(face * (d / 2 + pd / 2), ph + 2.35, 0); pr.rotation.z = face * 0.12; g.add(pr);
     const ps = box(pd + 0.25, 0.1, pw + 0.35, snowM); ps.position.set(face * (d / 2 + pd / 2), ph + 2.45, 0); ps.rotation.z = face * 0.12; g.add(ps);
     const rail = box(0.06, 0.06, pw, trim); rail.position.set(face * (d / 2 + pd - 0.12), ph + 0.85, 0); g.add(rail); rail.visible = false;
@@ -246,7 +246,8 @@ export function display(w, h, o = {}) {
 // side + front LED displays (ERROR / AUTO), a blue blade, an empty cab. Front along +z. o: {text, len, snow}
 export async function robotPlough(o = {}) {
   const g = new THREE.Group(), t = await model('veh_rdservtruck', { len: o.len || 7.0, env: 0.9, align: true }); g.add(t);
-  recolour(t, /cervicetruck|decals/, o.color ?? 0x1f5fd0);
+  recolour(t, /cervicetruck/, o.color ?? 0x1f5fd0);
+  t.traverse(m => { if (m.isMesh && /decals/.test(m.material?.name || '')) m.visible = false; });   // the source truck's own lettering is replaced below
   const bb = new THREE.Box3().setFromObject(t, true), front = bb.max.z, back = bb.min.z, wid = bb.max.x - bb.min.x, top = bb.max.y;
   // the cab roof sits ~60% up the length; measure its height from the mesh near the front
   const white = new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.35, metalness: 0.1 }), dark = new THREE.MeshStandardMaterial({ color: 0x15181d, roughness: 0.3, metalness: 0.5 });
@@ -265,6 +266,14 @@ export async function robotPlough(o = {}) {
   const scr = [];
   for (const s of [-1, 1]) { const d = display(bw, bh, { text: o.text }); d.position.set(s * 0.085, by, bz); d.rotation.y = s * PI / 2; g.add(d); scr.push(d); }
   for (const k of [-0.3, 0.3]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, by - bh / 2 - top + 0.3, 0.08), dark); leg.position.set(0, (top + by - bh / 2) / 2 - 0.15, bz + k * bw); g.add(leg); }   // posts hidden behind the screens
+  // fictional town livery on both sides of the load bed (no real place or brand)
+  const liv = o.livery ?? ['TOWN OF ELMWOOD', 'ROBOT PLOUGH'];
+  for (const sd of [-1, 1]) { const lz = back + (front - back) * 0.27, rc = new THREE.Raycaster(V(sd * (wid + 1), 1.0, lz), V(-sd, 0, 0)).intersectObject(t, true)[0];
+    const px = rc ? rc.point.x : sd * wid / 2;
+    const lp = panel((front - back) * 0.3, 0.46, (g, w, h) => { g.fillStyle = '#f4f6f8'; g.beginPath(); g.roundRect(0, 0, w, h, h * 0.12); g.fill(); g.strokeStyle = '#163f99'; g.lineWidth = h * 0.05; g.stroke();
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#163f99';
+      g.font = `900 ${h * 0.4}px Inter, sans-serif`; g.fillText(liv[0], w / 2, h * 0.3, w * 0.96); g.font = `800 ${h * 0.28}px Inter, sans-serif`; g.fillText(liv[1], w / 2, h * 0.75, w * 0.9); }, { px: 600 });
+    lp.position.set(px + sd * 0.035, 1.12, lz); lp.rotation.y = sd * PI / 2; g.add(lp); }
   const fd = display(wid * 0.62, 0.26, { text: o.text }); fd.position.set(0, roofY + 0.07, cabZ + 0.34); fd.scale.setScalar(1); g.add(fd); scr.push(fd); fd.position.y = roofY - 0.22; fd.position.z = front - (front - back) * 0.18;
   fd.visible = !!o.frontScreen;
   const bl = blade(g, wid, front, { color: o.blade ?? 0x1f5fd0, angle: o.angle ?? 0.1, scale: 0.85 });
@@ -321,7 +330,7 @@ export function sun(scene, col, k, dir, at = V(), box = 20) {
 export function panel(w, h, draw, o = {}) {
   const px = o.px ?? 400, c = document.createElement('canvas'); c.width = Math.round(w * px); c.height = Math.round(h * px); draw(c.getContext('2d'), c.width, c.height);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), o.lit ? new THREE.MeshBasicMaterial({ map: t, toneMapped: false }) : new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }));
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), o.lit ? new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: !!o.transparent }) : new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, transparent: !!o.transparent, alphaTest: o.transparent ? 0.1 : 0 }));
   m.receiveShadow = true; return m;
 }
 // a room shell (interiors): floor + three walls + ceiling, PBR; o: {w, d, h, wall, floor, wallTint}

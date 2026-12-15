@@ -145,11 +145,24 @@
   {
    "at": "he towed it",
    "scene": "plough",
-   "desc": "the old orange plough drags the robot off the crossroads with a tow chain; behind it the ambulance drives through, lights flashing",
-   "opts": {},
+   "desc": "side-on: the old orange plough drags the frozen robot off the crossroads on a bright tow chain; the robot's ERROR board readable",
+   "opts": {
+    "view": "tow"
+   },
    "move": {
     "track": 1.1
    }
+  },
+  {
+   "at": "and the ambulance",
+   "scene": "plough",
+   "opts": {
+    "view": "pass"
+   },
+   "move": {
+    "track": 1.1
+   },
+   "desc": "the ambulance, lights flashing, drives past in front of the tow: it got through"
   },
   {
    "at": "by sunrise every",

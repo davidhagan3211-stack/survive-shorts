@@ -37,7 +37,7 @@ async function crossroads(o = {}) {
   const lit = o.lit ?? [0, 1, 2, 3];
   for (const [i, [x, z, f, wood, col]] of [[-14, -15, 1, 1, 0xc9d3dc], [14, -17, -1, 0, 0xffffff], [-14, 15, 1, 0, 0xffffff], [14, 16, -1, 1, 0xb9c6b0],
     [-14, 31, 1, 1, 0xe0d6c4], [14, 33, -1, 0, 0xffffff], [-14, -31, 1, 0, 0xffffff], [14, -33, -1, 1, 0xc9d3dc]].entries())
-    P.house(scene, x, z, { face: f, wood: !!wood, color: col, lit: lit.includes(i) ? undefined : false });
+    if (!(o.skipHouses || []).includes(i)) P.house(scene, x, z, { face: f, wood: !!wood, color: col, lit: lit.includes(i) ? undefined : false });
   for (const [x, z, s] of [[-6.6, -8, 1], [6.6, 8, -1], [6.6, -8, -1], [-6.6, 8, 1], [-6.6, 26, 1], [6.6, -26, -1]].filter((_, i) => !(o.skipLamps || []).includes(i))) P.lamp(scene, x, z, { side: s, shadow: Math.abs(z) < 10, color: 0xfff0e2, k: 95 });
   for (const [x, z] of [[-24, -9], [22, -12], [-30, 10], [36, 15]]) await P.tree(scene, x, z, { bare: true, len: 7, ry: x, tint: 0x8a8580 });
 }
@@ -95,19 +95,23 @@ const SCENES = {
   // dawn: the last street at sunrise, the old plough clearing it, snow banks, the town open
   async plough(o = {}) {
     if (o.dawn) return dawnStreet(o);
-    cam(V(o.cx ?? 19, o.cy ?? 4.5, o.cz ?? 13), V(o.lx ?? 10.4, 1.3, -2.4), o.cf ?? 62);
-    await night({ hemi: 0.5 }); await crossroads();
+    // side-on: the tow line along the cross street (z = -2.4), the robot's ERROR board facing the camera
+    cam(V(o.cx ?? 8.6, o.cy ?? 2.6, o.cz ?? 15.4), V(o.lx ?? 8.6, 1.6, -2.4), o.cf ?? 66);
+    await night({ hemi: 0.75, exp: 1.35 }); await crossroads({ skipLamps: [1], skipHouses: [3] });
+    const fill = new THREE.DirectionalLight(0xc8d4ff, 0.9); fill.position.set(8, 6, 20); fill.target.position.set(8, 0, -2.4); scene.add(fill, fill.target);
     const r = await robotAt(6.0, -2.4, PI / 2); const t0 = r.position.x;
-    const gapX = 6.0 + r.userData.front + (o.gap ?? 3.0) + 4.1; const pl = await P.plowTruck(); add(pl, gapX, 0, -2.4, PI / 2); const sh = shadowUnder(pl, 0.85);
-    P.seat(pl, camera, { expr: 'happy', face: -1, view: 'side' });
+    const gapX = 6.0 + r.userData.front + (o.gap ?? 2.3) + 4.1; const pl = await P.plowTruck(); add(pl, gapX, 0, -2.4, PI / 2); const sh = shadowUnder(pl, 0.85);
+    P.seat(pl, camera, { expr: 'happy', face: 1, view: 'side' });
     P.headlights(pl, pl, V(0, 1.3, pl.userData.front), { half: 0.85, dir: V(0, -2.2, 20), lateral: 'x' });
-    const tail = V(pl.position.x - 4.1 - 0.35, 0.8, -2.4), nose = V(6.0 + r.userData.front + 0.75, 0.75, -2.4), ch = P.chain(scene, nose, tail, { sag: 0.18, size: 2.2, color: 0xc8ccd2, glow: 0x202226 });
+    const tail = V(pl.position.x - 4.1 - 0.35, 0.8, -2.4), nose = V(6.0 + r.userData.front + 0.75, 0.75, -2.4), ch = P.chain(scene, nose, tail, { sag: 0.18, size: 2.4, color: 0xe4e8ee, glow: 0x3a3c40 });
+    const work = new THREE.PointLight(0xfff2e0, 14, 8, 1.6); work.position.set(tail.x + 0.6, 2.4, -1.4); ch.add(work);   // the plough's rear work lamp on the hitch
     const steel = new THREE.MeshStandardMaterial({ color: 0x2a2c30, roughness: 0.5, metalness: 0.7 }), hook = new THREE.MeshStandardMaterial({ color: 0xffc21a, roughness: 0.4, metalness: 0.4 });
-    const work = new THREE.PointLight(0xfff2e0, 10, 7, 1.6); work.position.set(tail.x + 0.6, 2.4, -2.4); ch.add(work);   // the plough's rear work lamp on the hitch
     const hitch = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.3), steel); hitch.position.set(tail.x + 0.25, 0.8, -2.4); ch.add(hitch);   // the plough's rear hitch
     const eye = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 16), hook); eye.position.set(nose.x - 0.05, 0.75, -2.4); eye.rotation.y = PI / 2; ch.add(eye);   // the robot's yellow tow eye
-    const amb = await ambulance(2.4, 10, PI);
-    TICK.push(t => { const dx = t * 1.1; r.position.x = t0 + dx; pl.position.x = gapX + dx; ch.position.x = dx; sh.position.x = pl.position.x; amb.position.z = 10 - t * 7; });
+    // the ambulance, lights on, passes in front of the tow in the near lane (view 'pass'); out of shot otherwise
+    const amb = await ambulance(40, 2.6, -PI / 2);
+    TICK.push((t, d) => { const dx = t * 1.1, u = Math.min(1, t / Math.max(d, 0.01)); r.position.x = t0 + dx; pl.position.x = gapX + dx; ch.position.x = dx; sh.position.x = pl.position.x;
+      amb.position.x = o.view === 'pass' ? 24 - u * 30 : 60; });
     blizzard(2000, 14, [-1.5, 0]);
   },
   // sunny autumn (flashback): the shiny new robot plough on a test drive down a straight street
@@ -193,19 +197,19 @@ const SCENES = {
   },
   // sunrise at his red house: the robot ploughs HIS driveway; still: he stands on the porch with a mug, pointing it on
   async payoff(o = {}) {
-    if (o.still) cam(V(o.cx ?? 9, 2.1, o.cz ?? 4.2), V(-4.6, 1.3, o.lz ?? 3.0), o.cf ?? 61); else cam(V(11, 2.6, 10.5), V(-4, 1.6, 3.6), 46);
+    if (o.still) cam(V(-5.5, 1.75, -5.0), V(-4.2, 1.4, 3.0), 54); else cam(V(11, 2.6, 10.5), V(-4, 1.6, 3.6), 46);
     await day('sunrise', { at: V(-4, 0, 3), box: 18, dir: V(14, 9, 26), sunDisc: [200, 30, 520, 18] });
     P.street(scene, { len: 170, wid: 9, x: 9, road: 'road_asphalt_snow', banks: true });
-    const h = P.house(scene, -11, 0, { face: 1, wood: true, color: 0xc0392b, porch: true, lit: false, door: 0xf2efe6 });
+    const h = P.house(scene, -11, 0, { face: 1, wood: true, color: 0xc0392b, porch: true, posts: 'pz', lit: false, door: 0xf2efe6 });
     P.house(scene, -12, -20, { face: 1, wood: false, color: 0xffffff, lit: false }); P.house(scene, -12, 20, { face: 1, wood: true, color: 0xd8d2c4, lit: false });
-    await P.tree(scene, -4, -6.5, { bare: true, len: 7, tint: 0x8a8580 }); await P.tree(scene, 22, -12, { bare: true, len: 8, tint: 0x8a8580 });
+    await P.tree(scene, -2.5, -10.5, { bare: true, len: 7, tint: 0x8a8580 }); await P.tree(scene, 22, -12, { bare: true, len: 8, tint: 0x8a8580 });
     const dz = 4.7, x0 = -7.5, x1 = 4.3; P.driveway(scene, x0, x1, dz, 3.6);
-    const r = await robotAt(o.rx ?? (o.still ? -4.4 : -3.4), dz, PI / 2, 'READY', o.still ? { len: 6.2 } : {}); const rx0 = r.position.x;
+    const r = await robotAt(o.rx ?? (o.still ? -2.0 : -3.4), dz, PI / 2, 'READY', o.still ? { len: 6.2 } : {}); const rx0 = r.position.x;
     const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 3.6), P.pbr('snow_ground', { rep: [1, 1.4] })); sheet.rotation.x = -PI / 2; sheet.position.set(0, 0.15, dz); sheet.receiveShadow = true; scene.add(sheet);
     const pile = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, PI * 2, 0, PI / 2), P.pbr('snow_ground', { rep: [1, 1] })); pile.scale.set(0.5, 0.45, 2.0); pile.castShadow = pile.receiveShadow = true; scene.add(pile);
     const upd = x => { const f = x + r.userData.front + 0.65; sheet.scale.x = Math.max(0.01, x1 - f); sheet.position.x = (f + x1) / 2; pile.position.set(f + 0.1, 0.12, dz); };
-    upd(rx0); if (!o.still) { const spray = P.snow(scene, camera, 900, 1.0, { at: V(0, 0, 0), h: 1.4, fall: 1.4, wind: [1, 4], size: 0.07, color: 0xffffff, seed: 4 });
-      TICK.push(t => { r.position.x = rx0 + t * 0.9; upd(r.position.x); spray.position.set(r.position.x + r.userData.front + 0.6, 0.2, dz + 2.2); spray.tick(t); }); }
+    upd(rx0); { const spray = P.snow(scene, camera, 900, 1.0, { at: V(0, 0, 0), h: 1.4, fall: 1.4, wind: [1, 4], size: 0.07, color: 0xffffff, seed: 4 });
+      TICK.push(t => { r.position.x = rx0 + t * (o.still ? 0.6 : 0.9); upd(r.position.x); spray.position.set(r.position.x + r.userData.front + 0.6, 0.2, dz + 2.2); spray.tick(t); }); }
     const pe = h.userData.porchEdge;
     P.card(scene, { ch: P.OUTFIT.driver, x: pe.x - (o.dx ?? 0.4), y: pe.y, z: pe.z + (o.dz ?? 1.0), h: 1.75, expr: 'happy', prop: 'mug', point: !!o.still, view: 'front', cam: camera });
   },
