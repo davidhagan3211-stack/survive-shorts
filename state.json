@@ -5031,7 +5031,7 @@
      "id": "ep95",
      "idea": "i94",
      "title": "The Tow Truck Nobody Could Tow",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Tow Truck Nobody Could Tow",
@@ -5120,14 +5120,18 @@
       [
        1797367179,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1797367181,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797367181
     }
    },
-   "queue": [
-    "ep95"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep95",
    "last_ideas_date": "2026-12-15",
    "counter": 95,
    "ledger": [
