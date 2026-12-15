@@ -387,7 +387,7 @@
   "c2": {
    "paused": false,
    "settings": {
-    "public_allowed": true,
+    "public_allowed": false,
     "test_mode": false
    },
    "ideas": {
@@ -1956,36 +1956,8 @@
        "privacy": "public"
       }
      ],
-     "youtube": {
-      "sha": "b7a253e473506d09",
-      "video_id": "6KzcVtdBZ_s",
-      "privacy": "public",
-      "uploaded_at": 1796738236,
-      "published_at": 1796738236
-     },
-     "analytics": {
-      "24 hours": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1796824721
-      },
-      "72 hours": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1796997514
-      },
-      "7 days": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1797343078
-      }
-     },
+     "youtube": {},
+     "analytics": {},
      "created": 1796673310,
      "notes": [
       {
@@ -2071,7 +2043,38 @@
      "auto_fixed": true,
      "report_24": 1796824672,
      "report_72": 1796997478,
-     "report_168": 1797343048
+     "report_168": 1797343048,
+     "youtube_archived": {
+      "sha": "b7a253e473506d09",
+      "video_id": "6KzcVtdBZ_s",
+      "privacy": "public",
+      "uploaded_at": 1796738236,
+      "published_at": 1796738236,
+      "channel": "MinuteMayhemTV"
+     },
+     "analytics_archived": {
+      "24 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1796824721
+      },
+      "72 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1796997514
+      },
+      "7 days": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1797343078
+      }
+     }
     },
     "ep12": {
      "id": "ep12",
@@ -2287,37 +2290,8 @@
        "publish_at": 1796731200
       }
      ],
-     "youtube": {
-      "publish_at": 1796731200,
-      "sha": "e8416d4e35f298b6",
-      "video_id": "YGHcNeCf3pw",
-      "privacy": "private",
-      "uploaded_at": 1796728386,
-      "published_at": 1796731200
-     },
-     "analytics": {
-      "24 hours": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "audience retention curve (Analytics API: audienceWatchRatio needs a per-video report; see YouTube Studio)"
-       ],
-       "at": 1796817669
-      },
-      "72 hours": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1796990469
-      },
-      "7 days": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1797336053
-      }
-     },
+     "youtube": {},
+     "analytics": {},
      "created": 1796682526,
      "notes": [
       {
@@ -2445,7 +2419,39 @@
      "publish_target": 1796731200,
      "report_24": 1796817614,
      "report_72": 1796990434,
-     "report_168": 1797336027
+     "report_168": 1797336027,
+     "youtube_archived": {
+      "publish_at": 1796731200,
+      "sha": "e8416d4e35f298b6",
+      "video_id": "YGHcNeCf3pw",
+      "privacy": "private",
+      "uploaded_at": 1796728386,
+      "published_at": 1796731200,
+      "channel": "MinuteMayhemTV"
+     },
+     "analytics_archived": {
+      "24 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "audience retention curve (Analytics API: audienceWatchRatio needs a per-video report; see YouTube Studio)"
+       ],
+       "at": 1796817669
+      },
+      "72 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1796990469
+      },
+      "7 days": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1797336053
+      }
+     }
     },
     "ep19": {
      "id": "ep19",
@@ -3504,30 +3510,8 @@
        "publish_at": 1796817600
       }
      ],
-     "youtube": {
-      "publish_at": 1796817600,
-      "sha": "bd9d7c3e88dc66b7",
-      "video_id": "QSgvM3neIQ4",
-      "privacy": "private",
-      "uploaded_at": 1796815618,
-      "published_at": 1796817600
-     },
-     "analytics": {
-      "24 hours": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1796904625
-      },
-      "72 hours": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1797076946
-      }
-     },
+     "youtube": {},
+     "analytics": {},
      "created": 1796806912,
      "notes": [
       {
@@ -3615,7 +3599,32 @@
      "auto_fixed": true,
      "publish_target": 1796817600,
      "report_24": 1796904012,
-     "report_72": 1797076821
+     "report_72": 1797076821,
+     "youtube_archived": {
+      "publish_at": 1796817600,
+      "sha": "bd9d7c3e88dc66b7",
+      "video_id": "QSgvM3neIQ4",
+      "privacy": "private",
+      "uploaded_at": 1796815618,
+      "published_at": 1796817600,
+      "channel": "MinuteMayhemTV"
+     },
+     "analytics_archived": {
+      "24 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1796904625
+      },
+      "72 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1797076946
+      }
+     }
     },
     "ep43": {
      "id": "ep43",
@@ -4683,22 +4692,8 @@
        "privacy": "public"
       }
      ],
-     "youtube": {
-      "sha": "b644d2b689ce6ceb",
-      "video_id": "4JSNZCqNuLw",
-      "privacy": "public",
-      "uploaded_at": 1797199774,
-      "published_at": 1797199774
-     },
-     "analytics": {
-      "24 hours": {
-       "unavailable": [
-        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
-        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
-       ],
-       "at": 1797286272
-      }
-     },
+     "youtube": {},
+     "analytics": {},
      "created": 1797181818,
      "notes": [
       {
@@ -4784,7 +4779,24 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49140651063",
      "run_id": "49140651063",
      "auto_fixed": true,
-     "report_24": 1797286191
+     "report_24": 1797286191,
+     "youtube_archived": {
+      "sha": "b644d2b689ce6ceb",
+      "video_id": "4JSNZCqNuLw",
+      "privacy": "public",
+      "uploaded_at": 1797199774,
+      "published_at": 1797199774,
+      "channel": "MinuteMayhemTV"
+     },
+     "analytics_archived": {
+      "24 hours": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1797286272
+      }
+     }
     },
     "ep92": {
      "id": "ep92",
@@ -4959,13 +4971,7 @@
        "cost_text": "589 ElevenLabs credits, $0.00"
       }
      ],
-     "youtube": {
-      "sha": "65b7d8c48eb0c9d5",
-      "video_id": "bjGzMfNXIcs",
-      "privacy": "public",
-      "uploaded_at": 1797349621,
-      "published_at": 1797349621
-     },
+     "youtube": {},
      "analytics": {},
      "created": 1797349531,
      "notes": [
@@ -4982,7 +4988,16 @@
        1797349621,
        "youtube published bjGzMfNXIcs"
       ]
-     ]
+     ],
+     "youtube_archived": {
+      "sha": "65b7d8c48eb0c9d5",
+      "video_id": "bjGzMfNXIcs",
+      "privacy": "public",
+      "uploaded_at": 1797349621,
+      "published_at": 1797349621,
+      "channel": "MinuteMayhemTV"
+     },
+     "analytics_archived": {}
     }
    },
    "queue": [],
@@ -5079,23 +5094,6 @@
      "at": 1797182912
     }
    ],
-   "youtube_channel": {
-    "id": "UCIvYzCDl30jmX1rMyHDcEpw",
-    "title": "MinuteMayhemTV",
-    "confirmed_at": 1796678587
-   },
-   "youtube_vault": {
-    "v": 1,
-    "client": "web",
-    "client_id": "304348483024-kiq518u6cpvrtmpjplm7ha67bvnr1h9m.apps.googleusercontent.com",
-    "channel_id": "UCIvYzCDl30jmX1rMyHDcEpw",
-    "sealed_at": 1796678581,
-    "blob": "cQu5_xwNzc29Cv45tagOJcS4fQv1WRIbYJmaHLq4LzLrofeZ4KqgFcsXr4BnTsO9BVKzK2Gh10G24Nhv5LvwozXc9NnFP9bOoOwvUDqspLSNrCnpCPUbj1heXZiBJ4U_PBB7MABjHLzl1Sjg9uuzEQEupOx-73K1ByW8V1CpBGGaqktL0A8DTLTMUZdw9_jN_xyKmkAJDv8RiR4"
-   },
-   "test_video_id": "kHivuP9J7Rw",
-   "private_test_ok": true,
-   "public_check": "ok",
-   "unlisted_test_video_id": "8RrQpFUW-mo",
    "elevenlabs": {
     "error": "HTTP 401: the API key may not read the balance (missing user_read permission)",
     "at": 1797343241
@@ -5104,7 +5102,29 @@
     "0": "2026-12-15",
     "1": "2026-12-15"
    },
-   "claude_wait_until": 1797177900
+   "claude_wait_until": 1797177900,
+   "archived_channels": [
+    {
+     "youtube_channel": {
+      "id": "UCIvYzCDl30jmX1rMyHDcEpw",
+      "title": "MinuteMayhemTV",
+      "confirmed_at": 1796678587
+     },
+     "youtube_vault": {
+      "v": 1,
+      "client": "web",
+      "client_id": "304348483024-kiq518u6cpvrtmpjplm7ha67bvnr1h9m.apps.googleusercontent.com",
+      "channel_id": "UCIvYzCDl30jmX1rMyHDcEpw",
+      "sealed_at": 1796678581,
+      "blob": "cQu5_xwNzc29Cv45tagOJcS4fQv1WRIbYJmaHLq4LzLrofeZ4KqgFcsXr4BnTsO9BVKzK2Gh10G24Nhv5LvwozXc9NnFP9bOoOwvUDqspLSNrCnpCPUbj1heXZiBJ4U_PBB7MABjHLzl1Sjg9uuzEQEupOx-73K1ByW8V1CpBGGaqktL0A8DTLTMUZdw9_jN_xyKmkAJDv8RiR4"
+     },
+     "private_test_ok": true,
+     "public_check": "ok",
+     "test_video_id": "kHivuP9J7Rw",
+     "unlisted_test_video_id": "8RrQpFUW-mo",
+     "archived_at": 1797366425
+    }
+   ]
   }
  },
  "migrations": [
@@ -5113,6 +5133,7 @@
   "plates-ref-1",
   "claude-limit-1",
   "history-pivot-1",
-  "history-resume-1"
+  "history-resume-1",
+  "stick-happens-1"
  ]
 }
