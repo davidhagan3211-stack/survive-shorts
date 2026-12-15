@@ -4917,12 +4917,68 @@
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49561020999",
      "run_id": "49561020999",
      "failures": 2
+    },
+    "ep93": {
+     "id": "ep93",
+     "idea": null,
+     "title": "The Robot That Replaced Him",
+     "status": "uploading",
+     "engine": "hybrid",
+     "scripts": [],
+     "approvals": [
+      {
+       "kind": "publish",
+       "version": 1,
+       "at": 1797349531,
+       "privacy": "public",
+       "by": "owner in a Claude Code session (2026-12-15), final-gate override (66)"
+      }
+     ],
+     "videos": [
+      {
+       "version": 1,
+       "ref": {
+        "run_id": "49441426320",
+        "artifact": "hybrid-demo"
+       },
+       "title": "The Robot That Replaced Him",
+       "description": "An ambulance is stuck behind a robot snowplough. With a patient inside. How did the town end up here?\n\nA fictional story. Narration: AI voice. Animation: Minute Mayhem.\n\n3D models:\n\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0\n\"Ambulance Van\" by AxiØm (https://sketchfab.com/3d-models/ambulance-van-3b1c46b48d1e4fbca113916774126899), licensed CC BY 4.0\n\"Tree Mesh full texture\" by endlessvoidmc (https://sketchfab.com/3d-models/tree-mesh-full-texture-caee7cbfada44a9ca78543a7e86a335c), licensed CC BY 4.0\nTextures and lighting: Poly Haven and ambientCG (CC0).\n\nSound:\n\"Train Door Beep, B.wav\" by InspectorJ (https://freesound.org/people/InspectorJ/sounds/346572), CC BY 4.0\n\"Birds In Spring (Scotland)\" by BurghRecords (https://freesound.org/people/BurghRecords/sounds/463903), CC0 1.0\n\"Diesel Truck Idling Front.wav\" by ibirdfilm (https://freesound.org/people/ibirdfilm/sounds/128160), CC0 1.0\n\"steam train horn 01\" by eliasheuninck (https://freesound.org/people/eliasheuninck/sounds/170464), CC BY 4.0\n\"Plowing the ground\" by Akoustikos (https://freesound.org/people/Akoustikos/sounds/137860), CC BY 3.0\n\"Police siren\" by sofialomba (https://freesound.org/people/sofialomba/sounds/469411), CC0 1.0\n\"Phone vibration\" by Breviceps (https://freesound.org/people/Breviceps/sounds/515295), CC0 1.0\n\"Strong Blizzard\" by ZwelinSounds (https://freesound.org/people/ZwelinSounds/sounds/608281), CC BY 3.0",
+       "hashtags": [
+        "#shorts",
+        "#animation",
+        "#story"
+       ],
+       "duration": 39.9,
+       "gate": {
+        "pass": false,
+        "score": 66,
+        "owner_override": true,
+        "summary": "story gate 74 + final gate 66, both overridden by the owner"
+       },
+       "created": 1797349531,
+       "cost_text": "589 ElevenLabs credits, $0.00"
+      }
+     ],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797349531,
+     "notes": [
+      "owner-approved hybrid demo 2 (snowplough v11)"
+     ],
+     "slot": null,
+     "slot_target": null,
+     "history": [
+      [
+       1797349531,
+       "registered from the owner-approved hybrid demo run 49441426320; publish approved by the owner"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-15",
-   "counter": 92,
+   "counter": 93,
    "ledger": [
     {
      "ep": "ep12",
