@@ -4922,7 +4922,7 @@
      "id": "ep93",
      "idea": null,
      "title": "The Robot That Replaced Him",
-     "status": "uploading",
+     "status": "published",
      "engine": "hybrid",
      "scripts": [],
      "approvals": [
@@ -4960,7 +4960,11 @@
       }
      ],
      "youtube": {
-      "sha": "65b7d8c48eb0c9d5"
+      "sha": "65b7d8c48eb0c9d5",
+      "video_id": "bjGzMfNXIcs",
+      "privacy": "public",
+      "uploaded_at": 1797349621,
+      "published_at": 1797349621
      },
      "analytics": {},
      "created": 1797349531,
@@ -4973,6 +4977,10 @@
       [
        1797349531,
        "registered from the owner-approved hybrid demo run 49441426320; publish approved by the owner"
+      ],
+      [
+       1797349621,
+       "youtube published bjGzMfNXIcs"
       ]
      ]
     }
