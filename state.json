@@ -5127,13 +5127,12 @@
      "archived_at": 1797366425
     }
    ],
-   "youtube_pending": {
+   "youtube_channel": {
     "id": "UC570HLQt5w0IyWFBq_UKTgg",
     "title": "StickHappens",
-    "long_uploads": "eligible",
-    "analytics": "ok"
+    "confirmed_at": 1797366617
    },
-   "youtube_vault_pending": {
+   "youtube_vault": {
     "v": 1,
     "client": "web",
     "client_id": "304348483024-kiq518u6cpvrtmpjplm7ha67bvnr1h9m.apps.googleusercontent.com",
