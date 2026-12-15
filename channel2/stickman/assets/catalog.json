@@ -1,0 +1,1671 @@
+{
+ "assets": {
+  "ac_asphalt": {
+   "attribution": false,
+   "author": "ambientCG (Lennart Demes)",
+   "bytes": 5702994,
+   "category": "material/road",
+   "commercial": true,
+   "files": [
+    "materials/ac_asphalt/ao.jpg",
+    "materials/ac_asphalt/color.jpg",
+    "materials/ac_asphalt/normal.jpg",
+    "materials/ac_asphalt/rough.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "ambientcg",
+   "source_id": "Concrete049",
+   "tags": [
+    "asphalt"
+   ],
+   "url": "https://ambientcg.com/view?id=Concrete049"
+  },
+  "ac_bricks": {
+   "attribution": false,
+   "author": "ambientCG (Lennart Demes)",
+   "bytes": 4088751,
+   "category": "material/wall",
+   "commercial": true,
+   "files": [
+    "materials/ac_bricks/ao.jpg",
+    "materials/ac_bricks/color.jpg",
+    "materials/ac_bricks/normal.jpg",
+    "materials/ac_bricks/rough.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "ambientcg",
+   "source_id": "Bricks113A",
+   "tags": [
+    "bricks"
+   ],
+   "url": "https://ambientcg.com/view?id=Bricks113A"
+  },
+  "ac_snow": {
+   "attribution": false,
+   "author": "ambientCG (Lennart Demes)",
+   "bytes": 5470636,
+   "category": "material/ground",
+   "commercial": true,
+   "files": [
+    "materials/ac_snow/ao.jpg",
+    "materials/ac_snow/color.jpg",
+    "materials/ac_snow/normal.jpg",
+    "materials/ac_snow/rough.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "ambientcg",
+   "source_id": "Snow015",
+   "tags": [
+    "snow"
+   ],
+   "url": "https://ambientcg.com/view?id=Snow015"
+  },
+  "brick_red": {
+   "attribution": false,
+   "author": "Rob Tuytel",
+   "bytes": 2336566,
+   "category": "material/wall",
+   "commercial": true,
+   "files": [
+    "materials/brick_red/color.jpg",
+    "materials/brick_red/normal.jpg",
+    "materials/brick_red/rough.jpg",
+    "materials/brick_red/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "red_brick_03",
+   "tags": [
+    "brick",
+    "wall",
+    "building"
+   ],
+   "url": "https://polyhaven.com/a/red_brick_03"
+  },
+  "hdri_night_street": {
+   "attribution": false,
+   "author": "Greg Zaal, Jenelle van Heerden",
+   "bytes": 1760191,
+   "category": "hdri",
+   "commercial": true,
+   "files": [
+    "hdri/night_street.hdr"
+   ],
+   "kind": "hdri",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "cobblestone_street_night",
+   "tags": [
+    "night_street",
+    "city",
+    "street",
+    "cobblestone",
+    "dark",
+    "lamp",
+    "germany"
+   ],
+   "url": "https://polyhaven.com/a/cobblestone_street_night"
+  },
+  "hdri_overcast": {
+   "attribution": false,
+   "author": "Greg Zaal",
+   "bytes": 1590386,
+   "category": "hdri",
+   "commercial": true,
+   "files": [
+    "hdri/overcast.hdr"
+   ],
+   "kind": "hdri",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "kloofendal_overcast",
+   "tags": [
+    "overcast",
+    "grass",
+    "rock",
+    "view",
+    "hilltop"
+   ],
+   "url": "https://polyhaven.com/a/kloofendal_overcast"
+  },
+  "hdri_snow_day": {
+   "attribution": false,
+   "author": "Oliksiy Yakovlyev",
+   "bytes": 1211017,
+   "category": "hdri",
+   "commercial": true,
+   "files": [
+    "hdri/snow_day.hdr"
+   ],
+   "kind": "hdri",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "snowy_park_01",
+   "tags": [
+    "snow_day",
+    "snow",
+    "tree",
+    "winter"
+   ],
+   "url": "https://polyhaven.com/a/snowy_park_01"
+  },
+  "hdri_sunrise": {
+   "attribution": false,
+   "author": "Greg Zaal",
+   "bytes": 1485234,
+   "category": "hdri",
+   "commercial": true,
+   "files": [
+    "hdri/sunrise.hdr"
+   ],
+   "kind": "hdri",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "kloppenheim_06",
+   "tags": [
+    "sunrise",
+    "sun",
+    "rays",
+    "hill",
+    "rock",
+    "view"
+   ],
+   "url": "https://polyhaven.com/a/kloppenheim_06"
+  },
+  "metal_painted": {
+   "attribution": false,
+   "author": "Rob Tuytel",
+   "bytes": 2803743,
+   "category": "material/metal",
+   "commercial": true,
+   "files": [
+    "materials/metal_painted/color.jpg",
+    "materials/metal_painted/normal.jpg",
+    "materials/metal_painted/rough.jpg",
+    "materials/metal_painted/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "metal_plate",
+   "tags": [
+    "metal",
+    "vehicle",
+    "industrial"
+   ],
+   "url": "https://polyhaven.com/a/metal_plate"
+  },
+  "ph_alarm_clock_01": {
+   "attribution": false,
+   "author": "Yann Kervran, James Ray Cock",
+   "bytes": 1657651,
+   "category": "prop/props",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/alarm_clock_01/alarm_clock_01.gltf",
+    "models/polyhaven/alarm_clock_01/textures/alarm_clock_01_diff_1k.jpg",
+    "models/polyhaven/alarm_clock_01/textures/alarm_clock_01_nor_gl_1k.jpg",
+    "models/polyhaven/alarm_clock_01/alarm_clock_01.bin",
+    "models/polyhaven/alarm_clock_01/textures/alarm_clock_01_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 13006,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "alarm_clock_01",
+   "tags": [
+    "clock",
+    "time",
+    "alarm",
+    "bedside",
+    "old",
+    "90s",
+    "watch",
+    "blue",
+    "aqua"
+   ],
+   "url": "https://polyhaven.com/a/alarm_clock_01"
+  },
+  "ph_ammo_box": {
+   "attribution": false,
+   "author": "DanKit",
+   "bytes": 1472675,
+   "category": "prop/industrial",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/ammo_box/ammo_box.gltf",
+    "models/polyhaven/ammo_box/textures/ammo_box_nor_gl_1k.jpg",
+    "models/polyhaven/ammo_box/textures/ammo_box_diff_1k.jpg",
+    "models/polyhaven/ammo_box/textures/ammo_box_arm_1k.jpg",
+    "models/polyhaven/ammo_box/ammo_box.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4382,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "ammo_box",
+   "tags": [
+    "old",
+    "vintage",
+    "antique",
+    "metal",
+    "rusted",
+    "army",
+    "military",
+    "box",
+    "cartridge",
+    "storage"
+   ],
+   "url": "https://polyhaven.com/a/ammo_box"
+  },
+  "ph_anthurium_botany_01": {
+   "attribution": false,
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 3240341,
+   "category": "prop/plants",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/anthurium_botany_01/anthurium_botany_01.gltf",
+    "models/polyhaven/anthurium_botany_01/textures/anthurium_botany_01_nor_gl_1k.jpg",
+    "models/polyhaven/anthurium_botany_01/textures/anthurium_botany_01_arm_1k.jpg",
+    "models/polyhaven/anthurium_botany_01/anthurium_botany_01.bin",
+    "models/polyhaven/anthurium_botany_01/textures/anthurium_botany_01_diff_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4134,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "anthurium_botany_01",
+   "tags": [
+    "nature",
+    "bush",
+    "leaf",
+    "shrub",
+    "leaves",
+    "forest",
+    "plant",
+    "green",
+    "jungle",
+    "outdoor"
+   ],
+   "url": "https://polyhaven.com/a/anthurium_botany_01"
+  },
+  "ph_armchair_01": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 769144,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/ArmChair_01/ArmChair_01.gltf",
+    "models/polyhaven/ArmChair_01/textures/Armchair_01_diff_1k.jpg",
+    "models/polyhaven/ArmChair_01/ArmChair_01.bin",
+    "models/polyhaven/ArmChair_01/textures/Armchair_01_nor_gl_1k.jpg",
+    "models/polyhaven/ArmChair_01/textures/Armchair_01_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 5626,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "ArmChair_01",
+   "tags": [
+    "gothic",
+    "vintage",
+    "chair",
+    "furniture",
+    "victorian",
+    "couch",
+    "wood",
+    "varnished",
+    "classic"
+   ],
+   "url": "https://polyhaven.com/a/ArmChair_01"
+  },
+  "ph_bar_chair_round_01": {
+   "attribution": false,
+   "author": "Dairon Sanchez",
+   "bytes": 2812333,
+   "category": "prop/seating",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/bar_chair_round_01/bar_chair_round_01.gltf",
+    "models/polyhaven/bar_chair_round_01/textures/bar_chair_round_01_arm_1k.jpg",
+    "models/polyhaven/bar_chair_round_01/bar_chair_round_01.bin",
+    "models/polyhaven/bar_chair_round_01/textures/bar_chair_round_01_diff_1k.jpg",
+    "models/polyhaven/bar_chair_round_01/textures/bar_chair_round_01_nor_gl_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 14373,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "bar_chair_round_01",
+   "tags": [
+    "bar",
+    "pub",
+    "stool",
+    "tall",
+    "wooden",
+    "classical",
+    "old",
+    "vintage",
+    "cigar"
+   ],
+   "url": "https://polyhaven.com/a/bar_chair_round_01"
+  },
+  "ph_barbershopchair_01": {
+   "attribution": false,
+   "author": "Fernando Quinn",
+   "bytes": 879179,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/BarberShopChair_01/BarberShopChair_01.gltf",
+    "models/polyhaven/BarberShopChair_01/textures/BarberShopChair_01_arm_1k.jpg",
+    "models/polyhaven/BarberShopChair_01/BarberShopChair_01.bin",
+    "models/polyhaven/BarberShopChair_01/textures/BarberShopChair_01_nor_gl_1k.jpg",
+    "models/polyhaven/BarberShopChair_01/textures/BarberShopChair_01_diff_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4280,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "BarberShopChair_01",
+   "tags": [
+    "chair",
+    "vintage",
+    "wood",
+    "leather",
+    "fancy",
+    "upholstery",
+    "barber",
+    "salon"
+   ],
+   "url": "https://polyhaven.com/a/BarberShopChair_01"
+  },
+  "ph_barrel_01": {
+   "attribution": false,
+   "author": "Jorge Camacho",
+   "bytes": 692947,
+   "category": "prop/industrial",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/Barrel_01/Barrel_01.gltf",
+    "models/polyhaven/Barrel_01/Barrel_01.bin",
+    "models/polyhaven/Barrel_01/textures/Barrel_01_explosive_diff_1k.jpg",
+    "models/polyhaven/Barrel_01/textures/Barrel_01_explosive_nor_gl_1k.jpg",
+    "models/polyhaven/Barrel_01/textures/Barrel_01_explosive_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 2682,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "Barrel_01",
+   "tags": [
+    "barrel",
+    "oil",
+    "explosive",
+    "radioactive",
+    "metal",
+    "red barrel",
+    "oil barrel",
+    "drums",
+    "fuel barrel",
+    "explosive barrel"
+   ],
+   "url": "https://polyhaven.com/a/Barrel_01"
+  },
+  "ph_barrel_02": {
+   "attribution": false,
+   "author": "Jorge Camacho",
+   "bytes": 421518,
+   "category": "prop/industrial",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/Barrel_02/Barrel_02.gltf",
+    "models/polyhaven/Barrel_02/textures/Barrel_02_arm_1k.jpg",
+    "models/polyhaven/Barrel_02/Barrel_02.bin",
+    "models/polyhaven/Barrel_02/textures/Barrel_02_diff_1k.jpg",
+    "models/polyhaven/Barrel_02/textures/Barrel_02_nor_gl_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 2688,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "Barrel_02",
+   "tags": [
+    "barrel",
+    "water",
+    "plastic",
+    "garage",
+    "warehouse",
+    "industrial",
+    "storage",
+    "drums",
+    "cylindrical"
+   ],
+   "url": "https://polyhaven.com/a/Barrel_02"
+  },
+  "ph_barrel_03": {
+   "attribution": false,
+   "author": "Serhii Khromov",
+   "bytes": 574136,
+   "category": "prop/industrial",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/barrel_03/barrel_03.gltf",
+    "models/polyhaven/barrel_03/textures/barrel_03_diff_1k.jpg",
+    "models/polyhaven/barrel_03/barrel_03.bin",
+    "models/polyhaven/barrel_03/textures/barrel_03_nor_gl_1k.jpg",
+    "models/polyhaven/barrel_03/textures/barrel_03_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 1473,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "barrel_03",
+   "tags": [
+    "industrial",
+    "barrel",
+    "oil",
+    "fuel",
+    "truck",
+    "painted",
+    "blue"
+   ],
+   "url": "https://polyhaven.com/a/barrel_03"
+  },
+  "ph_barrel_stove": {
+   "attribution": false,
+   "author": "MP",
+   "bytes": 2146911,
+   "category": "prop/industrial",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/barrel_stove/barrel_stove.gltf",
+    "models/polyhaven/barrel_stove/textures/barrel_stove_diff_1k.jpg",
+    "models/polyhaven/barrel_stove/textures/barrel_stove_nor_gl_1k.jpg",
+    "models/polyhaven/barrel_stove/textures/barrel_stove_arm_1k.jpg",
+    "models/polyhaven/barrel_stove/barrel_stove.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 11404,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "barrel_stove",
+   "tags": [
+    "urban",
+    "city",
+    "night",
+    "fire",
+    "heating",
+    "outdoor",
+    "barrel"
+   ],
+   "url": "https://polyhaven.com/a/barrel_stove"
+  },
+  "ph_bench_vice_01": {
+   "attribution": false,
+   "author": "Yann Kervran, Antanas Kep",
+   "bytes": 2439636,
+   "category": "prop/tools",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/bench_vice_01/bench_vice_01.gltf",
+    "models/polyhaven/bench_vice_01/textures/bench_vice_01_diff_1k.jpg",
+    "models/polyhaven/bench_vice_01/bench_vice_01.bin",
+    "models/polyhaven/bench_vice_01/textures/bench_vice_01_arm_1k.jpg",
+    "models/polyhaven/bench_vice_01/textures/bench_vice_01_nor_gl_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 2864,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "bench_vice_01",
+   "tags": [
+    "workshop",
+    "garage",
+    "used",
+    "metal",
+    "old",
+    "shed",
+    "woodwork"
+   ],
+   "url": "https://polyhaven.com/a/bench_vice_01"
+  },
+  "ph_binder_notebook": {
+   "attribution": false,
+   "author": "DaDrood",
+   "bytes": 1889775,
+   "category": "prop/collection: project_lighthouse",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/binder_notebook/binder_notebook.gltf",
+    "models/polyhaven/binder_notebook/textures/binder_notebook_nor_gl_1k.jpg",
+    "models/polyhaven/binder_notebook/textures/binder_notebook_diff_1k.jpg",
+    "models/polyhaven/binder_notebook/textures/binder_notebook_arm_1k.jpg",
+    "models/polyhaven/binder_notebook/binder_notebook.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 18077,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "binder_notebook",
+   "tags": [
+    "old",
+    "leather",
+    "vintage",
+    "worn",
+    "paper",
+    "pencil",
+    "pen",
+    "journal"
+   ],
+   "url": "https://polyhaven.com/a/binder_notebook"
+  },
+  "ph_binoculars": {
+   "attribution": false,
+   "author": "Derek Wight",
+   "bytes": 1950923,
+   "category": "prop/collection: project_lighthouse",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/binoculars/binoculars.gltf",
+    "models/polyhaven/binoculars/textures/binoculars_nor_gl_1k.jpg",
+    "models/polyhaven/binoculars/textures/binoculars_diff_1k.jpg",
+    "models/polyhaven/binoculars/textures/binoculars_arm_1k.jpg",
+    "models/polyhaven/binoculars/binoculars.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 19248,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "binoculars",
+   "tags": [
+    "leather",
+    "strap",
+    "vintage",
+    "antique",
+    "optical"
+   ],
+   "url": "https://polyhaven.com/a/binoculars"
+  },
+  "ph_brass_diya_lantern": {
+   "attribution": false,
+   "author": "Bhargav Kubal",
+   "bytes": 1969803,
+   "category": "prop/decorative",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/brass_diya_lantern/brass_diya_lantern.gltf",
+    "models/polyhaven/brass_diya_lantern/textures/brass_diya_lantern_nor_gl_1k.jpg",
+    "models/polyhaven/brass_diya_lantern/textures/brass_diya_lantern_arm_1k.jpg",
+    "models/polyhaven/brass_diya_lantern/brass_diya_lantern.bin",
+    "models/polyhaven/brass_diya_lantern/textures/brass_diya_lantern_diff_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 12742,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "brass_diya_lantern",
+   "tags": [
+    "lighting",
+    "brass",
+    "metal",
+    "lamp",
+    "candle",
+    "light",
+    "cultural",
+    "hanging"
+   ],
+   "url": "https://polyhaven.com/a/brass_diya_lantern"
+  },
+  "ph_calathea_orbifolia_01": {
+   "attribution": false,
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 1876209,
+   "category": "prop/plants",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/calathea_orbifolia_01/calathea_orbifolia_01.gltf",
+    "models/polyhaven/calathea_orbifolia_01/textures/calathea_orbifolia_01_arm_1k.jpg",
+    "models/polyhaven/calathea_orbifolia_01/textures/calathea_orbifolia_01_diff_1k.jpg",
+    "models/polyhaven/calathea_orbifolia_01/calathea_orbifolia_01.bin",
+    "models/polyhaven/calathea_orbifolia_01/textures/calathea_orbifolia_01_nor_gl_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 16688,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "calathea_orbifolia_01",
+   "tags": [
+    "nature",
+    "bush",
+    "leaf",
+    "shrub",
+    "green",
+    "leaves",
+    "forest",
+    "plant",
+    "jungle",
+    "outdoor"
+   ],
+   "url": "https://polyhaven.com/a/calathea_orbifolia_01"
+  },
+  "ph_cannon_01": {
+   "attribution": false,
+   "author": "Yann Kervran, James Ray Cock",
+   "bytes": 4061647,
+   "category": "prop/props",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/cannon_01/cannon_01.gltf",
+    "models/polyhaven/cannon_01/textures/cannon_01_nor_gl_1k.jpg",
+    "models/polyhaven/cannon_01/textures/cannon_01_diff_1k.jpg",
+    "models/polyhaven/cannon_01/textures/cannon_01_arm_1k.jpg",
+    "models/polyhaven/cannon_01/cannon_01.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 41444,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "cannon_01",
+   "tags": [
+    "cannon",
+    "gun",
+    "gunpowder",
+    "pirates",
+    "cove",
+    "barrel",
+    "old",
+    "wooden",
+    "prop",
+    "cast iron"
+   ],
+   "url": "https://polyhaven.com/a/cannon_01"
+  },
+  "ph_cheesebox_01": {
+   "attribution": false,
+   "author": "Gabriel Radić",
+   "bytes": 493852,
+   "category": "prop/props",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/CheeseBox_01/CheeseBox_01.gltf",
+    "models/polyhaven/CheeseBox_01/textures/CheeseBox_01_diff_1k.jpg",
+    "models/polyhaven/CheeseBox_01/CheeseBox_01.bin",
+    "models/polyhaven/CheeseBox_01/textures/CheeseBox_01_arm_1k.jpg",
+    "models/polyhaven/CheeseBox_01/textures/CheeseBox_01_nor_gl_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 884,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "CheeseBox_01",
+   "tags": [
+    "box",
+    "wood",
+    "storage",
+    "crate",
+    "wooden",
+    "vintage",
+    "farmhouse",
+    "aged",
+    "distressed",
+    "weathered"
+   ],
+   "url": "https://polyhaven.com/a/CheeseBox_01"
+  },
+  "ph_chinese_armchair": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 1703306,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/chinese_armchair/chinese_armchair.gltf",
+    "models/polyhaven/chinese_armchair/textures/chinese_armchair_arm_1k.jpg",
+    "models/polyhaven/chinese_armchair/textures/chinese_armchair_nor_gl_1k.jpg",
+    "models/polyhaven/chinese_armchair/chinese_armchair.bin",
+    "models/polyhaven/chinese_armchair/textures/chinese_armchair_diff_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 2675,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "chinese_armchair",
+   "tags": [
+    "vintage",
+    "antique",
+    "ornate",
+    "chinese",
+    "asian",
+    "varnished",
+    "elegant",
+    "wooden",
+    "traditional"
+   ],
+   "url": "https://polyhaven.com/a/chinese_armchair"
+  },
+  "ph_chinese_cabinet": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 2341063,
+   "category": "prop/shelves",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/chinese_cabinet/chinese_cabinet.gltf",
+    "models/polyhaven/chinese_cabinet/textures/chinese_cabinet_diff_1k.jpg",
+    "models/polyhaven/chinese_cabinet/textures/chinese_cabinet_nor_gl_1k.jpg",
+    "models/polyhaven/chinese_cabinet/textures/chinese_cabinet_arm_1k.jpg",
+    "models/polyhaven/chinese_cabinet/chinese_cabinet.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 15668,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "chinese_cabinet",
+   "tags": [
+    "old",
+    "wooden",
+    "vintage",
+    "antique",
+    "ornate",
+    "traditional",
+    "asian",
+    "elegant",
+    "ornamental"
+   ],
+   "url": "https://polyhaven.com/a/chinese_cabinet"
+  },
+  "ph_chinese_commode": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 1910253,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/chinese_commode/chinese_commode.gltf",
+    "models/polyhaven/chinese_commode/textures/chinese_commode_diff_1k.jpg",
+    "models/polyhaven/chinese_commode/textures/chinese_commode_nor_gl_1k.jpg",
+    "models/polyhaven/chinese_commode/chinese_commode.bin",
+    "models/polyhaven/chinese_commode/textures/chinese_commode_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 6775,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "chinese_commode",
+   "tags": [
+    "vintage",
+    "antique",
+    "wooden",
+    "ornate",
+    "asian",
+    "traditional",
+    "cabinet"
+   ],
+   "url": "https://polyhaven.com/a/chinese_commode"
+  },
+  "ph_clipboard": {
+   "attribution": false,
+   "author": "ProgrammerOnCoffee",
+   "bytes": 1786921,
+   "category": "prop/collection: project_lighthouse",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/clipboard/clipboard.gltf",
+    "models/polyhaven/clipboard/textures/clipboard_nor_gl_1k.jpg",
+    "models/polyhaven/clipboard/textures/clipboard_diff_1k.jpg",
+    "models/polyhaven/clipboard/textures/clipboard_arm_1k.jpg",
+    "models/polyhaven/clipboard/clipboard.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 6176,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "clipboard",
+   "tags": [
+    "writing",
+    "desk",
+    "stationery",
+    "metal",
+    "scratched"
+   ],
+   "url": "https://polyhaven.com/a/clipboard"
+  },
+  "ph_combination_wrench": {
+   "attribution": false,
+   "author": "BKS",
+   "bytes": 1456881,
+   "category": "prop/collection: project_lighthouse",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/combination_wrench/combination_wrench.gltf",
+    "models/polyhaven/combination_wrench/textures/combination_wrench_nor_gl_1k.jpg",
+    "models/polyhaven/combination_wrench/textures/combination_wrench_diff_1k.jpg",
+    "models/polyhaven/combination_wrench/textures/combination_wrench_arm_1k.jpg",
+    "models/polyhaven/combination_wrench/combination_wrench.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 1986,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "combination_wrench",
+   "tags": [
+    "garage",
+    "workshop",
+    "construction",
+    "scratched"
+   ],
+   "url": "https://polyhaven.com/a/combination_wrench"
+  },
+  "ph_concrete_road_barrier_02": {
+   "attribution": false,
+   "author": "Amal Kumar",
+   "bytes": 2928100,
+   "category": "prop/industrial",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/concrete_road_barrier_02/concrete_road_barrier_02.gltf",
+    "models/polyhaven/concrete_road_barrier_02/concrete_road_barrier_02.bin",
+    "models/polyhaven/concrete_road_barrier_02/textures/concrete_road_barrier_02_arm_1k.jpg",
+    "models/polyhaven/concrete_road_barrier_02/textures/concrete_road_barrier_02_nor_gl_1k.jpg",
+    "models/polyhaven/concrete_road_barrier_02/textures/concrete_road_barrier_02_diff_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 42578,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "concrete_road_barrier_02",
+   "tags": [
+    "road barrier",
+    "traffic barrier",
+    "safety barrier",
+    "wall",
+    "road",
+    "road block",
+    "blockade"
+   ],
+   "url": "https://polyhaven.com/a/concrete_road_barrier_02"
+  },
+  "ph_dandelion_01": {
+   "attribution": false,
+   "author": "Rob Tuytel, Rico Cilliers",
+   "bytes": 3099944,
+   "category": "prop/plants",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/dandelion_01/dandelion_01.gltf",
+    "models/polyhaven/dandelion_01/dandelion_01.bin",
+    "models/polyhaven/dandelion_01/textures/dandelion_01_nor_gl_1k.jpg",
+    "models/polyhaven/dandelion_01/textures/dandelion_01_diff_1k.jpg",
+    "models/polyhaven/dandelion_01/textures/dandelion_01_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 64099,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "dandelion_01",
+   "tags": [
+    "plant",
+    "nature",
+    "green",
+    "shrub",
+    "outdoor",
+    "leaf",
+    "bush",
+    "botany",
+    "field",
+    "flower"
+   ],
+   "url": "https://polyhaven.com/a/dandelion_01"
+  },
+  "ph_desk_lamp_arm_01": {
+   "attribution": false,
+   "author": "Yann Kervran, Kuutti Siitonen",
+   "bytes": 2875984,
+   "category": "prop/lighting",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.gltf",
+    "models/polyhaven/desk_lamp_arm_01/textures/desk_lamp_arm_01_nor_gl_1k.jpg",
+    "models/polyhaven/desk_lamp_arm_01/textures/desk_lamp_arm_01_arm_1k.jpg",
+    "models/polyhaven/desk_lamp_arm_01/textures/desk_lamp_arm_01_diff_1k.jpg",
+    "models/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 25710,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "desk_lamp_arm_01",
+   "tags": [
+    "industrial",
+    "lamp",
+    "mounted",
+    "fixed",
+    "desk",
+    "table",
+    "light",
+    "arm"
+   ],
+   "url": "https://polyhaven.com/a/desk_lamp_arm_01"
+  },
+  "ph_dining_chair_02": {
+   "attribution": false,
+   "author": "James Ray Cock",
+   "bytes": 921075,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/dining_chair_02/dining_chair_02.gltf",
+    "models/polyhaven/dining_chair_02/dining_chair_02.bin",
+    "models/polyhaven/dining_chair_02/textures/dining_chair_02_nor_gl_1k.jpg",
+    "models/polyhaven/dining_chair_02/textures/dining_chair_02_diff_1k.jpg",
+    "models/polyhaven/dining_chair_02/textures/dining_chair_02_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 22013,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "dining_chair_02",
+   "tags": [
+    "modern",
+    "chair",
+    "seat",
+    "dining",
+    "fancy",
+    "leather"
+   ],
+   "url": "https://polyhaven.com/a/dining_chair_02"
+  },
+  "ph_drain_cleaner": {
+   "attribution": false,
+   "author": "James Ray Cock",
+   "bytes": 1647299,
+   "category": "prop/industrial",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/drain_cleaner/drain_cleaner.gltf",
+    "models/polyhaven/drain_cleaner/textures/drain_cleaner_nor_gl_1k.jpg",
+    "models/polyhaven/drain_cleaner/textures/drain_cleaner_diff_1k.jpg",
+    "models/polyhaven/drain_cleaner/drain_cleaner.bin",
+    "models/polyhaven/drain_cleaner/textures/drain_cleaner_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4338,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "drain_cleaner",
+   "tags": [
+    "workshop",
+    "garage",
+    "bathroom",
+    "cleaning",
+    "cleaning supplies",
+    "toilet",
+    "household",
+    "maintenance",
+    "plumbing",
+    "cleaner"
+   ],
+   "url": "https://polyhaven.com/a/drain_cleaner"
+  },
+  "ph_gothicbed_01": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 1155213,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/GothicBed_01/GothicBed_01.gltf",
+    "models/polyhaven/GothicBed_01/textures/GothicBed_01_diff_1k.jpg",
+    "models/polyhaven/GothicBed_01/textures/GothicBed_01_nor_gl_1k.jpg",
+    "models/polyhaven/GothicBed_01/GothicBed_01.bin",
+    "models/polyhaven/GothicBed_01/textures/GothicBed_01_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 18741,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "GothicBed_01",
+   "tags": [
+    "vintage",
+    "gothic",
+    "furniture",
+    "bed",
+    "wood",
+    "decorative"
+   ],
+   "url": "https://polyhaven.com/a/GothicBed_01"
+  },
+  "ph_gothiccabinet_01": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 1015446,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/GothicCabinet_01/GothicCabinet_01.gltf",
+    "models/polyhaven/GothicCabinet_01/GothicCabinet_01.bin",
+    "models/polyhaven/GothicCabinet_01/textures/GothicCabinet_01_nor_gl_1k.jpg",
+    "models/polyhaven/GothicCabinet_01/textures/GothicCabinet_01_diff_1k.jpg",
+    "models/polyhaven/GothicCabinet_01/textures/GothicCabinet_01_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 12170,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "GothicCabinet_01",
+   "tags": [
+    "vintage",
+    "wood",
+    "gothic",
+    "furniture",
+    "table",
+    "shelf",
+    "decorative"
+   ],
+   "url": "https://polyhaven.com/a/GothicCabinet_01"
+  },
+  "ph_greenchair_01": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 608044,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/GreenChair_01/GreenChair_01.gltf",
+    "models/polyhaven/GreenChair_01/textures/GreenChair_01_arm_1k.jpg",
+    "models/polyhaven/GreenChair_01/textures/GreenChair_01_nor_gl_1k.jpg",
+    "models/polyhaven/GreenChair_01/textures/GreenChair_01_diff_1k.jpg",
+    "models/polyhaven/GreenChair_01/GreenChair_01.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4213,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "GreenChair_01",
+   "tags": [
+    "vintage",
+    "wood",
+    "gothic",
+    "furniture",
+    "chair",
+    "fabric",
+    "decorative"
+   ],
+   "url": "https://polyhaven.com/a/GreenChair_01"
+  },
+  "ph_lantern_01": {
+   "attribution": false,
+   "author": "Rajil Jose Macatangay",
+   "bytes": 1420416,
+   "category": "prop/props",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/Lantern_01/Lantern_01.gltf",
+    "models/polyhaven/Lantern_01/textures/Lantern_01_brass_arm_1k.jpg",
+    "models/polyhaven/Lantern_01/Lantern_01.bin",
+    "models/polyhaven/Lantern_01/textures/Lantern_01_brass_nor_gl_1k.jpg",
+    "models/polyhaven/Lantern_01/textures/Lantern_01_brass_diff_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 33902,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "Lantern_01",
+   "tags": [
+    "prop",
+    "metal",
+    "glass",
+    "lantern",
+    "antique",
+    "vintage",
+    "hurricane",
+    "lamp",
+    "bronze",
+    "oldfashioned"
+   ],
+   "url": "https://polyhaven.com/a/Lantern_01"
+  },
+  "ph_megaphone_01": {
+   "attribution": false,
+   "author": "Ethan Simon-Law",
+   "bytes": 776159,
+   "category": "prop/props",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/Megaphone_01/Megaphone_01.gltf",
+    "models/polyhaven/Megaphone_01/textures/Megaphone_01_arm_1k.jpg",
+    "models/polyhaven/Megaphone_01/textures/Megaphone_01_diff_1k.jpg",
+    "models/polyhaven/Megaphone_01/Megaphone_01.bin",
+    "models/polyhaven/Megaphone_01/textures/Megaphone_01_nor_gl_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 15814,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "Megaphone_01",
+   "tags": [
+    "plastic",
+    "megaphone",
+    "device",
+    "audio",
+    "amplifier",
+    "loudspeaker",
+    "announcement"
+   ],
+   "url": "https://polyhaven.com/a/Megaphone_01"
+  },
+  "ph_ottoman_01": {
+   "attribution": false,
+   "author": "Caspian Fortune",
+   "bytes": 652112,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/Ottoman_01/Ottoman_01.gltf",
+    "models/polyhaven/Ottoman_01/textures/Ottoman_01_arm_1k.jpg",
+    "models/polyhaven/Ottoman_01/Ottoman_01.bin",
+    "models/polyhaven/Ottoman_01/textures/Ottoman_01_diff_1k.jpg",
+    "models/polyhaven/Ottoman_01/textures/Ottoman_01_nor_gl_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4240,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "Ottoman_01",
+   "tags": [
+    "furniture",
+    "leather",
+    "chair",
+    "fabric",
+    "ottoman",
+    "upholstery",
+    "interior design",
+    "living room",
+    "lounge"
+   ],
+   "url": "https://polyhaven.com/a/Ottoman_01"
+  },
+  "ph_rockingchair_01": {
+   "attribution": false,
+   "author": "Jorge Camacho",
+   "bytes": 804765,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/Rockingchair_01/Rockingchair_01.gltf",
+    "models/polyhaven/Rockingchair_01/textures/Rockingchair_01_diff_1k.jpg",
+    "models/polyhaven/Rockingchair_01/textures/Rockingchair_01_nor_gl_1k.jpg",
+    "models/polyhaven/Rockingchair_01/textures/Rockingchair_01_arm_1k.jpg",
+    "models/polyhaven/Rockingchair_01/Rockingchair_01.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 11866,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "Rockingchair_01",
+   "tags": [
+    "chair",
+    "vintage",
+    "prop",
+    "wood",
+    "furniture",
+    "rocking chair",
+    "rocking",
+    "decorative",
+    "curved legs",
+    "traditional"
+   ],
+   "url": "https://polyhaven.com/a/Rockingchair_01"
+  },
+  "ph_schoolchair_01": {
+   "attribution": false,
+   "author": "Ethan Place",
+   "bytes": 484723,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/SchoolChair_01/SchoolChair_01.gltf",
+    "models/polyhaven/SchoolChair_01/textures/SchoolChair_01_nor_gl_1k.jpg",
+    "models/polyhaven/SchoolChair_01/textures/SchoolChair_01_diff_1k.jpg",
+    "models/polyhaven/SchoolChair_01/textures/SchoolChair_01_arm_1k.jpg",
+    "models/polyhaven/SchoolChair_01/SchoolChair_01.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 5072,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "SchoolChair_01",
+   "tags": [
+    "prop",
+    "furniture",
+    "metal",
+    "plastic",
+    "chair",
+    "school"
+   ],
+   "url": "https://polyhaven.com/a/SchoolChair_01"
+  },
+  "ph_schooldesk_01": {
+   "attribution": false,
+   "author": "Ethan Place",
+   "bytes": 421623,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/SchoolDesk_01/SchoolDesk_01.gltf",
+    "models/polyhaven/SchoolDesk_01/textures/SchoolDesk_01_diff_1k.jpg",
+    "models/polyhaven/SchoolDesk_01/textures/SchoolDesk_01_nor_gl_1k.jpg",
+    "models/polyhaven/SchoolDesk_01/textures/SchoolDesk_01_arm_1k.jpg",
+    "models/polyhaven/SchoolDesk_01/SchoolDesk_01.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4162,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "SchoolDesk_01",
+   "tags": [
+    "table",
+    "school",
+    "desk",
+    "wood",
+    "metal",
+    "classroom",
+    "student",
+    "single-seat",
+    "school furniture",
+    "storage-shelf"
+   ],
+   "url": "https://polyhaven.com/a/SchoolDesk_01"
+  },
+  "ph_sofa_01": {
+   "attribution": false,
+   "author": "Kirill Sannikov",
+   "bytes": 517935,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/Sofa_01/Sofa_01.gltf",
+    "models/polyhaven/Sofa_01/textures/Sofa_01_diff_1k.jpg",
+    "models/polyhaven/Sofa_01/textures/Sofa_01_nor_gl_1k.jpg",
+    "models/polyhaven/Sofa_01/Sofa_01.bin",
+    "models/polyhaven/Sofa_01/textures/Sofa_01_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 4101,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "Sofa_01",
+   "tags": [
+    "wood",
+    "prop",
+    "furniture",
+    "vintage",
+    "gothic",
+    "chair",
+    "couch",
+    "victorian",
+    "decorative"
+   ],
+   "url": "https://polyhaven.com/a/Sofa_01"
+  },
+  "ph_wetfloorsign_01": {
+   "attribution": false,
+   "author": "Fran Calvente",
+   "bytes": 266447,
+   "category": "prop/props",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/WetFloorSign_01/WetFloorSign_01.gltf",
+    "models/polyhaven/WetFloorSign_01/textures/WetFloorSign_01_arm_1k.jpg",
+    "models/polyhaven/WetFloorSign_01/textures/WetFloorSign_01_nor_gl_1k.jpg",
+    "models/polyhaven/WetFloorSign_01/textures/WetFloorSign_01_diff_1k.jpg",
+    "models/polyhaven/WetFloorSign_01/WetFloorSign_01.bin"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 228,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "WetFloorSign_01",
+   "tags": [
+    "prop",
+    "plastic",
+    "sign",
+    "safety",
+    "caution",
+    "warning",
+    "yellow",
+    "hazard",
+    "slippery",
+    "slippery when wet"
+   ],
+   "url": "https://polyhaven.com/a/WetFloorSign_01"
+  },
+  "ph_woodenchair_01": {
+   "attribution": false,
+   "author": "Jake Mobley",
+   "bytes": 1079531,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/WoodenChair_01/WoodenChair_01.gltf",
+    "models/polyhaven/WoodenChair_01/textures/WoodenChair_01_nor_gl_1k.jpg",
+    "models/polyhaven/WoodenChair_01/textures/WoodenChair_01_arm_1k.jpg",
+    "models/polyhaven/WoodenChair_01/WoodenChair_01.bin",
+    "models/polyhaven/WoodenChair_01/textures/WoodenChair_01_diff_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 19992,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "WoodenChair_01",
+   "tags": [
+    "wood",
+    "prop",
+    "vintage",
+    "furniture",
+    "chair",
+    "gothic",
+    "victorian",
+    "decorative"
+   ],
+   "url": "https://polyhaven.com/a/WoodenChair_01"
+  },
+  "ph_woodentable_01": {
+   "attribution": false,
+   "author": "Ethan Place",
+   "bytes": 554348,
+   "category": "prop/furniture",
+   "commercial": true,
+   "files": [
+    "models/polyhaven/WoodenTable_01/WoodenTable_01.gltf",
+    "models/polyhaven/WoodenTable_01/WoodenTable_01.bin",
+    "models/polyhaven/WoodenTable_01/textures/WoodenTable_01_nor_gl_1k.jpg",
+    "models/polyhaven/WoodenTable_01/textures/WoodenTable_01_diff_1k.jpg",
+    "models/polyhaven/WoodenTable_01/textures/WoodenTable_01_arm_1k.jpg"
+   ],
+   "kind": "gltf",
+   "licence": "CC0 1.0",
+   "polycount": 952,
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "WoodenTable_01",
+   "tags": [
+    "vintage",
+    "wood",
+    "prop",
+    "table",
+    "school",
+    "desk",
+    "old",
+    "worn"
+   ],
+   "url": "https://polyhaven.com/a/WoodenTable_01"
+  },
+  "plaster_wall": {
+   "attribution": false,
+   "author": "Dimitrios Savva, Rico Cilliers",
+   "bytes": 458178,
+   "category": "material/wall",
+   "commercial": true,
+   "files": [
+    "materials/plaster_wall/color.jpg",
+    "materials/plaster_wall/normal.jpg",
+    "materials/plaster_wall/rough.jpg",
+    "materials/plaster_wall/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "beige_wall_001",
+   "tags": [
+    "plaster",
+    "wall",
+    "interior"
+   ],
+   "url": "https://polyhaven.com/a/beige_wall_001"
+  },
+  "road_asphalt": {
+   "attribution": false,
+   "author": "Rob Tuytel",
+   "bytes": 3049197,
+   "category": "material/road",
+   "commercial": true,
+   "files": [
+    "materials/road_asphalt/color.jpg",
+    "materials/road_asphalt/normal.jpg",
+    "materials/road_asphalt/rough.jpg",
+    "materials/road_asphalt/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "asphalt_02",
+   "tags": [
+    "asphalt",
+    "road",
+    "street"
+   ],
+   "url": "https://polyhaven.com/a/asphalt_02"
+  },
+  "road_asphalt_snow": {
+   "attribution": false,
+   "author": "eye-candy.xyz",
+   "bytes": 3955490,
+   "category": "material/road",
+   "commercial": true,
+   "files": [
+    "materials/road_asphalt_snow/color.jpg",
+    "materials/road_asphalt_snow/normal.jpg",
+    "materials/road_asphalt_snow/rough.jpg",
+    "materials/road_asphalt_snow/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "asphalt_snow",
+   "tags": [
+    "asphalt",
+    "snow",
+    "winter",
+    "road"
+   ],
+   "url": "https://polyhaven.com/a/asphalt_snow"
+  },
+  "roof_shingles": {
+   "attribution": false,
+   "author": "Rob Tuytel",
+   "bytes": 1522965,
+   "category": "material/roof",
+   "commercial": true,
+   "files": [
+    "materials/roof_shingles/color.jpg",
+    "materials/roof_shingles/normal.jpg",
+    "materials/roof_shingles/rough.jpg",
+    "materials/roof_shingles/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "roof_tiles_14",
+   "tags": [
+    "roof",
+    "tiles",
+    "house"
+   ],
+   "url": "https://polyhaven.com/a/roof_tiles_14"
+  },
+  "sidewalk_concrete": {
+   "attribution": false,
+   "author": "Charlotte Baglioni",
+   "bytes": 3453308,
+   "category": "material/ground",
+   "commercial": true,
+   "files": [
+    "materials/sidewalk_concrete/color.jpg",
+    "materials/sidewalk_concrete/normal.jpg",
+    "materials/sidewalk_concrete/rough.jpg",
+    "materials/sidewalk_concrete/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "concrete_pavement",
+   "tags": [
+    "concrete",
+    "pavement",
+    "sidewalk"
+   ],
+   "url": "https://polyhaven.com/a/concrete_pavement"
+  },
+  "snow_ground": {
+   "attribution": false,
+   "author": "Rob Tuytel",
+   "bytes": 1843276,
+   "category": "material/ground",
+   "commercial": true,
+   "files": [
+    "materials/snow_ground/color.jpg",
+    "materials/snow_ground/normal.jpg",
+    "materials/snow_ground/rough.jpg",
+    "materials/snow_ground/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "snow_02",
+   "tags": [
+    "snow",
+    "winter",
+    "ground"
+   ],
+   "url": "https://polyhaven.com/a/snow_02"
+  },
+  "wood_floor": {
+   "attribution": false,
+   "author": "Dimitrios Savva",
+   "bytes": 2378777,
+   "category": "material/floor",
+   "commercial": true,
+   "files": [
+    "materials/wood_floor/color.jpg",
+    "materials/wood_floor/normal.jpg",
+    "materials/wood_floor/rough.jpg",
+    "materials/wood_floor/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "wood_floor",
+   "tags": [
+    "wood",
+    "floor",
+    "interior"
+   ],
+   "url": "https://polyhaven.com/a/wood_floor"
+  },
+  "wood_siding": {
+   "attribution": false,
+   "author": "Rob Tuytel",
+   "bytes": 625034,
+   "category": "material/wall",
+   "commercial": true,
+   "files": [
+    "materials/wood_siding/color.jpg",
+    "materials/wood_siding/normal.jpg",
+    "materials/wood_siding/rough.jpg",
+    "materials/wood_siding/ao.jpg"
+   ],
+   "kind": "pbr_material",
+   "licence": "CC0 1.0",
+   "resolution": "1k",
+   "source": "polyhaven",
+   "source_id": "wood_planks_grey",
+   "tags": [
+    "wood",
+    "siding",
+    "house"
+   ],
+   "url": "https://polyhaven.com/a/wood_planks_grey"
+  }
+ },
+ "sources": {
+  "ambientcg": {
+   "attribution": false,
+   "checked": "2026-12-15",
+   "commercial": true,
+   "licence": "CC0 1.0",
+   "licence_url": "https://docs.ambientcg.com/license/",
+   "url": "https://ambientcg.com"
+  },
+  "polyhaven": {
+   "attribution": false,
+   "checked": "2026-12-15",
+   "commercial": true,
+   "licence": "CC0 1.0",
+   "licence_url": "https://polyhaven.com/license",
+   "url": "https://polyhaven.com"
+  }
+ }
+}
