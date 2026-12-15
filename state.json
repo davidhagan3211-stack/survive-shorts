@@ -5293,7 +5293,9 @@
     "blob": "xO9ut82GXkZqfzhFsnW19NDaZXVd8aJ32i0HVHHB5vzBo0JS1_a7NvuLyBR7k2E_trqPfAIS92emYriMHhcxWRIoudu0u_L6287D3PoxV7K_u8jX43YCgOQcxWZyTzUYVrK3n8OFLQTq54NPp6z8B1ru-mnN3PymIOzCJDYPwNDdSaMorbo-3Z5IgvVC44uUCy-nlKM0gLtafS8"
    },
    "test_video_id": "K8ndgT5ffIw",
-   "private_test_ok": true
+   "private_test_ok": true,
+   "public_check": "ok",
+   "unlisted_test_video_id": "YAkKvwcW2z0"
   }
  },
  "migrations": [
