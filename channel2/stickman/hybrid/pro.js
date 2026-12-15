@@ -289,8 +289,8 @@ export function flashers(g, o = {}) {
 }
 // a tow chain from a to b (world points), sagging; o.links per metre
 export function chain(scene, a, b, o = {}) {
-  const g = new THREE.Group(), d = b.clone().sub(a), n = Math.max(4, Math.round(d.length() * (o.per ?? 9))), mat = new THREE.MeshStandardMaterial({ color: 0x8a8d92, roughness: 0.35, metalness: 0.9 });
-  const geo = new THREE.TorusGeometry(0.05, 0.014, 6, 12);
+  const g = new THREE.Group(), d = b.clone().sub(a), n = Math.max(4, Math.round(d.length() * (o.per ?? 9))), mat = new THREE.MeshStandardMaterial({ color: o.color ?? 0x8a8d92, roughness: 0.35, metalness: 0.9, emissive: o.glow ?? 0x000000 });
+  const k = o.size ?? 1, geo = new THREE.TorusGeometry(0.05 * k, 0.014 * k, 6, 12);   // o.size: link scale (2 = a heavy tow chain)
   for (let i = 0; i <= n; i++) { const u = i / n, p = a.clone().lerp(b, u); p.y -= (o.sag ?? 0.25) * 4 * u * (1 - u);
     const l = new THREE.Mesh(geo, mat); l.position.copy(p); l.lookAt(b.x, p.y, b.z); l.rotateY(PI / 2); if (i % 2) l.rotateX(PI / 2); l.scale.set(1.5, 1, 1); l.castShadow = true; g.add(l); }
   scene.add(g); return g;

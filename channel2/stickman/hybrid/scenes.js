@@ -31,20 +31,21 @@ async function day(kind, o = {}) {
 
 // ---------- the main crossroads (night): main street along z, cross street along x ----------
 async function crossroads(o = {}) {
-  P.street(scene, { len: 170, wid: 10, gap: [-6.5, 6.5], seed: 3 });
-  P.street(scene, { len: 170, wid: 10, gap: [-6.5, 6.5], rot: PI / 2, seed: 8 });
+  const road = { road: 'snow_ground', roadTint: 0xe8edf5 };   // unploughed: the robot froze, so the roads stay white
+  P.street(scene, { len: 170, wid: 10, gap: [-6.5, 6.5], seed: 3, ...road });
+  P.street(scene, { len: 170, wid: 10, gap: [-6.5, 6.5], rot: PI / 2, seed: 8, ...road });
   const lit = o.lit ?? [0, 1, 2, 3];
   for (const [i, [x, z, f, wood, col]] of [[-14, -15, 1, 1, 0xc9d3dc], [14, -17, -1, 0, 0xffffff], [-14, 15, 1, 0, 0xffffff], [14, 16, -1, 1, 0xb9c6b0],
     [-14, 31, 1, 1, 0xe0d6c4], [14, 33, -1, 0, 0xffffff], [-14, -31, 1, 0, 0xffffff], [14, -33, -1, 1, 0xc9d3dc]].entries())
     P.house(scene, x, z, { face: f, wood: !!wood, color: col, lit: lit.includes(i) ? undefined : false });
-  for (const [x, z, s] of [[-6.6, -8, 1], [6.6, 8, -1], [6.6, -8, -1], [-6.6, 8, 1], [-6.6, 26, 1], [6.6, -26, -1]].filter((_, i) => !(o.skipLamps || []).includes(i))) P.lamp(scene, x, z, { side: s, shadow: Math.abs(z) < 10 });
+  for (const [x, z, s] of [[-6.6, -8, 1], [6.6, 8, -1], [6.6, -8, -1], [-6.6, 8, 1], [-6.6, 26, 1], [6.6, -26, -1]].filter((_, i) => !(o.skipLamps || []).includes(i))) P.lamp(scene, x, z, { side: s, shadow: Math.abs(z) < 10, color: 0xfff0e2, k: 95 });
   for (const [x, z] of [[-24, -9], [22, -12], [-30, 10], [36, 15]]) await P.tree(scene, x, z, { bare: true, len: 7, ry: x, tint: 0x8a8580 });
 }
 async function robotAt(x, z, ry, text = 'ERROR', o = {}) {
   const r = await P.robotPlough({ text, ...o }); add(r, x, 0, z, ry); shadowUnder(r, 0.85); TICK.push(t => r.userData.tick(t)); return r;
 }
 async function ambulance(x, z, ry, o = {}) {
-  const a = await veh('veh_ambulance_us', x, z, ry, 6.6); const fl = P.flashers(a, { k: o.k ?? 16, meshes: false, colors: [0xff1a1a, 0x2a6aff] }); TICK.push(fl);
+  const a = await veh('veh_ambulance_us', x, z, ry, 6.6); const fl = P.flashers(a, { k: o.k ?? 8, range: 9, meshes: false, colors: [0xff1a1a, 0x2a6aff] }); TICK.push(fl);
   if (o.lights !== false) P.headlights(a, a, V(0, 0.9, 3.3), { k: 60, half: 0.7, dir: V(0, -1.6, 20), lateral: 'x' });
   return a;
 }
@@ -56,24 +57,24 @@ const SCENES = {
   async overhead(o = {}) {
     const v = o.view || 'hook';
     if (v === 'hook') cam(V(-2.0, 2.4, 26), V(0.9, 1.8, 4), 46);
-    if (v === 'doors') cam(V(4.6, 1.45, 18.6), V(2.3, 1.55, 13.8), 42);
+    if (v === 'doors') cam(V(o.cx ?? 4.3, o.cy ?? 2.3, o.cz ?? 19.4), V(2.4, o.ly ?? 1.0, 13.8), 46);
     if (v === 'wide') cam(V(8, 8.5, 27), V(0.5, 1, 5), 46);
     if (v === '3am') cam(V(7.8, 1.6, 21), V(-0.8, 2.0, 4), 44);
     await night(); await crossroads();
     await robotAt(0, 0, PI / 2 - 0.22);
     const amb = v !== 'wide';
     if (amb) await ambulance(2.4, 10.6, PI);
-    await veh('veh_citybus', 2.4, amb ? 23.5 : 11.5, PI, 12);
+    await veh('veh_citybus', 2.4, amb ? 26 : 11.5, PI, 12);
     await veh('veh_citybus', 15.5, -2.4, -PI / 2, 12);
     if (v === 'wide') { await veh('veh_taxi', 2.4, 22, PI, 4.6); await veh('veh_school_bus', 2.4, 31, PI, 11); }
-    else await veh('veh_taxi', 2.4, 31.5, PI, 4.6);
+    else await veh('veh_taxi', 2.4, 34.5, PI, 4.6);
     blizzard(3200, 16, [-3, 0]);
   },
   // the first blizzard: the robot drives up the main street (drive), then freezes sideways at the crossroads (freeze)
   async blizzard(o = {}) {
     const v = o.view || 'drive';
     if (v === 'drive') cam(V(3.4, 1.8, 3), V(-1.6, 1.7, -12), 46); else cam(V(6, 2.2, 12.5), V(0, 1.7, 0), 44);
-    await night({ fog: 0.03 }); await crossroads();
+    await night({ fog: 0.03, exp: 1.25, hemi: 0.6 }); await crossroads();
     if (v === 'drive') { const r = await robotAt(-2.4, -15, 0, 'AUTO'); P.headlights(r, r, V(0, 1.0, r.userData.front), { k: 90, dir: V(0, -1.6, 20), lateral: 'x' });
       TICK.push(t => { r.position.z = -15 + t * 2.4; }); }
     else { const r = await robotAt(-1.2, -1.5, 0, 'AUTO');
@@ -94,13 +95,17 @@ const SCENES = {
   // dawn: the last street at sunrise, the old plough clearing it, snow banks, the town open
   async plough(o = {}) {
     if (o.dawn) return dawnStreet(o);
-    cam(V(31.5, 3.8, 6.4), V(15, 1.6, -2.2), 54);
+    cam(V(o.cx ?? 19, o.cy ?? 4.5, o.cz ?? 13), V(o.lx ?? 10.4, 1.3, -2.4), o.cf ?? 62);
     await night({ hemi: 0.5 }); await crossroads();
     const r = await robotAt(6.0, -2.4, PI / 2); const t0 = r.position.x;
-    const gapX = 6.0 + r.userData.front + 4.2 + 4.1; const pl = await P.plowTruck(); add(pl, gapX, 0, -2.4, PI / 2); const sh = shadowUnder(pl, 0.85);
+    const gapX = 6.0 + r.userData.front + (o.gap ?? 3.0) + 4.1; const pl = await P.plowTruck(); add(pl, gapX, 0, -2.4, PI / 2); const sh = shadowUnder(pl, 0.85);
     P.seat(pl, camera, { expr: 'happy', face: -1, view: 'side' });
     P.headlights(pl, pl, V(0, 1.3, pl.userData.front), { half: 0.85, dir: V(0, -2.2, 20), lateral: 'x' });
-    const tail = V(pl.position.x - 4.1, 0.75, -2.4), nose = V(6.0 + r.userData.front + 0.6, 0.7, -2.4), ch = P.chain(scene, nose, tail, { sag: 0.12 });
+    const tail = V(pl.position.x - 4.1 - 0.35, 0.8, -2.4), nose = V(6.0 + r.userData.front + 0.75, 0.75, -2.4), ch = P.chain(scene, nose, tail, { sag: 0.18, size: 2.2, color: 0xc8ccd2, glow: 0x202226 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0x2a2c30, roughness: 0.5, metalness: 0.7 }), hook = new THREE.MeshStandardMaterial({ color: 0xffc21a, roughness: 0.4, metalness: 0.4 });
+    const work = new THREE.PointLight(0xfff2e0, 10, 7, 1.6); work.position.set(tail.x + 0.6, 2.4, -2.4); ch.add(work);   // the plough's rear work lamp on the hitch
+    const hitch = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.18, 0.3), steel); hitch.position.set(tail.x + 0.25, 0.8, -2.4); ch.add(hitch);   // the plough's rear hitch
+    const eye = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 16), hook); eye.position.set(nose.x - 0.05, 0.75, -2.4); eye.rotation.y = PI / 2; ch.add(eye);   // the robot's yellow tow eye
     const amb = await ambulance(2.4, 10, PI);
     TICK.push(t => { const dx = t * 1.1; r.position.x = t0 + dx; pl.position.x = gapX + dx; ch.position.x = dx; sh.position.x = pl.position.x; amb.position.z = 10 - t * 7; });
     blizzard(2000, 14, [-1.5, 0]);
@@ -179,28 +184,30 @@ const SCENES = {
       g.fillStyle = '#2ecc71'; g.beginPath(); g.arc(w / 2, h * 0.82, w * 0.13, 0, 7); g.fill(); }, { lit: true, px: 2400 });
     scr.position.z = 0.0065; phone.add(scr); phone.position.y += 0.08;
     const gl = new THREE.PointLight(0x6aa8ff, 3, 3, 1.3); gl.position.set(ns.position.x + 0.1, 0.9, -1.4); scene.add(gl);
+    phone.visible = false; if (!o.up) gl.position.set(bt.min.x + 0.7, 1.05, (bt.min.z + bt.max.z) / 2 + 0.35);
     if (!o.up) TICK.push(t => { const on = (t % 1.0) < 0.55; phone.position.x = ns.position.x + 0.1 + (on ? Math.sin(t * 90) * 0.006 : 0); gl.intensity = on ? 4 : 2.5; });
     const nx = ns.position.x, nz = ns.position.z;
-    if (!o.up) cam(V(nx + 1.2, 1.4, nz + 4.0), V(nx + 0.5, 0.86, nz + 0.1), 50); else cam(V(bt.min.x + 0.9, 1.05, bt.max.z + 2.6), V(bt.min.x + 0.75, 0.95, bt.max.z), 44);
+    if (!o.up) cam(V(nx + 1.5, 1.5, nz + 5.0), V(nx + 0.75, 0.95, nz + 0.1), 50); else cam(V(bt.min.x + 1.65, 1.35, bt.max.z + 4.9), V(bt.min.x + 1.25, 1.0, bt.max.z), 46);
     if (o.up) { phone.visible = false; P.card(scene, { ch: P.OUTFIT.driver, x: bt.min.x + 0.75, y: 0.17, z: bt.max.z + 0.12, h: 1.75, pose: 'sit', expr: 'happy', prop: 'phoneEar', view: 'front', cam: camera, tint: 0xd8e0f6, shadow: false }); }
-    else P.card(scene, { ch: P.OUTFIT.driver, x: bt.min.x + 0.55, y: mat - 0.85, z: (bt.min.z + bt.max.z) / 2, h: 1.75, pose: { lean: -3, armN: [40, 100], armF: [-30, -60], legN: [6, 1], legF: [-6, -1] }, expr: 'surprised', view: 'front', crop: 0.62, cam: camera, tint: 0xd0daf4, shadow: false });
+    else P.card(scene, { ch: P.OUTFIT.driver, x: bt.min.x + 0.55, y: mat - 0.85, z: (bt.min.z + bt.max.z) / 2, h: 1.75, pose: { lean: -3, armN: [40, 100], armF: [-30, -60], legN: [6, 1], legF: [-6, -1] }, expr: 'surprised', view: 'front', crop: 0.62, prop: 'phone', cam: camera, tint: 0xd0daf4, shadow: false });
   },
   // sunrise at his red house: the robot ploughs HIS driveway; still: he stands on the porch with a mug, pointing it on
   async payoff(o = {}) {
-    if (o.still) cam(V(2.8, 1.9, -3.4), V(-5.2, 1.4, 3.8), 62); else cam(V(9, 3.2, 20), V(-4, 1.3, 3.5), 46);
+    if (o.still) cam(V(o.cx ?? 9, 2.1, o.cz ?? 4.2), V(-4.6, 1.3, o.lz ?? 3.0), o.cf ?? 61); else cam(V(11, 2.6, 10.5), V(-4, 1.6, 3.6), 46);
     await day('sunrise', { at: V(-4, 0, 3), box: 18, dir: V(14, 9, 26), sunDisc: [200, 30, 520, 18] });
     P.street(scene, { len: 170, wid: 9, x: 9, road: 'road_asphalt_snow', banks: true });
     const h = P.house(scene, -11, 0, { face: 1, wood: true, color: 0xc0392b, porch: true, lit: false, door: 0xf2efe6 });
     P.house(scene, -12, -20, { face: 1, wood: false, color: 0xffffff, lit: false }); P.house(scene, -12, 20, { face: 1, wood: true, color: 0xd8d2c4, lit: false });
     await P.tree(scene, -4, -6.5, { bare: true, len: 7, tint: 0x8a8580 }); await P.tree(scene, 22, -12, { bare: true, len: 8, tint: 0x8a8580 });
-    const dz = 6.4, x0 = -7.5, x1 = 4.3; P.driveway(scene, x0, x1, dz, 3.6);
-    const r = await robotAt(o.rx ?? (o.still ? -2.5 : -3.4), dz, PI / 2, 'READY'); const rx0 = r.position.x;
+    const dz = 4.7, x0 = -7.5, x1 = 4.3; P.driveway(scene, x0, x1, dz, 3.6);
+    const r = await robotAt(o.rx ?? (o.still ? -4.4 : -3.4), dz, PI / 2, 'READY', o.still ? { len: 6.2 } : {}); const rx0 = r.position.x;
     const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 3.6), P.pbr('snow_ground', { rep: [1, 1.4] })); sheet.rotation.x = -PI / 2; sheet.position.set(0, 0.15, dz); sheet.receiveShadow = true; scene.add(sheet);
     const pile = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, PI * 2, 0, PI / 2), P.pbr('snow_ground', { rep: [1, 1] })); pile.scale.set(0.5, 0.45, 2.0); pile.castShadow = pile.receiveShadow = true; scene.add(pile);
     const upd = x => { const f = x + r.userData.front + 0.65; sheet.scale.x = Math.max(0.01, x1 - f); sheet.position.x = (f + x1) / 2; pile.position.set(f + 0.1, 0.12, dz); };
-    upd(rx0); if (!o.still) TICK.push(t => { r.position.x = rx0 + t * 0.9; upd(r.position.x); });
+    upd(rx0); if (!o.still) { const spray = P.snow(scene, camera, 900, 1.0, { at: V(0, 0, 0), h: 1.4, fall: 1.4, wind: [1, 4], size: 0.07, color: 0xffffff, seed: 4 });
+      TICK.push(t => { r.position.x = rx0 + t * 0.9; upd(r.position.x); spray.position.set(r.position.x + r.userData.front + 0.6, 0.2, dz + 2.2); spray.tick(t); }); }
     const pe = h.userData.porchEdge;
-    P.card(scene, { ch: P.OUTFIT.driver, x: pe.x - (o.dx ?? 0.4), y: pe.y, z: pe.z + (o.dz ?? 1.2), h: 1.75, expr: 'happy', prop: 'mug', point: !!o.still, view: 'front', cam: camera });
+    P.card(scene, { ch: P.OUTFIT.driver, x: pe.x - (o.dx ?? 0.4), y: pe.y, z: pe.z + (o.dz ?? 1.0), h: 1.75, expr: 'happy', prop: 'mug', point: !!o.still, view: 'front', cam: camera });
   },
 };
 // the dawn street (shot "by sunrise"): the old plough finishing the last street, spray off the blade, banks, sun low
