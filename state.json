@@ -1561,7 +1561,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 70,
      "id": "i97",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797373066,
      "slot": null,
      "date": null
@@ -1575,7 +1575,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 66,
      "id": "i98",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797373066,
      "slot": null,
      "date": null
@@ -1589,7 +1589,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 62,
      "id": "i99",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797373066,
      "slot": null,
      "date": null
@@ -1603,7 +1603,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 58,
      "id": "i100",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797373066,
      "slot": null,
      "date": null
@@ -1873,7 +1873,8 @@
      "reason": "asked",
      "sent_at": 1797373066,
      "slot": null,
-     "date": null
+     "date": null,
+     "closed": "no reply: top-rated"
     }
    ],
    "episodes": {
