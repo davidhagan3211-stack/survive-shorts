@@ -1601,6 +1601,30 @@
    ],
    "url": "https://polyhaven.com/a/snow_02"
   },
+  "tree_fall": {
+   "attribution": true,
+   "author": "endlessvoidmc",
+   "bytes": 4783852,
+   "category": "nature",
+   "commercial": true,
+   "credit": "\"Tree Mesh full texture\" by endlessvoidmc (https://sketchfab.com/3d-models/tree-mesh-full-texture-caee7cbfada44a9ca78543a7e86a335c), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/tree_fall.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "polycount": 9932,
+   "source": "sketchfab",
+   "source_id": "caee7cbfada44a9ca78543a7e86a335c",
+   "tags": [
+    "tree",
+    "Fall",
+    "texture",
+    "leaves"
+   ],
+   "title": "Tree Mesh full texture",
+   "url": "https://sketchfab.com/3d-models/tree-mesh-full-texture-caee7cbfada44a9ca78543a7e86a335c"
+  },
   "veh_ambulance": {
    "attribution": true,
    "author": "Comrade1280",
@@ -1613,6 +1637,7 @@
    ],
    "kind": "glb",
    "licence": "CC BY 4.0",
+   "note": "BROKEN: wheels displaced in the source mesh; use veh_ambulance_us",
    "pick": "ambulance",
    "polycount": 92709,
    "source": "sketchfab",
@@ -1627,6 +1652,36 @@
    ],
    "title": "Generic civil service vehicles pack",
    "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_ambulance_us": {
+   "attribution": true,
+   "author": "AxiØm",
+   "bytes": 627256,
+   "category": "vehicle",
+   "commercial": true,
+   "credit": "\"Ambulance Van\" by AxiØm (https://sketchfab.com/3d-models/ambulance-van-3b1c46b48d1e4fbca113916774126899), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/veh_ambulance_us.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "note": "US box ambulance; replaces veh_ambulance (that pack model has displaced wheels, 2026-12-15)",
+   "polycount": 5405,
+   "source": "sketchfab",
+   "source_id": "3b1c46b48d1e4fbca113916774126899",
+   "tags": [
+    "ambulance",
+    "van",
+    "emergency",
+    "ems",
+    "vehicle",
+    "lowpoly",
+    "car",
+    "gameready",
+    "psx-style"
+   ],
+   "title": "Ambulance Van",
+   "url": "https://sketchfab.com/3d-models/ambulance-van-3b1c46b48d1e4fbca113916774126899"
   },
   "veh_citybus": {
    "attribution": true,

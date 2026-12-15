@@ -1,276 +1,231 @@
-// "The Snowplough Driver" key frames (revised script, owner-approved direction 2026-12-14): flat 2D stickman cards
-// (simple/stickfig.js) inside the reusable 3D set + vehicle kit (kit.js) on the Three.js lab engine.
-import { THREE, V, PI, mk, toon, texMat, canvasTex, createStage, at } from '/lab/threejs/engine/core.js';
-import * as KT from './kit.js';
-const { K, rbox, cyl, add } = KT;
+// "The Robot That Replaced Him" (snowplough v11) shots on the realistic licensed-asset sets (pro.js, owner 2026-12-15):
+// PBR materials, HDRI light, library vehicles, the approved 2D stickman cards. render.mjs drives window.shot(name, o)
+// (async: builds the set once per shot) + window.frame(t, dur, cap, tag) per frame. Scene names are kept from v1.
+// o.view picks a framing inside a set; o.cam [[pos], [look], fov] still overrides it.
+import { THREE, V, PI, createStage } from '/lab/threejs/engine/core.js';
+import * as P from './pro.js';
 
-const W = +new URLSearchParams(location.search).get('w') || 1080, H = +new URLSearchParams(location.search).get('h') || 1920;
-const S = createStage(W, H); const { scene, camera, composer } = S;
-let tint = 0xffffff;
+const q = new URLSearchParams(location.search), W = +q.get('w') || 1080, H = +q.get('h') || 1920;
+const S = createStage(W, H), { scene, camera, composer, renderer, bloom, grade } = S;
+let TICK = [], CAM = null, CAMO = null;
+const cam = (p, look, fov = 50) => { if (CAMO) [p, look, fov] = [V(...CAMO[0]), V(...CAMO[1]), CAMO[2] ?? fov];
+  CAM = { p: p.clone(), l: look.clone(), f: fov }; camera.fov = fov; camera.near = 0.05; camera.far = 1500; camera.position.copy(p); camera.lookAt(look); camera.updateProjectionMatrix(); };
+const add = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; scene.add(o); return o; };
+const veh = async (id, x, z, ry, len) => { const m = await P.model(id, { len, align: true }); add(m, x, 0, z, ry);
+  const b = new THREE.Box3().setFromObject(m, true), sz = b.getSize(V()); P.contactShadow(scene, x, z, sz.x * 1.15, sz.z * 1.1, 0, 0.8); return m; };
+const shadowUnder = (m, k = 0.8) => { const b = new THREE.Box3().setFromObject(m, true), c = b.getCenter(V()), sz = b.getSize(V()); return P.contactShadow(scene, c.x, c.z, sz.x * 1.1, sz.z * 1.05, 0, k); };
 
-// ---------- characters: flat 2D cards (role outfits on the approved cast) ----------
-export const OUT = {
-  driver: { name: 'DRIVER', h: 1.0, hr: 1.05, shirt: '#e8742c', body: 'bean', vest: '#d7f04a', under: '#e8742c', hat: 'cap', hatCol: '#e8742c', hatBadge: '#ffffff', mous: true, hair: 'none' },
-  mayor: { name: 'MAYOR', h: 1.08, hr: 1.0, shirt: '#2c3e70', body: 'bean', badge: '#e0b43a', hair: 'tuft', glasses: true },
-};
-function card(o) {   // {ch, x, z, y, h, pose, expr, face, view, rot, crop (keep the top fraction), tint}
-  const cw = 640, chh = 1024, c = document.createElement('canvas'); c.width = cw; c.height = chh; const g = c.getContext('2d');
-  if (o.crop) { g.beginPath(); g.rect(0, 0, cw, chh * o.crop); g.clip(); }
-  window.StickFig.fig(g, { x: cw / 2, y: 980, H: 860, ch: OUT[o.ch] || o.ch, pose: o.pose || 'stand', expr: o.expr || 'neutral', face: o.face || 1, view: o.view || 'side', shadow: false });
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const hh = (o.h || 1.75) * chh / 860, ww = hh * cw / chh;
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(ww, hh), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, color: o.tint ?? tint, fog: false, toneMapped: false, side: THREE.DoubleSide }));
-  m.position.set(o.x, (o.y || 0) + hh / 2 - hh * 44 / chh, o.z);
-  m.rotation.y = o.rot ?? Math.atan2(camera.position.x - o.x, camera.position.z - o.z); m.renderOrder = 3; (o.parent || scene).add(m);
-  if (o.blob !== false) KT.decal(scene, KT.TX.blob(), o.x, o.z, 1.1, 0.6, (o.y || 0) + 0.04, 0.8);
-  return m;
+// ---------- light rigs ----------
+async function night(o = {}) {
+  renderer.toneMappingExposure = o.exp ?? 1.0; bloom.strength = 0.4; bloom.threshold = 0.8; grade.uniforms.vig.value = 0.42;
+  P.nightSky(scene, { density: o.fog ?? 0.022 }); await P.hdri(renderer, scene, 'hdri_night_street', { k: o.env ?? 0.35 });
+  scene.add(new THREE.HemisphereLight(0x3a4a70, 0x101218, o.hemi ?? 0.45));
+  const moon = new THREE.DirectionalLight(0x8fa8d8, 0.4); moon.position.set(-20, 30, -40); scene.add(moon);
 }
-let CAM = null;
-const cam = (p, look, fov = 50) => { CAM = { p: p.clone(), l: look.clone(), f: fov }; camera.fov = fov; camera.position.copy(p); camera.lookAt(look); camera.updateProjectionMatrix(); };
-const place = (o, x, y, z, ry = 0) => { at(o, x, y, z); o.rotation.y = ry; scene.add(o); return o; };
-const sign = (text, w, h, bg, fg, font = 900) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('sg' + text, 512, Math.round(512 * h / w), (g, cw, ch) => {
-  g.fillStyle = bg; g.fillRect(0, 0, cw, ch); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; const lines = text.split('\n');
-  lines.forEach((l, i) => { g.font = `${font} ${Math.min(ch / lines.length * 0.6, cw / l.length * 1.6)}px Inter, sans-serif`; g.fillText(l, cw / 2, ch * (i + 0.5) / lines.length); }); }) }));
-function snowStreet(o = {}) {   // the reusable snowy residential street along x (houses on the far side at z = o.zh)
-  KT.ground(scene, true); KT.road(scene, 220, 9, { snowy: true, ruts: o.ruts, z: o.z ?? 0 });
-  const zh = o.zh ?? -15;
-  for (let i = 0; i < (o.n ?? 6); i++) place(KT.house({ seed: i + (o.seed || 1), snow: true, smoke: i % 2 === 0, w: 7.5 + (i % 3), floors: 1 + ((i + 1) % 2) }), -30 + i * 12, 0, zh);
-  for (let i = 0; i < 7; i++) KT.fence(scene, -33 + i * 12, zh + 5.6, 14, true);
-  for (let i = 0; i < 9; i++) KT.pine(scene, -36 + i * 9 + (i % 2) * 3, zh - 9 - (i % 3) * 3, 1.3 + (i % 3) * 0.25, true, i + 30);
-  KT.backdrop(scene, { z: zh - 34 });
+async function day(kind, o = {}) {
+  renderer.toneMappingExposure = o.exp ?? 1.0; bloom.strength = 0.2; bloom.threshold = 0.9; grade.uniforms.vig.value = 0.3;
+  await P.hdri(renderer, scene, kind === 'sunrise' ? 'hdri_sunrise' : 'hdri_snow_day', { k: o.env ?? 0.8 });
+  P.skyDome(scene, { kind, sun: o.sunDisc }); scene.fog = new THREE.Fog(o.fogCol ?? (kind === 'sunrise' ? 0xf0c8a8 : 0xcfe0ee), 40, 220);
+  return P.sun(scene, kind === 'sunrise' ? 0xffc890 : 0xfff2dc, o.k ?? (kind === 'sunrise' ? 2.4 : 2.8), o.dir || (kind === 'sunrise' ? V(-30, 9, -22) : V(25, 40, 18)), o.at || V(), o.box ?? 22);
 }
 
-// ---------- the six key frames ----------
+// ---------- the main crossroads (night): main street along z, cross street along x ----------
+async function crossroads(o = {}) {
+  P.street(scene, { len: 170, wid: 10, gap: [-6.5, 6.5], seed: 3 });
+  P.street(scene, { len: 170, wid: 10, gap: [-6.5, 6.5], rot: PI / 2, seed: 8 });
+  const lit = o.lit ?? [0, 1, 2, 3];
+  for (const [i, [x, z, f, wood, col]] of [[-14, -15, 1, 1, 0xc9d3dc], [14, -17, -1, 0, 0xffffff], [-14, 15, 1, 0, 0xffffff], [14, 16, -1, 1, 0xb9c6b0],
+    [-14, 31, 1, 1, 0xe0d6c4], [14, 33, -1, 0, 0xffffff], [-14, -31, 1, 0, 0xffffff], [14, -33, -1, 1, 0xc9d3dc]].entries())
+    P.house(scene, x, z, { face: f, wood: !!wood, color: col, lit: lit.includes(i) ? undefined : false });
+  for (const [x, z, s] of [[-6.6, -8, 1], [6.6, 8, -1], [6.6, -8, -1], [-6.6, 8, 1], [-6.6, 26, 1], [6.6, -26, -1]].filter((_, i) => !(o.skipLamps || []).includes(i))) P.lamp(scene, x, z, { side: s, shadow: Math.abs(z) < 10 });
+  for (const [x, z] of [[-24, -9], [22, -12], [-30, 10], [36, 15]]) await P.tree(scene, x, z, { bare: true, len: 7, ry: x, tint: 0x8a8580 });
+}
+async function robotAt(x, z, ry, text = 'ERROR', o = {}) {
+  const r = await P.robotPlough({ text, ...o }); add(r, x, 0, z, ry); shadowUnder(r, 0.85); TICK.push(t => r.userData.tick(t)); return r;
+}
+async function ambulance(x, z, ry, o = {}) {
+  const a = await veh('veh_ambulance_us', x, z, ry, 6.6); const fl = P.flashers(a, { k: o.k ?? 16, meshes: false, colors: [0xff1a1a, 0x2a6aff] }); TICK.push(fl);
+  if (o.lights !== false) P.headlights(a, a, V(0, 0.9, 3.3), { k: 60, half: 0.7, dir: V(0, -1.6, 20), lateral: 'x' });
+  return a;
+}
+const blizzard = (n = 3200, sp = 16, wind = [-3.5, 0], at) => { const a = P.snow(scene, camera, n, sp, { fall: 2.6, wind, at, size: 0.1 }), b = P.snow(scene, camera, 1500, 45, { fall: 2.2, wind, at, seed: 5 }); TICK.push(a.tick, b.tick); };
+
+// ---------- scenes ----------
 const SCENES = {
-  // 1 HOOK (0-3.4 s, frame 0 = thumbnail): the morning after the blizzard, the mayor waist-deep in the buried street
-  buried() {
-    K.night = true; tint = 0xd8e0f6;
-    cam(V(1.0, 0.7, 11.5), V(0.3, 2.4, 0), 54); KT.sky(scene, camera, '#0a1230', '#243766', '#46598c', { stars: true, moon: [-60, 70, -300, 12, 0xf4f1e2] });
-    KT.lightRig(scene, { hemi: [0x8fa6de, 0x2a3350, 1.25], sun: [0xbcd0ff, 0.9, V(-30, 45, 20)], at: V(0, 0, 0), fog: [0x3c4d7c, 25, 120], box: 26 });
-    snowStreet({ ruts: false, zh: -15 });
-    for (const [x, c, b] of [[-8, 0xc0392b, 1], [-1.5, 0x2f6fb3, 0.75], [5, 0xe0b43a, 1.05], [11, 0x3c9a6a, 0.9]]) place(KT.car(c, { snow: 3, buried: b }), x, 0, -2.4, 0);
-    KT.berm(scene, -20, 20, 2.6, 1.0, 3); KT.berm(scene, -20, 20, -6.2, 1.2, 4);
-    KT.streetLamp(scene, -6.5, 3.4, { side: 1 }); KT.streetLamp(scene, 9, 3.4, { side: -1 });
-    card({ ch: 'mayor', x: 0.4, z: 6.0, h: 1.9, y: -0.6, pose: { lean: 0, armN: [150, 172], armF: [-150, -172], legN: [6, 1], legF: [-6, -1] }, expr: 'scared', view: 'front', blob: false });
-    KT.snowCap(scene, 0.4, 0, 6.05, 1.5, 0.75, 1.1, 77);
-    KT.snowfall(scene, camera, { far: 3000, spread: 26 });
-    return { cap: ['FIRED TO SAVE', '$40,000', 'A YEAR'], tag: 'A fictional story' };
+  // the frozen robot at the crossroads, the queue behind it (hook, back doors, midnight, 3 a.m.)
+  async overhead(o = {}) {
+    const v = o.view || 'hook';
+    if (v === 'hook') cam(V(-2.0, 2.4, 26), V(0.9, 1.8, 4), 46);
+    if (v === 'doors') cam(V(4.6, 1.45, 18.6), V(2.3, 1.55, 13.8), 42);
+    if (v === 'wide') cam(V(8, 8.5, 27), V(0.5, 1, 5), 46);
+    if (v === '3am') cam(V(7.8, 1.6, 21), V(-0.8, 2.0, 4), 44);
+    await night(); await crossroads();
+    await robotAt(0, 0, PI / 2 - 0.22);
+    const amb = v !== 'wide';
+    if (amb) await ambulance(2.4, 10.6, PI);
+    await veh('veh_citybus', 2.4, amb ? 23.5 : 11.5, PI, 12);
+    await veh('veh_citybus', 15.5, -2.4, -PI / 2, 12);
+    if (v === 'wide') { await veh('veh_taxi', 2.4, 22, PI, 4.6); await veh('veh_school_bus', 2.4, 31, PI, 11); }
+    else await veh('veh_taxi', 2.4, 31.5, PI, 4.6);
+    blizzard(3200, 16, [-3, 0]);
   },
-  // 2 (3.4-6.5 s): city hall, autumn: the budget chart, the robot poster, the driver holding his cap
-  office() {
-    K.night = false; tint = 0xfff3e6;
-    cam(V(0.1, 1.6, 4.4), V(0.05, 1.75, -1), 58); scene.background = new THREE.Color(0x2a2a2a);
-    KT.lightRig(scene, { hemi: [0xfff2dc, 0x6a4a30, 1.35], sun: [0xffe2b0, 1.5, V(6, 9, 8)], at: V(0, 0, 0), box: 8 });
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), texMat(canvasTex('fl2', 256, 256, (g, w) => { for (let i = 0; i < 8; i++) { g.fillStyle = ['#a8693a', '#b5743f', '#9c6235'][i % 3]; g.fillRect(0, i * 32, w, 30); g.fillStyle = '#5a3a20'; g.fillRect(0, i * 32 + 30, w, 2); } }, [5, 5])));
-    fl.rotation.x = -PI / 2; fl.receiveShadow = true; scene.add(fl);
-    const wall = (x, z, ry, col) => { const m = mk(new THREE.BoxGeometry(14, 6, 0.2), col, { ol: 0 }); at(m, x, 3, z); m.rotation.y = ry; scene.add(m);
-      const wa = mk(new THREE.BoxGeometry(14, 1.0, 0.24), 0x3d5c42, { ol: 0 }); at(wa, x, 0.5, z); wa.rotation.y = ry; scene.add(wa);
-      const rail = mk(new THREE.BoxGeometry(14, 0.08, 0.3), 0x2c4430, { ol: 0 }); at(rail, x, 1.02, z); rail.rotation.y = ry; scene.add(rail); };
-    wall(0, -2.5, 0, 0x5d8a62); wall(-4.2, 0, PI / 2, 0x527c57); wall(4.6, 0, PI / 2, 0x527c57);
-    const chart = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.45), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('chart2', 520, 377, (g, w, h) => { g.fillStyle = '#fbf7ec'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#333'; g.lineWidth = 8; g.strokeRect(4, 4, w - 8, h - 8); g.fillStyle = '#222'; g.font = '900 38px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('SNOW BUDGET', w / 2, 56);
-      [0.7, 0.72, 0.68, 0.7, 0.22].forEach((k, i) => { g.fillStyle = i === 4 ? '#d94040' : '#4a9a55'; g.fillRect(48 + i * 92, h - 26 - k * 230, 62, k * 230); });
-      g.fillStyle = '#d94040'; g.font = '900 34px Inter, sans-serif'; g.fillText('-$40,000/yr', 340, 112); }) }));
-    at(chart, -1.55, 2.6, -2.38); scene.add(chart);
-    const poster = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.5), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('poster', 300, 410, (g, w, h) => { g.fillStyle = '#1f4fa8'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#fff'; g.font = '900 40px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('ROBOT', w / 2, 60); g.fillText('PLOUGH', w / 2, 104);
-      g.fillStyle = '#f1f3f6'; g.fillRect(60, 170, 180, 90); g.fillStyle = '#2d6fd6'; g.fillRect(230, 200, 30, 70); g.fillStyle = '#222'; for (const x of [90, 210]) { g.beginPath(); g.arc(x, 270, 26, 0, 7); g.fill(); }
-      g.fillStyle = '#ffd21f'; g.font = '900 36px Inter, sans-serif'; g.fillText('NO WAGES', w / 2, 350); g.fillText('NO SICK DAYS', w / 2, 392); }) }));
-    at(poster, 0.55, 2.55, -2.38); scene.add(poster);
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.0), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('win2', 256, 320, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9cc6ea'); gr.addColorStop(1, '#e6f1f8'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 6; i++) { g.fillStyle = ['#c9604f', '#5d93cf', '#e2bf58'][i % 3]; g.fillRect(i * 46, h * 0.58 - (i % 3) * 24, 40, h); g.fillStyle = '#8a5a3a'; g.beginPath(); g.moveTo(i * 46 - 4, h * 0.58 - (i % 3) * 24); g.lineTo(i * 46 + 20, h * 0.5 - (i % 3) * 24); g.lineTo(i * 46 + 44, h * 0.58 - (i % 3) * 24); g.fill(); }
-      g.fillStyle = '#d98f4e'; for (let i = 0; i < 30; i++) g.fillRect((i * 37) % w, h * 0.85 + (i * 13) % 30, 6, 4); g.strokeStyle = '#f4efe4'; g.lineWidth = 16; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke(); }) }));
-    at(win, 2.35, 2.6, -2.38); scene.add(win);
-    for (const [x, y, c] of [[-2.9, 3.0, 0xb98a50], [-2.9, 2.2, 0x6a8fb5]]) { const f = mk(rbox(0.6, 0.45, 0.05, 0.02), 0x3a2a1a, { ol: 0.01 }); at(f, x, y, -2.37); scene.add(f); const p = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.34), toon(c)); at(p, x, y, -2.34); scene.add(p); }
-    scene.add(at(mk(rbox(0.8, 1.6, 0.6, 0.03), 0x7c8590), -3.4, 0.8, -1.9)); for (let i = 0; i < 3; i++) scene.add(at(mk(rbox(0.6, 0.04, 0.02, 0.01), 0x4a525c, { ol: 0 }), -3.4, 0.4 + i * 0.5, -1.59));
-    scene.add(at(mk(cyl(0.22, 0.16, 0.45, 14), 0xb5603a), 3.6, 0.23, -1.6)); for (let i = 0; i < 6; i++) scene.add(at(mk(new THREE.IcosahedronGeometry(0.28, 1), 0x3f8a4a), 3.6 + Math.cos(i) * 0.2, 0.7 + i * 0.12, -1.6 + Math.sin(i * 2) * 0.2));
-    scene.add(at(mk(rbox(2.6, 0.12, 1.2, 0.03), 0x8a5230), 0.9, 0.95, -0.6)); scene.add(at(mk(rbox(2.4, 0.85, 0.08, 0.02), 0x7a4628), 0.9, 0.48, -0.05));
-    scene.add(at(mk(rbox(0.5, 0.04, 0.38, 0.01), 0xf6f1e4), 0.5, 1.03, -0.55));
-    scene.add(at(mk(cyl(0.03, 0.03, 0.4, 8), 0xc9a24a), 0.0, 1.2, -0.75)); const shade = mk(new THREE.CylinderGeometry(0.1, 0.22, 0.16, 16, 1, false, 0, PI), 0x2e7a46); shade.rotation.z = PI / 2; scene.add(at(shade, 0.0, 1.42, -0.75));
-    const nm = sign('MAYOR', 0.58, 0.14, '#d9c27a', '#3a2a10', 800); at(nm, 1.6, 1.09, -0.135); scene.add(nm); scene.add(at(mk(rbox(0.6, 0.16, 0.12, 0.02), 0xd9c27a), 1.6, 1.09, -0.2));
-    card({ ch: 'mayor', x: 1.0, z: -1.15, h: 1.9, pose: { lean: 0, armN: [-100, -168], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] }, expr: 'happy', face: -1, view: 'side', blob: false });
-    card({ ch: 'driver', x: -0.75, z: 0.55, h: 1.8, pose: { lean: 4, armN: [20, 70], armF: [16, 64], legN: [5, 1], legF: [-5, -1] }, expr: 'sad', face: 1, view: 'side' });
-    return { cap: ['A', 'ROBOT', 'INSTEAD'] };
+  // the first blizzard: the robot drives up the main street (drive), then freezes sideways at the crossroads (freeze)
+  async blizzard(o = {}) {
+    const v = o.view || 'drive';
+    if (v === 'drive') cam(V(3.4, 1.8, 3), V(-1.6, 1.7, -12), 46); else cam(V(6, 2.2, 12.5), V(0, 1.7, 0), 44);
+    await night({ fog: 0.03 }); await crossroads();
+    if (v === 'drive') { const r = await robotAt(-2.4, -15, 0, 'AUTO'); P.headlights(r, r, V(0, 1.0, r.userData.front), { k: 90, dir: V(0, -1.6, 20), lateral: 'x' });
+      TICK.push(t => { r.position.z = -15 + t * 2.4; }); }
+    else { const r = await robotAt(-1.2, -1.5, 0, 'AUTO');
+      TICK.push((t, d) => { const u = Math.min(1, t / (d * 0.4)), e = u * u * (3 - 2 * u); r.rotation.y = e * (PI / 2 - 0.22); r.position.set(-1.2 + e * 1.2, 0, -1.5 + e * 1.5);
+        r.userData.show(t > d * 0.45 ? 'ERROR' : 'AUTO'); }); }
+    blizzard(9000, 12, [-6, 0]);
+    if (o.shake) TICK.push(t => { camera.position.x += Math.sin(t * 23) * 0.03; camera.position.y += Math.sin(t * 31) * 0.02; });
   },
-  // 3 (12-16 s): overhead of the crossroads as the blizzard hits: the robot stopped sideways, everything queued behind it
-  overhead(o = {}) {
-    K.night = true; tint = 0xe2e7f8;
-    cam(V(-5, 38, 19), V(-4, 0, 2.5), 46); KT.sky(scene, camera, '#1b2546', '#4b4f7e', '#8f7fa0');
-    KT.lightRig(scene, { hemi: [0xc8cff2, 0x4a4a6a, 1.35], sun: [0xffc090, 1.5, V(-40, 30, -10)], at: V(0, 0, 0), fog: [0x5a5a86, 50, 150], box: 40 });
-    KT.ground(scene, true); KT.road(scene, 200, 9, { snowy: true }); KT.road(scene, 200, 9, { snowy: true, rot: PI / 2 });
-    let k = 0; for (const [x, z] of [[-14, -14], [14, -14], [-14, 14], [14, 14], [-28, -14], [28, 14], [-28, 14], [28, -14], [-14, -30], [14, 30], [-14, 30], [14, -30]]) {
-      place(KT.house({ seed: k + 3, snow: true, smoke: k % 3 === 0 }), x, 0, z, (k++ % 2) * PI / 2); }
-    for (let i = 0; i < 16; i++) KT.pine(scene, -40 + (i * 37) % 80, -40 + (i * 23) % 80, 1.2, true, i + 50);
-    const rb = place(KT.robot({ snow: false }), 0.5, 0, 0.5, 0.95); rb.scale.setScalar(1.6);
-    if (o.wiggle) KT.TICK.push(t => { rb.rotation.y = 0.95 + Math.sin(t * 9) * 0.06 * Math.max(0, 1 - t / 2.2); });
-    place(KT.bus({ snow: true }), -14, 0, -2.2, 0); place(KT.car(0x2c3e70, { snow: 1.5 }), -24, 0, -2.2, 0); place(KT.car(0xc0392b, { snow: 1.5 }), -30, 0, -2.2, 0);
-    place(KT.ambulance({ snow: true }), 2.2, 0, 12, -PI / 2); place(KT.car(0xe0b43a, { snow: 1.5 }), 2.2, 0, 20, -PI / 2);
-    for (const [x, z, s] of [[-6, -6, 1], [6, 6, -1], [-6, 6, 1], [6, -6, -1]]) KT.streetLamp(scene, x, z, { side: s, k: 16 });
-    KT.snowfall(scene, camera, { far: 2200, spread: 50, depth: 50, near: 60 });
-    return { cap: ['STOPPED', 'SIDEWAYS', ''] };
+  // outside at 3 a.m.: the mayor on the pavement in the blizzard, on the phone, nodding yes; the jam behind him
+  async buried(o = {}) {
+    cam(V(9.8, 1.55, 16.2), V(6.2, 1.45, 8.6), 42);
+    await night({ hemi: 0.55 }); await crossroads({ skipLamps: [1] });
+    await robotAt(0, 0, PI / 2 - 0.22); await ambulance(2.4, 10.6, PI);
+    P.card(scene, { ch: P.OUTFIT.mayor, x: 7.6, y: 0.15, z: 11.5, h: 1.75, expr: o.expr || 'happy', prop: 'phoneEar', cam: camera, tint: 0xe4e8f4 });
+    blizzard(2600, 10, [-2.5, 0]);
   },
-  // 4 (24-28 s): inside the old plough, driving back into the buried town at night (first-person)
-  cab() {
-    K.night = true; tint = 0xffffff;
-    cam(V(-0.35, 2.42, 0.85), V(-0.2, 1.8, -6), 64); KT.sky(scene, camera, '#070d22', '#18244a', '#2d3a64', { stars: true });
-    KT.lightRig(scene, { hemi: [0x6f86c0, 0x1a2036, 0.85], fog: [0x1b2442, 30, 130] });
-    KT.ground(scene, true); KT.road(scene, 400, 9, { snowy: true, rot: PI / 2, z: -150 });
-    for (let i = 0; i < 8; i++) place(KT.car([0xc0392b, 0x2f6fb3, 0xe0b43a, 0x3c9a6a][i % 4], { snow: 3, buried: 0.9 }), (i % 2 ? 5.6 : -5.6), 0, -14 - i * 9, PI / 2);
-    for (let i = 0; i < 6; i++) { KT.streetLamp(scene, i % 2 ? 7.5 : -7.5, -12 - i * 13, { side: i % 2 ? -1 : 1, k: 18 });
-      place(KT.house({ seed: i + 20, snow: true, porch: true }), i % 2 ? 17 : -17, 0, -14 - i * 13, i % 2 ? -PI / 2 : PI / 2); }
-
-    KT.headBeam(scene, V(-0.95, 1.4, -2.9), V(-0.6, 0, -24), { k: 70, cone: false }); KT.headBeam(scene, V(0.95, 1.4, -2.9), V(0.6, 0, -24), { k: 70, cone: false });
-    const fillIn = new THREE.PointLight(0x9fb4e0, 4, 3.5, 1.2); fillIn.position.set(-0.3, 2.6, 0.6); scene.add(fillIn);
-    // hood + amber glow
-    scene.add(at(mk(rbox(2.4, 0.12, 1.9, 0.06), 0xe56f22, { ol: 0.01 }), 0, 1.92, -2.35));
-    const amber = new THREE.PointLight(0xffa21a, 6, 5, 1.2); amber.position.set(0, 3.3, -0.6); scene.add(amber);
-    const dash = mk(rbox(3.4, 0.5, 1.1, 0.12), 0x30343c, { ol: 0.01 }); at(dash, 0, 1.6, -1.0); scene.add(dash);
-    const clus = mk(rbox(1.0, 0.36, 0.42, 0.08), 0x26292f, { ol: 0.01 }); at(clus, -0.48, 1.93, -0.78); scene.add(clus);
-    const gauges = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.28), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('gauges', 430, 140, (g, w, h) => { g.fillStyle = '#0c0d10'; g.fillRect(0, 0, w, h);
-      for (const [cx, col, a] of [[75, '#ffb03a', 0.9], [355, '#ffffff', 0.3]]) { g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.arc(cx, 76, 52, PI * 0.8, PI * 2.2); g.stroke();
-        for (let i = 0; i <= 8; i++) { const q = PI * 0.8 + i / 8 * PI * 1.4; g.beginPath(); g.moveTo(cx + Math.cos(q) * 44, 76 + Math.sin(q) * 44); g.lineTo(cx + Math.cos(q) * 52, 76 + Math.sin(q) * 52); g.stroke(); }
-        g.strokeStyle = '#ff5a2a'; g.lineWidth = 4; const q = PI * 0.8 + a * PI * 1.4; g.beginPath(); g.moveTo(cx, 76); g.lineTo(cx + Math.cos(q) * 46, 76 + Math.sin(q) * 46); g.stroke(); }
-      g.fillStyle = '#123a5a'; g.fillRect(150, 22, 130, 96); g.fillStyle = '#7fd8ff'; g.font = '700 22px Inter, sans-serif'; g.textAlign = 'center'; g.fillText('-14°C', 215, 60); g.fillText('04:12', 215, 96); }) }));
-    gauges.position.set(-0.48, 1.95, -0.565); gauges.lookAt(camera.position); scene.add(gauges);
-    const nav = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.32), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('nav', 250, 160, (g, w, h) => { g.fillStyle = '#0d2236'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2f6a96'; g.lineWidth = 3;
-      for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(0, i * 30 + 10); g.lineTo(w, i * 30 + 25); g.stroke(); } g.strokeStyle = '#4ff0a0'; g.lineWidth = 7; g.beginPath(); g.moveTo(w / 2, h); g.lineTo(w / 2, 40); g.lineTo(w - 40, 20); g.stroke(); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(w / 2, h - 20, 9, 0, 7); g.fill(); }) }));
-    nav.position.set(0.42, 1.92, -0.72); nav.lookAt(camera.position); scene.add(nav);
-    for (const x of [0.9, 1.25]) { const v = mk(rbox(0.26, 0.12, 0.06, 0.03), 0x15171b, { ol: 0.005 }); at(v, x, 1.83, -0.5); scene.add(v); }
-    for (const s of [-1, 1]) { const p = mk(rbox(0.14, 1.9, 0.14, 0.05), 0x2a2d33, { ol: 0.005 }); p.rotation.z = s * -0.08; p.rotation.x = -0.25; at(p, s * 1.62, 2.75, -1.5); scene.add(p); }
-    scene.add(at(mk(rbox(3.6, 0.12, 2.2, 0.04), 0x24272d, { ol: 0 }), 0, 3.6, -0.3));
-    const mir = mk(rbox(0.5, 0.16, 0.06, 0.04), 0x1a1c20, { ol: 0.005 }); at(mir, 0.15, 3.35, -1.25); scene.add(mir);
-    const wheel = mk(new THREE.TorusGeometry(0.4, 0.05, 12, 40), 0x2c2f35, { ol: 0.006 }); wheel.rotation.x = -1.0; at(wheel, -0.45, 1.86, -0.18); scene.add(wheel);
-    for (const a of [0, 2.1, 4.2]) { const sp = mk(rbox(0.36, 0.05, 0.03, 0.01), 0x3a3e45, { ol: 0 }); sp.rotation.set(-1.0, 0, a); at(sp, -0.45 + Math.cos(a) * 0.17, 1.86 + Math.sin(a) * 0.08, -0.18 - Math.sin(a) * 0.05); scene.add(sp); }
-    const hub = mk(cyl(0.1, 0.1, 0.06, 16), 0x3a3e45, { ol: 0.004 }); hub.rotation.x = PI / 2 - 1.0; at(hub, -0.45, 1.86, -0.18); scene.add(hub);
-    for (const [x, y] of [[-0.82, 1.98], [-0.08, 1.98]]) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.07, 14, 10), new THREE.MeshBasicMaterial({ color: 0x161616 })); h.scale.set(1, 0.8, 1); at(h, x, y, -0.12); scene.add(h);
-      const arm = new THREE.Mesh(cyl(0.012, 0.012, 0.7, 6), new THREE.MeshBasicMaterial({ color: 0x161616 })); arm.rotation.x = 1.15; at(arm, x * 1.1, 1.82, 0.2); scene.add(arm); }
-    for (const x of [-0.75, 0.6]) { const wp = mk(rbox(1.0, 0.03, 0.03, 0.01), 0x111111, { ol: 0 }); wp.rotation.z = 0.12; at(wp, x, 2.06, -1.62); scene.add(wp); }
-    const frost = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.4), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, map: canvasTex('frost', 512, 256, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.45, h * 0.35, w / 2, h * 0.45, w * 0.62);
-      gr.addColorStop(0, 'rgba(230,240,255,0)'); gr.addColorStop(1, 'rgba(230,240,255,0.55)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }) }));
-    KT.snowfall(scene, camera, { far: 1800, spread: 14, depth: 30, near: 40 });
-    return { cap: ['HIS PRICE:', '$120,000', ''] };
+  // the tow (night): the old plough drags the frozen robot off the crossroads on a chain; the ambulance drives through
+  // dawn: the last street at sunrise, the old plough clearing it, snow banks, the town open
+  async plough(o = {}) {
+    if (o.dawn) return dawnStreet(o);
+    cam(V(31.5, 3.8, 6.4), V(15, 1.6, -2.2), 54);
+    await night({ hemi: 0.5 }); await crossroads();
+    const r = await robotAt(6.0, -2.4, PI / 2); const t0 = r.position.x;
+    const gapX = 6.0 + r.userData.front + 4.2 + 4.1; const pl = await P.plowTruck(); add(pl, gapX, 0, -2.4, PI / 2); const sh = shadowUnder(pl, 0.85);
+    P.seat(pl, camera, { expr: 'happy', face: -1, view: 'side' });
+    P.headlights(pl, pl, V(0, 1.3, pl.userData.front), { half: 0.85, dir: V(0, -2.2, 20), lateral: 'x' });
+    const tail = V(pl.position.x - 4.1, 0.75, -2.4), nose = V(6.0 + r.userData.front + 0.6, 0.7, -2.4), ch = P.chain(scene, nose, tail, { sag: 0.12 });
+    const amb = await ambulance(2.4, 10, PI);
+    TICK.push(t => { const dx = t * 1.1; r.position.x = t0 + dx; pl.position.x = gapX + dx; ch.position.x = dx; sh.position.x = pl.position.x; amb.position.z = 10 - t * 7; });
+    blizzard(2000, 14, [-1.5, 0]);
   },
-  // 5 (28-31 s): the old plough clears the town: snow thrown off the blade, a cleared lane and banks behind it
-  plough(o = {}) {
-    K.night = !o.dawn; tint = o.dawn ? 0xfff0e4 : 0xe8ecff;
-    cam(V(12.5, 2.0, 11), V(0.8, 2.0, -0.5), 46);
-    if (o.dawn) { KT.sky(scene, camera, '#4a64a8', '#f0a070', '#ffd59a', { clouds: '#f6b38e', sun: [-200, 14, -160, 12, 0xfff2c8] });
-      KT.lightRig(scene, { hemi: [0xffe0c8, 0x5a6a8a, 1.25], sun: [0xffb878, 2.2, V(-40, 9, -20)], at: V(0, 0, 0), fog: [0xe8b090, 30, 140], box: 22 }); }
-    else { KT.sky(scene, camera, '#0b1230', '#273a6e', '#46588a', { stars: true, moon: [120, 80, -260, 10, 0xf4f1e2] });
-      KT.lightRig(scene, { hemi: [0x8ea6dd, 0x2a3350, 1.0], sun: [0xbcd0ff, 0.9, V(-20, 40, 25)], at: V(0, 0, 0), fog: [0x33406a, 26, 120], box: 22 }); }
-    const rig = new THREE.Group(); scene.add(rig); const sp = o.speed ?? 1.6; KT.TICK.push(t => { rig.position.x = t * sp; });
-    snowStreet({ ruts: false, zh: -17, seed: 4 });
-    const clear = new THREE.Mesh(new THREE.PlaneGeometry(40, 4.2), texMat(KT.TX.road(false))); clear.rotation.x = -PI / 2; clear.position.set(-18, 0.03, 0); scene.add(clear);
-    KT.berm(scene, -40, 0, 2.6, 0.8, 11); KT.berm(scene, -40, 0, -2.6, 0.8, 12);
-    const p = KT.plough({ snowLoad: true }); at(p, -1.0, 0, 0); rig.add(p);
-    for (let i = 0; i < 6; i++) KT.snowCap(rig, 5.0 + i * 0.4, 0, -0.6 + i * 0.5, 1.3, 1.0 - i * 0.08, 1.1, 90 + i);
-    KT.spray(rig, V(5.3, 0.9, 1.4), V(1, 0, 0), { side: 1, n: 700, height: 1.1, size: 0.06 });
-    KT.headBeam(rig, V(3.2, 1.98, 0.95), V(20, 0, 2.5), { k: 90, op: 0.28 }); KT.headBeam(rig, V(3.2, 1.98, -0.95), V(20, 0, -2.5), { k: 90, op: 0.28 });
-    const am = new THREE.PointLight(0xffa21a, 30, 14, 1.4); am.position.set(0, 3.9, 0); rig.add(am);
-    for (const x of [-12, 12]) KT.streetLamp(scene, x, 3.6, { side: x < 0 ? 1 : -1, k: 18 });
-    card({ ch: 'driver', x: 0.12, z: 1.27, y: 1.48, h: 1.7, pose: { lean: 6, armN: [70, 95], armF: [64, 90], legN: [80, 4], legF: [76, 0] }, expr: 'happy', face: 1, view: 'side', crop: 0.5, blob: false, rot: 0, parent: rig });
-    KT.snowfall(scene, camera, { far: o.dawn ? 900 : 2200, spread: 26 });
-    return { cap: ['EVERY ROAD', 'CLEAR', 'BY SUNRISE'] };
+  // sunny autumn (flashback): the shiny new robot plough on a test drive down a straight street
+  async october(o = {}) {
+    cam(V(5.2, 1.45, 9), V(-1.2, 1.7, -8), 46);
+    await day('day', { at: V(0, 0, -4), box: 26 });
+    P.street(scene, { len: 170, wid: 9, snow: false, road: 'road_asphalt' });
+    for (const [i, z] of [-34, -18, -2, 14].entries()) { P.house(scene, -13.5, z, { face: 1, wood: i % 2 === 0, color: [0xd8d2c4, 0xffffff][i % 2], lit: false });
+      P.house(scene, 13.5, z - 8, { face: -1, wood: i % 2 === 1, color: [0xffffff, 0xc9d3dc][i % 2], lit: false }); }
+    for (const z of [-30, -14, 2, 18]) { await P.tree(scene, -8.2, z, { len: 6.5, ry: z }); await P.tree(scene, 8.2, z - 6, { len: 6.5, ry: -z }); }
+    leaves(-4.5, 4.5, -40, 20, 420);
+    const r = await robotAt(-2.2, -14, 0, 'AUTO');
+    TICK.push(t => { r.position.z = -14 + t * 2.4; });
   },
-  // 6 PAYOFF (33-37 s): sunrise at his house: the robot he bought for $50, with his mailbox bolted on top
-  payoff(o = {}) {
-    K.night = false; tint = 0xfff0e0;
-    cam(V(4.6, 1.7, 8.6), V(0.4, 1.7, 0), 48); KT.sky(scene, camera, '#3d5fa8', '#f39a5c', '#ffd08a', { clouds: '#f6b38e', sun: [-60, 22, -240, 14, 0xfff2c8] });
-    KT.lightRig(scene, { hemi: [0xffe2c4, 0x5a6a8a, 1.3], sun: [0xffb878, 2.6, V(-40, 9, -20)], at: V(0, 0, 0), fog: [0xf0b890, 35, 150], box: 18 });
-    KT.ground(scene, true); KT.road(scene, 220, 9, { snowy: false, z: 7 }); KT.berm(scene, -30, -5, 2.9, 0.9, 21); KT.berm(scene, 6, 30, 2.9, 0.9, 22);
-    place(KT.house({ seed: 2, wall: '#c9604f', snow: true, smoke: true, w: 8 }), -1.5, 0, -7);
-    if (!o.clear) { KT.fence(scene, -7, 1.2, 15, true); KT.fence(scene, 2.6, 1.2, 15, true); }
-    for (const [x, z, s] of [[-12, -8, 1.4], [9, -10, 1.6], [12, -6, 1.2]]) KT.pine(scene, x, z, s, true, x + 70); KT.bareTree(scene, 6, -3, 1.2, 5);
-    KT.backdrop(scene, { z: -40, hill: 0xf1d6c4 });
-    if (o.clear) {   // NEW ENDING (owner 2026-12-14): the robot he bought now clears HIS driveway, for free
-      const r = place(KT.robot({ snow: false }), o.still ? 1.0 : -1.6, 0, 1.9, 0);
-      const nw = sign('NO WAGES', 1.5, 0.32, '#2d6fd6', '#ffffff'); at(nw, -0.1, 1.07, 1.045); r.add(nw);
-      KT.snowCap(r, 2.75, 0, 0, 1.0, 0.55, 1.1, 95); KT.spray(r, V(2.5, 0.6, -0.9), V(1, 0, 0), { side: -1, n: 420, height: 0.8, size: 0.05 });
-      const lane = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.2), texMat(KT.TX.road(false))); lane.rotation.x = -PI / 2; lane.position.set(-8.5, 0.03, 1.9); r.add(lane); lane.position.set(-6.2, 0.03, 0);
-      if (!o.still) KT.TICK.push(t => { r.position.x = -1.6 + t * 0.9; });
-      card({ ch: 'driver', x: 2.3, z: 4.4, h: 1.8, pose: { lean: -3, armN: [150, 160], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] }, expr: 'happy', face: -1, view: 'side' });
-      return { cap: ['NOW IT CLEARS', 'HIS DRIVEWAY', ''] };
-    }
-    const r = place(KT.robot({ snow: false }), 1.6, 0, 0.1, -0.35);
-    const nw = sign('NO WAGES', 1.5, 0.32, '#2d6fd6', '#ffffff'); at(nw, -0.1, 1.07, 1.045); r.add(nw);
-    const post = mk(cyl(0.05, 0.05, 1.0, 8), 0x4a3424, { ol: 0.008 }); at(post, 1.4, 2.1, 0.1); scene.add(post);
-    const mb = mk(rbox(0.7, 0.42, 0.42, 0.18), 0xd62a2a, { ol: 0.015 }); at(mb, 1.4, 2.78, 0.1); scene.add(mb);
-    const flag = mk(rbox(0.06, 0.34, 0.04, 0.01), 0xffd21f, { ol: 0.006 }); at(flag, 1.7, 3.05, 0.34); scene.add(flag);
-    const n = sign('No. 12', 0.4, 0.14, '#ffffff', '#222', 800); at(n, 1.4, 2.78, 0.32); scene.add(n);
-    card({ ch: 'driver', x: -0.4, z: 2.4, h: 1.8, pose: { lean: -3, armN: [150, 160], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] }, expr: 'happy', face: 1, view: 'side' });
-    return { cap: ['IT HOLDS HIS', 'MAILBOX', 'NOW'] };
+  // the mayor's office (autumn): ROBOT PLOUGH $500,000 poster, SNOW BUDGET chart; the driver leaves, the mayor beams
+  async office(o = {}) {
+    const v = o.view || 'room';
+    if (v === 'room') cam(V(0.15, 1.5, 3.6), V(-0.05, 1.5, -3), 58); else cam(V(2.65, 1.6, 0.55), V(2.65, 1.6, -3), 44);
+    renderer.toneMappingExposure = 1.0; bloom.strength = 0.15; bloom.threshold = 0.92; grade.uniforms.vig.value = 0.32;
+    scene.background = new THREE.Color(0x202020); await P.hdri(renderer, scene, 'hdri_overcast', { k: 0.55 });
+    P.room(scene, { w: 7, d: 6, h: 3.2, wallTint: 0xdfe6d6 });
+    const win = P.panel(1.5, 1.7, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#7fb2e6'); gr.addColorStop(0.6, '#d6e8f6'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 7; i++) { g.fillStyle = ['#d9822b', '#c0392b', '#e0b43a'][i % 3]; g.beginPath(); g.arc(i * w / 6, h * 0.82, w * 0.12, 0, 7); g.fill(); }
+      g.fillStyle = '#7a8a6a'; g.fillRect(0, h * 0.9, w, h); g.strokeStyle = '#f4f1ea'; g.lineWidth = w * 0.05; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.moveTo(0, h * 0.45); g.lineTo(w, h * 0.45); g.stroke(); }, { lit: true, px: 200 });
+    win.rotation.y = PI / 2; win.position.set(-3.48, 1.7, -1.2); scene.add(win);
+    const s = P.sun(scene, 0xffe6c0, 2.2, V(-8, 6, 3), V(0, 0, -1.5), 6); scene.add(new THREE.HemisphereLight(0xfff4e6, 0x6a5040, 0.5));
+    const fill = new THREE.PointLight(0xfff0dc, 6, 9, 1.4); fill.position.set(0.5, 2.8, 1.5); scene.add(fill);
+    const poster = P.panel(1.1, 1.5, (g, w, h) => { g.fillStyle = '#1f4fa8'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.textAlign = 'center';
+      g.font = `900 ${w * 0.16}px Inter, sans-serif`; g.fillText('ROBOT', w / 2, h * 0.14); g.fillText('PLOUGH', w / 2, h * 0.255);
+      g.fillStyle = '#eef2f6'; g.fillRect(w * 0.16, h * 0.36, w * 0.56, h * 0.17); g.fillStyle = '#2d6fd6'; g.fillRect(w * 0.66, h * 0.42, w * 0.16, h * 0.13); g.fillRect(w * 0.08, h * 0.5, w * 0.12, h * 0.04);
+      g.fillStyle = '#16181c'; for (const x of [0.28, 0.6]) { g.beginPath(); g.arc(w * x, h * 0.55, w * 0.07, 0, 7); g.fill(); }
+      g.fillStyle = '#3fd0ff'; g.fillRect(w * 0.4, h * 0.335, w * 0.1, h * 0.03);
+      g.fillStyle = '#ffd21f'; g.font = `900 ${w * 0.17}px Inter, sans-serif`; g.fillText('$500,000', w / 2, h * 0.76);
+      g.fillStyle = '#ffffff'; g.font = `800 ${w * 0.075}px Inter, sans-serif`; g.fillText('NO WAGES', w / 2, h * 0.86); g.fillText('NO SICK DAYS', w / 2, h * 0.94); }, { px: 500 });
+    poster.position.set(-1.1, 1.72, -2.98); scene.add(poster);
+    const chart = P.panel(1.3, 0.95, (g, w, h) => { g.fillStyle = '#fbf7ec'; g.fillRect(0, 0, w, h); g.strokeStyle = '#333'; g.lineWidth = w * 0.012; g.strokeRect(w * 0.01, w * 0.01, w * 0.98, h - w * 0.02);
+      g.fillStyle = '#222'; g.textAlign = 'center'; g.font = `900 ${w * 0.085}px Inter, sans-serif`; g.fillText('SNOW BUDGET', w / 2, h * 0.16);
+      [0.5, 0.52, 0.49, 0.51, 0.16].forEach((k, i) => { g.fillStyle = i === 4 ? '#d94040' : '#4a9a55'; g.fillRect(w * (0.1 + i * 0.17), h * (0.92 - k), w * 0.11, h * k); });
+      g.strokeStyle = '#333'; g.lineWidth = w * 0.006; g.beginPath(); g.moveTo(w * 0.06, h * 0.92); g.lineTo(w * 0.95, h * 0.92); g.stroke();
+      g.fillStyle = '#d94040'; g.font = `900 ${w * 0.08}px Inter, sans-serif`; g.textAlign = 'right'; g.fillText('-$40,000/yr', w * 0.95, h * 0.3); }, { px: 500 });
+    chart.position.set(2.65, 1.62, -2.98); scene.add(chart);
+    const desk = await P.prop(scene, 'ph_woodentable_01', 0.85, 0, -1.75, { len: 1.6 });
+    await P.prop(scene, 'ph_desk_lamp_arm_01', 1.35, desk.position.y + new THREE.Box3().setFromObject(desk).max.y, -1.85, { len: 0.45, ry: -0.6 });
+    await P.prop(scene, 'ph_calathea_orbifolia_01', -2.9, 0, -2.5, { len: 0.8 });
+    await P.prop(scene, 'ph_armchair_01', 1.0, 0, -2.6, { len: 0.9, ry: 0 });
+    const top = new THREE.Box3().setFromObject(desk).max.y;
+    const nm = P.panel(0.5, 0.12, (g, w, h) => { g.fillStyle = '#d9c27a'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a2a10'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${h * 0.6}px Inter, sans-serif`; g.fillText('MAYOR', w / 2, h / 2); });
+    nm.position.set(0.6, top + 0.07, -1.25); nm.rotation.x = -0.25; scene.add(nm);
+    P.card(scene, { ch: P.OUTFIT.mayor, x: 1.05, z: -2.25, h: 1.75, expr: 'happy', cam: camera, shadow: false });
+    P.card(scene, { ch: P.OUTFIT.driver, x: 0.0, z: -0.9, h: 1.75, pose: 'walk', expr: 'sad', face: -1, view: 'side', cam: camera });
   },
-  // ---------- demo shots (approved storyboard SNOWPLOUGH.md) ----------
-  october(o = {}) {   // sunny autumn street: the robot plough on a test drive, leaves on the road
-    K.night = false; tint = 0xfff4e6;
-    cam(V(-0.5, 1.8, 13.5), V(0.5, 1.4, 0), 46); KT.sky(scene, camera, '#3f86d8', '#8cc0ee', '#d8ecfa', { clouds: '#ffffff', sun: [80, 90, -200, 10, 0xfff6d8] });
-    KT.lightRig(scene, { hemi: [0xfff2dc, 0x7a6a50, 1.35], sun: [0xffe8c0, 2.4, V(30, 40, 20)], at: V(0, 0, 0), fog: [0xcfe2f2, 45, 160], box: 24 });
-    KT.ground(scene, false); KT.road(scene, 220, 9, { snowy: false });
-    for (let i = 0; i < 6; i++) place(KT.house({ seed: i + 7, snow: false, w: 7.5 + (i % 3), floors: 1 + (i % 2) }), -30 + i * 12, 0, -15);
-    for (let i = 0; i < 7; i++) KT.fence(scene, -33 + i * 12, -9.4, 14, false);
-    for (let i = 0; i < 8; i++) KT.bareTree(scene, -28 + i * 8, -7.5 - (i % 2) * 1.5, 1.2, i + 3);
-    KT.backdrop(scene, { z: -48, hill: 0x8fbf6a });
-    const lv = new THREE.Group(); scene.add(lv); for (let i = 0; i < 160; i++) { const r = (i * 9301 + 49297) % 233280 / 233280;
-      const l = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.1), toon([0xd9822b, 0xc0392b, 0xe0b43a][i % 3])); l.rotation.set(-PI / 2, 0, r * 6); l.position.set(-14 + (i * 37 % 280) / 10, 0.04, -4.5 + (i * 53 % 90) / 10); lv.add(l); }
-    const rb = place(KT.robot({ snow: false }), -3, 0, 1.2, 0); KT.TICK.push(t => { rb.position.x = -3 + t * 2.2; });
-    return { cap: ['', 'OCTOBER', ''] };
+  // 3 a.m., his dark bedroom (readable): the phone buzzes on the nightstand (MAYOR calling); up: he answers, smiling
+  async bedside(o = {}) {
+    if (o.up) cam(V(-0.35, 1.25, 1.75), V(-0.05, 1.05, -0.9), 46); else cam(V(-0.6, 1.55, 2.6), V(-0.25, 0.85, -1.0), 52);
+    renderer.toneMappingExposure = 1.15; bloom.strength = 0.45; bloom.threshold = 0.7; grade.uniforms.vig.value = 0.45;
+    scene.background = new THREE.Color(0x05070e); await P.hdri(renderer, scene, 'hdri_night_street', { k: 0.25 });
+    P.room(scene, { w: 5.5, d: 4.4, h: 2.6, wallTint: 0x8a9ac0, floorTint: 0x9a8a80, ceil: 0x3a4058 });
+    scene.add(new THREE.HemisphereLight(0x7088c8, 0x1a1a28, 0.7));
+    const win = P.panel(1.1, 1.2, (g, w, h) => { g.fillStyle = '#1b2c5c'; g.fillRect(0, 0, w, h); g.fillStyle = '#dfe8ff'; for (let i = 0; i < 260; i++) g.fillRect((i * 53) % w, (i * 97) % h, 2.5, 2.5);
+      g.fillStyle = '#c8d4f0'; g.fillRect(0, h * 0.84, w, h); g.strokeStyle = '#e8e4dc'; g.lineWidth = w * 0.06; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke(); }, { lit: true, px: 200 });
+    win.position.set(1.4, 1.55, -2.18); scene.add(win);
+    const moon = new THREE.SpotLight(0xa8bcff, 40, 12, 0.6, 0.6, 1.2); moon.position.set(1.6, 2.4, -2.6); moon.target.position.set(0.3, 0.4, 0.4); moon.castShadow = true; scene.add(moon, moon.target);
+    const bed = await P.prop(scene, 'ph_gothicbed_01', 0.65, 0, -0.95, { len: 2.3, ry: PI / 2 });
+    const bb = new THREE.Box3().setFromObject(bed); bed.position.z += -2.2 - bb.min.z + 0.02;
+    const bt = new THREE.Box3().setFromObject(bed), mat = o.mattress ?? 0.62;
+    const wood = P.pbr('wood_floor', { rep: [0.6, 0.6], color: 0x9a6a48, rough: 0.6 });
+    const ns = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.55, 0.42), wood); ns.position.set(bt.min.x - 0.38, 0.275, -1.75); ns.castShadow = ns.receiveShadow = true; scene.add(ns);
+    const clk = P.panel(0.2, 0.09, (g, w, h) => { g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff3a2a'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${h * 0.75}px Inter, sans-serif`; g.fillText('3:00', w / 2, h / 2); }, { lit: true });
+    clk.position.set(ns.position.x - 0.12, 0.6, -1.58); clk.rotation.y = 0.35; scene.add(clk);
+    const phone = new THREE.Group(); phone.position.set(ns.position.x + 0.1, 0.56, -1.62); phone.rotation.set(-0.5, 0.25, 0); phone.scale.setScalar(1.5); scene.add(phone);
+    phone.add(new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.165, 0.012), new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.3 })));
+    const scr = P.panel(0.075, 0.15, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a8cff'); gr.addColorStop(1, '#0a3a8a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `900 ${w * 0.22}px Inter, sans-serif`; g.fillText('MAYOR', w / 2, h * 0.3); g.font = `700 ${w * 0.12}px Inter, sans-serif`; g.fillText('calling...', w / 2, h * 0.4);
+      g.fillStyle = '#2ecc71'; g.beginPath(); g.arc(w / 2, h * 0.82, w * 0.13, 0, 7); g.fill(); }, { lit: true, px: 2400 });
+    scr.position.z = 0.0065; phone.add(scr); phone.position.y += 0.08;
+    const gl = new THREE.PointLight(0x6aa8ff, 3, 3, 1.3); gl.position.set(ns.position.x + 0.1, 0.9, -1.4); scene.add(gl);
+    if (!o.up) TICK.push(t => { const on = (t % 1.0) < 0.55; phone.position.x = ns.position.x + 0.1 + (on ? Math.sin(t * 90) * 0.006 : 0); gl.intensity = on ? 4 : 2.5; });
+    const nx = ns.position.x, nz = ns.position.z;
+    if (!o.up) cam(V(nx + 1.2, 1.4, nz + 4.0), V(nx + 0.5, 0.86, nz + 0.1), 50); else cam(V(bt.min.x + 0.9, 1.05, bt.max.z + 2.6), V(bt.min.x + 0.75, 0.95, bt.max.z), 44);
+    if (o.up) { phone.visible = false; P.card(scene, { ch: P.OUTFIT.driver, x: bt.min.x + 0.75, y: 0.17, z: bt.max.z + 0.12, h: 1.75, pose: 'sit', expr: 'happy', prop: 'phoneEar', view: 'front', cam: camera, tint: 0xd8e0f6, shadow: false }); }
+    else P.card(scene, { ch: P.OUTFIT.driver, x: bt.min.x + 0.55, y: mat - 0.85, z: (bt.min.z + bt.max.z) / 2, h: 1.75, pose: { lean: -3, armN: [40, 100], armF: [-30, -60], legN: [6, 1], legF: [-6, -1] }, expr: 'surprised', view: 'front', crop: 0.62, cam: camera, tint: 0xd0daf4, shadow: false });
   },
-  blizzard(o = {}) {   // the blizzard hits the street at night: wind-driven heavy snow, the robot crawling on
-    K.night = true; tint = 0xd8e0f6;
-    cam(V(-2, 2.2, 13), V(1, 2.0, 0), 50); KT.sky(scene, camera, '#0a1028', '#1d2a52', '#3a4876');
-    KT.lightRig(scene, { hemi: [0x8fa6de, 0x2a3350, 1.1], sun: [0xbcd0ff, 0.7, V(-30, 45, 20)], at: V(0, 0, 0), fog: [0x56648e, 20, 95], box: 26 });
-    snowStreet({ ruts: true, zh: -14, seed: 9 }); KT.streetLamp(scene, -6.5, 3.4, { side: 1 }); KT.streetLamp(scene, 9, 3.4, { side: -1 });
-    const rb = place(KT.robot({ snow: true }), -4, 0, 0.8, 0); KT.TICK.push(t => { rb.position.x = -4 + t * 1.6; });
-    KT.headBeam(rb, V(1.7, 1.15, 0.5), V(14, 0, 0.8), { k: 50, cone: false });
-    KT.snowfall(scene, camera, { far: 4200, spread: 30, near: 120, wind: 2.5, fall: 2.0 });
-    if (o.shake) KT.TICK.push(t => { camera.position.x += Math.sin(t * 23) * 0.03; camera.position.y += Math.sin(t * 31) * 0.02; });
-    return { cap: ['', 'BLIZZARD', ''] };
+  // sunrise at his red house: the robot ploughs HIS driveway; still: he stands on the porch with a mug, pointing it on
+  async payoff(o = {}) {
+    if (o.still) cam(V(2.8, 1.9, -3.4), V(-5.2, 1.4, 3.8), 62); else cam(V(9, 3.2, 20), V(-4, 1.3, 3.5), 46);
+    await day('sunrise', { at: V(-4, 0, 3), box: 18, dir: V(14, 9, 26), sunDisc: [200, 30, 520, 18] });
+    P.street(scene, { len: 170, wid: 9, x: 9, road: 'road_asphalt_snow', banks: true });
+    const h = P.house(scene, -11, 0, { face: 1, wood: true, color: 0xc0392b, porch: true, lit: false, door: 0xf2efe6 });
+    P.house(scene, -12, -20, { face: 1, wood: false, color: 0xffffff, lit: false }); P.house(scene, -12, 20, { face: 1, wood: true, color: 0xd8d2c4, lit: false });
+    await P.tree(scene, -4, -6.5, { bare: true, len: 7, tint: 0x8a8580 }); await P.tree(scene, 22, -12, { bare: true, len: 8, tint: 0x8a8580 });
+    const dz = 6.4, x0 = -7.5, x1 = 4.3; P.driveway(scene, x0, x1, dz, 3.6);
+    const r = await robotAt(o.rx ?? (o.still ? -2.5 : -3.4), dz, PI / 2, 'READY'); const rx0 = r.position.x;
+    const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 3.6), P.pbr('snow_ground', { rep: [1, 1.4] })); sheet.rotation.x = -PI / 2; sheet.position.set(0, 0.15, dz); sheet.receiveShadow = true; scene.add(sheet);
+    const pile = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, PI * 2, 0, PI / 2), P.pbr('snow_ground', { rep: [1, 1] })); pile.scale.set(0.5, 0.45, 2.0); pile.castShadow = pile.receiveShadow = true; scene.add(pile);
+    const upd = x => { const f = x + r.userData.front + 0.65; sheet.scale.x = Math.max(0.01, x1 - f); sheet.position.x = (f + x1) / 2; pile.position.set(f + 0.1, 0.12, dz); };
+    upd(rx0); if (!o.still) TICK.push(t => { r.position.x = rx0 + t * 0.9; upd(r.position.x); });
+    const pe = h.userData.porchEdge;
+    P.card(scene, { ch: P.OUTFIT.driver, x: pe.x - (o.dx ?? 0.4), y: pe.y, z: pe.z + (o.dz ?? 1.2), h: 1.75, expr: 'happy', prop: 'mug', point: !!o.still, view: 'front', cam: camera });
   },
-  bedside(o = {}) {   // 4 a.m.: his dark bedroom, the phone lights up and buzzes on the nightstand
-    K.night = true; tint = 0xc4d0f0;
-    cam(V(0.35, 1.75, 4.2), V(0.45, 0.9, -0.1), 56); scene.background = new THREE.Color(0x05070e);
-    KT.lightRig(scene, { hemi: [0x4a5a90, 0x10131e, 1.15], box: 6 }); const moon = new THREE.PointLight(0x9fb4ff, 6, 8, 1.2); moon.position.set(1.6, 2.4, -0.6); scene.add(moon);
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), toon(0x2a2430)); fl.rotation.x = -PI / 2; scene.add(fl);
-    const wl = mk(new THREE.BoxGeometry(12, 5, 0.2), 0x1e2a44, { ol: 0 }); at(wl, 0, 2.5, -1.6); scene.add(wl);
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.5), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('bwin', 200, 220, (g, w, h) => { g.fillStyle = '#1a2a55'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#c8d4f0'; for (let i = 0; i < 160; i++) g.fillRect((i * 53) % w, (i * 97) % h, 3, 3); g.strokeStyle = '#3a3040'; g.lineWidth = 14; g.strokeRect(0, 0, w, h); g.beginPath(); g.moveTo(w / 2, 0); g.lineTo(w / 2, h); g.stroke(); }) }));
-    at(win, 1.6, 2.4, -1.48); scene.add(win);
-    scene.add(at(mk(rbox(2.4, 0.5, 2.0, 0.1), 0x3a3550), 1.4, 0.3, 0.2)); scene.add(at(mk(rbox(2.3, 0.22, 1.9, 0.1), 0x5d6fa8), 1.4, 0.64, 0.25));
-    scene.add(at(mk(rbox(0.8, 0.25, 0.5, 0.1), 0xe8e4dc), 0.6, 0.85, -0.5)); scene.add(at(mk(rbox(2.4, 1.2, 0.14, 0.05), 0x3a2a24), 1.4, 0.9, -0.82));
-    scene.add(at(mk(rbox(0.7, 0.62, 0.55, 0.04), 0x4a3428), -0.6, 0.31, -0.2));
-    const clk = sign('4:00', 0.34, 0.16, '#0a0a0a', '#ff3a2a', 800); at(clk, -0.78, 0.72, -0.25); clk.rotation.y = 0.25; scene.add(clk);
-    const ph = new THREE.Group(); at(ph, -0.42, 0.64, -0.12); scene.add(ph);
-    const body = mk(rbox(0.16, 0.02, 0.3, 0.01), 0x111111, { ol: 0.004 }); ph.add(body);
-    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.14, 0.27), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex('call', 140, 270, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a8cff'); gr.addColorStop(1, '#0a3a8a'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = '900 24px Inter, sans-serif'; g.fillText('MAYOR', w / 2, 70); g.font = '700 14px Inter, sans-serif'; g.fillText('calling...', w / 2, 96);
-      g.fillStyle = '#2ecc71'; g.beginPath(); g.arc(w / 2, 220, 22, 0, 7); g.fill(); }) }));
-    scr.rotation.x = -PI / 2; scr.position.y = 0.012; ph.add(scr);
-    const gl = new THREE.PointLight(0x6aa8ff, 5, 4, 1.3); gl.position.set(-0.42, 0.9, -0.1); scene.add(gl);
-    KT.TICK.push(t => { const on = (t % 1.0) < 0.55; ph.position.x = -0.42 + (on ? Math.sin(t * 90) * 0.008 : 0); ph.rotation.y = on ? Math.sin(t * 70) * 0.05 : 0; gl.intensity = 4 + Math.sin(t * 6) * 1.2; });
-    card({ ch: 'driver', x: 1.25, z: 0.3, y: 0.62, h: 1.45, pose: { lean: -3, armN: [40, 100], armF: [-8, -3], legN: [90, 4], legF: [86, 0] }, expr: o.up ? 'happy' : 'surprised', face: -1, view: 'side', blob: false, rot: 0 });
-    return { cap: ['', '4 A.M.', ''] };
-  },
-  sold(o = {}) {   // the day after: the robot parked at the depot with a SOLD sign; the driver pays $50
-    K.night = false; tint = 0xfff3e6;
-    cam(V(3.2, 2.0, 14), V(0.8, 1.5, 0.3), 44); KT.sky(scene, camera, '#5d8fd6', '#a8c8ec', '#e8f0f8', { clouds: '#ffffff', sun: [-90, 60, -200, 10, 0xfff6d8] });
-    KT.lightRig(scene, { hemi: [0xf4f6ff, 0x6a7a9a, 1.3], sun: [0xfff0d8, 2.2, V(-30, 30, 20)], at: V(0, 0, 0), fog: [0xdfe8f4, 40, 150], box: 20 });
-    KT.ground(scene, true); KT.road(scene, 220, 9, { snowy: false, z: 7.5 }); KT.berm(scene, -30, 30, 4.6, 0.6, 31);
-    const dep = mk(rbox(16, 5, 6, 0.1), 0x8a9098, { ol: 0.01 }); at(dep, -2, 2.5, -7); scene.add(dep);
-    const dsign = sign('TOWN DEPOT', 4.2, 0.7, '#1f4fa8', '#ffffff'); at(dsign, -2, 4.4, -3.98); scene.add(dsign);
-    for (const x of [-7, 3]) scene.add(at(mk(rbox(3.4, 3.6, 0.1, 0.02), 0x5a6068, { ol: 0.006 }), x, 1.8, -3.95));
-    KT.snowCap(scene, -2, 5.0, -7, 8, 0.4, 3.0, 41); KT.backdrop(scene, { z: -40 }); for (let i = 0; i < 5; i++) KT.pine(scene, -20 + i * 10, -14, 1.4, true, i + 60);
-    place(KT.robot({ snow: false }), -0.6, 0, -0.3, 0.25);
-    const sd = sign(o.signText || 'SOLD', 1.4, 0.6, '#d62a2a', '#ffffff'); at(sd, -0.3, 2.45, 0.85); sd.rotation.y = 0.25; scene.add(sd);
-    if (o.tag !== false) { const tg = sign(o.tagText || '$50', o.tagText ? 1.3 : 0.7, 0.4, '#ffd21f', '#1a1a1a'); at(tg, 0.75, 2.45, 0.62); tg.rotation.y = 0.25; scene.add(tg); }
-    card({ ch: 'mayor', x: 2.9, z: 1.8, h: 1.9, pose: o.pay ? { lean: 0, armN: [62, 80], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] } : 'stand', expr: 'sad', face: -1, view: 'side' });
-    if (o.pay) { card({ ch: 'driver', x: 1.55, z: 1.8, h: 1.8, pose: { lean: 2, armN: [66, 84], armF: [-10, -4], legN: [6, 1], legF: [-6, -1] }, expr: 'happy', face: 1, view: 'side' });
-      const note = sign(o.note || '$50', 0.36, 0.18, '#7fbf6a', '#1d4a1a', 800); at(note, 2.22, 1.62, 1.95); scene.add(note); KT.TICK.push(t => { note.position.y = 1.62 + Math.sin(t * 3) * 0.02; }); }
-    return { cap: ['THE TOWN', 'SOLD', 'THE ROBOT'] };
-  }
-
 };
+// the dawn street (shot "by sunrise"): the old plough finishing the last street, spray off the blade, banks, sun low
+async function dawnStreet(o) {
+  cam(V(3.6, 2.1, 23), V(0.9, 1.9, 9), 44);
+  await day('sunrise', { at: V(0, 0, 12), box: 24, dir: V(-30, 8, -20), sunDisc: [-300, 26, -480, 20] });
+  P.street(scene, { len: 170, wid: 9, seed: 5 });
+  for (const [i, z] of [-20, -4, 12, 28, 44].entries()) { P.house(scene, -13.5, z, { face: 1, wood: i % 2 === 0, color: [0xc9d3dc, 0xffffff, 0xe0d6c4][i % 3], lit: false });
+    P.house(scene, 13.5, z + 7, { face: -1, wood: i % 2 === 1, color: [0xffffff, 0xb9c6b0][i % 2], lit: false }); }
+  for (const z of [-12, 20, 36]) await P.tree(scene, -8.4, z, { bare: true, len: 7, ry: z, tint: 0x8a8580 });
+  const pl = await P.plowTruck(); add(pl, 1.9, 0, 4, 0); const sh = shadowUnder(pl, 0.8); P.seat(pl, camera, { expr: 'happy', view: 'front' });
+  P.headlights(pl, pl, V(0, 1.3, pl.userData.front), { half: 0.85, k: 60, dir: V(0, -2.2, 20), lateral: 'x' });
+  const ahead = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 60), P.pbr('snow_ground', { rep: [3, 20] })); ahead.rotation.x = -PI / 2; ahead.receiveShadow = true; scene.add(ahead);
+  const spray = P.snow(scene, camera, 900, 1.2, { at: V(0, 0, 0), h: 1.6, fall: 1.5, wind: [4, 1], size: 0.07, color: 0xffffff, seed: 9 });
+  TICK.push(t => { const z = 4 + t * 2.4; pl.position.z = z; sh.position.z = z; const f = z + pl.userData.front + 0.9; ahead.position.set(0, 0.06, f + 30); spray.position.set(5.4, 0.2, f - 0.4); spray.tick(t); });
+  TICK.push(P.snow(scene, camera, 700, 30, { fall: 0.8, size: 0.06 }).tick);
+}
+function leaves(x0, x1, z0, z1, n) {   // autumn leaves on the road and lawns
+  const cols = [0xd9822b, 0xc0392b, 0xe0b43a, 0x9a5a2a], r = (i => () => ((i = (i * 9301 + 49297) % 233280) / 233280))(7);
+  const geo = new THREE.PlaneGeometry(0.14, 0.09), mats = cols.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, side: THREE.DoubleSide }));
+  for (let i = 0; i < n; i++) { const l = new THREE.Mesh(geo, mats[i % 4]); l.rotation.set(-PI / 2, 0, r() * 6); const side = r() < 0.5;
+    l.position.set(side ? x0 + r() * (x1 - x0) : (r() < 0.5 ? -1 : 1) * (5.5 + r() * 6), side ? 0.012 : 0.135, z0 + r() * (z1 - z0)); l.receiveShadow = true; scene.add(l); }
+}
 
-// ---------- captions (reference style: heavy white words, black outline, one keyword in yellow) ----------
+// ---------- captions (heavy white words, black outline, one keyword in yellow) ----------
 function caption(c, tag, cy = 0.7) {
   const o = document.getElementById('cap'); o.width = W; o.height = H; const g = o.getContext('2d'); g.clearRect(0, 0, W, H);
   if (!c) c = ['', '', '']; const [a, k, b] = c;
@@ -280,16 +235,15 @@ function caption(c, tag, cy = 0.7) {
     for (const [t, col] of ln) { g.lineWidth = fs * 0.22; g.strokeStyle = '#111'; g.strokeText(t, x, y); g.fillStyle = col; g.fillText(t, x, y); x += g.measureText(t).width + sp; } });
   if (tag) { const f2 = Math.round(W * 0.03); g.font = `700 ${f2}px Inter, sans-serif`; g.fillStyle = 'rgba(0,0,0,0.45)'; const tw = g.measureText(tag).width; g.fillRect(W * 0.04, H * 0.035, tw + f2, f2 * 1.7); g.fillStyle = '#fff'; g.fillText(tag, W * 0.04 + f2 / 2, H * 0.035 + f2 * 0.85); }
 }
-window.renderScene = (name) => {
-  while (scene.children.length) scene.remove(scene.children[0]); scene.background = null; scene.fog = null;
-  const r = SCENES[name](); composer.render(); caption(r.cap, r.tag); return true;
-};
-window.SCENE_NAMES = Object.keys(SCENES).filter(n => !['october', 'blizzard', 'bedside', 'sold'].includes(n));
+function clear() {
+  while (scene.children.length) scene.remove(scene.children[0]);
+  scene.background = null; scene.fog = null; scene.environment = null; TICK = [];
+}
 // ---------- animated shots (render.mjs): build once per shot, then one call per frame ----------
 let SHOT = null;
-window.shot = (name, o = {}) => {
-  while (scene.children.length) scene.remove(scene.children[0]); scene.background = null; scene.fog = null; KT.TICK.length = 0;
-  SCENES[name](o); if (o.cam) cam(V(...o.cam[0]), V(...o.cam[1]), o.cam[2] ?? CAM.f);
+window.shot = async (name, o = {}) => {
+  clear(); await P.catalog(); CAMO = o.cam || null;
+  await SCENES[name](o); await P.settle();
   SHOT = { o, c0: { p: CAM.p.clone(), l: CAM.l.clone(), f: CAM.f } }; return true;
 };
 window.frame = (t, dur, cap, tag) => {
@@ -299,9 +253,13 @@ window.frame = (t, dur, cap, tag) => {
   if (mv.pan) { p.addScaledVector(side, mv.pan * e); l.addScaledVector(side, mv.pan * e); }
   if (mv.rise) { p.y += mv.rise * e; }
   if (mv.orbit) { const r = p.clone().sub(l), a = mv.orbit * e; p.set(l.x + r.x * Math.cos(a) - r.z * Math.sin(a), p.y, l.z + r.x * Math.sin(a) + r.z * Math.cos(a)); }
-  if (mv.track) { p.x += mv.track * t; l.x += mv.track * t; }
+  if (mv.track) { const dir = mv.dir ? V(...mv.dir) : V(1, 0, 0); p.addScaledVector(dir, mv.track * t); l.addScaledVector(dir, mv.track * t); }
   camera.position.copy(p); camera.lookAt(l); camera.fov = c0.f * (1 - (mv.zoom || 0) * e); camera.updateProjectionMatrix();
-  for (const f of KT.TICK) f(t);
+  for (const f of TICK) f(t, dur);
+  grade.uniforms.frame.value = Math.round(t * 30);
   composer.render(); caption(cap, tag, o.capY); return true;
 };
+// stills.mjs: one scene by name ("scene" or "scene:view"), its middle state
+window.SCENE_NAMES = ['overhead', 'blizzard', 'buried', 'plough', 'october', 'office', 'bedside', 'payoff'];
+window.renderScene = async (name) => { const [n, view] = name.split(':'); await window.shot(n, view ? { view, dawn: view === 'dawn', up: view === 'up', still: view === 'still' } : {}); return window.frame(1.2, 2.4, null, null); };
 window.ready = true;

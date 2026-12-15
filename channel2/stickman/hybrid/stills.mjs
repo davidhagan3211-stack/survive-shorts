@@ -13,7 +13,7 @@ await new Promise(ok => srv.listen(0, ok));
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', m => { if (m.type() === 'error') console.log('page:', m.text()); }); page.on('pageerror', e => console.log('page error:', e.message));
-await page.goto(`http://localhost:${srv.address().port}/channel2/stickman/hybrid/${PAGE}?w=${W}&h=${H}`);
+await page.goto(`http://localhost:${srv.address().port}/channel2/stickman/hybrid/${PAGE}?w=${W}&h=${H}${arg("q", "")}`);
 await page.waitForFunction(() => window.ready === true, null, { timeout: 120000 });
 const names = only ? only.split(',') : await page.evaluate(() => window.SCENE_NAMES);
 fs.mkdirSync(out, { recursive: true }); const files = [];
