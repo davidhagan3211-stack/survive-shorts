@@ -392,7 +392,7 @@
    "id": "script-ep95-1",
    "kind": "script",
    "ep": "ep95",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797367127,
    "owner": "49639439695",
@@ -5030,11 +5030,78 @@
     "ep95": {
      "id": "ep95",
      "idea": "i94",
-     "title": "Produce one new original Stick Happens episode immediately.\n\nChoose an exceptionally entertaining story using our approv",
-     "status": "researching",
-     "scripts": [],
+     "title": "The Tow Truck Nobody Could Tow",
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Tow Truck Nobody Could Tow",
+       "logline": "A town pays its only tow truck driver fifty dollars a car, so he tows everything: buses, police cars, even the mayor's limousine. When his own garage catches fire, his truck is parked across the fire station doors, and the chief has to winch it aside to get out. The town hires a second tow truck, and its first job is his.",
+       "narration": "A fire engine was blocked in by a tow truck. The town paid its only driver fifty dollars a car. So he towed everything. By noon, every bus. By three, the police cars. By five, the mayor's limousine. At nine, his own garage caught fire. His truck was parked across the fire station doors. The chief dragged it aside with a winch, and the garage survived. By morning, the town had hired a second tow truck. Its first job was his.",
+       "voice_text": "[deadpan] A fire engine was blocked in by a tow truck. The town paid its only driver fifty dollars a car. So he towed everything. By noon, every bus. By three, the police cars. By five, the mayor's limousine. [pause] At nine, his own garage caught fire. His truck was parked across the fire station doors. The chief dragged it aside with a winch, and the garage survived. [pause] By morning, the town had hired a second tow truck. Its first job was his.",
+       "plan": [
+        "on 'A fire engine was blocked in': FIRE STATION at dusk, a tow truck with amber beacon parked across the closed bay doors, the red fire engine trapped behind the glass; tow driver stickman in hi-vis leans on his bonnet, smug; camera wide, slow push in; caption 'BLOCKED'; sound: low diesel idle, amber beacon click",
+        "on 'The town paid its only driver': MAYOR'S OFFICE, mayor stickman in a suit slides a stack of notes across the desk to the tow driver, who grins; camera medium two-shot, slight push; caption '$50 A CAR'; sound: notes rustle",
+        "on 'fifty dollars a car': INSERT, close on the stack of fifty-dollar notes being counted, driver's black mitten hand; camera close insert; caption none; sound: quick paper flick",
+        "on 'So he towed everything': STREET, day, the tow truck hooks a small family car with its hoist, driver gives a thumbs up, owner stickman waves arms behind him; camera medium track alongside; caption 'EVERYTHING'; sound: chain rattle, hydraulic whine",
+        "on 'By noon, every bus': BUS STOP, noon sun, a yellow bus hoisted nose-up on the tow truck, passengers stickmen stranded on the pavement shrugging; camera wide, low angle; caption 'NOON'; sound: bus air-brake hiss, passing traffic",
+        "on 'By three, the police cars': POLICE STATION lot, two patrol cars chained in a row behind the tow truck, an angry officer stickman chasing on foot, whistle in mouth; camera overhead pan; caption '3 PM'; sound: whistle, siren chirp",
+        "on 'By five, the mayor's limousine': TOWN HALL steps at golden hour, the long black limousine rolling away on the hoist, mayor stickman mouth open, hands on head; camera close on the mayor's face then pull out; caption '5 PM'; sound: horn blast, engine strain",
+        "on 'At nine, his own garage caught fire': NIGHT street, the driver's small garage with flames in the window, orange glow on wet road, driver stickman frozen at the roadside, sweat drops; camera wide, slow push; caption '9 PM'; sound: fire crackle, distant alarm",
+        "on 'His truck was parked across': FIRE STATION, night, the same tow truck sealing the bay doors, the firefighter stickmen banging on the glass from inside; camera medium from the street; caption none; sound: muffled banging, alarm bell",
+        "on 'The chief dragged it aside': CLOSE insert, a steel winch cable hooked to the tow truck's tow bar, drum spinning; then wide as the truck slides sideways, the bay doors rise; camera insert then wide; caption 'WINCH'; sound: winch whirr, metal scrape, door rumble",
+        "on 'and the garage survived': GARAGE at night, the fire engine sprays a hose, flames shrinking to smoke, driver stickman relieved with hands on knees; camera medium, slight orbit; caption none; sound: water hiss, fire dying",
+        "on 'By morning, the town had hired': DAWN street, a second tow truck with green beacon arrives past the mayor, who points ahead with one arm; camera wide track; caption 'MORNING'; sound: engine idle, birdsong",
+        "on 'Its first job was his': the second tow truck hooks the first tow truck by its rear bumper, the driver stickman stands beside it with a jaw-drop, mayor holds a clipboard and nods; camera close-ups of hook then the driver's face, 1.5 s end hold; caption 'HIS'; sound: heavy clunk of the hook, soft sad trombone-free silence"
+       ],
+       "assets_needed": [
+        "tow truck with hoist and amber beacon (two colour variants)",
+        "fire engine",
+        "fire station building with roll-up bay doors",
+        "yellow school/city bus",
+        "police patrol car",
+        "black limousine",
+        "small family car",
+        "small garage building with window fire effect",
+        "mayor's office interior with desk",
+        "town hall steps and street set",
+        "dusk, noon, golden hour, night and dawn HDRIs",
+        "fire and smoke particle effect",
+        "stack of banknotes prop",
+        "winch cable and hook prop",
+        "SFX: diesel idle, chain rattle, hydraulic whine, air brakes, whistle, horn, fire crackle, alarm bell, winch whirr, metal clunk (CC0/CC BY)"
+       ],
+       "youtube_title": "The Town Paid Him $50 a Car. He Towed EVERYTHING.",
+       "youtube_description": "A tow truck driver paid per car towed the whole town, until his own garage caught fire. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#storytime",
+        "#funnystory",
+        "#animation"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 81,
+       "seconds": 33,
+       "cost": {
+        "credits": 430,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~430 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797367179
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797367179,
+       "auto": true,
+       "credits": 430,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797367127,
@@ -5045,11 +5112,21 @@
       [
        1797367127,
        "idea selected"
+      ],
+      [
+       1797367179,
+       "script v1 ready"
+      ],
+      [
+       1797367179,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep95"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-15",
    "counter": 95,
