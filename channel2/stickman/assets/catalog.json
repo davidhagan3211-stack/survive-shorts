@@ -1601,6 +1601,276 @@
    ],
    "url": "https://polyhaven.com/a/snow_02"
   },
+  "veh_ambulance": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/emergency",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "ambulance",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "ambulance",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_citybus": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/bus",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "citybus",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "citybus",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_fire_truck": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/emergency",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "fire_truck",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "fire truck",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_garbage_truck": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/municipal",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "garbage_truck",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "garbage truck",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_police_sedan": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/emergency",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "police_sedan",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "police sedan",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_postvan": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/van",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "postvan",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "postvan",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_rdservtruck": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/municipal",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "rdservtruck",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "rdservtruck",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_school_bus": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/bus",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "school_bus",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "school bus",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_taxi": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/car",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "taxi",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "taxi",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
+  "veh_towtruck": {
+   "attribution": true,
+   "author": "Comrade1280",
+   "bytes": 22612644,
+   "category": "vehicle/municipal",
+   "commercial": true,
+   "credit": "\"Generic civil service vehicles pack\" by Comrade1280 (https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/civil_service_pack.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "pick": "towtruck",
+   "polycount": 92709,
+   "source": "sketchfab",
+   "source_id": "8ff2a13f30914932a70c7950cfa58465",
+   "tags": [
+    "towtruck",
+    "police",
+    "truck",
+    "transportation",
+    "ambulance",
+    "standard"
+   ],
+   "title": "Generic civil service vehicles pack",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465"
+  },
   "wood_floor": {
    "attribution": false,
    "author": "Dimitrios Savva",
@@ -1666,6 +1936,13 @@
    "licence": "CC0 1.0",
    "licence_url": "https://polyhaven.com/license",
    "url": "https://polyhaven.com"
+  },
+  "sketchfab": {
+   "attribution": "CC BY: credit in the video description",
+   "checked": "2026-12-15",
+   "commercial": true,
+   "licence": "per model (CC0 / CC BY only)",
+   "url": "https://sketchfab.com"
   }
  }
 }

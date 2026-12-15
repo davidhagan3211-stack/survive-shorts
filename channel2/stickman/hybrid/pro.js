@@ -34,15 +34,28 @@ export async function hdri(renderer, scene, id, o = {}) {   // image-based light
   scene.environment = env; scene.environmentIntensity = o.k ?? 1; if (o.background) { scene.background = t; scene.backgroundIntensity = o.bg ?? 1; }
   return env;
 }
-const gl = new GLTFLoader();
+const gl = new GLTFLoader(), GLB = {};
 export async function model(id, o = {}) {   // a library glTF/GLB, scaled to o.len (longest horizontal side, metres) and sat on y=0
   const a = CATALOG[id]; const f = a.files.find(x => /\.(glb|gltf)$/.test(x));
-  const g = (await gl.loadAsync(LIB + f)).scene;
+  let g = (GLB[f] ||= await gl.loadAsync(LIB + f)).scene.clone(true);
+  o.pick ??= a.pick;
+  if (o.pick) {   // one vehicle out of a pack, by its node name, with its world transform baked in
+    g.updateMatrixWorld(true); const n = g.getObjectByName(o.pick); if (!n) throw new Error(id + ' has no ' + o.pick);
+    const keep = new THREE.Group(); n.updateMatrixWorld(true); const c = n.clone(true); c.matrixAutoUpdate = true;
+    n.matrixWorld.decompose(c.position, c.quaternion, c.scale); keep.add(c); g = keep; }
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; if (m.material) m.material.envMapIntensity = o.env ?? 1; } });
   const wrap = new THREE.Group(); wrap.add(g);
-  const b = new THREE.Box3().setFromObject(g), s = b.getSize(V());
+  if (o.align ?? a.align) {   // vehicles laid out at an angle inside a pack: turn so the length runs along z (narrowest x), then flip by the cab glass
+    let best = [1e9, 0]; const tmp = new THREE.Box3();
+    for (let d = 0; d < 180; d += 1) { g.rotation.y = d * PI / 180; g.updateMatrixWorld(true); tmp.setFromObject(g, true); const w = tmp.max.x - tmp.min.x; if (w < best[0]) best = [w, g.rotation.y]; }
+    g.rotation.y = best[1]; g.updateMatrixWorld(true);
+    const all = new THREE.Box3().setFromObject(g, true), glass = new THREE.Box3(); g.traverse(m => { if (m.isMesh && /glass|window/i.test(m.material?.name || '')) glass.expandByObject(m, true); });
+    const flip = (a.flip ? -1 : 1) * (glass.isEmpty() ? 1 : Math.sign(glass.getCenter(V()).z - all.getCenter(V()).z || 1));
+    if (flip < 0) g.rotation.y += PI;
+  }
+  const b = new THREE.Box3().setFromObject(g, true), s = b.getSize(V());
   if (o.len) g.scale.setScalar(o.len / Math.max(s.x, s.z));
-  const b2 = new THREE.Box3().setFromObject(g), c = b2.getCenter(V()); g.position.sub(V(c.x, b2.min.y, c.z));
+  const b2 = new THREE.Box3().setFromObject(g, true), c = b2.getCenter(V()); g.position.sub(V(c.x, b2.min.y, c.z));
   return wrap;
 }
 
@@ -54,7 +67,7 @@ function plane(w, d, m, y = 0) { const p = new THREE.Mesh(uv2(new THREE.PlaneGeo
 // a snowy street along z: asphalt with packed snow, kerbs, snowy pavements, ploughed banks; o: {len, wid, snow 0..1}
 export function street(scene, o = {}) {
   const len = o.len || 160, wid = o.wid || 9, g = new THREE.Group();
-  g.add(plane(wid, len, pbr('road_asphalt_snow', { rep: [wid / 4, len / 4], rough: 0.85 }), 0.0));
+  g.add(plane(wid, len, pbr(o.road || 'road_asphalt_snow', { rep: [wid / 4, len / 4], rough: 0.85, color: o.roadTint ?? 0xffffff }), 0.0));
   for (const s of [-1, 1]) {
     const kerb = box(0.3, 0.15, len, pbr('sidewalk_concrete', { rep: [0.2, len / 2] })); kerb.position.set(s * (wid / 2 + 0.15), 0.075, 0); g.add(kerb);
     const pav = plane(2.6, len, pbr('snow_ground', { rep: [1, len / 2.6], rough: 0.9 }), 0.15); pav.position.x = s * (wid / 2 + 1.6); g.add(pav);
@@ -107,7 +120,7 @@ export function lamp(scene, x, z, o = {}) {
   const head = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.34, 0.3, 16), iron); head.position.set(s * 1.35, h - 0.2, 0); g.add(head);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 8), new THREE.MeshBasicMaterial({ color: 0xffd9a0 })); bulb.position.set(s * 1.35, h - 0.36, 0); g.add(bulb);
   g.position.set(x, 0.15, z); scene.add(g);
-  const sp = new THREE.SpotLight(0xffb870, o.k ?? 120, 22, 0.95, 0.65, 1.6); sp.position.set(x + s * 1.35, h - 0.3, z); sp.target.position.set(x + s * 1.35, 0, z);
+  const sp = new THREE.SpotLight(o.color ?? 0xffd2a0, o.k ?? 110, 22, 0.95, 0.65, 1.6); sp.position.set(x + s * 1.35, h - 0.3, z); sp.target.position.set(x + s * 1.35, 0, z);
   sp.castShadow = o.shadow !== false; sp.shadow.mapSize.set(1024, 1024); sp.shadow.bias = -0.0005; sp.shadow.radius = 4; scene.add(sp, sp.target);
   const cone = new THREE.Mesh(new THREE.ConeGeometry(2.6, h - 0.3, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0xffc890, transparent: true, opacity: o.cone ?? 0.022, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
   cone.position.set(x + s * 1.35, (h - 0.3) / 2, z); scene.add(cone);
@@ -137,8 +150,36 @@ export function snow(scene, cam, n = 2600, spread = 30) {   // falling flakes, l
 }
 export function nightSky(scene, o = {}) {   // overcast snowy night: dark blue-grey, a warm town glow near the horizon
   const c = document.createElement('canvas'); c.width = 16; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, o.top || '#0b1020'); gr.addColorStop(0.38, o.mid || '#1f2738'); gr.addColorStop(0.5, o.glow || '#4a4248'); gr.addColorStop(1, o.glow || '#4a4248');
+  gr.addColorStop(0, o.top || '#151c2c'); gr.addColorStop(0.3, o.mid || '#2c3548'); gr.addColorStop(0.47, o.glow || '#5a5258'); gr.addColorStop(1, o.glow || '#5a5258');
   g.fillStyle = gr; g.fillRect(0, 0, 16, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, toneMapped: false })); scene.add(m);
   scene.fog = new THREE.FogExp2(o.fog ?? 0x2a2e3c, o.density ?? 0.022); return m;
+}
+// the town's snowplough: the library's municipal truck + a curved steel blade on a push frame + an amber beacon bar.
+// Facing: the truck's front points along +z of the returned group (o.ry turns the model inside if a source faces elsewhere).
+export async function plowTruck(o = {}) {
+  const g = new THREE.Group(), t = await model(o.base || 'veh_garbage_truck', { len: o.len || 8.2, env: 0.8, align: true }); t.rotation.y = o.ry ?? 0; g.add(t);
+  const bb = new THREE.Box3().setFromObject(t, true), front = bb.max.z, wid = bb.max.x - bb.min.x;
+  const steel = new THREE.MeshStandardMaterial({ color: o.blade ?? 0xf0a01c, roughness: 0.42, metalness: 0.35, side: THREE.DoubleSide });
+  const W2 = wid + 0.9, prof = new THREE.Shape(), arc = [];   // mouldboard: an arc profile (concave to the front) extruded across the width
+  for (let i = 0; i <= 20; i++) { const an = (240 - i * 6) * PI / 180; arc.push([0.65 + 0.65 * Math.cos(an), 0.56 + 0.65 * Math.sin(an)]); }   // 240..120 deg: concave front
+  const pts = arc.map(([z, y]) => new THREE.Vector2(z, y)); prof.moveTo(pts[0].x, pts[0].y); pts.forEach(p => prof.lineTo(p.x, p.y));
+  [...pts].reverse().forEach(p => prof.lineTo(p.x - 0.07, p.y)); prof.closePath();
+  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(prof, { depth: W2, bevelEnabled: false, curveSegments: 1 }), steel);
+  blade.rotation.y = -PI / 2; blade.position.set(W2 / 2, 0.1, front + 0.55); blade.castShadow = true;
+  const bladeG = new THREE.Group(); bladeG.add(blade); bladeG.rotation.y = o.angle ?? 0.07; g.add(bladeG);
+  if (o.tint) t.traverse(m => { if (m.isMesh && !/glass|optic/i.test(m.material.name)) { m.material = m.material.clone(); m.material.color.set(o.tint); } });
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(wid + 0.9, 0.1, 0.12), new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.5, metalness: 0.8 }));
+  edge.position.set(0, 0.06, front + 0.55); edge.rotation.y = 0.18; g.add(edge);
+  const frameM = new THREE.MeshStandardMaterial({ color: 0x1c1d20, roughness: 0.6, metalness: 0.6 });
+  for (const x of [-0.6, 0.6]) { const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.7), frameM); arm.position.set(x, 0.75, front + 0.15); arm.castShadow = true; g.add(arm); }
+  const ram = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.9, 10), new THREE.MeshStandardMaterial({ color: 0xd8d8d8, roughness: 0.2, metalness: 1 }));
+  ram.rotation.x = PI / 2.6; ram.position.set(0, 1.0, front + 0.4); g.add(ram);
+  const bar = new THREE.Group(), top = bb.max.y;   // amber beacon bar over the cab
+  bar.add(new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 0.3), frameM));
+  for (const x of [-0.55, -0.18, 0.18, 0.55]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.16, 0.26), new THREE.MeshStandardMaterial({ color: 0x552200, emissive: 0xff8a10, emissiveIntensity: 3 })); l.position.set(x, 0.12, 0); bar.add(l); }
+  bar.position.set(0, (o.barY ?? top - 0.02), front - (o.barBack ?? 1.0)); g.add(bar);
+  const beacon = new THREE.PointLight(0xff8f1a, o.beaconK ?? 14, 12, 1.8); beacon.position.set(0, bar.position.y + 0.5, bar.position.z); g.add(beacon);
+  g.userData = { front, wid, top };
+  return g;
 }

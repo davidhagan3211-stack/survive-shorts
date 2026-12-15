@@ -257,6 +257,30 @@ def sketchfab():
         save(c)
 
 
+def sk_get(lid, cat, uid, keep_big=False):
+    """Fetch one chosen Sketchfab model by uid into the library (licence re-read on the model page; CC0 / CC BY only)."""
+    tok = os.environ.get("SKETCHFAB_API_TOKEN", "proxy-injected"); H = (f"Authorization: Token {tok}",)
+    c = catalog(); full = jget(f"https://api.sketchfab.com/v3/models/{uid}", H)
+    slug = ((full.get("license") or {}).get("slug") or "")
+    if slug not in SK_OK:
+        print("  - refused (licence)", uid, slug); return
+    g = jget(f"https://api.sketchfab.com/v3/models/{uid}/download", H).get("glb") or {}
+    if not g.get("url") or ((g.get("size") or 0) > MAX_FILE and not keep_big):
+        print("  - no GLB under the size cap", uid, g.get("size")); return
+    d = LIB / "models" / "sketchfab"; d.mkdir(parents=True, exist_ok=True); f = d / f"{lid}.glb"
+    curl(g["url"], f, text=False)
+    if f.read_bytes()[:4] != b"glTF":
+        f.unlink(); print("  - not a GLB", uid); return
+    author = (full.get("user") or {}).get("displayName") or (full.get("user") or {}).get("username")
+    c["sources"].setdefault("sketchfab", {"url": "https://sketchfab.com", "licence": "per model (CC0 / CC BY only)", "commercial": True,
+                                          "attribution": "CC BY: credit in the video description", "checked": time.strftime("%Y-%m-%d")})
+    record(c, lid, category=cat, tags=[t.get("name") for t in full.get("tags", [])][:10], kind="glb", source="sketchfab",
+           source_id=uid, url=full.get("viewerUrl"), author=author, licence=SK_OK[slug], commercial=True,
+           attribution=slug == "by", files=[f"models/sketchfab/{lid}.glb"], polycount=full.get("faceCount"), title=full.get("name"),
+           credit=f'"{full.get("name")}" by {author} ({full.get("viewerUrl")}), licensed {SK_OK[slug]}')
+    save(c)
+
+
 def credits(ids):
     c = catalog()["assets"]
     for i in ids:
@@ -267,4 +291,4 @@ def credits(ids):
 
 if __name__ == "__main__":
     {"survey": survey, "polyhaven": polyhaven, "ambientcg": ambientcg, "sketchfab": sketchfab,
-     "credits": lambda: credits(sys.argv[2:])}[sys.argv[1]]()
+     "credits": lambda: credits(sys.argv[2:]), "get": lambda: sk_get(*sys.argv[2:5])}[sys.argv[1]]()
