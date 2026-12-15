@@ -1424,7 +1424,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 88,
      "id": "i87",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797343257,
      "slot": 1,
      "date": "2026-12-15"
@@ -1438,7 +1438,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 82,
      "id": "i88",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797343257,
      "slot": 1,
      "date": "2026-12-15"
@@ -1466,7 +1466,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 74,
      "id": "i90",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797343257,
      "slot": 1,
      "date": "2026-12-15"
@@ -1480,7 +1480,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 66,
      "id": "i91",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797343257,
      "slot": 1,
      "date": "2026-12-15"
@@ -1734,7 +1734,8 @@
      "reason": "daily",
      "sent_at": 1797343257,
      "slot": 1,
-     "date": "2026-12-15"
+     "date": "2026-12-15",
+     "closed": "you picked #3"
     }
    ],
    "episodes": {
