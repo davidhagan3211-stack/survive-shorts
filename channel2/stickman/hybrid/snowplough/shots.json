@@ -1,8 +1,8 @@
 {
  "title": "The Town Replaced Its Snowplough Driver With a Robot",
- "logline": "A town spends half a million dollars on a robot snowplough to save $40,000 a year on its driver's wages; in the first blizzard the robot gets confused at the main crossroads and stops sideways, trapping buses and then an ambulance; at 4 a.m. the mayor calls the old driver, whose price is not money but the robot itself, and the mayor agrees; the driver tows the robot off the crossroads with his old plough, the ambulance gets through, and every road is clear by sunrise; now the half-million-dollar robot clears his driveway, which it can handle because a driveway is one straight line with no crossroads.",
+ "logline": "A town spends half a million dollars on a robot snowplough to save $40,000 a year in wages; it is perfect, but only in straight lines. In the first blizzard it freezes sideways at the main crossroads: buses stuck by midnight, and at 3 a.m. an ambulance with a patient inside. The mayor calls the old driver at once; his price is not money but the robot that replaced him, and the mayor agrees. He tows the robot clear with his old plough, the ambulance gets through, every road is open by sunrise. Now the robot clears his driveway: one straight line, where it is perfect (a callback to the setup).",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town replaced its snowplough driver with a half-million-dollar robot. To save forty thousand a year. Then the first blizzard hit. The robot got confused at the main crossroads and stopped sideways. By midnight, buses were stuck behind it. By two, an ambulance. At four a.m., the mayor called the old driver. He named his price. Not money. The robot. The mayor said yes. He towed it off the crossroads, and the ambulance got through. By sunrise, every road was clear. Now the robot clears his driveway. A straight line. No crossroads.",
+ "voice_text": "[deadpan] The town replaced its snowplough driver with a half-million-dollar robot. To save forty thousand a year. It was perfect. In straight lines. Then the first blizzard hit. At the main crossroads, the robot froze sideways. By midnight, buses were stuck behind it. By three, an ambulance. With a patient inside. The mayor called the old driver. His price: not money. The robot that replaced him. The mayor said yes. He towed it clear, and the ambulance got through. By sunrise, every road was open. Now it clears his driveway. One straight line. Perfect.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
@@ -65,6 +65,14 @@
    "desc": "insert: the SNOW BUDGET chart, red bar, -$40,000/yr"
   },
   {
+   "at": "it was perfect",
+   "scene": "october",
+   "move": {
+    "pan": 1.6
+   },
+   "desc": "daytime test: the shiny robot plough drives a long straight street flawlessly"
+  },
+  {
    "at": "then the first",
    "scene": "blizzard",
    "opts": {
@@ -76,7 +84,7 @@
    "desc": "same kind of street at night, a wind-driven blizzard; camera shudders"
   },
   {
-   "at": "the robot got",
+   "at": "at the main",
    "scene": "blizzard",
    "cam": [
     [
@@ -94,15 +102,7 @@
    "move": {
     "track": 1.6
    },
-   "desc": "tracking the robot crawling through the snow, its sensor lights on"
-  },
-  {
-   "at": "and stopped sideways",
-   "scene": "overhead",
-   "move": {
-    "push": 0.08
-   },
-   "desc": "overhead: the robot stopped sideways across the crossroads, traffic queued in every direction"
+   "desc": "the robot reaches the main crossroads in the blizzard, sensor lights on, and freezes sideways with a red ERROR screen"
   },
   {
    "at": "by midnight buses",
@@ -114,7 +114,7 @@
    "desc": "pull back and up: the gridlock grows, buses queued behind the robot"
   },
   {
-   "at": "by two an",
+   "at": "by three an",
    "scene": "overhead",
    "cam": [
     [
@@ -132,15 +132,15 @@
    "move": {
     "push": 0.08
    },
-   "desc": "2 a.m.: an ambulance, lights on, stuck behind the robot"
+   "desc": "3 a.m.: an ambulance, lights on, stuck in the queue behind the robot"
   },
   {
-   "at": "at four a.m.",
+   "at": "the mayor called",
    "scene": "bedside",
    "move": {
     "push": 0.15
    },
-   "desc": "4:00 a.m., dark bedroom: the phone buzzes on the nightstand, MAYOR calling; the old driver sits up",
+   "desc": "3 a.m., dark bedroom: the phone buzzes, MAYOR calling; the old driver sits up",
    "cam": [
     [
      0.35,
@@ -156,7 +156,7 @@
    ]
   },
   {
-   "at": "he named his",
+   "at": "his price not",
    "scene": "bedside",
    "opts": {
     "up": true
@@ -177,10 +177,10 @@
    "move": {
     "push": 0.08
    },
-   "desc": "the driver on the phone at the edge of his bed, smiling: he names his price"
+   "desc": "the driver on the phone at the edge of his bed, smiling as he names his price"
   },
   {
-   "at": "the robot the",
+   "at": "the robot that",
    "scene": "overhead",
    "opts": {
     "wiggle": true
@@ -201,12 +201,12 @@
    "move": {
     "push": 0.1
    },
-   "desc": "smash cut: the stuck robot twitching at the crossroads, ERROR screen: that is his price"
+   "desc": "smash cut: the frozen robot at the crossroads, ERROR screen: that is his price"
   },
   {
    "at": "the mayor said",
    "scene": "buried",
-   "desc": "3 a.m. outside: the freezing mayor on his phone, nodding YES",
+   "desc": "3 a.m. outside, freezing: the mayor on his phone, nodding YES",
    "cam": [
     [
      0.7,
@@ -227,55 +227,14 @@
   {
    "at": "he towed it",
    "scene": "plough",
-   "desc": "the old orange plough drags the robot sideways off the crossroads with a tow chain, amber beacon flashing",
+   "desc": "the old orange plough drags the robot off the crossroads with a tow chain; behind it the ambulance drives through, lights flashing",
    "opts": {},
    "move": {
     "track": 1.0
    }
   },
   {
-   "at": "the ambulance got",
-   "scene": "overhead",
-   "desc": "the ambulance, lights on, drives through the freed crossroads",
-   "cam": [
-    [
-     3.5,
-     2.8,
-     20
-    ],
-    [
-     1.0,
-     1.2,
-     4
-    ],
-    50
-   ],
-   "move": {
-    "push": 0.08
-   }
-  },
-  {
    "at": "by sunrise every",
-   "scene": "cab",
-   "move": {
-    "push": 0.05
-   },
-   "desc": "first person in the old orange plough: dashboard -14 C, headlights into the buried street",
-   "opts": {
-    "capY": 0.82
-   }
-  },
-  {
-   "at": "every road was",
-   "scene": "plough",
-   "opts": {},
-   "move": {
-    "track": 1.2
-   },
-   "desc": "the plough pushes a wave of snow down the street, amber beacon, snow spraying off the blade"
-  },
-  {
-   "at": "was clear",
    "scene": "plough",
    "opts": {
     "dawn": true
@@ -296,10 +255,10 @@
    "move": {
     "track": 1.4
    },
-   "desc": "sunrise: the last street cleared, snow banks behind the plough"
+   "desc": "sunrise: the old plough finishes the last street, snow banks behind it, roads open"
   },
   {
-   "at": "now the robot",
+   "at": "now it clears",
    "scene": "payoff",
    "opts": {
     "clear": true
@@ -320,10 +279,10 @@
    "move": {
     "pan": 1.0
    },
-   "desc": "PAYOFF at sunrise: the robot ploughs HIS driveway in front of his red house, snow spraying off the blade; he watches with a mug, happy"
+   "desc": "sunrise: the robot ploughs HIS driveway in front of his red house, snow spraying; he watches with a mug, happy"
   },
   {
-   "at": "a straight line",
+   "at": "one straight line",
    "scene": "payoff",
    "opts": {
     "clear": true,
@@ -345,7 +304,7 @@
    "move": {
     "push": 0.08
    },
-   "desc": "close: the robot drives dead straight up the driveway; NO CROSSROADS; the driver smiling"
+   "desc": "close: the robot glides dead straight up the driveway, flawless; the driver raises his mug"
   }
  ],
  "caps": [
@@ -376,6 +335,22 @@
    ]
   },
   {
+   "at": "it was perfect",
+   "cap": [
+    "IT WAS",
+    "PERFECT",
+    ""
+   ]
+  },
+  {
+   "at": "in straight lines",
+   "cap": [
+    "IN STRAIGHT",
+    "LINES",
+    ""
+   ]
+  },
+  {
    "at": "then the first",
    "cap": [
     "THE FIRST",
@@ -384,7 +359,7 @@
    ]
   },
   {
-   "at": "the robot got",
+   "at": "at the main",
    "cap": [
     "THE MAIN",
     "CROSSROADS",
@@ -392,9 +367,9 @@
    ]
   },
   {
-   "at": "and stopped sideways",
+   "at": "the robot froze",
    "cap": [
-    "STOPPED",
+    "FROZE",
     "SIDEWAYS",
     ""
    ]
@@ -408,43 +383,43 @@
    ]
   },
   {
-   "at": "by two an",
+   "at": "by three an",
    "cap": [
-    "2 A.M.:",
+    "3 A.M.:",
     "AMBULANCE",
     ""
    ]
   },
   {
-   "at": "at four a.m.",
+   "at": "with a patient",
    "cap": [
-    "",
-    "4 A.M.",
+    "WITH A",
+    "PATIENT",
+    "INSIDE"
+   ]
+  },
+  {
+   "at": "the mayor called",
+   "cap": [
+    "THE MAYOR",
+    "CALLED",
     ""
    ]
   },
   {
-   "at": "he named his",
+   "at": "his price not",
    "cap": [
-    "HIS",
-    "PRICE",
+    "HIS PRICE:",
+    "NOT MONEY",
     ""
    ]
   },
   {
-   "at": "not money",
+   "at": "the robot that",
    "cap": [
-    "NOT",
-    "MONEY",
-    ""
-   ]
-  },
-  {
-   "at": "the robot the",
-   "cap": [
-    "",
     "THE ROBOT",
-    ""
+    "THAT REPLACED",
+    "HIM"
    ]
   },
   {
@@ -459,12 +434,12 @@
    "at": "he towed it",
    "cap": [
     "TOWED",
-    "IT OFF",
+    "IT CLEAR",
     ""
    ]
   },
   {
-   "at": "the ambulance got",
+   "at": "and the ambulance",
    "cap": [
     "AMBULANCE",
     "THROUGH",
@@ -474,21 +449,13 @@
   {
    "at": "by sunrise every",
    "cap": [
-    "BY",
-    "SUNRISE",
+    "BY SUNRISE:",
+    "ROADS OPEN",
     ""
    ]
   },
   {
-   "at": "every road was",
-   "cap": [
-    "EVERY ROAD",
-    "CLEAR",
-    ""
-   ]
-  },
-  {
-   "at": "now the robot",
+   "at": "now it clears",
    "cap": [
     "NOW IT CLEARS",
     "HIS DRIVEWAY",
@@ -496,11 +463,11 @@
    ]
   },
   {
-   "at": "a straight line",
+   "at": "one straight line",
    "cap": [
-    "A STRAIGHT LINE.",
-    "NO CROSSROADS",
-    ""
+    "ONE STRAIGHT",
+    "LINE.",
+    "PERFECT"
    ]
   }
  ],
@@ -508,75 +475,68 @@
   {
    "id": "wind",
    "from": "then the first",
-   "to": "at four a.m.",
+   "to": "the mayor called",
    "gain": -17
   },
   {
-   "id": "wind",
-   "from": "at four a.m.",
-   "to": "by sunrise every",
-   "gain": -30
-  },
-  {
    "id": "beep",
-   "at": "got confused",
+   "at": "the robot froze",
    "offset": 0.15,
    "gain": -12
   },
   {
    "id": "beep",
-   "at": "got confused",
+   "at": "the robot froze",
    "offset": 0.75,
    "gain": -12
   },
   {
    "id": "horn",
    "at": "by midnight buses",
-   "offset": 0.05,
+   "offset": 0.3,
    "gain": -14
   },
   {
    "id": "siren",
-   "at": "by two an",
+   "at": "by three an",
    "offset": 0.0,
    "gain": -20,
    "max": 1.6
   },
   {
    "id": "vibrate",
-   "at": "at four a.m.",
+   "at": "the mayor called",
    "offset": 0.1,
    "gain": -8,
    "max": 0.9
   },
   {
-   "id": "vibrate",
-   "at": "at four a.m.",
-   "offset": 1.0,
-   "gain": -8,
-   "max": 0.9
+   "id": "wind",
+   "from": "the mayor called",
+   "to": "by sunrise every",
+   "gain": -30
   },
   {
    "id": "engine",
-   "from": "he named his",
-   "to": "the mayor said",
+   "from": "he towed it",
+   "to": "now it clears",
    "gain": -19
   },
   {
    "id": "scrape",
    "from": "by sunrise every",
-   "to": "the mayor said",
+   "to": "now it clears",
    "gain": -18
   },
   {
    "id": "birds",
-   "from": "now the robot",
+   "from": "now it clears",
    "to": "END",
    "gain": -24
   },
   {
    "id": "scrape",
-   "from": "now the robot",
+   "from": "now it clears",
    "to": "END",
    "gain": -20
   }

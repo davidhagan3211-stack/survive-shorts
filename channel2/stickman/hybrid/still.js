@@ -23,7 +23,8 @@ window.renderScene = async (name) => {
   truck = await P.plowTruck({ ry: +(q.get('ry') || 0) });
   truck.position.set(px, 0, pz); scene.add(truck); P.contactShadow(scene, px, pz, 3.6, 10, 0, 0.75);
   P.headlights(scene, truck, V(px, 1.4, pz + truck.userData.front - 0.1), { half: 0.85, dir: V(0, -2.5, 20) });
-  P.snow(scene, camera, 2400, 14); P.snow(scene, camera, 2000, 40);
+  P.card(scene, { ch: P.OUTFIT.driver, x: px + 0.5, y: 0.95, z: pz + truck.userData.front - 1.15, h: 1.95, crop: 0.62, expr: 'happy', cam: camera, tint: 0xd8d0c8 });
+  P.snow(scene, camera, 3000, 12); P.snow(scene, camera, 1200, 40);
   await P.settle(); composer.render(); return true;
 };
 async function lookAtModel(id) {   // candidate check: one library model, 3/4 view, overcast daylight, on snow

@@ -4,6 +4,7 @@
 import { THREE, V, PI } from '/lab/threejs/engine/core.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const LIB = '/channel2/stickman/assets/lib/';
 let CATALOG = null;
@@ -150,7 +151,7 @@ export function snow(scene, cam, n = 2600, spread = 30) {   // falling flakes, l
 }
 export function nightSky(scene, o = {}) {   // overcast snowy night: dark blue-grey, a warm town glow near the horizon
   const c = document.createElement('canvas'); c.width = 16; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512);
-  gr.addColorStop(0, o.top || '#151c2c'); gr.addColorStop(0.3, o.mid || '#2c3548'); gr.addColorStop(0.47, o.glow || '#5a5258'); gr.addColorStop(1, o.glow || '#5a5258');
+  gr.addColorStop(0, o.top || '#262d3c'); gr.addColorStop(0.3, o.mid || '#3d4458'); gr.addColorStop(0.47, o.glow || '#6b6064'); gr.addColorStop(1, o.glow || '#5a5258');
   g.fillStyle = gr; g.fillRect(0, 0, 16, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 16), new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide, fog: false, toneMapped: false })); scene.add(m);
   scene.fog = new THREE.FogExp2(o.fog ?? 0x2a2e3c, o.density ?? 0.022); return m;
@@ -165,7 +166,8 @@ export async function plowTruck(o = {}) {
   for (let i = 0; i <= 20; i++) { const an = (240 - i * 6) * PI / 180; arc.push([0.65 + 0.65 * Math.cos(an), 0.56 + 0.65 * Math.sin(an)]); }   // 240..120 deg: concave front
   const pts = arc.map(([z, y]) => new THREE.Vector2(z, y)); prof.moveTo(pts[0].x, pts[0].y); pts.forEach(p => prof.lineTo(p.x, p.y));
   [...pts].reverse().forEach(p => prof.lineTo(p.x - 0.07, p.y)); prof.closePath();
-  const blade = new THREE.Mesh(new THREE.ExtrudeGeometry(prof, { depth: W2, bevelEnabled: false, curveSegments: 1 }), steel);
+  let bg = new THREE.ExtrudeGeometry(prof, { depth: W2, bevelEnabled: false, curveSegments: 1 }); bg.deleteAttribute('normal'); bg.deleteAttribute('uv'); bg = mergeVertices(bg, 1e-4); bg.computeVertexNormals();
+  const blade = new THREE.Mesh(bg, steel);
   blade.rotation.y = -PI / 2; blade.position.set(W2 / 2, 0.1, front + 0.55); blade.castShadow = true;
   const bladeG = new THREE.Group(); bladeG.add(blade); bladeG.rotation.y = o.angle ?? 0.07; g.add(bladeG);
   if (o.tint) t.traverse(m => { if (m.isMesh && !/glass|optic/i.test(m.material.name)) { m.material = m.material.clone(); m.material.color.set(o.tint); } });
@@ -183,3 +185,18 @@ export async function plowTruck(o = {}) {
   g.userData = { front, wid, top };
   return g;
 }
+// an approved 2D stickman card (simple/stickfig.js) standing in a 3D set; o: {ch, x, y, z, h, pose, expr, face, view, crop, cam}
+export function card(scene, o) {
+  const cw = 640, chh = 1024, c = document.createElement('canvas'); c.width = cw; c.height = chh; const g = c.getContext('2d');
+  if (o.crop) { g.beginPath(); g.rect(0, 0, cw, chh * o.crop); g.clip(); }
+  window.StickFig.fig(g, { x: cw / 2, y: 980, H: 860, ch: o.ch, pose: o.pose || 'stand', expr: o.expr || 'neutral', face: o.face || 1, view: o.view || 'front', shadow: false });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const hh = (o.h || 1.75) * chh / 860, ww = hh * cw / chh;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(ww, hh), new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.35, color: o.tint ?? 0xffffff, toneMapped: false, side: THREE.DoubleSide }));
+  m.position.set(o.x, (o.y || 0) + hh / 2 - hh * 44 / chh, o.z); if (o.cam) m.rotation.y = Math.atan2(o.cam.position.x - o.x, o.cam.position.z - o.z);
+  m.renderOrder = 3; scene.add(m); return m;
+}
+export const OUTFIT = {
+  driver: { name: 'DRIVER', h: 1.0, hr: 1.05, shirt: '#e8742c', body: 'bean', vest: '#d7f04a', under: '#e8742c', hat: 'cap', hatCol: '#e8742c', hatBadge: '#ffffff', mous: true, hair: 'none' },
+  mayor: { name: 'MAYOR', h: 1.08, hr: 1.0, shirt: '#2c3e70', body: 'bean', badge: '#e0b43a', hair: 'tuft', glasses: true },
+};
