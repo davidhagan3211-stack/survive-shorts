@@ -216,7 +216,7 @@ SK_WANT = [   # library id, category, search query, title must match
 
 
 def sketchfab():
-    tok = os.environ.get("SKETCHFAB_API_TOKEN")
+    tok = os.environ.get("SKETCHFAB_API_TOKEN")   # in a cloud session: any placeholder; the network proxy injects the real token
     if not tok:
         print("SKETCHFAB_API_TOKEN is not set: nothing fetched"); return
     c = catalog(); H = (f"Authorization: Token {tok}",)
@@ -227,9 +227,9 @@ def sketchfab():
             continue
         res = jget("https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=24&sort_by=-likeCount&q=" + urllib.parse.quote(q))
         for m in res.get("results", []):
-            slug = ((m.get("license") or {}).get("slug") or "") if isinstance(m.get("license"), dict) else ""
-            faces = m.get("faceCount") or 10**9
-            if slug not in SK_OK or not re.search(rx, m.get("name", ""), re.I) or not (3_000 <= faces <= 150_000):
+            label = ((m.get("license") or {}).get("label") or "") if isinstance(m.get("license"), dict) else ""
+            faces = m.get("faceCount") or 10**9   # search results carry only the licence label; the slug is re-read below
+            if label not in ("CC Attribution", "CC0 Public Domain") or not re.search(rx, m.get("name", ""), re.I) or not (3_000 <= faces <= 150_000):
                 continue
             full = jget(f"https://api.sketchfab.com/v3/models/{m['uid']}", H)    # re-read the licence on the model itself
             slug2 = ((full.get("license") or {}).get("slug") or "")
