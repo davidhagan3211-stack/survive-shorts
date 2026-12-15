@@ -70,3 +70,10 @@ Shots 3, 4, 6 and 9 reuse the kit (sky, house, card poses). Nothing new is built
 ## Gate
 Before any voice credit or render, this script + storyboard goes through `channel2/studio/prompts/story_gate.md`. Every
 check must be ok, would_watch must be true, and the score must be at least 75; the verdict is computed in code. The final gate stays at 75.
+
+## v8 (2026-12-15, CURRENT; owner: 33-38 s, completely logical ending)
+89 words (~36 s at 1.0x). His price is not money but the useless robot; the town is glad to hand it over; it works in his
+driveway because a driveway is one straight line with no crossroads (the exact thing it failed at). Replaces the v7
+"sell it for $120,000 and buy it back with their money" ending, which the owner found illogical.
+
+> The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. By three, the mayor himself. At four a.m., the mayor called the old driver. He named his price. Not money. The robot. By sunrise, every road was clear. The town happily handed the robot over. Now it clears his driveway. A straight line. No crossroads.
