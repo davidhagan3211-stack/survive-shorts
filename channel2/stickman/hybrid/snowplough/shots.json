@@ -1,50 +1,79 @@
 {
- "title": "The Town Replaced Its Snowplough Driver With a Robot",
- "logline": "A town spends half a million dollars on a robot snowplough to save $40,000 a year in wages; it is perfect, but only in straight lines. In the first blizzard it freezes sideways at the main crossroads: buses stuck by midnight, and at 3 a.m. an ambulance with a patient inside. The mayor calls the old driver at once; his price is not money but the robot that replaced him, and the mayor agrees. He tows the robot clear with his old plough, the ambulance gets through, every road is open by sunrise. Now the robot clears his driveway: one straight line, where it is perfect (a callback to the setup).",
+ "title": "The Robot That Replaced Him",
+ "logline": "Cold open: at 3 a.m. an ambulance with a patient inside is stuck behind a frozen robot snowplough. Flashback: that autumn the town replaced its snowplough driver with the robot, paying half a million dollars to save his $40,000 wage. In the first blizzard the robot freezes sideways at the main crossroads; buses are stuck by midnight, the ambulance by 3 a.m. The mayor calls the old driver; his price is the robot itself, and the mayor agrees. He tows it clear with his old plough, the ambulance gets through, every road is open by sunrise. Reversal: the robot that replaced him now works for him, clearing his driveway.",
  "fiction": "A fictional story",
- "voice_text": "[deadpan] The town replaced its snowplough driver with a half-million-dollar robot. To save forty thousand a year. It was perfect. In straight lines. Then the first blizzard hit. At the main crossroads, the robot froze sideways. By midnight, buses were stuck behind it. By three, an ambulance. With a patient inside. The mayor called the old driver. His price: not money. The robot that replaced him. The mayor said yes. He towed it clear, and the ambulance got through. By sunrise, every road was open. Now it clears his driveway. One straight line. Perfect.",
+ "voice_text": "[deadpan] An ambulance was stuck behind a robot. With a patient inside. That autumn, the town had replaced its snowplough driver with that robot. Half a million dollars, to save his forty-thousand-dollar wage. Then the first blizzard hit. At the main crossroads, the robot froze sideways. By midnight, buses were stuck behind it. By three, the ambulance. The mayor called the old driver. His price: the robot. The mayor said yes. He towed it clear, and the ambulance got through. By sunrise, every road was open. The robot that replaced him? It works for him now.",
  "hold_end_s": 1.8,
  "cover": {
   "shot": 0,
   "t": 0.8,
   "cap": [
-   "REPLACED BY",
+   "STUCK BEHIND",
    "A ROBOT",
    ""
   ]
  },
  "shots": [
   {
-   "at": "the town replaced",
+   "at": "an ambulance was",
    "scene": "overhead",
    "cam": [
     [
-     12,
-     9,
-     5
+     3.5,
+     2.8,
+     20
     ],
     [
-     -0.4,
-     0.8,
-     -0.5
+     1.0,
+     1.2,
+     4
     ],
-    46
+    50
    ],
    "move": {
-    "push": 0.1
+    "push": 0.08
    },
-   "desc": "HOOK (mid-action): the robot plough stuck sideways at the crossroads in the blizzard, red ERROR screen, a bus jammed behind it"
+   "desc": "HOOK (cold open, 3 a.m.): an ambulance, lights flashing, stuck in the blizzard behind a robot plough frozen sideways with a red ERROR screen"
   },
   {
-   "at": "with a half",
+   "at": "with a patient",
+   "scene": "overhead",
+   "cam": [
+    [
+     2.5,
+     2.2,
+     14
+    ],
+    [
+     1.0,
+     1.3,
+     4
+    ],
+    40
+   ],
+   "move": {
+    "push": 0.08
+   },
+   "desc": "close on the ambulance's back doors and flashing lights, snow piling up"
+  },
+  {
+   "at": "that autumn the",
+   "scene": "october",
+   "move": {
+    "pan": 1.6
+   },
+   "desc": "flashback, a sunny autumn day: the shiny new robot plough rolls down a straight street"
+  },
+  {
+   "at": "half a million",
    "scene": "office",
    "move": {
     "push": 0.1
    },
-   "desc": "flashback: the mayor's office, the driver leaving sad past the ROBOT PLOUGH poster with a $500,000 price"
+   "desc": "the mayor's office: the driver leaves sad past the ROBOT PLOUGH poster with a $500,000 price"
   },
   {
-   "at": "to save forty",
+   "at": "to save his",
    "scene": "office",
    "cam": [
     [
@@ -62,15 +91,7 @@
    "move": {
     "push": 0.12
    },
-   "desc": "insert: the SNOW BUDGET chart, red bar, -$40,000/yr"
-  },
-  {
-   "at": "it was perfect",
-   "scene": "october",
-   "move": {
-    "pan": 1.6
-   },
-   "desc": "daytime test: the shiny robot plough drives a long straight street flawlessly"
+   "desc": "insert: the SNOW BUDGET chart, -$40,000/yr wage cut"
   },
   {
    "at": "then the first",
@@ -114,7 +135,7 @@
    "desc": "pull back and up: the gridlock grows, buses queued behind the robot"
   },
   {
-   "at": "by three an",
+   "at": "by three the",
    "scene": "overhead",
    "cam": [
     [
@@ -132,7 +153,7 @@
    "move": {
     "push": 0.08
    },
-   "desc": "3 a.m.: an ambulance, lights on, stuck in the queue behind the robot"
+   "desc": "3 a.m.: the ambulance joins the queue behind the robot (we are back at the opening)"
   },
   {
    "at": "the mayor called",
@@ -156,7 +177,7 @@
    ]
   },
   {
-   "at": "his price not",
+   "at": "his price the",
    "scene": "bedside",
    "opts": {
     "up": true
@@ -178,30 +199,6 @@
     "push": 0.08
    },
    "desc": "the driver on the phone at the edge of his bed, smiling as he names his price"
-  },
-  {
-   "at": "the robot that",
-   "scene": "overhead",
-   "opts": {
-    "wiggle": true
-   },
-   "cam": [
-    [
-     9,
-     10,
-     -4
-    ],
-    [
-     0.5,
-     1.3,
-     0.5
-    ],
-    40
-   ],
-   "move": {
-    "push": 0.1
-   },
-   "desc": "smash cut: the frozen robot at the crossroads, ERROR screen: that is his price"
   },
   {
    "at": "the mayor said",
@@ -258,7 +255,7 @@
    "desc": "sunrise: the old plough finishes the last street, snow banks behind it, roads open"
   },
   {
-   "at": "now it clears",
+   "at": "the robot that",
    "scene": "payoff",
    "opts": {
     "clear": true
@@ -279,10 +276,10 @@
    "move": {
     "pan": 1.0
    },
-   "desc": "sunrise: the robot ploughs HIS driveway in front of his red house, snow spraying; he watches with a mug, happy"
+   "desc": "sunrise: the robot ploughs HIS driveway in front of his red house, snow spraying off the blade"
   },
   {
-   "at": "one straight line",
+   "at": "it works for",
    "scene": "payoff",
    "opts": {
     "clear": true,
@@ -304,50 +301,50 @@
    "move": {
     "push": 0.08
    },
-   "desc": "close: the robot glides dead straight up the driveway, flawless; the driver raises his mug"
+   "desc": "the driver on his porch with a mug, pointing the robot to the next patch like a boss; the robot obeys"
   }
  ],
  "caps": [
   {
-   "at": "the town replaced",
+   "at": "an ambulance was",
    "cap": [
-    "THE TOWN",
-    "REPLACED",
-    "ITS DRIVER"
+    "STUCK BEHIND",
+    "A ROBOT",
+    ""
    ],
    "tag": true
   },
   {
-   "at": "with a half",
+   "at": "with a patient",
    "cap": [
     "WITH A",
-    "$500,000",
-    "ROBOT"
+    "PATIENT",
+    "INSIDE"
    ],
    "tag": true
   },
   {
-   "at": "to save forty",
+   "at": "that autumn the",
+   "cap": [
+    "THAT",
+    "AUTUMN",
+    ""
+   ]
+  },
+  {
+   "at": "half a million",
+   "cap": [
+    "",
+    "$500,000",
+    ""
+   ]
+  },
+  {
+   "at": "to save his",
    "cap": [
     "TO SAVE",
     "$40,000",
     "A YEAR"
-   ]
-  },
-  {
-   "at": "it was perfect",
-   "cap": [
-    "IT WAS",
-    "PERFECT",
-    ""
-   ]
-  },
-  {
-   "at": "in straight lines",
-   "cap": [
-    "IN STRAIGHT",
-    "LINES",
-    ""
    ]
   },
   {
@@ -383,19 +380,11 @@
    ]
   },
   {
-   "at": "by three an",
+   "at": "by three the",
    "cap": [
     "3 A.M.:",
     "AMBULANCE",
     ""
-   ]
-  },
-  {
-   "at": "with a patient",
-   "cap": [
-    "WITH A",
-    "PATIENT",
-    "INSIDE"
    ]
   },
   {
@@ -407,19 +396,11 @@
    ]
   },
   {
-   "at": "his price not",
+   "at": "his price the",
    "cap": [
     "HIS PRICE:",
-    "NOT MONEY",
-    ""
-   ]
-  },
-  {
-   "at": "the robot that",
-   "cap": [
     "THE ROBOT",
-    "THAT REPLACED",
-    "HIM"
+    ""
    ]
   },
   {
@@ -455,23 +436,42 @@
    ]
   },
   {
-   "at": "now it clears",
+   "at": "the robot that",
    "cap": [
-    "NOW IT CLEARS",
-    "HIS DRIVEWAY",
+    "THE ROBOT THAT",
+    "REPLACED HIM",
     ""
    ]
   },
   {
-   "at": "one straight line",
+   "at": "it works for",
    "cap": [
-    "ONE STRAIGHT",
-    "LINE.",
-    "PERFECT"
+    "WORKS FOR",
+    "HIM NOW",
+    ""
    ]
   }
  ],
  "sfx": [
+  {
+   "id": "siren",
+   "at": "an ambulance was",
+   "offset": 0.0,
+   "gain": -20,
+   "max": 1.6
+  },
+  {
+   "id": "wind",
+   "from": "an ambulance was",
+   "to": "that autumn the",
+   "gain": -20
+  },
+  {
+   "id": "birds",
+   "from": "that autumn the",
+   "to": "then the first",
+   "gain": -26
+  },
   {
    "id": "wind",
    "from": "then the first",
@@ -497,13 +497,6 @@
    "gain": -14
   },
   {
-   "id": "siren",
-   "at": "by three an",
-   "offset": 0.0,
-   "gain": -20,
-   "max": 1.6
-  },
-  {
    "id": "vibrate",
    "at": "the mayor called",
    "offset": 0.1,
@@ -519,24 +512,24 @@
   {
    "id": "engine",
    "from": "he towed it",
-   "to": "now it clears",
+   "to": "the robot that",
    "gain": -19
   },
   {
    "id": "scrape",
    "from": "by sunrise every",
-   "to": "now it clears",
+   "to": "the robot that",
    "gain": -18
   },
   {
    "id": "birds",
-   "from": "now it clears",
+   "from": "the robot that",
    "to": "END",
    "gain": -24
   },
   {
    "id": "scrape",
-   "from": "now it clears",
+   "from": "the robot that",
    "to": "END",
    "gain": -20
   }
