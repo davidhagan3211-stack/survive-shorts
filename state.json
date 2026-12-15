@@ -417,10 +417,9 @@
    "id": "script-ep101-1",
    "kind": "script",
    "ep": "ep101",
-   "status": "running",
+   "status": "queued",
    "notes": "",
    "created": 1797376700,
-   "owner": "49639439695",
    "started": 1797376706
   }
  },
@@ -5388,7 +5387,7 @@
     "0": "2026-12-15",
     "1": "2026-12-15"
    },
-   "claude_wait_until": 1797177900,
+   "claude_wait_until": 1797384300,
    "archived_channels": [
     {
      "youtube_channel": {
