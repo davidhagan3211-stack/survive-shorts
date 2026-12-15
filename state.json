@@ -5031,7 +5031,7 @@
      "id": "ep95",
      "idea": "i94",
      "title": "The Tow Truck Nobody Could Tow",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "The Tow Truck Nobody Could Tow",
@@ -5128,17 +5128,24 @@
       [
        1797367213,
        "stage started"
+      ],
+      [
+       1797368128,
+       "production failed: hybrid write=failure (run 49642117451)"
       ]
      ],
      "stage": "started",
      "dispatched_at": 1797367181,
      "stage_at": 1797367213,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49642117451",
-     "run_id": "49642117451"
+     "run_id": "49642117451",
+     "failures": 1
     }
    },
-   "queue": [],
-   "active": "ep95",
+   "queue": [
+    "ep95"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-15",
    "counter": 95,
    "ledger": [
