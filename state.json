@@ -371,6 +371,14 @@
    "note": "",
    "owner": "49546236033",
    "started": 1797343226
+  },
+  "script-ep92-1": {
+   "id": "script-ep92-1",
+   "kind": "script",
+   "ep": "ep92",
+   "status": "queued",
+   "notes": "",
+   "created": 1797343492
   }
  },
  "channels": {
@@ -1452,7 +1460,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 79,
      "id": "i89",
-     "status": "offered",
+     "status": "selected",
      "created": 1797343257,
      "slot": 1,
      "date": "2026-12-15"
@@ -4775,12 +4783,33 @@
      "run_id": "49140651063",
      "auto_fixed": true,
      "report_24": 1797286191
+    },
+    "ep92": {
+     "id": "ep92",
+     "idea": "i89",
+     "title": "The Lighthouse Keeper Who Turned the Light Off",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797343492,
+     "notes": [],
+     "slot": 1,
+     "slot_target": 1797361200,
+     "history": [
+      [
+       1797343492,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-15",
-   "counter": 91,
+   "counter": 92,
    "ledger": [
     {
      "ep": "ep12",
