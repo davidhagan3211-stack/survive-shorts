@@ -4790,7 +4790,7 @@
      "id": "ep92",
      "idea": "i89",
      "title": "The Lighthouse Keeper Who Turned the Light Off",
-     "status": "producing",
+     "status": "saved",
      "scripts": [
       {
        "title": "The Lighthouse Keeper Who Turned the Light Off",
@@ -4905,6 +4905,10 @@
       [
        1797344290,
        "stage started"
+      ],
+      [
+       1797345013,
+       "production failed: hybrid write=failure (run 49561020999)"
       ]
      ],
      "stage": "started",
@@ -4912,11 +4916,11 @@
      "stage_at": 1797344290,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49561020999",
      "run_id": "49561020999",
-     "failures": 1
+     "failures": 2
     }
    },
    "queue": [],
-   "active": "ep92",
+   "active": null,
    "last_ideas_date": "2026-12-15",
    "counter": 92,
    "ledger": [
