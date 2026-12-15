@@ -10,10 +10,15 @@ Turn this idea into the narration and a shot plan:
 Previous version (if this is a revision): {PREVIOUS}
 Requested changes: {NOTES}
 
+{SPINE}
+If the idea itself has a hole in its cause-and-effect chain, FIX THE STORY (change the rule, the motive, a planted
+fact or the ending) instead of hiding the hole in wording. Requested changes from a story-gate rejection must each
+be resolved in the story itself, not argued with.
+
 Rules (the pre-production story gate checks every one of them before any credit is spent: premise, hook, stakes,
 logic, every line new, escalation, payoff, clarity, visuals, audio):
 - narration: 70-95 words (30-40 s at 1.0x with a ~2 s end hold). Short past-tense sentences. Line 1 is the hook: a
-  situation with stakes, not a setup ("An ambulance was stuck behind a robot."). Then the rule/decision, escalation
+  situation with stakes, not a setup ("A bus driver drove his whole route in reverse."). Then the rule/decision, escalation
   with time jumps that count in ONE direction ("That autumn... By midnight... By three..."), a turn at ~60-70 %, and a
   STRONG, LOGICAL ending in the last line: a reversal or punchline that follows from what was shown (the viewer
   should think "of course!"), never random, never a dream, never an open question.

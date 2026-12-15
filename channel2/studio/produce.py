@@ -19,12 +19,14 @@ def episode(eid):
 
 
 def slug_of(e):
-    if e.get("slug"):
-        return e["slug"]
-    words = re.sub(r"[^a-z0-9 ]", "", e["scripts"][0]["title"].lower()).split()
+    return e.get("slug") or slug_for(e["scripts"][0]["title"], e["id"])
+
+
+def slug_for(title, eid):
+    words = re.sub(r"[^a-z0-9 ]", "", title.lower()).split()
     stop = {"what", "would", "happen", "if", "you", "a", "an", "the", "of", "at", "in", "on", "to", "could", "survive"}
     core = [w for w in words if w not in stop][:3] or ["episode"]
-    return "_".join(core) + "_" + e["id"]
+    return "_".join(core) + "_" + eid
 
 
 HYB = ROOT / "channel2/stickman/hybrid"

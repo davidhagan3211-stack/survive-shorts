@@ -332,11 +332,25 @@ jobs:
             gh run download "$RUN" -n studio-voice -D voice && test -s voice/vo.mp3 || { echo "::error::no take of the previous version"; exit 1; }
             echo "voice=previous" >> "$GITHUB_OUTPUT"
           fi
-      - name: Write shots.json (Claude Code) + pre-production story gate (3 reviews, median, 75; at most 2 rewrites)
-        id: w
-        if: steps.ck.outputs.voice != 'resumed'
+      - name: Story first (the script passes the story gate before any storyboard; 1 correction, 1 alternative concept)
+        id: sf
+        if: steps.ck.outputs.voice != 'resumed' && env.REV != 'true'
         run: |
-          set -uo pipefail
+          set +e -uo pipefail                            # handle every exit code here (the default shell is bash -e)
+          python3 channel2/studio/story.py "$EP" 2>&1 | tee "$LOG/story.txt"; rc=${PIPESTATUS[0]}
+          [ "$rc" = 75 ] && exit 75                       # Claude usage limit: reported; the slot resumes after the reset
+          if [ "$rc" = 1 ]; then                          # rejected after its bounded attempts: drafts, nothing spent
+            python3 channel2/studio/cli.py storyfail "$EP" "$RUNNER_TEMP/why.txt"
+            echo "stop=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          [ "$rc" = 0 ] || exit 1
+          SLUG=$(python3 channel2/studio/produce.py slug "$EP")      # an alternative concept has its own folder
+          { echo "SLUG=$SLUG"; echo "D=$(python3 channel2/studio/produce.py hybrid-dir "$SLUG")"; } >> "$GITHUB_ENV"
+      - name: Write shots.json (Claude Code) + story gate on the storyboard (3 reviews, median, 75; at most 1 correction)
+        id: w
+        if: steps.ck.outputs.voice != 'resumed' && steps.sf.outputs.stop != '1'
+        run: |
+          set +e -uo pipefail                            # a failed gate must reach the correction, not abort the step
           KEEP=()
           write() {   # $1 stage, $2 prompt: Claude Code writes, the checker judges, one repair pass on its list
             python3 channel2/studio/claude_run.py "$1" "$2" 150 | tee -a "$LOG/write.txt"; local rc=${PIPESTATUS[0]}
@@ -356,19 +370,19 @@ jobs:
           fi
           python3 channel2/studio/produce.py hybrid-prompt "$EP" > prompt.md
           write write prompt.md || exit 1
-          for round in 1 2 3; do
+          for round in 1 2; do                            # the storyboard: the same gate; one correction with its reasons
             python3 $H/pipeline.py storygate "$D" out 2>&1 | tee "$LOG/storygate$round.txt"; rc=${PIPESTATUS[0]}
             [ "$rc" = 75 ] && exit 75
             [ "$rc" = 0 ] && { echo "story gate PASSED (round $round)"; break; }
             [ "$rc" = 1 ] || exit 1
             if python3 channel2/studio/produce.py gate-override "$EP"; then
               echo "::warning::story gate did not pass; the OWNER approved this episode by hand after an earlier gate failure"; break; fi
-            if [ "$round" = 3 ]; then                     # bounded: never voice or render a story that keeps failing
+            if [ "$round" = 2 ]; then                     # bounded: never voice or render a story that keeps failing
               python3 - out/story_gate.json > "$RUNNER_TEMP/why.txt" <<'PY'
           import json, sys
           v = json.load(open(sys.argv[1]))
-          print(f"Story gate: {v.get('score')}/100 (bar 75; reviews {v.get('scores')}) after 2 rewrites. Failed: "
-                f"{', '.join(v.get('hard_fails', [])) or 'score too low'}.")
+          print(f"Story gate on the storyboard: {v.get('score')}/100 (bar 75; reviews {v.get('scores')}) after 1 correction. "
+                f"Failed: {', '.join(v.get('hard_fails', [])) or 'score too low'}.")
           for k, r in (v.get("reasons") or {}).items():
               print(f"- {k}: {r[:300]}")
           PY
@@ -380,13 +394,13 @@ jobs:
             write "rewrite$round" prompt.md || exit 1
           done
       - name: Preflight (the scenes render without errors, on estimated timing; before any credit is spent)
-        if: steps.ck.outputs.voice != 'resumed' && steps.w.outputs.stop != '1'
+        if: steps.ck.outputs.voice != 'resumed' && steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1'
         run: |
           set -euo pipefail
           python3 channel2/studio/produce.py words-estimate "$SLUG" "$RUNNER_TEMP/est_words.json"
           node $H/render.mjs "$D" "$RUNNER_TEMP/pre" --sheet-only --strict --words "$RUNNER_TEMP/est_words.json"
       - name: Commit the episode (shots.json, sets.js, reusable set pieces, new licensed assets; never voice files)
-        if: steps.ck.outputs.voice != 'resumed' && steps.w.outputs.stop != '1'
+        if: steps.ck.outputs.voice != 'resumed' && steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1'
         run: |
           git config user.name studio-bot && git config user.email studio-bot@users.noreply.github.com
           git add "$D" $H/pro.js $H/scenes.js $H/audio.py channel2/stickman/assets/catalog.json channel2/stickman/assets/lib 2>/dev/null || true
@@ -394,7 +408,7 @@ jobs:
           git commit -qm "studio $EP v$VER: hybrid episode $SLUG" || true
           for i in 1 2 3; do git pull -q --no-rebase --no-edit origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
       - name: Enough ElevenLabs credits? (too few = skip the slot, nothing spent) + one narrator take (Joey, 1.0x)
-        if: steps.ck.outputs.voice == '' && steps.w.outputs.stop != '1'
+        if: steps.ck.outputs.voice == '' && steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
@@ -407,14 +421,14 @@ jobs:
           python3 free/voice.py "$D" | tee "$LOG/voice.txt"
           mkdir -p voice && cp "$D/vo.mp3" "$D/words.json" voice/
       - uses: actions/upload-artifact@v4
-        if: steps.w.outputs.stop != '1' && env.stop != '1' && hashFiles('voice/vo.mp3') != ''
+        if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1' && hashFiles('voice/vo.mp3') != ''
         with:
           name: studio-voice
           path: voice/
           retention-days: 90
           overwrite: true
       - name: Render (~40 min for 40 s; frames in 3 parallel pages; cover + review sheet)
-        if: steps.w.outputs.stop != '1' && env.stop != '1' && steps.ck.outputs.film != 'true'
+        if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1' && steps.ck.outputs.film != 'true'
         run: |
           set -euo pipefail
           cp voice/vo.mp3 voice/words.json "$D/"
@@ -422,7 +436,7 @@ jobs:
           s=$(date +%s); node $H/render.mjs "$D" out --pages 3
           echo "RENDER_S=$(( $(date +%s) - s ))" >> "$GITHUB_ENV"
       - name: Sound (licensed SFX, no music) + mux + metadata with automatic credits
-        if: steps.w.outputs.stop != '1' && env.stop != '1' && steps.ck.outputs.film != 'true'
+        if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1' && steps.ck.outputs.film != 'true'
         run: |
           set -euo pipefail
           python3 $H/audio.py fetch "$D" "$RUNNER_TEMP/aud" && cp "$RUNNER_TEMP/aud/sfx.json" out/sfx.json
@@ -435,13 +449,13 @@ jobs:
           python3 channel2/studio/produce.py check-film out
           python3 channel2/studio/cli.py progress "$EP" assembly
       - uses: actions/upload-artifact@v4
-        if: steps.w.outputs.stop != '1' && env.stop != '1' && steps.ck.outputs.film != 'true'
+        if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1' && steps.ck.outputs.film != 'true'
         with:
           name: studio-video-${{ inputs.ep }}-v${{ inputs.version }}
           path: out/
           retention-days: 90
       - name: Final quality gate (technical checks + independent Claude review; 75/100; decides auto-publishing)
-        if: steps.w.outputs.stop != '1' && env.stop != '1'
+        if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1'
         run: |
           set +e
           python3 channel2/studio/gate.py "$EP" "$SLUG" out voice > gate.log 2>&1; RC=$?
@@ -449,14 +463,14 @@ jobs:
           [ "$RC" = 75 ] && exit 75          # Claude usage limit: the finished video waits in this run's artifact
           test -s out/gate.json || echo '{"pass": false, "error": "the quality gate crashed"}' > out/gate.json
       - uses: actions/upload-artifact@v4
-        if: steps.w.outputs.stop != '1' && env.stop != '1'
+        if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1'
         with:
           name: studio-video-${{ inputs.ep }}-v${{ inputs.version }}
           path: out/
           retention-days: 90
           overwrite: true
       - name: Deliver to the studio (public at the slot's time only if the gate passed; else correction / owner)
-        if: steps.w.outputs.stop != '1' && env.stop != '1'
+        if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1'
         run: |
           set -euo pipefail
           CREDITS=$(test "${{ steps.ck.outputs.voice }}" = "" && python3 channel2/studio/produce.py hybrid-credits "$SLUG" || echo 0)

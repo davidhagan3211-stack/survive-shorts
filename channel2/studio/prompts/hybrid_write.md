@@ -6,7 +6,8 @@ not change the art direction, do not rewrite the engine. You write data (shots.j
 
 TASK: {TASK}
 
-THE APPROVED SCRIPT (from the studio; the story gate already judged the idea):
+THE APPROVED SCRIPT (from the studio; it passed the pre-production story gate as a script: keep its story, and make
+every shot SHOW the cause -> effect links the narration states, so the storyboard passes the same gate):
 {EPISODE}
 
 Read first (and only what you need): `channel2/stickman/hybrid/snowplough/shots.json` (a complete SHOTSCRIPT

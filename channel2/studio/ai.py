@@ -360,6 +360,8 @@ def history(c, cfg):
     lines.append("REJECTED BY THE USER (avoid these topics and close variants):")
     lines += [f"- {i['title']}" for i in c["ideas"].values() if i["status"] == "rejected"]
     lines += [f"- {e['title']}" for e in c["episodes"].values() if e["status"] == "rejected"]
+    lines.append("REJECTED BY THE STORY GATE (weak cause and effect; never pitch them or close variants again):")
+    lines += [f"- {a['title']}" for e in c["episodes"].values() for a in e.get("story_attempts", []) if not a.get("pass")]
     lines.append("OFFERED RECENTLY (do not offer again):")
     lines += [f"- {i['title']}" for i in list(c["ideas"].values())[-60:] if i["status"] in ("offered", "skipped")]
     lines.append("SAVED FOR LATER (do not duplicate):")
@@ -414,6 +416,11 @@ def combine_verdicts(vs, min_score=GATE_MIN):
     return {"pass": not fails and med >= min_score, "hard_fails": fails, "score": med, "scores": [x["score"] for x in one],
             "notes": "\n".join(f"Review {i + 1} ({x['score']}): {x['notes']}" for i, x in enumerate(one)),
             "reasons": reasons, "reviews": one}
+
+def spine():
+    """The story spine every hybrid writer follows (owner 2026-12-15): hook, who, cause, why, escalation, payoff."""
+    return (HERE / "prompts/story_spine.md").read_text().strip()
+
 
 def _gate_prompt(mode, material):
     return (HERE / "prompts/story_gate.md").read_text().replace("{MODE}", mode).replace("{MATERIAL}", material)
@@ -507,7 +514,7 @@ class ClaudeAI:
         return combine_verdicts(vs)
 
     def ideas(self, c, cfg, note="", draft=None):
-        p = (HERE / {"stickman": "prompts/ideas_stickman.md", "hybrid": "prompts/ideas_hybrid.md"}.get(engine(cfg), "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")
+        p = (HERE / {"stickman": "prompts/ideas_stickman.md", "hybrid": "prompts/ideas_hybrid.md"}.get(engine(cfg), "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-").replace("{SPINE}", spine())
         return self.run("ideas", p, IDEAS_SCHEMA, check_ideas, draft)["ideas"]
 
     def script(self, idea, episode, notes="", draft=None):
@@ -521,7 +528,7 @@ class ClaudeAI:
             s.update(narration="", voice_text="", sources=[], words=0, seconds=30, engine="stickman")
             return s
         if engine() == "hybrid":            # narrated fiction, 30-40 s: no research sources; Joey at 1.0x
-            p = (HERE / "prompts/script_hybrid.md").read_text()
+            p = (HERE / "prompts/script_hybrid.md").read_text().replace("{SPINE}", spine())
             p = p.replace("{IDEA}", json.dumps(idea, ensure_ascii=False, indent=1))
             p = p.replace("{PREVIOUS}", json.dumps(prev, ensure_ascii=False, indent=1) if prev else "none")
             p = p.replace("{NOTES}", notes or "none")
