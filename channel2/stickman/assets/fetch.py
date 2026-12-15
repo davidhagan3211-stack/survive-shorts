@@ -1,0 +1,270 @@
+"""Permanent reusable 3D asset library (Minute Mayhem, owner 2026-12-15). Runs in GitHub Actions (the dev container
+cannot reach the asset sites). Every asset is recorded in catalog.json with category, tags, source URL, author,
+licence (read from the source), commercial use, attribution, file list and size. Only CC0 / CC BY (commercial use
+allowed) are accepted; NC / ND / SA / "editorial" are refused. Formats: glTF/GLB models, JPG/PNG PBR textures,
+HDR environment maps (data files only: no scripts, no .blend).
+
+    python3 fetch.py survey              probe every source (licence pages, counts, styles) -> sources.json
+    python3 fetch.py polyhaven           fetch the curated Poly Haven set (HDRIs, PBR textures, props)
+    python3 fetch.py ambientcg           fetch the curated ambientCG materials
+    python3 fetch.py sketchfab           fetch the curated Sketchfab models (needs SKETCHFAB_API_TOKEN)
+    python3 fetch.py credits ID [ID ...] the attribution lines for a video description
+"""
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.parse
+import zipfile
+from pathlib import Path
+
+HERE = Path(__file__).parent
+LIB = HERE / "lib"
+CAT = HERE / "catalog.json"
+UA = "minute-mayhem-assets/1.0 (GitHub Actions)"
+MAX_FILE = 25_000_000
+
+
+def curl(url, dst=None, headers=(), text=True):
+    cmd = ["curl", "-sL", "--fail", "--max-time", "180", "-A", UA] + [x for h in headers for x in ("-H", h)]
+    if dst:
+        cmd += ["-o", str(dst)]
+    r = subprocess.run(cmd + [url], capture_output=True)
+    if r.returncode:
+        raise RuntimeError(f"curl {r.returncode}: {url[:100]}")
+    return r.stdout.decode(errors="ignore") if text else r.stdout
+
+
+def jget(url, headers=()):
+    return json.loads(curl(url, headers=headers))
+
+
+def catalog():
+    return json.loads(CAT.read_text()) if CAT.exists() else {"assets": {}, "sources": {}}
+
+
+def save(c):
+    CAT.write_text(json.dumps(c, indent=1, ensure_ascii=False, sort_keys=True))
+
+
+def record(c, aid, **kw):
+    files = kw.get("files", [])
+    kw["bytes"] = sum((LIB / f).stat().st_size for f in files if (LIB / f).exists())
+    c["assets"][aid] = kw
+    print(f"  + {aid} ({kw['category']}, {kw['licence']}, {kw['bytes'] // 1000} kB)")
+
+
+# ---------------- survey ----------------
+def survey():
+    out = {}
+    for name, url, pat in [("polyhaven", "https://polyhaven.com/license", r"CC0"),
+                           ("ambientcg", "https://docs.ambientcg.com/license/", r"CC0|Creative Commons CC0"),
+                           ("quaternius", "https://quaternius.com/", r"CC0|public domain|Public Domain"),
+                           ("kenney", "https://kenney.nl/assets", r"CC0|Creative Commons Zero|public domain")]:
+        try:
+            page = curl(url)
+            out[name] = {"url": url, "licence_text_found": bool(re.search(pat, page)), "bytes": len(page)}
+        except Exception as e:
+            out[name] = {"url": url, "error": str(e)}
+    try:   # Kenney pack names (vehicle / city packs) to judge the style
+        page = curl("https://kenney.nl/assets/tag:3d")
+        out["kenney"]["3d_packs"] = sorted(set(re.findall(r'href="https://kenney\.nl/assets/([a-z0-9-]+)"', page)))[:120]
+    except Exception as e:
+        out["kenney"]["3d_packs_error"] = str(e)
+    try:
+        page = curl("https://quaternius.com/")
+        out["quaternius"]["packs"] = sorted(set(re.findall(r'packs/([a-z0-9]+)\.html', page)))[:120]
+    except Exception as e:
+        out["quaternius"]["packs_error"] = str(e)
+    try:
+        d = jget("https://ambientcg.com/api/v2/full_json?type=Material&limit=50&q=asphalt")
+        out["ambientcg"]["asphalt_materials"] = [a["assetId"] for a in d.get("foundAssets", [])]
+    except Exception as e:
+        out["ambientcg"]["api_error"] = str(e)
+    (HERE / "sources.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out, indent=1)[:6000])
+
+
+# ---------------- Poly Haven (CC0) ----------------
+PH_TEX = {   # library id -> preferred Poly Haven ids (first that exists), category, tags
+    "road_asphalt": (["asphalt_02", "asphalt_01", "asphalt_04"], "material/road", ["asphalt", "road", "street"]),
+    "road_asphalt_snow": (["asphalt_snow", "snow_02"], "material/road", ["asphalt", "snow", "winter", "road"]),
+    "snow_ground": (["snow_02", "snow_03", "snow_field_aerial", "snow_01"], "material/ground", ["snow", "winter", "ground"]),
+    "sidewalk_concrete": (["concrete_pavement", "concrete_floor_02", "concrete_tiles"], "material/ground", ["concrete", "pavement", "sidewalk"]),
+    "brick_red": (["red_brick_03", "red_brick", "brick_wall_001", "red_bricks_04"], "material/wall", ["brick", "wall", "building"]),
+    "wood_siding": (["wood_planks_grey", "weathered_planks", "wood_plank_wall", "wooden_planks"], "material/wall", ["wood", "siding", "house"]),
+    "plaster_wall": (["beige_wall_001", "painted_plaster_wall", "plastered_wall"], "material/wall", ["plaster", "wall", "interior"]),
+    "roof_shingles": (["roof_tiles_14", "clay_roof_tiles", "roof_tiles", "grey_roof_tiles"], "material/roof", ["roof", "tiles", "house"]),
+    "metal_painted": (["metal_plate", "painted_metal_02", "rusty_metal_02"], "material/metal", ["metal", "vehicle", "industrial"]),
+    "wood_floor": (["wood_floor", "laminate_floor_02", "wood_floor_deck"], "material/floor", ["wood", "floor", "interior"]),
+}
+PH_HDRI = {"night_street": ["cobblestone_street_night", "blaubeuren_night", "dikhololo_night"],
+           "snow_day": ["snowy_park_01", "snowy_forest_path_01", "winter_evening", "snowy_field"],
+           "sunrise": ["kloppenheim_06", "spruit_sunrise", "sunflowers_puresky"],
+           "overcast": ["kloofendal_overcast", "overcast_soil_puresky"]}
+PH_MODEL_WORDS = ["street_lamp", "lamp_post", "streetlight", "bench", "trash", "bin", "fence", "hydrant", "mailbox",
+                  "traffic", "cone", "sign", "pine", "fir", "spruce", "shrub", "bush", "barrier", "bollard", "pallet",
+                  "phone", "chair", "desk", "office", "bed", "lantern", "barrel", "crate"]
+
+
+def ph_files(aid):
+    return jget(f"https://api.polyhaven.com/files/{aid}")
+
+
+def polyhaven():
+    c = catalog()
+    lic = curl("https://polyhaven.com/license")
+    assert "CC0" in lic, "Poly Haven licence page no longer says CC0"
+    c["sources"]["polyhaven"] = {"url": "https://polyhaven.com", "licence": "CC0 1.0", "licence_url": "https://polyhaven.com/license",
+                                 "commercial": True, "attribution": False, "checked": time.strftime("%Y-%m-%d")}
+    allt = jget("https://api.polyhaven.com/assets?type=textures")
+    for lid, (cands, cat, tags) in PH_TEX.items():
+        pid = next((x for x in cands if x in allt), None)
+        if not pid:   # fall back to a tag search
+            pid = next((k for k, v in allt.items() if all(t in " ".join(v.get("tags", []) + v.get("categories", [])) for t in tags[:2])), None)
+        if not pid:
+            print("  - no texture for", lid); continue
+        f = ph_files(pid); d = LIB / "materials" / lid; d.mkdir(parents=True, exist_ok=True); files = []
+        for key, name in (("Diffuse", "color"), ("nor_gl", "normal"), ("Rough", "rough"), ("AO", "ao")):
+            try:
+                u = f[key]["1k"]["jpg"]["url"]
+            except KeyError:
+                continue
+            curl(u, d / f"{name}.jpg", text=False); files.append(f"materials/{lid}/{name}.jpg")
+        record(c, lid, category=cat, tags=tags, kind="pbr_material", source="polyhaven", source_id=pid,
+               url=f"https://polyhaven.com/a/{pid}", author=", ".join(allt[pid].get("authors", {}).keys()),
+               licence="CC0 1.0", commercial=True, attribution=False, files=files, resolution="1k")
+    allh = jget("https://api.polyhaven.com/assets?type=hdris")
+    for lid, cands in PH_HDRI.items():
+        pid = next((x for x in cands if x in allh), None)
+        if not pid:
+            want = {"night_street": "night", "snow_day": "snow", "sunrise": "sunrise", "overcast": "overcast"}[lid]
+            pid = next((k for k, v in allh.items() if want in " ".join(v.get("tags", []) + v.get("categories", [])).lower()), None)
+        if not pid:
+            print("  - no hdri for", lid); continue
+        u = ph_files(pid)["hdri"]["1k"]["hdr"]["url"]; d = LIB / "hdri"; d.mkdir(parents=True, exist_ok=True)
+        curl(u, d / f"{lid}.hdr", text=False)
+        record(c, "hdri_" + lid, category="hdri", tags=[lid] + allh[pid].get("tags", [])[:6], kind="hdri", source="polyhaven",
+               source_id=pid, url=f"https://polyhaven.com/a/{pid}", author=", ".join(allh[pid].get("authors", {}).keys()),
+               licence="CC0 1.0", commercial=True, attribution=False, files=[f"hdri/{lid}.hdr"], resolution="1k")
+    allm = jget("https://api.polyhaven.com/assets?type=models")
+    picked = [(k, v) for k, v in allm.items() if any(w in k.lower() or w in " ".join(v.get("tags", [])).lower() for w in PH_MODEL_WORDS)
+              and (v.get("polycount") or 10**9) <= 80_000]
+    print("poly haven candidate props:", [k for k, _ in picked][:80])
+    for pid, v in picked[:40]:
+        try:
+            g = ph_files(pid)["gltf"]["1k"]["gltf"]
+        except KeyError:
+            continue
+        d = LIB / "models" / "polyhaven" / pid; d.mkdir(parents=True, exist_ok=True); files = []
+        curl(g["url"], d / f"{pid}.gltf", text=False); files.append(f"models/polyhaven/{pid}/{pid}.gltf")
+        for rel, inc in g.get("include", {}).items():
+            (d / rel).parent.mkdir(parents=True, exist_ok=True); curl(inc["url"], d / rel, text=False); files.append(f"models/polyhaven/{pid}/{rel}")
+        if sum((LIB / x).stat().st_size for x in files) > MAX_FILE:
+            print("  - too big, dropped", pid); subprocess.run(["rm", "-rf", str(d)]); continue
+        record(c, "ph_" + pid.lower(), category="prop/" + (v.get("categories") or ["misc"])[0], tags=v.get("tags", [])[:10],
+               kind="gltf", source="polyhaven", source_id=pid, url=f"https://polyhaven.com/a/{pid}",
+               author=", ".join(v.get("authors", {}).keys()), licence="CC0 1.0", commercial=True, attribution=False,
+               files=files, polycount=v.get("polycount"), resolution="1k")
+    save(c)
+
+
+# ---------------- ambientCG (CC0) ----------------
+AC = {"ac_asphalt": ("Asphalt", "material/road"), "ac_snow": ("Snow", "material/ground"), "ac_bricks": ("Bricks", "material/wall"),
+      "ac_roofing": ("RoofingTiles", "material/roof"), "ac_planks": ("WoodSiding", "material/wall"), "ac_paving": ("PavingStones", "material/ground")}
+
+
+def ambientcg():
+    c = catalog()
+    c["sources"]["ambientcg"] = {"url": "https://ambientcg.com", "licence": "CC0 1.0", "licence_url": "https://docs.ambientcg.com/license/",
+                                 "commercial": True, "attribution": False, "checked": time.strftime("%Y-%m-%d")}
+    for lid, (q, cat) in AC.items():
+        try:
+            d = jget(f"https://ambientcg.com/api/v2/full_json?type=Material&limit=5&sort=Popular&include=downloadData&q={q}")
+            a = d["foundAssets"][0]
+            dl = next(x for x in a["downloadFolders"]["default"]["downloadFiletypeCategories"]["zip"]["downloads"] if x["attribute"] == "1K-JPG")
+        except Exception as e:
+            print("  - ambientcg", q, e); continue
+        z = zipfile.ZipFile(io.BytesIO(curl(dl["downloadLink"], text=False)))
+        out = LIB / "materials" / lid; out.mkdir(parents=True, exist_ok=True); files = []
+        for n in z.namelist():
+            m = re.search(r"_(Color|NormalGL|Roughness|AmbientOcclusion)\.jpg$", n)
+            if m:
+                name = {"Color": "color", "NormalGL": "normal", "Roughness": "rough", "AmbientOcclusion": "ao"}[m[1]]
+                (out / f"{name}.jpg").write_bytes(z.read(n)); files.append(f"materials/{lid}/{name}.jpg")
+        record(c, lid, category=cat, tags=[q.lower()], kind="pbr_material", source="ambientcg", source_id=a["assetId"],
+               url=f"https://ambientcg.com/view?id={a['assetId']}", author="ambientCG (Lennart Demes)", licence="CC0 1.0",
+               commercial=True, attribution=False, files=files, resolution="1k")
+    save(c)
+
+
+# ---------------- Sketchfab (per-model licence; free account token) ----------------
+SK_OK = {"cc0": "CC0 1.0", "by": "CC BY 4.0"}          # Sketchfab licence slugs accepted (commercial use, no NC/ND/SA)
+SK_WANT = [   # library id, category, search query, title must match
+    ("snowplough_truck", "vehicle/municipal", "snow plow truck", r"plow|plough"),
+    ("city_bus", "vehicle/bus", "city bus", r"bus"),
+    ("ambulance", "vehicle/emergency", "ambulance", r"ambulance"),
+    ("sedan_car", "vehicle/car", "sedan car", r"sedan|car"),
+    ("pickup_truck", "vehicle/car", "pickup truck", r"pickup|truck"),
+    ("suburban_house", "building/house", "suburban house", r"house"),
+    ("street_lamp", "street/lamp", "street lamp", r"lamp|light"),
+    ("truck_cab_interior", "vehicle/interior", "truck interior", r"interior|cab|cockpit"),
+]
+
+
+def sketchfab():
+    tok = os.environ.get("SKETCHFAB_API_TOKEN")
+    if not tok:
+        print("SKETCHFAB_API_TOKEN is not set: nothing fetched"); return
+    c = catalog(); H = (f"Authorization: Token {tok}",)
+    c["sources"]["sketchfab"] = {"url": "https://sketchfab.com", "licence": "per model (CC0 / CC BY only)", "commercial": True,
+                                 "attribution": "CC BY: credit in the video description", "checked": time.strftime("%Y-%m-%d")}
+    for lid, cat, q, rx in SK_WANT:
+        if lid in c["assets"]:
+            continue
+        res = jget("https://api.sketchfab.com/v3/search?type=models&downloadable=true&count=24&sort_by=-likeCount&q=" + urllib.parse.quote(q))
+        for m in res.get("results", []):
+            slug = ((m.get("license") or {}).get("slug") or "") if isinstance(m.get("license"), dict) else ""
+            faces = m.get("faceCount") or 10**9
+            if slug not in SK_OK or not re.search(rx, m.get("name", ""), re.I) or not (3_000 <= faces <= 150_000):
+                continue
+            full = jget(f"https://api.sketchfab.com/v3/models/{m['uid']}", H)    # re-read the licence on the model itself
+            slug2 = ((full.get("license") or {}).get("slug") or "")
+            if slug2 not in SK_OK:
+                continue
+            try:
+                dl = jget(f"https://api.sketchfab.com/v3/models/{m['uid']}/download", H)
+                g = dl.get("glb") or {}
+                if not g.get("url") or (g.get("size") or 0) > MAX_FILE:
+                    continue
+            except Exception as e:
+                print("  - download refused", m["name"], e); continue
+            d = LIB / "models" / "sketchfab"; d.mkdir(parents=True, exist_ok=True)
+            curl(g["url"], d / f"{lid}.glb", text=False)
+            if (d / f"{lid}.glb").read_bytes()[:4] != b"glTF":
+                (d / f"{lid}.glb").unlink(); continue
+            author = (full.get("user") or {}).get("displayName") or (full.get("user") or {}).get("username")
+            record(c, lid, category=cat, tags=[t.get("name") for t in full.get("tags", [])][:10], kind="glb", source="sketchfab",
+                   source_id=m["uid"], url=full.get("viewerUrl"), author=author, licence=SK_OK[slug2], commercial=True,
+                   attribution=slug2 == "by", files=[f"models/sketchfab/{lid}.glb"], polycount=faces,
+                   credit=f'"{full.get("name")}" by {author} ({full.get("viewerUrl")}), licensed {SK_OK[slug2]}')
+            break
+        else:
+            print("  - nothing suitable for", lid)
+        save(c)
+
+
+def credits(ids):
+    c = catalog()["assets"]
+    for i in ids:
+        a = c.get(i)
+        if a and a.get("attribution"):
+            print(a.get("credit") or f'"{a["source_id"]}" by {a["author"]} ({a["url"]}), {a["licence"]}')
+
+
+if __name__ == "__main__":
+    {"survey": survey, "polyhaven": polyhaven, "ambientcg": ambientcg, "sketchfab": sketchfab,
+     "credits": lambda: credits(sys.argv[2:])}[sys.argv[1]]()
