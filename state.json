@@ -2191,6 +2191,13 @@
         "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
        ],
        "at": 1796990469
+      },
+      "7 days": {
+       "unavailable": [
+        "watch-time metrics (YouTube Analytics has no rows yet; it lags 1-3 days)",
+        "swiped away vs stayed to watch (YouTube Studio only; not in the API)"
+       ],
+       "at": 1797336053
       }
      },
      "created": 1796682526,
