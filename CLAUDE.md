@@ -31,7 +31,7 @@ don't pass the new rules and don't need to.
 
 **Telegram content studio** (user, 2026-12-07): `channel2/studio/` (README there). The listener runs in
 `c2-studio-bot.yml` (self-chaining, state on the `studio-state` branch), production in `c2-studio-produce.yml`, and
-YouTube in `c2-studio-publish.yml`. Channel 2's YouTube channel is **Minute Mayhem** (user, 2026-12-07): its own
+YouTube in `c2-studio-publish.yml`. Channel 2's YouTube channel is **Stick Happens** (owner, 2026-12-15; the previous destination MinuteMayhemTV UCIvYzCDl30jmX1rMyHDcEpw is retired: its login is archived in the studio state and uploads to it are blocked; was Minute Mayhem, user 2026-12-07): its own
 login, connected **from the iPhone only** (user, 2026-12-07): Telegram 📱 Connect YouTube -> Google in Safari ->
 GitHub Pages callback `docs/oauth/` -> encrypted hand-over via ntfy.sh -> `webauth.py` (Web client secrets
 `C2_YT_WEB_CLIENT_ID/_SECRET` in the Never Solved Google project; refresh token sealed in the studio state; codes and

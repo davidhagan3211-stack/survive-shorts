@@ -1,4 +1,4 @@
-You write the next episode of Minute Mayhem: a ~60-second animated, narrated HISTORY story (true events, comedy in
+You write the next episode of Stick Happens: a ~60-second animated, narrated HISTORY story (true events, comedy in
 the pictures, accuracy in the words). First read channel2/history/STYLE_GUIDE.md (sections 1, 2 and 9) and, as the
 approved references, channel2/stories/prague_window_demo/plan.json with channel2/history/FACTS_prague_window.md, and
 channel2/stories/pig_war_demo/plan.json with channel2/history/FACTS_pig_war.md.

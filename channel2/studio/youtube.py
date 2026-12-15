@@ -270,7 +270,7 @@ def main():
         _, _, info = http("https://oauth2.googleapis.com/tokeninfo?access_token=" + tok)
         proj = lambda cid: (cid or "?").split("-")[0]
         print(f"login: {me['title']} {me['id']}; scopes: {info.get('scope')}")
-        print(f"Google project number of the Minute Mayhem client: {proj(info.get('aud'))}")
+        print(f"Google project number of the Stick Happens client: {proj(info.get('aud'))}")
         print(f"Google project number of the Never Solved client:   {proj(os.environ.get('YT_CLIENT_ID'))}")
         vid = args[0] if args else c.get("test_video_id")
         _, _, v = http(f"https://www.googleapis.com/youtube/v3/videos?part=id,snippet,status,processingDetails,"
@@ -278,7 +278,7 @@ def main():
         print("videos.list:", json.dumps(v, indent=1))
         items = v.get("items") or []
         if items:
-            print(f"belongs to MinuteMayhemTV: {items[0]['snippet']['channelId'] == me['id']}")
+            print(f"belongs to Stick Happens: {items[0]['snippet']['channelId'] == me['id']}")
         _, _, ch = http("https://www.googleapis.com/youtube/v3/channels?part=contentDetails,status&mine=true",
                         headers=yt.auth)
         print("channel status:", json.dumps(ch["items"][0].get("status"), indent=1))
@@ -326,7 +326,7 @@ def main():
         vid = c.get("test_video_id") or yt.find_by_tag("studio-private-test")
         if not vid:
             vid = yt.upload(args[0], "Studio test upload (private, safe to delete)",
-                            "Private test of the Minute Mayhem Telegram studio's upload path.",
+                            "Private test of the Stick Happens Telegram studio's upload path.",
                             ["studio-private-test"], "private")
         for _ in range(30):
             st = yt.status(vid)
@@ -361,7 +361,7 @@ def main():
                 lines.append(f"reusing the earlier unlisted test card {vid}")
             else:
                 vid = yt.upload(args[0], "Studio visibility test (unlisted, safe to delete)",
-                                "Unlisted test of the Minute Mayhem Telegram studio's publishing path.", [tag],
+                                "Unlisted test of the Stick Happens Telegram studio's publishing path.", [tag],
                                 "unlisted")
             for _ in range(30):
                 st = yt.status(vid)

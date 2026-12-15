@@ -1,4 +1,4 @@
-"""The Telegram content studio: Minute Mayhem runs by itself, like the Roblox story bot; Telegram is for updates and
+"""The Telegram content studio: Stick Happens runs by itself, like the Roblox story bot; Telegram is for updates and
 optional control.
 
 Fully automatic (user, 2026-12-07, later): TWO videos a day, seven days a week. Each daily slot: 5 ranked ideas at
@@ -767,7 +767,7 @@ class Studio:
         if self.txn(f, "studio: settings") != "refused":
             self.cmd_settings("")
 
-    # --- YouTube connection (Minute Mayhem)
+    # --- YouTube connection (Stick Happens)
     def youtube_button(self, act, arg):
         if act in ("connect", "cancel"):
             if not self.connector:
@@ -809,7 +809,7 @@ class Studio:
             def f(st, c, out):
                 c.pop("youtube_pending", None)
                 out.append(("send", "Not confirmed: nothing will be uploaded and that login was discarded. "
-                                    "/settings -> 📱 Connect YouTube and pick Minute Mayhem.", None))
+                                    "/settings -> 📱 Connect YouTube and pick Stick Happens.", None))
                 return c.pop("youtube_vault_pending", None)
             vault = self.txn(f, "studio: youtube channel rejected")
             if vault:
@@ -856,7 +856,7 @@ class Studio:
         def f(st, c, out):
             if info["id"] in yt.get("forbidden_channel_ids", []):
                 out.append(("send", f"⛔ The login belongs to {info['title']} ({info['id']}), which the studio must "
-                                    f"never use. Nothing was saved. Connect again and pick Minute Mayhem.",
+                                    f"never use. Nothing was saved. Connect again and pick Stick Happens.",
                             None))
                 return
             c["youtube_pending"] = info
@@ -866,8 +866,8 @@ class Studio:
                 f"\n⚠ The name is not \"{yt['expected_title']}\". Only confirm if this really is the right channel.")
             extra = f"\nAnalytics API: {info.get('analytics', 'unknown')}"
             out.append(("send", f"YouTube login check: authorised channel = {info['title']}\nChannel ID: {info['id']}"
-                                f"{extra}{warn}\n\nIs this Minute Mayhem?",
-                        [[("✅ Yes, this is Minute Mayhem", f"y:ok:{info['id']}")], [("✖ No", "y:no")]]))
+                                f"{extra}{warn}\n\nIs this Stick Happens?",
+                        [[("✅ Yes, this is Stick Happens", f"y:ok:{info['id']}")], [("✖ No", "y:no")]]))
         self.txn(f, "studio: youtube whoami")
 
     # --- queue

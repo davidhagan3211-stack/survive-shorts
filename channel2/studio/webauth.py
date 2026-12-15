@@ -280,8 +280,8 @@ class Connector:
         self.send("📱 Connect YouTube (link valid 15 minutes, works once):\n"
                   "1. Tap Sign in with Google below (if Telegram opens it inside the app, that's fine; to use "
                   "Safari itself, tap the compass/Safari icon).\n"
-                  "2. Choose the Google account that owns Minute Mayhem.\n"
-                  "3. On \"Choose an account or brand account\" pick Minute Mayhem (not Never Solved).\n"
+                  "2. Choose the Google account that owns Stick Happens.\n"
+                  "3. On \"Choose an account or brand account\" pick Stick Happens (not Never Solved).\n"
                   "4. If Google says it hasn't verified the app: Advanced -> Go to ... (it's your own app).\n"
                   "5. Tick every box (manage videos, view account, view Analytics) -> Continue.\n"
                   "6. The page says Signed in: come back here and confirm the channel.\n"
@@ -334,7 +334,7 @@ class Connector:
             revoke(tok["refresh_token"], fetch=self.fetch)
             return self.send(f"⛔ That login is {me['title']} ({me['id']}), which this studio must never use. "
                              f"Its access was revoked at once and nothing was saved. Connect again and pick "
-                             f"Minute Mayhem on the brand-account screen.")
+                             f"Stick Happens on the brand-account screen.")
         if {"youtube.upload", "youtube"} & set(missing):
             revoke(tok["refresh_token"], fetch=self.fetch)
             return self.send(f"✋ Google didn't grant {', '.join(missing)}: the studio couldn't upload with that. "

@@ -156,7 +156,7 @@ def test_flow():
     # "post": refused until the channel is connected, then public needs the switch, "post private" works
     msg(s, "post")
     assert "isn't connected" in tg.last()[0] and ep_of(s, eid)["status"] == "review"
-    s.store.transact(lambda st: s.ch(st).__setitem__("youtube_channel", {"id": "UCmm", "title": "MinuteMayhemTV"}))
+    s.store.transact(lambda st: s.ch(st).__setitem__("youtube_channel", {"id": "UCmm", "title": "Stick Happens"}))
     msg(s, "post")
     assert "switched off" in tg.last()[0] and not [d for d in disp if d[0] == "c2-studio-publish.yml"]
     s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("public_allowed", True))
@@ -235,7 +235,7 @@ def test_auto_pick_skip_custom_schedule():
     msg(s, "hmm ok")
     assert "Reply in plain words" in tg.last()[0] and len(s.ch(s.store.load())["episodes"]) == n
     # schedule 6pm (public on), reject
-    s.store.transact(lambda st: s.ch(st).update(youtube_channel={"id": "UCmm", "title": "MinuteMayhemTV"}))
+    s.store.transact(lambda st: s.ch(st).update(youtube_channel={"id": "UCmm", "title": "Stick Happens"}))
     s.store.transact(lambda st: s.ch(st)["settings"].__setitem__("public_allowed", True))
     first = next(iter(s.ch(s.store.load())["episodes"]))
     s.store.transact(lambda st: s.ch(st)["episodes"][first].update(status="producing"))
@@ -378,7 +378,7 @@ def test_youtube_connection():
     assert "never use" in tg.last()[0] and not s.ch(s.store.load()).get("youtube_pending")
     s.youtube_checked({"id": "UCother", "title": "Something Else", "analytics": "ok"})
     assert "⚠" in tg.last()[0]
-    s.youtube_checked({"id": "UCmm123", "title": "Minute Mayhem", "analytics": "ok"})
+    s.youtube_checked({"id": "UCmm123", "title": "Stick Happens", "analytics": "ok"})
     assert "Channel ID: UCmm123" in tg.last()[0] and "⚠" not in tg.last()[0]
     tap(s, "y:ok:UCother")                                                 # stale button: refused
     assert "out of date" in tg.last()[0]
@@ -452,7 +452,7 @@ def test_iphone_connect():
                       TELEGRAM_BOT_TOKEN="1:tok")
     import webauth
     s, tg, disp, clock = setup()
-    web, login = FakeWeb(page=False), {"who": ("UCmm123", "Minute Mayhem")}
+    web, login = FakeWeb(page=False), {"who": ("UCmm123", "Stick Happens")}
     s.connector = webauth.Connector(s, "StudioBot", fetch=web, youtube=lambda at: FakeChannelAPI(*login["who"]),
                                     clock=clock, run="run1")
     tap(s, "y:connect")                                                    # Pages not on yet: told what to fix
@@ -474,12 +474,12 @@ def test_iphone_connect():
     c = s.ch(s.store.load())
     assert "never use" in tg.last()[0] and web.revoked == ["RT-4/ns"]
     assert not c.get("youtube_vault_pending") and not c.get("youtube_connect")
-    # 2. a second attempt with Minute Mayhem: pending until confirmed, the refresh token sealed
+    # 2. a second attempt with Stick Happens: pending until confirmed, the refresh token sealed
     tap(s, "y:connect")
     sess = s.connector.session
     web.msgs.clear()
     web.google_redirect(sess, code="4/mm")
-    login["who"] = ("UCmm123", "Minute Mayhem")
+    login["who"] = ("UCmm123", "Stick Happens")
     clock.t += 7
     s.connector.step()
     c = s.ch(s.store.load())
@@ -535,7 +535,7 @@ PASS = {"pass": True, "facts_ok": True, "fact_problems": [], "creative_score": 8
 
 def real_setup():
     s, tg, disp, clock = setup()
-    s.store.transact(lambda st: s.ch(st).update(youtube_channel={"id": "UCmm", "title": "MinuteMayhemTV"}))
+    s.store.transact(lambda st: s.ch(st).update(youtube_channel={"id": "UCmm", "title": "Stick Happens"}))
     s.store.transact(lambda st: s.ch(st)["settings"].update(public_allowed=True, test_mode=False))
     return s, tg, disp, clock
 
@@ -839,7 +839,7 @@ def test_hybrid_flow():
     retry = [d for d in disp2 if "produce" in d[0]][-1][1]
     assert retry["resume_run"] == "77" and retry["engine"] == "hybrid", retry
     # it passes the final gate at 11:40 -> scheduled PUBLIC for 12:00
-    s2.store.transact(lambda st: s2.ch(st).update(youtube_channel={"id": "UCmm", "title": "Minute Mayhem"}))
+    s2.store.transact(lambda st: s2.ch(st).update(youtube_channel={"id": "UCmm", "title": "Stick Happens"}))
     s2.store.transact(lambda st: s2.ch(st)["settings"].update(public_allowed=True, auto_publish=True))
     clock2.t = datetime(2026, 12, 8, 11, 40, tzinfo=UK).timestamp()
     s2.video_ready(eid2, {"ref": {"run_id": "78", "artifact": f"studio-video-{eid2}-v1"}, "gate": {"pass": True, "summary": "ok"}}, 0)

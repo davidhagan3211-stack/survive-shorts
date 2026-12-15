@@ -13,7 +13,7 @@ import youtube as Y  # noqa: E402
 
 
 class FakeYT:
-    def __init__(self, chan=("UCmm", "Minute Mayhem"), locked=False):
+    def __init__(self, chan=("UCmm", "Stick Happens"), locked=False):
         self.chan, self.locked, self.videos, self.uploads = chan, locked, {}, 0
 
     def http(self, url, data=None, headers=None, method=None, timeout=120):
@@ -76,7 +76,7 @@ def main():
     # whoami -> confirm prompt with the exact name + id; Never Solved refused
     f = FakeYT()
     sent = run(f, ["whoami"], state)
-    assert "Minute Mayhem" in sent[-1][1] and "UCmm" in sent[-1][1] and "Analytics API: ok" in sent[-1][1]
+    assert "Stick Happens" in sent[-1][1] and "UCmm" in sent[-1][1] and "Analytics API: ok" in sent[-1][1]
     f2 = FakeYT(chan=("UCHFDT1uFqnRunOdmbb1Mm6Q", "Never Solved"))
     sent = run(f2, ["whoami"], state)
     assert "never use" in sent[-1][1]
@@ -87,7 +87,7 @@ def main():
     except Y.YTError as e:
         assert "not confirmed" in str(e)
     st = json.loads(Path(state).read_text())
-    st["channels"]["c2"]["youtube_channel"] = {"id": "UCmm", "title": "Minute Mayhem"}
+    st["channels"]["c2"]["youtube_channel"] = {"id": "UCmm", "title": "Stick Happens"}
     Path(state).write_text(json.dumps(st))
     # a different login than the confirmed one is refused
     try:

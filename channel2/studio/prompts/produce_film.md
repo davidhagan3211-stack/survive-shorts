@@ -1,4 +1,4 @@
-You are animating a Minute Mayhem HISTORY episode with our APPROVED engine, unattended, inside GitHub Actions (4 CPU
+You are animating a Stick Happens HISTORY episode with our APPROVED engine, unattended, inside GitHub Actions (4 CPU
 cores, no GPU, ~4 hours left). The bar is the approved Defenestration of Prague demo: match or beat it.
 
 Read first: channel2/history/STYLE_GUIDE.md (section 9 is binding), channel2/stories/{SLUG}/SCRIPT_STORYBOARD.md

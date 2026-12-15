@@ -1,4 +1,4 @@
-"""Hybrid episode pipeline steps (Minute Mayhem, 2026-12-14) used by .github/workflows/c2-hybrid-demo.yml.
+"""Hybrid episode pipeline steps (Stick Happens, 2026-12-14) used by .github/workflows/c2-hybrid-demo.yml.
 
     python3 pipeline.py storygate <episode dir> <out>   pre-production story gate (text only, BEFORE any voice credit
                                                         or render); exit 0 pass, 1 fail, 75 Claude usage limit
@@ -81,14 +81,14 @@ def finish(ep, out, eid=None):
         desc = (sc.get("youtube_description") or p["logline"]).strip()
         if "fictional" not in desc.lower():
             desc += f" {p.get('fiction', 'A fictional story')}."
-        desc += "\n\nNarration: AI voice. Animation: Minute Mayhem." + (f"\n\nCredits (licensed CC BY / CC0):\n{credits}" if credits else "")
+        desc += "\n\nNarration: AI voice. Animation: Stick Happens." + (f"\n\nCredits (licensed CC BY / CC0):\n{credits}" if credits else "")
         tags = [h for h in (sc.get("hashtags") or ["#shorts", "#animation", "#story"]) if h.startswith("#")][:8]
         if "#shorts" not in tags:
             tags.insert(0, "#shorts")
         meta = {"title": (sc.get("youtube_title") or p["title"])[:100], "description": desc[:4800], "hashtags": tags}
     else:
         meta = {"title": p["title"][:100],
-                "description": f"{p['fiction']}. {p['logline']}\n\nNarration: AI voice. Animation: Minute Mayhem.\n{credits}",
+                "description": f"{p['fiction']}. {p['logline']}\n\nNarration: AI voice. Animation: Stick Happens.\n{credits}",
                 "hashtags": ["#shorts", "#animation", "#story"], "private_demo": True}
     (o / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     (o / "episode.json").write_text(json.dumps({"title": p["title"], "notes": [],

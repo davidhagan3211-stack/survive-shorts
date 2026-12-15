@@ -5,9 +5,9 @@ channel2/studio/YOUTUBE_SETUP.md.
     cd ~/survive-shorts && python3 channel2/studio/youtube_auth.py
 
 - Reuses the Google app (Client ID + secret) of the Never Solved setup (YT_CLIENT_ID/YT_CLIENT_SECRET in keys.env,
-  or a client_secret*.json file), but creates a SEPARATE login for Minute Mayhem saved as C2_YT_*.
+  or a client_secret*.json file), but creates a SEPARATE login for Stick Happens saved as C2_YT_*.
   The Never Solved login (YT_REFRESH_TOKEN) is never read, changed or reused.
-- Refuses to save a login for Never Solved; asks before saving one whose name isn't Minute Mayhem.
+- Refuses to save a login for Never Solved; asks before saving one whose name isn't Stick Happens.
 - Never prints a token. At the end it can copy the three C2_YT_* values into GitHub secrets with gh.
 
 Scopes: upload, manage your videos' status (publish/schedule), read the channel, read YouTube Analytics.
@@ -37,7 +37,7 @@ KEYS = Path(__file__).resolve().parents[2] / "keys.env"
 if not (KEYS.parent / ".git").exists():
     KEYS = Path.home() / "survive-shorts" / "keys.env"
 NEVER_SOLVED = "UCHFDT1uFqnRunOdmbb1Mm6Q"
-EXPECTED = "Minute Mayhem"
+EXPECTED = "Stick Happens"
 REPO = "davidhagan3211-stack/survive-shorts"
 PORT = 8765
 REDIRECT = f"http://127.0.0.1:{PORT}"
@@ -103,7 +103,7 @@ def client():
     """Prefer the Google app already used for Never Solved (same Google Cloud project), else a downloaded file."""
     k = read_keys()
     if k.get("C2_YT_CLIENT_ID") and k.get("C2_YT_CLIENT_SECRET"):
-        print("Using the Google app saved for Minute Mayhem earlier.")
+        print("Using the Google app saved for Stick Happens earlier.")
         return k["C2_YT_CLIENT_ID"], k["C2_YT_CLIENT_SECRET"]
     if k.get("YT_CLIENT_ID") and k.get("YT_CLIENT_SECRET"):
         print("Reusing the Never Solved Google app (same Google Cloud project; a separate login will be made).")
@@ -211,14 +211,14 @@ def main():
         ans = ask(f"\n⚠ The channel you picked is \"{ch['snippet']['title']}\", not \"{EXPECTED}\". "
                   f"Save it anyway? Type yes to save, anything else to stop: ")
         if ans != "yes":
-            sys.exit("Nothing saved. Run this again and pick Minute Mayhem.")
+            sys.exit("Nothing saved. Run this again and pick Stick Happens.")
     save_key("C2_YT_CLIENT_ID", cid)
     save_key("C2_YT_CLIENT_SECRET", csec)
     save_key("C2_YT_REFRESH_TOKEN", tok["refresh_token"])
     print(f"\n✅ Saved to keys.env. Videos will upload to: \"{ch['snippet']['title']}\" "
           f"(https://youtube.com/channel/{ch['id']})")
     print(f"Channel ID: {ch['id']}")
-    if ask("\nCopy the Minute Mayhem login into GitHub secrets now (C2_YT_*)? Type yes and press Enter: ") == "yes":
+    if ask("\nCopy the Stick Happens login into GitHub secrets now (C2_YT_*)? Type yes and press Enter: ") == "yes":
         push_secrets()
     print("\nNext, on your phone in Telegram: /settings -> Check YouTube connection, and confirm the channel.")
     os._exit(0)

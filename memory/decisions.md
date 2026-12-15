@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-15: owner moved Channel 2 publishing from MinuteMayhemTV to the new channel "Stick Happens" (same bot, engine, gates, schedule; iPhone OAuth reconnect). Listener migration stick-happens-1 archives the old sealed login + test flags, sets public_allowed off, moves old episode YouTube/analytics records to *_archived (baselines reset, knowledge kept); MinuteMayhemTV id is forbidden in channels.json. Public back on only after the new channel name + id are confirmed in Telegram.
 - 2026-12-15: owner asked to release an episode now and chose the approved snowplough demo: published PUBLIC on Minute Mayhem as ep93 "The Robot That Replaced Him" (https://youtube.com/shorts/bjGzMfNXIcs), final-gate override (66), CC BY model + SFX credits in the description; studio still paused.
 - 2026-12-15: owner approved merging claude/keen-knuth-amfuv4 into main (fast-forward to 536487a): hybrid stickman studio engine live on main, studio still PAUSED until the owner sends /resume.
 - 2026-12-15: owner APPROVED the finished snowplough demo 2 video + audio as they are ("Yes approve"); next = prepare the MM Telegram studio bot for automatic hybrid stickman storytelling + public publishing (studio stays paused until the owner confirms go-live).

@@ -1,4 +1,4 @@
-You are producing a Minute Mayhem HISTORY episode with our APPROVED method, unattended, inside GitHub Actions. The
+You are producing a Stick Happens HISTORY episode with our APPROVED method, unattended, inside GitHub Actions. The
 user approved this script and its budget (automatic production). Read first: channel2/history/STYLE_GUIDE.md
 (section 9 is binding), and the approved reference channel2/stories/prague_window_demo/plan.json with
 channel2/history/FACTS_prague_window.md.
@@ -10,7 +10,7 @@ Story folder to create: channel2/stories/{SLUG}/  (if it already exists this is 
 notes ask for and keep everything else; never touch other stories).
 
 Write:
-1. channel2/stories/{SLUG}/plan.json: {"_doc": "Minute Mayhem history episode (automatic production).", "engine":
+1. channel2/stories/{SLUG}/plan.json: {"_doc": "Stick Happens history episode (automatic production).", "engine":
    "history", "title": "...", "narration": "<the approved narration>", "voice_text": "<the approved voice_text,
    EXACTLY, word for word>", "sources": [<the approved sources>]}. Never change the approved words: the user
    approved them and they are paid for.

@@ -29,7 +29,7 @@ def slug_of(e):
 
 HYB = ROOT / "channel2/stickman/hybrid"
 MOVES = {"push", "pan", "rise", "orbit", "track", "zoom", "dir"}   # dir: the track direction [x, y, z]
-# real brands / protected names a fictional Minute Mayhem story must never show or say (owner 2026-12-15); generic only
+# real brands / protected names a fictional Stick Happens story must never show or say (owner 2026-12-15); generic only
 BRANDS = re.compile(r"\b(coca[- ]?cola|pepsi|mcdonald'?s|burger king|kfc|starbucks|nike|adidas|apple|iphone|google|"
                     r"amazon|tesla|ford|toyota|honda|bmw|mercedes|volkswagen|ferrari|disney|marvel|pixar|nintendo|"
                     r"playstation|xbox|lego|ikea|walmart|uber|fedex|dhl|netflix|youtube|tiktok|instagram|facebook|"

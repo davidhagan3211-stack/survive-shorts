@@ -3,12 +3,12 @@
  "default": "c2",
  "channels": {
   "c2": {
-   "name": "Minute Mayhem",
+   "name": "Stick Happens",
    "telegram_prefix": "🗝️ CHANNEL 2",
    "active": true,
    "youtube": {
     "channel_id": null,
-    "_channel_id_doc": "Confirmed by the user in Telegram (/settings -> Check YouTube connection -> 'Yes, this is Minute Mayhem'); stored in the studio state (youtube_channel). Uploads are refused until then and whenever the login's channel differs.",
+    "_channel_id_doc": "Confirmed by the user in Telegram (/settings -> Check YouTube connection -> 'Yes, this is Stick Happens'); stored in the studio state (youtube_channel). Uploads are refused until then and whenever the login's channel differs.",
     "secret_prefix": "C2_YT",
     "default_privacy": "private",
     "public_allowed": false,
@@ -23,11 +23,12 @@
      "#stickman",
      "#story"
     ],
-    "expected_title": "Minute Mayhem",
+    "expected_title": "Stick Happens",
     "forbidden_channel_ids": [
-     "UCHFDT1uFqnRunOdmbb1Mm6Q"
+     "UCHFDT1uFqnRunOdmbb1Mm6Q",
+     "UCIvYzCDl30jmX1rMyHDcEpw"
     ],
-    "_forbidden_doc": "Never Solved (Channel 1) and any other channel the studio must never upload to."
+    "_forbidden_doc": "Never Solved (Channel 1) and MinuteMayhemTV (Channel 2's previous destination, retired 2026-12-15; its login is archived in the studio state). The studio must never upload to either."
    },
    "narrator": "channel2/narrator.json",
    "creative_guide": "channel2/CREATIVE_GUIDE.md",

@@ -198,7 +198,7 @@ def migrate(studio):
             if e["status"] in ("review", "draft", "saved", "script_ready", "researching", "queued", "publish_confirm",
                                "selected", "script_failed"):
                 e["status"] = "cancelled"
-                e.setdefault("history", []).append([int(time.time()), "retired: Minute Mayhem is now historical (never published)"])
+                e.setdefault("history", []).append([int(time.time()), "retired: Stick Happens is now historical (never published)"])
                 gone.append(e["id"])
         c["queue"] = [x for x in c.get("queue", []) if x not in gone]
         if c.get("active") in gone:
@@ -214,7 +214,7 @@ def migrate(studio):
         return len(gone)
     n = studio.store.transact(r, "studio: migration history-pivot-1")
     if n is not None:
-        studio.flush([("send", f"🏛 Minute Mayhem is now a HISTORY channel. The {n} unpublished what-if videos were retired "
+        studio.flush([("send", f"🏛 Stick Happens is now a HISTORY channel. The {n} unpublished what-if videos were retired "
                                f"(never published; nothing deleted from YouTube). Ideas, scripts, animation and the "
                                f"quality gate now use the historical format and the approved 2D history engine. "
                                f"Production stays paused until the new pipeline passes its verification run.", None)])
@@ -232,6 +232,30 @@ def migrate(studio):
                                "ON again: 5 history ideas at 09:00 and 14:00 UK, no reply in 60 min = the top-rated "
                                "one, public at 12:00 and 19:00 if it passes the quality gate. Limits unchanged. "
                                "/pause stops it at any time.", None)])
+    def sh(st):                # owner 2026-12-15: the destination moves from MinuteMayhemTV to Stick Happens
+        done = st.setdefault("migrations", [])
+        if "stick-happens-1" in done:
+            return None
+        done.append("stick-happens-1")
+        c = st["channels"].get("c2") or {}
+        old = {k: c.pop(k) for k in ("youtube_channel", "youtube_vault", "youtube_vault_pending", "youtube_pending",
+                                     "private_test_ok", "public_check", "test_video_id", "unlisted_test_video_id")
+               if k in c}
+        old["archived_at"] = int(time.time())    # the login stays sealed (encrypted); its channel id is forbidden
+        c.setdefault("archived_channels", []).append(old)
+        c.setdefault("settings", {})["public_allowed"] = False   # back on only after the new channel is verified
+        for e in c.get("episodes", {}).values():  # per-channel analytics baselines restart; past results are kept
+            if (e.get("youtube") or {}).get("video_id"):
+                e["youtube_archived"] = dict(e["youtube"], channel="MinuteMayhemTV")
+                e["analytics_archived"] = e.get("analytics", {})
+                e["youtube"], e["analytics"] = {}, {}
+        return True
+    if studio.store.transact(sh, "studio: migration stick-happens-1"):
+        studio.flush([("send", "📺 New destination: Stick Happens. The MinuteMayhemTV login is archived (sealed) and "
+                               "uploads to MinuteMayhemTV are now blocked. Public publishing is OFF until Stick Happens "
+                               "is connected and verified.\n\nTap below, sign in with Google in Safari and pick the "
+                               "Stick Happens channel. I'll then show you its exact name and channel ID to confirm.",
+                       [[("📱 Sign in with Google (Stick Happens)", "y:connect")]])])
     for t in resumed or []:
         studio.flush([("send", f"🔧 Script bug fix deployed (structured output + validation + repair). Your "
                                f"selection was kept: writing the script for \"{t}\" again now (a few minutes); it "
