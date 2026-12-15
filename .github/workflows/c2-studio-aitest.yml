@@ -1,7 +1,7 @@
 # Studio AI checks with real Claude (the existing CLAUDE_CODE_OAUTH_TOKEN plan; no paid service, no Telegram, no
 # production, no voice, no render). story: the story-first loop (channel2/studio/story.py, owner 2026-12-15) in --dry
 # mode on the two scripts that failed the story gate (ep92, ep95), on a READ-ONLY copy of the studio state.
-# (The earlier reproduce/e2e checks of 2026-12-07 are in git history.)
+# (The earlier reproduce/e2e checks of 2026-12-07 are in git history.) Run 2: rebuild-not-patch corrections, ranked alternative.
 name: c2-studio-aitest
 on:
   push:

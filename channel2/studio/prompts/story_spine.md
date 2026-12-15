@@ -10,10 +10,11 @@ yourself in one line each; if any answer is vague, the story is not ready:
    is fine; a name must earn its place.
 3. THE CAUSE: the DECISION or EVENT that starts everything, said plainly by ~6 s, plus the RULE of this world that
    makes it matter ("whoever hits from behind takes the blame"; "paid fifty dollars per car towed"). No hidden
-   premises: if the ending needs a fact (a pub below the jetty, a truck parked at the station), plant it early.
+   premises: by ~6 s the viewer must also know the STAKES (what can go wrong, for whom). If the ending needs a fact (a pub below the jetty, a truck parked at the station), plant it early.
 4. WHY THE CONSEQUENCES HAPPEN: every step follows from the rule + the decision by a mechanism the viewer can say
    out loud ("because he is paid per car, he tows the police cars too"). Nobody acts against their own interest without
-   a reason we hear. Numbers, money and times add up. If a link needs explaining, show it or cut it.
+   a reason we hear. Numbers, money and times add up. If a link needs explaining, show it or cut it. Kill every
+   "why didn't they just...?": fewer, more obvious links beat clever ones.
 5. ESCALATION: 2-3 steps, each BIGGER and more surprising than the last, with time jumps counting one way ("By noon...
    By three... That night..."). Each step raises the cost for the protagonist, never just repeats it.
 6. PAYOFF: the last 2-4 s deliver a reversal or irony that is LOGICAL (it follows from the rule and what we saw: the

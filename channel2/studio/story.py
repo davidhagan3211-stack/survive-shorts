@@ -5,7 +5,7 @@ BEFORE the expensive storyboard is built, so Claude Code only spends its long wr
 Bounded, never a loop:
   1. the script -> gate
   2. fail: ONE correction by the script writer, given every rejection reason, required to resolve each -> gate
-  3. fail: the story is rejected; ONE alternative concept (new ideas -> idea gate -> the best passing one) is scripted
+  3. fail: the story is rejected; ONE alternative concept (5 new ideas ranked by the idea gate; the best one) is scripted
      -> gate -> fail: ONE correction -> gate
   4. fail: the episode is parked in /drafts (cli.py storyfail): nothing voiced, rendered or published.
 A Claude usage limit at any step stops the run (exit 75) and the production resumes after the reset, as everywhere.
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-from ai import ClaudeAI, ClaudeLimit, choose_idea  # noqa: E402
+from ai import ClaudeAI, ClaudeLimit, gate_verdict  # noqa: E402
 
 AUDIO = ("narrator Joey (ElevenLabs) at 1.0x, deadpan; NO music (owner's choice); realistic licensed sound effects "
          "as named in the shot plan")
@@ -41,12 +41,30 @@ def reasons(v):
     out = [f"THE PRE-PRODUCTION STORY GATE REJECTED THIS STORY: {v.get('score')}/100 (bar 75, never lowered; reviews "
            f"{v.get('scores')}). Failed checks: {', '.join(v.get('hard_fails', [])) or 'none, but the score is too low'}.",
            "You MUST resolve every point below in the STORY itself (the rule, the motive, a fact planted early, an "
-           "escalation step, the ending), not by rewording or by arguing with the reviewers. Keep what works. Then "
-           "retell it to yourself in five 'because' sentences: if one is missing, it is not fixed yet."]
+           "escalation step, the ending), not by rewording or by arguing with the reviewers. If the reviewers find holes "
+           "in the MECHANISM (why X causes Y), do not patch it with more facts: rebuild the mechanism around the same "
+           "hook so it needs FEWER links, each one obvious (\"why doesn't someone just...?\" must have no answer). "
+           "Make the stakes concrete by ~6 s: what can go wrong, for whom. The ending must cost or reward the "
+           "protagonist because of their own decision. Then retell it to yourself in five 'because' sentences: if one "
+           "is missing or a viewer could ask \"why not just...?\", it is not fixed yet."]
     for k, r in (v.get("reasons") or {}).items():
         out.append(f"- {k}: {r[:700]}")
     out.append("What the three reviewers would change:\n" + str(v.get("notes", ""))[:3000])
     return "\n".join(out)
+
+
+def best_idea(ai, c, cfg, note, log=print):
+    """One batch of 5 new ideas, ranked by the idea gate: the best passing idea, else the best-scoring one (the idea
+    gate only ranks pitches here; the story gate, bar 75, still decides on the full script)."""
+    ideas = ai.ideas(c, cfg, note=note)
+    raw = ai.idea_gate(ideas)
+    ranked = []
+    for i, idea in enumerate(ideas):
+        v = gate_verdict(next((r for r in raw if r.get("index") == i + 1), {}))
+        ranked.append((v["pass"], v["score"], i, idea))
+        log(f"idea gate: \"{idea.get('title')}\": {v['score']} {'PASS' if v['pass'] else 'FAIL ' + ', '.join(v['hard_fails'])}")
+    ranked.sort(key=lambda x: (not x[0], -x[1], x[2]))
+    return ranked[0][3]
 
 
 def loop(ai, c, cfg, e, idea, log=print):
@@ -76,10 +94,7 @@ def loop(ai, c, cfg, e, idea, log=print):
     note = (f"ALTERNATIVE CONCEPT for this production slot. The story \"{s['title']}\" was REJECTED by the story gate "
             f"after a correction ({why}). Pitch completely different premises: another setting, protagonist, rule and "
             f"kind of ending, each with an airtight cause-and-effect chain.")
-    new, _, _ = choose_idea(ai, c, cfg, note=note, rounds=1)
-    if not new:
-        log("alternative concept: no new idea passed the idea gate")
-        return {"ok": False, "script": s, "idea": None, "verdict": v, "attempts": attempts}
+    new = best_idea(ai, c, cfg, note, log)
     s = ai.script(new, {"id": e["id"], "scripts": []})
     v = gate(s, "alternative")
     if not v["pass"]:
