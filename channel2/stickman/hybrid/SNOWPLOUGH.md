@@ -77,3 +77,9 @@ driveway because a driveway is one straight line with no crossroads (the exact t
 "sell it for $120,000 and buy it back with their money" ending, which the owner found illogical.
 
 > The town replaced its snowplough driver with a robot. To save forty thousand dollars a year. Then the first blizzard hit. The robot reached the main crossroads, got confused, and stopped sideways. By midnight, the buses were stuck behind it. By two, an ambulance. By three, the mayor himself. At four a.m., the mayor called the old driver. He named his price. Not money. The robot. By sunrise, every road was clear. The town happily handed the robot over. Now it clears his driveway. A straight line. No crossroads.
+
+## v9 (2026-12-15, CURRENT; v8 failed the story gate at 66: "how does he get past the robot?", "why want a failed robot?")
+The robot cost half a million (so asking for it is a real prize); he tows it off the crossroads, which frees the ambulance
+and the roads; the half-million robot now clears his driveway (a straight line, no crossroads).
+
+> The town replaced its snowplough driver with a half-million-dollar robot. To save forty thousand a year. Then the first blizzard hit. The robot got confused at the main crossroads and stopped sideways. By midnight, buses were stuck behind it. By two, an ambulance. At four a.m., the mayor called the old driver. He named his price. Not money. The robot. The mayor said yes. He towed it off the crossroads, and the ambulance got through. By sunrise, every road was clear. Now the robot clears his driveway. A straight line. No crossroads.
