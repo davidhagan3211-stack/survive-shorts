@@ -404,12 +404,14 @@
   "ideas-1797373029-30": {
    "id": "ideas-1797373029-30",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "asked",
    "note": "Today's other video is: The Lighthouse Keeper Who Turned the Light Off; The Robot That Replaced Him; The Tow Truck Nobody Could Tow. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "created": 1797373029,
    "slot": null,
-   "date": null
+   "date": null,
+   "owner": "49639439695",
+   "started": 1797373039
   }
  },
  "channels": {
