@@ -5125,7 +5125,21 @@
      "unlisted_test_video_id": "8RrQpFUW-mo",
      "archived_at": 1797366425
     }
-   ]
+   ],
+   "youtube_pending": {
+    "id": "UC570HLQt5w0IyWFBq_UKTgg",
+    "title": "StickHappens",
+    "long_uploads": "eligible",
+    "analytics": "ok"
+   },
+   "youtube_vault_pending": {
+    "v": 1,
+    "client": "web",
+    "client_id": "304348483024-kiq518u6cpvrtmpjplm7ha67bvnr1h9m.apps.googleusercontent.com",
+    "channel_id": "UC570HLQt5w0IyWFBq_UKTgg",
+    "sealed_at": 1797366609,
+    "blob": "xO9ut82GXkZqfzhFsnW19NDaZXVd8aJ32i0HVHHB5vzBo0JS1_a7NvuLyBR7k2E_trqPfAIS92emYriMHhcxWRIoudu0u_L6287D3PoxV7K_u8jX43YCgOQcxWZyTzUYVrK3n8OFLQTq54NPp6z8B1ru-mnN3PymIOzCJDYPwNDdSaMorbo-3Z5IgvVC44uUCy-nlKM0gLtafS8"
+   }
   }
  },
  "migrations": [
