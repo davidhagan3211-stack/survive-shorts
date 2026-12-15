@@ -4959,7 +4959,9 @@
        "cost_text": "589 ElevenLabs credits, $0.00"
       }
      ],
-     "youtube": {},
+     "youtube": {
+      "sha": "65b7d8c48eb0c9d5"
+     },
      "analytics": {},
      "created": 1797349531,
      "notes": [
