@@ -3,7 +3,10 @@
     python3 pipeline.py storygate <episode dir> <out>   pre-production story gate (text only, BEFORE any voice credit
                                                         or render); exit 0 pass, 1 fail, 75 Claude usage limit
     python3 pipeline.py voiceplan <episode dir>         plan.json for free/voice.py (the narration text)
-    python3 pipeline.py finish <episode dir> <out>      build.json, meta.json, episode.json (for gate.py), credits
+    python3 pipeline.py finish <episode dir> <out> [EP] build.json, meta.json, episode.json (for gate.py), credits;
+                                                        with a studio episode id EP the meta is the PUBLIC one (the
+                                                        script's YouTube title/description/hashtags + every CC BY
+                                                        asset and SFX credit, automatically)
     python3 pipeline.py send <out>                      the MP4 + gate verdicts PRIVATELY to the owner on Telegram
 """
 import json
@@ -37,7 +40,11 @@ def storygate(ep, out):
     try:
         v = ClaudeAI(max_turns=20, timeout=900).story_gate(story)
     except ClaudeLimit as e:
-        print("Claude usage limit:", e); sys.exit(75)
+        print("Claude usage limit:", e)
+        if re.fullmatch(r"ep\d+", os.environ.get("EP", "")):     # a studio production: wait for the reset, then resume
+            from claude_run import report_limit
+            report_limit("storygate", e.reset, str(e), False)
+        sys.exit(75)
     (o / "story_gate.json").write_text(json.dumps(v, indent=1, ensure_ascii=False))
     print(json.dumps(v, indent=1, ensure_ascii=False))
     sys.exit(0 if v["pass"] else 1)
@@ -48,16 +55,42 @@ def voiceplan(ep):
     (Path(ep) / "plan.json").write_text(json.dumps({"title": p["title"], "voice_text": p["voice_text"]}, indent=1))
 
 
-def finish(ep, out):
+def credit_block(out):
+    """Attribution for the YouTube description (owner 2026-12-15): every CC BY 3D asset the render touched
+    (out/assets_used.json, fetch.py credit_lines) and every licensed sound effect (out/sfx.json). CC0 needs none."""
+    sys.path.insert(0, str(ROOT / "channel2/stickman/assets"))
+    from fetch import credit_lines
+    o = Path(out)
+    used = json.loads((o / "assets_used.json").read_text()) if (o / "assets_used.json").exists() else []
+    sfx = json.loads((o / "sfx.json").read_text()) if (o / "sfx.json").exists() else {"sfx": {}}
+    lines = [f"3D model: {x}" for x in credit_lines(used)]
+    lines += [f"Sound: {v['credit']}" for v in sfx["sfx"].values() if v.get("credit")]
+    return "\n".join(lines)
+
+
+def finish(ep, out, eid=None):
     p, o = plan(ep), Path(out)
     sfx = json.loads((o / "sfx.json").read_text()) if (o / "sfx.json").exists() else {"sfx": {}}
-    credits = "\n".join(f"Sound: {v['credit']}" for v in sfx["sfx"].values())
+    credits = credit_block(out)
     (o / "build.json").write_text(json.dumps({"engine": "hybrid", "episode": Path(ep).name, "overlay_at": None,
                                               "music": None, "sfx": list(sfx["sfx"])}, indent=1))
-    (o / "meta.json").write_text(json.dumps({
-        "title": p["title"][:100],
-        "description": f"{p['fiction']}. {p['logline']}\n\nNarration: AI voice. Animation: Minute Mayhem.\n{credits}",
-        "hashtags": ["#shorts", "#animation", "#story"], "private_demo": True}, indent=1, ensure_ascii=False))
+    (o / "narration.txt").write_text(narration(p))
+    if eid:                                        # a studio production: the public metadata
+        from produce import episode
+        sc = episode(eid)["scripts"][-1]
+        desc = (sc.get("youtube_description") or p["logline"]).strip()
+        if "fictional" not in desc.lower():
+            desc += f" {p.get('fiction', 'A fictional story')}."
+        desc += "\n\nNarration: AI voice. Animation: Minute Mayhem." + (f"\n\nCredits (licensed CC BY / CC0):\n{credits}" if credits else "")
+        tags = [h for h in (sc.get("hashtags") or ["#shorts", "#animation", "#story"]) if h.startswith("#")][:8]
+        if "#shorts" not in tags:
+            tags.insert(0, "#shorts")
+        meta = {"title": (sc.get("youtube_title") or p["title"])[:100], "description": desc[:4800], "hashtags": tags}
+    else:
+        meta = {"title": p["title"][:100],
+                "description": f"{p['fiction']}. {p['logline']}\n\nNarration: AI voice. Animation: Minute Mayhem.\n{credits}",
+                "hashtags": ["#shorts", "#animation", "#story"], "private_demo": True}
+    (o / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False))
     (o / "episode.json").write_text(json.dumps({"title": p["title"], "notes": [],
                                                 "scripts": [{"narration": narration(p), "plan": [s["desc"] for s in p["shots"]]}]}, indent=1))
 
@@ -96,4 +129,4 @@ def send(out):
 if __name__ == "__main__":
     a = sys.argv[1:]
     {"storygate": lambda: storygate(a[1], a[2]), "voiceplan": lambda: voiceplan(a[1]),
-     "finish": lambda: finish(a[1], a[2]), "send": lambda: send(a[1])}[a[0]]()
+     "finish": lambda: finish(a[1], a[2], a[3] if len(a) > 3 else None), "send": lambda: send(a[1])}[a[0]]()

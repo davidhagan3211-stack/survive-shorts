@@ -25,6 +25,57 @@ The production method is unchanged: `c2-studio-produce.yml` (Claude Code writes 
 one Joey take, free plates, `film.py`, overlay, QC) exactly as for the plane and cruise videos. Only `gate.py` was
 added after it.
 
+## Hybrid stickman episodes (engine `hybrid`, owner-approved 2026-12-15)
+
+Since 2026-12-15 `channels.json` sets `c2.engine = "hybrid"`: narrated fictional stories (30-40 s) with the approved
+simple 2D stickmen inside realistic 3D sets from the licensed asset library. Joey at 1.0x, NO music, licensed SFX
+only, no like/subscribe overlay. The slot flow is the one above; only the creative steps differ:
+
+```
+09:00 / 14:00  5 ideas (prompts/ideas_hybrid.md; not limited by the asset library)  -> pick, or #1 after 60 min
+-> script (prompts/script_hybrid.md: 70-105 words, hook line, time jumps in one direction, strong logical ending)
+-> monthly cap check -> c2-studio-produce.yml, job "hybrid" (dispatched with engine=hybrid), on one runner:
+   1. Claude Code writes channel2/stickman/hybrid/episodes/<slug>/shots.json (SHOTSCRIPT) + sets.js (that episode's
+      scenes, same interface as scenes.js; reusable set pieces go to pro.js), acquires missing assets (fetch.py ph,
+      or Sketchfab with the optional secret), checks itself (produce.py check-hybrid) and LOOKS at a preflight sheet
+      (prompts/hybrid_write.md teaches the owner's focus list)
+   2. produce.py check-hybrid (hard): anchors, known scenes, >= 12 shots, no shot over ~3.6 s, no long run on one
+      scene, captions <= 14 characters per line, known SFX ids, no real brands, no call to action
+   3. pre-production story gate (pipeline.py storygate: 3 independent reviews, median, 75, hard fails); a fail gets at
+      most 2 rewrites with the reviewers' notes; still failing = parked in /drafts, owner told, nothing spent, no retry
+      (the owner can open it in /drafts and approve it by hand = override, the final gate still applies)
+   4. preflight sheet render with estimated timing (--strict: any scene error stops it before a credit is spent)
+   5. commit (shots.json, sets.js, new library assets; never voice files)
+   6. the real ElevenLabs balance (credits.py; too few = slot skipped) -> one Joey take (1.0x)
+   7. render (render.mjs, ~40 min for 40 s) -> licensed SFX + mux (audio.py) -> metadata (pipeline.py finish EP:
+      the script's YouTube title/description/hashtags + AUTOMATIC credits: every CC BY 3D asset the render touched
+      (assets_used.json -> fetch.py credit_lines) and every sound effect)
+   8. final gate (gate.py hybrid branch, 75) -> cli.py video-ready -> PUBLIC at the slot time (12:00 / 19:00 UK) if
+      it passed; a late video goes public when ready; a fail = the existing one picture-only correction (same take,
+      same narration, no story gate) -> gate again -> still failing: it waits for the owner
+```
+Timing: the job may run 330 min. The 14:00 slot has ~4 h of margin before 19:00. The 09:00 slot usually finishes
+after 12:00 (pick 10:00 + ~2-2.5 h), so that video goes public when it is ready, as the "late" rule says. A Claude usage
+limit pauses it and resumes from the run's checkpoints (story, paid take, finished film). Retries after a paid take
+reuse it (`write=success`), so a take is never paid twice.
+
+Going live (the studio is PAUSED until then): the listener and productions run from `main`, so the owner first
+approves merging this branch into `main`; then /resume in Telegram. The next 09:00 or 14:00 UK slot sends 5 hybrid ideas.
+
+### Optional: the Sketchfab key for new specialist models (from the iPhone)
+
+Productions work without it: they use the committed library, Poly Haven (CC0, no key) or build the object. With the
+key, a production can also download CC0/CC BY Sketchfab models (vehicles, buildings) that the library lacks.
+1. In Safari, open **sketchfab.com**, log in, tap your avatar → **Settings** → **Password & API** (or go straight to
+   `https://sketchfab.com/settings/password`). Under **API Token**, tap **Copy** (copy it, never paste it into
+   Telegram, a chat or a file).
+2. In Safari (not the GitHub app, which cannot edit secrets), open
+   `https://github.com/davidhagan3211-stack/survive-shorts/settings/secrets/actions` and log in. If the page looks
+   cut down, tap **aA** in the address bar → **Request Desktop Website**.
+3. Tap **New repository secret**. Name: `SKETCHFAB_API_TOKEN` (exactly). Secret: paste the token. Tap **Add secret**.
+4. Done: the next production picks it up (`c2-studio-produce.yml` passes it to the writer as an environment variable;
+   nothing prints or stores it). To remove it later, open the same page and delete the secret.
+
 ## Parts
 
 | file | what |
@@ -33,13 +84,13 @@ added after it.
 | `store.py` | Persistent state: `state.json` on the `studio-state` branch; one git commit per change (= audit log). |
 | `tg.py` | Telegram Bot API (inline buttons, files). Token: `STUDIO_BOT_TOKEN` if set, otherwise the existing bot. |
 | `listen.py` | The always-on loop (GitHub Actions `c2-studio-bot.yml`, ~5 h 45 min per run, then hands over to a fresh run). |
-| `ai.py`, `prompts/` | Ideas and scripts by Claude Code with web research (your existing Claude plan). |
-| `produce.py`, `mockmeta.py`, `cli.py` | Production helpers; `c2-studio-produce.yml` runs the production. |
+| `ai.py`, `prompts/` | Ideas and scripts by Claude Code with web research (your existing Claude plan). Hybrid: `ideas_hybrid.md`, `script_hybrid.md`, `hybrid_write.md` (the episode writer), `story_gate.md`, `gate_hybrid.md`. |
+| `produce.py`, `mockmeta.py`, `cli.py` | Production helpers (hybrid: `hybrid-prompt`, `check-hybrid`, `words-estimate`, `hybrid-credits`, `gate-override`; `cli.py storyfail`); `c2-studio-produce.yml` runs the production (job `hybrid` for engine hybrid). |
 | `gate.py`, `prompts/gate.md` | The quality gate before any automatic upload (technical checks + independent fact/creative review). |
 | `credits.py` | The real ElevenLabs balance (`c2-credits.yml` at each slot; again right before the paid take). |
 | `youtube.py`, `webauth.py`, `docs/oauth/` | YouTube Data/Analytics APIs; the iPhone connection (OAuth web flow, encrypted hand-over, sealed login); `c2-studio-publish.yml` uploads and reports. `youtube_auth.py` = old Chromebook sign-in. |
 | `channels.json` | One entry per channel. Each channel has its own YouTube login, narrator, guide, history, queue, budget, schedule and analytics. Only Channel 2 is active. |
-| `test_bot.py`, `test_gate.py` | Offline end-to-end tests (fake Telegram, mock AI, no spending): `python3 channel2/studio/test_bot.py`. |
+| `test_bot.py`, `test_ai.py`, `test_gate.py` | Offline end-to-end tests (fake Telegram, mock AI, no spending): `python3 channel2/studio/test_bot.py` (hybrid: `test_hybrid_flow`, `test_ai.test_hybrid`, `test_gate.test_hybrid`). |
 
 ## Safety (built in, tested in `test_bot.py`)
 

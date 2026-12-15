@@ -4,6 +4,7 @@
     python3 channel2/studio/cli.py video-ready EP --video PATH --meta META.json --credits N
     python3 channel2/studio/cli.py failed EP "why"
     python3 channel2/studio/cli.py limited EP STAGE --reset TS [--resumable]   Claude plan limit: wait, then resume
+    python3 channel2/studio/cli.py storyfail EP WHY|FILE   hybrid story gate rejected the story: drafts, nothing spent
     python3 channel2/studio/cli.py nocredits EP "why"    the real ElevenLabs balance is too low: skip, tell the user
     python3 channel2/studio/cli.py balance - BALANCE.json record the ElevenLabs balance (credits.py)
     python3 channel2/studio/cli.py show EP          print the episode record (JSON)
@@ -77,6 +78,9 @@ def main():
         s.video_ready(a.ep, meta, a.credits, a.usd)
     elif a.cmd == "failed":
         s.production_failed(a.ep, a.arg, run_url() or "", os.environ.get("GITHUB_RUN_ID", ""))
+    elif a.cmd == "storyfail":          # hybrid pre-production story gate: rejected after its bounded rewrites
+        why = Path(a.arg).read_text() if a.arg and Path(a.arg).is_file() else a.arg
+        s.story_failed(a.ep, why, run_url() or "")
     elif a.cmd == "limited":
         s.claude_limited(a.ep, a.arg, a.reset, os.environ.get("GITHUB_RUN_ID", ""), a.resumable)
     elif a.cmd == "nocredits":

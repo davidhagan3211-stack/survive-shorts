@@ -66,8 +66,27 @@ STICK_SCRIPT_SCHEMA = {
     }}
 
 
+HYBRID_SCRIPT_SCHEMA = {
+    "type": "object",
+    "required": ["title", "logline", "narration", "voice_text", "plan", "youtube_title", "youtube_description", "hashtags"],
+    "properties": {
+        "title": {"type": "string", "minLength": 8, "maxLength": 100},
+        "logline": {"type": "string", "minLength": 40},
+        "narration": {"type": "string", "minLength": 250},
+        "voice_text": {"type": "string", "minLength": 250},
+        "plan": {"type": "array", "minItems": 8, "maxItems": 20, "items": {"type": "string", "minLength": 10}},
+        "assets_needed": {"type": "array", "items": {"type": "string"}},
+        "youtube_title": {"type": "string", "minLength": 8, "maxLength": 100},
+        "youtube_description": {"type": "string", "minLength": 20},
+        "hashtags": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^#"}},
+    }}
+HYBRID_WORDS = (70, 105)        # hybrid narration: 30-40 s at Joey 1.0x (~150-165 wpm) incl. the end hold
+CTA = re.compile(r"subscribe|like and|follow for|link in bio|comment below")
+
+
 def engine(cfg=None):
-    """The channel's production engine (channels.json c2.engine): 'stickman' (wordless, since 2026-12-14), 'history', ..."""
+    """The channel's production engine (channels.json c2.engine): 'hybrid' (narrated 2D stickmen in 3D sets, owner
+    2026-12-15), 'stickman' (wordless, retired), 'history' (archived), ..."""
     cfg = cfg or json.loads((HERE / "channels.json").read_text())["channels"]["c2"]
     return cfg.get("engine", "puppet")
 
@@ -78,6 +97,33 @@ def check_stick_script(s):
         errs.append("$.cast must include sam (the hero)")
     if not errs and re.search(r"subscribe|like and|follow for|link in bio", json.dumps(s).lower()):
         errs.append("no call to action anywhere (stickman videos are wordless, no overlay, no CTA)")
+    return errs
+
+
+def same_words(narration, voice_text):
+    """'' if voice_text is the narration's exact words plus [tags], else the first difference."""
+    plain = lambda x: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\[[^\]]*\]", " ", x.lower())).split()
+    a, b = plain(narration), plain(voice_text)
+    if a == b:
+        return ""
+    diff = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    return (f"$.voice_text must be the narration's exact words plus [tags] (first difference at word "
+            f"{diff}: {' '.join(a[diff:diff + 4])!r} vs {' '.join(b[diff:diff + 4])!r})")
+
+
+def check_hybrid_script(s):
+    """Narrated hybrid stickman story (owner 2026-12-15): 30-40 s, no sources (fiction), no call to action."""
+    errs = validate(s, HYBRID_SCRIPT_SCHEMA)
+    if errs:
+        return errs
+    n = len(s["narration"].split())
+    if not HYBRID_WORDS[0] <= n <= HYBRID_WORDS[1]:
+        errs.append(f"$.narration has {n} words, needs {HYBRID_WORDS[0]}-{HYBRID_WORDS[1]} (30-40 s at 1.0x)")
+    d = same_words(s["narration"], s["voice_text"])
+    if d:
+        errs.append(d)
+    if CTA.search((s["narration"] + " " + s["youtube_description"]).lower()):
+        errs.append("no call to action anywhere (no like/subscribe overlay or spoken CTA on stickman videos)")
     return errs
 
 
@@ -243,12 +289,9 @@ def check_script(s):
     n = len(s["narration"].split())
     if not WORDS[0] <= n <= WORDS[1]:
         errs.append(f"$.narration has {n} words, needs {WORDS[0]}-{WORDS[1]} (about 60 s)")
-    plain = lambda x: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\[[^\]]*\]", " ", x.lower())).split()
-    a, b = plain(s["narration"]), plain(s["voice_text"])
-    if a != b:
-        diff = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
-        errs.append(f"$.voice_text must be the narration's exact words plus [tags] (first difference at word "
-                    f"{diff}: {' '.join(a[diff:diff + 4])!r} vs {' '.join(b[diff:diff + 4])!r})")
+    d = same_words(s["narration"], s["voice_text"])
+    if d:
+        errs.append(d)
     return errs
 
 
@@ -464,7 +507,7 @@ class ClaudeAI:
         return combine_verdicts(vs)
 
     def ideas(self, c, cfg, note="", draft=None):
-        p = (HERE / ("prompts/ideas_stickman.md" if engine(cfg) == "stickman" else "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")
+        p = (HERE / {"stickman": "prompts/ideas_stickman.md", "hybrid": "prompts/ideas_hybrid.md"}.get(engine(cfg), "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-")
         return self.run("ideas", p, IDEAS_SCHEMA, check_ideas, draft)["ideas"]
 
     def script(self, idea, episode, notes="", draft=None):
@@ -476,6 +519,15 @@ class ClaudeAI:
             p = p.replace("{NOTES}", notes or "none")
             s = self.run(f"script-{episode['id']}", p, STICK_SCRIPT_SCHEMA, check_stick_script, draft)
             s.update(narration="", voice_text="", sources=[], words=0, seconds=30, engine="stickman")
+            return s
+        if engine() == "hybrid":            # narrated fiction, 30-40 s: no research sources; Joey at 1.0x
+            p = (HERE / "prompts/script_hybrid.md").read_text()
+            p = p.replace("{IDEA}", json.dumps(idea, ensure_ascii=False, indent=1))
+            p = p.replace("{PREVIOUS}", json.dumps(prev, ensure_ascii=False, indent=1) if prev else "none")
+            p = p.replace("{NOTES}", notes or "none")
+            s = self.run(f"script-{episode['id']}", p, HYBRID_SCRIPT_SCHEMA, check_hybrid_script, draft)
+            s.update(sources=[], engine="hybrid", words=len(s["narration"].split()))
+            s["seconds"] = round(s["words"] / 155 * 60 + 1.8)
             return s
         p = (HERE / "prompts/script.md").read_text()
         p = p.replace("{IDEA}", json.dumps(idea, ensure_ascii=False, indent=1))
@@ -500,6 +552,15 @@ class MockAI:
 
     def script(self, idea, episode, notes="", draft=None):
         v = len(episode["scripts"]) + 1
+        if engine() == "hybrid":
+            nar = (f"Test script version {v}. The town bought a robot to replace its last snowplough driver. " +
+                   "Then the storm came and the robot froze in the middle of the road. " * 4).strip()
+            return {"title": idea["title"], "logline": "A test logline: the robot fails, the old driver saves the night.",
+                    "narration": nar, "voice_text": "[deadpan] " + nar,
+                    "plan": [f"Shot {k}: the driver reacts to change number {k}" for k in range(1, 11)],
+                    "youtube_title": idea["title"][:90], "youtube_description": "A test description for the studio.",
+                    "hashtags": ["#shorts", "#animation"], "sources": [], "engine": "hybrid",
+                    "words": len(nar.split()), "seconds": 36, "notes_used": notes}
         nar = (f"Test script version {v}. Imagine looking up and the Moon is simply gone. " +
                "Then the tides fall quiet and the night grows darker than ever before. " * 10).strip()
         return {"title": idea["title"], "narration": nar, "voice_text": "[curious] " + nar,

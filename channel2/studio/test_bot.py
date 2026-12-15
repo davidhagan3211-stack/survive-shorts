@@ -609,7 +609,7 @@ def test_two_slots_autopublish():
     e = ep_of(s, e2["id"])
     prods = [d for d in disp if d[0] == "c2-studio-produce.yml"]
     assert e["status"] == "producing" and e["revision"]["auto"] and "tracking shot" in e["revision"]["notes"]
-    assert prods[-1][1] == {"ep": e2["id"], "version": "2", "mode": "real"} and "NOT published" in tg.last()[0]
+    assert prods[-1][1] == {"ep": e2["id"], "version": "2", "mode": "real", "engine": "hybrid"} and "NOT published" in tg.last()[0]
     assert len([d for d in disp if d[0] == "c2-studio-publish.yml"]) == 1
     # the corrected version passes at 19:40 (late): public now, when ready
     at(clock, 19, 40)
@@ -796,7 +796,66 @@ def test_stickman_routing():
     print("stickman routing ok")
 
 
+def test_hybrid_flow():
+    """Hybrid stickman (owner, approved 2026-12-15; channels.json engine 'hybrid'): narrated -> real credits for one take,
+    real mode -> c2-studio-produce.yml with engine=hybrid (job 'hybrid'), test mode -> the mock job; a story-gate
+    rejection parks it in drafts with nothing spent and no retry; a failure after the paid take resumes from it; a
+    passed final gate is uploaded PUBLIC at the slot's publish time."""
+    s, tg, disp, clock = setup()
+    s.store.transact(lambda st: s.ch(st)["settings"].update(test_mode=False))
+    clock.t = datetime(2026, 12, 8, 9, 0, 30, tzinfo=UK).timestamp()
+    s.tick()
+    s.tick()
+    run_jobs(s)
+    msg(s, "1")
+    run_jobs(s)
+    prods = [d for d in disp if "produce" in d[0]]
+    assert len(prods) == 1 and prods[0][0] == "c2-studio-produce.yml", prods
+    assert prods[0][1]["mode"] == "real" and prods[0][1]["engine"] == "hybrid", prods
+    c = s.ch(s.store.load())
+    eid = c["active"]
+    e = c["episodes"][eid]
+    sc = e["scripts"][-1]
+    assert sc["engine"] == "hybrid" and 0 < sc["cost"]["credits"] < 1000 and "one narrator take" in sc["cost"]["text"]
+    assert e["slot_target"] == s.slot_time(c, 0, "2026-12-08", "publish")           # 12:00 UK
+    # the pre-production story gate rejects it after its bounded rewrites: drafts, nothing spent, never retried
+    s.story_failed(eid, "Story gate: 70/100 (bar 75). Failed: payoff.", "https://run")
+    c = s.ch(s.store.load())
+    e = c["episodes"][eid]
+    assert e["status"] == "saved" and c["active"] is None and eid not in c["queue"] and e.get("story_gate_at")
+    assert not [x for x in c["ledger"] if x["ep"] == eid] and "story gate" in tg.last()[0] and "0 credits" in tg.last()[0]
+    n = len([d for d in disp if "produce" in d[0]])
+    s.tick()
+    assert len([d for d in disp if "produce" in d[0]]) == n                          # no automatic retry
+    # a second episode: fails AFTER the paid take -> the retry resumes from that run (the take is booked once)
+    s2, tg2, disp2, clock2 = setup()
+    s2.store.transact(lambda st: s2.ch(st)["settings"].update(test_mode=False))
+    clock2.t = datetime(2026, 12, 8, 9, 0, 30, tzinfo=UK).timestamp()
+    s2.tick(); s2.tick(); run_jobs(s2); msg(s2, "1"); run_jobs(s2)
+    eid2 = s2.ch(s2.store.load())["active"]
+    s2.production_failed(eid2, "hybrid write=success (run 77)", "https://run", "77")
+    c = s2.ch(s2.store.load())
+    assert c["episodes"][eid2]["resume_run"] == "77" and sum(x["credits"] for x in c["ledger"] if x["ep"] == eid2) > 0
+    retry = [d for d in disp2 if "produce" in d[0]][-1][1]
+    assert retry["resume_run"] == "77" and retry["engine"] == "hybrid", retry
+    # it passes the final gate at 11:40 -> scheduled PUBLIC for 12:00
+    s2.store.transact(lambda st: s2.ch(st).update(youtube_channel={"id": "UCmm", "title": "Minute Mayhem"}))
+    s2.store.transact(lambda st: s2.ch(st)["settings"].update(public_allowed=True, auto_publish=True))
+    clock2.t = datetime(2026, 12, 8, 11, 40, tzinfo=UK).timestamp()
+    s2.video_ready(eid2, {"ref": {"run_id": "78", "artifact": f"studio-video-{eid2}-v1"}, "gate": {"pass": True, "summary": "ok"}}, 0)
+    pub = [d for d in disp2 if d[0] == "c2-studio-publish.yml"][-1][1]
+    assert pub["action"] == "schedule" and int(pub["publish_at"]) == s2.slot_time(s2.ch(s2.store.load()), 0, "2026-12-08", "publish")
+    # test mode keeps the mock job (never an engine input, never published)
+    s3, tg3, disp3, clock3 = setup()
+    clock3.t = datetime(2026, 12, 8, 9, 0, 30, tzinfo=UK).timestamp()
+    s3.tick(); s3.tick(); run_jobs(s3); msg(s3, "1"); run_jobs(s3)
+    p3 = [d for d in disp3 if "produce" in d[0]]
+    assert p3 and p3[0][1]["mode"] == "mock" and "engine" not in p3[0][1], p3
+    print("hybrid flow ok")
+
+
 if __name__ == "__main__":
+    test_hybrid_flow()
     test_stickman_routing()
     test_claude_run_usage()
     test_claude_limit_resume()

@@ -6,9 +6,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import ai as AI  # noqa: E402
 from ai import (AIError, ClaudeAI, MockAI, Truncated, check_ideas, check_script, envelope,  # noqa: E402
-                parse_json_text, check_stick_script)
+                parse_json_text, check_stick_script, check_hybrid_script)
 
+_ENG = AI.engine
+AI.engine = lambda cfg=None: "history"          # GOOD = the legacy narrated what-if script (channels.json says hybrid now)
 GOOD = MockAI().script({"title": "What if a meteorite crashed through your roof?"}, {"scripts": []})
+AI.engine = _ENG
 for k in ("words", "seconds", "notes_used"):
     GOOD.pop(k)
 TXT = json.dumps(GOOD, indent=1)
@@ -146,7 +149,42 @@ def test_stickman():
     print("stickman ok")
 
 
+def test_hybrid():
+    """Narrated hybrid stickman script (owner 2026-12-15): 30-40 s (70-105 words), voice_text = narration + [tags], no
+    sources, no call to action; the listener tags it engine=hybrid and the hybrid ideas/script prompts are used."""
+    assert AI.engine() == "hybrid", "channels.json c2.engine must be hybrid"
+    nar = ("At three in the morning, an ambulance was stuck behind a robot. That autumn, the town had replaced its "
+           "snowplough driver with it. Then the blizzard hit, and the robot froze sideways at the crossroads. By "
+           "midnight the buses were stuck. By three, the ambulance. The mayor called the old driver. His price: the "
+           "robot. He towed it clear and the ambulance got through. The robot that replaced him? It works for him now.")
+    good = {"title": "The Robot That Replaced Him", "logline": "A town replaces its plough driver with a robot that freezes in the first blizzard.",
+            "narration": nar, "voice_text": "[deadpan] " + nar, "plan": [f"shot {k}: the driver does beat {k}" for k in range(10)],
+            "youtube_title": "The Robot That Replaced Him", "youtube_description": "A fictional story about a robot snowplough.",
+            "hashtags": ["#shorts", "#story"]}
+    assert check_hybrid_script(good) == [], check_hybrid_script(good)
+    assert any("words" in e for e in check_hybrid_script({**good, "narration": nar * 2, "voice_text": nar * 2}))   # too long
+    assert any("voice_text" in e for e in check_hybrid_script({**good, "voice_text": "[deadpan] " + nar.replace("robot", "droid")}))
+    assert any("call to action" in e for e in check_hybrid_script({**good, "youtube_description": "Like and subscribe for more!"}))
+    seen = []
+    def run(p, sch, t, n):
+        seen.append(p)
+        return json.dumps({"structured_output": good, "num_turns": 2, "usage": {}})
+    s = ClaudeAI(runner=run).script({"title": good["title"]}, {"id": "ep1", "scripts": []})
+    assert s["engine"] == "hybrid" and s["sources"] == [] and 30 <= s["seconds"] <= 40 and "1.0x" in seen[0]
+    assert "NO music" in seen[0] and "stickman" in seen[0]
+    ideas = [{"title": f"The plough driver {k}", "hook": "A robot freezes.", "concept": "A town replaces its driver with a robot.",
+              "why": "Reversal ending.", "visuals": "Snowy street, plough.", "cost": "~600 credits, $0", "score": 70 + k} for k in range(5)]
+    seen.clear()
+    ClaudeAI(runner=lambda p, sch, t, n: (seen.append(p), json.dumps({"structured_output": {"ideas": ideas}}))[1]).ideas(
+        {"ideas": {}, "episodes": {}}, {"stories_dir": "channel2/stories", "engine": "hybrid"})
+    assert "3D" in seen[0] and "acquire" in seen[0]                    # ideas are not limited by the asset library
+    m = MockAI().script({"title": "Mock hybrid"}, {"scripts": []})
+    assert check_hybrid_script({k: v for k, v in m.items() if k not in ("words", "seconds", "notes_used", "sources", "engine")}) == []
+    print("hybrid ok")
+
+
 if __name__ == "__main__":
+    test_hybrid()
     AI.engine = lambda cfg=None: "history"      # the legacy narrated-script tests below; test_stickman sets its own
     test_parse()
     test_validate()

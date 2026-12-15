@@ -8,7 +8,12 @@ HDR environment maps (data files only: no scripts, no .blend).
     python3 fetch.py polyhaven           fetch the curated Poly Haven set (HDRIs, PBR textures, props)
     python3 fetch.py ambientcg           fetch the curated ambientCG materials
     python3 fetch.py sketchfab           fetch the curated Sketchfab models (needs SKETCHFAB_API_TOKEN)
+    python3 fetch.py ph POLYHAVEN_ID [LIB_ID]   fetch ONE Poly Haven asset (model, texture or HDRI; CC0, no key needed)
+    python3 fetch.py get LIB_ID CATEGORY SKETCHFAB_UID   fetch ONE Sketchfab model (CC0/CC BY; needs SKETCHFAB_API_TOKEN)
     python3 fetch.py credits ID [ID ...] the attribution lines for a video description
+
+Without SKETCHFAB_API_TOKEN (the GitHub secret is optional) the Sketchfab steps skip cleanly and productions use the
+library plus Poly Haven / ambientCG (no key) or build the object from primitives.
 """
 import io
 import json
@@ -218,7 +223,7 @@ SK_WANT = [   # library id, category, search query, title must match
 def sketchfab():
     tok = os.environ.get("SKETCHFAB_API_TOKEN")   # in a cloud session: any placeholder; the network proxy injects the real token
     if not tok:
-        print("SKETCHFAB_API_TOKEN is not set: nothing fetched"); return
+        print("SKETCHFAB_API_TOKEN is not set (optional secret): nothing fetched from Sketchfab"); return
     c = catalog(); H = (f"Authorization: Token {tok}",)
     c["sources"]["sketchfab"] = {"url": "https://sketchfab.com", "licence": "per model (CC0 / CC BY only)", "commercial": True,
                                  "attribution": "CC BY: credit in the video description", "checked": time.strftime("%Y-%m-%d")}
@@ -257,9 +262,22 @@ def sketchfab():
         save(c)
 
 
+def sk_token():
+    """The Sketchfab token: the SKETCHFAB_API_TOKEN secret in GitHub Actions (optional: None = skip Sketchfab); in a
+    cloud dev session any placeholder works because the network proxy injects the real token. Never printed."""
+    tok = os.environ.get("SKETCHFAB_API_TOKEN")
+    if tok:
+        return tok
+    return None if os.environ.get("GITHUB_ACTIONS") == "true" else "proxy-injected"
+
+
 def sk_get(lid, cat, uid, keep_big=False):
     """Fetch one chosen Sketchfab model by uid into the library (licence re-read on the model page; CC0 / CC BY only)."""
-    tok = os.environ.get("SKETCHFAB_API_TOKEN", "proxy-injected"); H = (f"Authorization: Token {tok}",)
+    tok = sk_token()
+    if not tok:
+        print("SKETCHFAB_API_TOKEN is not set (optional secret): Sketchfab skipped; use the library, Poly Haven or primitives")
+        return False
+    H = (f"Authorization: Token {tok}",)
     c = catalog(); full = jget(f"https://api.sketchfab.com/v3/models/{uid}", H)
     slug = ((full.get("license") or {}).get("slug") or "")
     if slug not in SK_OK:
@@ -281,14 +299,64 @@ def sk_get(lid, cat, uid, keep_big=False):
     save(c)
 
 
-def credits(ids):
-    c = catalog()["assets"]
+def ph_one(pid, lid=None):
+    """Fetch ONE Poly Haven asset by its id (https://polyhaven.com/a/<id>): a model (glTF 1k), a texture (1k PBR) or an
+    HDRI (1k). Poly Haven is CC0 (licence page re-checked). Returns the library id, or None."""
+    c = catalog()
+    assert "CC0" in curl("https://polyhaven.com/license"), "Poly Haven licence page no longer says CC0"
+    info = jget(f"https://api.polyhaven.com/info/{pid}")
+    kind = {0: "hdri", 1: "texture", 2: "model"}.get(info.get("type"))
+    author = ", ".join((info.get("authors") or {}).keys())
+    common = dict(source="polyhaven", source_id=pid, url=f"https://polyhaven.com/a/{pid}", author=author, licence="CC0 1.0",
+                  commercial=True, attribution=False, resolution="1k", tags=(info.get("tags") or [])[:10])
+    f = ph_files(pid)
+    if kind == "model":
+        lid = lid or "ph_" + pid.lower()
+        g = f["gltf"]["1k"]["gltf"]; d = LIB / "models" / "polyhaven" / pid; d.mkdir(parents=True, exist_ok=True)
+        files = [f"models/polyhaven/{pid}/{pid}.gltf"]; curl(g["url"], d / f"{pid}.gltf", text=False)
+        for rel, inc in g.get("include", {}).items():
+            (d / rel).parent.mkdir(parents=True, exist_ok=True); curl(inc["url"], d / rel, text=False); files.append(f"models/polyhaven/{pid}/{rel}")
+        if sum((LIB / x).stat().st_size for x in files) > MAX_FILE:
+            subprocess.run(["rm", "-rf", str(d)]); print("  - too big", pid); return None
+        record(c, lid, category="prop/" + (info.get("categories") or ["misc"])[0], kind="gltf", files=files,
+               polycount=info.get("polycount"), **common)
+    elif kind == "texture":
+        lid = lid or pid.lower(); d = LIB / "materials" / lid; d.mkdir(parents=True, exist_ok=True); files = []
+        for key, name in (("Diffuse", "color"), ("nor_gl", "normal"), ("Rough", "rough"), ("AO", "ao")):
+            try:
+                u = f[key]["1k"]["jpg"]["url"]
+            except KeyError:
+                continue
+            curl(u, d / f"{name}.jpg", text=False); files.append(f"materials/{lid}/{name}.jpg")
+        record(c, lid, category="material/" + (info.get("categories") or ["misc"])[0], kind="pbr_material", files=files, **common)
+    elif kind == "hdri":
+        lid = lid or "hdri_" + pid.lower(); d = LIB / "hdri"; d.mkdir(parents=True, exist_ok=True)
+        curl(f["hdri"]["1k"]["hdr"]["url"], d / f"{lid}.hdr", text=False)
+        record(c, lid, category="hdri", kind="hdri", files=[f"hdri/{lid}.hdr"], **common)
+    else:
+        print("  - unknown Poly Haven asset", pid); return None
+    save(c)
+    return lid
+
+
+def credit_lines(ids):
+    """The attribution lines (CC BY assets only; CC0 needs none) for a video description, one per asset, no repeats."""
+    c, out = catalog()["assets"], []
     for i in ids:
         a = c.get(i)
         if a and a.get("attribution"):
-            print(a.get("credit") or f'"{a["source_id"]}" by {a["author"]} ({a["url"]}), {a["licence"]}')
+            line = a.get("credit") or f'"{a.get("title") or a["source_id"]}" by {a["author"]} ({a["url"]}), {a["licence"]}'
+            if line not in out:
+                out.append(line)
+    return out
+
+
+def credits(ids):
+    for line in credit_lines(ids):
+        print(line)
 
 
 if __name__ == "__main__":
     {"survey": survey, "polyhaven": polyhaven, "ambientcg": ambientcg, "sketchfab": sketchfab,
-     "credits": lambda: credits(sys.argv[2:]), "get": lambda: sk_get(*sys.argv[2:5])}[sys.argv[1]]()
+     "credits": lambda: credits(sys.argv[2:]), "get": lambda: sk_get(*sys.argv[2:5]),
+     "ph": lambda: ph_one(*sys.argv[2:4])}[sys.argv[1]]()

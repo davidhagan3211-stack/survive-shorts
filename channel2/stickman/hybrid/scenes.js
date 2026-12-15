@@ -2,6 +2,7 @@
 // (simple/stickfig.js) inside the reusable 3D set + vehicle kit (kit.js) on the Three.js lab engine.
 import { THREE, V, PI, mk, toon, texMat, canvasTex, createStage, at } from '/lab/threejs/engine/core.js';
 import * as KT from './kit.js';
+import * as P from './pro.js';
 const { K, rbox, cyl, add } = KT;
 
 const W = +new URLSearchParams(location.search).get('w') || 1080, H = +new URLSearchParams(location.search).get('h') || 1920;
@@ -287,9 +288,10 @@ window.renderScene = (name) => {
 window.SCENE_NAMES = Object.keys(SCENES).filter(n => !['october', 'blizzard', 'bedside', 'sold'].includes(n));
 // ---------- animated shots (render.mjs): build once per shot, then one call per frame ----------
 let SHOT = null;
-window.shot = (name, o = {}) => {
-  while (scene.children.length) scene.remove(scene.children[0]); scene.background = null; scene.fog = null; KT.TICK.length = 0;
-  SCENES[name](o); if (o.cam) cam(V(...o.cam[0]), V(...o.cam[1]), o.cam[2] ?? CAM.f);
+window.shot = async (name, o = {}) => {   // async: a scene may load library models/HDRIs (pro.js); old sync scenes work as before
+  while (scene.children.length) scene.remove(scene.children[0]); scene.background = null; scene.fog = null; scene.environment = null; KT.TICK.length = 0;
+  if (!SCENES[name]) throw new Error('unknown scene: ' + name);
+  await P.catalog(); await SCENES[name](o); await P.settle(); if (o.cam) cam(V(...o.cam[0]), V(...o.cam[1]), o.cam[2] ?? CAM.f);
   SHOT = { o, c0: { p: CAM.p.clone(), l: CAM.l.clone(), f: CAM.f } }; return true;
 };
 window.frame = (t, dur, cap, tag) => {
@@ -304,4 +306,9 @@ window.frame = (t, dur, cap, tag) => {
   for (const f of KT.TICK) f(t);
   composer.render(); caption(cap, tag, o.capY); return true;
 };
+// ---------- per-episode sets (studio productions, 2026-12-15): <episode dir>/sets.js exports scenes(ctx) -> {name(o = {}) {...}}
+// using the same interface as SCENES above; reusable set pieces belong in pro.js. ?ep=<episode dir relative to the repo>
+const EP = new URLSearchParams(location.search).get('ep');
+if (EP) { const m = await import('/' + EP.replace(/^\/+/, '') + '/sets.js');
+  Object.assign(SCENES, m.scenes({ THREE, V, PI, mk, toon, texMat, canvasTex, S, scene, camera, composer, renderer: S.renderer, KT, P, card, cam, place, sign, snowStreet, setTint: c => { tint = c; } })); }
 window.ready = true;

@@ -20,7 +20,8 @@
     "default_hashtags": [
      "#shorts",
      "#animation",
-     "#stickman"
+     "#stickman",
+     "#story"
     ],
     "expected_title": "Minute Mayhem",
     "forbidden_channel_ids": [
@@ -32,8 +33,8 @@
    "creative_guide": "channel2/CREATIVE_GUIDE.md",
    "baseline": "channel2/BASELINE.md",
    "stories_dir": "channel2/stories",
-   "engine": "stickman",
-   "_engine_doc": "stickman = original wordless stickman animation (owner pivot 2026-12-14; c2-stick-produce.yml, channel2/stickman/, 0 credits, no overlay). history = the code-drawn 2D history engine in channel2/history (user, 2026-12-10: historical stories replace the what-if format; plates and the puppet film are not used). Anything else = the old what-if puppet pipeline.",
+   "engine": "hybrid",
+   "_engine_doc": "hybrid = NARRATED stickman stories (owner, approved 2026-12-15): simple 2D stickman cards (channel2/stickman/simple/stickfig.js) inside realistic 3D sets from the licensed asset library (channel2/stickman/hybrid: pro.js, scenes.js, render.mjs; assets in channel2/stickman/assets), Joey at 1.0x, NO music, licensed SFX (hybrid/audio.py), no like/subscribe overlay, 30-40 s; ideas_hybrid.md -> script_hybrid.md (listener) -> c2-studio-produce.yml job 'hybrid' (hybrid_write.md writes shots.json, pre-production story gate, voice, render, SFX, final gate). stickman = original wordless stickman animation (retired 2026-12-14 reference override; c2-stick-produce.yml, channel2/stickman/, 0 credits, no overlay). history = the code-drawn 2D history engine in channel2/history (user, 2026-12-10: historical stories replace the what-if format; plates and the puppet film are not used). Anything else = the old what-if puppet pipeline.",
    "history_extra": [
     "STICKMAN: The Last Donut (the reference episode: Sam, Lou, Gus, Mia; house; donut on the fridge; a lift-and-throw snatch; Mia walks off with it)",
     "STICKMAN: The Last Cookie on the Top Shelf (test story)",
@@ -76,8 +77,9 @@
     ],
     "hybrid_duration_s": [
      30,
-     55
+     42
     ],
+    "_hybrid_duration_doc": "owner 2026-12-15: 30-40 s stories; the upper bound allows the ~1.8 s end hold.",
     "stickman_duration_s": [
      20,
      40

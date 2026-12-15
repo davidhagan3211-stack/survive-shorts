@@ -185,7 +185,9 @@ def hybrid_prompt(e, out, voice):
     except (OSError, ValueError, KeyError):
         sound = "(not available)"
     p = (HERE / "prompts/gate_hybrid.md").read_text()
-    for k, v in {"{TITLE}": e["title"], "{NARRATION}": s.get("narration", ""), "{SPOKEN}": spoken, "{SHOTS}": shots,
+    nt = Path(out) / "narration.txt"          # the narration actually voiced (the story gate may have revised the script's)
+    nar = nt.read_text().strip() if nt.exists() else s.get("narration", "")
+    for k, v in {"{TITLE}": e["title"], "{NARRATION}": nar, "{SPOKEN}": spoken, "{SHOTS}": shots,
                  "{SOUND}": sound, "{OUT}": str(out), "{MIN}": str(CFG["min_creative_score"])}.items():
         p = p.replace(k, v)
     return p

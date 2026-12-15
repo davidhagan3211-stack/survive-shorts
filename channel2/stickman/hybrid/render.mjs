@@ -1,15 +1,17 @@
 // Hybrid episode renderer (Minute Mayhem, 2026-12-14): shots.json (SHOTSCRIPT) + words.json (narration timing) -> frames
 // -> out/silent.mp4, out/cover.jpg, out/sheet.png, out/timeline.json. Characters = 2D cards, sets = kit.js (no per-episode code).
 //   node channel2/stickman/hybrid/render.mjs <episode dir> <out dir> [--fps 30] [--w 1080 --h 1920] [--pages 3] [--sheet-only]
+//        [--words <words.json> (default <episode dir>/words.json)] [--strict (a page error or unknown scene = exit 1)]
+//   An episode's own sets (<episode dir>/sets.js, see scenes.js) are loaded when present. Writes out/assets_used.json.
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const [epDir, out] = process.argv.slice(2).filter((a, i, A) => !a.startsWith('--') && !(A[i - 1] || '').startsWith('--'));
-const FPS = +arg('fps', 30), W = +arg('w', 1080), H = +arg('h', 1920), PAGES = +arg('pages', 3), SHEET_ONLY = process.argv.includes('--sheet-only');
+const FPS = +arg('fps', 30), W = +arg('w', 1080), H = +arg('h', 1920), PAGES = +arg('pages', 3), SHEET_ONLY = process.argv.includes('--sheet-only'), STRICT = process.argv.includes('--strict');
 const here = path.dirname(new URL(import.meta.url).pathname), root = path.resolve(here, '../../..');
 const ep = JSON.parse(fs.readFileSync(path.join(epDir, 'shots.json'), 'utf8'));
-const words = JSON.parse(fs.readFileSync(path.join(epDir, 'words.json'), 'utf8'));
+const words = JSON.parse(fs.readFileSync(arg('words', path.join(epDir, 'words.json')), 'utf8'));
 fs.mkdirSync(out, { recursive: true });
 
 // ---------- timeline from the narration's word times ----------
@@ -41,10 +43,13 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
   r.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
 await new Promise(ok => srv.listen(0, ok));
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const ERRORS = [], USED = new Set(), rel = path.relative(root, path.resolve(epDir));
+const EPQ = fs.existsSync(path.join(epDir, 'sets.js')) ? '&ep=' + encodeURIComponent(rel) : '';
+const collect = async page => (await page.evaluate(() => [...(window.ASSETS_USED || [])])).forEach(x => USED.add(x));
 async function newPage() {
   const page = await browser.newPage({ viewport: { width: W, height: H } });
-  page.on('pageerror', e => console.log('page error:', e.message)); page.on('console', m => { if (m.type() === 'error') console.log('page:', m.text()); });
-  await page.goto(`http://localhost:${srv.address().port}/channel2/stickman/hybrid/hybrid.html?w=${W}&h=${H}`);
+  page.on('pageerror', e => { console.log('page error:', e.message); ERRORS.push(e.message); }); page.on('console', m => { if (m.type() === 'error') console.log('page:', m.text()); });
+  await page.goto(`http://localhost:${srv.address().port}/channel2/stickman/hybrid/hybrid.html?w=${W}&h=${H}${EPQ}`);
   await page.waitForFunction(() => window.ready === true, null, { timeout: 120000 }); return page;
 }
 const shotAt = t => shots.findIndex(s => t >= s.t0 && t < s.t1);
@@ -66,16 +71,18 @@ async function draw(page, cur, t, file, capOverride) {
   execFileSync('ffmpeg', ['-v', 'error', '-y', ...files.flatMap(f => ['-i', f]), '-filter_complex',
     files.map((_, i) => `[${i}]scale=${tw}:${th}[s${i}]`).join(';') + ';' + files.map((_, i) => `[s${i}]`).join('') +
     `xstack=inputs=${files.length}:layout=` + files.map((_, i) => `${(i % cols) * tw}_${Math.floor(i / cols) * th}`).join('|') + `:fill=black`, path.join(out, 'sheet.png')]);
-  console.log(`cover + sheet (${files.length} shots, ${cols}x${rows})`); await page.close(); }
+  console.log(`cover + sheet (${files.length} shots, ${cols}x${rows})`); await collect(page); await page.close(); }
 
 if (!SHEET_ONLY) {
   const N = Math.ceil(END * FPS), fd = path.join(out, 'frames'); fs.mkdirSync(fd, { recursive: true });
   const t0 = Date.now(), per = Math.ceil(N / PAGES); let done = 0;
   await Promise.all([...Array(PAGES)].map(async (_, k) => { const page = await newPage(), cur = {};
     for (let f = k * per; f < Math.min(N, (k + 1) * per); f++) { await draw(page, cur, f / FPS, path.join(fd, `${String(f).padStart(5, '0')}.jpg`));
-      if (++done % 150 === 0) console.log(`frames ${done}/${N} (${((Date.now() - t0) / done).toFixed(0)} ms/frame)`); } await page.close(); }));
+      if (++done % 150 === 0) console.log(`frames ${done}/${N} (${((Date.now() - t0) / done).toFixed(0)} ms/frame)`); } await collect(page); await page.close(); }));
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', path.join(fd, '%05d.jpg'), '-c:v', 'libx264', '-preset', 'medium', '-crf', '18',
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(out, 'silent.mp4')]);
   console.log(`silent.mp4: ${N} frames in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
 }
+fs.writeFileSync(path.join(out, 'assets_used.json'), JSON.stringify([...USED].sort(), null, 1));
 await browser.close(); srv.close();
+if (STRICT && ERRORS.length) { console.log(`STRICT: ${ERRORS.length} page error(s): the scenes must render without errors`); process.exit(1); }

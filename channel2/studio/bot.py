@@ -1234,8 +1234,8 @@ class Studio:
             e = c["episodes"][j["ep"]]
             if e["status"] != "researching":
                 return
-            from ai import check_script, check_stick_script
-            errs = check_stick_script(script) if script.get("engine") == "stickman" else check_script(script)
+            from ai import check_hybrid_script, check_script, check_stick_script
+            errs = {"stickman": check_stick_script, "hybrid": check_hybrid_script}.get(script.get("engine"), check_script)(script)
             if errs:                                   # never pass an invalid script on (defence in depth)
                 j["status"] = "running"
                 return errs
@@ -1352,6 +1352,11 @@ class Studio:
         if script.get("engine") == "stickman":       # wordless stickman (owner 2026-12-14): no narrator, 0 credits
             return {"credits": 0, "usd": 0.0, "text": "$0.00 cash, 0 ElevenLabs credits (wordless stickman animation). "
                     "Animation, rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."}
+        if script.get("engine") == "hybrid":         # narrated hybrid stickman (owner 2026-12-15): one Joey take, no music
+            return {"credits": credits, "usd": 0.0,
+                    "text": f"$0.00 cash. ~{credits:,} ElevenLabs credits from your existing plan (one narrator take). "
+                            f"Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions "
+                            f"minutes) and Claude (your existing plan) cost nothing extra."}
         return {"credits": credits, "usd": 0.0,
                 "text": f"${0:.2f} cash. ~{credits:,} ElevenLabs credits from your existing plan (one narrator "
                         f"take). Plates (free CPU generator), rendering (free GitHub Actions minutes) and Claude "
@@ -1475,6 +1480,28 @@ class Studio:
                 out.append(("send", f"⚠ Production of {e['title']} failed ({why[:200]}). It will retry once from "
                                     f"its checkpoints.\n{run_url}", None))
         self.txn(f, f"studio: {eid} failed")
+        self.tick()
+
+    def story_failed(self, eid, why, run_url=""):
+        """The pre-production story gate (hybrid, owner 2026-12-14/15) rejected the story after its bounded rewrites.
+        Nothing was voiced, rendered or published, no credits were spent: park it in /drafts and tell the owner why.
+        Never retried by itself (a retry would only spend Claude usage on the same weak story)."""
+        def f(st, c, out):
+            e = c["episodes"].get(eid)
+            if not e or e["status"] != "producing":
+                return
+            e["status"] = "saved"
+            e["story_gate"] = why[:1500]
+            e["story_gate_at"] = int(self.clock())    # a later manual approval of this episode = the owner's override
+            if c["active"] == eid:
+                c["active"] = None
+            if eid in c["queue"]:
+                c["queue"].remove(eid)
+            self.event(e, "story gate failed: parked in drafts, nothing spent")
+            out.append(("send", f"🛑 \"{e['title']}\" did not pass the pre-production story gate, so nothing was voiced, "
+                                f"rendered or published (0 credits). It is parked in /drafts: open it there to "
+                                f"produce it anyway or ask for changes.\n{why[:1200]}\n{run_url}", MENU))
+        self.txn(f, f"studio: {eid} story gate failed")
         self.tick()
 
     def claude_limited(self, eid, stage, reset, run_id, resumable):
@@ -1713,7 +1740,10 @@ class Studio:
                               "mode": "mock" if self.setting(c, "test_mode") else "real"}
                     if e.get("resume_run") and inputs["mode"] == "real":
                         inputs["resume_run"] = e["resume_run"]
-                    wf = ("c2-stick-produce.yml" if e["scripts"][-1].get("engine") == "stickman" and inputs["mode"] == "real"
+                    eng = e["scripts"][-1].get("engine")
+                    if eng == "hybrid" and inputs["mode"] == "real":   # narrated hybrid stickman: its own job in the same workflow
+                        inputs["engine"] = "hybrid"
+                    wf = ("c2-stick-produce.yml" if eng == "stickman" and inputs["mode"] == "real"
                           else "c2-studio-produce.yml")       # stickman (wordless, 0 credits); test mode keeps the mock job
                     out.append(("dispatch", wf, inputs))
             for e in c["episodes"].values():

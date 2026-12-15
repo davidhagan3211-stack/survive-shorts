@@ -10,6 +10,9 @@ const LIB = '/channel2/stickman/assets/lib/';
 let CATALOG = null;
 export async function catalog() { return CATALOG ||= (await (await fetch('/channel2/stickman/assets/catalog.json')).json()).assets; }
 export const has = id => !!(CATALOG && CATALOG[id]);
+// every library id a render touches (render.mjs writes them to assets_used.json -> CC BY credits in the description)
+export const USED = (window.ASSETS_USED ||= new Set());
+const use = id => { USED.add(id); return CATALOG[id]; };
 
 const tl = new THREE.TextureLoader(), texCache = {}, PENDING = [];
 export const settle = () => Promise.all(PENDING);   // await before rendering: every texture has loaded
@@ -20,7 +23,7 @@ function tex(path, rep, srgb) {
 }
 // a PBR material from a library material id; o: {rep:[u,v], color (tint), rough, metal, normal (strength), emissive}
 export function pbr(id, o = {}) {
-  const a = CATALOG[id]; if (!a) throw new Error('asset not in library: ' + id);
+  const a = use(id); if (!a) throw new Error('asset not in library: ' + id);
   const f = n => a.files.find(x => x.endsWith('/' + n + '.jpg')), rep = o.rep || [1, 1];
   const m = new THREE.MeshStandardMaterial({ color: o.color ?? 0xffffff, roughness: o.rough ?? 1, metalness: o.metal ?? 0, envMapIntensity: o.env ?? 1 });
   if (f('color')) m.map = tex(f('color'), rep, true);
@@ -30,14 +33,14 @@ export function pbr(id, o = {}) {
   return m;
 }
 export async function hdri(renderer, scene, id, o = {}) {   // image-based light (and optionally the background) from an HDRI
-  const a = CATALOG[id]; const t = await new RGBELoader().loadAsync(LIB + a.files[0]); t.mapping = THREE.EquirectangularReflectionMapping;
+  const a = use(id); const t = await new RGBELoader().loadAsync(LIB + a.files[0]); t.mapping = THREE.EquirectangularReflectionMapping;
   const pm = new THREE.PMREMGenerator(renderer); const env = pm.fromEquirectangular(t).texture; pm.dispose();
   scene.environment = env; scene.environmentIntensity = o.k ?? 1; if (o.background) { scene.background = t; scene.backgroundIntensity = o.bg ?? 1; }
   return env;
 }
 const gl = new GLTFLoader(), GLB = {};
 export async function model(id, o = {}) {   // a library glTF/GLB, scaled to o.len (longest horizontal side, metres) and sat on y=0
-  const a = CATALOG[id]; const f = a.files.find(x => /\.(glb|gltf)$/.test(x));
+  const a = use(id); const f = a.files.find(x => /\.(glb|gltf)$/.test(x));
   let g = (GLB[f] ||= await gl.loadAsync(LIB + f)).scene.clone(true);
   o.pick ??= a.pick;
   if (o.pick) {   // one vehicle out of a pack, by its node name, with its world transform baked in
