@@ -376,7 +376,7 @@
    "id": "script-ep92-1",
    "kind": "script",
    "ep": "ep92",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797343492,
    "owner": "49546236033",
@@ -4790,10 +4790,83 @@
      "id": "ep92",
      "idea": "i89",
      "title": "The Lighthouse Keeper Who Turned the Light Off",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Lighthouse Keeper Who Turned the Light Off",
+       "logline": "A whole fishing fleet is lost in a storm because lighthouse keeper Hank has switched off the beam, just to see if anyone notices him after forty years of no thanks. Blind, the boats creep to the only safe jetty, right below the clifftop pub, and by midnight the pub is packed. At three a.m. the furious harbourmaster storms up the hill and finds every captain at Hank's door with a trophy, thanking him for the dark. The pub owner now pays Hank to switch the light off on Fridays.",
+       "narration": "A whole fishing fleet was lost in a storm. The keeper had switched off the lighthouse. Nobody had thanked Hank in forty years. So he ran a test. Blind, the boats crept to the only safe jetty, below the clifftop pub. By midnight, the whole fleet was tied up outside, and the pub was packed. By three, the harbourmaster stormed up the hill. Every captain stood at Hank's door, holding a trophy. They thanked him. For the dark. The pub owner now pays him to switch it off on Fridays.",
+       "voice_text": "A whole fishing fleet was lost in a storm. [pause] The keeper had switched off the lighthouse. [deadpan] Nobody had thanked Hank in forty years. So he ran a test. Blind, the boats crept to the only safe jetty, below the clifftop pub. By midnight, the whole fleet was tied up outside, and the pub was packed. By three, the harbourmaster stormed up the hill. Every captain stood at Hank's door, holding a trophy. They thanked him. [pause] For the dark. [deadpan] The pub owner now pays him to switch it off on Fridays.",
+       "plan": [
+        "on 'A whole fishing fleet': FRAME 0, stormy night, a dark unlit lighthouse on a rocky cliff, fishing boats' lights scattered on heaving black sea, rain streaks; wide shot, slow push-in; caption 'FLEET LOST'; sound: storm wind, heavy waves, distant boat horns",
+        "on 'was lost in a storm': OVERHEAD of the bay, boat lights drifting in different directions among rocks; slow top-down drift; caption 'LOST'; sound: wind howl, a ship's bell",
+        "on 'The keeper had switched off': INSIDE the lamp room, Hank (old stickman, grey beard, oilskin coat) pulls a big lever, the great lamp dies and the beam goes dark; medium shot, quick push on his hand; caption 'LIGHT OFF'; sound: heavy clunk, lamp winding down",
+        "on 'the lighthouse': wide from the sea, the beam sweeping the water then vanishing, tower going black against lightning; static wide, lightning flash; no caption; sound: thunder",
+        "on 'Nobody had thanked Hank': CLOSE on Hank's face, sad brows, an empty mug and a dusty bare shelf beside him; slow push-in; caption 'NO THANKS'; sound: ticking clock, wind at the window",
+        "on 'in forty years': INSERT of forty faded tally marks scratched into the lamp-room wall; pan across the marks; caption '40 YEARS'; sound: pen scratch, creaking tower",
+        "on 'So he ran a test': MEDIUM low angle, Hank on a stool, arms folded, one eyebrow raised, pocket watch in hand, watching the dark sea; caption 'A TEST'; sound: single pocket-watch tick",
+        "on 'Blind, the boats crept': WIDE low shot on the sea, three fishing boats nosing through waves toward a small amber glow on the cliff; track alongside the lead boat; caption 'BLIND'; sound: engine chug, waves slapping hulls",
+        "on 'to the only safe jetty': CLOSE on the lead captain stickman at the wheel, squinting, spotting the glow, mouth opening in relief; push-in, then an insert of a jetty lamp; caption 'SAFE JETTY'; sound: creaking wood, rope thump",
+        "on 'below the clifftop pub': WIDE of the cliff, a warm amber pub with lit windows and a blank mug-icon sign above the jetty, boats lining up; slow crane up from jetty to pub; no caption; sound: faint piano, muffled laughter",
+        "on 'By midnight': MEDIUM inside the packed pub, captains in oilskins singing, mugs raised, the pub owner pulling pints frantically; orbit around the bar; caption 'MIDNIGHT'; sound: crowd roar, clinking mugs, accordion",
+        "on 'the whole fleet was tied up outside': OVERHEAD of the jetty, a dozen boats moored in a neat row, pub light spilling over them; slow top-down push; caption 'FULL FLEET'; sound: ropes creaking, rain on water",
+        "on 'and the pub was packed': INSERT of the pub door bursting open, captains squeezing in, a stool crashing; fast static shot; caption 'PACKED'; sound: door bang, cheer",
+        "on 'By three': CLOSE on a pub clock reading 3:00, then the harbourmaster (peaked cap, red face) slamming the door and storming out into the rain; pan from clock to door; caption '3 A.M.'; sound: three chimes, door slam",
+        "on 'the harbourmaster stormed up the hill': TRACKING low shot beside the harbourmaster stomping up a muddy path in rain toward the dark lighthouse, fists clenched; fast track; no caption; sound: squelching boots, rain, thunder",
+        "on 'Every captain stood at Hank's door': WIDE static at the lighthouse door, a row of captains in the rain, Hank in the doorway; the harbourmaster arrives at frame edge and freezes; caption 'AT HIS DOOR'; sound: rain, a slow wind gust",
+        "on 'holding a trophy': INSERT, a gold lamp-shaped trophy lifted into Hank's hands, his eyes wide and teary; push-in; caption 'TROPHY'; sound: soft metallic clink, a short cheer",
+        "on 'They thanked him. For the dark.': MEDIUM, captains raising their caps to Hank, then a CLOSE on the harbourmaster's stunned face; two fast shots; caption 'THE DARK'; sound: warm chord, beat of silence, one awkward cough",
+        "on 'The pub owner now pays him': DAWN wide, golden sunrise over a calm bay, the beam on again, the pub owner handing Hank a thick envelope; slow pull-back; caption 'PAID'; sound: seagulls, gentle waves, paper rustle",
+        "on 'to switch it off on Fridays': END HOLD, lamp room, Hank smiling with the lever in hand beside a calendar with Friday circled red; locked-off medium, held 1.5 s; caption 'FRIDAYS'; sound: soft lever clunk, one distant cheer from the pub"
+       ],
+       "assets_needed": [
+        "rocky coast cliff and sea set",
+        "lighthouse exterior with lamp and sweeping beam",
+        "lighthouse lamp room interior (lever, great lamp, stool, window)",
+        "fishing boats (3-4 small trawlers with lights)",
+        "wooden jetty with lamp and moored boats",
+        "clifftop pub exterior with lit windows and blank mug sign",
+        "pub interior (bar, stools, mugs, accordion prop)",
+        "stormy night sky HDRI",
+        "dawn/sunrise sea HDRI",
+        "rain and lightning FX",
+        "gold lamp-shaped trophy",
+        "pub wall clock, wall calendar, pocket watch, envelope props",
+        "muddy hillside path",
+        "role clothing: oilskin coats, captain caps, harbourmaster peaked cap"
+       ],
+       "youtube_title": "He Switched Off the Lighthouse. The Whole Fleet Showed Up.",
+       "youtube_description": "A lighthouse keeper nobody ever thanked switched off his light for one stormy night, and found out what the fleet really wanted. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#story",
+        "#lighthouse",
+        "#funny",
+        "#stickman"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 90,
+       "seconds": 37,
+       "cost": {
+        "credits": 484,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~484 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797343557
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797343557,
+       "auto": true,
+       "credits": 484,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797343492,
@@ -4804,11 +4877,21 @@
       [
        1797343492,
        "idea selected"
+      ],
+      [
+       1797343557,
+       "script v1 ready"
+      ],
+      [
+       1797343557,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep92"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-15",
    "counter": 92,
