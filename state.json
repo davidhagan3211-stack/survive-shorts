@@ -6451,7 +6451,7 @@
      "id": "ep121",
      "idea": "i118",
      "title": "The Guard Who Hid in the Armour",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Guard Who Hid in the Armour",
@@ -6541,14 +6541,18 @@
       [
        1797431412,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1797431414,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797431414
     }
    },
-   "queue": [
-    "ep121"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep121",
    "last_ideas_date": "2026-12-16",
    "counter": 121,
    "ledger": [
