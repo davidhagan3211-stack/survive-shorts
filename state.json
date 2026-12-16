@@ -6825,7 +6825,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -7035,6 +7035,10 @@
       [
        1797453840,
        "stage assets"
+      ],
+      [
+       1797455921,
+       "production failed: hybrid write=success (run 49895932786)"
       ]
      ],
      "stage": "assets",
@@ -7078,11 +7082,16 @@
       }
      ],
      "story_gate": "Story gate on the storyboard: 62/100 (bar 75; reviews [58, 62, 62]) after 1 correction. Failed: stakes, logic, escalation, clarity, would_watch.\n- stakes: \"Melted meant worthless\" doesn't arrive until line 7, about 14 s in. By ~6 s the viewer only knows the statue must stay cold. Why it's valuable and why the police chase him are never stated. | 'Melted meant worthless' only arrives at line 7, after the heater problem. Why he stole it and what he gain\n- logic: A heater stuck on \"even with the engine off\" has no cause. The obvious fix is never raised: open the windows or doors at -10. The barn is \"frosty\", yet the van's vents \"still blast\" in it, so the barn should warm up and the knight shouldn't set. The ending gives the thief away with the warm barn, bu\n- escalation: The sequence is heater stuck, then melting, then head off. These are one problem getting worse, but the helicopter is mentioned once and then disappears for the whole middle. The head falling off doesn't escalate stakes, because the knight is fixed in one line (\"It set again\"). | Heater, melting hea\n- clarity: Confusing points: why the helicopter is chasing him, how the head is reattached (\"It set again\" doesn't show a repair), and where the heat in the barn comes from. With the sound off the heat-camera shot works, but the \"stuck heater\" cause would not read. | Muted, a viewer wouldn't know why police ar\n- would_watch: I would watch for the first ten seconds. The logic gaps (open a window, the barn was frosty ",
-     "story_gate_at": 1797452994
+     "story_gate_at": 1797452994,
+     "failures": 1,
+     "resume_run": "49895932786",
+     "take_ledgered": true
     }
    },
-   "queue": [],
-   "active": "ep127",
+   "queue": [
+    "ep127"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 127,
    "ledger": [
@@ -7173,6 +7182,14 @@
      "usd": 0.0,
      "item": "video v1",
      "at": 1797182912
+    },
+    {
+     "ep": "ep127",
+     "month": "2026-12",
+     "credits": 523,
+     "usd": 0.0,
+     "at": 1797455921,
+     "item": "voice take (production run 49895932786)"
     }
    ],
    "elevenlabs": {
