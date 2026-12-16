@@ -254,7 +254,7 @@ else:                         # broadside from the stern quarter, the whole line
 # ---------------------------------------------------------------- the sea
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0)); sea = bpy.context.object; sea.name = "ocean"
 oc = sea.modifiers.new("Ocean", "OCEAN")
-oc.geometry_mode = "GENERATE"; oc.resolution = 20; oc.spatial_size = 160; oc.repeat_x = 6; oc.repeat_y = 6
+oc.geometry_mode = "GENERATE"; oc.resolution = 26; oc.spatial_size = 160; oc.repeat_x = 4; oc.repeat_y = 4
 oc.wave_scale = 2.6; oc.choppiness = 1.5; oc.wind_velocity = 34; oc.wave_alignment = 0.1; oc.wave_direction = math.radians(110)
 oc.damping = 0.15; oc.time = 4.0 + int(A["frame"]) / 24.0; oc.random_seed = 3
 oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.6
@@ -273,11 +273,11 @@ ms = bpy.data.materials.new("sea"); ms.use_nodes = True; N = ms.node_tree.nodes;
 out = N.new("ShaderNodeOutputMaterial")
 wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.004, 0.022, 0.03, 1)
 wat.inputs["Roughness"].default_value = 0.06; wat.inputs["IOR"].default_value = 1.33
-foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_value = (0.78, 0.85, 0.88, 1); foam.inputs["Roughness"].default_value = 0.55
+foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_value = (0.62, 0.7, 0.74, 1); foam.inputs["Roughness"].default_value = 0.6
 attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
-fn = N.new("ShaderNodeTexNoise"); fn.inputs["Scale"].default_value = 0.6; fn.inputs["Detail"].default_value = 10
+fn = N.new("ShaderNodeTexNoise"); fn.inputs["Scale"].default_value = 1.6; fn.inputs["Detail"].default_value = 15; fn.inputs["Roughness"].default_value = 0.7
 mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
-ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[1].position = 0.7
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.28; ramp.color_ramp.elements[1].position = 0.95; ramp.color_ramp.interpolation = "EASE"
 mixs = N.new("ShaderNodeMixShader")
 Lk.new(attr.outputs["Fac"], mul.inputs[0]); fm = N.new("ShaderNodeMapRange"); fm.inputs["To Min"].default_value = 0.4; fm.inputs["To Max"].default_value = 1.5
 Lk.new(fn.outputs["Fac"], fm.inputs["Value"]); Lk.new(fm.outputs["Result"], mul.inputs[1])
