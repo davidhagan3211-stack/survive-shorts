@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, *[".."] * 6))
 GLB = os.path.join(ROOT, "channel2/stickman/assets/lib/models/sketchfab/sk_ship_cruise_a.glb")
 R = random.Random(7)
-L_SHIP = 250.0
+L_SHIP = 300.0
 os.makedirs(A["out"], exist_ok=True)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -232,7 +232,7 @@ for i in range(9):
     bpy.ops.object.light_add(type="POINT", location=(lx, mn.y - 2.5, z_wl + 0.32 * H)); l = bpy.context.object
     l.data.energy = 25000; l.data.color = (1.0, 0.72, 0.42); l.data.shadow_soft_size = 1.5; details.append(l)
 bpy.ops.object.light_add(type="AREA", location=(0, mn.y - 6, z_wl + 0.45 * H)); al = bpy.context.object
-al.data.shape = "RECTANGLE"; al.data.size = (mx.x - mn.x) * 0.8; al.data.size_y = 0.3 * H; al.data.energy = 3.5e5
+al.data.shape = "RECTANGLE"; al.data.size = (mx.x - mn.x) * 0.8; al.data.size_y = 0.3 * H; al.data.energy = 0.0
 al.data.color = (1.0, 0.7, 0.45); al.rotation_euler = (math.radians(-90), 0, 0); details.append(al)   # faces -y (out to sea)
 
 # the tilt: the whole ship heels toward the camera side and trims down at the bow
@@ -240,6 +240,16 @@ TILT = bpy.data.objects.new("TILT", None); sc.collection.objects.link(TILT)
 for o in [SHIP] + details:
     o.parent = TILT
 TILT.rotation_euler = (math.radians(-float(A["list"])), math.radians(1.2), 0)
+bpy.context.view_layer.update(); dg2 = bpy.context.evaluated_depsgraph_get()
+def side_at(x, z):   # the real hull side (after scale + heel), by ray casting from the sea toward the ship
+    hit, loc, *_ = sc.ray_cast(dg2, Vector((x, -800, z)), Vector((0, 1, 0)))
+    return loc if hit else Vector((x, mn.y, z))
+if A["view"] == "hero":       # low near the water, close to the hull ahead of midships, looking up along it
+    s0 = side_at(mx.x - 70, 8); s1 = side_at(mx.x - 150, 0.6 * H)
+    CAMLOC = (s0.x + 25, s0.y - 30, 2.6); look = Vector((s1.x, s1.y, s1.z)); LENS = 18
+    print("hero camera", CAMLOC, "hull side y", round(s0.y, 1), "look", tuple(round(v, 1) for v in look))
+else:                         # broadside from the stern quarter, the whole liner heeling in the storm
+    s0 = side_at(0, 10); CAMLOC = (mn.x + 20, s0.y - 130, 7); look = Vector((20, s0.y, 0.34 * H)); LENS = 18
 
 # ---------------------------------------------------------------- the sea
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0)); sea = bpy.context.object; sea.name = "ocean"
@@ -262,7 +272,7 @@ print("ocean extent", round(max(v.x for v in _bb) - min(v.x for v in _bb)), "m, 
 ms = bpy.data.materials.new("sea"); ms.use_nodes = True; N = ms.node_tree.nodes; Lk = ms.node_tree.links; N.clear()
 out = N.new("ShaderNodeOutputMaterial")
 wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.004, 0.022, 0.03, 1)
-wat.inputs["Roughness"].default_value = 0.11; wat.inputs["IOR"].default_value = 1.33
+wat.inputs["Roughness"].default_value = 0.06; wat.inputs["IOR"].default_value = 1.33
 foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_value = (0.78, 0.85, 0.88, 1); foam.inputs["Roughness"].default_value = 0.55
 attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
 fn = N.new("ShaderNodeTexNoise"); fn.inputs["Scale"].default_value = 0.6; fn.inputs["Detail"].default_value = 10
@@ -328,10 +338,7 @@ fill.rotation_euler = (math.radians(55), 0, math.radians(-25))
 # ---------------------------------------------------------------- camera
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
 cam_d.sensor_fit = "VERTICAL"; cam_d.sensor_height = 24; cam_d.clip_end = 9000; cam_d.clip_start = 0.1
-if A["view"] == "hero":       # low near the water, off the bow quarter: a wave in front, the hull towering
-    cam.location = (mx.x - 25, mn.y - 34, 2.8); look = Vector((mx.x - 95, mn.y + 4, 0.62 * H)); cam_d.lens = 17
-else:                         # broadside from the stern quarter, the whole liner heeling in the storm
-    cam.location = (mn.x + 10, mn.y - 120, 7); look = Vector((15, 0, 0.32 * H)); cam_d.lens = 16
+cam.location = CAMLOC; cam_d.lens = LENS
 d = look - Vector(cam.location); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
 cam.rotation_euler.y += math.radians(-2.5 if A["view"] == "hero" else 2.0)    # a slight dutch angle
 
