@@ -1577,6 +1577,32 @@
    ],
    "url": "https://polyhaven.com/a/concrete_pavement"
   },
+  "sk_ship_cruise_a": {
+   "attribution": true,
+   "author": "farhad.Guli",
+   "bytes": 1431472,
+   "category": "ship",
+   "commercial": true,
+   "credit": "\"Cruise Ship\" by farhad.Guli (https://sketchfab.com/3d-models/cruise-ship-bb782326932e4c179e34f3d6c8e36b86), licensed CC BY 4.0",
+   "files": [
+    "models/sketchfab/sk_ship_cruise_a.glb"
+   ],
+   "kind": "glb",
+   "licence": "CC BY 4.0",
+   "polycount": 18089,
+   "source": "sketchfab",
+   "source_id": "bb782326932e4c179e34f3d6c8e36b86",
+   "tags": [
+    "crate",
+    "cruiser",
+    "shadeless",
+    "cruise",
+    "cruise-ship",
+    "ship"
+   ],
+   "title": "Cruise Ship",
+   "url": "https://sketchfab.com/3d-models/cruise-ship-bb782326932e4c179e34f3d6c8e36b86"
+  },
   "snow_ground": {
    "attribution": false,
    "author": "Rob Tuytel",

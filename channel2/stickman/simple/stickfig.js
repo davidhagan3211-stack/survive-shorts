@@ -113,12 +113,13 @@
     c.lineWidth = w; c.fillStyle = INK; const big = e === 'surprised' || e === 'scared';
     for (const [x, y] of E) {
       if (big) { c.fillStyle = PAPER; c.beginPath(); c.ellipse(x, y, 0.14 * u, 0.17 * u, 0, 0, 7); c.fill(); c.stroke(); c.fillStyle = INK; c.beginPath(); c.arc(x + look * 0.03 * u, y + 0.02 * u, 0.05 * u, 0, 7); c.fill(); }
+      else if (e === 'tired' || e === 'relief') { c.beginPath(); c.arc(x + look * 0.02 * u, y - (e === 'relief' ? 0.02 : -0.03) * u, 0.08 * u, e === 'relief' ? Math.PI * 1.1 : 0.15, e === 'relief' ? Math.PI * 1.9 : Math.PI - 0.15); c.stroke(); }
       else { c.beginPath(); c.ellipse(x + look * 0.02 * u, y, 0.07 * u, 0.11 * u, 0, 0, 7); c.fill(); }
     }
     if (C.glasses) { c.save(); c.lineWidth = w * 1.1; for (const [x, y] of E) { c.beginPath(); c.arc(x, y, 0.2 * u, 0, 7); c.stroke(); }
       line(c, [E[0][0] + 0.2 * u, ey], [E[1][0] - 0.2 * u, ey]); if (look) line(c, [E[look > 0 ? 0 : 1][0] - look * 0.2 * u, ey], [-look * 0.72 * u, ey - 0.04 * u]); c.restore(); }
     // brows: [inner y, outer y] (y in head units, up is negative)
-    const B = { neutral: [-0.3, -0.31], happy: [-0.34, -0.37], sad: [-0.43, -0.27], angry: [-0.2, -0.4], confused: 'c', scared: [-0.5, -0.38], surprised: [-0.5, -0.5] }[e] || [-0.3, -0.31];
+    const B = { neutral: [-0.3, -0.31], happy: [-0.34, -0.37], sad: [-0.43, -0.27], angry: [-0.2, -0.4], confused: 'c', scared: [-0.5, -0.38], surprised: [-0.5, -0.5], worried: [-0.48, -0.3], tired: [-0.34, -0.3], relief: [-0.42, -0.34] }[e] || [-0.3, -0.31];
     c.save(); c.lineWidth = w * 1.25; const gy = C.glasses ? -0.07 : 0;
     E.forEach(([x], i) => { const side = i ? 1 : -1, xin = x - side * 0.11 * u, xout = x + side * 0.13 * u;
       const a = B === 'c' ? (i ? [-0.46, -0.52] : [-0.27, -0.27]) : B;
@@ -126,6 +127,9 @@
     c.restore();
     const mx = sx * 0.9, my = 0.42 * u; c.beginPath();
     if (e === 'happy') { c.moveTo(mx - 0.24 * u, my - 0.05 * u); c.quadraticCurveTo(mx, my + 0.2 * u, mx + 0.24 * u, my - 0.05 * u); c.stroke(); }
+    else if (e === 'worried') { c.moveTo(mx - 0.13 * u, my + 0.05 * u); c.quadraticCurveTo(mx, my - 0.04 * u, mx + 0.13 * u, my + 0.05 * u); c.stroke(); }
+    else if (e === 'tired') { c.moveTo(mx - 0.1 * u, my + 0.02 * u); c.lineTo(mx + 0.1 * u, my + 0.02 * u); c.stroke(); }
+    else if (e === 'relief') { c.moveTo(mx - 0.2 * u, my - 0.03 * u); c.quadraticCurveTo(mx, my + 0.14 * u, mx + 0.2 * u, my - 0.03 * u); c.stroke(); }
     else if (e === 'sad') { c.moveTo(mx - 0.17 * u, my + 0.07 * u); c.quadraticCurveTo(mx, my - 0.08 * u, mx + 0.17 * u, my + 0.07 * u); c.stroke(); }
     else if (e === 'angry') { c.moveTo(mx - 0.18 * u, my + 0.06 * u); c.quadraticCurveTo(mx, my - 0.1 * u, mx + 0.18 * u, my + 0.06 * u); c.closePath(); c.fillStyle = INK; c.fill(); }
     else if (e === 'confused') { c.moveTo(mx - 0.17 * u, my); c.bezierCurveTo(mx - 0.06 * u, my - 0.09 * u, mx + 0.05 * u, my + 0.09 * u, mx + 0.17 * u, my - 0.03 * u); c.stroke(); }

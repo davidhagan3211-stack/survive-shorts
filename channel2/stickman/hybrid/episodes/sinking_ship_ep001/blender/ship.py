@@ -1,0 +1,359 @@
+# Stick Happens ep001 (director pack): the cruise ship in the storm, Blender Cycles (free; GitHub Actions CPU).
+#   blender -b -P ship.py -- --view hero|broad --out DIR [--samples 128] [--res 1.0] [--list 6] [--frame 1]
+# Library model "sk_ship_cruise_a" ("Cruise Ship" by farhad.Guli, CC BY 4.0: credit in the description) scaled to a
+# 250 m liner, plus procedural detail added on the camera side by ray casting the hull: lit cabin windows, balconies
+# with glass railings and dividers, hull portholes. Ocean modifier (FFT waves + foam), volumetric mist and spray, 3D
+# rain streaks, storm sky, warm interior light vs cold storm light. Writes <view>_e-1/_e0/_e+1.png (exposure variants,
+# one render) so the grade can be chosen without rendering again.
+import bpy, bmesh, math, random, sys, os
+from mathutils import Vector, Matrix
+
+argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+A = {"view": "hero", "out": "out", "samples": "128", "res": "1.0", "list": "6", "frame": "1"}
+for i in range(0, len(argv) - 1, 2):
+    A[argv[i].lstrip("-")] = argv[i + 1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, *[".."] * 6))
+GLB = os.path.join(ROOT, "channel2/stickman/assets/lib/models/sketchfab/sk_ship_cruise_a.glb")
+R = random.Random(7)
+L_SHIP = 250.0
+os.makedirs(A["out"], exist_ok=True)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+sc.render.engine = "CYCLES"
+cy = sc.cycles
+cy.device = "CPU"; cy.samples = int(A["samples"]); cy.use_denoising = True; cy.denoiser = "OPENIMAGEDENOISE"
+cy.max_bounces = 6; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = 4; cy.volume_bounces = 0
+cy.transparent_max_bounces = 8; cy.caustics_reflective = False; cy.caustics_refractive = False
+cy.volume_step_rate = 4.0; cy.volume_max_steps = 256
+sc.render.resolution_x = int(1080 * float(A["res"])); sc.render.resolution_y = int(1920 * float(A["res"]))
+sc.render.film_transparent = False
+sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_depth = "8"
+sc.view_settings.view_transform = "AgX"
+for look in ("AgX - Medium High Contrast", "AgX - Punchy", "None"):
+    try:
+        sc.view_settings.look = look; break
+    except TypeError:
+        pass
+sc.frame_set(int(A["frame"]))
+
+
+# ---------------------------------------------------------------- materials
+def mat(name, base=(0.8, 0.8, 0.8), rough=0.4, metal=0.0, emit=None, estr=0.0, alpha=1.0, transmission=0.0, coat=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*base, 1); b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    if emit:
+        b.inputs["Emission Color"].default_value = (*emit, 1); b.inputs["Emission Strength"].default_value = estr
+    if transmission:
+        b.inputs["Transmission Weight"].default_value = transmission; b.inputs["IOR"].default_value = 1.45
+    if coat:
+        b.inputs["Coat Weight"].default_value = coat; b.inputs["Coat Roughness"].default_value = 0.05
+    if alpha < 1:
+        b.inputs["Alpha"].default_value = alpha
+    return m
+
+
+def hull_white():
+    """White painted steel, wet (clear coat), faint panel lines and rain streaks of grime."""
+    m = mat("hull_white", (0.78, 0.8, 0.82), 0.32, coat=0.6)
+    nt = m.node_tree; N = nt.nodes; Lk = nt.links; b = N["Principled BSDF"]
+    tc = N.new("ShaderNodeTexCoord")
+    streak = N.new("ShaderNodeTexNoise"); streak.inputs["Scale"].default_value = 0.6; streak.inputs["Detail"].default_value = 6
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (6.0, 6.0, 0.25)   # vertical streaks
+    Lk.new(tc.outputs["Object"], mp.inputs["Vector"]); Lk.new(mp.outputs["Vector"], streak.inputs["Vector"])
+    ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[0].color = (0.82, 0.84, 0.86, 1)
+    ramp.color_ramp.elements[1].position = 0.75; ramp.color_ramp.elements[1].color = (0.55, 0.56, 0.55, 1)
+    Lk.new(streak.outputs["Fac"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    br = N.new("ShaderNodeTexBrick"); br.inputs["Scale"].default_value = 0.08; br.inputs["Mortar Size"].default_value = 0.002
+    bump = N.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.08
+    Lk.new(tc.outputs["Object"], br.inputs["Vector"]); Lk.new(br.outputs["Fac"], bump.inputs["Height"]); Lk.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def window_mat():
+    """Cabin windows: warm interior light, each window its own brightness and colour (Random Per Island)."""
+    m = mat("windows_lit", (0.05, 0.05, 0.05), 0.08, emit=(1.0, 0.7, 0.38), estr=9.0)
+    nt = m.node_tree; N = nt.nodes; Lk = nt.links; b = N["Principled BSDF"]
+    g = N.new("ShaderNodeNewGeometry")
+    ramp = N.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
+    e[0].position = 0.0; e[0].color = (1.0, 0.55, 0.22, 1); e[1].position = 1.0; e[1].color = (1.0, 0.86, 0.62, 1)
+    Lk.new(g.outputs["Random Per Island"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], b.inputs["Emission Color"])
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 3.0; mr.inputs["To Max"].default_value = 14.0
+    Lk.new(g.outputs["Random Per Island"], mr.inputs["Value"]); Lk.new(mr.outputs["Result"], b.inputs["Emission Strength"])
+    return m
+
+
+M_HULL = hull_white()
+M_WIN = window_mat()
+M_DARK = mat("windows_dark", (0.02, 0.03, 0.04), 0.05, metal=0.3, coat=1.0)
+M_GLASS = mat("rail_glass", (0.75, 0.85, 0.88), 0.03, transmission=1.0)
+M_STEEL = mat("rail_steel", (0.85, 0.86, 0.88), 0.25, metal=1.0)
+M_TEAK = mat("teak", (0.32, 0.18, 0.09), 0.35, coat=0.5)
+M_NAVY = mat("navy_band", (0.02, 0.04, 0.09), 0.3, coat=0.6)
+M_LIFEBOAT = mat("lifeboat_orange", (0.9, 0.22, 0.03), 0.35, coat=0.4)
+
+
+# ---------------------------------------------------------------- the ship model
+bpy.ops.import_scene.gltf(filepath=GLB)
+imported = [o for o in bpy.context.scene.objects]
+SHIP = bpy.data.objects.new("SHIP", None); sc.collection.objects.link(SHIP)
+for o in imported:
+    if o.parent is None:
+        o.parent = SHIP
+meshes = [o for o in imported if o.type == "MESH"]
+bpy.context.view_layer.update()
+
+
+def verts_world():
+    for o in meshes:
+        mw = o.matrix_world
+        for v in o.data.vertices:
+            yield mw @ v.co
+
+
+pts = list(verts_world())
+mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+dim = mx - mn
+if dim.y > dim.x:                                   # length along x
+    SHIP.rotation_euler.z = math.pi / 2
+bpy.context.view_layer.update()
+pts = list(verts_world())
+mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+k = L_SHIP / (mx.x - mn.x)
+# bow = the narrower end (mid-height beam in the last 6 % of the length)
+def end_beam(sign):
+    lim = mx.x - 0.06 * (mx.x - mn.x) if sign > 0 else mn.x + 0.06 * (mx.x - mn.x)
+    zz = [mn.z + 0.25 * (mx.z - mn.z), mn.z + 0.45 * (mx.z - mn.z)]
+    ys = [p.y for p in pts if (p.x > lim if sign > 0 else p.x < lim) and zz[0] < p.z < zz[1]]
+    return (max(ys) - min(ys)) if ys else 1e9
+if end_beam(1) > end_beam(-1):                      # the wide end is at +x: turn so the bow points to +x
+    SHIP.rotation_euler.z += math.pi
+SHIP.scale = (k, k, k)
+bpy.context.view_layer.update()
+pts = list(verts_world())
+mn = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+mx = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+H = mx.z - mn.z; B = mx.y - mn.y
+DRAFT = 0.13 * H
+SHIP.location = (-(mn.x + mx.x) / 2, -(mn.y + mx.y) / 2, -mn.z - DRAFT)
+bpy.context.view_layer.update()
+mn += Vector(SHIP.location); mx += Vector(SHIP.location)
+print(f"ship: length {mx.x - mn.x:.1f} m, beam {B:.1f} m, height {H:.1f} m, draft {DRAFT:.1f} m")
+
+# re-skin the model's materials: whites -> wet painted steel, dark translucent -> window glass
+for o in meshes:
+    for s in o.material_slots:
+        m = s.material
+        if not m:
+            s.material = M_HULL; continue
+        b = m.node_tree.nodes.get("Principled BSDF") if m.use_nodes else None
+        c = b.inputs["Base Color"].default_value if b else (1, 1, 1, 1)
+        a = b.inputs["Alpha"].default_value if b else 1
+        lum = 0.3 * c[0] + 0.6 * c[1] + 0.1 * c[2]
+        if a < 0.95 or lum < 0.15:
+            s.material = M_DARK
+        elif lum > 0.6 and abs(c[0] - c[2]) < 0.15:
+            s.material = M_HULL
+        else:
+            b.inputs["Roughness"].default_value = 0.35
+            try:
+                b.inputs["Coat Weight"].default_value = 0.5
+            except KeyError:
+                pass
+
+# ---------------------------------------------------------------- detail on the camera side (-y), by ray casting
+dg = bpy.context.evaluated_depsgraph_get()
+bm_win, bm_dark, bm_bal, bm_glass, bm_steel = (bmesh.new() for _ in range(5))
+
+
+def quad(bm, c, w, h, n, out=0.0):
+    """A w x h quad centred at c on a surface with outward normal n (vertical surface)."""
+    t = Vector((-n.y, n.x, 0)).normalized(); u = Vector((0, 0, 1)); c = c + n * out
+    vs = [bm.verts.new(c + t * sx * w / 2 + u * sy * h / 2) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    bm.faces.new(vs)
+
+
+def box(bm, c, size, n):
+    t = Vector((-n.y, n.x, 0)).normalized(); u = Vector((0, 0, 1)); sx, sy, sz = size   # sx along t, sy along n, sz up
+    M_ = Matrix(((t.x, n.x, u.x), (t.y, n.y, u.y), (t.z, n.z, u.z)))
+    r = bmesh.ops.create_cube(bm, size=1.0)
+    for v in r["verts"]:
+        v.co = c + M_ @ Vector((v.co.x * sx, v.co.y * sy, v.co.z * sz))
+
+
+z_wl = 0.0
+cell_w, deck_h = 3.3, 2.95
+n_bal = n_win = n_port = 0
+x = mn.x + 6
+while x < mx.x - 4:
+    z = z_wl + 3.0
+    while z < mx.z - 2:
+        hit, loc, nrm, idx, ob, _ = sc.ray_cast(dg, Vector((x, mn.y - 50, z)), Vector((0, 1, 0)))
+        if hit and nrm.y < -0.85 and loc.y < mn.y + 0.35 * B:
+            f = (z - z_wl) / (mx.z - z_wl)
+            if f < 0.3:                                     # hull: rows of portholes
+                if R.random() < 0.85:
+                    quad(bm_win if R.random() < 0.55 else bm_dark, loc, 0.9, 0.9, nrm, 0.04); n_port += 1
+            elif f < 0.82:                                  # superstructure: balcony cabins
+                lit = R.random() < 0.68
+                quad(bm_win if lit else bm_dark, loc + Vector((0, 0, -0.2)), cell_w * 0.78, deck_h * 0.72, nrm, 0.03); n_win += 1
+                if f < 0.74 and R.random() < 0.93:              # balcony: slab, glass rail, top rail, divider
+                    base = loc + nrm * 0.75 + Vector((0, 0, -deck_h / 2 + 0.1))
+                    box(bm_bal, base, (cell_w, 1.5, 0.18), nrm)
+                    box(bm_glass, base + nrm * 0.72 + Vector((0, 0, 0.6)), (cell_w * 0.98, 0.03, 1.0), nrm)
+                    box(bm_steel, base + nrm * 0.74 + Vector((0, 0, 1.12)), (cell_w, 0.07, 0.06), nrm)
+                    t = Vector((-nrm.y, nrm.x, 0)).normalized()
+                    box(bm_bal, base + t * cell_w / 2 + nrm * 0.0 + Vector((0, 0, 1.2)), (0.08, 1.5, 2.4), nrm); n_bal += 1
+        z += deck_h
+    x += cell_w
+print(f"detail: {n_win} cabin windows, {n_bal} balconies, {n_port} portholes")
+
+
+def to_obj(bm, name, m):
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.materials.append(m)
+    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); return o
+
+
+details = [to_obj(bm_win, "windows", M_WIN), to_obj(bm_dark, "windows_off", M_DARK), to_obj(bm_bal, "balconies", M_HULL),
+           to_obj(bm_glass, "rail_glass", M_GLASS), to_obj(bm_steel, "rail_steel", M_STEEL)]
+
+# navy boot band at the waterline
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 1.0)); band = bpy.context.object; band.name = "boot_band"
+band.scale = ((mx.x - mn.x) * 0.84, B * 1.004, 2.2); band.data.materials.append(M_NAVY); details.append(band)
+
+# warm deck lights (lamps along the promenade + light spilling from the cabins onto the sea)
+for i in range(9):
+    lx = mn.x + 25 + i * (mx.x - mn.x - 50) / 8
+    bpy.ops.object.light_add(type="POINT", location=(lx, mn.y - 2.5, z_wl + 0.32 * H)); l = bpy.context.object
+    l.data.energy = 60000; l.data.color = (1.0, 0.72, 0.42); l.data.shadow_soft_size = 1.5; details.append(l)
+bpy.ops.object.light_add(type="AREA", location=(0, mn.y - 6, z_wl + 0.45 * H)); al = bpy.context.object
+al.data.shape = "RECTANGLE"; al.data.size = (mx.x - mn.x) * 0.8; al.data.size_y = 0.3 * H; al.data.energy = 3.0e6
+al.data.color = (1.0, 0.7, 0.45); al.rotation_euler = (math.radians(-90), 0, 0); details.append(al)   # faces -y (out to sea)
+
+# the tilt: the whole ship heels toward the camera side and trims down at the bow
+TILT = bpy.data.objects.new("TILT", None); sc.collection.objects.link(TILT)
+for o in [SHIP] + details:
+    o.parent = TILT
+TILT.rotation_euler = (math.radians(-float(A["list"])), math.radians(1.2), 0)
+
+# ---------------------------------------------------------------- the sea
+bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0)); sea = bpy.context.object; sea.name = "ocean"
+oc = sea.modifiers.new("Ocean", "OCEAN")
+oc.geometry_mode = "GENERATE"; oc.resolution = 16; oc.spatial_size = 220; oc.repeat_x = 6; oc.repeat_y = 6
+oc.wave_scale = 3.2; oc.choppiness = 1.35; oc.wind_velocity = 28; oc.wave_alignment = 0.35; oc.wave_direction = math.radians(110)
+oc.damping = 0.5; oc.time = 4.0 + int(A["frame"]) / 24.0; oc.random_seed = 3
+oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.35
+try:
+    oc.spectrum = "JONSWAP"; oc.fetch_jonswap = 60
+except Exception:
+    pass
+bpy.ops.object.shade_smooth()
+bpy.context.view_layer.update()
+_bb = [sea.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world @ Vector(c) for c in sea.evaluated_get(bpy.context.evaluated_depsgraph_get()).bound_box]
+_cx = (min(v.x for v in _bb) + max(v.x for v in _bb)) / 2; _cy = (min(v.y for v in _bb) + max(v.y for v in _bb)) / 2
+sea.location = (-_cx, -_cy, 0)
+print("ocean extent", round(max(v.x for v in _bb) - min(v.x for v in _bb)), "m, recentred by", round(_cx), round(_cy))
+
+ms = bpy.data.materials.new("sea"); ms.use_nodes = True; N = ms.node_tree.nodes; Lk = ms.node_tree.links; N.clear()
+out = N.new("ShaderNodeOutputMaterial")
+wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.004, 0.022, 0.03, 1)
+wat.inputs["Roughness"].default_value = 0.045; wat.inputs["IOR"].default_value = 1.33
+foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_value = (0.78, 0.85, 0.88, 1); foam.inputs["Roughness"].default_value = 0.55
+attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
+fn = N.new("ShaderNodeTexNoise"); fn.inputs["Scale"].default_value = 0.35; fn.inputs["Detail"].default_value = 8
+mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.12; ramp.color_ramp.elements[1].position = 0.55
+mixs = N.new("ShaderNodeMixShader")
+Lk.new(attr.outputs["Fac"], mul.inputs[0]); Lk.new(fn.outputs["Fac"], mul.inputs[1]); mul.inputs[1].default_value = 1.0
+Lk.new(mul.outputs["Value"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
+Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
+wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 3.0; wn.inputs["Detail"].default_value = 10
+wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.12; Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"])
+sea.data.materials.append(ms)
+# the far sea beyond the simulated tiles
+bpy.ops.mesh.primitive_plane_add(size=20000, location=(0, 0, -0.6)); far = bpy.context.object; far.data.materials.append(ms)
+
+# spray: white volumes along the waterline on the camera side and at the bow
+def spray(x, length, h, dens):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x, mn.y - 4, h / 2 - 1)); v = bpy.context.object
+    v.scale = (length, 16, h)
+    m = bpy.data.materials.new("spray"); m.use_nodes = True; N2 = m.node_tree.nodes; L2 = m.node_tree.links; N2.clear()
+    o2 = N2.new("ShaderNodeOutputMaterial"); pv = N2.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (0.85, 0.9, 0.93, 1)
+    tc = N2.new("ShaderNodeTexCoord"); nz = N2.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3.0; nz.inputs["Detail"].default_value = 6
+    L2.new(tc.outputs["Generated"], nz.inputs["Vector"])
+    sz = N2.new("ShaderNodeSeparateXYZ"); L2.new(tc.outputs["Generated"], sz.inputs["Vector"])
+    fall = N2.new("ShaderNodeMapRange"); fall.inputs["From Min"].default_value = 0.0; fall.inputs["From Max"].default_value = 0.9
+    fall.inputs["To Min"].default_value = 1.0; fall.inputs["To Max"].default_value = 0.0; L2.new(sz.outputs["Z"], fall.inputs["Value"])
+    th = N2.new("ShaderNodeMapRange"); th.inputs["From Min"].default_value = 0.5; th.inputs["From Max"].default_value = 0.75
+    L2.new(nz.outputs["Fac"], th.inputs["Value"])
+    m1 = N2.new("ShaderNodeMath"); m1.operation = "MULTIPLY"; L2.new(th.outputs["Result"], m1.inputs[0]); L2.new(fall.outputs["Result"], m1.inputs[1])
+    m2 = N2.new("ShaderNodeMath"); m2.operation = "MULTIPLY"; m2.inputs[1].default_value = dens; L2.new(m1.outputs["Value"], m2.inputs[0])
+    L2.new(m2.outputs["Value"], pv.inputs["Density"]); L2.new(pv.outputs["Volume"], o2.inputs["Volume"])
+    v.data.materials.append(m); v.visible_shadow = False
+spray(mx.x - 40, 70, 24, 0.9)
+spray(0, 200, 10, 0.5)
+
+# atmospheric mist: denser near the sea, thinning with height
+bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 70)); mist = bpy.context.object; mist.scale = (3000, 3000, 142); mist.name = "mist"
+mm = bpy.data.materials.new("mist"); mm.use_nodes = True; N = mm.node_tree.nodes; Lk = mm.node_tree.links; N.clear()
+mo = N.new("ShaderNodeOutputMaterial"); pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (0.55, 0.66, 0.74, 1)
+geo = N.new("ShaderNodeNewGeometry"); sp = N.new("ShaderNodeSeparateXYZ"); Lk.new(geo.outputs["Position"], sp.inputs["Vector"])
+mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0; mr.inputs["From Max"].default_value = 110
+mr.inputs["To Min"].default_value = 0.0045; mr.inputs["To Max"].default_value = 0.0008; Lk.new(sp.outputs["Z"], mr.inputs["Value"])
+Lk.new(mr.outputs["Result"], pv.inputs["Density"]); Lk.new(pv.outputs["Volume"], mo.inputs["Volume"]); mist.data.materials.append(mm)
+mist.visible_shadow = False
+
+# ---------------------------------------------------------------- sky + storm light
+w = bpy.data.worlds.new("storm"); sc.world = w; w.use_nodes = True; N = w.node_tree.nodes; Lk = w.node_tree.links
+bg = N["Background"]; tc = N.new("ShaderNodeTexCoord"); nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = "3D"
+nz.inputs["Scale"].default_value = 2.2; nz.inputs["Detail"].default_value = 12; nz.inputs["Roughness"].default_value = 0.62
+mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1, 1, 3.5); Lk.new(tc.outputs["Generated"], mp.inputs["Vector"]); Lk.new(mp.outputs["Vector"], nz.inputs["Vector"])
+cr = N.new("ShaderNodeValToRGB"); e = cr.color_ramp.elements
+e[0].position = 0.35; e[0].color = (0.006, 0.01, 0.016, 1); e[1].position = 0.72; e[1].color = (0.09, 0.13, 0.17, 1)
+Lk.new(nz.outputs["Fac"], cr.inputs["Fac"]); Lk.new(cr.outputs["Color"], bg.inputs["Color"]); bg.inputs["Strength"].default_value = 1.0
+# moon behind the clouds (cold rim on the waves and the hull edges) + a soft cold fill
+bpy.ops.object.light_add(type="SUN", location=(0, 0, 100)); moon = bpy.context.object
+moon.data.energy = 0.9; moon.data.color = (0.62, 0.75, 0.95); moon.data.angle = math.radians(6)
+moon.rotation_euler = (math.radians(68), 0, math.radians(-25 if A["view"] == "hero" else 200))
+bpy.ops.object.light_add(type="AREA", location=(-150, -300, 260)); fill = bpy.context.object
+fill.data.size = 300; fill.data.energy = 4.0e6; fill.data.color = (0.55, 0.68, 0.85)
+fill.rotation_euler = (math.radians(55), 0, math.radians(-25))
+
+# ---------------------------------------------------------------- camera
+cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
+cam_d.sensor_fit = "VERTICAL"; cam_d.sensor_height = 24; cam_d.clip_end = 9000; cam_d.clip_start = 0.1
+if A["view"] == "hero":       # low near the water, off the bow quarter: a wave in front, the hull towering
+    cam.location = (mx.x + 35, mn.y - 120, 5.5); look = Vector((20, 0, 0.38 * H)); cam_d.lens = 15
+else:                         # broadside from the stern quarter, the whole liner heeling in the storm
+    cam.location = (mn.x - 90, mn.y - 210, 16); look = Vector((25, 0, 0.3 * H)); cam_d.lens = 19
+d = look - Vector(cam.location); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+cam.rotation_euler.y += math.radians(-2.5 if A["view"] == "hero" else 2.0)    # a slight dutch angle
+
+# ---------------------------------------------------------------- rain: thin streaks facing the camera, near it
+bmr = bmesh.new(); cpos = Vector(cam.location); fwd = d.normalized(); fall = Vector((-0.25, 0.08, -1)).normalized()
+for i in range(26000):
+    r = 2 + R.random() ** 1.7 * 90
+    p = cpos + fwd * r + Vector(((R.random() - 0.5) * r * 1.3, (R.random() - 0.5) * r * 0.6, (R.random() - 0.5) * r * 1.9))
+    ln = 0.45 + 0.6 * R.random(); side = fall.cross(fwd).normalized() * (0.006 + 0.0004 * r)
+    a = p; b2 = p + fall * ln
+    vs = [bmr.verts.new(a - side), bmr.verts.new(a + side), bmr.verts.new(b2 + side), bmr.verts.new(b2 - side)]; bmr.faces.new(vs)
+mr_ = bpy.data.materials.new("rain"); mr_.use_nodes = True; N = mr_.node_tree.nodes; Lk = mr_.node_tree.links; N.clear()
+ro = N.new("ShaderNodeOutputMaterial"); tr = N.new("ShaderNodeBsdfTransparent"); em = N.new("ShaderNodeEmission")
+em.inputs["Color"].default_value = (0.75, 0.84, 0.92, 1); em.inputs["Strength"].default_value = 0.55
+ad = N.new("ShaderNodeMixShader"); ad.inputs["Fac"].default_value = 0.4
+Lk.new(tr.outputs["BSDF"], ad.inputs[1]); Lk.new(em.outputs["Emission"], ad.inputs[2]); Lk.new(ad.outputs["Shader"], ro.inputs["Surface"])
+rain = to_obj(bmr, "rain", mr_); rain.visible_shadow = False
+
+# ---------------------------------------------------------------- render + exposure variants
+sc.render.filepath = os.path.join(A["out"], f"{A['view']}_render.png")
+bpy.ops.render.render(write_still=True)
+img = bpy.data.images["Render Result"]
+for ev in (-1.0, 0.0, 1.0):
+    sc.view_settings.exposure = ev
+    img.save_render(os.path.join(A["out"], f"{A['view']}_e{ev:+.0f}.png"), scene=sc)
+print("done", A)
