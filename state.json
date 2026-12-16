@@ -7133,11 +7133,15 @@
       [
        1797458669,
        "stage assets"
+      ],
+      [
+       1797460366,
+       "stage assembly"
       ]
      ],
-     "stage": "assets",
+     "stage": "assembly",
      "dispatched_at": 1797458370,
-     "stage_at": 1797458669,
+     "stage_at": 1797460366,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49915374808",
      "run_id": "49915374808",
      "story_attempts": [
