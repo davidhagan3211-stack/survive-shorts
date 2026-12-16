@@ -506,6 +506,14 @@
    "date": null,
    "owner": "49869582788",
    "started": 1797450592
+  },
+  "script-ep127-1": {
+   "id": "script-ep127-1",
+   "kind": "script",
+   "ep": "ep127",
+   "status": "queued",
+   "notes": "",
+   "created": 1797451016
   }
  },
  "channels": {
@@ -2084,7 +2092,7 @@
       "reasons": {}
      },
      "id": "i126",
-     "status": "offered",
+     "status": "selected",
      "created": 1797450982,
      "slot": null,
      "date": null
@@ -6793,12 +6801,33 @@
      ],
      "story_gate": "Story gate: 62/100 (bar 75; reviews [63, 62, 56]) after one correction and one alternative concept. Failed: stakes, logic, every_line_new, escalation, would_watch.\n- script: \"The Guard Who Hid in the Armour\" 66\n- correction: \"The Guard Who Hid in the Armour\" 62\n- stakes: Stakes are only that a thief steals paintings. Nothing threatens Ben or the plan by ~6 s. 'Ben held his breath' arrives late and is the only tension. | By ~6 s we know paintings are stolen. Nothing is at risk for Ben: no danger, no cost to failing, no rule. The line 'thief vanished before Ben's roun\n- logic: The three paintings were stolen on earlier nights, yet they sit in the thief's van on night four ('beside the three stolen paintings'). Ben could also have cuffed the thief in the museum, so waiting is unexplained. The roadblock is unexplained too: the text said only 'IN VAN' with no location. The t\n- every_line_new: 'Ben held his breath' and 'Ben texted the police' are thin beats. 'Three nights, three paintings' repeats the picture of the three frames. The 'stack-of-nights chalk tally' shot is clutter. | Line 1 and line 3 say the same thing. 'Ben held his breath' and the knock beat repeat the same 'will he be f\n- escalation: The ladder is flat: a knock, a van ride, a roadblock. Nothing gets worse for Ben, such as a near-discovery, a delay, a wrong turn or the police failing to arrive. The rap is resolved by a shrug. | The knock is the only real tension peak. Van, text and roadblock are a smooth conveyor ",
      "story_gate_at": 1797432019
+    },
+    "ep127": {
+     "id": "ep127",
+     "idea": "i126",
+     "title": "The Great Chocolate Statue Heist",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797451016,
+     "notes": [],
+     "slot": null,
+     "slot_target": null,
+     "history": [
+      [
+       1797451016,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-16",
-   "counter": 126,
+   "counter": 127,
    "ledger": [
     {
      "ep": "ep12",
