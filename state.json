@@ -5268,7 +5268,7 @@
      "id": "ep101",
      "idea": "i96",
      "title": "The Crane Driver Who Couldn't Come Down",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Crane Driver Who Couldn't Come Down",
@@ -5370,20 +5370,22 @@
       [
        1797385395,
        "production failed: hybrid write=failure (run 49692683306)"
+      ],
+      [
+       1797385396,
+       "production v1 dispatched"
       ]
      ],
-     "stage": "started",
-     "dispatched_at": 1797384358,
+     "stage": null,
+     "dispatched_at": 1797385396,
      "stage_at": 1797384389,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49692683306",
      "run_id": "49692683306",
      "failures": 1
     }
    },
-   "queue": [
-    "ep101"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep101",
    "last_ideas_date": "2026-12-15",
    "counter": 101,
    "ledger": [
