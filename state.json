@@ -5853,7 +5853,7 @@
      "id": "ep109",
      "idea": "i104",
      "title": "The Elevator Operator Who Stopped at Every Floor",
-     "status": "producing",
+     "status": "saved",
      "scripts": [
       {
        "title": "The Elevator Operator Who Stopped at Every Floor",
@@ -5946,6 +5946,10 @@
       [
        1797413290,
        "stage started"
+      ],
+      [
+       1797413729,
+       "story gate failed: parked in drafts, nothing spent"
       ]
      ],
      "stage": "started",
@@ -6035,11 +6039,13 @@
        "pass": false,
        "at": 1797413727
       }
-     ]
+     ],
+     "story_gate": "Story gate: 58/100 (bar 75; reviews [62, 52, 58]) after one correction and one alternative concept. Failed: stakes, logic, every_line_new, escalation, clarity, would_watch.\n- script: \"The Elevator Operator Who Stopped at Every Floor\" 55\n- correction: \"The Lift That Stopped at Every Floor\" 58\n- alternative: \"The Farmer Who Sold the Same Cow Every Morning\" 62\n- alternative correction: \"The Farmer Who Sold the Same Cow Five Times\" 58\n- stakes: The jail rule only arrives at line 5 (about 10-12 s). Lines 2-4 are set-up with no threat to Jed. A viewer sees a funny con, not a risk, for the first third. | The jail rule arrives at about 12 s, and the line 'cheat a buyer, repay him or go to jail' is flat. Jed's risk of getting caught isn't shown\n- logic: Several holes. Why does no buyer keep or notice the cow leaving at night? If the cow was born at the neighbour's barn, why does Jed own her to sell, and why does the neighbour allow it? Where do five calves come from? Why would buyers who were just repaid pay 50 more for calves? 'The neighbour ends \n- every_line_new: 'Fifty coins a sale' and 'Five ropes. One cow.' mostly restate the premise. 'Jed' appears only in the middle, so the hero is unnamed in the opening. Shot 2's calendar of hats repeats 'five mornings'. The neighbour is introduced only through the visuals. | 'Five ropes.' and 'One cow.' are one beat sp\n- escalation: The problem does not grow twice. It is sell, sell, sell, then everyone meets, then repay. The only real escalat",
+     "story_gate_at": 1797413729
     }
    },
    "queue": [],
-   "active": "ep109",
+   "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 109,
    "ledger": [
