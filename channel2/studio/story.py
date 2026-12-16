@@ -67,9 +67,10 @@ def best_idea(ai, c, cfg, note, log=print):
     return ranked[0][3]
 
 
-def loop(ai, c, cfg, e, idea, log=print):
+def loop(ai, c, cfg, e, idea, log=print, prior=None):
     """Run the bounded story loop for episode e (its latest script). Returns {ok, script, idea (a NEW idea when the
-    alternative concept was used, else None), verdict, attempts}."""
+    alternative concept was used, else None), verdict, attempts}. prior = the story gate's verdict on this script's
+    STORYBOARD (it failed there): the story editor corrects the script with those reasons, no new first review."""
     attempts = []
 
     def gate(s, label):
@@ -85,7 +86,7 @@ def loop(ai, c, cfg, e, idea, log=print):
         return s, gate(s, label)
 
     s = e["scripts"][-1]
-    v = gate(s, "script")
+    v = prior or gate(s, "script")
     if not v["pass"]:
         s, v = correct(idea, s, v, "correction")
     if v["pass"]:
@@ -124,7 +125,8 @@ def main(argv):
         return 0
     idea = c["ideas"].get(e.get("idea"), {"title": e["title"]})
     try:
-        res = loop(ClaudeAI(max_turns=20, timeout=900), c, st.cfg, e, idea)
+        res = loop(ClaudeAI(max_turns=20, timeout=900), c, st.cfg, e, idea,
+                   prior=(last.get("story_gate") or {}).get("board_verdict"))
     except ClaudeLimit as ex:
         if not dry:
             from claude_run import report_limit

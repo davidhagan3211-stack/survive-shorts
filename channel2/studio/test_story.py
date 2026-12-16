@@ -56,4 +56,8 @@ assert r["ok"] and r["script"]["title"] == "Alt v2"
 # a high score never overrides a failed check; 75 stays the bar (computed by ai.combine_verdicts, unchanged)
 ai, r = run([v(90, ["payoff"]), v(70), v(74), v(80, ["logic"])])
 assert not r["ok"] and len(r["attempts"]) == 4
+ai = Fake([v(78)])                                   # a storyboard rejection: straight to the story editor
+r = story.loop(ai, {}, {}, {"id": "ep1", "scripts": [{"title": "Orig", "logline": "l" * 40, "narration": "A.", "plan": ["p"]}]},
+               {"title": "Orig"}, log=lambda *_: None, prior=v(72, ["logic"]))
+assert r["ok"] and ai.calls[0][0] == "script" and r["script"]["title"] == "Orig v1"
 print("story loop ALL OK")
