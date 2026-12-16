@@ -6808,7 +6808,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -6897,14 +6897,18 @@
       [
        1797451144,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1797451146,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797451146
     }
    },
-   "queue": [
-    "ep127"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep127",
    "last_ideas_date": "2026-12-16",
    "counter": 127,
    "ledger": [
