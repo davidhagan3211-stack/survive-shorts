@@ -79,9 +79,9 @@ def window_mat():
     nt = m.node_tree; N = nt.nodes; Lk = nt.links; b = N["Principled BSDF"]
     g = N.new("ShaderNodeNewGeometry")
     ramp = N.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
-    e[0].position = 0.0; e[0].color = (1.0, 0.42, 0.12, 1); e[1].position = 1.0; e[1].color = (1.0, 0.72, 0.4, 1)
+    e[0].position = 0.0; e[0].color = (1.0, 0.33, 0.06, 1); e[1].position = 1.0; e[1].color = (1.0, 0.58, 0.22, 1)
     Lk.new(g.outputs["Random Per Island"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], b.inputs["Emission Color"])
-    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 1.2; mr.inputs["To Max"].default_value = 5.0
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 3.0; mr.inputs["To Max"].default_value = 9.0
     Lk.new(g.outputs["Random Per Island"], mr.inputs["Value"]); Lk.new(mr.outputs["Result"], b.inputs["Emission Strength"])
     return m
 
@@ -239,7 +239,7 @@ al.data.color = (1.0, 0.7, 0.45); al.rotation_euler = (math.radians(-90), 0, 0);
 TILT = bpy.data.objects.new("TILT", None); sc.collection.objects.link(TILT)
 for o in [SHIP] + details:
     o.parent = TILT
-TILT.rotation_euler = (math.radians(-float(A["list"])), math.radians(1.2), 0)
+TILT.rotation_euler = (math.radians(-float(A["list"])), math.radians(2.2), 0)
 bpy.context.view_layer.update(); dg2 = bpy.context.evaluated_depsgraph_get()
 def side_at(x, z):   # the real hull side (after scale + heel), by ray casting from the sea toward the ship
     hit, loc, *_ = sc.ray_cast(dg2, Vector((x, -800, z)), Vector((0, 1, 0)))
@@ -255,9 +255,9 @@ else:                         # broadside from the stern quarter, the whole line
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0)); sea = bpy.context.object; sea.name = "ocean"
 oc = sea.modifiers.new("Ocean", "OCEAN")
 oc.geometry_mode = "GENERATE"; oc.resolution = 20; oc.spatial_size = 160; oc.repeat_x = 6; oc.repeat_y = 6
-oc.wave_scale = 2.6; oc.choppiness = 2.1; oc.wind_velocity = 34; oc.wave_alignment = 0.35; oc.wave_direction = math.radians(110)
-oc.damping = 0.5; oc.time = 4.0 + int(A["frame"]) / 24.0; oc.random_seed = 3
-oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.4
+oc.wave_scale = 2.6; oc.choppiness = 2.1; oc.wind_velocity = 34; oc.wave_alignment = 0.1; oc.wave_direction = math.radians(110)
+oc.damping = 0.15; oc.time = 4.0 + int(A["frame"]) / 24.0; oc.random_seed = 3
+oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.6
 try:
     oc.spectrum = "JONSWAP"; oc.fetch_jonswap = 60
 except Exception:
@@ -277,14 +277,14 @@ foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_valu
 attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
 fn = N.new("ShaderNodeTexNoise"); fn.inputs["Scale"].default_value = 0.6; fn.inputs["Detail"].default_value = 10
 mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
-ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.5; ramp.color_ramp.elements[1].position = 0.85
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.3; ramp.color_ramp.elements[1].position = 0.7
 mixs = N.new("ShaderNodeMixShader")
 Lk.new(attr.outputs["Fac"], mul.inputs[0]); fm = N.new("ShaderNodeMapRange"); fm.inputs["To Min"].default_value = 0.4; fm.inputs["To Max"].default_value = 1.5
 Lk.new(fn.outputs["Fac"], fm.inputs["Value"]); Lk.new(fm.outputs["Result"], mul.inputs[1])
 Lk.new(mul.outputs["Value"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
 Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
-wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 9.0; wn.inputs["Detail"].default_value = 12
-wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.3; Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"])
+wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 5.0; wn.inputs["Detail"].default_value = 14
+wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.55; Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"])
 sea.data.materials.append(ms)
 # the far sea beyond the simulated tiles
 bpy.ops.mesh.primitive_plane_add(size=20000, location=(0, 0, -0.6)); far = bpy.context.object; far.data.materials.append(ms)
