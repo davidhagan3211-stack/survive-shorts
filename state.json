@@ -525,7 +525,7 @@
    "id": "script-ep127-2",
    "kind": "script",
    "ep": "ep127",
-   "status": "running",
+   "status": "done",
    "notes": "Rewrite the script: a fresh angle, a stronger hook and payoff, same facts standard.",
    "created": 1797452300,
    "owner": "49869582788",
@@ -6822,7 +6822,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "researching",
+     "status": "queued",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -6880,6 +6880,63 @@
         "text": "$0.00 cash. ~519 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
        },
        "created": 1797451144
+      },
+      {
+       "title": "The Great Chocolate Statue Heist",
+       "logline": "A thief steals a life-size chocolate knight from a winter fair on purpose on the coldest night of the year, because at minus ten it can't melt. But his van's heater is stuck on full, even with the engine off, so the van hits forty degrees and the knight sweats and loses its head while a police helicopter searches behind him. He hides the van in his barn and stands the knight in the frost, where it sets again: saved. Then the helicopter's heat camera scans a frozen county and finds one glowing barn at forty degrees, because the cold night he chose makes his stuck heater the only warm thing for miles.",
+       "narration": "A thief stole a life-size chocolate knight on the coldest night of the year. On purpose. At minus ten, it couldn't melt. But his van's heater was stuck on full. Even with the engine off. The van hit forty degrees. Behind him, a police helicopter was searching. Ten minutes in, the knight was sweating. Twenty minutes in, its head slid off. He parked in his barn and stood the knight in the frost. It set again. Saved. The helicopter flew over. Its heat camera saw a frozen county. And one barn, glowing at forty degrees.",
+       "voice_text": "[deadpan] A thief stole a life-size chocolate knight on the coldest night of the year. On purpose. At minus ten, it couldn't melt. But his van's heater was stuck on full. Even with the engine off. The van hit forty degrees. Behind him, a police helicopter was searching. Ten minutes in, the knight was sweating. Twenty minutes in, its head slid off. He parked in his barn and stood the knight in the frost. It set again. [pause] Saved. The helicopter flew over. Its heat camera saw a frozen county. [pause] And one barn, glowing at forty degrees.",
+       "plan": [
+        "on 'A thief stole a life-size chocolate knight': FRAME 0 / thumbnail. A snowy night fair: striped tents dusted with snow, warm string lights, snow falling. A thief in a black beanie, eye mask and striped tee under an open puffer jacket strains to heave a tall chocolate knight into the open back of a rusty van, teeth gritted. Low wide shot, slow push-in. Caption 'CHOCOLATE KNIGHT'. SFX: icy wind, snow crunching, van suspension creaking.",
+        "on 'On purpose. At minus ten': a frosted thermometer on a fair post reads -10° (fully in frame); the thief taps it with a black mitten and grins smugly, brows raised. Close insert, quick push. Caption 'MINUS TEN'. SFX: a gust of wind, a tap on frozen glass.",
+        "on 'But his van's heater was stuck on full': van cab, close insert of the heater dial with its needle jammed on a red HOT; the thief's mitten slaps it twice, angry brows, mouth open. Insert, slight shake. Caption 'STUCK ON'. SFX: heater fan roaring, two dull slaps on plastic.",
+        "on 'Even with the engine off': the thief turns the key, the dash lights die, but the vents keep blasting; he stares at a vent, jaw dropped, as a ribbon on it flutters. Medium close-up from the passenger seat, slow push. Caption 'ENGINE OFF'. SFX: engine cutting out, the fan still roaring.",
+        "on 'The van hit forty degrees': driving again, a dash thermometer shows 40°; the thief, soaked in sweat drops, fans himself with his beanie while snow streaks past the windscreen. Driver POV over the dashboard, gentle sway. Caption '40°'. SFX: fan roar, engine drone.",
+        "on 'Behind him, a police helicopter': a snowy country road at night; the van's tail-lights pull away while far behind, over the fair lights, a plain helicopter (no emblems) sweeps a searchlight. Wide tracking shot from behind the van. Caption 'HELICOPTER'. SFX: distant rotor thump, wind.",
+        "on 'Ten minutes in, the knight was sweating': in the cargo area, the knight glistens and beads of chocolate run down its armour onto the metal floor. Close-up, slow orbit. Time badge '10 MIN'. Caption 'SWEATING'. SFX: soft drips on metal.",
+        "on 'Twenty minutes in, its head slid off': the knight's helmeted head slides off its sagging shoulders and thuds onto the floor, rolling against the doors. Floor-level insert. Time badge '20 MIN'. Caption 'HEAD'. SFX: a heavy soft thud, a slither.",
+        "on 'He parked in his barn': a snow-covered wooden barn in a white field; the van slides in through the doors and the thief hauls them shut behind it. Overhead wide, slight tilt. Caption 'BARN'. SFX: tyres crunching snow, barn doors creaking shut, a wooden bar dropping.",
+        "on 'and stood the knight in the frost': inside the barn, frost on every beam; the thief drags the headless, sagging knight away from the van (its vents still blasting, steam rising) to an icy corner, arms wrapped around it. Medium shot, slow pan. Caption 'FROST'. SFX: scraping, the van heater humming, his breath puffing.",
+        "on 'It set again.': the chocolate turns dull and hard, frost crystals growing across its shoulder. Close-up, slow push-in. Caption 'SET'. SFX: a faint crackle of hardening chocolate.",
+        "on 'Saved.': the thief wipes his brow and gives a thumbs-up, the knight's head tucked under his other arm, big grin. Medium close-up. Caption 'SAVED'. SFX: a relieved exhale, the heater still humming.",
+        "on 'The helicopter flew over.': from the snowy barnyard looking up, the helicopter passes low over the barn roof, its searchlight sweeping past and missing. Low angle, quick tilt with the pass. Caption 'OVERHEAD'. SFX: loud rotor thump, snow whipping off the roof.",
+        "on 'Its heat camera saw a frozen county.': a heat-camera screen view from the helicopter: fields, hedges, houses and the road all deep blue and purple, cold. Overhead slow pan. Caption 'HEAT CAMERA'. SFX: muffled rotor, soft electronic scan beeps.",
+        "on 'And one barn, glowing': the pan stops on one barn blazing white and orange, a van-shaped hot spot inside it. Push-in. Caption 'GLOWING'. SFX: a sharp target-lock beep.",
+        "on 'at forty degrees.': real view again: the searchlight slams onto the barn; through a crack in the door the thief peers up, eyes wide, brows high, the knight's head in his arms. Close-up, hold ~2 s to the end. Caption '40°'. SFX: rotor overhead, one police siren chirp."
+       ],
+       "assets_needed": [
+        "snowy night fairground with striped tents and string lights",
+        "rusty panel van (cab interior, cargo area, opening back doors)",
+        "van dashboard with a heater dial, vents and a temperature display",
+        "outdoor thermometer on a post",
+        "life-size chocolate knight model (solid, sweating, sagging and headless states; separate helmeted head)",
+        "chocolate material (glossy melting and dull set variants) and drip particles",
+        "snowy country road at night",
+        "snow-covered wooden barn (exterior + frosty interior with beams)",
+        "plain police helicopter with a searchlight, no insignia",
+        "heat-camera (thermal) screen look: blue-purple landscape with a white-orange hot spot",
+        "winter night HDRI (cold moonlight) with falling snow",
+        "frost, steam and breath-fog particles"
+       ],
+       "youtube_title": "He Stole a Chocolate Knight on the Coldest Night. His Heater Was Stuck On.",
+       "youtube_description": "A thief picks the coldest night of the year to steal a life-size chocolate knight, but his van's heater won't switch off. The cold he counted on gives him away in the end. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#heist",
+        "#chocolate"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 95,
+       "seconds": 39,
+       "cost": {
+        "credits": 523,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~523 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797452508
       }
      ],
      "videos": [],
@@ -6890,6 +6947,14 @@
        "at": 1797451144,
        "auto": true,
        "credits": 519,
+       "usd": 0.0
+      },
+      {
+       "kind": "script+budget",
+       "version": 2,
+       "at": 1797452508,
+       "auto": true,
+       "credits": 523,
        "usd": 0.0
       }
      ],
@@ -6932,6 +6997,14 @@
       [
        1797452300,
        "changes requested on script v1"
+      ],
+      [
+       1797452508,
+       "script v2 ready"
+      ],
+      [
+       1797452508,
+       "script v2 auto-approved within the monthly limits"
       ]
      ],
      "stage": "started",
@@ -6978,7 +7051,9 @@
      "story_gate_at": 1797451754
     }
    },
-   "queue": [],
+   "queue": [
+    "ep127"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 127,
