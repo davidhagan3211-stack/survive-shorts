@@ -451,7 +451,7 @@
   "ideas-1797426171-34": {
    "id": "ideas-1797426171-34",
    "kind": "ideas",
-   "status": "queued",
+   "status": "done",
    "reason": "asked",
    "note": "Today's other video is: The Lifeguard Who Banned Swimming; The Elevator Operator Who Stopped at Every Floor. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "created": 1797426171,
@@ -1736,6 +1736,76 @@
      "created": 1797411671,
      "slot": 0,
      "date": "2026-12-16"
+    },
+    "i110": {
+     "title": "The Baker Who Paid Rent in Bread to the Whole Street",
+     "hook": "A baker stood in a street full of landlords' doors, handing each one a warm loaf instead of money.",
+     "concept": "Rosa runs a tiny bakery and can't afford rent, so she finds an old clause in her lease: rent may be paid 'in goods of equal value'. The landlord, proud and stubborn, accepts a loaf at the first-of-month deadline because refusing would break the lease. By noon, other tenants on the street hear and copy her with their goods: a cobbler pays in shoes, a fishmonger in fish. By three, the landlord's office is stacked with shoes, fish and bread, and he can't pay his own mortgage bills with them. That night he is forced to open a market in the street to sell it all. Rosa's bakery is now the busiest stall in the new market, so he asks to rent HER shop front, and she charges him one loaf a day.",
+     "why": "Because the lease allows goods, Rosa pays in bread, because it works the others copy, because he's buried in stock he must sell, he builds a market, because the market needs her bakery, he ends up renting from her. The ending is the landlord's own rule coming back, and it is a surprise because we expect him to simply lose.",
+     "visuals": "Busy cobbled high street at dawn with shopfronts, bakery interior with ovens and warm light, landlord's cramped office filling with shoes and fish crates; pushcart of bread; moments: a loaf stamped with a receipt, a mountain of shoes in the office, the landlord behind a stall counter at night under string lights. Golden morning light turning to dusk lamps.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 82,
+     "id": "i110",
+     "status": "offered",
+     "created": 1797426202,
+     "slot": null,
+     "date": null
+    },
+    "i111": {
+     "title": "He Cut Every Ski Lift Queue by Selling Fake Fast Passes",
+     "hook": "A man in a lift-operator jacket stood at a snowy ski lift, stamping a glowing gold ticket on every skier's glove.",
+     "concept": "Ben operates a ski lift paid a bonus per 100 riders per hour. He announces that anyone with a gold stamp skips the queue. Everyone wants a stamp, so by noon the stamps are free for all and the 'fast lane' has a queue three times as long as the normal one. By three, nobody uses the normal lane, and he is stuck stamping with a sore arm while the old lane is empty. He changes the rule: gold stamp holders must wait, plain gloves skip. Skiers wipe off the stamps to jump the queue. Late afternoon, his lift hits a record rider count and he gets the bonus, because every skier is now in the plain lane he first started with.",
+     "why": "Because he pays bonus per rider, he invents a gold lane, because everyone wants it the queue is worse, because he flips the rule everyone washes off the stamps, so the original lane is back and he wins by accident of his own rule. Ending is the tidy irony that the cure was undoing his fix.",
+     "visuals": "Alpine ski resort, chairlift, snowy slopes with bright jackets, queue barriers, gloves with stamp; moments: a queue snaking around a mountain hut, skiers rubbing stamps in the snow, a counter board hitting 999. Bright sunny snow turning to pink sunset.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 71,
+     "id": "i111",
+     "status": "offered",
+     "created": 1797426202,
+     "slot": null,
+     "date": null
+    },
+    "i112": {
+     "title": "The Farmer Who Fenced the Whole Road to Stop Speeding",
+     "hook": "A farmer stood in the middle of a country road, building a fence straight across it with a hammer and a grin.",
+     "concept": "Walt's farm sits on a lane where drivers speed past his chickens. The county rule says a landowner may close a private lane if it is not a public road for 12 months, but the lane IS his. He closes it. By noon, drivers detour through the next village, which jams its single bridge. By three, the village mayor visits and offers him a speed camera, a crossing and a payment to reopen. He opens the gate but adds a toll: one egg per car. That evening the queue at his gate is two hundred cars long, and the whole county is now driving slowly past his coop, buying eggs, since the toll made every driver stop anyway.",
+     "why": "Because he owns the lane he closes it, because the village jams they bargain, because he takes tolls everyone must stop, so the speeding problem disappears and his eggs sell out. The ending is logical: stopping traffic was always going to slow it.",
+     "visuals": "Countryside lane with hedges, farm yard, chicken coop, small stone bridge, line of cars; moments: a fence across a road, a mayor in a suit knocking a gate, egg crates piled on a car roof. Warm hay-coloured afternoon, overcast on the jam.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 66,
+     "id": "i112",
+     "status": "offered",
+     "created": 1797426202,
+     "slot": null,
+     "date": null
+    },
+    "i113": {
+     "title": "The Airport Cleaner Who Found a Suitcase Nobody Claimed",
+     "hook": "At a midnight airport, a cleaner wheeled a lone suitcase around the baggage carousel for the ninety-ninth time.",
+     "concept": "Hana cleans the arrivals hall. Lost-luggage rule: any bag unclaimed for 30 days belongs to the finder, but only if it goes round the carousel under their name every day and is logged. So she logs it daily, and each night rides it herself to prove it is her item. By day ten, other staff mock her; by day twenty, passengers photograph the carousel and a rumour spreads that it's a famous bag. By day thirty she gets the bag, opens it, and finds it full of her own uniform spares, because it was the airline's own spare staff bag that someone mislabelled. She was the one who lost it in the first place.",
+     "why": "Because the rule demands daily logging she circles it, because she keeps logging it people notice, because the 30 days end she opens it, because it holds her own lost uniform she realises it was hers all along. A gentle irony ending, if a bit soft.",
+     "visuals": "Empty night airport arrivals hall, baggage carousel, floor polisher cart, departure boards; moments: cleaner riding the carousel, passengers photographing a bag, a calendar of crossed days; cold fluorescent light with a blue night window.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 58,
+     "id": "i113",
+     "status": "offered",
+     "created": 1797426202,
+     "slot": null,
+     "date": null
+    },
+    "i114": {
+     "title": "The Museum Guard Who Moved One Painting an Inch a Day",
+     "hook": "A museum guard crept up to a giant painting at closing time and nudged its frame one inch to the left.",
+     "concept": "Pete guards a museum and is bored. He bets his coworker a month of lunches that nobody will notice if he moves a painting an inch daily. By week two the painting is a foot along the wall, and a visitor swears the artwork looks different. By week four it has reached the wall's corner and is about to turn the corner into the gift shop. On the final day the director arrives to unveil the 'new layout' that visitors have been praising online for moving art, and credits it to a design firm. Pete's painting lands exactly where the designers had planned for a year, so the director gives him the credit, and he loses the bet because someone DID notice: the director, who thanks him.",
+     "why": "Because of a bet he moves it slightly, because people drift past they don't notice, because it ends in the planned spot the director notices, so he loses a bet he technically won in the real world. Ending twists the bet's meaning.",
+     "visuals": "Grand museum gallery with parquet floor, big gilt-framed painting, velvet rope, gift shop, ladder; moments: a tape measure marking an inch, a visitor squinting at the wall, director on a podium with a ribbon. Soft gallery spotlights, night guard torchlight.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 52,
+     "id": "i114",
+     "status": "offered",
+     "created": 1797426202,
+     "slot": null,
+     "date": null
     }
    },
    "batches": [
@@ -2020,6 +2090,21 @@
      "slot": 0,
      "date": "2026-12-16",
      "closed": "you picked #1"
+    },
+    {
+     "id": "ideas-1797426171-34",
+     "ids": [
+      "i110",
+      "i111",
+      "i112",
+      "i113",
+      "i114"
+     ],
+     "at": 1797426202,
+     "reason": "asked",
+     "sent_at": 1797426202,
+     "slot": null,
+     "date": null
     }
    ],
    "episodes": {
@@ -6059,7 +6144,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-16",
-   "counter": 109,
+   "counter": 114,
    "ledger": [
     {
      "ep": "ep12",
