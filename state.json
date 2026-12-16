@@ -6808,7 +6808,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "producing",
+     "status": "saved",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -6905,6 +6905,10 @@
       [
        1797451170,
        "stage started"
+      ],
+      [
+       1797451754,
+       "story gate failed: parked in drafts, nothing spent"
       ]
      ],
      "stage": "started",
@@ -6946,11 +6950,13 @@
        "pass": false,
        "at": 1797451548
       }
-     ]
+     ],
+     "story_gate": "Story gate: 72/100 (bar 75; reviews [72, 72, 72]) after one correction and one alternative concept. Failed: stakes, logic, clarity.\n- script: \"The Great Chocolate Statue Heist\" 72\n- correction: \"The Great Chocolate Statue Heist\" 72\n- stakes: Nothing says he's in danger or why the heater matters by ~6 s. 'It was a freezing night' reads as comfort, and the stakes (the knight melting, getting caught) only appear later. | The stakes are never stated. 'It was a freezing night, so he drove home with the heater on' reads as a cosy detail. Noth\n- logic: The knight melts but is gone entirely, which strains belief. The fair is 10 km away, so a trail that 'ran back to the fair' needs a continuous chocolate stream along the whole route. Clean-swept 10 km in one night on a tractor is a stretch. A police car arriving at dawn from a clean road is fine, bu\n- clarity: The key discovery that the knight is gone is shown only in a visual (shot 11, empty van). The narration line there is 'Behind him, a brown trail...', which doesn't match the picture. Nothing tells the viewer he realises the knight melted or why he sweeps. Silent viewers would miss why the road is cl",
+     "story_gate_at": 1797451754
     }
    },
    "queue": [],
-   "active": "ep127",
+   "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 127,
    "ledger": [
