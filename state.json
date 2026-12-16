@@ -486,7 +486,7 @@
    "id": "script-ep121-1",
    "kind": "script",
    "ep": "ep121",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797431352,
    "owner": "49787887176",
@@ -6450,11 +6450,79 @@
     "ep121": {
      "id": "ep121",
      "idea": "i118",
-     "title": "The Museum Night Guard Who Hid in His Own Exhibit",
-     "status": "researching",
-     "scripts": [],
+     "title": "The Guard Who Hid in the Armour",
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Guard Who Hid in the Armour",
+       "logline": "A night guard paid $500 per arrest has made none in three years, so he hides inside a suit of armour to ambush a burglar. A thief steals the armour, the priciest piece, with the guard inside, and trips a silent police alarm. The guard hears the thief radio that four men wait in the van, so he stays still. The thief carries him to the van, the police arrive, and five arrests pay $2,500, delivered by the thief himself.",
+       "narration": "A museum guard stood frozen inside a suit of armour. The museum paid him five hundred dollars per arrest. Three years, zero arrests. So Ben hid inside to ambush a thief. At midnight, one crept in. He ignored the paintings and took the armour, the priciest piece. Lifting it set off a silent police alarm. The thief radioed, \"Four men are waiting in the van.\" Ben kept still. By one, the thief carried him out to the van. Ben lifted his visor as the police arrived. Five arrests. Twenty-five hundred dollars. Delivered by the thief.",
+       "voice_text": "[deadpan] A museum guard stood frozen inside a suit of armour. The museum paid him five hundred dollars per arrest. Three years, zero arrests. So Ben hid inside to ambush a thief. [pause] At midnight, one crept in. He ignored the paintings and took the armour, the priciest piece. Lifting it set off a silent police alarm. [whispers] The thief radioed, \"Four men are waiting in the van.\" [deadpan] Ben kept still. [pause] By one, the thief carried him out to the van. Ben lifted his visor as the police arrived. Five arrests. Twenty-five hundred dollars. [pause] Delivered by the thief.",
+       "plan": [
+        "on 'A museum guard stood frozen': FRAME 0, dark moonlit gallery, a knight's armour on a plinth, close on the helmet slit where two wide eyes blink, camera slow push-in, caption 'FROZEN', sound: quiet museum hum",
+        "on 'The museum paid him': medium, Ben in guard uniform at the museum desk, a cash box and a sign 'ARREST $500' fully in frame, he taps it and nods, camera push, caption '$500', sound: coin clink",
+        "on 'Three years, zero arrests': insert, a wall calendar with 3 years of crossed-out days and a big '0' on a chart, Ben slumps with a flat mouth, camera pan down, caption 'ZERO', sound: a clock ticking",
+        "on 'So Ben hid inside': overhead, Ben climbs into the open armour, closes the visor, camera orbit, sound: metal creak and clank",
+        "on 'to ambush a thief': close, Ben's eyes through the visor, narrowed and determined, handcuffs raised in a mitten, caption 'AMBUSH', sound: quiet breath",
+        "on 'At midnight, one crept in': wide, long dark hall, a masked thief tiptoes in with a torch beam sweeping the paintings, moon through tall windows, camera track beside him, caption 'MIDNIGHT', sound: soft footsteps, a floorboard creak",
+        "on 'He ignored the paintings': medium, the thief walks past the paintings, stops and stares at the armour, torch lights it, eyes wide, camera push on his face, sound: a quiet gasp",
+        "on 'took the armour, the priciest piece': insert, a small plaque 'PRICELESS' in frame, thief hugs the armour and tips it onto a trolley, helmet wobbles, camera low angle, caption 'PRICEY', sound: metal scrape",
+        "on 'Lifting it set off a silent police alarm': close, the plinth sensor flashes red, cut to the police station, a red light blinks on a desk and a cop looks up, camera whip pan, caption 'SILENT ALARM', sound: a soft electronic blip",
+        "on 'The thief radioed': medium, the thief pushes the trolley, a radio at his mouth, warm red light on his face, camera track, sound: radio crackle",
+        "on 'Four men are waiting in the van': close on Ben's eyes in the visor, they widen, then a small greedy smile, camera extreme close-up, caption 'FOUR MORE', sound: a quiet gulp",
+        "on 'By one, the thief carried him out': wide, thief wheels the armour out the side door into a cold blue night, van parked with four masked men leaning out, camera crane back, caption '1 A.M.', sound: wheels rattle, door clang",
+        "on 'Ben lifted his visor as the police arrived': low angle, the visor snaps up, Ben holds handcuffs high, blue and red lights flash across the thief's shocked face, three police cars skid in, camera orbit, sound: sirens, tyres screech",
+        "on 'Five arrests': overhead, all five in handcuffs lined up beside the van, Ben standing proud in his armour, camera push, caption '5 ARRESTS', sound: handcuff clicks",
+        "on 'Twenty-five hundred dollars. Delivered by the thief.': medium, Ben tucks a stack of cash into his armour, the thief glares from the police car window, camera slow push, caption '$2,500', sound: a cash register ding, then a calm night wind, 1.5 s hold"
+       ],
+       "assets_needed": [
+        "museum gallery interior with tall windows",
+        "suit of knight armour with opening visor",
+        "display plinth with sensor light",
+        "framed paintings",
+        "museum desk with cash box",
+        "guard uniform and cap for stickman",
+        "thief mask and torch",
+        "hand trolley",
+        "cargo van with open door",
+        "police cars with flashing lights",
+        "police station desk with alarm light",
+        "night sky with cold blue moon HDRI",
+        "handcuffs",
+        "sound effects: museum hum, metal clank, radio crackle, sirens, tyre screech, cash register"
+       ],
+       "youtube_title": "The Guard Who Hid in a Suit of Armour (and Got Carried to the Police)",
+       "youtube_description": "A night guard paid per arrest hid inside a suit of armour, and the thief carried him straight to the gang. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#storytime",
+        "#stickman",
+        "#animation",
+        "#funnystory"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 95,
+       "seconds": 39,
+       "cost": {
+        "credits": 537,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~537 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797431412
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797431412,
+       "auto": true,
+       "credits": 537,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797431352,
@@ -6465,11 +6533,21 @@
       [
        1797431352,
        "idea selected"
+      ],
+      [
+       1797431412,
+       "script v1 ready"
+      ],
+      [
+       1797431412,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep121"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 121,
