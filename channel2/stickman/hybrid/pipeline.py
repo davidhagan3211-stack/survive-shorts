@@ -105,7 +105,7 @@ def send(out):
     rep = json.loads((o / "report.json").read_text()) if (o / "report.json").exists() else {}
     cap = (f"🗝️ MINUTE MAYHEM · PRIVATE demo (nothing published)\nThe Snowplough Driver · hybrid, narrated, no music\n"
            f"Story gate: {'PASS' if sg.get('pass') else 'FAIL, overridden by the owner for this demo'} ({sg.get('score', '?')}/100)\n"
-           f"Final gate: {'PASS' if g.get('pass') else 'FAIL'} ({g.get('creative_score', '?')}/100, bar 75)")
+           f"Final gate: {'PASS' if g.get('pass') else 'FAIL'} ({g.get('creative_score', '?')}/100, bar {g.get('min_score', 60)})")
     v = o / "video.mp4"
     if v.stat().st_size > 48_000_000:          # Telegram bots can send at most 50 MB: a lighter copy for review only
         import subprocess

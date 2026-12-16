@@ -1,6 +1,6 @@
 """Story first (owner, 2026-12-15): "fix the underlying storytelling problem, not the quality gate".
 
-The hybrid script is judged by the SAME pre-production story gate (3 independent reviews, median, bar 75, unchanged)
+The hybrid script is judged by the SAME pre-production story gate (3 independent reviews, median, bar 60 since 2026-12-16, owner)
 BEFORE the expensive storyboard is built, so Claude Code only spends its long write pass on a story that deserves it.
 Bounded, never a loop:
   1. the script -> gate
@@ -38,8 +38,9 @@ def script_story(s):
 
 def reasons(v):
     """The gate's rejection as the writer's to-do list."""
-    out = [f"THE PRE-PRODUCTION STORY GATE REJECTED THIS STORY: {v.get('score')}/100 (bar 75, never lowered; reviews "
-           f"{v.get('scores')}). Failed checks: {', '.join(v.get('hard_fails', [])) or 'none, but the score is too low'}.",
+    out = [f"THE PRE-PRODUCTION STORY GATE REJECTED THIS STORY: {v.get('score')}/100 (bar 60; reviews "
+           f"{v.get('scores')}). Failed checks: {', '.join(v.get('hard_fails', [])) or 'none, but the score is too low'}"
+           f"{'; weaknesses: ' + ', '.join(v['weaknesses']) if v.get('weaknesses') else ''}.",
            "You MUST resolve every point below in the STORY itself (the rule, the motive, a fact planted early, an "
            "escalation step, the ending), not by rewording or by arguing with the reviewers. If the reviewers find holes "
            "in the MECHANISM (why X causes Y), do not patch it with more facts: rebuild the mechanism around the same "
@@ -106,7 +107,7 @@ def loop(ai, c, cfg, e, idea, log=print, prior=None):
 
 def why_text(res):
     v = res["verdict"]
-    lines = [f"Story gate: {v.get('score')}/100 (bar 75; reviews {v.get('scores')}) after one correction and one "
+    lines = [f"Story gate: {v.get('score')}/100 (bar 60; reviews {v.get('scores')}) after one correction and one "
              f"alternative concept. Failed: {', '.join(v.get('hard_fails', [])) or 'score too low'}."]
     lines += [f"- {a['label']}: \"{a['title']}\" {a['score']}" for a in res["attempts"]]
     lines += [f"- {k}: {r[:300]}" for k, r in (v.get("reasons") or {}).items()]
@@ -167,7 +168,7 @@ def main(argv):
                          f"({mark['score']})")
             out.append(("send", f"📝 Story gate: \"{old}\" was rejected (weak cause and effect, even after one "
                                 f"correction), so the studio wrote one alternative concept instead: \"{s['title']}\" "
-                                f"passed ({mark['score']}/100, bar 75). Production continues.", None))
+                                f"passed ({mark['score']}/100, bar 60). Production continues.", None))
         else:
             st.event(ep, f"story gate: corrected script passed ({mark['score']})")
     st.txn(f, f"studio: {eid} story loop")

@@ -189,7 +189,7 @@ def hybrid_prompt(eid, gate_file=""):
     if gate_file and Path(gate_file).exists():
         v = json.loads(Path(gate_file).read_text())
         task = (f"REWRITE `{d}/shots.json` (and sets.js if needed): the pre-production story gate rejected it "
-                f"({v.get('score')}/100, bar 75; failed checks: {', '.join(v.get('hard_fails', [])) or 'none, score too low'}). "
+                f"({v.get('score')}/100, bar 60; failed checks: {', '.join(v.get('hard_fails', [])) or 'none, score too low'}). "
                 f"Fix exactly what the reviewers name; you may change the narration (70-95 words) and shots. The "
                 f"reviewers said:\n{json.dumps(v.get('reasons', {}), ensure_ascii=False)}\n{str(v.get('notes', ''))[:3000]}")
     elif rev and (ROOT / d / "shots.json").exists():

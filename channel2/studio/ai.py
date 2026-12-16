@@ -406,19 +406,25 @@ _VERDICT = {"type": "object", "properties": {
 STORY_GATE_SCHEMA = {"type": "object", "properties": {"verdict": _VERDICT}, "required": ["verdict"]}
 IDEA_GATE_SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items": {"type": "object", "properties": {
     "index": {"type": "integer"}, **_VERDICT["properties"]}, "required": ["index"] + _VERDICT["required"]}}}, "required": ["verdicts"]}
-GATE_MIN = 75
+GATE_MIN = 60          # owner 2026-12-16: 60 for Stick Happens (was 75); minor creative weaknesses don't block
+# Only these checks block (a genuinely incoherent story: the events don't follow, or a viewer can't tell what
+# happened). The others are WEAKNESSES: reported and fixed in the one correction, never blocking on their own.
+# Broken renders, missing audio, copyright (licensed assets only) and technical defects block in the final gate.
+BLOCKING_CHECKS = ["logic", "clarity"]
 
 
 def gate_verdict(v, min_score=GATE_MIN):
-    """The pass decision is made HERE, never by the model's own 'pass': every check ok (hard fails), the reviewer
-    would watch it, and the score reaches the bar. A high score never overrides a failed check."""
-    fails = [k for k in GATE_CHECKS if not (v.get("checks", {}).get(k) or {}).get("ok")]
+    """The pass decision is made HERE, never by the model's own 'pass': no blocking check failed (hard fails) and
+    the score reaches the bar. A high score never overrides a hard fail; a weakness alone never blocks."""
+    failed = [k for k in GATE_CHECKS if not (v.get("checks", {}).get(k) or {}).get("ok")]
     if not (v.get("would_watch") or {}).get("ok"):
-        fails.append("would_watch")
+        failed.append("would_watch")
+    fails = [k for k in failed if k in BLOCKING_CHECKS]
     score = int(v.get("score") or 0)
     return {"pass": not fails and score >= min_score, "hard_fails": fails, "score": score,
+            "weaknesses": [k for k in failed if k not in BLOCKING_CHECKS],
             "problems": list(v.get("problems") or []), "salvageable": v.get("premise_salvageable", True),
-            "notes": v.get("notes", ""), "reasons": {k: (v.get("checks", {}).get(k) or v.get(k) or {}).get("note", "") for k in fails}}
+            "notes": v.get("notes", ""), "reasons": {k: (v.get("checks", {}).get(k) or v.get(k) or {}).get("note", "") for k in failed}}
 
 
 
@@ -430,9 +436,11 @@ def combine_verdicts(vs, min_score=GATE_MIN):
     med = scores[len(scores) // 2] if len(scores) % 2 else (scores[len(scores) // 2 - 1] + scores[len(scores) // 2]) / 2
     keys = GATE_CHECKS + ["would_watch"]
     fails = [k for k in keys if sum(k in x["hard_fails"] for x in one) * 2 > len(one)]
-    reasons = {k: " | ".join(x["reasons"][k] for x in one if k in x["reasons"]) for k in fails}
+    weak = [k for k in keys if sum(k in x["weaknesses"] for x in one) * 2 > len(one)]
+    reasons = {k: " | ".join(x["reasons"][k] for x in one if k in x["reasons"]) for k in fails + weak}
     salv = sum(1 for x in one if x["salvageable"]) * 2 > len(one)        # most reviewers think the premise can work
-    return {"pass": not fails and med >= min_score, "hard_fails": fails, "score": med, "scores": [x["score"] for x in one],
+    return {"pass": not fails and med >= min_score, "hard_fails": fails, "weaknesses": weak, "score": med,
+            "scores": [x["score"] for x in one],
             "salvageable": salv, "problems": [p for x in one for p in x["problems"]],
             "notes": "\n".join(f"Review {i + 1} ({x['score']}): {x['notes']}" for i, x in enumerate(one)),
             "reasons": reasons, "reviews": one}
@@ -543,7 +551,7 @@ class ClaudeAI:
 
     def concepts(self, c, cfg, note="", rounds=2):
         """Hybrid (owner 2026-12-16): the WRITER pitches 10 different concepts; a separate REVIEWER (its own Claude
-        call, the story gate in idea mode, bar 75) judges each one and names its problems. Weak concepts are rejected
+        call, the story gate in idea mode, bar 60) judges each one and names its problems. Weak concepts are rejected
         here, before any script. A second batch of 10 only if none passed, told what was wrong. Returns every
         reviewed concept, passing ones first, best reviewer score first."""
         out = []

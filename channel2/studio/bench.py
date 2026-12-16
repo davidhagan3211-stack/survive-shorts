@@ -1,7 +1,7 @@
 """Text-only story benchmark (owner, 2026-12-16): no voice, no render, no publishing, nothing written to the studio
 state. 10 new concepts from the writer -> the independent reviewer judges each (problems, premise salvageable, score)
 -> scripts for every concept that passed (at least the top 3 by reviewer score, at most 5) -> the full story gate
-(3 reviews, median, bar 75) on each script, one correction only when the reviewers call the premise salvageable.
+(3 reviews, median, bar 60) on each script, one correction only when the reviewers call the premise salvageable.
 
     STUDIO_STATE_FILE=state.json python3 channel2/studio/bench.py OUT_DIR
 """
@@ -43,7 +43,7 @@ def main(out):
                   f"{'' if r.get('salvageable', True) else ', premise unsalvageable'}",
                   f"   - Q: {x.get('question')}", f"   - {x['concept']}"]
         lines += [f"   - problem: {p}" for p in r.get("problems", [])[:4]]
-    lines += ["", "## Scripts + story gate (3 reviews, median, bar 75)", ""]
+    lines += ["", "## Scripts + story gate (3 reviews, median, bar 60)", ""]
     for row in res["scripts"]:
         for tag, s, v in (("v1", row["script"], row["verdict"]),
                           ("corrected", row.get("corrected"), row.get("corrected_verdict"))):

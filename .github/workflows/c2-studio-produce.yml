@@ -382,7 +382,7 @@ jobs:
               python3 - out/story_gate.json > "$RUNNER_TEMP/why.txt" <<'PY'
           import json, sys
           v = json.load(open(sys.argv[1]))
-          print(f"Story gate on the storyboard: {v.get('score')}/100 (bar 75; reviews {v.get('scores')}) after 1 correction. "
+          print(f"Story gate on the storyboard: {v.get('score')}/100 (bar 60; reviews {v.get('scores')}) after 1 correction. "
                 f"Failed: {', '.join(v.get('hard_fails', [])) or 'score too low'}.")
           for k, r in (v.get("reasons") or {}).items():
               print(f"- {k}: {r[:300]}")
@@ -459,7 +459,7 @@ jobs:
           name: studio-video-${{ inputs.ep }}-v${{ inputs.version }}
           path: out/
           retention-days: 90
-      - name: Final quality gate (technical checks + independent Claude review; 75/100; decides auto-publishing)
+      - name: Final quality gate (technical checks + independent Claude review; 60/100; decides auto-publishing)
         if: steps.w.outputs.stop != '1' && steps.sf.outputs.stop != '1' && env.stop != '1'
         run: |
           set +e

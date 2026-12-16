@@ -71,7 +71,8 @@
     "_doc": "eleven_v3 bills about 1 credit per character of text. Plates (free CPU generator), rendering (free GitHub Actions minutes, public repo) and Claude (your existing subscription token) cost no extra money."
    },
    "quality_gate": {
-    "min_creative_score": 75,
+    "min_creative_score": 60,
+    "_min_doc": "owner 2026-12-16: 60 for Stick Happens (was 75). Technical, factual and composition problems (broken renders, missing audio, unlicensed assets) still block.",
     "duration_s": [
      45,
      80

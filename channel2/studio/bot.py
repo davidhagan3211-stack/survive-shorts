@@ -1797,7 +1797,7 @@ def gate_lines(g):
     probs = [f"- {x}" for x in (g.get("technical_problems") or []) + (g.get("fact_problems") or []) +
              (g.get("creative_problems") or [])][:8]
     if "creative_score" in g:
-        probs.append(f"- creative score {g['creative_score']}/100 (needs {g.get('min_score', 75)})")
+        probs.append(f"- creative score {g['creative_score']}/100 (needs {g.get('min_score', 60)})")
     return "\n".join(probs) or "- no report from the checks"
 
 

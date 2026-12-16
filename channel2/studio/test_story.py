@@ -51,7 +51,7 @@ assert not r["ok"] and len(r["attempts"]) == 2 and not any(c[0] == "script" and 
 u = dict(v(50, ["premise"]), salvageable=False)                 # an unsalvageable premise: abandoned, no rewrite
 ai, r = run([u, v(80)])
 assert r["ok"] and r["idea"]["title"] == "Alt" and [a["label"] for a in r["attempts"]] == ["script", "alternative"]
-# a high score never overrides a failed check; 75 stays the bar (computed by ai.combine_verdicts, unchanged)
+# a high score never overrides a failed check; the bar is computed by ai.combine_verdicts (60 since 2026-12-16)
 ai, r = run([v(90, ["payoff"]), v(70), v(74), v(80, ["logic"])])
 assert not r["ok"] and len(r["attempts"]) == 4
 ai = Fake([v(78)])                                   # a storyboard rejection: straight to the story editor

@@ -176,9 +176,9 @@ def test_hybrid():
               "concept": "A boy builds an ice bridge to beat a race.", "why": "Reversal ending.", "visuals": "Frozen river.",
               "cost": "~600 credits, $0", "score": 90} for k in range(10)]
     ok = {"ok": True, "note": "n"}
-    def verdict(i):                     # concepts 5, 6 and 8 pass; the rest fail on premise
+    def verdict(i):                     # concepts 5, 6 and 8 pass; the rest fail on logic (incoherent)
         good_ = i in (5, 6, 8)
-        return {"index": i, "checks": {k: ok if good_ or k != "premise" else {"ok": False, "note": "dull"} for k in GATE_CHECKS},
+        return {"index": i, "checks": {k: ok if good_ or k != "logic" else {"ok": False, "note": "incoherent"} for k in GATE_CHECKS},
                 "would_watch": ok if good_ else {"ok": False, "note": "no"}, "score": 70 + i, "notes": "n",
                 "problems": [] if good_ else ["premise: a pay dispute nobody cares about"], "premise_salvageable": good_}
     seen.clear()
@@ -212,10 +212,13 @@ def test_story_gate_verdict():
     import ai as A
     good = {"checks": {k: {"ok": True, "note": ""} for k in A.GATE_CHECKS}, "would_watch": {"ok": True, "note": ""}, "score": 82, "notes": ""}
     assert A.gate_verdict(good)["pass"]
-    bad = json.loads(json.dumps(good)); bad["checks"]["payoff"] = {"ok": False, "note": "no reversal"}; bad["score"] = 97
-    v = A.gate_verdict(bad); assert not v["pass"] and v["hard_fails"] == ["payoff"]
-    low = json.loads(json.dumps(good)); low["score"] = 74; assert not A.gate_verdict(low)["pass"]
-    nw = json.loads(json.dumps(good)); nw["would_watch"]["ok"] = False; assert not A.gate_verdict(nw)["pass"]
+    bad = json.loads(json.dumps(good)); bad["checks"]["logic"] = {"ok": False, "note": "incoherent"}; bad["score"] = 97
+    v = A.gate_verdict(bad); assert not v["pass"] and v["hard_fails"] == ["logic"]
+    low = json.loads(json.dumps(good)); low["score"] = 59; assert not A.gate_verdict(low)["pass"]
+    # owner 2026-12-16: minor creative weaknesses (payoff, would_watch, ...) never block on their own; bar 60
+    nw = json.loads(json.dumps(good)); nw["would_watch"]["ok"] = False; nw["checks"]["payoff"]["ok"] = False
+    nw["score"] = 61; v = A.gate_verdict(nw)
+    assert v["pass"] and v["hard_fails"] == [] and set(v["weaknesses"]) == {"payoff", "would_watch"}
 
     class Fake:
         calls = 0
@@ -246,10 +249,12 @@ def test_combine_verdicts():
         return x
     c = A.combine_verdicts([v(64, "logic"), v(78), v(81)])          # one outlier review cannot fail it
     assert c["pass"] and c["score"] == 78 and c["hard_fails"] == [] and c["scores"] == [64, 78, 81]
-    c = A.combine_verdicts([v(90, "payoff"), v(88, "payoff"), v(95)])  # a majority fail always fails
-    assert not c["pass"] and c["hard_fails"] == ["payoff"] and "bad payoff" in c["reasons"]["payoff"]
-    c = A.combine_verdicts([v(74), v(72), v(99)])                    # one generous review cannot pass it
-    assert not c["pass"] and c["score"] == 74
+    c = A.combine_verdicts([v(90, "clarity"), v(88, "clarity"), v(95)])  # a majority blocking fail always fails
+    assert not c["pass"] and c["hard_fails"] == ["clarity"] and "bad clarity" in c["reasons"]["clarity"]
+    c = A.combine_verdicts([v(70, "payoff"), v(66, "payoff"), v(95)])  # a weakness is reported, not blocking
+    assert c["pass"] and c["weaknesses"] == ["payoff"] and "bad payoff" in c["reasons"]["payoff"]
+    c = A.combine_verdicts([v(59), v(55), v(99)])                    # one generous review cannot pass it
+    assert not c["pass"] and c["score"] == 59
 
 
 test_combine_verdicts()
