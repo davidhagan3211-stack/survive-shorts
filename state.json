@@ -6822,7 +6822,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "producing",
+     "status": "saved",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -7009,6 +7009,10 @@
       [
        1797452510,
        "production v1 dispatched"
+      ],
+      [
+       1797452994,
+       "story gate failed: parked in drafts, nothing spent"
       ]
      ],
      "stage": null,
@@ -7051,12 +7055,12 @@
        "at": 1797451548
       }
      ],
-     "story_gate": "Story gate: 72/100 (bar 75; reviews [72, 72, 72]) after one correction and one alternative concept. Failed: stakes, logic, clarity.\n- script: \"The Great Chocolate Statue Heist\" 72\n- correction: \"The Great Chocolate Statue Heist\" 72\n- stakes: Nothing says he's in danger or why the heater matters by ~6 s. 'It was a freezing night' reads as comfort, and the stakes (the knight melting, getting caught) only appear later. | The stakes are never stated. 'It was a freezing night, so he drove home with the heater on' reads as a cosy detail. Noth\n- logic: The knight melts but is gone entirely, which strains belief. The fair is 10 km away, so a trail that 'ran back to the fair' needs a continuous chocolate stream along the whole route. Clean-swept 10 km in one night on a tractor is a stretch. A police car arriving at dawn from a clean road is fine, bu\n- clarity: The key discovery that the knight is gone is shown only in a visual (shot 11, empty van). The narration line there is 'Behind him, a brown trail...', which doesn't match the picture. Nothing tells the viewer he realises the knight melted or why he sweeps. Silent viewers would miss why the road is cl",
-     "story_gate_at": 1797451754
+     "story_gate": "Story gate on the storyboard: 62/100 (bar 75; reviews [58, 62, 62]) after 1 correction. Failed: stakes, logic, escalation, clarity, would_watch.\n- stakes: \"Melted meant worthless\" doesn't arrive until line 7, about 14 s in. By ~6 s the viewer only knows the statue must stay cold. Why it's valuable and why the police chase him are never stated. | 'Melted meant worthless' only arrives at line 7, after the heater problem. Why he stole it and what he gain\n- logic: A heater stuck on \"even with the engine off\" has no cause. The obvious fix is never raised: open the windows or doors at -10. The barn is \"frosty\", yet the van's vents \"still blast\" in it, so the barn should warm up and the knight shouldn't set. The ending gives the thief away with the warm barn, bu\n- escalation: The sequence is heater stuck, then melting, then head off. These are one problem getting worse, but the helicopter is mentioned once and then disappears for the whole middle. The head falling off doesn't escalate stakes, because the knight is fixed in one line (\"It set again\"). | Heater, melting hea\n- clarity: Confusing points: why the helicopter is chasing him, how the head is reattached (\"It set again\" doesn't show a repair), and where the heat in the barn comes from. With the sound off the heat-camera shot works, but the \"stuck heater\" cause would not read. | Muted, a viewer wouldn't know why police ar\n- would_watch: I would watch for the first ten seconds. The logic gaps (open a window, the barn was frosty ",
+     "story_gate_at": 1797452994
     }
    },
    "queue": [],
-   "active": "ep127",
+   "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 127,
    "ledger": [
