@@ -1,6 +1,6 @@
 # Studio AI checks with real Claude (the existing CLAUDE_CODE_OAUTH_TOKEN plan; no paid service, no Telegram, no
 # production, no voice, no render). story: the story-first loop (channel2/studio/story.py, owner 2026-12-15) in --dry
-# mode on the two scripts that failed the story gate (ep92, ep95), on a READ-ONLY copy of the studio state.
+# mode on ep92/ep95 (2026-12-15), then bench.py (2026-12-16): 10 new concepts, text only, READ-ONLY state copy.
 # (The earlier reproduce/e2e checks of 2026-12-07 are in git history.) Run 2: rebuild-not-patch corrections, ranked alternative.
 name: c2-studio-aitest
 on:
@@ -11,30 +11,24 @@ on:
 permissions:
   contents: read
 jobs:
-  story:
+  bench:                      # owner 2026-12-16: text-only benchmark of 10 new concepts (no voice, render or publish)
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix: {ep: [ep92, ep95]}
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: npm install -g @anthropic-ai/claude-code
-      - name: Story loop (dry; the state is a local copy, nothing is written back)
+      - name: Benchmark (read-only copy of the state; nothing is written back)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          set +e -uo pipefail
+          set -euo pipefail
           git fetch -q origin studio-state && git show origin/studio-state:state.json > "$RUNNER_TEMP/state.json"
-          python3 channel2/studio/test_story.py || exit 1
+          python3 channel2/studio/test_story.py && python3 channel2/studio/test_ai.py
           export STUDIO_STATE_FILE="$RUNNER_TEMP/state.json" TELEGRAM_BOT_TOKEN= STUDIO_BOT_TOKEN= TELEGRAM_CHAT_ID=0
-          mkdir -p res
-          python3 channel2/studio/story.py "${{ matrix.ep }}" --dry res 2>&1 | tee res/log.txt; rc=${PIPESTATUS[0]}
-          echo "story loop exit $rc (0 pass, 1 fail, 75 Claude limit)"
-          [ "$rc" = 0 ] || [ "$rc" = 1 ]
+          python3 channel2/studio/bench.py res
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "story-${{ matrix.ep }}", path: res/, retention-days: 14}
+        with: {name: story-bench, path: res/, retention-days: 30}

@@ -25,12 +25,21 @@ For every check answer ok true/false with one short, specific note (quote the li
 - escalation: does the problem genuinely grow at least twice?
 - payoff: is the ending a satisfying reversal or irony that rewards watching to the end?
 - clarity: would a viewer understand it fully on one watch (and follow the pictures with the sound off)?
-- visuals: do the shots use detailed environments, vehicles and varied perspectives like the references (in idea mode: could they)?
+- visuals: do the shots use detailed environments, objects or vehicles that carry the story, and varied perspectives like the references (in idea mode: could they)?
 - audio: does the planned music/sound suit the story (in idea mode: answer true unless the idea needs something we cannot do)?
 - would_watch: would YOU choose to watch this to the end and send it to a friend? (true/false + why)
 
 Then give score 0-100 (honest, spread: 75 = a story the owner would genuinely choose to watch) and notes: the 1-3
-changes that would most improve it. In idea mode, give one verdict per idea (index 1-5) with the same checks; no idea
-has to pass.
+changes that would most improve it.
+
+You are the CRITIC, not the writer: your main output is the specific problems, not the number. problems = every
+concrete problem you found, one per item, each as: the exact line or beat (quoted), what goes wrong for a viewer
+(e.g. the "why didn't they just...?" question it raises, the moment attention drops, the step that does not follow),
+and the direction of a fix. No vague items ("could be stronger"). An empty list only when there is truly nothing.
+premise_salvageable = false when the PREMISE itself is the problem (boring, illogical at its core, a used-up pattern
+the owner banned: workplace or money disputes, mayors and bosses, revenge, someone replaced by technology); then no
+rewrite can save it and it will be abandoned. true when the premise is strong and the problems are in the execution.
+
+In idea mode, give one verdict per idea, for EVERY index given, with the same checks; no idea has to pass.
 
 Return only the structured output you are given.

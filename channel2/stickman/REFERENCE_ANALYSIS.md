@@ -142,3 +142,25 @@ cards.
 4. A new shot every 1.5-2.5 s, each matching the words spoken, with varied perspectives. Captions of 1-3 words with
    one yellow keyword.
 5. A pre-production story gate before any render (see `hybrid/PROPOSAL.md`).
+
+## 11. Why the STORIES are entertaining (owner request 2026-12-16; read with sections 1, 2 and 9)
+
+The animation is simple; the stories carry the videos. What each one does:
+- **v1 roller coaster: an invention under pressure.** Central question: *will the loop work before opening day?* The
+  danger is physical and visible (the crushed test dummy); a rival raises the stakes; every fix causes the next
+  problem (the lazy curve, the squeezed loop); the payoff is a perfect circle. Inventing + racing a deadline + a rival.
+- **v2 garbage truck: an impossible challenge with a score.** *Can one man beat a crew of three?* A counter on screen,
+  a race, absurd physical comedy (driving from the side of the truck), and a reversal (the crew's "For Sale" sign).
+- **v3 and v4: a con seen from both sides.** *How long can this scam last?* One plain rule ("whoever hits from
+  behind takes the blame") is exploited step by step, each crash bigger, and the irony lands on the trickster's own
+  greed ("buys a nicer car just to crash that one too").
+
+What they share, and what our failed stories lacked:
+1. The situation is extraordinary AND physical: a loop, a race, a crash. Never an argument about pay.
+2. One central question is planted in the first seconds, and the ending answers it.
+3. A visible measure of progress (a counter, a deadline, a test dummy, a crash count) lets a muted viewer follow.
+4. Each development is a new physical event caused by the last one, not a new line of dialogue or a new fee.
+5. The protagonist's own cleverness or greed produces the reversal.
+6. The jobs in them (inventor, bin man, driver) are costumes; the conflict is the challenge, the race or the con.
+Our rejected stories (towing fees, rent in bread, a mayor painting roads, a lifeguard's bonus) inverted this: the
+engine was a money rule, the consequences were transactions, and nothing physical escalated.

@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-from ai import ClaudeAI, ClaudeLimit, gate_verdict  # noqa: E402
+from ai import ClaudeAI, ClaudeLimit  # noqa: E402
 
 AUDIO = ("narrator Joey (ElevenLabs) at 1.0x, deadpan; NO music (owner's choice); realistic licensed sound effects "
          "as named in the shot plan")
@@ -54,17 +54,13 @@ def reasons(v):
 
 
 def best_idea(ai, c, cfg, note, log=print):
-    """One batch of 5 new ideas, ranked by the idea gate: the best passing idea, else the best-scoring one (the idea
-    gate only ranks pitches here; the story gate, bar 75, still decides on the full script)."""
-    ideas = ai.ideas(c, cfg, note=note)
-    raw = ai.idea_gate(ideas)
-    ranked = []
-    for i, idea in enumerate(ideas):
-        v = gate_verdict(next((r for r in raw if r.get("index") == i + 1), {}))
-        ranked.append((v["pass"], v["score"], i, idea))
-        log(f"idea gate: \"{idea.get('title')}\": {v['score']} {'PASS' if v['pass'] else 'FAIL ' + ', '.join(v['hard_fails'])}")
-    ranked.sort(key=lambda x: (not x[0], -x[1], x[2]))
-    return ranked[0][3]
+    """The alternative concept: 10 new concepts judged by the independent reviewer (ai.concepts, up to 2 batches);
+    the best one that PASSED. None if none passed: a weak concept is never scripted (owner 2026-12-16)."""
+    ranked = ai.concepts(c, cfg, note=note)
+    for x in ranked:
+        log(f"concept review: \"{x['title']}\": {x['score']} "
+            f"{'PASS' if x['review']['pass'] else 'FAIL ' + ', '.join(x['review']['hard_fails'])}")
+    return ranked[0] if ranked and ranked[0]["review"]["pass"] else None
 
 
 def loop(ai, c, cfg, e, idea, log=print, prior=None):
@@ -87,8 +83,10 @@ def loop(ai, c, cfg, e, idea, log=print, prior=None):
 
     s = e["scripts"][-1]
     v = prior or gate(s, "script")
-    if not v["pass"]:
+    if not v["pass"] and v.get("salvageable", True):      # a fundamentally weak premise is abandoned, never rewritten
         s, v = correct(idea, s, v, "correction")
+    elif not v["pass"]:
+        log("the reviewers judged the premise itself unsalvageable: abandoned without a rewrite")
     if v["pass"]:
         return {"ok": True, "script": s, "idea": None, "verdict": v, "attempts": attempts}
     why = "; ".join(f"{k}: {r[:200]}" for k, r in (v.get("reasons") or {}).items()) or f"score {v['score']}"
@@ -96,9 +94,12 @@ def loop(ai, c, cfg, e, idea, log=print, prior=None):
             f"after a correction ({why}). Pitch completely different premises: another setting, protagonist, rule and "
             f"kind of ending, each with an airtight cause-and-effect chain.")
     new = best_idea(ai, c, cfg, note, log)
+    if not new:
+        log("alternative concept: no new concept passed the independent concept review")
+        return {"ok": False, "script": s, "idea": None, "verdict": v, "attempts": attempts}
     s = ai.script(new, {"id": e["id"], "scripts": []})
     v = gate(s, "alternative")
-    if not v["pass"]:
+    if not v["pass"] and v.get("salvageable", True):
         s, v = correct(new, s, v, "alternative correction")
     return {"ok": v["pass"], "script": s, "idea": new if v["pass"] else None, "verdict": v, "attempts": attempts}
 

@@ -1,18 +1,19 @@
-THE STORY SPINE (owner, 2026-12-15; every Stick Happens story, every stage). The benchmark is the owner's four
-reference videos (`channel2/stickman/REFERENCE_ANALYSIS.md`): an ordinary job or vehicle + ONE surprising decision,
-then consequence after consequence, each one CAUSED by the one before, ending in a reversal the viewer could have seen
-coming but didn't. Write a story that deserves to pass, not one that ticks boxes. Before writing, answer these six for
+THE STORY SPINE (owner, 2026-12-15/16; every Stick Happens story, every stage). The benchmark is the owner's four
+reference videos (`channel2/stickman/REFERENCE_ANALYSIS.md` section 11): ONE extraordinary, physical situation or act,
+then consequence after consequence we can SEE, each one CAUSED by the one before, building toward the answer to one
+clear question, ending in a reversal the viewer could have seen coming but didn't. Write a story that deserves to pass, not one that ticks boxes. Before writing, answer these six for
 yourself in one line each; if any answer is vague, the story is not ready:
 1. HOOK: the first line + frame 0 show an extraordinary act or situation already happening ("A bus driver drove his
    whole route in reverse."). A question the viewer must have answered, in 2 seconds.
-2. WHO: one protagonist with a job/role the viewer recognises instantly (driver, chef, keeper, mayor, neighbour) and
-   a motive a stranger understands in one line (money, pride, a bet, a rule, fear, love of the job). Unnamed "he/she"
-   is fine; a name must earn its place.
+2. WHO + THE QUESTION: one protagonist the viewer reads instantly (a kid, an inventor, a racer, a climber, a
+   grandmother, a dog owner...) with a want a stranger understands in one line (win, escape, prove it, save someone,
+   finish in time). From the first lines the viewer holds ONE central question ("Will the bridge hold?", "Who is
+   stealing the snowmen?"); the ending answers it. Unnamed "he/she" is fine; a name must earn its place.
 3. THE CAUSE: the DECISION or EVENT that starts everything, said plainly by ~6 s, plus the RULE of this world that
-   makes it matter ("whoever hits from behind takes the blame"; "paid fifty dollars per car towed"). No hidden
+   makes it matter ("whoever crosses the line first keeps the trophy"; "ice holds until the sun reaches it"). No hidden
    premises: by ~6 s the viewer must also know the STAKES (what can go wrong, for whom). If the ending needs a fact (a pub below the jetty, a truck parked at the station), plant it early.
 4. WHY THE CONSEQUENCES HAPPEN: every step follows from the rule + the decision by a mechanism the viewer can say
-   out loud ("because he is paid per car, he tows the police cars too"). Nobody acts against their own interest without
+   out loud ("because the balloons lift whatever they're tied to, the doghouse goes too"). Nobody acts against their own interest without
    a reason we hear. Numbers, money and times add up. If a link needs explaining, show it or cut it. Kill every
    "why didn't they just...?": fewer, more obvious links beat clever ones.
 5. ESCALATION: 2-3 steps, each BIGGER and more surprising than the last, with time jumps counting one way ("By noon...
@@ -23,13 +24,15 @@ yourself in one line each; if any answer is vague, the story is not ready:
 Self-test before you answer: retell the story in five "because" sentences (A because B because C...). If a "because"
 is missing or sounds silly, fix the story, not the wording.
 
-VARIETY (owner): NO stories about someone being fired, replaced by a robot/AI/machine/technology and then saving the
-day (or anything close: "the town replaced X with Y, then Y failed"). That pattern is used up. Range widely: genres
-(comedy of rules, heist, revenge, mystery, rivalry, a contest, a con that backfires, a disaster made worse, kindness
-that escalates, a bet), settings (sea, mountain, kitchen, farm, airport, school, building site, train, desert, space
-station, zoo, museum, wedding, hospital car park, ski lift), and endings (the plan works too well, the trap catches
-the trapper, the rule is followed to the letter, the victim was the winner all along). Never reuse a premise, a
-twist or a setting from the history.
+VARIETY (owner, 2026-12-15/16): NO workplace disputes, bosses, mayors, councils, landlords; NO money disagreements
+(rent, wages, fees, fines, bonuses, prices) as the engine; NO revenge stories; NO one fired or replaced by a
+robot/machine/technology who then saves the day. Those are used up. Range widely: engines (an invention that works too
+well, an impossible challenge or record, a disaster, a race or contest with a visible score, a heist or con that
+backfires, a fair mystery, nature turning the tables, a machine doing what it was never meant to, a rescue against the
+clock, a wish or promise taken literally), settings (sea, mountain, river, cave, kitchen, farm, airport, school,
+train, desert, space station, zoo, museum, wedding, fairground, ski slope, backyard), and endings (the plan works too
+well, the trap catches the trapper, the rule is followed to the letter, the underdog was winning all along). Never
+reuse a premise, a twist or a setting from the history.
 
 ASSETS ARE NOT A LIMIT: choose the best story first; the production acquires any licensed CC0/CC BY model it needs
 (boat, lighthouse, crane, kitchen, plane...) or builds it.

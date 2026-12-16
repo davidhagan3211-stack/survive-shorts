@@ -34,6 +34,10 @@ IDEA = {"type": "object", "required": ["title", "hook", "concept", "why", "visua
                        "score": {"type": "integer", "minimum": 0, "maximum": 100}}}
 IDEAS_SCHEMA = {"type": "object", "required": ["ideas"],
                 "properties": {"ideas": {"type": "array", "minItems": 5, "maxItems": 5, "items": IDEA}}}
+CONCEPT = {**IDEA, "required": IDEA["required"] + ["question"],
+           "properties": {**IDEA["properties"], "question": {"type": "string", "minLength": 10}}}
+CONCEPTS_SCHEMA = {"type": "object", "required": ["ideas"],      # hybrid (owner 2026-12-16): 10 different concepts
+                   "properties": {"ideas": {"type": "array", "minItems": 10, "maxItems": 10, "items": CONCEPT}}}
 SCRIPT_SCHEMA = {
     "type": "object",
     "required": ["title", "narration", "voice_text", "plan", "sources", "youtube_title", "youtube_description",
@@ -295,6 +299,15 @@ def check_script(s):
     return errs
 
 
+def check_concepts(res):
+    errs = validate(res, CONCEPTS_SCHEMA)
+    if not errs:
+        titles = [i["title"].strip().lower() for i in res["ideas"]]
+        if len(set(titles)) < len(titles):
+            errs.append("$.ideas has duplicate titles")
+    return errs
+
+
 def check_ideas(res):
     errs = validate(res, IDEAS_SCHEMA)
     if not errs:
@@ -384,8 +397,12 @@ GATE_CHECKS = ["premise", "hook", "stakes", "logic", "every_line_new", "escalati
 _CHECK = {"type": "object", "properties": {"ok": {"type": "boolean"}, "note": {"type": "string"}}, "required": ["ok", "note"]}
 _VERDICT = {"type": "object", "properties": {
     "checks": {"type": "object", "properties": {k: _CHECK for k in GATE_CHECKS}, "required": GATE_CHECKS},
-    "would_watch": _CHECK, "score": {"type": "integer", "minimum": 0, "maximum": 100}, "notes": {"type": "string"}},
-    "required": ["checks", "would_watch", "score", "notes"]}
+    "would_watch": _CHECK, "score": {"type": "integer", "minimum": 0, "maximum": 100}, "notes": {"type": "string"},
+    # owner 2026-12-16: the reviewer names specific problems, not just a number; and says whether the premise itself
+    # can carry a good story (no = abandon it, never rewrite it again)
+    "problems": {"type": "array", "items": {"type": "string", "minLength": 10}},
+    "premise_salvageable": {"type": "boolean"}},
+    "required": ["checks", "would_watch", "score", "notes", "problems", "premise_salvageable"]}
 STORY_GATE_SCHEMA = {"type": "object", "properties": {"verdict": _VERDICT}, "required": ["verdict"]}
 IDEA_GATE_SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items": {"type": "object", "properties": {
     "index": {"type": "integer"}, **_VERDICT["properties"]}, "required": ["index"] + _VERDICT["required"]}}}, "required": ["verdicts"]}
@@ -400,6 +417,7 @@ def gate_verdict(v, min_score=GATE_MIN):
         fails.append("would_watch")
     score = int(v.get("score") or 0)
     return {"pass": not fails and score >= min_score, "hard_fails": fails, "score": score,
+            "problems": list(v.get("problems") or []), "salvageable": v.get("premise_salvageable", True),
             "notes": v.get("notes", ""), "reasons": {k: (v.get("checks", {}).get(k) or v.get(k) or {}).get("note", "") for k in fails}}
 
 
@@ -413,7 +431,9 @@ def combine_verdicts(vs, min_score=GATE_MIN):
     keys = GATE_CHECKS + ["would_watch"]
     fails = [k for k in keys if sum(k in x["hard_fails"] for x in one) * 2 > len(one)]
     reasons = {k: " | ".join(x["reasons"][k] for x in one if k in x["reasons"]) for k in fails}
+    salv = sum(1 for x in one if x["salvageable"]) * 2 > len(one)        # most reviewers think the premise can work
     return {"pass": not fails and med >= min_score, "hard_fails": fails, "score": med, "scores": [x["score"] for x in one],
+            "salvageable": salv, "problems": [p for x in one for p in x["problems"]],
             "notes": "\n".join(f"Review {i + 1} ({x['score']}): {x['notes']}" for i, x in enumerate(one)),
             "reasons": reasons, "reviews": one}
 
@@ -501,8 +521,11 @@ class ClaudeAI:
         raise AIError("; ".join(errs)[:400], draft=text[:60000])
 
     def idea_gate(self, ideas):
-        mat = "THE 5 IDEAS:\n" + json.dumps([{"index": i + 1, **{k: x.get(k) for k in ("title", "hook", "concept", "why", "visuals")}} for i, x in enumerate(ideas)], ensure_ascii=False, indent=1)
-        return self.run("idea-gate", _gate_prompt("idea (judge each idea as a pitch)", mat), IDEA_GATE_SCHEMA, lambda o: [], repairs=1)["verdicts"]
+        mat = f"THE {len(ideas)} IDEAS:\n" + json.dumps([{"index": i + 1, **{k: x.get(k) for k in ("title", "hook", "question", "concept", "why", "visuals")}} for i, x in enumerate(ideas)], ensure_ascii=False, indent=1)
+        n = len(ideas)
+        return self.run("idea-gate", _gate_prompt(f"idea (judge each of the {n} ideas as a pitch)", mat), IDEA_GATE_SCHEMA,
+                        lambda o: [] if sorted(v.get("index") for v in o["verdicts"]) == list(range(1, n + 1))
+                        else [f"give exactly one verdict for each index 1-{n}"], repairs=1)["verdicts"]
 
     def story_gate(self, story, n=3):
         """story = {logline, narration (list of lines), shots (list), audio}. Owner 2026-12-14: one review is too noisy
@@ -513,7 +536,34 @@ class ClaudeAI:
                        lambda o: [], repairs=1)["verdict"] for i in range(n)]
         return combine_verdicts(vs)
 
+    def concepts(self, c, cfg, note="", rounds=2):
+        """Hybrid (owner 2026-12-16): the WRITER pitches 10 different concepts; a separate REVIEWER (its own Claude
+        call, the story gate in idea mode, bar 75) judges each one and names its problems. Weak concepts are rejected
+        here, before any script. A second batch of 10 only if none passed, told what was wrong. Returns every
+        reviewed concept, passing ones first, best reviewer score first."""
+        out = []
+        for n in range(rounds):
+            extra = note or "-"
+            if out:
+                extra += ("\nTHE PREVIOUS 10 CONCEPTS WERE ALL REJECTED by the independent reviewer. Never reuse their "
+                          "premises; the reviewer's problems were: " + " | ".join(
+                              f'"{x["title"]}": ' + "; ".join(x["review"]["problems"][:2] or x["review"]["hard_fails"])
+                              for x in out[-10:]))
+            p = ((HERE / "prompts/ideas_hybrid.md").read_text().replace("{HISTORY}", history(c, cfg))
+                 .replace("{NOTE}", extra).replace("{SPINE}", spine()))
+            batch = self.run(f"concepts{n + 1}", p, CONCEPTS_SCHEMA, check_concepts)["ideas"]
+            raw = self.idea_gate(batch)
+            for i, idea in enumerate(batch):
+                v = gate_verdict(next((r for r in raw if r.get("index") == i + 1), {}))
+                out.append(dict(idea, writer_score=idea.get("score"), score=v["score"], review=v))
+            if any(x["review"]["pass"] for x in out):
+                break
+        out.sort(key=lambda x: (not x["review"]["pass"], -x["score"]))
+        return out
+
     def ideas(self, c, cfg, note="", draft=None):
+        if engine(cfg) == "hybrid":          # 10 concepts -> independent review -> the best 5 for the Telegram list
+            return self.concepts(c, cfg, note)[:5]
         p = (HERE / {"stickman": "prompts/ideas_stickman.md", "hybrid": "prompts/ideas_hybrid.md"}.get(engine(cfg), "prompts/ideas.md")).read_text().replace("{HISTORY}", history(c, cfg)).replace("{NOTE}", note or "-").replace("{SPINE}", spine())
         return self.run("ideas", p, IDEAS_SCHEMA, check_ideas, draft)["ideas"]
 

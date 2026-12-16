@@ -23,14 +23,14 @@ logic, every line new, escalation, payoff, clarity, visuals, audio):
   STRONG, LOGICAL ending in the last line: a reversal or punchline that follows from what was shown (the viewer
   should think "of course!"), never random, never a dream, never an open question.
 - Every sentence adds something new; no filler, no repeats, no explaining the joke.
-- Money, numbers and stakes are concrete and consistent. Nobody gets hurt in a way a child could copy.
+- Numbers, times and stakes are concrete and consistent (money only as a detail, never the engine). Nobody gets hurt in a way a child could copy.
 - voice_text: the narration's exact words plus a few ElevenLabs v3 tags in square brackets where they help
   ([deadpan], [pause], [whispers]); nothing else may differ.
 - plan: 8-20 shots, one line each: "on '<the narration words it starts on>': SCENE, who does what (pose, expression,
   interaction with the vehicle/furniture/object), camera (wide/close/overhead/insert, push/pan/track/orbit), caption
-  (1-3 words, one keyword), sound effect". A new shot every ~1.5-2.5 s; never more than ~2.5 s on one vehicle; vary
+  (1-3 words, one keyword), sound effect". A new shot every ~1.5-2.5 s; never more than ~2.5 s on one subject; vary
   wide, medium, close and insert shots; the first shot is frame 0 (the thumbnail): the hook image, mid-situation.
-- assets_needed: the 3D models/materials/HDRIs the shots need (e.g. "snow plough truck", "ambulance", "office desk",
+- assets_needed: the 3D models/materials/HDRIs the shots need (e.g. "hot-air balloon", "rowing boat", "kitchen",
   "night street HDRI"); the production acquires missing ones (CC0/CC BY) or builds them.
 - Fiction only: no real brands, logos, company names, sports teams, protected emblems or living people; no text that
   could be cut off (signs short, fully in frame).

@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import ai as AI  # noqa: E402
-from ai import (AIError, ClaudeAI, MockAI, Truncated, check_ideas, check_script, envelope,  # noqa: E402
+from ai import (GATE_CHECKS, AIError, ClaudeAI, MockAI, Truncated, check_ideas, check_script, envelope,  # noqa: E402
                 parse_json_text, check_stick_script, check_hybrid_script)
 
 _ENG = AI.engine
@@ -172,12 +172,25 @@ def test_hybrid():
     s = ClaudeAI(runner=run).script({"title": good["title"]}, {"id": "ep1", "scripts": []})
     assert s["engine"] == "hybrid" and s["sources"] == [] and 30 <= s["seconds"] <= 40 and "1.0x" in seen[0]
     assert "NO music" in seen[0] and "stickman" in seen[0]
-    ideas = [{"title": f"The plough driver {k}", "hook": "A robot freezes.", "concept": "A town replaces its driver with a robot.",
-              "why": "Reversal ending.", "visuals": "Snowy street, plough.", "cost": "~600 credits, $0", "score": 70 + k} for k in range(5)]
+    ideas = [{"title": f"The impossible bridge {k}", "hook": "A boy built a bridge out of ice.", "question": "Will it hold?",
+              "concept": "A boy builds an ice bridge to beat a race.", "why": "Reversal ending.", "visuals": "Frozen river.",
+              "cost": "~600 credits, $0", "score": 90} for k in range(10)]
+    ok = {"ok": True, "note": "n"}
+    def verdict(i):                     # concepts 5, 6 and 8 pass; the rest fail on premise
+        good_ = i in (5, 6, 8)
+        return {"index": i, "checks": {k: ok if good_ or k != "premise" else {"ok": False, "note": "dull"} for k in GATE_CHECKS},
+                "would_watch": ok if good_ else {"ok": False, "note": "no"}, "score": 70 + i, "notes": "n",
+                "problems": [] if good_ else ["premise: a pay dispute nobody cares about"], "premise_salvageable": good_}
     seen.clear()
-    ClaudeAI(runner=lambda p, sch, t, n: (seen.append(p), json.dumps({"structured_output": {"ideas": ideas}}))[1]).ideas(
-        {"ideas": {}, "episodes": {}}, {"stories_dir": "channel2/stories", "engine": "hybrid"})
-    assert "3D" in seen[0] and "acquire" in seen[0]                    # ideas are not limited by the asset library
+    def run2(p, sch, t, n):
+        seen.append(p)
+        if p.startswith("You are the independent PRE-PRODUCTION STORY GATE"):
+            return json.dumps({"structured_output": {"verdicts": [verdict(i) for i in range(1, 11)]}})
+        return json.dumps({"structured_output": {"ideas": ideas}})
+    got = ClaudeAI(runner=run2).ideas({"ideas": {}, "episodes": {}}, {"stories_dir": "channel2/stories", "engine": "hybrid"})
+    assert "3D" in seen[0] and "acquire" in seen[0] and "10" in seen[0]   # 10 concepts, not limited by the asset library
+    assert len(got) == 5 and [g["score"] for g in got[:3]] == [78, 76, 75] and all(g["review"]["pass"] for g in got[:3])
+    assert not got[3]["review"]["pass"] and got[3]["review"]["problems"] and got[0]["writer_score"] == 90
     m = MockAI().script({"title": "Mock hybrid"}, {"scripts": []})
     assert check_hybrid_script({k: v for k, v in m.items() if k not in ("words", "seconds", "notes_used", "sources", "engine")}) == []
     print("hybrid ok")
