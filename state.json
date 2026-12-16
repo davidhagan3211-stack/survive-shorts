@@ -486,9 +486,11 @@
    "id": "script-ep121-1",
    "kind": "script",
    "ep": "ep121",
-   "status": "queued",
+   "status": "running",
    "notes": "",
-   "created": 1797431352
+   "created": 1797431352,
+   "owner": "49787887176",
+   "started": 1797431359
   }
  },
  "channels": {
