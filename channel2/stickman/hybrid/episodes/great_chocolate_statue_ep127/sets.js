@@ -15,7 +15,7 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
   const glow = (x, y, z, col, k = 20, d = 12) => { const l = new THREE.PointLight(col, k, d, 1.6); l.position.set(x, y, z); scene.add(l); return l; };
   const stripes = (a, b) => { const c = document.createElement('canvas'); c.width = 128; c.height = 8; const g = c.getContext('2d'); for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? b : a; g.fillRect(i * 16, 0, 16, 8); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(2, 1); return t; };
-  const rustTex = () => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#6e8689'; g.fillRect(0, 0, 256, 256);
+  const rustTex = () => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#8a6a58'; g.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 70; i++) { g.fillStyle = `rgba(${130 + rnd() * 40},${70 + rnd() * 30},30,${0.25 + rnd() * 0.4})`; g.beginPath(); g.ellipse(rnd() * 256, rnd() * 256, 4 + rnd() * 22, 3 + rnd() * 12, rnd() * 3, 0, 7); g.fill(); }
     for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(110,60,30,0.35)'; g.fillRect(rnd() * 256, rnd() * 256, 2, 20 + rnd() * 60); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
@@ -44,7 +44,7 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
 
   // ---------- the rusty van (front = +z): hollow cargo (open rear), cab, wheels, lights ----------
   function van(o = {}) {
-    const g = new THREE.Group(), body = Mt(0xffffff, { roughness: 0.6, metalness: 0.35, map: rustTex() }), dark = Mt(0x1b1d22, { roughness: 0.8 });
+    const g = new THREE.Group(), body = Mt(0x9a8478, { roughness: 0.75, metalness: 0.2, map: rustTex() }), dark = Mt(0x1b1d22, { roughness: 0.8 });
     mesh(Bx(2.0, 0.5, 5.0), dark, 0, 0.5, 0, g);
     mesh(Bx(2.0, 0.07, 3.2), body, 0, 0.78, -0.9, g);                                    // cargo floor
     for (const s of [-1, 1]) mesh(Bx(0.07, 1.7, 3.2), body, s * 0.965, 1.65, -0.9, g);
@@ -65,8 +65,8 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
 
   // ---------- the chocolate knight (facing +z): torso/arms/head groups so it can sag and lose its head ----------
   function knight(o = {}) {
-    const g = new THREE.Group(); g.scale.setScalar(o.s ?? 0.78); const mat = new THREE.MeshPhysicalMaterial({ color: 0x4b2511, roughness: o.rough ?? 0.22, metalness: 0.05, clearcoat: o.coat ?? 1, clearcoatRoughness: 0.12 });
-    const milk = new THREE.MeshPhysicalMaterial({ color: 0x8a5230, roughness: 0.3, clearcoat: 0.8 });
+    const g = new THREE.Group(); g.scale.setScalar(o.s ?? 0.78); const mat = new THREE.MeshPhysicalMaterial({ color: 0x5e3419, roughness: o.rough ?? 0.2, metalness: 0.05, clearcoat: o.coat ?? 1, clearcoatRoughness: 0.1, emissive: 0x1a0c05, emissiveIntensity: 0.3 });
+    const milk = new THREE.MeshPhysicalMaterial({ color: 0x7a4a2a, roughness: 0.25, clearcoat: 0.9, emissive: 0x1a0c05, emissiveIntensity: 0.3 });
     for (const s of [-1, 1]) { mesh(Cy(0.14, 0.12, 0.95), mat, s * 0.17, 0.48, 0, g); mesh(Bx(0.26, 0.1, 0.4), mat, s * 0.17, 0.05, 0.08, g); }
     mesh(Bx(0.62, 0.26, 0.34), mat, 0, 1.0, 0, g);
     const up = new THREE.Group(); up.position.y = 1.1; g.add(up);
@@ -76,12 +76,13 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
     const sw = new THREE.Group(); sw.position.set(0.4, -0.05, 0.12); up.add(sw); mesh(Bx(0.07, 1.25, 0.03), Mt(0x9aa0a8, { metalness: 0.9, roughness: 0.3 }), 0, 0.4, 0, sw); mesh(Bx(0.3, 0.05, 0.05), milk, 0, -0.2, 0, sw);
     const head = new THREE.Group(); head.position.set(0, 1.07, 0); up.add(head);
     mesh(Sp(0.2), mat, 0, 0, 0, head).scale.set(1, 1.15, 1.05); mesh(Bx(0.26, 0.04, 0.05), Mt(0x120805), 0, 0.02, 0.2, head); mesh(Bx(0.04, 0.2, 0.05), Mt(0x120805), 0, -0.06, 0.2, head);
-    mesh(Cy(0.04, 0.07, 0.3, 8), milk, 0, 0.3, -0.04, head);
+    mesh(Cy(0.04, 0.07, 0.3, 8), milk, 0, 0.3, -0.04, head); mesh(Bx(0.3, 0.05, 0.06), milk, 0, 0.12, 0.17, head);
+    const shield = mesh(Bx(0.42, 0.62, 0.07), milk, -0.5, -0.3, 0.15, up); shield.rotation.z = 0.1; mesh(Bx(0.08, 0.5, 0.09), mat, -0.5, -0.3, 0.17, up); mesh(Bx(0.3, 0.08, 0.09), mat, -0.5, -0.2, 0.17, up);
     g.userData = { up, torso, head, mat, arms: up.userData.arms };
     g.userData.sag = s => { up.position.y = 1.1 - 0.22 * s; up.scale.set(1 + 0.22 * s, 1 - 0.22 * s, 1 + 0.2 * s); up.rotation.z = 0.12 * s; for (const a of up.userData.arms) a.rotation.z = a.userData.s * -0.35 * s; head.rotation.z = -0.25 * s; };
     return g;
   }
-  const beads = (kn, n, camPos) => { const out = []; for (let i = 0; i < n; i++) { const a = -1.1 + rnd() * 2.2, y = 1.2 + rnd() * 0.9, b = mesh(Sp(0.035 + rnd() * 0.03), Mt(0x24100a, { roughness: 0.05 }), Math.sin(a) * 0.33, y, Math.cos(a) * 0.33, kn); out.push({ b, y0: y, sp: 0.1 + rnd() * 0.2, ph: rnd() }); } return out; };
+  const beads = (kn, n, camPos) => { const out = []; for (let i = 0; i < n; i++) { const a = -1.1 + rnd() * 2.2, y = 1.2 + rnd() * 0.9, b = mesh(Sp(0.035 + rnd() * 0.03), Mt(0x5a2e16, { roughness: 0.05 }), Math.sin(a) * 0.33, y, Math.cos(a) * 0.33, kn); out.push({ b, y0: y, sp: 0.1 + rnd() * 0.2, ph: rnd() }); } return out; };
 
   // ---------- a van cab (camera looks along -z, dash at the front): returns the dash parts ----------
   async function cab(o = {}) {
@@ -101,11 +102,13 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
     const road = mesh(new THREE.PlaneGeometry(6, 200), Mt(0x2c2f36, { roughness: 0.9 }), 0, 0.02, -60); road.rotation.x = -PI / 2;
     tick(t => posts.forEach((p, i) => { p.position.z = -6 - ((i * 14 + t * 11) % 84) + 6; }));
     glow(0.1, 1.15, 0.5, 0xffb070, (o.warm ?? 10) * 0.35, 4);
+    if (o.streak) { const st = []; for (let i = 0; i < 70; i++) st.push({ m: mesh(Bx(0.012, 0.012, 0.9 + rnd() * 0.8), Bs(0xf2f6ff), (rnd() - 0.5) * 3.4, 0.7 + rnd() * 1.4, -1 - rnd() * 7), z: -1 - rnd() * 7, v: 18 + rnd() * 14 }); st.forEach(s => s.m.castShadow = false);
+      tick(t => st.forEach(s => { s.m.position.z = -8 + ((s.z + 8 + t * s.v) % 8.5); })); }
     // the heater dial (jammed on HOT) and the vents
     const dial = P.panel(0.46, 0.46, (g, w, h) => { g.fillStyle = '#111317'; g.fillRect(0, 0, w, h); g.strokeStyle = '#3a3d44'; g.lineWidth = w * 0.04; g.strokeRect(0, 0, w, h);
       const cx = w / 2, cy = h * 0.58, r = w * 0.36; for (let i = 0; i < 9; i++) { const a = PI * (1.1 + i * 0.1); g.strokeStyle = i > 5 ? '#ff3a22' : '#58a6ff'; g.lineWidth = w * 0.035; g.beginPath(); g.arc(cx, cy, r, a, a + 0.08); g.stroke(); }
       g.strokeStyle = '#f4f1ea'; g.lineWidth = w * 0.04; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(PI * 1.88) * r * 0.95, cy + Math.sin(PI * 1.88) * r * 0.95); g.stroke();
-      g.fillStyle = '#ff3a22'; g.font = `900 ${w * 0.15}px Inter, sans-serif`; g.textAlign = 'center'; g.fillText('HOT', cx + w * 0.02, h * 0.9); }, { lit: true, px: 500 });
+      g.fillStyle = '#ff3a22'; g.beginPath(); g.arc(cx, cy, w * 0.07, 0, 7); g.fill(); }, { lit: true, px: 500 });
     dial.position.set(0.2, 0.9, -0.17); scene.add(dial);
     const vents = []; for (const x of [-0.75, 0.0, 0.85]) { const v = new THREE.Group(); v.position.set(x, 1.14, -0.52); scene.add(v);
       mesh(Bx(0.3, 0.12, 0.05), Mt(0x0c0d0f), 0, 0, 0, v); for (let i = 0; i < 4; i++) mesh(Bx(0.28, 0.008, 0.03), Mt(0x2e3036), 0, -0.04 + i * 0.027, 0.03, v); vents.push(v); }
@@ -173,10 +176,10 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
   return {
     // 1: the snowy night fair; the thief heaves the chocolate knight into the open van (frame 0 / thumbnail)
     async fair_load(o = {}) {
-      cam(V(-2.0, 1.3, 7.6), V(-0.3, 1.5, 0), 54);
+      cam(o.view === 'face' ? V(1.6, 2.7, 4.6) : V(-2.0, 1.3, 7.6), o.view === 'face' ? V(-0.4, 2.3, 1.2) : V(-0.3, 1.5, 0), o.view === 'face' ? 38 : 54);
       await night({ exp: 1.45, hemi: 0.7, fog: 0.012 }); ground(0xd6dfee); fair(0, -9, 1.0, { k: 34 });
       const v = placeVan(1.4, 0.2, PI + 0.55, { open: 1.7 });
-      const k = knight(); k.position.set(-1.0, 0.75, 0.9); k.rotation.set(0.12, 0.9, 0.1); scene.add(k); k.userData.sag(0);
+      const k = knight({ s: 0.95 }); k.position.set(-0.4, 0.6, 1.3); k.rotation.set(0.35, 0.9, 0.1); scene.add(k); k.userData.sag(0);
       glow(-1.5, 3, 3, 0xffd9a0, 40, 12);
       const th = P.card(scene, { ch: THIEF, x: -1.7, y: 0, z: 2.8, h: 2.6, view: 'side', face: 1, expr: 'angry', pose: { lean: 24, armN: [70, 60], armF: [64, 56], legN: [30, 8], legF: [-24, -40] }, cam: camera, tint: 0xc4cce0 });
       tick((t, d) => { th.position.x = -1.7 + Math.sin(t * 6) * 0.04; k.rotation.z = 0.1 + Math.sin(t * 6) * 0.03; });
@@ -217,7 +220,7 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
     // 5: back on the road: the dash thermometer shows 40°; the thief, drenched in sweat, fans himself with his beanie
     async cab_hot(o = {}) {
       cam(V(0.35, 1.35, 1.45), V(-0.15, 1.1, -0.4), 66);
-      const c = await cab({ warm: 22 });
+      const c = await cab({ warm: 22, streak: true });
       const d40 = c.digits('40°', '#ff7a1a'); d40.position.set(0.0, 1.05, -0.48); d40.rotation.x = -0.15; d40.scale.setScalar(1.5); scene.add(d40);
       const th = driver({ expr: 'scared', tint: 0xe8d6c4, pose: { lean: -4, armN: [80, 100], armF: [-70, -50], legN: [90, 4], legF: [86, 0] } });
       sweat(-0.3, 1.45, 0.1, 10);
@@ -241,23 +244,23 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
     async cargo(o = {}) {
       const head = o.view === 'head';
       cam(head ? V(0.6, 0.9, 1.6) : V(0.5, 1.3, 1.65), head ? V(0.1, 0.8, -0.5) : V(0.0, 1.0, 0), head ? 62 : 66);
-      renderer.toneMappingExposure = 2.2; bloom.strength = 0.2; bloom.threshold = 0.85; grade.uniforms.vig.value = 0.45; scene.background = new THREE.Color(0x0b0d12);
-      scene.environment = null; scene.add(new THREE.HemisphereLight(0xb0bcd0, 0x403830, 1.6));
+      renderer.toneMappingExposure = 1.7; bloom.strength = 0.2; bloom.threshold = 0.85; grade.uniforms.vig.value = 0.45; scene.background = new THREE.Color(0x0b0d12);
+      scene.environment = null; scene.add(new THREE.HemisphereLight(0xd0d8e8, 0x70604c, 1.8));
       const metal = P.pbr('metal_painted', { rep: [2, 3], color: 0xd0d8dc, rough: 0.8 });
       const fl = mesh(new THREE.PlaneGeometry(2, 3.4), metal, 0, 0, 0); fl.rotation.x = -PI / 2;
       for (const s of [-1, 1]) { const w = mesh(new THREE.PlaneGeometry(3.4, 2.05), P.pbr('metal_painted', { rep: [3, 2], color: 0xd4c4a8, rough: 0.85 }), s, 1.025, 0); w.rotation.y = -s * PI / 2; }
       const bk = mesh(new THREE.PlaneGeometry(2, 2.05), P.pbr('metal_painted', { rep: [2, 2], color: 0xc8d0d4, rough: 0.9 }), 0, 1.025, -1.7); const ce = mesh(new THREE.PlaneGeometry(2, 3.4), Mt(0x6a7276), 0, 2.05, 0); ce.rotation.x = PI / 2;
       mesh(Bx(0.02, 1.6, 0.01), Bs(0xfff0c8), 0.0, 1.0, -1.68);                       // the crack of light between the rear doors
-      const lamp = new THREE.PointLight(0xffd9a0, 9, 6, 1.5); lamp.position.set(0.3, 1.9, 0.9); scene.add(lamp);
-      tick(t => { lamp.intensity = 8 + Math.sin(t * 3.1) * 2.5; });
+      const lamp = new THREE.PointLight(0xffe2b0, 12, 8, 1.5); lamp.position.set(0.3, 1.9, 0.9); scene.add(lamp);
+      tick(t => { lamp.intensity = 11 + Math.sin(t * 3.1) * 2; });
       const k = knight(); k.position.set(0, 0, head ? -0.2 : 0); k.rotation.y = head ? 0.4 : 0.25; scene.add(k); k.userData.sag(head ? 1 : 0.35); const up = k.userData.up;
-      const puddle = mesh(new THREE.CircleGeometry(0.5, 32), Mt(0x24100a, { roughness: 0.05 }), 0, 0.012, 0.15); puddle.rotation.x = -PI / 2; puddle.receiveShadow = false;
-      if (!head) { const bs = beads(up, 30); const dr = []; for (let i = 0; i < 6; i++) dr.push(mesh(Sp(0.03), Mt(0x24100a, { roughness: 0.05 }), (rnd() - 0.5) * 0.5, 1, 0.3 + (rnd() - 0.5) * 0.4));
+      const puddle = mesh(new THREE.CircleGeometry(0.5, 32), Mt(0x6a3a1e, { roughness: 0.05 }), 0, 0.012, 0.15); puddle.rotation.x = -PI / 2; puddle.receiveShadow = false;
+      if (!head) { const bs = beads(up, 30); const dr = []; for (let i = 0; i < 6; i++) dr.push(mesh(Sp(0.045), Mt(0x5a2e16, { roughness: 0.05 }), (rnd() - 0.5) * 0.5, 1, 0.3 + (rnd() - 0.5) * 0.4));
         tick((t, d) => { bs.forEach(b => { b.b.position.y = b.y0 - ((t * b.sp + b.ph) % 1) * 0.35; b.b.scale.setScalar(0.8 + ((t * b.sp + b.ph) % 1)); });
           dr.forEach((m, i) => { const u = (t * 0.9 + i / 6) % 1; m.position.y = 1.0 * (1 - u * u); m.visible = m.position.y > 0.03; });
           puddle.scale.setScalar(0.6 + t * 0.5); k.userData.sag(0.1 + 0.4 * clamp(t / d)); }); }
       else { const hd = k.userData.head; const hp = new THREE.Group(); scene.add(hp); k.userData.up.remove(hd); hp.add(hd); hd.position.set(0, 0, 0); hd.rotation.set(0, 0, 0);
-        const sx = 0.1; hp.scale.setScalar(0.8);
+        const sx = 0.1; hp.scale.setScalar(1.3);
         tick((t, d) => { const u = clamp((t - d * 0.3) / (d * 0.55)), uu = u * u;
           hp.position.set(sx + 0.55 * u, Math.max(0.17, 1.4 - 1.25 * uu * 1.1), -0.2 - 1.2 * u * u); hp.rotation.set(-u * 9, 0, -u * 2.2 + (1 - clamp(t / (d * 0.3))) * 0.1);
           k.userData.sag(0.8 + 0.2 * clamp(t / (d * 0.4))); if (u < 0.02) hp.rotation.z = Math.sin(t * 20) * 0.03; }); }
@@ -289,9 +292,9 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
     // 11: close on the knight's shoulder: the chocolate turns dull and hard, frost crystals growing
     async knight_set(o = {}) {
       cam(V(0.75, 1.55, 1.5), V(0.1, 1.25, 0), 44);
-      const B = await barnInterior(); const k = knight({ rough: 0.2 }); k.position.set(0, 0, 0); k.rotation.y = 0.1; scene.add(k); k.userData.sag(1); k.userData.head.visible = false;
+      const B = await barnInterior(); renderer.toneMappingExposure = 0.8; const k = knight({ rough: 0.2 }); k.position.set(0, 0, 0); k.rotation.y = 0.1; scene.add(k); k.userData.sag(1); k.userData.head.visible = false;
       const crystals = []; for (let i = 0; i < 70; i++) { const a = -1.4 + rnd() * 2.6, y = 1.1 + rnd() * 0.4, sx = i < 35 ? 0.31 : -0.31, m = mesh(new THREE.ConeGeometry(0.006 + rnd() * 0.008, 0.03 + rnd() * 0.05, 5), Mt(0xf2f8ff, { emissive: 0x304060, roughness: 0.2 }), sx + Math.sin(a) * 0.14, y, Math.cos(a) * 0.14 + 0.05); m.scale.setScalar(0.001); crystals.push({ m, at: rnd() * 0.7 }); }
-      const mat = k.userData.mat; const c0 = new THREE.Color(0x4b2511), c1 = new THREE.Color(0x4a3a36);
+      const mat = k.userData.mat; const c0 = new THREE.Color(0x5e3419), c1 = new THREE.Color(0x6e5a54);
       tick((t, d) => { const u = clamp(t / d); mat.color.copy(c0).lerp(c1, u); mat.roughness = 0.22 + 0.7 * u; mat.clearcoat = 1 - u; crystals.forEach(c => c.m.scale.setScalar(clamp((u - c.at) / 0.3) || 0.001)); });
       steamAt(0.9, 1.9, 0.9, 6, 0.1);
     },
@@ -320,18 +323,20 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
     // 14/15: the helicopter's heat camera: everything cold blue/purple; then one barn blazing white and orange
     async thermal(o = {}) {
       const hot = o.hot !== false && o.view === 'lock';
-      cam(o.view === 'lock' ? V(-2, 52, 28) : V(-30, 70, 40), o.view === 'lock' ? V(-2, 0, 4) : V(-30, 0, 6), 54);
-      renderer.toneMappingExposure = 1.0; bloom.strength = 0.9; bloom.threshold = 0.6; grade.uniforms.vig.value = 0.5; scene.background = new THREE.Color(0x120a3a);
+      cam(o.view === 'lock' ? V(-2, 22, 24) : V(-26, 36, 26), o.view === 'lock' ? V(-2, 1, 0) : V(-26, 0, 8), o.view === 'lock' ? 62 : 66);
+      renderer.toneMappingExposure = 1.0; bloom.strength = 0.5; bloom.threshold = 0.85; grade.uniforms.vig.value = 0.5; scene.background = new THREE.Color(0x2a1a7a);
       const B = (c, w, h, d, x, y, z) => mesh(Bx(w, h, d), Bs(c), x, y, z);
-      const cold = [0x1a1470, 0x261a86, 0x2a1070, 0x1c1a7a, 0x34187e, 0x20127a];
+      const cold = [0x1c2a9a, 0x4a1e9a, 0x2438b0, 0x5a2aa8, 0x1a2080, 0x3c1c8c];
       for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) { const f = B(cold[(i * 3 + j * 5) % 6], 14, 0.05, 11, -62 + i * 14.4, 0, -22 + j * 11.6); f.castShadow = false; }
-      for (let i = 0; i < 9; i++) B(0x4a2a9a, 0.7, 0.4, 70, -60 + i * 14.4 + 7, 0.1, 10);    // hedges
-      const rd = B(0x0c0830, 200, 0.06, 4, 0, 0.12, 14); for (let i = 0; i < 40; i++) B(0x5a3ab0, 0.6, 0.07, 0.3, -90 + i * 4.8, 0.2, 14);
-      for (const [x, z] of [[-52, 4], [-44, 4], [-36, 20], [-28, 5], [-14, 21], [-6, 4], [10, 21], [18, 5], [24, 4], [-46, 22]]) { B(0x5a38b0, 5, 1.8, 4, x, 0.9, z); B(0x7a48c8, 5.4, 0.3, 4.4, x, 2.0, z); }
+      for (let i = 0; i < 9; i++) B(0x6a8aff, 0.9, 1.2, 70, -60 + i * 14.4 + 7, 0.1, 10);    // hedges
+      const rd = B(0x0c0a40, 200, 0.06, 6, 0, 0.12, 14); for (let i = 0; i < 40; i++) B(0x8a6af0, 0.8, 0.07, 0.4, -90 + i * 4.8, 0.2, 14);
+      for (const [x, z] of [[-52, 4], [-44, 4], [-36, 20], [-28, 5], [-14, 21], [-6, 4], [10, 21], [18, 5], [24, 4], [-46, 22]]) { B(0x6a4ad0, 5, 2.4, 4, x, 1.2, z); B(0x9a6ae0, 5.4, 0.4, 4.4, x, 2.6, z); B(0x9a6ae0, 3.2, 1.0, 4.2, x, 3.1, z); }
       for (let i = 0; i < 26; i++) { const m = mesh(Sp(1.1 + rnd()), Bs(0x3a2090), -60 + rnd() * 120, 1, -20 + rnd() * 40); m.castShadow = false; }
-      const barn = B(hot ? 0xffffff : 0x4a2c9c, 6, 3, 8, -2, 1.5, 0); const roof = B(hot ? 0xffd070 : 0x6a40b8, 6.3, 0.4, 8.3, -2, 3.2, 0);
+      const barn = B(hot ? 0xffffff : 0x5a3cb8, 7, 3.6, 9, -2, 1.8, 0); const roof = B(hot ? 0xffd070 : 0x8a5ad8, 7.4, 0.4, 9.4, -2, 3.8, 0);
+      { const tr = new THREE.Shape(); tr.moveTo(-3.7, 0); tr.lineTo(3.7, 0); tr.lineTo(0, 2.6); const gb = mesh(new THREE.ShapeGeometry(tr), Bs(hot ? 0xffb060 : 0x8a5ad8), -2, 3.8, 4.55); gb.castShadow = false; }
+      if (hot) { mesh(Bx(2.6, 2.6, 0.05), Bs(0xff5a10), -2, 1.4, 4.56).castShadow = false; mesh(Bx(1.8, 1.5, 0.06), Bs(0xfff0c0), -2, 1.1, 4.6).castShadow = false; mesh(Bx(1.1, 0.7, 0.07), Bs(0xff2a08), -2, 1.65, 4.64).castShadow = false; }
       if (hot) { const spot = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.MeshBasicMaterial({ color: 0xff7a18, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false })); spot.rotation.x = -PI / 2; spot.position.set(-2, 0.3, 0); scene.add(spot);
-        const vv = B(0xff3a10, 2.1, 0.1, 5, -2, 3.45, 0); B(0xffe090, 1.6, 0.12, 2.6, -2, 3.52, -0.6); }
+        const vv = B(0xff3a10, 2.1, 0.1, 5, -2, 4.05, 0); }
       // the camera overlay (brackets + crosshair + scanlines) glued in front of the camera
       const hud = P.panel(1.5, 2.6, (g, w, h) => { g.strokeStyle = 'rgba(210,230,255,0.85)'; g.lineWidth = 7; const m = w * 0.06, L = w * 0.12;
         for (const [x, y, sx, sy] of [[m, m, 1, 1], [w - m, m, -1, 1], [m, h - m, 1, -1], [w - m, h - m, -1, -1]]) { g.beginPath(); g.moveTo(x, y + sy * L); g.lineTo(x, y); g.lineTo(x + sx * L, y); g.stroke(); }
@@ -343,16 +348,16 @@ export function scenes({ THREE, V, PI, P, S, scene, camera, renderer, composer, 
     // 16: real view again: the searchlight slams onto the barn; through a crack in the door the thief peers up, the knight's head in his arms
     async door_crack(o = {}) {
       cam(V(0.1, 1.5, 3.8), V(0.0, 1.4, -0.4), 42);
-      renderer.toneMappingExposure = 1.2; bloom.strength = 0.5; bloom.threshold = 0.7; grade.uniforms.vig.value = 0.55; scene.background = new THREE.Color(0x07090e);
-      scene.add(new THREE.HemisphereLight(0x5a6a88, 0x14161c, 0.7));
+      renderer.toneMappingExposure = 1.2; bloom.strength = 0.5; bloom.threshold = 0.7; grade.uniforms.vig.value = 0.55; scene.background = new THREE.Color(0x1a2236);
+      scene.add(new THREE.HemisphereLight(0x9aaacc, 0x3a3c48, 1.6)); const fl = new THREE.PointLight(0xe8f0ff, 14, 6, 1.4); fl.position.set(0.2, 1.9, 1.8); scene.add(fl);
       const wood = P.pbr('wood_siding', { rep: [2, 2], color: 0x5c4a46, rough: 0.9 });
       const dr = mesh(new THREE.PlaneGeometry(4, 4), wood, 0, 2, -1.1);
       for (const x of [-1.15, 1.2]) mesh(Bx(0.07, 3.6, 0.04), Bs(0xf6faff), x, 2.0, -1.06);        // light pouring through the cracks
       const crack = mesh(Bx(0.1, 1.5, 0.05), Bs(0xffffff), 0.25, 1.9, -1.04);
       for (const x of [-1.15, 1.2, 0.25]) { const cn = new THREE.SpotLight(0xe8f2ff, 90, 8, 0.7, 0.8, 1.2); cn.position.set(x, 2, -1.0); const t = new THREE.Object3D(); t.position.set(x * 0.6, 0.6, 3); scene.add(cn, t); cn.target = t; }
       mesh(Bx(0.2, 0.2, 3.2), Mt(0x3b2d28), 0, 3.6, -1.0).rotation.y = 0; mesh(Bx(4, 0.2, 0.2), Mt(0x3b2d28), 0, 0.2, -1.0);
-      const th = P.card(scene, { ch: THIEF, x: 0.25, y: 0, z: 0.2, h: 2.6, view: 'front', expr: 'surprised', pose: { lean: 0, armN: [34, 70], armF: [-36, -72], legN: [6, 1], legF: [-6, -1] }, crop: 0.75, cam: camera, tint: 0x9a948e, shadow: false });
-      const hd = knight().userData.head; scene.add(hd); hd.parent.remove(hd); scene.add(hd); hd.position.set(0.45, 0.62, 0.5); hd.scale.setScalar(1.0);
+      const th = P.card(scene, { ch: THIEF, x: 0.25, y: 0, z: 0.2, h: 2.6, view: 'front', expr: 'surprised', pose: { lean: 0, armN: [34, 70], armF: [-36, -72], legN: [6, 1], legF: [-6, -1] }, crop: 0.75, cam: camera, tint: 0xd8d2cc, shadow: false });
+      const hd = knight().userData.head; scene.add(hd); hd.parent.remove(hd); scene.add(hd); hd.position.set(-0.75, 0.9, 0.6); hd.scale.setScalar(1.4);
       const flash = new THREE.PointLight(0xf0f6ff, 0, 7, 1.4); flash.position.set(0.3, 1.9, 0.5); scene.add(flash);
       tick((t, d) => { const u = clamp(t / 0.35); flash.intensity = 10 * u * (0.9 + 0.1 * Math.sin(t * 50)); th.position.x = 0.25 + Math.sin(t * 30) * 0.004 * (t < 0.6 ? 1 : 0); });
     },
