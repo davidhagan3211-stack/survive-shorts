@@ -1,0 +1,13 @@
+{
+ "text": "Stick Happens · Sinking Cruise Ship · FIRST REAL SHIP RENDERS (private test, not published)\n\nTwo 1080x1920 frames rendered with Blender Cycles on GitHub's free runners (10-12 min each). The stickmen aren't in these yet: this checks the ship and the storm.\n\nWhat works:\n- The ship is a free CC BY model (\"Cruise Ship\" by farhad.Guli, CC BY 4.0; credited in the description). It's scaled to a 300 m liner, with a wet white hull and a navy waterline band.\n- I added 350 lit cabin windows, 320 balconies with glass railings and 160 hull portholes.\n- The ship heels 12 degrees, bow down. Heavy rain, a storm sky and sea mist; warm windows reflect on the water.\n\nNot good enough yet (honest):\n- The SEA is the weak point. Close up it looks like crumpled foil with flat white patches, nowhere near the churning sea and foam in your boards.\n- The window glow is too weak at a distance.\n- There's no wave spray breaking against the hull yet.\n\nNext, if you approve the direction: a proper storm sea (finer waves near the camera, foam streaks and blowing spray), brighter windows, then the stickmen in the 9-second opening.\nNarrator for the demo and every future episode: pgrhW9hvofgPx5pRzLWM.",
+ "photos": [
+  [
+   "channel2/notify/media/sinking/ship_render1_broadside.jpg",
+   "Render 1: broadside, the liner heeling in the storm"
+  ],
+  [
+   "channel2/notify/media/sinking/ship_render1_lowhull.jpg",
+   "Render 2: low against the hull, looking up its length"
+  ]
+ ]
+}
