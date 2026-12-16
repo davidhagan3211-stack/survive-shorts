@@ -6911,7 +6911,42 @@
      "dispatched_at": 1797451146,
      "stage_at": 1797451170,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49891152622",
-     "run_id": "49891152622"
+     "run_id": "49891152622",
+     "story_attempts": [
+      {
+       "label": "script",
+       "title": "The Great Chocolate Statue Heist",
+       "score": 72,
+       "scores": [
+        72,
+        70,
+        73
+       ],
+       "hard_fails": [
+        "logic",
+        "clarity"
+       ],
+       "pass": false,
+       "at": 1797451293
+      },
+      {
+       "label": "correction",
+       "title": "The Great Chocolate Statue Heist",
+       "score": 72,
+       "scores": [
+        72,
+        72,
+        72
+       ],
+       "hard_fails": [
+        "stakes",
+        "logic",
+        "clarity"
+       ],
+       "pass": false,
+       "at": 1797451548
+      }
+     ]
     }
    },
    "queue": [],
