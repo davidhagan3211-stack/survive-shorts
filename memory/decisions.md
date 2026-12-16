@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-16 (later) Stick Happens narrator PERMANENT = pgrhW9hvofgPx5pRzLWM (replaces bCTo4vDa5KCnTm120jcQ for Stick Happens; ATW keeps bCTo4vDa5KCnTm120jcQ, untouched). Natural, expressive, controlled urgency, ~145-160 wpm, no pitch change/speed-up; captions + animation timed to the take.
 - 2026-12-16 Stick Happens narrator PERMANENT = bCTo4vDa5KCnTm120jcQ (same voice as ATW), natural speed, ~145-160 wpm, no speed-up/pitch; Joey retired; ATW config untouched (channel2/narrator.json).
 - 2026-12-16 Sinking-ship director pack = locked creative direction for Stick Happens ep001: six anchors (shots 1,5,9,14,17,21) + 0-9 s opening proof to Telegram first; private, never auto-published; no concept/character redesign.
 - 2026-12-16 [C2] STORYTELLING ENGINE (owner brief "storytelling engine overhaul"): writers' room (7 lenses), reviewer diagnosis (attention drop, cut lines, predictable, ending rewards, why produce), knowledge base, story bank (100/30), audience tags; first batch = 20 concepts -> 5 scripts sent on Telegram; NOTHING rendered from it until the owner approves. Bars stay 60 (owner: no further lowering). Roblox unchanged.

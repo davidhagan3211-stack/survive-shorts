@@ -24,7 +24,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 from ai import ClaudeAI, ClaudeLimit  # noqa: E402
 
-AUDIO = ("narrator bCTo4vDa5KCnTm120jcQ (ElevenLabs v3) at natural speed, expressive; NO music (owner's choice); realistic licensed sound effects "
+AUDIO = ("narrator pgrhW9hvofgPx5pRzLWM (ElevenLabs v3) at natural speed, expressive; NO music (owner's choice); realistic licensed sound effects "
          "as named in the shot plan")
 
 

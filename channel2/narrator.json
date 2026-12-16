@@ -1,13 +1,13 @@
 {
- "_doc": "Channel 2 (Stick Happens) narrator: ElevenLabs voice bCTo4vDa5KCnTm120jcQ, the same voice as And Then What (owner, PERMANENT, 2026-12-16; replaces Joey mUfWEBhcigm8YlCDbmGP, retired). Each channel keeps its own config: this file never changes town-story-engine. Read by c2-studio-produce.yml, c2-hybrid-demo.yml, c2-audition.yml and studio-voice.yml. Never substitute another voice without the owner's approval.",
+ "_doc": "Channel 2 (Stick Happens) narrator: ElevenLabs voice pgrhW9hvofgPx5pRzLWM (owner, PERMANENT, 2026-12-16, later the same day; replaces bCTo4vDa5KCnTm120jcQ, which stays the And Then What narrator only, and Joey mUfWEBhcigm8YlCDbmGP, retired). Each channel keeps its own config: this file never changes town-story-engine. Read by c2-studio-produce.yml, c2-hybrid-demo.yml, c2-audition.yml and studio-voice.yml. Never substitute another voice without the owner's approval.",
  "provider": "ElevenLabs",
- "name": "ATW narrator (bCTo4vDa5KCnTm120jcQ)",
- "voice_id": "bCTo4vDa5KCnTm120jcQ",
+ "name": "Stick Happens narrator (pgrhW9hvofgPx5pRzLWM)",
+ "voice_id": "pgrhW9hvofgPx5pRzLWM",
  "model": "eleven_v3",
  "settings": {
   "stability": 0.5,
   "speed": 1.0
  },
- "delivery": "Natural, engaging storytelling, expressive to the scene: build urgency in danger, emotional warmth at the ending; eleven_v3 audio tags allowed. Not synthetic hype, not chipmunk.",
+ "delivery": "Natural, expressive storytelling with controlled urgency and suspense in danger and warmth at the ending; eleven_v3 audio tags allowed. Not synthetic hype, not chipmunk.",
  "pace": "PERMANENT (owner, 2026-12-16): about 145-160 words per minute from the natural delivery. No artificial speeding up, no atempo, no pitch changes, no pause cutting: speed 1.0 in the ElevenLabs request. Pictures and captions are timed to the actual take (word timings). Measure the take's wpm and report it; fit length by editing words, never by speeding the voice."
 }
