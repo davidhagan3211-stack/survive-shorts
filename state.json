@@ -440,9 +440,11 @@
    "id": "script-ep109-1",
    "kind": "script",
    "ep": "ep109",
-   "status": "queued",
+   "status": "running",
    "notes": "",
-   "created": 1797413209
+   "created": 1797413209,
+   "owner": "49730033400",
+   "started": 1797413218
   }
  },
  "channels": {
