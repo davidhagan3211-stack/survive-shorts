@@ -5527,6 +5527,71 @@
          ]
         }
        }
+      },
+      {
+       "title": "The Lifeguard Who Banned Swimming",
+       "logline": "Pete the lifeguard is paid fifty dollars every day nobody is rescued, and a rescue pays the rescuer instead. He cannot swim, so he bans splashing, diving and getting wet above the knee until the pool is empty. A forgotten ball drifts to the deep end and Pete leans off his chair to grab it himself. The chair tips and he falls in. The only person left is the cleaner, who fishes him out with her net pole and collects his fifty dollars.",
+       "narration": "A lifeguard whistled at a man whose toe touched the water. Pete got fifty dollars each day nobody was rescued. A rescue paid the rescuer instead. Pete could not swim anyway. So he banned splashing. Then diving. By noon, no one could get wet above the knee. By three, the pool was empty. Then a ball drifted to the deep end. He leaned off his chair to grab it himself. The chair tipped. Only the cleaner remained. She hooked him out with her net pole. The fifty dollars was hers.",
+       "voice_text": "[deadpan] A lifeguard whistled at a man whose toe touched the water. Pete got fifty dollars each day nobody was rescued. A rescue paid the rescuer instead. [pause] Pete could not swim anyway. So he banned splashing. Then diving. By noon, no one could get wet above the knee. [pause] By three, the pool was empty. Then a ball drifted to the deep end. He leaned off his chair to grab it himself. The chair tipped. [pause] Only the cleaner remained. She hooked him out with her net pole. [pause] The fifty dollars was hers.",
+       "plan": [
+        "on 'A lifeguard whistled': FRAME 0 / thumbnail. Sunny municipal pool, wide-medium on Pete (big round white head, red tee) high on a tall chair, cheeks puffed round a whistle, pointing down at a man whose single toe dips in the water. Slow push-in. Caption 'WHISTLE'. SFX: sharp whistle blast.",
+        "on 'whose toe touched the water': extreme close-up insert, a toe breaking the surface, one ripple ring; cut to the man freezing, wide-eyed. No caption. SFX: tiny plip, whistle echo.",
+        "on 'Pete got fifty dollars': medium shot of a short board beside the chair reading '$50 / NO RESCUE', fully in frame; Pete taps it, smug brows. Pan across. Caption '$50'. SFX: coin chime.",
+        "on 'each day nobody was rescued': wide shot, a swimmer waves cheerfully from the water, Pete eyes the board then the swimmer, sweat drop. Slow push-in. Caption 'NO RESCUES'. SFX: crowd splashes, gulp.",
+        "on 'A rescue paid the rescuer instead': close-up of the board, a small line '$50 TO RESCUER' flips into view; Pete's brows drop. Caption 'RESCUER'. SFX: board flip, deflating note.",
+        "on 'Pete could not swim anyway': low close-up, Pete's oval shoes backing away from a puddle at the pool edge, then his worried eyes on the deep end; an unused ring float hangs on the wall. Caption 'CAN'T SWIM'. SFX: drip, gulp.",
+        "on 'So he banned splashing': medium shot, kids cannonball in, Pete blasts the whistle and points to a short 'NO SPLASH' sign in frame; kids climb out sulking, one leaves a red ball floating. Caption 'BAN'. SFX: splash, whistle.",
+        "on 'Then diving': low-angle, a diver frozen mid-air off the board as Pete whistles from the chair, arm out like a stop sign. Caption 'NO DIVING'. SFX: board creak, whistle.",
+        "on 'By noon, no one could get wet above the knee': close-up, a woman wading, Pete leaning with a long ruler at knee height, she steps back out as a crowd of swimmers queues for the gate with towels. Camera tracks sideways. Time badge 'NOON'. SFX: slosh, whistle.",
+        "on 'By three, the pool was empty': overhead shot, flat glassy water, a lone red ball drifting, Pete alone on the chair, arms crossed, content. Time badge '3 PM'. SFX: gate clang, wind.",
+        "on 'Then a ball drifted to the deep end': medium shot, the red ball bobs to the deep end by the chair, Pete stares, tempted, glances around for help. Slow push-in. Caption 'THE BALL'. SFX: soft bob, drip.",
+        "on 'He leaned off his chair to grab it himself': wide shot, Pete stretches out from the high chair, fingertips inches from the ball, chair legs wobbling. Caption 'REACH'. SFX: metal creak.",
+        "on 'The chair tipped': low-angle slow motion, the tall chair toppling, Pete's arms wheeling, whistle flying up; cut to a huge splash into the deep end, bubbles. Caption 'SPLASH'. SFX: long creak, whistle chirp, big splash.",
+        "on 'Only the cleaner remained': wide shot, empty benches, Pete flailing mitten hands in the water, and at the far edge the cleaner (green tee) with a long net pole, calm. Slow pan. SFX: bubbling, faint splashing.",
+        "on 'She hooked him out with her net pole': medium shot, she scoops Pete out like a fish and flops him dripping on the tiles. Camera orbit. SFX: water slop, flop.",
+        "on 'The fifty dollars was hers': golden-light close-up, the board flips to '$50 TO CLEANER', she tucks the note into her pocket, deadpan, while soaked Pete stares from the tiles. Slow pull-back. Caption '$50'. SFX: coin chime, drip."
+       ],
+       "assets_needed": [
+        "municipal outdoor swimming pool with tiled edge and water",
+        "tall lifeguard chair (tippable)",
+        "diving board",
+        "small score board with $50 sign",
+        "long net pole (leaf skimmer)",
+        "whistle",
+        "long ruler",
+        "ring float",
+        "red beach ball",
+        "sunny sky HDRI and golden dusk HDRI",
+        "licensed SFX: whistle, splash, board creak, metal creak, net swish, coin chime, gate clang"
+       ],
+       "youtube_title": "The Lifeguard Who Banned Swimming to Keep His $50",
+       "youtube_description": "A lifeguard paid fifty dollars for every day without a rescue decides the safest pool is an empty one. Then he leans too far. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#funnystory",
+        "#storytime",
+        "#plotTwist"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 90,
+       "seconds": 37,
+       "cost": {
+        "credits": 483,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~483 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797400604,
+       "story_gate": {
+        "pass": true,
+        "score": 76,
+        "scores": [
+         71,
+         77,
+         76
+        ]
+       }
       }
      ],
      "videos": [],
@@ -5614,6 +5679,19 @@
        "hard_fails": [],
        "pass": true,
        "at": 1797374025
+      },
+      {
+       "label": "correction",
+       "title": "The Lifeguard Who Banned Swimming",
+       "score": 76,
+       "scores": [
+        71,
+        77,
+        76
+       ],
+       "hard_fails": [],
+       "pass": true,
+       "at": 1797400604
       }
      ],
      "history": [
@@ -5644,6 +5722,10 @@
       [
        1797400485,
        "stage started"
+      ],
+      [
+       1797400604,
+       "story gate: corrected script passed (76)"
       ]
      ],
      "stage": "started",
