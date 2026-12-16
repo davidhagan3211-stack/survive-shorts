@@ -440,7 +440,7 @@
    "id": "script-ep109-1",
    "kind": "script",
    "ep": "ep109",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797413209,
    "owner": "49730033400",
@@ -5853,10 +5853,73 @@
      "id": "ep109",
      "idea": "i104",
      "title": "The Elevator Operator Who Stopped at Every Floor",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Elevator Operator Who Stopped at Every Floor",
+       "logline": "Gus runs the only lift in a forty-floor tower and charges one coin per stop, so he stops at every floor, even empty ones. The slow lift empties the queue, then the whole building, and his coin jar runs dry the night his forty coins of rent fall due. The owner, the one man who still rides, pays forty coins for forty stops, then collects them all back as Gus's rent.",
+       "narration": "A lift operator stopped at every one of forty floors. Gus charged one coin per stop, not per ride. So he stopped everywhere, even on empty floors. By nine, the queue wrapped the block. By noon, workers took the stairs. By three, his coin jar was empty, and forty coins of rent were due to the owner tonight. Then the owner himself rode up, late for his rooftop office. Forty stops. Forty coins. He paid every one. Then he collected them all back. Rent.",
+       "voice_text": "[deadpan] A lift operator stopped at every one of forty floors. Gus charged one coin per stop, not per ride. So he stopped everywhere, even on empty floors. [pause] By nine, the queue wrapped the block. By noon, workers took the stairs. By three, his coin jar was empty, and forty coins of rent were due to the owner tonight. [pause] Then the owner himself rode up, late for his rooftop office. Forty stops. Forty coins. He paid every one. [pause] Then he collected them all back. Rent.",
+       "plan": [
+        "on 'A lift operator stopped': brass lift interior, Gus in a peaked cap, one hand on the lever, the lift doors opening on an empty floor, panel lit 17; camera medium, slow push-in; caption 'EVERY FLOOR'; sound: lift ding, doors sliding",
+        "on 'at every one of forty floors': insert of the lit floor panel, the numbers lighting up one by one from 1 to 40; camera close, tilt up; caption 'FORTY'; sound: rapid dings",
+        "on 'Gus charged one coin': close on Gus's gloved hand dropping a coin into a glass jar beside a small 'PER STOP' brass sign; camera insert; caption 'ONE COIN'; sound: coin clink",
+        "on 'not per ride': wide of the art-deco lobby, a worker steps in, Gus counts floors on his fingers with a smug grin; camera wide, slow track; caption 'PER STOP'; sound: murmuring lobby",
+        "on 'So he stopped everywhere': lift stops at an empty floor, Gus holds the doors open, a bare corridor outside; camera medium from inside the lift; caption none; sound: ding, doors hold, an echoing silence",
+        "on 'even on empty floors': overhead of the lift shaft cutaway with the car stopping at floor after floor while a rider at the back checks a watch; camera overhead, quick descent; caption 'EMPTY'; sound: repeated dings",
+        "on 'By nine, the queue': wide exterior, grey morning, a queue of stickmen in coats wrapping round the corner of the tower and the block; camera pull back and up; caption '9 AM'; sound: city ambience, impatient coughs",
+        "on 'By noon, workers': stairwell full of workers climbing, one mopping his face, a sign '40' far above; camera low angle looking up the spiral; caption '12 PM'; sound: shuffling feet, heavy breathing",
+        "on 'By three, his coin jar': close on the glass jar, empty, one lone coin rolling to a stop; camera insert; caption '3 PM'; sound: coin rattle, silence",
+        "on 'forty coins of rent': Gus at a tiny desk in the lift, a rent note '40' pinned on the wall beside the owner's name plate, his worried brows sagging; camera medium close-up; caption 'RENT TONIGHT'; sound: low hum, a wall clock tick",
+        "on 'Then the owner himself': warm evening light in the lobby, the owner in a suit and top hat strides in, glancing at his watch; camera low-angle track; caption 'THE OWNER'; sound: brisk steps, doors ding",
+        "on 'Forty stops. Forty coins.': quick intercut, the owner dropping coins into Gus's jar at each floor, floor lights counting up; camera insert, fast cuts; caption 'FORTY COINS'; sound: coin clinks, dings",
+        "on 'He paid every one': the lift reaches the top, the owner steps out into the rooftop office, Gus counting the full jar behind him with a relieved smile; camera wide from the corridor; caption none; sound: final ding, a satisfied sigh",
+        "on 'Then he collected them all back': close on the owner's open palm, Gus's hand tipping the whole jar into it; camera close, slight push; caption 'RENT'; sound: pouring coins, a dull final clink, 1.5 s hold"
+       ],
+       "assets_needed": [
+        "art-deco tower lobby",
+        "brass lift interior with lever and floor panel",
+        "lift shaft cutaway",
+        "stairwell spiral",
+        "rooftop office with desk",
+        "glass coin jar and coins",
+        "grey morning street HDRI",
+        "warm evening interior lighting",
+        "queue crowd of stickmen with coats",
+        "top hat and peaked cap"
+       ],
+       "youtube_title": "He Stopped the Lift at Every One of 40 Floors. Then the Owner Rode.",
+       "youtube_description": "A lift operator paid per stop made every floor a stop, until the building stopped riding. Then the owner stepped in. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#storytime",
+        "#stickman",
+        "#plottwist",
+        "#animation"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 84,
+       "seconds": 34,
+       "cost": {
+        "credits": 456,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~456 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797413259
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797413259,
+       "auto": true,
+       "credits": 456,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797413209,
@@ -5867,11 +5930,21 @@
       [
        1797413209,
        "idea selected"
+      ],
+      [
+       1797413259,
+       "script v1 ready"
+      ],
+      [
+       1797413259,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep109"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 109,
