@@ -481,6 +481,14 @@
    "note": "Today's other video is: The Lifeguard Who Banned Swimming; The Elevator Operator Who Stopped at Every Floor; The Baker Who Paid Rent in Bread. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "owner": "49787887176",
    "started": 1797429643
+  },
+  "script-ep121-1": {
+   "id": "script-ep121-1",
+   "kind": "script",
+   "ep": "ep121",
+   "status": "queued",
+   "notes": "",
+   "created": 1797431352
   }
  },
  "channels": {
@@ -1868,7 +1876,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 62,
      "id": "i118",
-     "status": "offered",
+     "status": "selected",
      "created": 1797429674,
      "slot": 1,
      "date": "2026-12-16"
@@ -6436,12 +6444,33 @@
      ],
      "story_gate": "Story gate: 64/100 (bar 75; reviews [64, 76, 58]) after one correction and one alternative concept. Failed: logic, clarity, would_watch.\n- script: \"The Baker Who Paid Rent in Bread\" 70\n- correction: \"The Baker Who Paid Rent at the Tag Price\" 66\n- alternative: \"The Mayor Who Painted the Road Yellow\" 64\n- alternative correction: \"The Mayor Who Towed Thirty Cars Before Nine\" 64\n- logic: Shot 11 has the truck boxed in the middle of 200 cars, yet 'Hers was the only car in reach' implies the others aren't reachable. The other illegal cars are just as close. A truck wedged in a jam also couldn't haul her car away. The line 'not even me excepted from nothing' in the logline is garbled. \n- clarity: Why mass parking beats a single truck is told in one line ('One truck can only tow one car'). Why only her car is towable is muddled. With sound off, the viewer may not grasp why her car is special. | The causal chain is muddy. With sound off, a viewer would struggle to see why shopkeepers park ille\n- would_watch: It is a mildly amusing 'hoist by her own petard' story. I'd watch it but not share it, because the climax doesn't land logically and nothing is truly surprising. | I would probably scroll past. It is a decent, tidy irony, but the twist is guessable from line 3 and the middle logic doesn't hold. I wo",
      "story_gate_at": 1797426738
+    },
+    "ep121": {
+     "id": "ep121",
+     "idea": "i118",
+     "title": "The Museum Night Guard Who Hid in His Own Exhibit",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797431352,
+     "notes": [],
+     "slot": 1,
+     "slot_target": 1797447600,
+     "history": [
+      [
+       1797431352,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-16",
-   "counter": 120,
+   "counter": 121,
    "ledger": [
     {
      "ep": "ep12",
