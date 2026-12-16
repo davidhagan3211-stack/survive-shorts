@@ -9,7 +9,7 @@ import bpy, bmesh, math, random, sys, os
 from mathutils import Vector, Matrix
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-A = {"view": "hero", "out": "out", "samples": "128", "res": "1.0", "list": "6", "frame": "1"}
+A = {"clean": "0", "view": "hero", "out": "out", "samples": "128", "res": "1.0", "list": "6", "frame": "1"}
 for i in range(0, len(argv) - 1, 2):
     A[argv[i].lstrip("-")] = argv[i + 1]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -301,10 +301,10 @@ spray(0, 200, 10, 0.5)
 # atmospheric mist: denser near the sea, thinning with height
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 70)); mist = bpy.context.object; mist.scale = (3000, 3000, 142); mist.name = "mist"
 mm = bpy.data.materials.new("mist"); mm.use_nodes = True; N = mm.node_tree.nodes; Lk = mm.node_tree.links; N.clear()
-mo = N.new("ShaderNodeOutputMaterial"); pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (0.55, 0.66, 0.74, 1)
+mo = N.new("ShaderNodeOutputMaterial"); pv = N.new("ShaderNodeVolumePrincipled"); pv.inputs["Color"].default_value = (0.32, 0.4, 0.47, 1)
 geo = N.new("ShaderNodeNewGeometry"); sp = N.new("ShaderNodeSeparateXYZ"); Lk.new(geo.outputs["Position"], sp.inputs["Vector"])
 mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = 0; mr.inputs["From Max"].default_value = 110
-mr.inputs["To Min"].default_value = 0.0045; mr.inputs["To Max"].default_value = 0.0008; Lk.new(sp.outputs["Z"], mr.inputs["Value"])
+mr.inputs["To Min"].default_value = 0.0011; mr.inputs["To Max"].default_value = 0.00015; Lk.new(sp.outputs["Z"], mr.inputs["Value"])
 Lk.new(mr.outputs["Result"], pv.inputs["Density"]); Lk.new(pv.outputs["Volume"], mo.inputs["Volume"]); mist.data.materials.append(mm)
 mist.visible_shadow = False
 
@@ -321,7 +321,7 @@ bpy.ops.object.light_add(type="SUN", location=(0, 0, 100)); moon = bpy.context.o
 moon.data.energy = 0.9; moon.data.color = (0.62, 0.75, 0.95); moon.data.angle = math.radians(6)
 moon.rotation_euler = (math.radians(68), 0, math.radians(-25 if A["view"] == "hero" else 200))
 bpy.ops.object.light_add(type="AREA", location=(-150, -300, 260)); fill = bpy.context.object
-fill.data.size = 300; fill.data.energy = 4.0e6; fill.data.color = (0.55, 0.68, 0.85)
+fill.data.size = 300; fill.data.energy = 3.0e5; fill.data.color = (0.55, 0.68, 0.85)
 fill.rotation_euler = (math.radians(55), 0, math.radians(-25))
 
 # ---------------------------------------------------------------- camera
@@ -337,23 +337,27 @@ cam.rotation_euler.y += math.radians(-2.5 if A["view"] == "hero" else 2.0)    # 
 # ---------------------------------------------------------------- rain: thin streaks facing the camera, near it
 bmr = bmesh.new(); cpos = Vector(cam.location); fwd = d.normalized(); fall = Vector((-0.25, 0.08, -1)).normalized()
 for i in range(26000):
-    r = 2 + R.random() ** 1.7 * 90
+    r = 7 + R.random() ** 1.5 * 110
     p = cpos + fwd * r + Vector(((R.random() - 0.5) * r * 1.3, (R.random() - 0.5) * r * 0.6, (R.random() - 0.5) * r * 1.9))
-    ln = 0.45 + 0.6 * R.random(); side = fall.cross(fwd).normalized() * (0.006 + 0.0004 * r)
+    ln = 0.35 + 0.4 * R.random(); side = fall.cross(fwd).normalized() * (0.0025 + 0.00025 * r)
     a = p; b2 = p + fall * ln
     vs = [bmr.verts.new(a - side), bmr.verts.new(a + side), bmr.verts.new(b2 + side), bmr.verts.new(b2 - side)]; bmr.faces.new(vs)
 mr_ = bpy.data.materials.new("rain"); mr_.use_nodes = True; N = mr_.node_tree.nodes; Lk = mr_.node_tree.links; N.clear()
 ro = N.new("ShaderNodeOutputMaterial"); tr = N.new("ShaderNodeBsdfTransparent"); em = N.new("ShaderNodeEmission")
-em.inputs["Color"].default_value = (0.75, 0.84, 0.92, 1); em.inputs["Strength"].default_value = 0.55
-ad = N.new("ShaderNodeMixShader"); ad.inputs["Fac"].default_value = 0.4
+em.inputs["Color"].default_value = (0.75, 0.84, 0.92, 1); em.inputs["Strength"].default_value = 0.25
+ad = N.new("ShaderNodeMixShader"); ad.inputs["Fac"].default_value = 0.22
 Lk.new(tr.outputs["BSDF"], ad.inputs[1]); Lk.new(em.outputs["Emission"], ad.inputs[2]); Lk.new(ad.outputs["Shader"], ro.inputs["Surface"])
 rain = to_obj(bmr, "rain", mr_); rain.visible_shadow = False
+if A["clean"] == "1":
+    for o in [rain, mist] + [x for x in sc.objects if x.name.startswith("Cube")]:
+        o.hide_render = True
 
 # ---------------------------------------------------------------- render + exposure variants
-sc.render.filepath = os.path.join(A["out"], f"{A['view']}_render.png")
+TAG = A["view"] + ("_clean" if A["clean"] == "1" else "")
+sc.render.filepath = os.path.join(A["out"], f"{TAG}_render.png")
 bpy.ops.render.render(write_still=True)
 img = bpy.data.images["Render Result"]
 for ev in (-1.0, 0.0, 1.0):
     sc.view_settings.exposure = ev
-    img.save_render(os.path.join(A["out"], f"{A['view']}_e{ev:+.0f}.png"), scene=sc)
+    img.save_render(os.path.join(A["out"], f"{TAG}_e{ev:+.0f}.png"), scene=sc)
 print("done", A)

@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        view: [hero, broad]
+        view: [hero, broad, "hero --clean 1"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/cache@v4
@@ -53,6 +53,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ship-${{ matrix.view }}
+          name: ship-${{ strategy.job-index }}
           path: out/
           retention-days: 14
