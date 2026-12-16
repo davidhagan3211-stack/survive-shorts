@@ -5409,7 +5409,7 @@
      "id": "ep103",
      "idea": "i102",
      "title": "The Lifeguard Who Banned Swimming",
-     "status": "saved",
+     "status": "queued",
      "scripts": [
       {
        "title": "The Lifeguard Who Banned Swimming",
@@ -5467,13 +5467,65 @@
        },
        "created": 1797399131,
        "story_gate": {
-        "pass": true,
-        "score": 76,
-        "scores": [
-         78,
-         76,
-         74
-        ]
+        "pass": false,
+        "script_score": 76,
+        "board_verdict": {
+         "pass": false,
+         "hard_fails": [
+          "logic",
+          "escalation"
+         ],
+         "score": 72,
+         "scores": [
+          72,
+          73,
+          70
+         ],
+         "notes": "Review 1 (72): 1) Fix the logic of the fall: give Pete a stronger reason to lean (e.g. the cleaner is the last person in the water and he refuses to let her wade past the knee, or she is stepping into the deep end) and make the chair tip a visible consequence, not just 'tipped'. 2) Make the escalation real: give each ban its own sentence and consequence (a kid crying, a diver stuck mid-air, a crowd leaving) so the pressure visibly grows, and add a ticking-clock beat that Pete is still unrescued and $50 richer. 3) Land a sharper last line: after '1 RESCUE', cut the ending on the cleaner's deadpan or the board number change rather than restating 'Fifty dollars, gone' that the picture already shows.\nReview 2 (73): 1) Make the middle escalate. Give each ban a worse consequence, for example a swimmer in real trouble whom Pete ignores or fakes not seeing, so staying rescue-free costs something and the $50 is tested. 2) Hide the setup. Cut 'Pete also could not swim' as a flat line, or plant it through a visual (he flinches at the water) so the fall is a surprise. 3) Sharpen the ending with a bigger twist, such as the cleaner collecting a bonus or taking his job, instead of just 'gone'. Optionally add a second location, like the gate or a street outside, for variety.\nReview 3 (70): 1) Fix the logic: make Pete's fear concrete, e.g. one line saying a rescue means no bonus and the boss logs every rescue. Then show the cleaner as the log-keeper, or have the boss arrive. This explains why her log voids his pay. 2) Make the escalation darker and more specific: the bans should become more absurd, like banning wet hair, and a visible near-miss of someone really struggling would raise the stakes. 3) Trim the fall: merge 'The chair tipped / He fell into the deep end / Nobody else was left' into two lines and drop the duplicate deep-end shot. Add a stronger visual for 'can't swim', such as Pete clinging to a pool noodle in the shallows.",
+         "reasons": {
+          "logic": "Mostly sound, but 'Pete leaned off his chair to measure her knee' is weakly motivated (she is the cleaner, not a swimmer, and he has already emptied the pool). Chair tipping from a lean is a flimsy cause. Why is the cleaner wading to her knee? Also a rescue of a clumsy lifeguard counting as a day's rescue is fine, but the rules (knee) feel arbitrary. | The bans don't connect to real rescue risk, because a toe in the water is no drowning danger. Measuring a knee from a tall chair is contrived. It is never said why a cleaner's note voids his bonus, or why she is in the water in a pool he has emptied. Who pays him, and who reads her log, is also missing.",
+          "escalation": "Bans escalate (splash, diving, knee), but they are told in one 3-item sentence ('banned splashing, then diving, then...') and shown in ~3 quick shots; it reads as a list, not a problem growing with tension. Pete's danger never grows; there is no time-jump pressure beyond noon/3 PM. | The bans (splashing, diving, knee) are the same beat repeated, and one line carries all three. The problem never gets worse. Pete is just happier until the sudden fall, so the middle is flat."
+         },
+         "reviews": [
+          {
+           "pass": false,
+           "hard_fails": [
+            "logic",
+            "escalation"
+           ],
+           "score": 72,
+           "notes": "1) Fix the logic of the fall: give Pete a stronger reason to lean (e.g. the cleaner is the last person in the water and he refuses to let her wade past the knee, or she is stepping into the deep end) and make the chair tip a visible consequence, not just 'tipped'. 2) Make the escalation real: give each ban its own sentence and consequence (a kid crying, a diver stuck mid-air, a crowd leaving) so the pressure visibly grows, and add a ticking-clock beat that Pete is still unrescued and $50 richer. 3) Land a sharper last line: after '1 RESCUE', cut the ending on the cleaner's deadpan or the board number change rather than restating 'Fifty dollars, gone' that the picture already shows.",
+           "reasons": {
+            "logic": "Mostly sound, but 'Pete leaned off his chair to measure her knee' is weakly motivated (she is the cleaner, not a swimmer, and he has already emptied the pool). Chair tipping from a lean is a flimsy cause. Why is the cleaner wading to her knee? Also a rescue of a clumsy lifeguard counting as a day's rescue is fine, but the rules (knee) feel arbitrary.",
+            "escalation": "Bans escalate (splash, diving, knee), but they are told in one 3-item sentence ('banned splashing, then diving, then...') and shown in ~3 quick shots; it reads as a list, not a problem growing with tension. Pete's danger never grows; there is no time-jump pressure beyond noon/3 PM."
+           }
+          },
+          {
+           "pass": false,
+           "hard_fails": [
+            "escalation"
+           ],
+           "score": 73,
+           "notes": "1) Make the middle escalate. Give each ban a worse consequence, for example a swimmer in real trouble whom Pete ignores or fakes not seeing, so staying rescue-free costs something and the $50 is tested. 2) Hide the setup. Cut 'Pete also could not swim' as a flat line, or plant it through a visual (he flinches at the water) so the fall is a surprise. 3) Sharpen the ending with a bigger twist, such as the cleaner collecting a bonus or taking his job, instead of just 'gone'. Optionally add a second location, like the gate or a street outside, for variety.",
+           "reasons": {
+            "escalation": "The bans (splashing, diving, knee) are the same beat repeated, and one line carries all three. The problem never gets worse. Pete is just happier until the sudden fall, so the middle is flat."
+           }
+          },
+          {
+           "pass": false,
+           "hard_fails": [
+            "logic",
+            "would_watch"
+           ],
+           "score": 70,
+           "notes": "1) Fix the logic: make Pete's fear concrete, e.g. one line saying a rescue means no bonus and the boss logs every rescue. Then show the cleaner as the log-keeper, or have the boss arrive. This explains why her log voids his pay. 2) Make the escalation darker and more specific: the bans should become more absurd, like banning wet hair, and a visible near-miss of someone really struggling would raise the stakes. 3) Trim the fall: merge 'The chair tipped / He fell into the deep end / Nobody else was left' into two lines and drop the duplicate deep-end shot. Add a stronger visual for 'can't swim', such as Pete clinging to a pool noodle in the shallows.",
+           "reasons": {
+            "logic": "The bans don't connect to real rescue risk, because a toe in the water is no drowning danger. Measuring a knee from a tall chair is contrived. It is never said why a cleaner's note voids his bonus, or why she is in the water in a pool he has emptied. Who pays him, and who reads her log, is also missing.",
+            "would_watch": "It is a decent, funny short, but I would not send it to a friend. The ending is predictable and the cause of the fall feels engineered."
+           }
+          }
+         ]
+        }
        }
       }
      ],
@@ -5494,7 +5546,7 @@
      "created": 1797399131,
      "notes": [],
      "slot": null,
-     "slot_target": 1797399131,
+     "slot_target": 1797400371,
      "story_attempts": [
       {
        "label": "script",
@@ -5580,6 +5632,10 @@
       [
        1797400037,
        "story gate failed: parked in drafts, nothing spent"
+      ],
+      [
+       1797400371,
+       "storyboard gate 72: back to the story editor with its reasons (one targeted correction)"
       ]
      ],
      "stage": "started",
@@ -5587,11 +5643,12 @@
      "stage_at": 1797399201,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49727340627",
      "run_id": "49727340627",
-     "story_gate": "Story gate on the storyboard: 62/100 (bar 75; reviews [62, 58, 68]) after 1 correction. Failed: logic, every_line_new, payoff, would_watch.\n- logic: The ending breaks the stated rule. The boss pays for rescue-free days, and the cleaner logs a rescue, so Pete loses his $50. Nothing explains why the boss pays the cleaner. The 'wading past the knee' ban is also arbitrary, and the cleaner wading is not a real danger Pete must stop. | The ending brea\n- every_line_new: 'A kid cried' is a thin beat. 'Banned diving' and 'banned getting wet' repeat the same ban pattern, and the ban list is at times a plain list. 'By noon, the pool was empty' is a good compression. | 'A kid cried' and 'He banned getting wet above the knee' are thin. The shot 'a swimmer waves, Pete wor\n- payoff: Pete's self-inflicted fall is ironic. The last line 'The boss paid her the fifty' is muddled: it reads as the cleaner stealing his bonus, but the rule never said rescuers get paid. The ending needs a clean irony, such as the boss docking Pete the $50 while a one-line rule makes it clear. | Pete fall\n- would_watch: I would watch to the end for the empty-pool gag, but the ending confuses me and I wouldn't send it to a friend. It is a decent comedy with a flawed button. | The first 20 s are fun. The ending doesn't reward me, and I'd shrug rather than share it. | I'd watch the opening, but the ending leaves me as\n",
-     "story_gate_at": 1797400037
+     "story_gate": "Story gate on the storyboard: 62/100 (bar 75; reviews [62, 58, 68]) after 1 correction. Failed: logic, every_line_new, payoff, would_watch.\n- logic: The ending breaks the stated rule. The boss pays for rescue-free days, and the cleaner logs a rescue, so Pete loses his $50. Nothing explains why the boss pays the cleaner. The 'wading past the knee' ban is also arbitrary, and the cleaner wading is not a real danger Pete must stop. | The ending brea\n- every_line_new: 'A kid cried' is a thin beat. 'Banned diving' and 'banned getting wet' repeat the same ban pattern, and the ban list is at times a plain list. 'By noon, the pool was empty' is a good compression. | 'A kid cried' and 'He banned getting wet above the knee' are thin. The shot 'a swimmer waves, Pete wor\n- payoff: Pete's self-inflicted fall is ironic. The last line 'The boss paid her the fifty' is muddled: it reads as the cleaner stealing his bonus, but the rule never said rescuers get paid. The ending needs a clean irony, such as the boss docking Pete the $50 while a one-line rule makes it clear. | Pete fall\n- would_watch: I would watch to the end for the empty-pool gag, but the ending confuses me and I wouldn't send it to a friend. It is a decent comedy with a flawed button. | The first 20 s are fun. The ending doesn't reward me, and I'd shrug rather than share it. | I'd watch the opening, but the ending leaves me as\n"
     }
    },
-   "queue": [],
+   "queue": [
+    "ep103"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-15",
    "counter": 103,
