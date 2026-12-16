@@ -6825,7 +6825,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "producing",
+     "status": "queued",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -6942,7 +6942,53 @@
        "created": 1797452508
       }
      ],
-     "videos": [],
+     "videos": [
+      {
+       "title": "He Stole a Chocolate Knight on the Coldest Night. His Heater Was Stuck On.",
+       "description": "A thief picks the coldest night of the year to steal a life-size chocolate knight, but his van's heater won't switch off. The cold he counted on gives him away in the end. A fictional story.\n\nNarration: AI voice. Animation: Stick Happens.\n\nCredits (licensed CC BY / CC0):\n3D model: \"Tree Mesh full texture\" by endlessvoidmc (https://sketchfab.com/3d-models/tree-mesh-full-texture-caee7cbfada44a9ca78543a7e86a335c), licensed CC BY 4.0\nSound: \"Train Door Beep, B.wav\" by InspectorJ (https://freesound.org/people/InspectorJ/sounds/346572), CC BY 4.0\nSound: \"thud bassy slam.aiff\" by kyles (https://freesound.org/people/kyles/sounds/51817), CC0 1.0\nSound: \"Diesel Truck Idling Front.wav\" by ibirdfilm (https://freesound.org/people/ibirdfilm/sounds/128160), CC0 1.0\nSound: \"Plowing the ground\" by Akoustikos (https://freesound.org/people/Akoustikos/sounds/137860), CC BY 3.0\nSound: \"Police siren\" by sofialomba (https://freesound.org/people/sofialomba/sounds/469411), CC0 1.0\nSound: \"Strong Blizzard\" by ZwelinSounds (https://freesound.org/people/ZwelinSounds/sounds/608281), CC BY 3.0",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#heist",
+        "#chocolate"
+       ],
+       "ref": {
+        "run_id": "49910068506",
+        "artifact": "studio-video-ep127-v1"
+       },
+       "duration": 37.96,
+       "telegram_path": "out/video.mp4",
+       "gate": {
+        "technical_problems": [],
+        "composition_problems": [],
+        "min_score": 75,
+        "facts_ok": true,
+        "fact_problems": [],
+        "creative_score": 52,
+        "creative_problems": [
+         "HOOK 0-2.6s / cover: the chocolate knight is not visible at all. A yellow-orange patterned box van fills the frame and the thief pushes at its side. A viewer can't tell this is a chocolate statue heist. Frame 0 and the cover have no 'knight' object to read.",
+         "VISUAL STORYTELLING 17.0-22.0s: the knight is an abstract red/orange blob with round orange pauldrons and dark bubbles. It doesn't read as a chocolate knight, and the colour is red, not brown. It is lit dark teal and half out of frame. The head sliding off (19.3-22s) shows only a headless torso with a small orange shape. The key object is hard to identify. Penalty-level.",
+         "CAPTIONS 12.3-14.3s: 'THE VAN HIT' collides with a red 'HOT' dash label, which shows through as stray 'OT' beside the caption. Similar overlap at 8-10.5s, where 'HOT' sits behind or next to 'STUCK ON'. Clipped or overlapping on-screen text.",
+         "HEAT CAMERA 29.4-34.9s: a flat blue grid with a few purple rectangles. It doesn't read as fields, hedges, houses or a road. The 'blazing barn' is a small glowing white box with no van-shaped hot spot. The payoff image, the thing the whole story turns on, is weak and abstract.",
+         "FINAL SHOT 34.9-38.0s: only the thief's big face on black with a small light blob at the bottom. There is no barn door, crack, searchlight slamming the barn, or knight head in his arms. The mute test fails for the last line, and the ending lacks punch.",
+         "CHARACTERS: the thief's faces are expressive, but several framings crop him awkwardly. He is bottom-left and half out of frame at 12.3-14.3s. His body is hidden behind the dash at 8-12s. The mouth looks like a brown sausage in the cab shots. In the van-hit-40 shot he is at the left edge.",
+         "ENVIRONMENTS: the fair and the barn exterior look decent, with lights and snow. The cab is a dark brown blocky mass. The 'driving' shot shows no road or snow streaking, so it isn't convincing as a moving van. The police helicopter at 14.3-17s is tiny and far away, and the van is a dim box. The interior barn shot at 22-25s is overexposed with a blown-out top.",
+         "CAMERA/EDIT: the shots at 0-2.6s and 2.6-4.6s are near-identical, with the same framing and the same 'second angle' that only changes the caption. Many shots are static close-ups of faces. There is little sense of motion (driving, heaving, rolling head).",
+         "STORY LOGIC: the cold-needed-to-set premise is clever, but it is never made visual. The thermometer reads -10 and then the heater. The reason the barn is the thief's own or hidden is unclear. The 'It set again' shot is an abstract blob with spikes.",
+         "WOULD YOU WATCH IT: the premise and twist are good, but the visuals are muddy, abstract and dark in the middle and end. It would not hold up against the owner's reference videos."
+        ],
+        "fix_notes": "Shot 1 (0-2.6s) and cover: show a clearly brown, tall chocolate knight (a recognisable helmet, sword and shield in milk-chocolate brown with a shine) half-loaded into the open back of the van, with the thief straining. Make the van a plain rusty van, not a patterned yellow box. Give the knight the same brown material and lighting in every shot. Shot 2: use a different angle (wide, or the knight's face close-up) instead of repeating shot 1. Shots 4-6 (8-14s): fix the 'HOT' dash label so it doesn't collide with the caption (move the caption or hide the label), and keep the thief fully in frame, centred. Show snow or road streaking in the driving shot. Shots 8-9 (17-22s): light the cargo area brighter, make the knight brown and glossy with visible drips, and show the head clearly separating and rolling. Shot 11-12 (23-27s): fix the blown-out top and give the knight a readable dull and frosted look. Shots 15-16 (29.4-34.9s): rebuild the heat camera view with visible fields, hedges, houses and a road in blue/purple, and make the barn a bright orange-white barn shape with the van silhouette inside. Final shot (34.9-38s): show the barn exterior or the door crack with the searchlight hitting it, and the thief and the knight's head visible, not a dark face on black. Make sure shots after the helicopter cut keep the punchline readable with the sound off.",
+        "summary": "Facts ok (labelled fiction). Premise and twist are good, but the knight is unreadable, the heat-camera payoff and final shot are abstract or dark, and captions overlap. Score 52, below the 75 gate.",
+        "pass": false,
+        "failures": [
+         "creative"
+        ]
+       },
+       "created": 1797458367,
+       "cost_text": "0 ElevenLabs credits, $0.00"
+      }
+     ],
      "approvals": [
       {
        "kind": "script+budget",
@@ -6975,6 +7021,10 @@
       {
        "for": "script v1",
        "text": "Rewrite the script: a fresh angle, a stronger hook and payoff, same facts standard."
+      },
+      {
+       "for": "video v1",
+       "text": "quality gate: Shot 1 (0-2.6s) and cover: show a clearly brown, tall chocolate knight (a recognisable helmet, sword and shield in milk-chocolate brown with a shine) half-loaded into the open back of the van, with the thief straining. Make the van a plain rusty van, not a patterned yellow box. Give the knight the same brown material and lighting in every shot. Shot 2: use a different angle (wide, or the knight's face close-up) instead of repeating shot 1. Shots 4-6 (8-14s): fix the 'HOT' dash label so it doesn't collide with the caption (move the caption or hide the label), and keep the thief fully in frame, centred. Show snow or road streaking in the driving shot. Shots 8-9 (17-22s): light the cargo area brighter, make the knight brown and glossy with visible drips, and show the head clearly separating and rolling. Shot 11-12 (23-27s): fix the blown-out top and give the knight a readable dull and frosted look. Shots 15-16 (29.4-34.9s): rebuild the heat camera view with visible fields, hedges, houses and a road in blue/purple, and make the barn a bright orange-white barn shape with the van silhouette inside. Final shot (34.9-38s): show the barn exterior or the door crack with the searchlight hitting it, and the thief and the knight's head visible, not a dark face on black. Make sure shots after the helicopter cut keep the punchline readable with the sound off."
       }
      ],
      "slot": null,
@@ -7063,6 +7113,14 @@
       [
        1797458316,
        "stage assembly"
+      ],
+      [
+       1797458367,
+       "video v1 ready"
+      ],
+      [
+       1797458367,
+       "v1 failed the quality gate: automatic correction queued"
       ]
      ],
      "stage": "assembly",
@@ -7108,12 +7166,18 @@
      "story_gate": "Story gate on the storyboard: 62/100 (bar 75; reviews [58, 62, 62]) after 1 correction. Failed: stakes, logic, escalation, clarity, would_watch.\n- stakes: \"Melted meant worthless\" doesn't arrive until line 7, about 14 s in. By ~6 s the viewer only knows the statue must stay cold. Why it's valuable and why the police chase him are never stated. | 'Melted meant worthless' only arrives at line 7, after the heater problem. Why he stole it and what he gain\n- logic: A heater stuck on \"even with the engine off\" has no cause. The obvious fix is never raised: open the windows or doors at -10. The barn is \"frosty\", yet the van's vents \"still blast\" in it, so the barn should warm up and the knight shouldn't set. The ending gives the thief away with the warm barn, bu\n- escalation: The sequence is heater stuck, then melting, then head off. These are one problem getting worse, but the helicopter is mentioned once and then disappears for the whole middle. The head falling off doesn't escalate stakes, because the knight is fixed in one line (\"It set again\"). | Heater, melting hea\n- clarity: Confusing points: why the helicopter is chasing him, how the head is reattached (\"It set again\" doesn't show a repair), and where the heat in the barn comes from. With the sound off the heat-camera shot works, but the \"stuck heater\" cause would not read. | Muted, a viewer wouldn't know why police ar\n- would_watch: I would watch for the first ten seconds. The logic gaps (open a window, the barn was frosty ",
      "story_gate_at": 1797452994,
      "failures": 1,
-     "resume_run": "49895932786",
-     "take_ledgered": true
+     "auto_fixed": true,
+     "revision": {
+      "of": 1,
+      "notes": "Automatic correction after the quality gate (pictures, timing and metadata only; keep the approved narration): Shot 1 (0-2.6s) and cover: show a clearly brown, tall chocolate knight (a recognisable helmet, sword and shield in milk-chocolate brown with a shine) half-loaded into the open back of the van, with the thief straining. Make the van a plain rusty van, not a patterned yellow box. Give the knight the same brown material and lighting in every shot. Shot 2: use a different angle (wide, or the knight's face close-up) instead of repeating shot 1. Shots 4-6 (8-14s): fix the 'HOT' dash label so it doesn't collide with the caption (move the caption or hide the label), and keep the thief fully in frame, centred. Show snow or road streaking in the driving shot. Shots 8-9 (17-22s): light the cargo area brighter, make the knight brown and glossy with visible drips, and show the head clearly separating and rolling. Shot 11-12 (23-27s): fix the blown-out top and give the knight a readable dull and frosted look. Shots 15-16 (29.4-34.9s): rebuild the heat camera view with visible fields, hedges, houses and a road in blue/purple, and make the barn a bright orange-white barn shape with the van silhouette inside. Final shot (34.9-38s): show the barn exterior or the door crack with the searchlight hitting it, and the thief and the knight's head visible, not a dark face on black. Make sure shots after the helicopter cut keep the punchline readable with the sound off.",
+      "auto": true
+     }
     }
    },
-   "queue": [],
-   "active": "ep127",
+   "queue": [
+    "ep127"
+   ],
+   "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 127,
    "ledger": [
