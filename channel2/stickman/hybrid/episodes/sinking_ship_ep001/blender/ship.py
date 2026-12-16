@@ -247,7 +247,7 @@ oc = sea.modifiers.new("Ocean", "OCEAN")
 oc.geometry_mode = "GENERATE"; oc.resolution = 20; oc.spatial_size = 160; oc.repeat_x = 6; oc.repeat_y = 6
 oc.wave_scale = 2.6; oc.choppiness = 2.1; oc.wind_velocity = 34; oc.wave_alignment = 0.35; oc.wave_direction = math.radians(110)
 oc.damping = 0.5; oc.time = 4.0 + int(A["frame"]) / 24.0; oc.random_seed = 3
-oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.75
+oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.4
 try:
     oc.spectrum = "JONSWAP"; oc.fetch_jonswap = 60
 except Exception:
@@ -267,9 +267,9 @@ foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_valu
 attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
 fn = N.new("ShaderNodeTexNoise"); fn.inputs["Scale"].default_value = 0.6; fn.inputs["Detail"].default_value = 10
 mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
-ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.03; ramp.color_ramp.elements[1].position = 0.32
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.5; ramp.color_ramp.elements[1].position = 0.85
 mixs = N.new("ShaderNodeMixShader")
-Lk.new(attr.outputs["Fac"], mul.inputs[0]); fm = N.new("ShaderNodeMapRange"); fm.inputs["To Min"].default_value = 0.6; fm.inputs["To Max"].default_value = 1.8
+Lk.new(attr.outputs["Fac"], mul.inputs[0]); fm = N.new("ShaderNodeMapRange"); fm.inputs["To Min"].default_value = 0.4; fm.inputs["To Max"].default_value = 1.5
 Lk.new(fn.outputs["Fac"], fm.inputs["Value"]); Lk.new(fm.outputs["Result"], mul.inputs[1])
 Lk.new(mul.outputs["Value"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
 Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
@@ -329,7 +329,7 @@ fill.rotation_euler = (math.radians(55), 0, math.radians(-25))
 cam_d = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_d); sc.collection.objects.link(cam); sc.camera = cam
 cam_d.sensor_fit = "VERTICAL"; cam_d.sensor_height = 24; cam_d.clip_end = 9000; cam_d.clip_start = 0.1
 if A["view"] == "hero":       # low near the water, off the bow quarter: a wave in front, the hull towering
-    cam.location = (mx.x - 20, mn.y - 62, 3.2); look = Vector((mx.x - 120, 0, 0.42 * H)); cam_d.lens = 14
+    cam.location = (mx.x - 25, mn.y - 34, 2.8); look = Vector((mx.x - 95, mn.y + 4, 0.62 * H)); cam_d.lens = 17
 else:                         # broadside from the stern quarter, the whole liner heeling in the storm
     cam.location = (mn.x + 10, mn.y - 120, 7); look = Vector((15, 0, 0.32 * H)); cam_d.lens = 16
 d = look - Vector(cam.location); cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
