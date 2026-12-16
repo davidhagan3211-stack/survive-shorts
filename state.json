@@ -426,12 +426,14 @@
   "ideas-1797411633-32": {
    "id": "ideas-1797411633-32",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1797411633,
    "slot": 0,
    "date": "2026-12-16",
-   "note": "Today's other video is: The Lifeguard Who Banned Swimming. Make all 5 clearly different topics (different setting, kind of danger and kind of science)."
+   "note": "Today's other video is: The Lifeguard Who Banned Swimming. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
+   "owner": "49730033400",
+   "started": 1797411644
   }
  },
  "channels": {
