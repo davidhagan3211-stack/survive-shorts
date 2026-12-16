@@ -475,8 +475,9 @@ class ClaudeAI:
         self.runner = runner or self._claude            # injectable for tests
 
     def _claude(self, prompt, schema, tools, max_turns):
+        model = getattr(self, "_model", None)
         r = subprocess.run(["claude", "-p", prompt, "--output-format", "json", "--json-schema", json.dumps(schema),
-                            "--max-turns", str(max_turns), "--allowedTools", tools],
+                            "--max-turns", str(max_turns), "--allowedTools", tools] + (["--model", model] if model else []),
                            cwd=ROOT, capture_output=True, text=True, timeout=self.timeout, env=dict(os.environ))
         return r.stdout or r.stderr[-2000:]
 
@@ -500,7 +501,10 @@ class ClaudeAI:
         return (obj, text, errs) if errs else (obj, text, [])
 
     def run(self, tag, prompt, schema, check, draft=None, repairs=2):
-        """Generate (unless a draft is given), then up to `repairs` content-keeping repair passes."""
+        """Generate (unless a draft is given), then up to `repairs` content-keeping repair passes. The WRITER passes
+        (concepts, ideas, scripts) use C2_WRITER_MODEL when it is set (owner test 2026-12-16); reviewers never do."""
+        writer = tag.startswith(("concepts", "ideas", "script"))
+        self._model = os.environ.get("C2_WRITER_MODEL") or None if writer else None
         if draft:
             obj, text, errs = None, draft, ["continuing from the saved draft of the previous attempt"]
         else:

@@ -23,6 +23,7 @@ jobs:
       - name: Benchmark (read-only copy of the state; nothing is written back)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          C2_WRITER_MODEL: opus          # benchmark 2 (owner 2026-12-16): Opus writes, Sonnet reviews (unchanged)
         run: |
           set -euo pipefail
           git fetch -q origin studio-state && git show origin/studio-state:state.json > "$RUNNER_TEMP/state.json"
@@ -31,4 +32,4 @@ jobs:
           python3 channel2/studio/bench.py res
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: story-bench, path: res/, retention-days: 30}
+        with: {name: story-bench-opus, path: res/, retention-days: 30}
