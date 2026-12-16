@@ -525,9 +525,11 @@
    "id": "script-ep127-2",
    "kind": "script",
    "ep": "ep127",
-   "status": "queued",
+   "status": "running",
    "notes": "Rewrite the script: a fresh angle, a stronger hook and payoff, same facts standard.",
-   "created": 1797452300
+   "created": 1797452300,
+   "owner": "49869582788",
+   "started": 1797452303
   }
  },
  "channels": {
