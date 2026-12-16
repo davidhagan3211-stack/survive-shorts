@@ -5952,7 +5952,90 @@
      "dispatched_at": 1797413262,
      "stage_at": 1797413290,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49764063999",
-     "run_id": "49764063999"
+     "run_id": "49764063999",
+     "story_attempts": [
+      {
+       "label": "script",
+       "title": "The Elevator Operator Who Stopped at Every Floor",
+       "score": 55,
+       "scores": [
+        58,
+        55,
+        55
+       ],
+       "hard_fails": [
+        "hook",
+        "stakes",
+        "logic",
+        "every_line_new",
+        "escalation",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797413387
+      },
+      {
+       "label": "correction",
+       "title": "The Lift That Stopped at Every Floor",
+       "score": 58,
+       "scores": [
+        58,
+        58,
+        52
+       ],
+       "hard_fails": [
+        "hook",
+        "logic",
+        "every_line_new",
+        "escalation",
+        "payoff",
+        "clarity",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797413498
+      },
+      {
+       "label": "alternative",
+       "title": "The Farmer Who Sold the Same Cow Every Morning",
+       "score": 62,
+       "scores": [
+        62,
+        60,
+        62
+       ],
+       "hard_fails": [
+        "stakes",
+        "logic",
+        "every_line_new",
+        "escalation",
+        "clarity",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797413651
+      },
+      {
+       "label": "alternative correction",
+       "title": "The Farmer Who Sold the Same Cow Five Times",
+       "score": 58,
+       "scores": [
+        62,
+        52,
+        58
+       ],
+       "hard_fails": [
+        "stakes",
+        "logic",
+        "every_line_new",
+        "escalation",
+        "clarity",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797413727
+      }
+     ]
     }
    },
    "queue": [],
