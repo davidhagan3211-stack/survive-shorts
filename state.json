@@ -435,6 +435,14 @@
    "note": "Today's other video is: The Lifeguard Who Banned Swimming. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "owner": "49730033400",
    "started": 1797411644
+  },
+  "script-ep109-1": {
+   "id": "script-ep109-1",
+   "kind": "script",
+   "ep": "ep109",
+   "status": "queued",
+   "notes": "",
+   "created": 1797413209
   }
  },
  "channels": {
@@ -1654,7 +1662,7 @@
      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
      "score": 62,
      "id": "i104",
-     "status": "offered",
+     "status": "selected",
      "created": 1797411671,
      "slot": 0,
      "date": "2026-12-16"
@@ -5838,12 +5846,33 @@
      "run_id": "49730247038",
      "story_gate": "Story gate on the storyboard: 71/100 (bar 75; reviews [71, 71, 70]) after 1 correction. Failed: logic, clarity.\n- logic: 'Someone might dive after it. Not on his fifty.' doesn't follow: a kid diving for a ball is no rescue, so it doesn't threaten the $50. It also breaks the 'pool is empty' beat, because a kid is crouched at the edge. Why would Pete lean out? | 'Someone might dive after it. Not on his fifty.' does not \n- clarity: The ball/kid/lean sequence (lines 9-12) is muddled. Is the kid in the pool or on the deck, and is Pete reaching to prevent a rescue? The rescue rule needs a clearer visual. | The ball/kid/dive beat (lines 9-12) is confusing without the sound. Viewers will not see why Pete risks leaning out. A single\n",
      "story_gate_at": 1797401290
+    },
+    "ep109": {
+     "id": "ep109",
+     "idea": "i104",
+     "title": "The Elevator Operator Who Stopped at Every Floor",
+     "status": "researching",
+     "scripts": [],
+     "videos": [],
+     "approvals": [],
+     "youtube": {},
+     "analytics": {},
+     "created": 1797413209,
+     "notes": [],
+     "slot": 0,
+     "slot_target": 1797422400,
+     "history": [
+      [
+       1797413209,
+       "idea selected"
+      ]
+     ]
     }
    },
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-16",
-   "counter": 108,
+   "counter": 109,
    "ledger": [
     {
      "ep": "ep12",
