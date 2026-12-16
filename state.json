@@ -472,12 +472,14 @@
   "ideas-1797429637-36": {
    "id": "ideas-1797429637-36",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1797429637,
    "slot": 1,
    "date": "2026-12-16",
-   "note": "Today's other video is: The Lifeguard Who Banned Swimming; The Elevator Operator Who Stopped at Every Floor; The Baker Who Paid Rent in Bread. Make all 5 clearly different topics (different setting, kind of danger and kind of science)."
+   "note": "Today's other video is: The Lifeguard Who Banned Swimming; The Elevator Operator Who Stopped at Every Floor; The Baker Who Paid Rent in Bread. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
+   "owner": "49787887176",
+   "started": 1797429643
   }
  },
  "channels": {
