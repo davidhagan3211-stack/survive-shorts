@@ -6825,7 +6825,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -7027,10 +7027,14 @@
       [
        1797453307,
        "script v2 + budget approved"
+      ],
+      [
+       1797453310,
+       "production v1 dispatched"
       ]
      ],
      "stage": null,
-     "dispatched_at": 1797452510,
+     "dispatched_at": 1797453310,
      "stage_at": 1797451170,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49891152622",
      "run_id": "49891152622",
@@ -7073,10 +7077,8 @@
      "story_gate_at": 1797452994
     }
    },
-   "queue": [
-    "ep127"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep127",
    "last_ideas_date": "2026-12-16",
    "counter": 127,
    "ledger": [
