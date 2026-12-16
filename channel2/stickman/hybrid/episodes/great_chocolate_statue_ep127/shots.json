@@ -1,0 +1,434 @@
+{
+ "title": "The Great Chocolate Statue Heist",
+ "logline": "A thief steals a life-size chocolate knight on the coldest night of the year because at minus ten it can't melt, but his van's heater is stuck on full, so the knight sweats and loses its head while a police helicopter searches. He saves it in the frost of his barn, then the helicopter's heat camera finds the one glowing barn in a frozen county.",
+ "fiction": "A fictional story",
+ "hold_end_s": 1.8,
+ "voice_text": "[deadpan] A thief stole a life-size chocolate knight on the coldest night of the year. On purpose. At minus ten, it couldn't melt. But his van's heater was stuck on full. Even with the engine off. The van hit forty degrees. Behind him, a police helicopter was searching. Ten minutes in, the knight was sweating. Twenty minutes in, its head slid off. He parked in his barn and stood the knight in the frost. It set again. [pause] Saved. The helicopter flew over. Its heat camera saw a frozen county. [pause] And one barn, glowing at forty degrees.",
+ "cover": {
+  "shot": 0,
+  "t": 0.8,
+  "cap": [
+   "WOULD YOU STEAL",
+   "A CHOCOLATE",
+   "KNIGHT?"
+  ]
+ },
+ "shots": [
+  {
+   "at": "a thief stole",
+   "scene": "fair_load",
+   "opts": {},
+   "move": {
+    "push": 0.1
+   },
+   "desc": "FRAME 0: a snowy night fair, striped tents and warm string lights; a thief in a black beanie and puffer jacket strains to heave a tall chocolate knight into the open back of a rusty van, teeth gritted"
+  },
+  {
+   "at": "on the coldest",
+   "scene": "fair_load",
+   "opts": {
+    "cam": [
+     [
+      3.2,
+      1.7,
+      6.2
+     ],
+     [
+      -0.6,
+      1.5,
+      0.2
+     ],
+     50
+    ]
+   },
+   "move": {
+    "push": 0.08
+   },
+   "desc": "second angle on the snowy night fair: the thief keeps heaving the chocolate knight into the open van, snow falling past the string lights on the coldest night"
+  },
+  {
+   "at": "on purpose at",
+   "scene": "cold_post",
+   "opts": {},
+   "move": {
+    "push": 0.06
+   },
+   "desc": "close insert: a frosted thermometer on a fair post reads -10 degrees; the thief taps it and grins smugly"
+  },
+  {
+   "at": "but his vans",
+   "scene": "cab_dial",
+   "opts": {},
+   "move": {
+    "push": 0.06
+   },
+   "desc": "van cab: the heater dial's needle is jammed on red HOT; the thief slaps it twice, angry brows"
+  },
+  {
+   "at": "even with the",
+   "scene": "cab_vent",
+   "opts": {},
+   "move": {
+    "push": 0.08
+   },
+   "desc": "the key is out, the dash lights are dead but the vents keep blasting, a ribbon flutters on one; the thief stares, jaw dropped"
+  },
+  {
+   "at": "the van hit",
+   "scene": "cab_hot",
+   "opts": {},
+   "move": {
+    "push": 0.06
+   },
+   "desc": "driving: the dash thermometer shows 40 degrees; the thief, drenched in sweat drops, fans himself with his beanie while snow streaks past the windscreen"
+  },
+  {
+   "at": "behind him a",
+   "scene": "road_chase",
+   "opts": {},
+   "move": {
+    "track": 0.5,
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   },
+   "desc": "snowy country road at night: the van's tail-lights pull away along the road while far behind over the fair lights a plain police helicopter sweeps a searchlight"
+  },
+  {
+   "at": "ten minutes in",
+   "scene": "cargo",
+   "opts": {
+    "view": "sweat"
+   },
+   "move": {
+    "orbit": 0.3
+   },
+   "desc": "inside the cargo area: the chocolate knight glistens, beads of chocolate run down its armour onto the metal floor (10 MIN)"
+  },
+  {
+   "at": "twenty minutes in",
+   "scene": "cargo",
+   "opts": {
+    "view": "head"
+   },
+   "move": {
+    "push": 0.06
+   },
+   "desc": "floor-level insert: the knight's head slides off its sagging shoulders, thuds on the floor and rolls toward the doors (20 MIN)"
+  },
+  {
+   "at": "he parked in",
+   "scene": "barn_out",
+   "opts": {},
+   "move": {
+    "rise": 1.5
+   },
+   "desc": "overhead: a snow-covered wooden barn in a white field; the van slides in through the doors and the thief hauls them shut behind it"
+  },
+  {
+   "at": "and stood the",
+   "scene": "barn_frost",
+   "opts": {},
+   "move": {
+    "pan": 1.0
+   },
+   "desc": "inside the frosty barn: the thief drags the headless, sagging knight away from the van (vents blasting, steam rising) to an icy corner"
+  },
+  {
+   "at": "it set again",
+   "scene": "knight_set",
+   "opts": {},
+   "move": {
+    "push": 0.1
+   },
+   "desc": "close-up: the chocolate turns dull and hard, frost crystals growing across the knight's shoulder"
+  },
+  {
+   "at": "saved",
+   "scene": "saved_grin",
+   "opts": {},
+   "move": {
+    "push": 0.06
+   },
+   "desc": "the thief wipes his brow, thumbs up, the knight's head tucked under his arm, big grin"
+  },
+  {
+   "at": "the helicopter flew",
+   "scene": "yard_up",
+   "opts": {},
+   "move": {
+    "push": 0.02
+   },
+   "desc": "barnyard, looking up: the helicopter passes low over the barn roof, its searchlight sweeping past and missing, snow whipping off the roof"
+  },
+  {
+   "at": "its heat camera",
+   "scene": "thermal",
+   "opts": {
+    "view": "scan"
+   },
+   "move": {
+    "track": 6,
+    "dir": [
+     1,
+     0,
+     0
+    ]
+   },
+   "desc": "heat-camera screen from the helicopter: fields, hedges, houses and the road in deep blue and purple, cold, slow pan"
+  },
+  {
+   "at": "and one barn",
+   "scene": "thermal",
+   "opts": {
+    "view": "lock"
+   },
+   "move": {
+    "push": 0.15
+   },
+   "desc": "the pan stops on one barn blazing white and orange with a van-shaped hot spot inside it"
+  },
+  {
+   "at": "at forty degrees",
+   "scene": "door_crack",
+   "opts": {},
+   "move": {
+    "push": 0.05
+   },
+   "desc": "real view: the searchlight slams onto the barn; through a crack in the door the thief peers up, eyes wide, the knight's head in his arms"
+  }
+ ],
+ "caps": [
+  {
+   "at": "a thief stole",
+   "cap": [
+    "CHOCOLATE",
+    "KNIGHT",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "on the coldest",
+   "cap": [
+    "COLDEST",
+    "NIGHT",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "at minus ten",
+   "cap": [
+    "MINUS",
+    "TEN",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "but his vans",
+   "cap": [
+    "STUCK",
+    "ON",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "even with the",
+   "cap": [
+    "ENGINE",
+    "OFF",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "the van hit",
+   "cap": [
+    "THE VAN HIT",
+    "40°",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "behind him a",
+   "cap": [
+    "POLICE",
+    "HELICOPTER",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "ten minutes in",
+   "cap": [
+    "10 MIN",
+    "SWEATING",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "twenty minutes in",
+   "cap": [
+    "20 MIN",
+    "HEAD OFF",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "he parked in",
+   "cap": [
+    "PARKED",
+    "IN THE BARN",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "and stood the",
+   "cap": [
+    "STOOD IN",
+    "THE FROST",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "it set again",
+   "cap": [
+    "IT SET",
+    "AGAIN",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "saved",
+   "cap": [
+    "SAVED",
+    "",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "the helicopter flew",
+   "cap": [
+    "HELICOPTER",
+    "OVERHEAD",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "its heat camera",
+   "cap": [
+    "HEAT",
+    "CAMERA",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "and one barn",
+   "cap": [
+    "ONE BARN",
+    "GLOWING",
+    ""
+   ],
+   "tag": true
+  },
+  {
+   "at": "at forty degrees",
+   "cap": [
+    "AT",
+    "40°",
+    ""
+   ],
+   "tag": true
+  }
+ ],
+ "sfx": [
+  {
+   "id": "wind",
+   "from": "a thief stole",
+   "to": "the van hit",
+   "gain": -20
+  },
+  {
+   "id": "clunk",
+   "at": "on purpose at",
+   "offset": 1.0,
+   "gain": -18,
+   "max": 0.8
+  },
+  {
+   "id": "clunk",
+   "at": "but his vans",
+   "offset": 1.6,
+   "gain": -16,
+   "max": 0.8
+  },
+  {
+   "id": "engine",
+   "from": "the van hit",
+   "to": "ten minutes in",
+   "gain": -22
+  },
+  {
+   "id": "clunk",
+   "at": "twenty minutes in",
+   "offset": 1.4,
+   "gain": -14,
+   "max": 1.0
+  },
+  {
+   "id": "scrape",
+   "at": "he parked in",
+   "offset": 0.5,
+   "gain": -18,
+   "max": 2.0
+  },
+  {
+   "id": "scrape",
+   "at": "and stood the",
+   "offset": 0.3,
+   "gain": -18,
+   "max": 2.5
+  },
+  {
+   "id": "wind",
+   "from": "the helicopter flew",
+   "to": "its heat camera",
+   "gain": -16
+  },
+  {
+   "id": "beep",
+   "at": "its heat camera",
+   "offset": 0.3,
+   "gain": -20,
+   "max": 0.8
+  },
+  {
+   "id": "beep",
+   "at": "and one barn",
+   "offset": 0.5,
+   "gain": -14,
+   "max": 0.6
+  },
+  {
+   "id": "siren",
+   "at": "at forty degrees",
+   "offset": 0.6,
+   "gain": -18,
+   "max": 1.0
+  }
+ ]
+}
