@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        view: [hero, broad, "hero --clean 1"]
+        view: [hero, broad]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/cache@v4

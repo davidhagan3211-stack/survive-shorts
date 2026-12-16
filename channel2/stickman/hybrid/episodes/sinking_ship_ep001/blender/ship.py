@@ -79,7 +79,7 @@ def window_mat():
     nt = m.node_tree; N = nt.nodes; Lk = nt.links; b = N["Principled BSDF"]
     g = N.new("ShaderNodeNewGeometry")
     ramp = N.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
-    e[0].position = 0.0; e[0].color = (1.0, 0.33, 0.06, 1); e[1].position = 1.0; e[1].color = (1.0, 0.58, 0.22, 1)
+    e[0].position = 0.0; e[0].color = (1.0, 0.25, 0.03, 1); e[1].position = 1.0; e[1].color = (1.0, 0.48, 0.12, 1)
     Lk.new(g.outputs["Random Per Island"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], b.inputs["Emission Color"])
     mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 3.0; mr.inputs["To Max"].default_value = 9.0
     Lk.new(g.outputs["Random Per Island"], mr.inputs["Value"]); Lk.new(mr.outputs["Result"], b.inputs["Emission Strength"])
@@ -255,7 +255,7 @@ else:                         # broadside from the stern quarter, the whole line
 bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0)); sea = bpy.context.object; sea.name = "ocean"
 oc = sea.modifiers.new("Ocean", "OCEAN")
 oc.geometry_mode = "GENERATE"; oc.resolution = 20; oc.spatial_size = 160; oc.repeat_x = 6; oc.repeat_y = 6
-oc.wave_scale = 2.6; oc.choppiness = 2.1; oc.wind_velocity = 34; oc.wave_alignment = 0.1; oc.wave_direction = math.radians(110)
+oc.wave_scale = 2.6; oc.choppiness = 1.5; oc.wind_velocity = 34; oc.wave_alignment = 0.1; oc.wave_direction = math.radians(110)
 oc.damping = 0.15; oc.time = 4.0 + int(A["frame"]) / 24.0; oc.random_seed = 3
 oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.6
 try:
@@ -281,7 +281,14 @@ ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.3; 
 mixs = N.new("ShaderNodeMixShader")
 Lk.new(attr.outputs["Fac"], mul.inputs[0]); fm = N.new("ShaderNodeMapRange"); fm.inputs["To Min"].default_value = 0.4; fm.inputs["To Max"].default_value = 1.5
 Lk.new(fn.outputs["Fac"], fm.inputs["Value"]); Lk.new(fm.outputs["Result"], mul.inputs[1])
-Lk.new(mul.outputs["Value"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
+gp = N.new("ShaderNodeNewGeometry"); gs = N.new("ShaderNodeSeparateXYZ"); Lk.new(gp.outputs["Position"], gs.inputs["Vector"])
+crest = N.new("ShaderNodeMapRange"); crest.inputs["From Min"].default_value = 1.2; crest.inputs["From Max"].default_value = 4.0; Lk.new(gs.outputs["Z"], crest.inputs["Value"])
+ns = N.new("ShaderNodeSeparateXYZ"); Lk.new(gp.outputs["Normal"], ns.inputs["Vector"])
+steep = N.new("ShaderNodeMapRange"); steep.inputs["From Min"].default_value = 0.93; steep.inputs["From Max"].default_value = 0.7; Lk.new(ns.outputs["Z"], steep.inputs["Value"])
+cs = N.new("ShaderNodeMath"); cs.operation = "MAXIMUM"; Lk.new(crest.outputs["Result"], cs.inputs[0]); Lk.new(steep.outputs["Result"], cs.inputs[1])
+cn = N.new("ShaderNodeMath"); cn.operation = "MULTIPLY"; Lk.new(cs.outputs["Value"], cn.inputs[0]); Lk.new(fm.outputs["Result"], cn.inputs[1])
+fmax = N.new("ShaderNodeMath"); fmax.operation = "MAXIMUM"; Lk.new(mul.outputs["Value"], fmax.inputs[0]); Lk.new(cn.outputs["Value"], fmax.inputs[1])
+Lk.new(fmax.outputs["Value"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
 Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
 wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 5.0; wn.inputs["Detail"].default_value = 14
 wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.55; Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"])
