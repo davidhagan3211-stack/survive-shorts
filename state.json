@@ -5268,7 +5268,7 @@
      "id": "ep101",
      "idea": "i96",
      "title": "The Crane Driver Who Couldn't Come Down",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Crane Driver Who Couldn't Come Down",
@@ -5358,14 +5358,18 @@
       [
        1797384356,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1797384358,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797384358
     }
    },
-   "queue": [
-    "ep101"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep101",
    "last_ideas_date": "2026-12-15",
    "counter": 101,
    "ledger": [
