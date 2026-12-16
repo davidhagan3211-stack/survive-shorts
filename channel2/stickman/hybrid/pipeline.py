@@ -35,7 +35,7 @@ def storygate(ep, out):
              "narration": re.split(r"(?<=[.!?])\s+", narration(p)),
              "shots": [f'[from "{s["at"]}"] {s["desc"]}' for s in p["shots"]],
              "captions": [f'[from "{k}"] {v}' for k, v in caps.items()],
-             "audio": "narrator bCTo4vDa5KCnTm120jcQ (ElevenLabs v3) at natural speed, expressive; NO music (owner's choice); realistic licensed sound "
+             "audio": "narrator pgrhW9hvofgPx5pRzLWM (ElevenLabs v3) at natural speed, expressive; NO music (owner's choice); realistic licensed sound "
                       "effects: " + ", ".join(sorted({x["id"] for x in p.get("sfx", [])}))}
     try:
         v = ClaudeAI(max_turns=20, timeout=900).story_gate(story)
