@@ -6555,7 +6555,44 @@
      "dispatched_at": 1797431414,
      "stage_at": 1797431451,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49820350333",
-     "run_id": "49820350333"
+     "run_id": "49820350333",
+     "story_attempts": [
+      {
+       "label": "script",
+       "title": "The Guard Who Hid in the Armour",
+       "score": 66,
+       "scores": [
+        72,
+        55,
+        66
+       ],
+       "hard_fails": [
+        "logic",
+        "escalation"
+       ],
+       "pass": false,
+       "at": 1797431589
+      },
+      {
+       "label": "correction",
+       "title": "The Guard Who Hid in the Armour",
+       "score": 62,
+       "scores": [
+        63,
+        62,
+        56
+       ],
+       "hard_fails": [
+        "stakes",
+        "logic",
+        "every_line_new",
+        "escalation",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797431693
+      }
+     ]
     }
    },
    "queue": [],
