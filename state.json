@@ -5853,7 +5853,7 @@
      "id": "ep109",
      "idea": "i104",
      "title": "The Elevator Operator Who Stopped at Every Floor",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Elevator Operator Who Stopped at Every Floor",
@@ -5938,14 +5938,18 @@
       [
        1797413259,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1797413262,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797413262
     }
    },
-   "queue": [
-    "ep109"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep109",
    "last_ideas_date": "2026-12-16",
    "counter": 109,
    "ledger": [
