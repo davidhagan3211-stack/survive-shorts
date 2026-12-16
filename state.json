@@ -417,7 +417,7 @@
    "id": "script-ep101-1",
    "kind": "script",
    "ep": "ep101",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797376700,
    "started": 1797384318,
@@ -5268,10 +5268,78 @@
      "id": "ep101",
      "idea": "i96",
      "title": "The Crane Driver Who Couldn't Come Down",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Crane Driver Who Couldn't Come Down",
+       "logline": "Rob climbs his tower crane at seven, and the foreman pulls the ladder for safety checks and goes home. Rob waits through noon and sends useless notes down on a rope at three. At dusk he uses the crane itself: he lifts a site cabin onto the twentieth floor, swings the jib over it and steps in. By morning he has finished the top floor alone, and the foreman who stranded him gives him the title Head of Heights, with the ladder still gone.",
+       "narration": "The crane driver climbed up at seven. By eight, his ladder was gone. The foreman had pulled it for safety checks and gone home. By noon, Rob had a lunchbox and a view. By three, he was dropping notes on a rope. Nobody read them. At dusk, he stopped waiting. He lifted a site cabin to the twentieth floor, swung the jib over it, and walked in. By morning, the top floor was finished. The foreman returned and stared. Rob's new title: Head of Heights. The ladder stayed gone.",
+       "voice_text": "[deadpan] The crane driver climbed up at seven. By eight, his ladder was gone. The foreman had pulled it for safety checks and gone home. [pause] By noon, Rob had a lunchbox and a view. By three, he was dropping notes on a rope. Nobody read them. [pause] At dusk, he stopped waiting. He lifted a site cabin to the twentieth floor, swung the jib over it, and walked in. By morning, the top floor was finished. The foreman returned and stared. [pause] Rob's new title: Head of Heights. The ladder stayed gone.",
+       "plan": [
+        "on 'The crane driver climbed up at seven': DAWN, tall tower crane over a half-built tower; Rob (orange hard hat, plain tee) sits in the crane cab, hands on the levers, calm face; medium shot from the cab front, slow push in; caption 'SEVEN A.M.'; sound: distant site hum, cab door clunk",
+        "on 'By eight, his ladder was gone': close-up on the open cab doorway, the ladder top bracket empty, Rob leans out and looks down, brows up, mouth open; camera tilts down the long bare mast; caption 'LADDER GONE'; sound: wind, a metallic rattle",
+        "on 'The foreman had pulled it': WIDE ground, foreman (white hard hat, clipboard) drags the ladder section to a truck; camera low angle looking up at the tiny cab far above; sound: metal scrape, truck door",
+        "on 'for safety checks and gone home': MEDIUM, foreman ticks the clipboard, gets into a pickup and drives off through the gate; camera tracks beside the truck; caption 'SAFETY CHECKS'; sound: engine pulling away",
+        "on 'By noon, Rob had a lunchbox': CAB INTERIOR, harsh noon light, Rob opens a lunchbox, one sandwich, shrugs; insert close on the sandwich; sound: lunchbox latch, wind",
+        "on 'and a view': WIDE orbit around the cab high above the city skyline, Rob a tiny figure eating, sitting with legs dangling in the cab door; caption 'NOON'; sound: gentle wind, far traffic",
+        "on 'By three, he was dropping notes': MEDIUM, Rob ties a note to a rope on the hook and lowers it; overhead looking straight down at the note shrinking toward the site; caption 'THREE P.M.'; sound: rope hiss, winch whine",
+        "on 'Nobody read them': GROUND INSERT, orange-hatted workers walk past the dangling note, one glances and keeps going, one steps over it; camera tracks low; sound: boots, a drill",
+        "on 'At dusk, he stopped waiting': CLOSE on Rob's face in golden light, brows lowering, a determined mouth, his eyes slide to the control levers; slow push in; caption 'DUSK'; sound: wind drops, a low synth-free hum of the crane power",
+        "on 'He lifted a site cabin': MEDIUM, hands on levers, then WIDE: the hook lifts a small portable cabin off the ground into the sunset sky; camera pans up following it; caption 'SITE CABIN'; sound: winch motor, chain tension",
+        "on 'to the twentieth floor': INSERT overhead, the cabin hangs, then lowers onto the open concrete floor of the tower; camera orbits the half-built floor with scaffolding and the number 20 painted on a column; sound: thud of the cabin landing, a chain slack",
+        "on 'swung the jib over it': WIDE side view, the long jib rotates against the orange sky until the cab hangs just over the cabin; slow track; sound: slewing motor, wind",
+        "on 'and walked in': MEDIUM, Rob steps along the jib catwalk onto the cabin roof and through its open door onto the floor, relieved smile; camera follows from behind; caption 'WALKED IN'; sound: boots on metal, a door creak",
+        "on 'By morning, the top floor was finished': TIME-LAPSE WIDE, night to sunrise over the tower, the twentieth floor gains walls and window frames, Rob working with a hammer; camera slow push; caption 'MORNING'; sound: hammering, birds at dawn",
+        "on 'The foreman returned and stared': MEDIUM, the foreman steps out of the pickup, the clipboard drops from his hand, his mouth open; camera pushes to a close-up of his wide eyes, then cut to the finished floor; sound: truck door, clipboard clatter",
+        "on 'Rob's new title: Head of Heights': CLOSE, Rob holds a bright hard hat with a plain gold stripe, proud face; insert on a plain badge reading 'HEAD OF HEIGHTS' fully in frame; caption 'HEAD OF HEIGHTS'; sound: soft cheer, small ping",
+        "on 'The ladder stayed gone': WIDE final, golden-hour skyline, Rob waves from the open cabin door on the 20th floor beside the crane mast with no ladder; foreman looks up from below; hold ~2 s; sound: wind, a last gentle clunk"
+       ],
+       "youtube_title": "The Crane Driver Whose Ladder Vanished (He Escaped by Crane)",
+       "youtube_description": "A crane driver climbs up for work, and the ladder is gone by eight. His clever way down earns him a very odd promotion. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#storytime",
+        "#animation",
+        "#stickman",
+        "#construction"
+       ],
+       "assets_needed": [
+        "tower crane with cab, jib and catwalk",
+        "half-built tower with open concrete floors, columns and scaffolding",
+        "portable site cabin (hangable by hook)",
+        "crane hook, rope and chain",
+        "orange and white hard hats",
+        "clipboard",
+        "lunchbox with sandwich",
+        "pickup truck",
+        "ladder sections and bracket",
+        "city skyline HDRI: dawn, noon, golden hour, dusk",
+        "construction site ground set with gate and workers' props",
+        "small badge prop reading HEAD OF HEIGHTS"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 89,
+       "seconds": 36,
+       "cost": {
+        "credits": 477,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~477 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797384356
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797384356,
+       "auto": true,
+       "credits": 477,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797376700,
@@ -5282,11 +5350,21 @@
       [
        1797376700,
        "idea selected"
+      ],
+      [
+       1797384356,
+       "script v1 ready"
+      ],
+      [
+       1797384356,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep101"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-15",
    "counter": 101,
