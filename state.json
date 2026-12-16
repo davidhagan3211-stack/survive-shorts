@@ -6257,7 +6257,80 @@
      "dispatched_at": 1797426261,
      "stage_at": 1797426311,
      "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49803233151",
-     "run_id": "49803233151"
+     "run_id": "49803233151",
+     "story_attempts": [
+      {
+       "label": "script",
+       "title": "The Baker Who Paid Rent in Bread",
+       "score": 70,
+       "scores": [
+        72,
+        70,
+        70
+       ],
+       "hard_fails": [
+        "logic",
+        "clarity",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797426430
+      },
+      {
+       "label": "correction",
+       "title": "The Baker Who Paid Rent at the Tag Price",
+       "score": 66,
+       "scores": [
+        66,
+        66,
+        68
+       ],
+       "hard_fails": [
+        "logic",
+        "payoff",
+        "clarity",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797426538
+      },
+      {
+       "label": "alternative",
+       "title": "The Mayor Who Painted the Road Yellow",
+       "score": 64,
+       "scores": [
+        58,
+        66,
+        64
+       ],
+       "hard_fails": [
+        "hook",
+        "logic",
+        "escalation",
+        "clarity",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797426663
+      },
+      {
+       "label": "alternative correction",
+       "title": "The Mayor Who Towed Thirty Cars Before Nine",
+       "score": 64,
+       "scores": [
+        64,
+        76,
+        58
+       ],
+       "hard_fails": [
+        "logic",
+        "clarity",
+        "would_watch"
+       ],
+       "pass": false,
+       "at": 1797426736
+      }
+     ]
     }
    },
    "queue": [],
