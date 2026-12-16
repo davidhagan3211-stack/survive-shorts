@@ -463,7 +463,7 @@
    "id": "script-ep115-1",
    "kind": "script",
    "ep": "ep115",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797426221,
    "owner": "49787887176",
@@ -6155,11 +6155,76 @@
     "ep115": {
      "id": "ep115",
      "idea": "i110",
-     "title": "The Baker Who Paid Rent in Bread to the Whole Street",
-     "status": "researching",
-     "scripts": [],
+     "title": "The Baker Who Paid Rent in Bread",
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Baker Who Paid Rent in Bread",
+       "logline": "A baker who can't afford her rent pays it in bread, because her lease allows goods of equal value and the landlord must accept. The street copies her, his office fills with shoes and fish, and his bank won't take them, so he opens a market to sell it all. Her bakery draws the longest queue, so he begs for a stall at her door, and she charges him one loaf a day, paid in goods of equal value.",
+       "narration": "A baker couldn't afford her rent, so she paid it in bread. Her lease allowed goods of equal value. The landlord, who owed the bank cash, had to accept. By noon, the cobbler paid in shoes. The fishmonger paid in fish. By three, his office was stacked high. The bank wouldn't take shoes. That night he opened a market in the street to sell it all. Her bakery had the longest queue. He begged for a stall by her door. Her price: one loaf a day. Paid in goods of equal value.",
+       "voice_text": "[deadpan] A baker couldn't afford her rent, so she paid it in bread. Her lease allowed goods of equal value. The landlord, who owed the bank cash, had to accept. By noon, the cobbler paid in shoes. The fishmonger paid in fish. By three, his office was stacked high. [pause] The bank wouldn't take shoes. That night he opened a market in the street to sell it all. Her bakery had the longest queue. He begged for a stall by her door. [pause] Her price: one loaf a day. Paid in goods of equal value.",
+       "plan": [
+        "on 'A baker couldn't afford': SCENE dawn cobbled high street, the baker (apron, flour-dusted) holding a warm loaf out to the landlord at his door, her worried brow, his stern frown; camera medium push-in; caption 'RENT: BREAD'; sound: street ambience, soft door bell",
+        "on 'her rent, so she paid it in bread': SCENE close-up of her empty purse turned out, then the loaf placed in his open hand; insert, quick cut; caption 'NO MONEY'; sound: coin-less rattle, bread crust crackle",
+        "on 'Her lease allowed': SCENE overhead on the lease on a table, finger on the clause 'GOODS OF EQUAL VALUE' (short text fully in frame); camera overhead push; caption 'EQUAL VALUE'; sound: paper rustle, pen tap",
+        "on 'The landlord, who owed the bank cash': SCENE landlord's cramped office, a red 'BANK: CASH' notice pinned on his wall, he glances at it sweating; medium; caption 'OWES CASH'; sound: ticking clock",
+        "on 'had to accept': SCENE close-up of the landlord, jaw clenched, reluctantly taking the loaf and stamping a receipt; insert on the stamp; caption 'ACCEPTED'; sound: heavy stamp thud",
+        "on 'By noon': SCENE sunny high street at noon, a cobbler hands over a pair of shoes at the landlord's door, wide with tracking pan; caption 'NOON'; sound: bustling street, door bell",
+        "on 'The fishmonger paid in fish': SCENE fishmonger slides a crate of fish onto the pushcart, the landlord recoils with a pinched nose; low-angle medium; caption 'FISH'; sound: wet slap of fish",
+        "on 'By three': SCENE the office packed with shoes and fish crates up to the ceiling, the landlord squeezed behind his desk, mountain of shoes; wide, slow pull back; caption 'STACKED HIGH'; sound: creaking pile, a shoe tumbling",
+        "on 'The bank wouldn't take shoes': SCENE the landlord at a counter pushing a shoe at a bank teller who shakes her head; close-up two-shot; caption 'CASH ONLY'; sound: sad trombone-free flat thud, desk bell",
+        "on 'That night he opened a market': SCENE dusk street, string lights switch on, the landlord behind a stall counter surrounded by shoes and fish, stalls lined up; wide crane up; caption 'NIGHT MARKET'; sound: lamp buzz, crowd murmur",
+        "on 'Her bakery had the longest queue': SCENE overhead of the long queue winding to the bakery door, the baker handing out loaves with a smile under warm light; track along the queue; caption 'LONGEST QUEUE'; sound: crowd chatter, oven door clank",
+        "on 'He begged for a stall by her door': SCENE medium, landlord on his knees in front of her door, hands clasped, her arms folded, one eyebrow raised; caption 'A STALL?'; sound: crowd murmur fades",
+        "on 'Her price: one loaf a day': SCENE close-up of her finger pointing to a loaf, then insert on his hand handing over a pair of shoes; caption 'ONE LOAF'; sound: soft clunk of a loaf on the counter",
+        "on 'Paid in goods of equal value': SCENE final wide, night market glowing, her bakery busiest, landlord behind his stall by her door, the baker smiling in the foreground; slow push, hold 1.5 s; caption 'EQUAL VALUE'; sound: warm ambience, bell ring"
+       ],
+       "assets_needed": [
+        "cobbled high street with shopfronts (dawn and dusk)",
+        "bakery interior with ovens",
+        "landlord's cramped office with desk",
+        "pushcart",
+        "bread loaves",
+        "shoes (stacks)",
+        "fish crates",
+        "market stalls and counter",
+        "string lights",
+        "bank counter",
+        "lease document prop",
+        "dusk street HDRI",
+        "golden morning HDRI"
+       ],
+       "youtube_title": "She Paid Her Rent in Bread. The Landlord Had to Accept.",
+       "youtube_description": "A baker found one clause in her lease and the whole street followed her, until the landlord's office was full of shoes and fish. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#storytime",
+        "#plottwist"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 92,
+       "seconds": 37,
+       "cost": {
+        "credits": 474,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~474 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797426259
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797426259,
+       "auto": true,
+       "credits": 474,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797426221,
@@ -6170,11 +6235,21 @@
       [
        1797426221,
        "idea selected"
+      ],
+      [
+       1797426259,
+       "script v1 ready"
+      ],
+      [
+       1797426259,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep115"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 115,
