@@ -520,6 +520,14 @@
    "created": 1797451016,
    "owner": "49869582788",
    "started": 1797451026
+  },
+  "script-ep127-2": {
+   "id": "script-ep127-2",
+   "kind": "script",
+   "ep": "ep127",
+   "status": "queued",
+   "notes": "Rewrite the script: a fresh angle, a stronger hook and payoff, same facts standard.",
+   "created": 1797452300
   }
  },
  "channels": {
@@ -6812,7 +6820,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "script_ready",
+     "status": "researching",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -6886,7 +6894,12 @@
      "youtube": {},
      "analytics": {},
      "created": 1797451016,
-     "notes": [],
+     "notes": [
+      {
+       "for": "script v1",
+       "text": "Rewrite the script: a fresh angle, a stronger hook and payoff, same facts standard."
+      }
+     ],
      "slot": null,
      "slot_target": null,
      "history": [
@@ -6913,6 +6926,10 @@
       [
        1797451754,
        "story gate failed: parked in drafts, nothing spent"
+      ],
+      [
+       1797452300,
+       "changes requested on script v1"
       ]
      ],
      "stage": "started",
