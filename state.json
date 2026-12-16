@@ -7031,13 +7031,17 @@
       [
        1797453310,
        "production v1 dispatched"
+      ],
+      [
+       1797453840,
+       "stage assets"
       ]
      ],
-     "stage": null,
+     "stage": "assets",
      "dispatched_at": 1797453310,
-     "stage_at": 1797451170,
-     "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49891152622",
-     "run_id": "49891152622",
+     "stage_at": 1797453840,
+     "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49895932786",
+     "run_id": "49895932786",
      "story_attempts": [
       {
        "label": "script",
