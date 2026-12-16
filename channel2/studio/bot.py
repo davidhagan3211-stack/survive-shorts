@@ -493,6 +493,44 @@ class Studio:
             lines.append("No videos uploaded by the studio yet.")
         self.flush([("send", "\n".join(lines), [[("🔄 Fetch fresh numbers", "a:now")]])])
 
+    def cmd_bank(self, arg):
+        """The story bank (owner 2026-12-16): /bank = numbers; /bank approve s3 s7 = into the production reserve;
+        /bank reject s4 = out. Approving the first batch also lets later scripts that pass the gate in by themselves."""
+        import storyroom
+        words = arg.split()
+        act, ids = (words[0].lower(), [w.strip(",") for w in words[1:]]) if words else ("", [])
+
+        def f(st, c, out):
+            out.clear()
+            b = storyroom.bank_of(c)
+            if act in ("approve", "reject") and ids:
+                done, bad = [], []
+                for i in ids:
+                    x = b["items"].get(i)
+                    if not x or x["status"] not in ("review", "approved", "concept"):
+                        bad.append(i)
+                        continue
+                    if act == "approve" and not x.get("script"):
+                        bad.append(i)
+                        continue
+                    x["status"] = "approved" if act == "approve" else "rejected"
+                    x["by_owner"] = int(self.clock())
+                    done.append(i)
+                if act == "approve" and done:
+                    b["auto_approve"] = True
+                out.append(("send", f"{'✅ Approved' if act == 'approve' else '❌ Rejected'}: {' '.join(done) or 'none'}"
+                            + (f" (not found or not ready: {' '.join(bad)})" if bad else "")
+                            + (". They go into production from the next idea slot; later scripts that pass the story "
+                               "gate join the reserve by themselves." if act == "approve" and done else ""), None))
+            cnt = storyroom.counts(b)
+            out.append(("send", f"🗂 Story bank: {cnt.get('approved', 0)} approved scripts (target "
+                                f"{storyroom.TARGET_SCRIPTS}), {cnt.get('review', 0)} waiting for you, "
+                                f"{cnt.get('concept', 0)} unused concepts (target {storyroom.TARGET_CONCEPTS}), "
+                                f"{cnt.get('used', 0)} used, {cnt.get('rejected', 0)} rejected."
+                                + ("" if b.get("auto_approve") else " Automatic use starts once you approve the first batch."),
+                        None))
+        self.txn(f, f"studio: bank {act} {' '.join(ids)}".strip())
+
     def cmd_costs(self, _):
         c = self.ch(self.store.load())
         month = now_uk(self.clock).strftime("%Y-%m")

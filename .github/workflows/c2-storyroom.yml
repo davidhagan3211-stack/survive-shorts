@@ -1,0 +1,53 @@
+# The Stick Happens writers' room + story bank (owner, 2026-12-16: storytelling overhaul; channel2/studio/storyroom.py,
+# channel2/storyroom/KNOWLEDGE.md). Text only: no voice, no render, no upload, no spending (the existing Claude plan).
+#   test       20 concepts from 7 writer lenses -> independent review -> the best 5 written + reviewed (3 reviews) ->
+#              sent to the owner on Telegram; nothing is produced until the owner approves (/bank approve ...)
+#   replenish  top up the bank (max 20 concepts + 3 scripts a session) toward 100 concepts / 30 approved scripts;
+#              does nothing until the owner has approved the first batch. Nightly at 02:47 UK, away from the slots.
+name: c2-storyroom
+run-name: story room (${{ inputs.mode || 'replenish' }})
+on:
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+    inputs:
+      mode: {description: "test | replenish | status", default: "test"}
+      n: {description: "concepts to pitch (test)", default: "20"}
+      k: {description: "scripts to develop (test)", default: "5"}
+permissions:
+  contents: write              # the story bank lives in the studio state (studio-state branch)
+concurrency:
+  group: c2-storyroom
+  cancel-in-progress: false
+jobs:
+  room:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Offline tests first
+        run: python3 channel2/studio/test_storyroom.py
+      - name: Writers' room
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          STUDIO_BOT_TOKEN: ${{ secrets.STUDIO_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
+          C2_SCRIPT_MODEL: opus          # the script writer (owner 2026-12-16); concepts + reviews: default model
+          MODE: ${{ inputs.mode || 'replenish' }}
+          N: ${{ inputs.n || '20' }}
+          K: ${{ inputs.k || '5' }}
+        run: |
+          set +e
+          python3 channel2/studio/storyroom.py "$MODE" --n "$N" --k "$K"; rc=$?
+          [ "$rc" = 75 ] && { echo "::warning::Claude usage limit: stopped cleanly, nothing half-written stored"; exit 0; }
+          exit $rc
+      - name: Audience report (deterministic, no Claude)
+        if: always()
+        env:
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 channel2/studio/audience.py "$RUNNER_TEMP/AUDIENCE.md" | head -40

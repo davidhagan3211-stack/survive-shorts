@@ -51,6 +51,11 @@ def reasons(v):
     for k, r in (v.get("reasons") or {}).items():
         out.append(f"- {k}: {r[:700]}")
     out.append("What the three reviewers would change:\n" + str(v.get("notes", ""))[:3000])
+    for i, d in enumerate(v.get("diagnosis") or [], 1):       # where attention drops, what to cut, what is predictable
+        if d:
+            out.append(f"Reviewer {i}: attention drops at {str(d.get('attention_drop', '-'))[:300]}; cut: "
+                       f"{'; '.join(d.get('cut_lines') or []) [:300] or '-'}; predictable: "
+                       f"{'; '.join(d.get('predictable') or [])[:300] or '-'}")
     return "\n".join(out)
 
 

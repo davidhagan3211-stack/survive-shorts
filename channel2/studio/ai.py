@@ -379,12 +379,15 @@ def history(c, cfg):
     lines += [f"- {i['title']}" for i in list(c["ideas"].values())[-60:] if i["status"] in ("offered", "skipped")]
     lines.append("SAVED FOR LATER (do not duplicate):")
     lines += [f"- {i['title']}" for i in c["ideas"].values() if i["status"] == "saved"]
-    perf = [(e["title"], max(e["analytics"].values(), key=lambda a: a.get("at", 0)))
+    perf = [(e["title"], max(e["analytics"].values(), key=lambda a: a.get("at", 0)),
+             ((e.get("scripts") or [{}])[-1].get("tags") or {}))
             for e in c["episodes"].values() if e.get("analytics")]
     if perf:
-        lines.append("REAL PERFORMANCE OF OUR PUBLISHED VIDEOS (YouTube API; use it to steer, one video is not a trend):")
-        for t, a in perf:
-            lines.append(f"- {t}: views {a.get('views', '?')}, avg % viewed {a.get('averageViewPercentage', '?')}, "
+        lines.append("REAL PERFORMANCE OF OUR PUBLISHED VIDEOS (YouTube API; use it to steer, one video is not a trend;"
+                     " patterns need 5+ videos, see channel2/storyroom/AUDIENCE.md):")
+        for t, a, tg in perf:
+            tag = " [" + ", ".join(f"{k} {v}" for k, v in tg.items() if v) + "]" if tg else ""
+            lines.append(f"- {t}{tag}: views {a.get('views', '?')}, avg % viewed {a.get('averageViewPercentage', '?')}, "
                          f"completion {a.get('completion', '?')}, biggest drop at {a.get('biggestDropS', '?')} s, "
                          f"subs gained {a.get('subscribersGained', '?')}")
     return "\n".join(lines)
@@ -401,8 +404,13 @@ _VERDICT = {"type": "object", "properties": {
     # owner 2026-12-16: the reviewer names specific problems, not just a number; and says whether the premise itself
     # can carry a good story (no = abandon it, never rewrite it again)
     "problems": {"type": "array", "items": {"type": "string", "minLength": 10}},
-    "premise_salvageable": {"type": "boolean"}},
-    "required": ["checks", "would_watch", "score", "notes", "problems", "premise_salvageable"]}
+    "premise_salvageable": {"type": "boolean"},
+    # owner 2026-12-16 (storytelling overhaul): the reviewer's diagnosis, not just a number
+    "attention_drop": {"type": "string"}, "cut_lines": {"type": "array", "items": {"type": "string"}},
+    "predictable": {"type": "array", "items": {"type": "string"}}, "ending_rewards": _CHECK,
+    "why_produce": {"type": "string"}},
+    "required": ["checks", "would_watch", "score", "notes", "problems", "premise_salvageable", "attention_drop",
+                 "cut_lines", "predictable", "ending_rewards", "why_produce"]}
 STORY_GATE_SCHEMA = {"type": "object", "properties": {"verdict": _VERDICT}, "required": ["verdict"]}
 IDEA_GATE_SCHEMA = {"type": "object", "properties": {"verdicts": {"type": "array", "items": {"type": "object", "properties": {
     "index": {"type": "integer"}, **_VERDICT["properties"]}, "required": ["index"] + _VERDICT["required"]}}}, "required": ["verdicts"]}
@@ -411,6 +419,7 @@ GATE_MIN = 60          # owner 2026-12-16: 60 for Stick Happens (was 75); minor 
 # happened). The others are WEAKNESSES: reported and fixed in the one correction, never blocking on their own.
 # Broken renders, missing audio, copyright (licensed assets only) and technical defects block in the final gate.
 BLOCKING_CHECKS = ["logic", "clarity"]
+DIAGNOSIS = ["attention_drop", "cut_lines", "predictable", "ending_rewards", "why_produce"]
 
 
 def gate_verdict(v, min_score=GATE_MIN):
@@ -424,7 +433,7 @@ def gate_verdict(v, min_score=GATE_MIN):
     return {"pass": not fails and score >= min_score, "hard_fails": fails, "score": score,
             "weaknesses": [k for k in failed if k not in BLOCKING_CHECKS],
             "problems": list(v.get("problems") or []), "salvageable": v.get("premise_salvageable", True),
-            "notes": v.get("notes", ""), "reasons": {k: (v.get("checks", {}).get(k) or v.get(k) or {}).get("note", "") for k in failed}}
+            "notes": v.get("notes", ""), "diagnosis": {k: v.get(k) for k in DIAGNOSIS if k in v}, "reasons": {k: (v.get("checks", {}).get(k) or v.get(k) or {}).get("note", "") for k in failed}}
 
 
 
@@ -443,6 +452,7 @@ def combine_verdicts(vs, min_score=GATE_MIN):
             "scores": [x["score"] for x in one],
             "salvageable": salv, "problems": [p for x in one for p in x["problems"]],
             "notes": "\n".join(f"Review {i + 1} ({x['score']}): {x['notes']}" for i, x in enumerate(one)),
+            "diagnosis": [x.get("diagnosis", {}) for x in one],
             "reasons": reasons, "reviews": one}
 
 def spine():

@@ -17,6 +17,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 import gh  # noqa: E402
+import storyroom  # noqa: E402
 import tg as tgmod  # noqa: E402
 from ai import AIError, ClaudeAI, ClaudeLimit, MockAI  # noqa: E402
 from bot import COMMANDS, Studio  # noqa: E402
@@ -53,11 +54,17 @@ def worker(studio, ai, stop):
             c = studio.ch(studio.store.load())
             try:
                 if job["kind"] == "ideas":
-                    studio.ideas_ready(jid, ai.ideas(c, studio.cfg, job.get("note", ""), draft=job.get("draft")))
+                    # the story bank's approved reserve first (owner 2026-12-16); generate only when it is empty
+                    bank = [] if job.get("note") else storyroom.reserve_ideas(c)
+                    studio.ideas_ready(jid, bank or ai.ideas(c, studio.cfg, job.get("note", ""), draft=job.get("draft")))
                 elif job["kind"] == "script":
                     e = c["episodes"][job["ep"]]
-                    studio.script_ready(jid, ai.script(c["ideas"].get(e["idea"], {"title": e["title"]}), e,
-                                                       job.get("notes", ""), draft=job.get("draft")))
+                    idea = c["ideas"].get(e["idea"], {"title": e["title"]})
+                    ready = None if (job.get("notes") or e["scripts"]) else storyroom.bank_script(c, idea)
+                    studio.script_ready(jid, ready or ai.script(idea, e, job.get("notes", ""), draft=job.get("draft")))
+                    if ready:
+                        studio.store.transact(lambda st: storyroom.mark_used(studio.ch(st), idea, e["id"]),
+                                              f"studio: bank {idea.get('bank_id')} used by {e['id']}")
             except ClaudeLimit as ex:
                 print(f"{jid}: Claude usage limit, waiting until {ex.reset}")
                 studio.job_limited(jid, ex.reset)
