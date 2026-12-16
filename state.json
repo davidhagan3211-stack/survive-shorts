@@ -5409,7 +5409,7 @@
      "id": "ep103",
      "idea": "i102",
      "title": "The Lifeguard Who Banned Swimming",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Lifeguard Who Banned Swimming",
@@ -5568,14 +5568,18 @@
       [
        1797399131,
        "owner: produce now (story gate passed 76 in the ep95 story-loop test)"
+      ],
+      [
+       1797399176,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797399176
     }
    },
-   "queue": [
-    "ep103"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep103",
    "last_ideas_date": "2026-12-15",
    "counter": 103,
    "ledger": [
