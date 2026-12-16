@@ -497,7 +497,7 @@
   "ideas-1797450580-38": {
    "id": "ideas-1797450580-38",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "asked",
    "note": "Today's other video is: The Lifeguard Who Banned Swimming; The Elevator Operator Who Stopped at Every Floor; The Baker Who Paid Rent in Bread; The Guard Who Hid in the Armour. Make all 5 clearly different topics (different setting, kind of danger and kind of science).",
    "created": 1797450580,
@@ -1924,6 +1924,169 @@
      "created": 1797429674,
      "slot": 1,
      "date": "2026-12-16"
+    },
+    "i122": {
+     "title": "The Thief Hid in a Scarecrow Contest and Won",
+     "hook": "\"A burglar dropped into a field and stood very still. It was the day of the Scarecrow Contest.\" Frame 0: a thief frozen on a pole between straw scarecrows as a police helicopter passes.",
+     "question": "Can the thief stand still long enough to escape?",
+     "concept": "After robbing a farmhouse, the thief hides in a field and poses as a scarecrow to dodge the police helicopter. Rule: the judges walk the rows and any scarecrow that moves is disqualified. Crows land on him, rain starts, and the ladder of contest numbers marks him number 7. Time jumps (noon, three, dusk) as the judges lean in and give him the blue ribbon for 'most realistic'. He is called to the stage for the trophy, where the police chief is presenting it.",
+     "why": "Engine 5 (con backfires). He is caught because he won because he stood still because police hunted him because he robbed the farm. The police chief handing the prize is planted by the poster at frame 1.",
+     "visuals": "Golden cornfield, rows of straw scarecrows with numbers, crows, helicopter, wooden stage, grey rain. Moments: crow nesting in his hat; judge poking his belly with a clipboard; the trophy ceremony.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 76,
+     "writer_score": 76,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 76,
+      "problems": [
+       "\"He is called to the stage for the trophy, where the police chief is presenting it\": why is the chief at a village fair during a manhunt? Make him a guest judge in the first shots.",
+       "\"stood very still... gives him the blue ribbon\": a scarecrow winning means he must step down; show the exact moment he must move, so the capture is caused by his win, not just stated.",
+       "\"the ladder of contest numbers marks him number 7\": confusing wording and an unused detail.",
+       "\"A burglar... After robbing a farmhouse\": the robbery is only told, never shown; a loot bag dangling from his pole would give the police chief the clue payoff.",
+       "\"Time jumps (noon, three, dusk)\": three time jumps are used while the problem barely changes between them."
+      ],
+      "salvageable": true,
+      "notes": "1) Make the police chief's presence logical (he is a judge or sponsor and the helicopter is his). 2) Clarify the caught moment (he must have to move: accept the trophy or the ribbon). 3) Remove the 'ladder of contest numbers' wording and plant the chief in frame 1 plainly.",
+      "reasons": {
+       "logic": "Why is the police chief presenting a scarecrow trophy while the helicopter hunts the thief? And why does the thief walk to the stage?"
+      }
+     },
+     "id": "i122",
+     "status": "offered",
+     "created": 1797450982,
+     "slot": null,
+     "date": null
+    },
+    "i123": {
+     "title": "His Potato Peeler Wouldn't Stop Peeling",
+     "hook": "\"Leo built a machine that peeled any potato in one second, and by lunchtime it was peeling everything else.\" Frame 0: a spinning peeler arm over a kitchen counter, curls of brown peel flying, a lone potato already white beside it.",
+     "question": "Can Leo stop the peeler before it peels the whole house?",
+     "concept": "Leo builds a robot arm to peel potatoes for his grandmother's party. It has one rule: it peels whatever is round and brown. We see it ignore a white, already peeled potato on the counter. Because that rule is all it knows, it peels the football, the wooden stools, the door knobs and Leo's brown hat, and peel piles up to the ceiling (time jumps: 10 a.m., noon, three). The off switch is a flat white button, but it is buried under the peel mountain. Finally the dog, a brown round-bodied pug, trots in with the arm chasing it. Leo rolls the dog in a flour sack and the dog turns white; the arm lowers and stops, ignoring it, as the white potato was ignored at the start.",
+     "why": "Engine 1 (invention that works too well). The arm peels the football because it is round and brown, because the rule is only round and brown, because white things are ignored (planted in shot 1), because the dog is brown, because Leo makes it white, so the machine stops. The ending is logical because the clue was in shot 1, and surprising because the viewer expects a switch.",
+     "visuals": "Warm farmhouse kitchen, wooden counter, steel peeling arm with a blade, mountains of peel, a flour sack, a pug. Moments: peel curls burying the table, the arm peeling a brown football to a tiny white ball, a flour-white dog trotting past the stopped arm. Bright morning window light, then dusk.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 74,
+     "writer_score": 68,
+     "review": {
+      "pass": false,
+      "hard_fails": [],
+      "score": 74,
+      "problems": [
+       "\"it peels the football, the wooden stools, the door knobs and Leo's brown hat\" - stools and a hat aren't 'round and brown', so the rule feels arbitrary. Define it as 'brown things' and stick to it.",
+       "\"The off switch is a flat white button, but it is buried\" - viewers will ask why Leo doesn't dig it out or unplug the machine. Add a reason, e.g. the cord is under the peel or the arm blocks the way.",
+       "\"Leo rolls the dog in a flour sack\" - the flour sack appears from nowhere. Plant it in the kitchen early.",
+       "\"grandmother's party\" - the party is never paid off. Cut it or end on grandma."
+      ],
+      "salvageable": true,
+      "notes": "1) Say the rule in the first 6 s and show the white potato being ignored. 2) Pay off the buried white button, e.g. the arm ignores it too, or have Leo reach it. 3) Make the dog's arrival earlier so the chase builds the tension.",
+      "reasons": {}
+     },
+     "id": "i123",
+     "status": "offered",
+     "created": 1797450982,
+     "slot": null,
+     "date": null
+    },
+    "i124": {
+     "title": "Her Tether Snapped 400 km Above Earth",
+     "hook": "\"Mia's tether snapped, and she drifted away from the station with four minutes of air.\" Frame 0: an astronaut in a white suit floating alone with Earth glowing below.",
+     "question": "Can she get back to the station before her air runs out?",
+     "concept": "At the start Mia grumbles that her toolbag is heavier than she is, and a crewmate jokes, throw it and you will fly the other way. After the tether snaps, the mission clock counts 4:00 down. She tries to swim in the air and kicks, which does nothing; the crew's grabber is too short. The crewmate shouts the joke again, and she hurls the heavy toolbag away from the station. She slowly slides back toward the airlock and grabs the handrail with five seconds left.",
+     "why": "Engine 9 (rescue against a clock). She drifts because the tether snapped, she can't swim, throwing pushes the opposite way (planted joke), the bag is heavy, so she returns. Logical because the joke was planted; surprising because the problem was the heavy bag she hated.",
+     "visuals": "Space station exterior, Earth below, white suit, orange toolbag, airlock, countdown clock. Moments: the tether whipping loose, the toolbag spinning away, Mia's gloved hand grabbing the rail. Bright sunlit space.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 73,
+     "writer_score": 64,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 73,
+      "problems": [
+       "\"throw it and you will fly the other way\" - the solution is stated outright in the first scene, so there's no suspense on whether she'll work it out.",
+       "\"The crew's grabber is too short\" - why no jetpack? A viewer will ask. Add a line, e.g. it's empty.",
+       "\"grabs the handrail with five seconds left\" - a standard last-second save; add a twist like the bag hitting something."
+      ],
+      "salvageable": true,
+      "notes": "1) Cut the obvious joke plant: let her find the idea herself. 2) Address the thruster question in one beat. 3) Add one more failed attempt.",
+      "reasons": {
+       "logic": "Why not use thruster pack or the grabber? 'Swimming' then throwing is plausible but unexplained."
+      }
+     },
+     "id": "i124",
+     "status": "offered",
+     "created": 1797450982,
+     "slot": null,
+     "date": null
+    },
+    "i125": {
+     "title": "He Fished for His Ring With a Giant Magnet",
+     "hook": "\"Ned dropped his wedding ring in the canal, so he built a magnet the size of a car.\" Frame 0: Ned lowers a huge crane magnet over a green canal as a tin can clangs onto it.",
+     "question": "Will Ned get his ring back?",
+     "concept": "Ned drops his ring off a footbridge, so he rigs a scrap-yard crane with a giant electromagnet to fish it out. Rule: it grabs anything iron and the switch is stuck on. Because the first thing it hauls up is a rusty tin can, he flicks it into the bin. Then it hauls up bikes, shopping carts, a sunken car and a whole iron bridge railing, until the stack on the bank topples onto the canal boats. The bin lorry arrives and tips the bin; the can rolls open and the ring drops out, a snug fit inside it since Ned's first drop.",
+     "why": "Engine 1 (invention works too well). Ring fell into a can because magnet fished the can because the can sat under the bridge because Ned tossed it away because he thought it junk because ring was inside it. The can is shown early; the ring flashes in it in frame 3, so ending is 'of course' yet unexpected.",
+     "visuals": "Murky green canal, red brick towpath, yellow scrap crane with a big magnet, narrowboats, rusty junk heap, bin lorry. Moments: a car rising dripping from the canal; bikes flying sideways onto the magnet; the magnet dragging the bridge railing. Overcast drizzly light.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 72,
+     "writer_score": 74,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic",
+       "clarity"
+      ],
+      "score": 72,
+      "problems": [
+       "\"the can rolls open and the ring drops out, a snug fit inside it since Ned's first drop\": the ring is never shown entering the can, so it feels like a coincidence; show the ring falling into the can at the bridge in shot 1.",
+       "\"the switch is stuck on\": the rule is stated but the first haul (the can) needs no stuck switch; the escalation then reads as arbitrary junk, so tie the stuck switch to why he can't stop.",
+       "\"the stack on the bank topples onto the canal boats\": a disaster that is never resolved or paid for, and it distracts from the ring; remove or pay it off.",
+       "Viewer asks 'why doesn't Ned look in the can he just flicked?': give him a reason, such as the can being mud-sealed so he thinks it is junk."
+      ],
+      "salvageable": true,
+      "notes": "1) Plant the ring visibly dropping into the can in the first 3 s so the viewer sees it and Ned does not. 2) Explain why the can is first and untouched by later hauls (cause chain), and drop the stuck-switch rule unless it matters. 3) Cut the stack-topples-on-boats beat unless it affects the ending.",
+      "reasons": {
+       "logic": "Ring is in a can by pure coincidence; 'snug fit inside it since Ned's first drop' is unexplained, and a stuck switch is irrelevant to the first can.",
+       "clarity": "Viewer must see the ring go into the can in the first seconds or the end is unearned; 'flicks it into the bin' must be a clear shot."
+      }
+     },
+     "id": "i125",
+     "status": "offered",
+     "created": 1797450982,
+     "slot": null,
+     "date": null
+    },
+    "i126": {
+     "title": "The Great Chocolate Statue Heist",
+     "hook": "\"A thief stole a life-size chocolate knight from the fair and drove off in a van whose heater was stuck on.\" Frame 0: a masked man heaving a chocolate knight into a van, the dashboard dial reading HOT.",
+     "question": "Can the thief get away before the knight melts?",
+     "concept": "The thief plans to hide the knight in his barn and sell it later. His van heater is stuck on full, shown in shot 1 when he curses at the dial. The chocolate sags, then drips (time jumps: 1 km, 5 km, 10 km), and by the hill the back doors burst open and a river of chocolate pours onto the road. He reaches the barn with an empty van and a chocolate-covered floor. The police follow the brown trail straight through the barn door and find him sitting in the sticky puddle, wearing the knight's helmet.",
+     "why": "Engine 5 (heist backfires). He steals it, the heater melts it, the chocolate leaves a trail, the trail leads to the barn, so he is caught. Logical because the heater was planted, surprising because the loot itself betrays him.",
+     "visuals": "Night fair with striped tents, a tall chocolate knight, a rusty van, a long brown trail on the road, a barn. Moments: the knight's head sliding off, chocolate gushing from the doors, a police car skidding in chocolate. Warm lamp light, then blue dawn.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 72,
+     "writer_score": 66,
+     "review": {
+      "pass": false,
+      "hard_fails": [],
+      "score": 72,
+      "problems": [
+       "\"the back doors burst open\" - why doesn't he stop when the dripping starts? He needs a reason to keep driving.",
+       "\"sitting in the sticky puddle, wearing the knight's helmet\" - why would he put it on? Needs a motive, e.g. the head fell off and he tried to hide it.",
+       "\"police follow the brown trail\" - predictable from the 'melts' setup. Add a late twist for the reversal."
+      ],
+      "salvageable": true,
+      "notes": "1) Make the thief not notice or deny the melt so the irony hurts. 2) Don't leave police arrival as the only turn: show him clean-up attempts failing. 3) Make the trail more visual, e.g. birds or kids licking it.",
+      "reasons": {}
+     },
+     "id": "i126",
+     "status": "offered",
+     "created": 1797450982,
+     "slot": null,
+     "date": null
     }
    },
    "batches": [
@@ -2240,6 +2403,21 @@
      "slot": 1,
      "date": "2026-12-16",
      "closed": "you picked #3"
+    },
+    {
+     "id": "ideas-1797450580-38",
+     "ids": [
+      "i122",
+      "i123",
+      "i124",
+      "i125",
+      "i126"
+     ],
+     "at": 1797450982,
+     "reason": "asked",
+     "sent_at": 1797450982,
+     "slot": null,
+     "date": null
     }
    ],
    "episodes": {
@@ -6618,7 +6796,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-16",
-   "counter": 121,
+   "counter": 126,
    "ledger": [
     {
      "ep": "ep12",
