@@ -472,7 +472,7 @@
   "ideas-1797429637-36": {
    "id": "ideas-1797429637-36",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797429637,
    "slot": 1,
@@ -1829,6 +1829,76 @@
      "created": 1797426202,
      "slot": null,
      "date": null
+    },
+    "i116": {
+     "title": "The Chef Who Cooked for the Whole Ship at Once",
+     "hook": "A ship's cook stood at a stove the size of a bus, stirring one pot with a canoe paddle.",
+     "concept": "Ravi is the cook on a small cargo ship whose captain pays the galley a bonus for every meal NOT wasted, so Ravi decides to cook one single giant pot of stew for the whole voyage instead of three meals a day. Rule: the bonus is paid per empty plate returned. By day two the crew eat it happily and the plates come back clean. By day four the stew is on its third reheat, the crew start hiding plates in the bilge, and Ravi counts them as 'returned empty' by tipping each into the sea. By day six a storm rocks the ship and the pot slides across the galley. At port the inspector checks the bonus: the dumped stew drew a huge school of fish that followed the ship, and the fishing crews at port pay Ravi's captain a fortune for leading them to it. The captain keeps the bonus and Ravi gets the pot (the empty plates all counted).",
+     "why": "Because bonus is per empty plate, he cooks one pot, so crew hide food, so he dumps it, so the sea fills with fish, so fishermen pay the captain. Ending follows from the dumping we saw; it is a surprise because the 'waste' becomes the profit.",
+     "visuals": "Cargo ship galley interior with giant pot, ship deck, storm at sea, small harbour with fishing boats. Moments: canoe paddle stirring; stew pot sliding across the galley in the storm; a trail of fish following the ship's wake. Overcast sea, warm galley light, dark storm in the middle.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 72,
+     "id": "i116",
+     "status": "offered",
+     "created": 1797429674,
+     "slot": 1,
+     "date": "2026-12-16"
+    },
+    "i117": {
+     "title": "He Sold Tickets to a Cliff Nobody Could Reach",
+     "hook": "A man in a ticket booth sold tickets to a cliff while a long queue stood in a snowstorm.",
+     "concept": "Mats runs a tiny ski-lift ticket booth in a Norwegian-style village where the rule is that the lift only runs if at least ten tickets are sold by 9 a.m. Only four skiers turn up, so Mats decides to sell the remaining six to the snowmen he builds, each wearing a goggles-and-ticket badge. By noon the lift runs and the four skiers have a perfect empty mountain. By three the snowmen have been counted by the owner, who is delighted by 'record numbers' and orders a bigger lift. That night the temperature rises and the snowmen melt into puddles, and the owner demands the ticket money be refunded to 'the customers'. Mats hands over the cash to the only customers left: four skiers, who each receive a fortune and stay as the only guests in a lift built for hundreds.",
+     "why": "Because the lift needs ten tickets, he sells to snowmen, so it runs, so the owner expands, so the lie grows, so the melt exposes it. Ending is ironic: the refund goes to the real customers, who wanted the empty mountain all along.",
+     "visuals": "Snowy ski resort, ticket booth, ski lift chairs, snowmen with badges, dusk thaw with puddles. Moments: snowman queue at the booth; the owner counting snowmen with a clicker; melting snowmen leaving goggles on the ground. Blue dawn light, snowfall, warm afternoon thaw.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 66,
+     "id": "i117",
+     "status": "offered",
+     "created": 1797429674,
+     "slot": 1,
+     "date": "2026-12-16"
+    },
+    "i118": {
+     "title": "The Museum Night Guard Who Hid in His Own Exhibit",
+     "hook": "In a dark museum, a security guard stood perfectly still beside a knight in armour.",
+     "concept": "Night guard Ben is paid a bonus for every intruder he catches, and none ever come. So he hires nobody and instead hides inside the suit of armour to ambush the next burglar. Rule: the museum pays Ben 500 dollars per arrest. At midnight a thief arrives, creeps past, and Ben stays frozen. At two the thief tries to steal the armour itself with Ben inside. At four the thief, carrying the armour out, reaches his van, and Ben is delivered right to the police waiting outside because the thief tripped the alarm. Ben arrests the thief from inside the armour, and the police find the thief's whole gang waiting in the van, so Ben gets five bonuses at once.",
+     "why": "Because the bonus is per arrest, he hides, so the thief takes him along, so the alarm brings police, so the gang is caught. The ending is logical and surprising: the thief carries his own captor to the arrest.",
+     "visuals": "Dark museum halls with moonlight, suit of armour, alarm lights, van outside, police cars. Moments: guard's eyes blinking inside the helmet; thief hauling armour on a trolley; blue and red lights flashing across the gallery. Night, cold blue moon, warm red alarm.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 62,
+     "id": "i118",
+     "status": "offered",
+     "created": 1797429674,
+     "slot": 1,
+     "date": "2026-12-16"
+    },
+    "i119": {
+     "title": "The Farmer Who Ran His Tractor Through the Wedding",
+     "hook": "A tractor rolled down the aisle of a wedding while the groom ran alongside it.",
+     "concept": "Farmer Joe's tractor has a broken brake and the only road to the village crosses the church field, where a wedding is held. Rule: the village pays a fine of a hundred dollars for any vehicle that touches the aisle carpet. Joe decides to stop the tractor by steering into the biggest thing he can find, the wedding cake table. By noon the cake is gone, the bride is furious, and guests chase him. By three he has driven through the reception tent, the band, and the buffet, and the fines pile up. At dusk the tractor finally stops against the church wall. The priest opens his ledger: the fines add up to exactly the cost of the wedding the couple had not been able to afford, so the village's payment covers it. The wedding is paid for by Joe's wrecking.",
+     "why": "Because brakes fail, he steers for soft targets, so he wrecks the event, so fines accumulate, so the total pays the bill. The ending follows from the fine rule planted early and flips disaster into the bride's gift.",
+     "visuals": "Farm road, village church with garden, wedding tent, buffet, cake, tractor. Moments: tractor with wedding veil caught on the bonnet; cake table explosion; band instruments stuck in the tractor's bucket. Bright afternoon sun, golden dusk.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 58,
+     "id": "i119",
+     "status": "offered",
+     "created": 1797429674,
+     "slot": 1,
+     "date": "2026-12-16"
+    },
+    "i120": {
+     "title": "The Space Station Cook Who Rationed the Last Pepper",
+     "hook": "On a space station, six astronauts stared at one tiny floating pepper grinder.",
+     "concept": "Cook Nina is the only one who knows the station has one pepper grinder left and a 90-day wait for resupply. Rule: the commander declares anything unrationed 'belongs to everyone'. Nina decides to hide the grinder inside a tomato-soup bag so nobody finds it. By day ten the crew are bored and grumpy, and Nina serves soup with a single grind each. By day forty the crew start fighting over soup bags, and one is accidentally thrown into the airlock. By day eighty the grinder floats out into space with the bag. On resupply day, the cargo ship's crew spots a glinting thing near the station and, hungry, grabs it with the robot arm: the grinder, now frozen, finally returns, and the new pepper delivery shows the resupply had a thousand grinders all along.",
+     "why": "Because the commander's rule makes it common, she hides it, so the crew fights, so it is lost, so the cargo returns it. The ending is a surprise: scarcity was never real; the hiding created the whole crisis.",
+     "visuals": "Space station interior with floating food, airlock, cargo ship arriving, Earth through the window. Moments: pepper grinder floating past faces; soup bag drifting out the airlock; robot arm catching the glinting grinder. Cold white light, blue Earthshine.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 54,
+     "id": "i120",
+     "status": "offered",
+     "created": 1797429674,
+     "slot": 1,
+     "date": "2026-12-16"
     }
    },
    "batches": [
@@ -2129,6 +2199,21 @@
      "slot": null,
      "date": null,
      "closed": "you picked #1"
+    },
+    {
+     "id": "ideas-1797429637-36",
+     "ids": [
+      "i116",
+      "i117",
+      "i118",
+      "i119",
+      "i120"
+     ],
+     "at": 1797429674,
+     "reason": "daily",
+     "sent_at": 1797429674,
+     "slot": 1,
+     "date": "2026-12-16"
     }
    ],
    "episodes": {
@@ -6354,7 +6439,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-16",
-   "counter": 115,
+   "counter": 120,
    "ledger": [
     {
      "ep": "ep12",
