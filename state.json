@@ -1956,7 +1956,7 @@
       }
      },
      "id": "i122",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797450982,
      "slot": null,
      "date": null
@@ -1986,7 +1986,7 @@
       "reasons": {}
      },
      "id": "i123",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797450982,
      "slot": null,
      "date": null
@@ -2019,7 +2019,7 @@
       }
      },
      "id": "i124",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797450982,
      "slot": null,
      "date": null
@@ -2055,7 +2055,7 @@
       }
      },
      "id": "i125",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797450982,
      "slot": null,
      "date": null
@@ -2418,7 +2418,8 @@
      "reason": "asked",
      "sent_at": 1797450982,
      "slot": null,
-     "date": null
+     "date": null,
+     "closed": "you picked #5"
     }
    ],
    "episodes": {
