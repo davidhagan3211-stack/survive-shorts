@@ -5640,13 +5640,17 @@
       [
        1797400461,
        "production v1 dispatched"
+      ],
+      [
+       1797400485,
+       "stage started"
       ]
      ],
-     "stage": null,
+     "stage": "started",
      "dispatched_at": 1797400461,
-     "stage_at": 1797399201,
-     "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49727340627",
-     "run_id": "49727340627",
+     "stage_at": 1797400485,
+     "run_url": "https://github.com/davidhagan3211-stack/survive-shorts/actions/runs/49730247038",
+     "run_id": "49730247038",
      "story_gate": "Story gate on the storyboard: 62/100 (bar 75; reviews [62, 58, 68]) after 1 correction. Failed: logic, every_line_new, payoff, would_watch.\n- logic: The ending breaks the stated rule. The boss pays for rescue-free days, and the cleaner logs a rescue, so Pete loses his $50. Nothing explains why the boss pays the cleaner. The 'wading past the knee' ban is also arbitrary, and the cleaner wading is not a real danger Pete must stop. | The ending brea\n- every_line_new: 'A kid cried' is a thin beat. 'Banned diving' and 'banned getting wet' repeat the same ban pattern, and the ban list is at times a plain list. 'By noon, the pool was empty' is a good compression. | 'A kid cried' and 'He banned getting wet above the knee' are thin. The shot 'a swimmer waves, Pete wor\n- payoff: Pete's self-inflicted fall is ironic. The last line 'The boss paid her the fifty' is muddled: it reads as the cleaner stealing his bonus, but the rule never said rescuers get paid. The ending needs a clean irony, such as the boss docking Pete the $50 while a one-line rule makes it clear. | Pete fall\n- would_watch: I would watch to the end for the empty-pool gag, but the ending confuses me and I wouldn't send it to a friend. It is a decent comedy with a flawed button. | The first 20 s are fun. The ending doesn't reward me, and I'd shrug rather than share it. | I'd watch the opening, but the ending leaves me as\n"
     }
    },
