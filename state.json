@@ -6825,7 +6825,7 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "script_ready",
+     "status": "queued",
      "scripts": [
       {
        "title": "The Great Chocolate Statue Heist",
@@ -6959,6 +6959,13 @@
        "auto": true,
        "credits": 523,
        "usd": 0.0
+      },
+      {
+       "kind": "script+budget",
+       "version": 2,
+       "at": 1797453307,
+       "credits": 523,
+       "usd": 0.0
       }
      ],
      "youtube": {},
@@ -7016,6 +7023,10 @@
       [
        1797452994,
        "story gate failed: parked in drafts, nothing spent"
+      ],
+      [
+       1797453307,
+       "script v2 + budget approved"
       ]
      ],
      "stage": null,
@@ -7062,7 +7073,9 @@
      "story_gate_at": 1797452994
     }
    },
-   "queue": [],
+   "queue": [
+    "ep127"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 127,
