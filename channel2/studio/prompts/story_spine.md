@@ -3,8 +3,8 @@ reference videos (`channel2/stickman/REFERENCE_ANALYSIS.md`): an ordinary job or
 then consequence after consequence, each one CAUSED by the one before, ending in a reversal the viewer could have seen
 coming but didn't. Write a story that deserves to pass, not one that ticks boxes. Before writing, answer these six for
 yourself in one line each; if any answer is vague, the story is not ready:
-1. HOOK: the first line + frame 0 show an extraordinary act or situation already happening ("He bolted a steering
-   wheel onto the side of a garbage truck."). A question the viewer must have answered, in 2 seconds.
+1. HOOK: the first line + frame 0 show an extraordinary act or situation already happening ("A bus driver drove his
+   whole route in reverse."). A question the viewer must have answered, in 2 seconds.
 2. WHO: one protagonist with a job/role the viewer recognises instantly (driver, chef, keeper, mayor, neighbour) and
    a motive a stranger understands in one line (money, pride, a bet, a rule, fear, love of the job). Unnamed "he/she"
    is fine; a name must earn its place.
