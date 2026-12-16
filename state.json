@@ -6156,7 +6156,7 @@
      "id": "ep115",
      "idea": "i110",
      "title": "The Baker Who Paid Rent in Bread",
-     "status": "queued",
+     "status": "producing",
      "scripts": [
       {
        "title": "The Baker Who Paid Rent in Bread",
@@ -6243,14 +6243,18 @@
       [
        1797426259,
        "script v1 auto-approved within the monthly limits"
+      ],
+      [
+       1797426261,
+       "production v1 dispatched"
       ]
-     ]
+     ],
+     "stage": null,
+     "dispatched_at": 1797426261
     }
    },
-   "queue": [
-    "ep115"
-   ],
-   "active": null,
+   "queue": [],
+   "active": "ep115",
    "last_ideas_date": "2026-12-16",
    "counter": 115,
    "ledger": [
