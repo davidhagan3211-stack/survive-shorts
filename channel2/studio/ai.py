@@ -502,9 +502,10 @@ class ClaudeAI:
 
     def run(self, tag, prompt, schema, check, draft=None, repairs=2):
         """Generate (unless a draft is given), then up to `repairs` content-keeping repair passes. The WRITER passes
-        (concepts, ideas, scripts) use C2_WRITER_MODEL when it is set (owner test 2026-12-16); reviewers never do."""
-        writer = tag.startswith(("concepts", "ideas", "script"))
-        self._model = os.environ.get("C2_WRITER_MODEL") or None if writer else None
+        write scripts with C2_SCRIPT_MODEL (production: opus, 2026-12-16: the scripts are where stories pass or fail)
+        and concepts with C2_CONCEPT_MODEL (unset = the default model); reviewers always use the default model."""
+        env = "C2_SCRIPT_MODEL" if tag.startswith("script") else "C2_CONCEPT_MODEL" if tag.startswith(("concepts", "ideas")) else None
+        self._model = (os.environ.get(env) or None) if env else None
         if draft:
             obj, text, errs = None, draft, ["continuing from the saved draft of the previous attempt"]
         else:

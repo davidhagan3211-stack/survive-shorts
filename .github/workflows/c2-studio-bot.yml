@@ -37,6 +37,7 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           STUDIO_ADMIN_ID: ${{ vars.STUDIO_ADMIN_ID }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          C2_SCRIPT_MODEL: opus          # owner 2026-12-16 ('whatever is best'): Opus writes the stories; concepts + reviews: default
           C2_YT_WEB_CLIENT_ID: ${{ secrets.C2_YT_WEB_CLIENT_ID }}
           C2_YT_WEB_CLIENT_SECRET: ${{ secrets.C2_YT_WEB_CLIENT_SECRET }}
           GITHUB_TOKEN: ${{ github.token }}

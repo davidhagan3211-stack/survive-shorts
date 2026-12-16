@@ -289,6 +289,7 @@ jobs:
     timeout-minutes: 330          # write + story gate (<= 3 rounds) ~60-90 min, render ~40 min for 40 s, final gate ~10 min
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      C2_SCRIPT_MODEL: opus     # story corrections + alternative scripts on Opus (owner 2026-12-16); reviews unchanged
       SKETCHFAB_API_TOKEN: ${{ secrets.SKETCHFAB_API_TOKEN }}     # optional: without it Sketchfab is skipped (library + Poly Haven)
       GH_TOKEN: ${{ github.token }}
       H: channel2/stickman/hybrid
