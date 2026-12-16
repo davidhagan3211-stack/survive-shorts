@@ -511,7 +511,7 @@
    "id": "script-ep127-1",
    "kind": "script",
    "ep": "ep127",
-   "status": "running",
+   "status": "done",
    "notes": "",
    "created": 1797451016,
    "owner": "49869582788",
@@ -6808,10 +6808,77 @@
      "id": "ep127",
      "idea": "i126",
      "title": "The Great Chocolate Statue Heist",
-     "status": "researching",
-     "scripts": [],
+     "status": "queued",
+     "scripts": [
+      {
+       "title": "The Great Chocolate Statue Heist",
+       "logline": "A thief drives off from a summer night fair with a life-size chocolate knight. He plans to hide it in the cold store on his farm, 10 km away, but the van's heater is stuck on and the van hits forty degrees. The knight sweats, its head slides off and the back doors burst, so a brown river of chocolate follows him home. He carries the last of it into the cold store in his arms, and the cold sets the chocolate on him. At dawn the police follow the trail inside and find a new chocolate statue. It's shivering.",
+       "narration": "A thief drove off with a life-size chocolate knight, and the van's heater was stuck on. His hideout: his farm's cold store, ten kilometres away. The van hit forty degrees. By kilometre one, the knight was sweating. By five, its head slid off. Stopping wouldn't cool it. He drove faster. By eight, it burst the back doors. A brown river followed him home. He hugged the last of it into the cold store. Then it set. On him. At dawn, police followed the brown trail inside. They found a new chocolate statue. Shivering.",
+       "voice_text": "[deadpan] A thief drove off with a life-size chocolate knight, and the van's heater was stuck on. His hideout: his farm's cold store, ten kilometres away. The van hit forty degrees. By kilometre one, the knight was sweating. By five, its head slid off. Stopping wouldn't cool it. He drove faster. By eight, it burst the back doors. A brown river followed him home. He hugged the last of it into the cold store. [pause] Then it set. On him. At dawn, police followed the brown trail inside. They found a new chocolate statue. [pause] Shivering.",
+       "plan": [
+        "on 'A thief drove off with a life-size chocolate knight': FRAME 0 / thumbnail. A night fair with striped tents and warm string lights. A thief in a black beanie, eye mask and striped tee strains to heave a tall chocolate knight into the open back of a rusty van. Teeth gritted, sweat drop. Low wide shot, slow push-in. Caption 'CHOCOLATE KNIGHT'. SFX: fair crowd murmur, van suspension creaking.",
+        "on 'and the van's heater was stuck on': van cab, a close insert of the dashboard dial with its needle jammed on a red HOT. The thief's black mitten slaps it twice, angry brows, mouth open in a curse. Close insert, quick push. Caption 'STUCK ON'. SFX: heater fan roaring, two dull slaps on plastic.",
+        "on 'His hideout: his farm's cold store': a farm at night, a steel cold-store door with frost on its edges and a small sign reading COLD fully in frame. Medium shot, slow pan to the door. Time badge '10 KM'. Caption 'COLD STORE'. SFX: refrigeration hum, crickets.",
+        "on 'The van hit forty degrees': in the cab, the thief fans himself, soaked in sweat, while a dash thermometer shows 40°. Medium close-up from the passenger side, gentle handheld sway. Caption '40°'. SFX: fan roar, engine drone.",
+        "on 'By kilometre one, the knight was sweating': in the back of the van, the knight glistens and beads of chocolate run down its armour. Close-up, slow orbit. Time badge '1 KM'. Caption 'SWEATING'. SFX: soft drips on a metal floor.",
+        "on 'By five, its head slid off': the knight's helmeted head slides off its shoulders and thuds onto the van floor. Insert at floor level. Time badge '5 KM'. Caption 'HEAD'. SFX: a heavy soft thud and a slither.",
+        "on 'Stopping wouldn't cool it': the thief's eyes in the rear-view mirror glance back. He shakes his head and grips the wheel tighter. Mirror close-up, POV. Caption 'NO STOPPING'. SFX: heater roar.",
+        "on 'He drove faster': the rusty van speeds down a lamp-lit country road, its back end sagging. Tracking shot alongside. Caption 'FASTER'. SFX: engine revving, gravel spray.",
+        "on 'By eight, it burst the back doors': the back doors fly open and a gush of liquid chocolate pours onto the road. Low wide from behind the van. Time badge '8 KM'. Caption 'BURST'. SFX: metal doors banging open, a thick liquid gush.",
+        "on 'A brown river followed him home': overhead of a long brown trail winding from the distant fair lights to the farm, with a fox stopping to lick it. Overhead with a slow tilt-forward. Caption 'TRAIL'. SFX: distant engine, a fox lapping.",
+        "on 'He hugged the last of it into the cold store': the thief, splattered head to toe, carries armfuls of sludge through the frosty doorway. Medium shot inside the cold store, frost breath, blue light. Caption 'LAST OF IT'. SFX: squelching, refrigeration hum.",
+        "on 'Then it set. On him.': the thief stands frozen mid-hug, the chocolate on him turning dull and hard, eyes wide, brows up. Close-up, slow push-in. Caption 'SET'. SFX: a faint crackle of hardening chocolate.",
+        "on 'At dawn, police followed': blue dawn at the farm gate. A plain police car (no emblems) skids sideways on the chocolate trail. Wide shot, a quick pan with the skid. Caption 'DAWN'. SFX: tyres skidding on something sticky, one siren chirp.",
+        "on 'the brown trail inside': two officers in caps follow the trail across the yard to the cold-store door, one pointing at it. Tracking shot behind them. Caption 'INSIDE'. SFX: boots on gravel, refrigeration hum getting louder.",
+        "on 'They found a new chocolate statue': the door swings open in a puff of cold fog to reveal a brown, thief-shaped statue frozen in a hugging pose. Wide shot from the officers' shoulders, push-in. Caption 'STATUE'. SFX: a door seal hissing, a cold wind whoosh.",
+        "on 'Shivering.': close on the statue's face. Its eyes blink, its teeth chatter and the chocolate cracks at the jaw. Close-up, hold ~2 s to the end. Caption 'SHIVERING'. SFX: chattering teeth, a tiny crack."
+       ],
+       "assets_needed": [
+        "night fairground with striped tents and string lights",
+        "rusty panel van (interior cab + cargo area, opening back doors)",
+        "van dashboard with a temperature dial and thermometer",
+        "life-size chocolate knight model (solid, sagging and melted states)",
+        "liquid chocolate fluid/material and a road trail decal",
+        "country road at night with street lamps",
+        "farm yard with gate and a walk-in cold store (steel door, frosted interior)",
+        "plain police car with no insignia",
+        "fox",
+        "night HDRI (warm lamp light)",
+        "blue dawn HDRI",
+        "frost and breath-fog particles"
+       ],
+       "youtube_title": "He Stole a Chocolate Knight in a Van With the Heater Stuck On",
+       "youtube_description": "A thief steals a life-size chocolate knight and races it to his cold store, but the van's heater is stuck on full. Every kilometre makes it worse, and the loot ends up turning on him. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#heist",
+        "#chocolate"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 93,
+       "seconds": 38,
+       "cost": {
+        "credits": 519,
+        "usd": 0.0,
+        "text": "$0.00 cash. ~519 ElevenLabs credits from your existing plan (one narrator take). Licensed 3D assets and sound effects (CC0/CC BY, credited), rendering (free GitHub Actions minutes) and Claude (your existing plan) cost nothing extra."
+       },
+       "created": 1797451144
+      }
+     ],
      "videos": [],
-     "approvals": [],
+     "approvals": [
+      {
+       "kind": "script+budget",
+       "version": 1,
+       "at": 1797451144,
+       "auto": true,
+       "credits": 519,
+       "usd": 0.0
+      }
+     ],
      "youtube": {},
      "analytics": {},
      "created": 1797451016,
@@ -6822,11 +6889,21 @@
       [
        1797451016,
        "idea selected"
+      ],
+      [
+       1797451144,
+       "script v1 ready"
+      ],
+      [
+       1797451144,
+       "script v1 auto-approved within the monthly limits"
       ]
      ]
     }
    },
-   "queue": [],
+   "queue": [
+    "ep127"
+   ],
    "active": null,
    "last_ideas_date": "2026-12-16",
    "counter": 127,
