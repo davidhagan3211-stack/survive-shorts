@@ -537,13 +537,12 @@
   "ideas-1797498040-41": {
    "id": "ideas-1797498040-41",
    "kind": "ideas",
-   "status": "running",
+   "status": "queued",
    "reason": "daily",
    "created": 1797498040,
    "slot": 0,
    "date": "2026-12-17",
    "note": "",
-   "owner": "49969810039",
    "started": 1797498044
   }
  },
@@ -7353,7 +7352,7 @@
     "0": "2026-12-17",
     "1": "2026-12-16"
    },
-   "claude_wait_until": 1797384300,
+   "claude_wait_until": 1797782700,
    "archived_channels": [
     {
      "youtube_channel": {
