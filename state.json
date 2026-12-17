@@ -544,6 +544,16 @@
    "date": "2026-12-17",
    "note": "",
    "started": 1797498044
+  },
+  "ideas-1797516002-42": {
+   "id": "ideas-1797516002-42",
+   "kind": "ideas",
+   "status": "queued",
+   "reason": "daily",
+   "created": 1797516002,
+   "slot": 1,
+   "date": "2026-12-17",
+   "note": ""
   }
  },
  "channels": {
@@ -7350,7 +7360,7 @@
    },
    "slots_done": {
     "0": "2026-12-17",
-    "1": "2026-12-16"
+    "1": "2026-12-17"
    },
    "claude_wait_until": 1797782700,
    "archived_channels": [
