@@ -7376,7 +7376,7 @@
    ],
    "elevenlabs": {
     "error": "HTTP 401: the API key may not read the balance (missing user_read permission)",
-    "at": 1797584477
+    "at": 1797602453
    },
    "slots_done": {
     "0": "2026-12-18",
