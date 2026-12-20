@@ -8757,7 +8757,1207 @@
    "test_video_id": "K8ndgT5ffIw",
    "private_test_ok": true,
    "public_check": "ok",
-   "unlisted_test_video_id": "YAkKvwcW2z0"
+   "unlisted_test_video_id": "YAkKvwcW2z0",
+   "storybank": {
+    "items": {
+     "s1": {
+      "title": "The Ice Cream Truck Could Not Stop Playing the Song",
+      "hook": "The truck's song was getting slower, and the tunnel was getting closer.",
+      "question": "Will the truck stop before the train arrives?",
+      "concept": "Ice-cream seller Bert sees his truck's music box slow, which means its spring is running down while it rolls downhill with the brakes snapped. He has 30 seconds of song to fix it. He tries a stick in the wheel, then a net of cones, then tossing sprinkles for grip. Each fix makes the truck wobble toward a railway tunnel where a train is whistling. He remembers the song's last note rings a bell that opens the crossing gate, and rewinds the spring just enough to ring it. The gate stops the truck, and the train passes by, tooting the song's tune.",
+      "why": "Slowing song is the clock; brakes are snapped, so he improvises; each fix fails visibly; gate's bell planted at the start; ending uses the bell.",
+      "visuals": "Truck rolling downhill, music slowing; cone net thrown over a wheel; gate dropping as the train roars by. Needs hill, truck, tunnel, train.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "suspense",
+      "shape": "suspense",
+      "tone": "tense",
+      "hook_type": "ticking clock",
+      "ending_type": "last-second save",
+      "writer_score": 67,
+      "score": 65,
+      "concept_review": {
+       "pass": false,
+       "score": 65,
+       "problems": [
+        "'the song's last note rings a bell that opens the crossing gate' – arbitrary, and 'opens' contradicts a gate that stops the truck.",
+        "'a net of cones' – visible failures need clearer cause.",
+        "'train passes by, tooting the song's tune' – cute but doesn't resolve a cause."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s1",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s2": {
+      "title": "His Trampoline Launched Him Past the Clouds. The Landing Was the Problem.",
+      "hook": "Gus bounced once and left the garden for good.",
+      "question": "Can Gus land safely after launching too high?",
+      "concept": "Inventor Gus builds a trampoline from bicycle springs to see over the fence. The first bounce sends him over the roof, so he ties a long kite string to his belt. The second bounce lifts him above the clouds where he sees a floating island of cheese-coloured moons. The string runs out and he starts falling, so he lets out an umbrella, then a bedsheet. They tear, but the sheet snags the church spire and he swings gently down to his own garden gate. His sister, waiting with tea, says he missed lunch.",
+      "why": "Springs too strong because he overbuilt; string is the safety; cloud view is the reward; tearing items escalate; spire snag fair because the church is visible in frame 0.",
+      "visuals": "Boy rocketing above rooftops; cloud layer with odd islands; sheet snagged on a spire. Needs garden, trampoline, town, clouds.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "invention",
+      "shape": "invention",
+      "tone": "funny",
+      "hook_type": "impossible act",
+      "ending_type": "works too well",
+      "writer_score": 68,
+      "score": 64,
+      "concept_review": {
+       "pass": false,
+       "score": 64,
+       "problems": [
+        "\"he sees a floating island of cheese-coloured moons\": irrelevant detour with no plot information.",
+        "\"the sheet snags the church spire and he swings gently down\": luck, not ingenuity.",
+        "\"an umbrella, then a bedsheet\": the sheet is never planted."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s2",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s3": {
+      "title": "Dad Promised to Be Home Before the Candle Burned Out",
+      "hook": "The candle was an inch tall, and Dad was still on the mountain.",
+      "question": "Will Dad reach home before the candle dies?",
+      "concept": "Little Sofi lights a candle in the window and tells her mother Dad will be back before it burns out. Meanwhile Dad, a lost climber, sees the tiny light across the valley and heads for it, but a river blocks him. He builds a log raft and drifts toward the glow. Sofi keeps guard, shielding the candle from a draft with her hands, then a cup, then a book. Dad's raft reaches the bank as the wick drowns in wax, and Sofi swaps in a fresh candle stub she'd kept in her pocket.",
+      "why": "Candle sets the clock; Dad uses it as a guide; river blocks and raft solves; Sofi's draft shield is the cost; pocket stub planted when she lit the first one.",
+      "visuals": "Candle shrinking in a window; Dad rafting through a mist; Sofi lighting the new stub. Needs cottage window, valley, river.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "emotional",
+      "shape": "suspense",
+      "tone": "warm",
+      "hook_type": "ticking clock",
+      "ending_type": "last-second save",
+      "writer_score": 70,
+      "score": 62,
+      "concept_review": {
+       "pass": false,
+       "score": 62,
+       "problems": [
+        "\"Sofi swaps in a fresh candle stub she'd kept in her pocket\": convenient, defuses the clock.",
+        "\"sees the tiny light across the valley\": one candle visible across a valley is implausible.",
+        "\"hands, then a cup, then a book\": three beats of the same action."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s3",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s4": {
+      "title": "The Glass Bridge Cracked One Step Behind Them",
+      "hook": "Behind the girl, the glass cracked. It was following her.",
+      "question": "Can they cross without ever stopping?",
+      "concept": "Ima and her little brother cross a mountain glass walkway to reach their sick dad's doctor in the next valley. A crack starts at the entrance and creeps behind them whenever they stop. They learn it only grows when they pause, so they must keep moving. The brother's shoelace snags; Ima cuts it, and they can't stop to retie it. Halfway, a gap in the glass needs a leap; she throws her scarf across to measure and they jump together. The crack halts at the far edge, and the doctor is waiting with the lantern she'd seen at the start.",
+      "why": "Crack grows when they stop because they test it; no stopping is the rule; shoelace forces a choice; scarf measures the gap; lantern planted in the first shot.",
+      "visuals": "A crack web racing under a girl's heels; brother's shoelace caught in a seam; kids leaping a gap. Needs mountain glass bridge, valley.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "suspense",
+      "shape": "suspense",
+      "tone": "tense",
+      "hook_type": "danger",
+      "ending_type": "last-second save",
+      "writer_score": 69,
+      "score": 60,
+      "concept_review": {
+       "pass": false,
+       "score": 60,
+       "problems": [
+        "'the doctor is waiting with the lantern she'd seen at the start' – the lantern has no function.",
+        "'she throws her scarf across to measure' – pointless; a leap doesn't need measuring.",
+        "'The crack halts at the far edge' – no reason given; make it follow from the rule."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s4",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s5": {
+      "title": "Two Grandpas Argued About Who Could Hold Their Breath Longer",
+      "hook": "Both grandpas dropped under the water. Neither came up.",
+      "question": "Will either grandpa come up?",
+      "concept": "At the lake dock, Grandpa Hal and Grandpa Bix bet who can hold their breath longer. Grandchildren cheer, then worry as minutes pass and bubbles stop. Each child tries to wake them with a stick, a horn, a cat. A boy notices a fishing line tugging both grandpas' hats on the dock. They'd secretly planned to pull up an old trunk together. The kids haul the line and the trunk emerges with both grandpas hanging on, gasping, holding a gleaming trophy from 1962: the one they argued over.",
+      "why": "Bet starts it; kids panic; line is the visible clue; trunk revealed as shared secret; trophy fair because they referenced it in the argument.",
+      "visuals": "Two bubbling heads sinking; kids blowing horns; a trunk rising with grandpas clinging. Needs lake dock, hats, line.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "comedy",
+      "shape": "mystery",
+      "tone": "funny",
+      "hook_type": "absurd rule",
+      "ending_type": "reveal",
+      "writer_score": 66,
+      "score": 58,
+      "concept_review": {
+       "pass": false,
+       "score": 58,
+       "problems": [
+        "\"A boy notices a fishing line tugging both grandpas' hats on the dock\": physically muddled; clue from nowhere.",
+        "\"gleaming trophy from 1962: the one they argued over\": they argued over a breath bet, so the trophy is a new unplanted object.",
+        "\"a stick, a horn, a cat\": cat is random filler."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s5",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s6": {
+      "title": "One Penguin Had to Cross the Whole Glacier by Sunset",
+      "hook": "The penguin had one egg, one sunset, and nine miles of ice.",
+      "question": "Will the egg reach the cave before the ice splits?",
+      "concept": "Penguin Moss must carry his egg to the warm cave before sunset, when the glacier cracks open. A ridge of blue ice blocks the way and he slides under it on his belly, pushing the egg ahead. A crevasse stops him, so he uses a fallen icicle as a bridge. A wind pushes him back, so he tucks inside a seal's wide shadow. At the cave mouth the sun drops and the ice starts to crack; he rolls the egg in just as the gap splits behind him. The egg hatches that night and the chick imitates his belly slide.",
+      "why": "Egg and sunset set clock; each obstacle forces a new method; icicle shown earlier is the bridge; slide is planted so the chick's copy pays off.",
+      "visuals": "Penguin belly-sliding under ice ridge; icicle bridge over blue crevasse; glowing sunset and a cracking line. Needs glacier, crevasse, cave.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "adventure",
+      "shape": "challenge",
+      "tone": "triumphant",
+      "hook_type": "ticking clock",
+      "ending_type": "earned reward",
+      "writer_score": 71,
+      "score": 52,
+      "concept_review": {
+       "pass": false,
+       "score": 52,
+       "problems": [
+        "'when the glacier cracks open' – unexplained deadline; viewers ask why.",
+        "'tucks inside a seal's wide shadow' – confusing as a wind fix.",
+        "'the chick imitates his belly slide' – predictable cute ending."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s6",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s7": {
+      "title": "The Dog Waited at the Station With One Red Glove",
+      "hook": "Every evening, the dog sat at platform 3 holding a red glove.",
+      "question": "Who is the dog waiting for?",
+      "concept": "A stray dog sits at the station each evening with a red glove in its mouth, letting no one touch it. A girl named Lia brings it bread and notices the glove is child-sized and worn. She follows the dog's route home and finds it sleeps beside a closed bus depot. Asking around, she learns a boy used to wait for the 6 o'clock train with the dog before moving away. Lia writes a note, ties it to the glove and the dog trots onto the train. Weeks later it returns with a matching glove and a sticker saying thanks.",
+      "why": "The glove draws attention; Lia follows because curious; the child-sized detail leads her to the boy; the dog's loyalty makes the train note plausible; the matching glove is a fair payoff.",
+      "visuals": "Dog on a platform clutching a red glove; Lia tying a note; the dog returning with two gloves. Needs station platform, train, bus depot.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "emotional",
+      "shape": "emotional",
+      "tone": "bittersweet",
+      "hook_type": "strange discovery",
+      "ending_type": "earned reward",
+      "writer_score": 68,
+      "score": 52,
+      "concept_review": {
+       "pass": false,
+       "score": 52,
+       "problems": [
+        "\"Asking around, she learns a boy used to wait...\" is told, not shown, a flat exposition beat; make it a visual clue like a name inside the glove.",
+        "\"the dog trots onto the train... returns with a matching glove and a sticker\": viewers ask who gave the glove and sticker; show the boy meeting it.",
+        "\"She follows the dog's route home and finds it sleeps beside a closed bus depot\" adds a beat with no new information."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s7",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s8": {
+      "title": "He Built a Tower of Tea Cups to Reach the Moon's Reflection",
+      "hook": "The moon sat in the well, and Ben wanted it out.",
+      "question": "Can he bring the moon to his friend?",
+      "concept": "Ben sees the moon glowing at the bottom of the village well and decides to scoop it out for his sick friend's night light. He lowers a bucket and gets only water. He builds a net, then a spoon on a pole, then stacks tea cups to reach it, but ripples shatter the image each time. Finally he sits still and holds up a mirror to catch the moon's real light from above and bounces it into a jar. The jar glows all night beside his friend's bed.",
+      "why": "He wants light for a friend; each tool disturbs the water; stillness is the lesson; mirror uses the real moon; jar planted as the first thing he carries.",
+      "visuals": "Moon in a well with ripples; teacup tower wobbling; glowing jar on a pillow. Needs village well, night sky, jar.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "invention",
+      "shape": "invention",
+      "tone": "warm",
+      "hook_type": "impossible act",
+      "ending_type": "earned reward",
+      "writer_score": 68,
+      "score": 50,
+      "concept_review": {
+       "pass": false,
+       "score": 50,
+       "problems": [
+        "\"Finally he sits still and holds up a mirror\": viewer knows it's a reflection from the start; the twist is obvious.",
+        "\"The jar glows all night\": moonlight can't be stored.",
+        "Title promises a tea cup tower but it's one list item."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s8",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s9": {
+      "title": "He Taught the Parrot One Word. It Learned Another.",
+      "hook": "Every morning the parrot shouted the same word from the roof, and the whole street ran outside.",
+      "question": "Who is the parrot really calling?",
+      "concept": "A boy, Kit, wants his lost-and-found parrot to say his address so it can go home. He teaches it 'Tuesday', not realising the parrot has been hearing the neighbour's fire drill bell. The parrot starts shouting 'FIRE' in the neighbour's voice, and every morning the street evacuates, each time wearing sillier clothes. Kit tries earmuffs, a sheet over the cage, and a cat as a distraction, each making it louder. Finally the parrot's real owner, an old sailor across the road, hears his own old whistle repeated and waves from his window: it was calling him all along.",
+      "why": "Kit teaches it because he wants it home; it mimics the bell because that is what it hears; evacuations grow because the neighbours believe it; each fix fails visibly; the whistle was planted when the sailor whistles for his kettle.",
+      "visuals": "Neighbours in pyjamas and towels running out; Kit stuffing a sheet over a cage; the sailor leaning from a window whistling. Needs street, rooftops, parrot, cage.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "comedy",
+      "shape": "mystery",
+      "tone": "funny",
+      "hook_type": "absurd rule",
+      "ending_type": "reveal",
+      "writer_score": 66,
+      "score": 48,
+      "concept_review": {
+       "pass": false,
+       "score": 48,
+       "problems": [
+        "'He teaches it \"Tuesday\", not realising…' – confusing goal; a parrot saying an address is odd. Use one simple goal.",
+        "'it was calling him all along' – the whistle doesn't explain FIRE or end the crisis. Have the whistle replace the bell.",
+        "'a cat as a distraction' – doesn't follow from the problem; use a fix that fails for a visible reason."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s9",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s10": {
+      "title": "She Built a Raft From Bathtub Ducks to Cross the Pond",
+      "hook": "Her raft had 400 rubber ducks and one hole.",
+      "question": "Can ducks carry her to the island and back?",
+      "concept": "Inventor Juno wants to reach the lonely island in the pond to rescue her kite. She ties 400 rubber ducks to a plank, but the raft tilts and tips her in. She adds a second layer of ducks, but they pop under her weight. She replaces them with bathtub corks, but these drift. Finally she ties the ducks in a ring around her waist and kicks off with swim fins, using the plank as a rudder. At the island, the kite is tangled in a tree, and the ducks lift it as she pulls the string, floating her home.",
+      "why": "Raft fails because weight is uneven; more ducks pop; corks drift; ring plus fins uses all lessons; kite lifted by duck buoyancy shown in test one.",
+      "visuals": "Plank of ducks tipping; popped ducks scattering; Juno kicking in a duck ring toward an island. Needs pond, island, duck raft.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "invention",
+      "shape": "invention",
+      "tone": "triumphant",
+      "hook_type": "impossible act",
+      "ending_type": "works too well",
+      "writer_score": 69,
+      "score": 45,
+      "concept_review": {
+       "pass": false,
+       "score": 45,
+       "problems": [
+        "\"Her raft had 400 rubber ducks and one hole\": hole never referenced again; plant without payoff.",
+        "\"the ducks lift it as she pulls the string, floating her home\": nonsensical; viewer asks why pulling the string lifts her.",
+        "\"replaces them with bathtub corks, but these drift\": vague failure, filler beat."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s10",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s11": {
+      "title": "The Kids Dug a Tunnel to China and Hit a Birthday Party",
+      "hook": "They dug for three hours and broke through into cake.",
+      "question": "Where does the tunnel come out?",
+      "concept": "Brothers Taj and Leo dig a sandbox tunnel, sure it leads to China. They hit stones, a pipe, and a tough root, each needing a new trick. When the shovel finally breaks through, they pop up inside a stranger's basement party where a girl is blowing out candles. They panic and hide behind the cake. The girl whispers that she wished for someone to come. The boys sing along, share the cake, and she gives them a map of the real route home: back through their tunnel, with a flashlight.",
+      "why": "They want China because kids do; obstacles are physical; breakthrough surprise lands in someone's basement; her wish is a fair reframe; map ties to tunnel.",
+      "visuals": "Boys digging under a swing set; shovel punching up through a basement floor; a candlelit cake and a surprised girl. Needs yard, tunnel, basement.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "adventure",
+      "shape": "challenge",
+      "tone": "funny",
+      "hook_type": "impossible act",
+      "ending_type": "reveal",
+      "writer_score": 67,
+      "score": 42,
+      "concept_review": {
+       "pass": false,
+       "score": 42,
+       "problems": [
+        "\"The girl whispers that she wished for someone to come\": sentimental, unplanted, no reversal.",
+        "\"gives them a map of the real route home: back through their tunnel, with a flashlight\": nonsensical; they know the way.",
+        "\"They hit stones, a pipe, and a tough root\": filler obstacles."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s11",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s12": {
+      "title": "A Lamp Appeared Every Night on the Cliff. Nobody Lit It.",
+      "hook": "Each night, one lamp glowed on the empty cliff.",
+      "question": "Who lights the lamp?",
+      "concept": "The village of Harrow sees a lamp glow on a cliff nobody can climb. Detective-minded Tess watches with a telescope and sees the lamp only lights on foggy nights. The elders say it's a ghost. Tess notices the glow always points at the same rock in the bay. She rows out and finds a lost seal pup trapped on a ledge, and the lamp is a reflection from the old lighthouse lens, hit by the moon through a gap in a cracked shutter. She fixes the gap to leave one beam, so the seal's mother can find it.",
+      "why": "The lamp draws attention because it's unexplained; Tess investigates because curious; only foggy nights is the clue; the rock leads her to the seal; ending fair because the shutter was shown cracked in the first scene.",
+      "visuals": "Glowing lamp on a dark cliff; Tess with a telescope, line of light pointing at a rock; seal pup and mother reunited. Needs cliff, fog, rowboat, lighthouse.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "mystery",
+      "shape": "mystery",
+      "tone": "eerie",
+      "hook_type": "strange discovery",
+      "ending_type": "reveal",
+      "writer_score": 68,
+      "score": 40,
+      "concept_review": {
+       "pass": false,
+       "score": 40,
+       "problems": [
+        "'only lights on foggy nights' vs 'hit by the moon' – contradictory; choose one cause.",
+        "'finds a lost seal pup trapped on a ledge' – new element with no earlier plant.",
+        "'The elders say it's a ghost' – stock mystery beat."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "id": "s12",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s13": {
+      "title": "The Twins Shared One Umbrella and One Very Tall Puddle",
+      "hook": "The twins stepped into the puddle. It had no bottom.",
+      "question": "Can both twins get out?",
+      "concept": "Twins Pim and Poppy argue over who gets the umbrella, then both step into a puddle that swallows them to the knees, then waist. They find the puddle leads to a sideways room where gravity points at the ceiling. To get out they must climb up to the 'floor' which is the puddle's surface from beneath. Each rung they pull costs one of them an item: the umbrella, the boots. At the top only one can fit through, and Pim pushes Poppy up first. Poppy drops the umbrella back down and opens it as a parachute so Pim floats up too.",
+      "why": "Argument sets the umbrella as the key object; puddle takes them because they step in; items are lost as they climb; Pim's sacrifice invites Poppy's solution using the umbrella.",
+      "visuals": "Twins sinking into a puddle on a rainy street; upside-down room with floor tiles on the ceiling; open umbrella lifting Pim. Needs rainy street, inverted room.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "extraordinary",
+      "shape": "extraordinary",
+      "tone": "warm",
+      "hook_type": "strange discovery",
+      "ending_type": "earned reward",
+      "writer_score": 70,
+      "score": 38,
+      "concept_review": {
+       "pass": false,
+       "score": 38,
+       "problems": [
+        "'Each rung they pull costs one of them an item' – invented, unexplained rule. State it or drop it.",
+        "'Poppy drops the umbrella back down and opens it as a parachute so Pim floats up' – physics reverses; viewer can't say why it works.",
+        "'argue over who gets the umbrella' – an empty opening; fold into the hook."
+       ],
+       "salvageable": false
+      },
+      "batch": "b20261220-2204",
+      "id": "s13",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s14": {
+      "title": "Grandma Kept One Seed in Her Pocket for Fifty Winters",
+      "hook": "Grandma's pocket had one seed, and she wouldn't plant it.",
+      "question": "When will Grandma finally plant the seed?",
+      "concept": "Little Fen asks why Grandma never plants the seed she keeps. She says she promised her husband she'd plant it when the snow stopped for good. Fen wants to help, so she tries a heater, a sun painting, a giant hairdryer, but snow keeps falling. One night Grandma falls ill and Fen sits by her bed, realising the promise meant 'when we are together'. She plants the seed in the window box beside Grandma's bed, inside, under a lamp. By morning a tiny green shoot is up, and Grandma smiles at the snow outside.",
+      "why": "Fen helps because she loves Grandma; the machines fail visibly; the illness reframes the promise; indoor planting is allowed because the promise was about togetherness; the pocket seed planted early.",
+      "visuals": "Grandma's hand pulling out a seed; Fen with an oversized hairdryer on a snowy yard; sprout in a window box under lamplight. Needs cottage, snowy yard.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "emotional",
+      "shape": "emotional",
+      "tone": "warm",
+      "hook_type": "promise",
+      "ending_type": "earned reward",
+      "writer_score": 70,
+      "score": 33,
+      "concept_review": {
+       "pass": false,
+       "score": 33,
+       "problems": [
+        "'tries a heater, a sun painting, a giant hairdryer' – repetitive gags that clash with the tone.",
+        "'the promise meant when we are together' – guessed immediately; why didn't Grandma plant it indoors?",
+        "'Grandma falls ill' – sudden darkening with no build."
+       ],
+       "salvageable": false
+      },
+      "batch": "b20261220-2204",
+      "id": "s14",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s15": {
+      "title": "Someone Was Moving the Scarecrow's Arms at Night",
+      "hook": "Monday the scarecrow pointed left. Tuesday, right.",
+      "question": "Who is moving the scarecrow?",
+      "concept": "A farmer girl, Dot, notices her scarecrow's arms point a different way each morning, and crows are strangely absent from one corner of the field. She blames pranksters and sets a trap of flour on the ground. Footprints appear: tiny, hoofed. She follows the pointing and finds a lost goat kid that hides in the scarecrow's coat each night, pushing the arms around. The crows were avoiding that corner because the goat chases them. Dot gives the kid a blanket inside the coat and the scarecrow now points toward the barn.",
+      "why": "Arms move because something is inside; Dot sets flour because she suspects pranks; footprints show a small animal; the pointing leads her to the corner where crows vanished; planted clue is absent crows.",
+      "visuals": "Scarecrow pointing different ways across three mornings; flour footprints; goat head peeking out of the coat. Needs field, scarecrow, flour trail.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "mystery",
+      "shape": "mystery",
+      "tone": "warm",
+      "hook_type": "strange discovery",
+      "ending_type": "reveal",
+      "writer_score": 65,
+      "score": 32,
+      "concept_review": {
+       "pass": false,
+       "score": 32,
+       "problems": [
+        "'Dot sets a trap of flour' – stock detective beat that doesn't raise tension.",
+        "'finds a lost goat kid' – viewer guessed an animal in the first 10 s.",
+        "'Dot gives the kid a blanket' – soft end with no reversal."
+       ],
+       "salvageable": false
+      },
+      "batch": "b20261220-2204",
+      "id": "s15",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s16": {
+      "title": "The Shadow Refused to Follow Him Home",
+      "hook": "At sunset, Otto's shadow stayed behind at the park.",
+      "question": "Why won't his shadow come home?",
+      "concept": "Otto's shadow stays on the park bench after sunset, refusing to follow. He lures it with biscuits, a flashlight, and a dance, but it won't move. Without a shadow he can't sleep, since his room's darkness feels wrong. At midnight he returns to the park and discovers his shadow is keeping a smaller shadow company, that of a crying lost kitten hidden under the bench. He carries the kitten home, and the shadow slides back to his feet, now with tiny ears.",
+      "why": "Shadow refuses because it won't leave the kitten; Otto's lures fail because it's tied to the bench; returning reveals the cause; carrying the kitten satisfies it; ears fair because kitten is in his arms.",
+      "visuals": "A shadow sitting on a bench while Otto walks away; Otto dancing with a torch; shadow with small ears. Needs park at dusk, bench, streetlights.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "extraordinary",
+      "shape": "mystery",
+      "tone": "warm",
+      "hook_type": "strange discovery",
+      "ending_type": "earned reward",
+      "writer_score": 71,
+      "score": 66,
+      "concept_review": {
+       "pass": true,
+       "score": 66,
+       "problems": [
+        "\"Without a shadow he can't sleep, since his room's darkness feels wrong\": vague stakes; show something concrete.",
+        "\"discovers his shadow is keeping a smaller shadow company\": the kitten's shadow should be glimpsed in shot 1 to be fair.",
+        "\"biscuits, a flashlight, and a dance\": three gags give mild escalation."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "script": {
+       "title": "The Shadow Refused to Follow Him Home",
+       "logline": "At sunset Otto gets up from a park bench, but his shadow stays sitting under the streetlight. A shadow left outside at sunrise fades for good, so Otto spends the night trying to lure it home. Biscuits, a flashlight and a dance all fail. The shadow pushes the biscuits under the bench and stretches to shield it. At midnight a lost kitten mews from under the bench: the shadow was hiding her in its dark and feeding her. Otto carries her home, and his shadow slides back to his feet, now with two tiny ears.",
+       "narration": "At sunset, Otto got up from the park bench. His shadow didn't. It stayed sitting under the streetlight. A shadow left outside at sunrise fades for good. So Otto tried biscuits. The shadow pushed them under the bench. At eight, he tried a flashlight. The shadow stretched wider, shielding the bench. At ten, he danced. It didn't move a finger. At midnight, something under the bench mewed. A tiny lost kitten, shivering in his shadow's dark. Full of biscuits. Otto carried her home. His shadow slid back to his feet. With two tiny ears.",
+       "voice_text": "At sunset, Otto got up from the park bench. [pause] His shadow didn't. It stayed sitting under the streetlight. [serious] A shadow left outside at sunrise fades for good. So Otto tried biscuits. [deadpan] The shadow pushed them under the bench. At eight, he tried a flashlight. The shadow stretched wider, shielding the bench. At ten, he danced. [deadpan] It didn't move a finger. [whispers] At midnight, something under the bench mewed. [softly] A tiny lost kitten, shivering in his shadow's dark. Full of biscuits. [warmly] Otto carried her home. His shadow slid back to his feet. [pause] With two tiny ears.",
+       "plan": [
+        "on 'At sunset, Otto got up': FRAME 0 / thumbnail. Park at a purple-orange sunset, a wooden bench under a just-lit streetlight. Otto (stickman, green tee, beanie) walks away, glancing back confused ('?' emote); his dark shadow stays SITTING upright on the bench, not attached to his feet. Wide, low angle, slow push-in. Caption: 'HIS SHADOW?'. SFX: evening birds, distant traffic.",
+        "on 'His shadow didn't.': Close on Otto's feet on the path: no shadow beside them although the low sun is behind him. Insert, slight tilt up to his shocked face, brows high. Caption: 'NO SHADOW'. SFX: a single soft footstep stopping.",
+        "on 'It stayed sitting under the streetlight.': The bench from the front: the shadow sits with crossed arms, head turned away, lit by the streetlight cone. Medium, slow orbit. Caption: 'STAYED'. SFX: streetlight hum.",
+        "on 'A shadow left outside at sunrise': Insert of a park clock and the sky over the treeline; a graphic sun icon at the horizon and the shadow on the bench growing faint, then back (a flash-forward warning). Caption: 'SUNRISE = GONE'. SFX: a low wind gust.",
+        "on 'So Otto tried biscuits.': Otto crouches at the bench holding out a biscuit tin, hopeful smile. Medium close, push-in. Caption: 'BISCUITS'. SFX: tin lid pop.",
+        "on 'The shadow pushed them under the bench.': Overhead: the shadow's flat hand slides the biscuits along the boards and off the back edge, under the bench. Otto's mouth drops. Caption: 'PUSHED'. SFX: biscuits scraping on wood.",
+        "on 'At eight, he tried a flashlight.': Blue dusk, streetlights fully on. Otto aims a big flashlight at the bench like a spotlight, determined brows. Wide, track sideways. Caption: '8 P.M.'. SFX: flashlight click.",
+        "on 'The shadow stretched wider, shielding the bench.': Low angle under the bench edge: the shadow spreads its arms into a huge dark sheet over the bench, swallowing the beam. Medium, push-in. Caption: 'SHIELDING'. SFX: whoosh of cloth-like wind.",
+        "on 'At ten, he danced.': Moonlit night, a park clock reads 10. Otto dances wildly on the path, arms flailing, sweat drops, hoping the shadow will copy him. Wide, orbit. Caption: '10 P.M.'. SFX: shoes scuffing gravel.",
+        "on 'It didn't move a finger.': Close on the shadow on the bench, perfectly still, one finger raised and frozen. Otto in the background, mid-pose, exhausted. Caption: 'NOT A FINGER'. SFX: crickets.",
+        "on 'At midnight, something under the bench mewed.': Dark park, fog, the clock at 12. Otto, sitting on the kerb defeated, snaps his head toward the bench ('!' emote). Medium close, quick push. Caption: 'MIDNIGHT'. SFX: a small kitten mew.",
+        "on 'A tiny lost kitten,': Otto on hands and knees, peering under the bench with the flashlight low. Over-the-shoulder, push-in into the dark gap. Caption: 'LOST KITTEN'. SFX: second, louder mew.",
+        "on 'shivering in his shadow's dark. Full of biscuits.': Insert under the bench: a tiny grey kitten curled inside the pool of Otto's shadow, crumbs and the pushed biscuits beside her, licking her paw. Close, slow orbit. Caption: 'BISCUITS!'. SFX: soft purring.",
+        "on 'Otto carried her home.': Otto walks along the streetlit path cradling the kitten against his chest, a warm smile; the bench behind them now empty. Tracking shot beside him. Caption: 'HOME'. SFX: footsteps on gravel, purring.",
+        "on 'His shadow slid back to his feet.': Low wide on the path under a streetlight: the shadow glides off the bench across the ground and snaps to Otto's heels. Caption: 'BACK'. SFX: a soft whoosh.",
+        "on 'With two tiny ears.': Payoff. Otto at his lit front door, kitten in his arms; his shadow on the wall shows his head plus two tiny cat ears poking up at his chest. Otto looks down at it and smiles. Medium wide, slow push, hold 2 s. Caption: 'TINY EARS'. SFX: door latch click, a happy mew."
+       ],
+       "assets_needed": [
+        "city park at sunset and night (paths, trees, lawn)",
+        "wooden park bench",
+        "Victorian-style streetlights with light cones",
+        "park clock on a post",
+        "sunset HDRI",
+        "moonlit night HDRI with light fog",
+        "biscuit tin + biscuits",
+        "handheld flashlight",
+        "small grey kitten (2D stick-style card)",
+        "Otto's house front door with a porch lamp",
+        "shadow-figure card (flat black silhouette, sitting/stretching/still poses + cat-eared variant)"
+       ],
+       "youtube_title": "His Shadow Refused to Leave the Park Bench 🌙",
+       "youtube_description": "At sunset, Otto's shadow stayed sitting on a park bench and would not follow him home, no matter what he tried. At midnight he finally found out why. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#story",
+        "#kitten"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 94,
+       "seconds": 38
+      },
+      "script_gate": {
+       "pass": false,
+       "score": 70,
+       "scores": [
+        70,
+        70,
+        72
+       ],
+       "hard_fails": [
+        "logic"
+       ],
+       "weaknesses": [
+        "escalation"
+       ],
+       "problems": [
+        "'At eight, he tried a flashlight.' / 'At ten, he danced.' / 'It didn't move a finger.' The middle repeats one pattern: Otto tries, the shadow refuses. Nothing grows except the clock, so attention sags around 14-22 s. Fix: make each attempt worsen things, for example the shadow growing fainter or the sky lightening.",
+        "'The shadow stretched wider, shielding the bench.' A viewer asks why Otto never looks under the bench at all, since he spends hours beside it and a flashlight would reveal the kitten. Fix: let the shadow visibly block his view or have him circle the wrong spot.",
+        "'At midnight, something under the bench mewed.' The kitten has been mewing-silent for hours with no plant. The twist arrives from nowhere and the earlier shielding and pushing feel like clues only in hindsight. Fix: add an early faint mew or a paw glimpse.",
+        "'A shadow left outside at sunrise fades for good.' The rule lands at line 4, about 8 s in, after setup. The stakes are abstract with no visible countdown beyond clock badges. Fix: move the rule up and show the shadow thinning as dawn approaches.",
+        "'Full of biscuits.' The kitten is described as eating biscuits that the shadow pushed away. That is fine, but a kitten eating tin biscuits is slightly odd, and the line lands as a fragment joke. Fix: use cat food or milk, or show the shadow deliberately feeding her.",
+        "'His shadow slid back to his feet.' / 'With two tiny ears.' The ears gag is not planted, so it plays as a cute add-on and not an earned reversal. Fix: foreshadow, for example the kitten's ears showing in the shadow's silhouette earlier.",
+        "\"A shadow left outside at sunrise fades for good.\" The rule is set up as the stakes but is never revisited. Nothing shows the shadow weakening, and the problem is resolved at midnight, so the deadline is a dead promise. Fix: show the fading and the dawn close, and pay it off.",
+        "\"So Otto tried biscuits / flashlight / dance\": three parallel failed attempts with the same result (the shadow ignores him). The viewer sees the pattern by the second, and attention dips around the dance. Fix: change the type of obstacle or raise the cost each time."
+       ],
+       "attention_drop": [
+        "Around 18-22 s, at 'At ten, he danced.' / 'It didn't move a finger.' The third repeat of try-and-fail without any new information or growth makes viewers guess a twist is coming and swipe.",
+        "About 14-18 s, at 'At ten, he danced. / It didn't move a finger.' The third repeat of the same failed attempt, with the deadline already forgotten, makes the viewer feel they have seen this twice.",
+        "Around 14-20 s, 'At ten, he danced.' / 'It didn't move a finger.' The third failed attempt repeats the same pattern with no new information and the stakes have not moved, so the viewer is waiting for the twist."
+       ],
+       "cut_lines": [
+        "It didn't move a finger.",
+        "At ten, he danced.",
+        "It didn't move a finger.",
+        "So Otto tried biscuits. (merge with the push-back line)",
+        "It didn't move a finger.",
+        "Full of biscuits."
+       ],
+       "predictable": [
+        "The shadow is protecting or hiding something under the bench, which the pushed biscuits and the shielding signal early.",
+        "The thing under the bench is a small animal.",
+        "The shadow reunites with Otto after he does something kind.",
+        "The shadow is hiding something under the bench (pushing the biscuits there and shielding it gives it away)."
+       ],
+       "ending_rewards": [
+        {
+         "ok": true,
+         "note": "The kitten reveal gives the shadow's stubbornness a warm reason and the ears gag lands a charming last beat. It is only mildly surprising and the ears are not planted."
+        },
+        {
+         "ok": true,
+         "note": "The reveal gives the earlier refusals a kind motive and the tiny ears are a cute final beat. It rewards watching, but is more heartwarming than surprising."
+        },
+        {
+         "ok": true,
+         "note": "The ears are a cute, emotionally warm button. The rescue is guessable, but the shadow's care and the final image reward the end. It is a gentle payoff, not a shocking one."
+        }
+       ],
+       "why_produce": [
+        "A strong visual hook, a kind reason behind the shadow's defiance and a cute final image make it worth producing once the middle escalates and the kitten is planted.",
+        "A charming, highly visual shadow-with-a-heart story with a satisfying reveal, worth producing once the fading-at-sunrise stakes and the planted clues are added.",
+        "A warm, highly visual premise with a charming final image, worth producing once the escalation and causal gaps are tightened."
+       ]
+      },
+      "tries": [
+       70,
+       66
+      ],
+      "id": "s16",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s17": {
+      "title": "A Wall of Snow Was Rolling Toward the Sleeping Village",
+      "hook": "The snow wall was 40 seconds from the first roof.",
+      "question": "Can she wake the village in time?",
+      "concept": "Shepherd girl Kaya sees a snow slide gathering on the mountain above her sleeping village. She has a church bell too far away, a flare gun with one shot, and a goat. She fires the flare but the village sleeps. She tries running down but the slide is faster. She sees her goat's bell clanging as it flees and ties it to a rope, then pulls the rope along the ridge, setting every bell in the village's sheep pens ringing. Everyone wakes and runs up the safe side as the snow passes through the empty streets.",
+      "why": "Flare fails because people sleep; running fails because slide is faster; the goat bell is a clue planted early; rope to the pens' bells chain-rings; village escapes.",
+      "visuals": "Wall of snow descending the mountain; flare popping unseen; rope tugging sheep bells and lights turning on. Needs alpine village, slope.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "suspense",
+      "shape": "rescue",
+      "tone": "tense",
+      "hook_type": "ticking clock",
+      "ending_type": "last-second save",
+      "writer_score": 70,
+      "score": 70,
+      "concept_review": {
+       "pass": false,
+       "score": 70,
+       "problems": [
+        "\"pulls the rope along the ridge, setting every bell in the village's sheep pens ringing\": link never planted; how does one rope reach all pens?",
+        "\"flare gun with one shot\" fails because 'the village sleeps': a flare would be seen; weak justification.",
+        "\"runs up the safe side\": destination not shown beforehand."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "script": {
+       "title": "She Couldn't Wake the Village, So She Woke the Sheep",
+       "logline": "At night, a shepherd girl on the safe slope across the valley sees a wall of snow sliding toward the sleeping village below, four minutes from the first roof. Her only flare fills the sky with red light, but sleepers have their eyes shut and nobody wakes. Then the rumble spooks her goat, its bell clangs, and down in the village pen two hundred sheep look up: every dawn they follow that bell to her pasture. She rings it hard, the flock bursts out and stampedes through every street toward her with their bells crashing, the villagers wake, see the snow and follow the sheep up her slope, and the snow fills empty streets. She couldn't wake one person, so she woke two hundred sheep.",
+       "narration": "A wall of snow was sliding toward a sleeping village. Four minutes from the first roof. Only a shepherd girl saw it. She fired her only flare. Nobody woke. Three minutes. The rumble spooked her goat. Its bell clanged. In the village, two hundred sheep looked up. Every dawn, they followed that bell. She grabbed it and rang. The flock burst out toward her, bells crashing past every door. People woke, saw the snow, and ran after them. The snow filled empty streets. She couldn't wake one person. So she woke two hundred sheep.",
+       "voice_text": "[tense] A wall of snow was sliding toward a sleeping village. Four minutes from the first roof. Only a shepherd girl saw it. She fired her only flare. [pause] Nobody woke. [urgent] Three minutes. The rumble spooked her goat. Its bell clanged. In the village, two hundred sheep looked up. Every dawn, they followed that bell. She grabbed it and rang. The flock burst out toward her, bells crashing past every door. People woke, saw the snow, and ran after them. [pause] The snow filled empty streets. [deadpan] She couldn't wake one person. So she woke two hundred sheep.",
+       "plan": [
+        "on 'A wall of snow was sliding': FRAME 0 / THUMBNAIL. Moonlit valley: on the far mountain a huge white avalanche wall pours down toward a tiny dark alpine village; in the big foreground, on the opposite (safe) slope, the shepherd girl (red headscarf, brown wool coat) stands beside her goat (brass bell on its collar), eyes wide, mouth open, pointing across the valley. Wide low angle, slow push-in. Caption: 'SNOW WALL'. SFX: deep avalanche rumble, wind.",
+        "on 'Four minutes from the first roof': overhead of the village: dark windows, shuttered houses, snow-heavy roofs, and in the middle a wooden sheep pen full of sleeping sheep; the snow wall enters frame top; timer badge 4:00 appears. Overhead, tilt down. Caption: '4 MINUTES'. SFX: rumble grows.",
+        "on 'Only a shepherd girl saw it': medium shot of the girl at her stone hut on the pasture, lantern in hand, the goat beside her, the village far below across the valley. Medium, track left with her. Caption: 'ONLY HER'. SFX: wind, a faint tinkle of the goat bell.",
+        "on 'She fired her only flare': close-up, she raises a flare pistol, determined brows, and fires straight up. Low angle, quick push-in. Caption: 'ONE FLARE'. SFX: flare pop and hiss.",
+        "on 'Nobody woke': red light floods the village; through one window a stickman sleeps on, eyes shut, nightcap on, snoring. Close on the window, slow orbit. Caption: 'NOBODY WOKE'. SFX: flare fizzle, soft snoring.",
+        "on 'Three minutes': wide: the snow wall swallows a pine forest halfway down the far mountain; timer badge 3:00. Wide, pull back. Caption: '3 MINUTES'. SFX: trees cracking under the roar.",
+        "on 'The rumble spooked her goat': the goat rears up and bucks beside the hut, eyes wide; the girl stumbles back. Medium, fast whip-pan. Caption: 'GOAT'. SFX: goat bleat, hooves on frozen ground.",
+        "on 'Its bell clanged': INSERT: extreme close-up of the brass collar bell swinging hard. Extreme close-up, camera shake. Caption: 'CLANG!'. SFX: loud brass bell clang.",
+        "on 'In the village, two hundred sheep': in the village pen, sheep heads pop up one after another, ears turned toward the far slope, '!' above several. Medium, push-in across the pen. Caption: '200 SHEEP'. SFX: a few curious bleats, distant goat bell echo.",
+        "on 'Every dawn, they followed that bell': quick sunny flashback: a line of sheep trotting up the far slope behind the goat at sunrise, the girl waving at the top. Wide, slow pan up the slope. Caption: 'EVERY DAWN'. SFX: gentle bells, morning birds.",
+        "on 'She grabbed it and rang': back at night: she unbuckles the bell and swings it over her head with both arms, mouth open shouting. Close-up, low angle, push-in. Caption: 'RING!'. SFX: frantic bell ringing.",
+        "on 'The flock burst out toward her': the sheep shove the pen gate open and pour out in a woolly flood. Wide, low angle at the gate. Caption: 'STAMPEDE'. SFX: wooden gate crash, hundreds of hooves.",
+        "on 'bells crashing past every door': tracking shot running beside the flock through a narrow lane, bells swinging, lantern-lit doors flashing past. Track along the lane. Caption: 'BELLS'. SFX: a storm of clanging sheep bells.",
+        "on 'People woke, saw the snow': windows light up one by one; a man in pyjamas opens his door, sees the snow wall above, eyes huge, sweat drop. Medium close-up at the doorway. Caption: 'AWAKE'. SFX: door bang, gasp, rumble.",
+        "on 'and ran after them': villagers in nightcaps with lanterns run behind the sheep up the far slope, a dad carrying a child; timer badge 1:00. Wide, pan up the slope. Caption: 'UPHILL'. SFX: crowd footsteps, bells, rumble.",
+        "on 'The snow filled empty streets': the avalanche floods through the empty village square and the open sheep pen, burying a cart and the fountain; timer badge 0:00. Wide, slow push-out. Caption: 'EMPTY STREETS'. SFX: roaring snow, then sudden silence.",
+        "on 'She couldn't wake one person': on the far slope, the whole village in pyjamas stands among two hundred sheep around the girl, all staring at the buried valley. Wide, gentle push-in. Caption: 'NOT ONE'. SFX: soft wind, a few bleats.",
+        "on 'So she woke two hundred sheep': close: the girl, bell still in her mitten, gives a tiny proud smile; the goat nuzzles her and a sheep leans on her leg. Close, hold 2 s. Caption: '200 SHEEP'. SFX: one last soft bell tinkle."
+       ],
+       "assets_needed": [
+        "alpine village with timber chalets, shuttered windows, a church, a village square with a fountain and a wooden cart (night variant)",
+        "wooden sheep pen with a gate in the village centre",
+        "two facing mountain slopes with a valley between them, pine forest on the far slope",
+        "avalanche / snow wall volumetric effect with powder cloud",
+        "stone shepherd hut on a high pasture",
+        "goat with a brass collar bell (2D stickman-style animal card or simple 3D goat)",
+        "flock of sheep with collar bells (instanced, 2D cards or simple 3D)",
+        "flare pistol and red flare light/particle effect",
+        "lanterns",
+        "moonlit night snow HDRI",
+        "sunny alpine morning HDRI (flashback shot)",
+        "falling snow and wind particle layers",
+        "SFX: avalanche rumble, trees cracking, wind, flare pop and fizzle, goat bleat, brass bell clang and frantic ringing, many sheep bells, stampeding hooves, gate crash, door bang, crowd footsteps, snoring"
+       ],
+       "youtube_title": "She Couldn't Wake the Village Before the Avalanche, So She Woke the Sheep",
+       "youtube_description": "A wall of snow is four minutes from a sleeping village, and the only person awake is a shepherd girl across the valley with one flare and a goat. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#avalanche",
+        "#story"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 94,
+       "seconds": 38
+      },
+      "script_gate": {
+       "pass": false,
+       "score": 74,
+       "scores": [
+        72,
+        74,
+        77
+       ],
+       "hard_fails": [
+        "logic"
+       ],
+       "weaknesses": [],
+       "problems": [
+        "'Its bell clanged.' / 'In the village, two hundred sheep looked up.': a single goat bell is heard across a whole valley while a roaring avalanche is audible. A viewer asks how, and which sound reaches whom. Fix: establish the dawn bell carrying across the valley, or amplify the goat with an echo shot.",
+        "'Nobody woke.': the roar of an avalanche is enough to wake anyone, so sleepers staying asleep is a hole. A viewer asks why the rumble doesn't wake them. Fix: show the avalanche is still silent far off, or the roar reaches the village only at the end.",
+        "'She fired her only flare.': why does she not shout, ring the bell or run down first? The bell is the obvious answer in her hands from line 1. Fix: she is on the far side, too far to be heard, and she has only the flare as signal.",
+        "'The flock burst out toward her, bells crashing past every door.': the pen gate shoving open and the sheep all running toward her across the valley and up the slope is plausible, but the path is not shown. Fix: show the path or a bridge across the valley so crossing and climbing in about 2 minutes adds up.",
+        "'People woke, saw the snow, and ran after them.': villagers following sheep rather than running anywhere safe is not motivated: a viewer asks why uphill to her slope. Fix: a shot of the sheep heading to safe high ground with the villagers following, in one line.",
+        "'Only a shepherd girl saw it.': a slow beat with a track-left and lantern; it repeats the opening situation and drops momentum before the flare. Fix: cut, or merge into the flare line.",
+        "\"Four minutes from the first roof.\" / \"She fired her only flare.\": viewers ask why she doesn't run or shout toward the village. Fix: establish a gorge or distance that makes the village unreachable in four minutes.",
+        "\"Its bell clanged.\" / \"In the village, two hundred sheep looked up.\": a goat bell carrying across a valley over an avalanche roar is hard to believe, and the pen is shut. Fix: make the rumble drop out, show an echo up the valley, and show the gate latch."
+       ],
+       "attention_drop": [
+        "About 12 s, at 'Only a shepherd girl saw it.': a calm medium shot after the opening wall and timer, repeating information and slowing the clock just before the flare.",
+        "About 8-10 s at 'Only a shepherd girl saw it', where the calm medium shot of the girl at her hut slows the urgency before the flare.",
+        "Around 9-11 s, 'Nobody woke.' followed by 'Three minutes.' The tension is a countdown with no new action until the goat spooks. A mild lull, not a likely swipe."
+       ],
+       "cut_lines": [
+        "Only a shepherd girl saw it.",
+        "Only a shepherd girl saw it.",
+        "Only a shepherd girl saw it."
+       ],
+       "predictable": [
+        "After 'Every dawn, they followed that bell,' viewers guess the sheep will be rung out.",
+        "After the flare fails, the viewer guesses another sound or trick is coming.",
+        "The flare fails to wake anyone, because the viewer expects a first attempt to fail.",
+        "The bell will be what wakes the sheep or the village, once the goat's bell is shown."
+       ],
+       "ending_rewards": [
+        {
+         "ok": true,
+         "note": "The bell is planted, the sheep stampede wakes the village, and the closing line gives a neat 'one person / two hundred sheep' reversal."
+        },
+        {
+         "ok": true,
+         "note": "The final two lines flip 'Nobody woke' into 'she woke two hundred sheep'. It is ironic and emotionally warm, and the villagers surrounding the girl pay it off visually."
+        },
+        {
+         "ok": true,
+         "note": "The sheep stampede is both surprising and planted, the village is saved, and the last line states the irony cleanly."
+        }
+       ],
+       "why_produce": [
+        "A clear ticking clock, a failed first solution and a planted, charming twist (the sheep-wake line) make this a story worth producing once the bell's reach and the sleepers' logic are fixed.",
+        "A clear ticking-clock rescue with a clever, planted animal-alarm twist and a strong irony closer, as long as the bell and flock logic is tightened.",
+        "A clear countdown, a charming and unexpected solution and a shareable final line make this a well-shaped rescue story worth producing after a small logic fix."
+       ]
+      },
+      "tries": [
+       70,
+       74
+      ],
+      "id": "s17",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s18": {
+      "title": "Every Time She Sneezed, the Town Shrank a Little",
+      "hook": "Mina sneezed, and the church became the size of a teapot.",
+      "question": "Can Mina stop sneezing before everything is gone?",
+      "concept": "Mina catches a cold on the day of the town photo, and every sneeze shrinks everything around her by half. Her dog is now a mouse, the baker's bread is a crumb. She runs from the crowd to avoid sneezing near people, but dust fills the lane. She holds her nose, sneezes into a pillow, and the shrinking jumps to the pillow instead. The photographer asks everyone to say cheese and Mina sneezes after all, shrinking the camera, so the whole town fits in the photo as tiny people on a tiny table, and the photo comes out perfectly.",
+      "why": "Sneeze shrinks things; she flees to protect people; the pillow trick fails when the photo forces the sneeze; the premise turns on itself by shrinking the camera to fit the town.",
+      "visuals": "Church shrinking to teapot size; Mina pressing a pillow to her face; tiny townsfolk gathered round a shrunken camera. Needs town square, crowd.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "extraordinary",
+      "shape": "extraordinary",
+      "tone": "funny",
+      "hook_type": "impossible act",
+      "ending_type": "ironic reversal",
+      "writer_score": 69,
+      "score": 68,
+      "concept_review": {
+       "pass": false,
+       "score": 68,
+       "problems": [
+        "\"the shrinking jumps to the pillow instead\": arbitrary rule change; why does it stop then fail later?",
+        "\"so the whole town fits in the photo\": the fit-everyone problem is never stated at the start.",
+        "\"every sneeze shrinks everything around her by half\" vs church to teapot from one sneeze: numbers don't add up."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "script": {
+       "title": "Every Time She Sneezed, Something Shrank for Good",
+       "logline": "At 9 a.m. Mina, the town photographer, sneezes, and the church shrinks to the size of a teapot. Whatever her sneeze hits shrinks for good, and at noon she has to face three hundred people to take the town photo. One sneeze turns her dog mouse-sized, and the baker's cat starts hunting it. Her pillow plan shrinks with every sneeze until nothing is left. At \"say cheese\" the cat pounces, so Mina turns her last sneeze on the cat. The photo shows her mouse-sized dog chasing a flea-sized cat.",
+       "narration": "At nine a.m., Mina sneezed, and the church shrank to the size of a teapot. Whatever her sneeze hit shrank, for good. At noon, she had to take the town photo, facing three hundred people. Her dog sniffed her nose. Achoo. Mouse-sized. The baker's cat licked its lips. So Mina sneezed only into a pillow. Two sneezes, and it was a cushion. Four, a hanky. \"Say cheese!\" No hanky left. The cat pounced at her dog. Mina turned and sneezed at the cat. In the photo, a mouse-sized dog chased a flea-sized cat.",
+       "voice_text": "[amazed] At nine a.m., Mina sneezed, and the church shrank to the size of a teapot. [deadpan] Whatever her sneeze hit shrank, for good. [nervous] At noon, she had to take the town photo, facing three hundred people. Her dog sniffed her nose. [pause] Achoo. [deadpan] Mouse-sized. [whispers] The baker's cat licked its lips. So Mina sneezed only into a pillow. Two sneezes, and it was a cushion. [nervous] Four, a hanky. [cheerful] \"Say cheese!\" [whispers] No hanky left. [urgent] The cat pounced at her dog. Mina turned and sneezed at the cat. [pause] [deadpan] In the photo, a mouse-sized dog chased a flea-sized cat.",
+       "plan": [
+        "on 'At nine a.m., Mina sneezed': FRAME 0 / THUMBNAIL. Crisp, bright winter-morning town square with cobbles. Mina (red nose, scarf, camera strap round her neck) mid-sneeze in the foreground, eyes squeezed shut, arms flung back. Behind her, a teapot-sized stone church sits on the cobbles in an empty plot. Wide low angle, slow push-in. Caption 'TEAPOT CHURCH'. SFX: a big sneeze, then a soft stony shrink whoosh.",
+        "on 'and the church shrank to the size of a teapot': ground-level insert. A pigeon taller than the tiny steeple pecks at it, and the little bell tinkles. Close, slight orbit. Caption 'SHRANK'. SFX: a tiny bell ding.",
+        "on 'Whatever her sneeze hit shrank, for good.': medium. Mina prods the tiny church, then tugs at its steeple, and it stays tiny. Her brows shoot up in horror. Push-in. Caption 'FOR GOOD'. SFX: a stone scrape, a sniffle.",
+        "on 'At noon, she had to take the town photo': wide. Mina sets a big wooden camera on a tripod at one end of the square. Three hundred townsfolk pack in, facing her and the lens. Pan across the crowd. Caption 'NOON PHOTO'. SFX: crowd murmur, a tripod clack.",
+        "on 'facing three hundred people': over Mina's shoulder from behind the camera. Her twitching red nose in the foreground points straight at the packed crowd. Slow push. Caption '300 PEOPLE'. SFX: a nervous inhale.",
+        "on 'Her dog sniffed her nose.': close two-shot by the camera. Her spotted dog stands on its hind legs and sniffs her nose. Mina's eyes water. Static. Caption 'SNIFF'. SFX: dog sniffing.",
+        "on 'Achoo. Mouse-sized.': overhead insert. The dog is now mouse-sized on the cobbles beside Mina's huge boot, wagging. Quick push-down. Caption 'MOUSE-SIZED'. SFX: a sneeze, a whoosh, a tiny squeaky yip.",
+        "on 'The baker's cat licked its lips.': low close-up. In the bakery doorway, a big ginger cat crouches, eyes locked on the tiny dog, and licks its lips. Slow push. Caption 'HUNGRY'. SFX: a low cat growl.",
+        "on 'So Mina sneezed only into a pillow.': medium. Mina scoops the tiny dog into her coat pocket, hugs a big white pillow and sneezes into it. The pillow visibly shrinks in her arms. Track beside her. Caption 'PILLOW'. SFX: a muffled sneeze into fabric, a soft whoosh.",
+        "on 'Two sneezes, and it was a cushion.': insert. Two quick muffled sneezes, and each one shrinks the pillow a step, down to a small square cushion. Close. Caption 'CUSHION'. SFX: two muffled sneezes, two small whooshes.",
+        "on 'Four, a hanky.': extreme close. Mina pinches a postage-stamp hanky between two mitten fingers, wide-eyed. Static with a slight zoom. Caption 'HANKY'. SFX: a muffled sneeze, a tiny whoosh.",
+        "on 'Say cheese!': wide from behind the camera. Mina raises one hand, grinning bravely, and the whole crowd beams back at her. Quick push. Caption 'CHEESE!'. SFX: crowd laughter.",
+        "on 'No hanky left.': extreme close-up. The stamp-sized hanky flutters away, Mina's nose twitches, and her eyes squeeze shut. Static. Caption 'NOTHING LEFT'. SFX: a rising 'ah... ah...'.",
+        "on 'The cat pounced at her dog.': fast side tracking shot. The tiny dog has wriggled out of her pocket onto the cobbles, and the ginger cat leaps at it mid-air. Whip pan. Caption 'POUNCE'. SFX: a cat yowl, a squeaky yelp.",
+        "on 'Mina turned and sneezed at the cat.': medium. Mina spins away from the crowd and sneezes straight at the airborne cat, which shrinks to a speck in mid-leap. Fast push-in. Caption 'ACHOO!'. SFX: a huge sneeze, a sharp shrink whoosh.",
+        "on 'In the photo, a mouse-sized dog chased a flea-sized cat.': the developed photo, filling the frame. Three hundred full-size townsfolk smile behind the teapot-sized church. In the front, the mouse-sized dog chases a flea-sized cat across the cobbles. Camera flash, then a 1.5 s hold. Caption 'TABLES TURNED'. SFX: a camera shutter and flash pop, a tiny yip."
+       ],
+       "assets_needed": [
+        "European-style town square with cobblestones, houses and a bakery front",
+        "small stone church (full-size and a teapot-sized copy)",
+        "vintage wooden camera on a tripod",
+        "pillow, square cushion and postage-stamp handkerchief props",
+        "spotted dog (2D stickman-style animal card, normal and mouse-sized)",
+        "ginger cat (2D card, normal, pouncing and flea-sized)",
+        "pigeon card",
+        "townsfolk crowd cards (baker, grandmother, kids, ~300 instanced)",
+        "crisp, bright winter-morning daylight HDRI",
+        "sneeze-blast and shrink-whoosh FX",
+        "camera flash FX and a framed photo-print overlay"
+       ],
+       "youtube_title": "Her Sneezes Shrank Everything for Good, and She Had to Face 300 People",
+       "youtube_description": "Mina caught a cold that shrinks whatever her sneeze hits, on the morning she had to take the town photo. Her dog was already mouse-sized, and the baker's cat was hungry. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#funny",
+        "#story"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 93,
+       "seconds": 38
+      },
+      "script_gate": {
+       "pass": false,
+       "score": 66,
+       "scores": [
+        71,
+        66,
+        66
+       ],
+       "hard_fails": [
+        "logic"
+       ],
+       "weaknesses": [
+        "stakes"
+       ],
+       "problems": [
+        "\"At noon, she had to take the town photo\": why can't she just refuse or skip it? A viewer asks 'why not hold her nose or step away?'. Fix: one line of constraint (the mayor's order, it can't be cancelled), or a joke that a sneeze can't be held.",
+        "\"The cat pounced at her dog.\": the dog escaping her pocket is shown only in the shot list, never planted in the narration or earlier. It feels convenient. Fix: show the dog squirming, or add a line like 'The dog wriggled loose.'",
+        "\"Mina turned and sneezed at the cat.\" / the final photo: who takes the photo, and when? If Mina has turned away from the camera, the photo of the crowd with the dog and cat is unexplained. Fix: a shutter cord or timer planted at 'Say cheese!'.",
+        "\"Say cheese!\" No hanky left.\": two speakers in one line and a mid-line shift. The panic that the hanky is gone is told as a flat statement, so the tension drops. Fix: split the beats and add a countdown, e.g. 'Ten. Nine.'",
+        "\"Two sneezes, and it was a cushion. Four, a hanky.\": the skipped number is confusing, since the cushion at two sneezes and the hanky at four read oddly. The pillow never visibly runs out of room to absorb a sneeze. Fix: count each sneeze one by one.",
+        "\"The baker's cat licked its lips.\": the cat is introduced from nowhere, with no setup or visible threat to the crowd. It is a second threat mid-story. Fix: show the cat watching in the very first shots so it is planted.",
+        "Stakes of the 300 people are unclear: nothing says what happens if a sneeze hits them. Fix: show the church-sized loss as a human-sized threat, e.g. 'If she sneezed at them...'.",
+        "'At noon, she had to take the town photo, facing three hundred people.' The danger of the crowd is never stated, so the stakes are vague at 6 s. Fix: name what a sneeze at them would do."
+       ],
+       "attention_drop": [
+        "Around 14-18 s, the 'Two sneezes... a cushion. Four, a hanky.' sequence: it is a repetitive countdown with the same joke each time and no new danger.",
+        "Around 14-18 s, 'So Mina sneezed only into a pillow' through 'Four, a hanky'. The shrinking-pillow gag repeats and the crowd stakes have faded.",
+        "About 9-12 s, in the pillow run (\"Two sneezes, and it was a cushion. Four, a hanky.\"): the plot only repeats the same shrink gag and the cat is out of sight."
+       ],
+       "cut_lines": [
+        "Her dog sniffed her nose.",
+        "Four, a hanky.",
+        "Four, a hanky.",
+        "Her dog sniffed her nose.",
+        "Her dog sniffed her nose.",
+        "Two sneezes, and it was a cushion."
+       ],
+       "predictable": [
+        "The sneeze will eventually hit the cat or something else in the end.",
+        "The pillow will run out before the photo.",
+        "The dog will escape and the cat will chase it.",
+        "The cat will go after the tiny dog."
+       ],
+       "ending_rewards": [
+        {
+         "ok": true,
+         "note": "The mouse-sized dog chasing a flea-sized cat is a satisfying role reversal and a clean visual button. It needs better planting (the photo, the cat in frame) to feel earned, not just cute."
+        },
+        {
+         "ok": true,
+         "note": "The mouse dog chasing a flea cat is a satisfying, visual reversal. It lands on the pet gag, not on the crowd stakes it set up, so the reward is modest."
+        },
+        {
+         "ok": true,
+         "note": "The mouse-sized dog chasing the flea-sized cat is a satisfying tables-turned image. It lands because the viewer wants the dog to win. The photo framing is cute but not a deep twist."
+        }
+       ],
+       "why_produce": [
+        "A highly visual, fresh premise with a clean gag ending is worth producing, but the photo and the cat both need planting first.",
+        "A fresh, highly visual premise with strong shrink gags, though it needs clearer stakes and tighter logic before it deserves production.",
+        "A fresh, visual premise (a shrinking sneeze) with strong images and a charming reversal, but it needs sharper stakes and tighter logic before production."
+       ]
+      },
+      "tries": [
+       66,
+       66
+      ],
+      "id": "s18",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s19": {
+      "title": "The Map Said 'Dig Here'. They Were Standing on a Whale.",
+      "hook": "The map said X, and X was breathing.",
+      "question": "Can they get the whale back to sea before the tide is gone?",
+      "concept": "Explorer siblings Ned and Ola follow an old map across a sandy beach to a big X marked in rocks. They dig and hit something leathery that rises under them. It's a sleeping whale, stranded in a tidal pool, and the tide is going out. The treasure was a gift by the old mapmaker: a challenge to save it. They haul wet seaweed, dig a channel with their spades, and roll driftwood under to guide it. The whale slides out into the sea and rolls over, revealing a shiny brass compass stuck to its flank as a thank-you.",
+      "why": "Map leads to X; digging wakes the creature; tide leaving forces the rescue; spades from the digging scene are the tools; compass earned by the effort.",
+      "visuals": "Two kids digging on a sandy beach with a heaving mound beneath; channel dug as waves retreat; whale sliding into surf. Needs beach, whale, tide pool.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "adventure",
+      "shape": "rescue",
+      "tone": "triumphant",
+      "hook_type": "strange discovery",
+      "ending_type": "earned reward",
+      "writer_score": 70,
+      "score": 67,
+      "concept_review": {
+       "pass": false,
+       "score": 67,
+       "problems": [
+        "'The treasure was a gift by the old mapmaker: a challenge to save it' – contrived; how would the mapmaker know a whale would strand?",
+        "'brass compass stuck to its flank' – unexplained and implausible; plant it in the opening.",
+        "'roll driftwood under to guide it' – a list of methods; pick one clever trick."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "script": {
+       "title": "The X Was Breathing",
+       "logline": "Siblings Ned and Ola wade into a rock pool to dig at the X on their treasure map, and the X breathes. A whale is lying on it, cut off from the sea by a sand bank, and it will dry out long before the tide comes back. They give up on the treasure and dig a channel through the bank, but the sea keeps falling away, so their channel grows from five metres to twenty, and at noon its walls cave in. At two they break through, the whole pool rushes down the channel and carries the whale out to sea, and the drained pool shows what they came for: the chest on the X, which they could only reach because they drained the pool to save the whale.",
+       "narration": "Ned and Ola waded out to dig at the X on their treasure map. The X breathed. A whale was lying on it, trapped in a rock pool behind a sand bank. It would dry out before the tide returned. They forgot the treasure and dug a channel through the bank. By ten, the sea had pulled back. Five metres of channel became twenty. By noon, the walls caved in. They dug again. At two, they broke through. The pool rushed out, carrying the whale to the sea. The pool was empty. The chest wasn't.",
+       "voice_text": "[excited] Ned and Ola waded out to dig at the X on their treasure map. [whispers] The X breathed. [pause] A whale was lying on it, trapped in a rock pool behind a sand bank. [serious] It would dry out before the tide returned. They forgot the treasure and dug a channel through the bank. By ten, the sea had pulled back. Five metres of channel became twenty. [frustrated] By noon, the walls caved in. They dug again. [excited] At two, they broke through. The pool rushed out, carrying the whale to the sea. [pause] The pool was empty. [amused] The chest wasn't.",
+       "plan": [
+        "on 'Ned and Ola waded out to dig at the X': FRAME 0 / thumbnail, time badge 8 A.M. Bright morning beach, a turquoise rock pool. Ned (red tee) stands knee-deep, spade raised over a sand-crusted grey hump in the middle of the pool. Ola (yellow tee) holds up the old map with a big red X drawn in the centre of a pool, and the hump visibly swells under the spade. Both have raised brows. Low wide shot, slow push-in. Caption: 'THE **X**'. SFX: splashing water, gulls.",
+        "on 'The X breathed': the spade thunks into the hump, sand slides off grey skin, and a spout of mist bursts from a blowhole; both kids fall backwards into the water, mouths open. Close on the blowhole, then a medium shot of the fall. Caption: '**BREATHED**'. SFX: a deep whale exhale and a big splash.",
+        "on 'A whale was lying on it': overhead. A young whale fills the shallow pool with its back out of the water, and the map sits in the foreground with its X lined up exactly on the whale. Slow overhead rotation. Caption: 'ON THE **X**'. SFX: a low whale moan.",
+        "on 'trapped in a rock pool behind a sand bank': wide side view from the dunes. The pool sits on the left, a five-metre sand bank holds it in, and the sea foams just beyond it, lower down the slope. Slow pan from the whale to the surf. Caption: '**TRAPPED**'. SFX: surf just past the bank.",
+        "on 'It would dry out': close on the whale's eye blinking slowly, its skin dull and starting to crack, harsh sun glare and heat shimmer. Slow push-in. Caption: 'DRYING **OUT**'. SFX: a weak whale moan.",
+        "on 'before the tide returned': insert of the map's corner, a small tide box that reads 'HIGH TIDE 8 PM', fully in frame, then a push towards the low midday sun. Caption: '**8 P.M.**'. SFX: a watch tick.",
+        "on 'They forgot the treasure': medium on Ned. He looks from the map to the whale, stuffs the map in his pocket and points his spade at the sand bank; Ola nods hard. Caption: 'FORGET THE **TREASURE**'. SFX: paper crumple.",
+        "on 'dug a channel through the bank': low angle from inside a fresh trench as two spades fling sand past the lens; the camera tracks backwards along the cut towards the sea. Caption: 'A **CHANNEL**'. SFX: rapid spade scrapes.",
+        "on 'By ten, the sea had pulled back': time badge 10 A.M. Wide shot: the waterline has slid far down the beach, a gleaming stretch of wet sand now lies between the trench end and the surf, and the kids' shoulders slump. Pull back to show the gap. Caption: 'SEA **PULLED BACK**'. SFX: surf fading into the distance.",
+        "on 'Five metres of channel became twenty': overhead tracking shot along the trench as it lengthens towards the sea; Ned digs at the front while Ola runs past with a bucket for the whale. Caption: '5 M → **20 M**'. SFX: digging, a bucket slosh.",
+        "on 'By noon, the walls caved in': time badge NOON. Medium shot: a wet trench wall slumps in and buries half the channel, leaving Ned waist-deep in sand and Ola with her hands on her head. Small camera shake. Caption: '**CAVED IN**'. SFX: a heavy wet-sand collapse.",
+        "on 'They dug again': quick cuts. An insert of Ola pouring seawater over the whale's cracking back, its eye half-closed, then a medium shot of Ned digging furiously with his tongue out. Caption: 'DIG **AGAIN**'. SFX: water pouring, fast scrapes.",
+        "on 'At two, they broke through': time badge 2 P.M. Close on Ned's spade knocking out the last lump of sand at the pool end; water starts to trickle into the trench. Caption: 'BROKE **THROUGH**'. SFX: sand crumbling, then rushing water starting.",
+        "on 'The pool rushed out': fast tracking shot racing beside a torrent that pours from the pool down the channel; the kids leap onto the bank and cheer. Caption: '**RUSH**'. SFX: roaring water.",
+        "on 'carrying the whale to the sea': wide shot. The whale slides down the channel on the outflow, hits the surf, rolls and spouts, while the kids jump and wave on the bank. Slow orbit. Caption: 'TO THE **SEA**'. SFX: a big splash and a bright whale call.",
+        "on 'The pool was empty': overhead of the drained pool, bare wet rock and sand, the whale's outline pressed into the floor, the kids walking in. Push down. Caption: '**EMPTY**'. SFX: dripping water.",
+        "on 'The chest wasn't': close at the centre of the hollow where the whale lay. The outrush has scoured the sand off a brass-bound chest, Ned's spade clinks on it, the lid creaks open and gold glints on their amazed faces; the whale spouts far out at sea behind them. Slow pull back, hold 2 s. Caption: 'THE **CHEST**'. SFX: a spade clink, a lid creak, a distant spout."
+       ],
+       "assets_needed": [
+        "sandy beach with dunes",
+        "rock pool with a sand bank between it and the sea (sculptable sand for the trench and its collapse)",
+        "young whale (minke or humpback calf) with rigged tail, eye and blowhole",
+        "ocean surf / receding tide water",
+        "water flow / torrent simulation down a channel",
+        "kids' spades and buckets",
+        "old paper treasure map",
+        "brass-bound wooden treasure chest with gold coins",
+        "seaweed and driftwood set dressing",
+        "bright morning-to-midday beach HDRI",
+        "early-afternoon beach HDRI"
+       ],
+       "youtube_title": "They Dug at the X on a Treasure Map. The X Breathed.",
+       "youtube_description": "Two kids wade out to dig at the X on a treasure map and find a whale trapped on top of it, drying out as the tide falls. They choose to save it, and the rescue turns out to be the only way to reach the X. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#whale",
+        "#treasure"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 95,
+       "seconds": 39
+      },
+      "script_gate": {
+       "pass": false,
+       "score": 72,
+       "scores": [
+        72,
+        73,
+        71
+       ],
+       "hard_fails": [
+        "logic"
+       ],
+       "weaknesses": [],
+       "problems": [
+        "'The pool was empty.' The channel only drains the pool down to its own floor level. A viewer asks 'why would digging a channel empty it completely, and how does a whale fit down a kid-dug trench?' Show the channel cut deep and wide, or have the outrush widen it.",
+        "'trapped in a rock pool behind a sand bank' The whale is large. A viewer asks how it got into the pool and why a five-metre bank traps it. Plant that it swam in over the bank at high tide.",
+        "'They dug again.' This line and shot 12 add nothing new. The attention-sagging middle repeats digging, so give it a new turn (a new tool or tactic, or a rising threat to the whale).",
+        "'The chest wasn't.' The treasure was never in doubt, since the map X is the plot's first line. A viewer predicts the chest under the whale. Plant a detail, such as a glint under the whale's body, or make the chest surprising in a different way (what is in it).",
+        "Shot 6 'HIGH TIDE 8 PM' next to the morning badge. This is a clean clock device, but a fast viewer may not read the map box. Show an obvious 8 PM tide line in the picture instead.",
+        "'Five metres of channel became twenty.' This mixes a tide effect with digging effort. It is not obvious why the sea recedes. Show the tide going out as a clearly visible cause.",
+        "Lines 'Five metres of channel became twenty.' and 'By ten, the sea had pulled back.': viewers may ask why the channel gets longer. The ebbing tide is never linked to the extra digging, so the escalation reads as arbitrary. Add a causal line such as 'The sea kept retreating, so the channel kept growing.'",
+        "Line 'It would dry out before the tide returned.': the deadline is vague in speech and only shown in a map insert. Viewers may ask why they don't just wait or fetch help. Speak the deadline ('Eight p.m. was too late') and give a reason they can't leave."
+       ],
+       "attention_drop": [
+        "About 14-18 s, at 'By ten, the sea had pulled back.' / 'They dug again.': the digging montage becomes repetitive with no new information.",
+        "About 14-18 s: 'By ten, the sea had pulled back. Five metres of channel became twenty.' The tide logic is unclear and the digging feels repetitive just before the noon cave-in.",
+        "About 14-18 s, at \"Five metres of channel became twenty\" / \"By noon, the walls caved in\": two digging beats in a row with no new picture idea, and the whale is off-screen."
+       ],
+       "cut_lines": [
+        "They dug again.",
+        "They dug again.",
+        "They dug again."
+       ],
+       "predictable": [
+        "The chest is revealed under the whale after the pool drains.",
+        "They free the whale (the happy outcome is never in real doubt).",
+        "The kids save the whale.",
+        "The treasure turns out to be under the whale."
+       ],
+       "ending_rewards": [
+        {
+         "ok": true,
+         "note": "The last two short lines turn 'the pool was empty' into the treasure reveal, and the kids' kindness is rewarded. It is satisfying, if gentle and somewhat predictable."
+        },
+        {
+         "ok": true,
+         "note": "The ironic reveal that draining the pool for the whale exposes the chest rewards the viewer. A clue planted earlier would make it stronger."
+        },
+        {
+         "ok": true,
+         "note": "\"The chest wasn't.\" turns the empty pool into the reward for kindness and pays off the opening X, though it is a bit predictable."
+        }
+       ],
+       "why_produce": [
+        "A clean, charming rescue with a strong hook (the X breathes) and a kindness-pays-off ending that pays off the opening map.",
+        "A strong, visual hook and a warm irony ending, with a middle that needs its tide logic and deadline made clear.",
+        "A breathing X is a fresh, visual hook with a good double payoff, if the whale-rescue logic is fixed."
+       ]
+      },
+      "tries": [
+       66,
+       72
+      ],
+      "id": "s19",
+      "status": "rejected",
+      "created": 1797804269
+     },
+     "s20": {
+      "title": "The Soup Pot Was Rolling Toward the Waterfall",
+      "hook": "At noon, a giant soup pot rolled off the hill with Grandpa still stirring it.",
+      "question": "Will the stew pot stop before the waterfall?",
+      "concept": "Grandpa Ozz is stirring a huge pot of stew for the village feast when a loose wheel chock pops and the pot rolls downhill on its wheels. He refuses to stop stirring because the stew will burn. His granddaughter Wren chases on a scooter, but every rope she throws slips off the greasy handles. She notices the river bend ahead has a waterfall, then sees the village's wooden fence line crossing the slope. She steers the pot into the fence, which catches it gently, and the stew is saved. Grandpa tastes it and says it needed the splinters' smoke flavour, which earlier he'd complained was missing.",
+      "why": "Pot rolls because chock pops; he won't leave because stew burns; ropes fail because of grease shown early; fence seen early is the plan; ending fair because the smoked-flavour complaint was planted.",
+      "visuals": "Pot rolling down a green hill with Grandpa on a step stirring; Wren's rope sliding off greasy handles; pot nosing into the fence with a splash and waterfall edge behind. Needs hill, giant wheeled pot, fence, waterfall.",
+      "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+      "lens": "comedy",
+      "shape": "rescue",
+      "tone": "funny",
+      "hook_type": "danger",
+      "ending_type": "ironic reversal",
+      "writer_score": 72,
+      "score": 66,
+      "concept_review": {
+       "pass": false,
+       "score": 66,
+       "problems": [
+        "'She steers the pot into the fence' – viewer asks why she couldn't do that at once. Show the fence failing first, then find another way.",
+        "'every rope she throws slips off' – one repeated failure with no escalation. Add a new obstacle each time.",
+        "'needed the splinters' smoke flavour' – a minor joke that doesn't flip the story. Plant a stronger irony."
+       ],
+       "salvageable": true
+      },
+      "batch": "b20261220-2204",
+      "script": {
+       "title": "The Soup Pot Was Rolling Toward the Waterfall",
+       "logline": "At noon, Grandpa's giant wheeled stew pot for the village feast rolls downhill toward an orchard fence and a waterfall after its wheel block snaps. He won't stop stirring because stew burns if you stop, and all morning he has grumbled that his fire gives no smoke. His granddaughter chases him on her scooter, but her ropes slide off the greasy handles, so she ropes the front wheel instead. The wheel locks, the pot slams into the orchard fence and stops, the splintered planks fall into the fire under the pot, and Grandpa tastes the stew: finally, it's smoky.",
+       "narration": "At noon, a giant stew pot rolled downhill. With Grandpa still stirring it. All morning, he'd grumbled his fire gave no smoke. Then the wheel block snapped. Below: an orchard fence, then a waterfall. Stop stirring, and stew burns. So he didn't. His granddaughter chased on her scooter. Two hundred metres left. Her rope slid off the greasy handles. So did the next. Fifty metres. She roped the front wheel instead. It locked. The pot slammed into the fence and stopped. Splintered planks dropped into the fire beneath. Grandpa tasted it. Finally. Smoky.",
+       "voice_text": "At noon, a giant stew pot rolled downhill. [deadpan] With Grandpa still stirring it. All morning, he'd grumbled his fire gave no smoke. Then the wheel block snapped. Below: an orchard fence, then a waterfall. [deadpan] Stop stirring, and stew burns. So he didn't. His granddaughter chased on her scooter. Two hundred metres left. Her rope slid off the greasy handles. So did the next. [urgent] Fifty metres. She roped the front wheel instead. It locked. The pot slammed into the fence and stopped. Splintered planks dropped into the fire beneath. [pause] Grandpa tasted it. [satisfied] Finally. Smoky.",
+       "plan": [
+        "on 'At noon, a giant stew pot': FRAME 0 / thumbnail. A steep green hill in bright noon sun; a giant iron pot on a four-wheeled wooden cart, a small fire glowing in an iron firebox under it, rolling downhill at speed. Grandpa (stickman, white beard, apron) stands on a step at the back, stirring calmly with a huge ladle, stew sloshing. Camera: low wide shot from in front of the cart, push in. Caption: 'ROLLING POT'. SFX: wooden wheels rumbling on grass, stew sloshing.",
+        "on 'With Grandpa still stirring it': medium close on Grandpa, serene, eyebrows raised, stirring with both mittens while the hill blurs behind. Camera: tracking alongside. Caption: 'STILL STIRRING'. SFX: ladle scraping iron.",
+        "on 'All morning, he'd grumbled': FLASHBACK, same hilltop earlier, the cart parked level with a wooden block under the front wheel. Grandpa frowns at the thin flame in the firebox, tastes from the ladle, shakes his head; no smoke rises. Camera: medium, slight push. Caption: 'NO SMOKE'. SFX: small crackling fire.",
+        "on 'Then the wheel block snapped': insert, extreme close on the wooden block under the front wheel cracking in two; the wheel lurches forward. Camera: ground-level insert, quick shake. Caption: 'SNAP'. SFX: sharp wood crack, then a heavy creak.",
+        "on 'Below: an orchard fence': overhead drone shot down the slope: the rolling cart, a long wooden orchard fence crossing the slope halfway down, and the river at the bottom ending in a waterfall with spray. Camera: overhead, tilt down to the waterfall. Caption: 'WATERFALL'. SFX: distant roaring water.",
+        "on 'Stop stirring, and stew burns': close insert into the pot: thick bubbling stew, bubbles rising; the ladle keeps circling. Camera: overhead insert. Caption: 'IT BURNS'. SFX: heavy bubbling.",
+        "on 'So he didn't': close on Grandpa's face, stubborn frown, stirring faster as the cart bounces over a bump. Camera: close, handheld bounce. Caption: 'NOPE'. SFX: cart thump.",
+        "on 'His granddaughter chased': the granddaughter (small stickman, yellow tee, helmet, coil of rope on her shoulder) kicks off hard on a scooter down the path beside the hill, determined brows. Camera: low tracking shot from behind her, the pot ahead. Caption: 'SCOOTER'. SFX: scooter wheels whirring.",
+        "on 'Two hundred metres left': wide side shot, the cart racing past a small wooden marker post; a distance badge reads 200 m; the waterfall spray visible far ahead. Camera: wide pan following. Caption: '200 M'. SFX: wind rush.",
+        "on 'Her rope slid off the greasy handles': insert on the pot's iron side handle, shiny with dripping stew fat; her lasso loop lands on it and slides straight off. Camera: close insert, slow push. Caption: 'GREASY'. SFX: rope whoosh, slick slither.",
+        "on 'So did the next': medium shot, she throws again from the scooter, the loop slips off the other handle; she grimaces. Grandpa doesn't look up. Camera: medium tracking, from the far side of the cart. Caption: 'MISSED AGAIN'. SFX: rope whoosh, slap.",
+        "on 'Fifty metres': wide front shot: the orchard fence rushing toward camera, the waterfall roaring just beyond it; distance badge reads 50 m. Camera: fast push toward the fence. Caption: '50 M'. SFX: waterfall roar rising.",
+        "on 'She roped the front wheel instead': close on her eyes narrowing at the spinning spoked front wheel; she flings the last rope, it wraps through the spokes, and she skids the scooter to brace. Camera: close then insert on the spokes. Caption: 'THE WHEEL'. SFX: rope whip, wooden spokes clacking.",
+        "on 'It locked. The pot slammed': the front wheel jams, the cart swings sideways and slams broadside into the orchard fence; planks splinter, stew sloshes over the rim, and the cart stops dead with the waterfall edge right behind. Camera: wide, low angle, a small shake on impact. Caption: 'STOPPED'. SFX: wheel skid, big wooden crash, splash.",
+        "on 'Splintered planks dropped': insert on the firebox under the pot: broken fence planks tumble in, flames leap up and a thick plume of grey smoke rolls up around the pot. Camera: low insert, tilt up with the smoke. Caption: 'SMOKE'. SFX: fire whoosh, crackle.",
+        "on 'Grandpa tasted it': medium close, Grandpa in the smoke, still on his step, lifts the ladle and sips; the granddaughter, breathless, stares at him. Camera: slow push in. Caption: 'TASTE TEST'. SFX: slurp.",
+        "on 'Finally. Smoky.': close on Grandpa's face breaking into a huge satisfied smile, eyes closed, smoke curling past, the waterfall behind. Hold ~2 s. Camera: close, gentle push. Caption: 'SMOKY'. SFX: soft crackle, waterfall ambience."
+       ],
+       "assets_needed": [
+        "grassy hillside terrain with a path",
+        "giant iron cooking pot with side handles",
+        "four-wheeled wooden cart with spoked wheels and an iron firebox",
+        "wooden wheel block (chock)",
+        "long wooden orchard fence with posts and planks",
+        "orchard trees",
+        "river with a waterfall and spray",
+        "kick scooter",
+        "rope / lasso",
+        "large ladle",
+        "wooden distance marker post",
+        "fire and smoke particle effects",
+        "bright noon sky HDRI"
+       ],
+       "youtube_title": "Grandpa Wouldn't Stop Stirring, Even as His Stew Pot Rolled Toward a Waterfall",
+       "youtube_description": "A giant stew pot rolls down a hill toward a waterfall, and Grandpa refuses to stop stirring. His granddaughter has a scooter, some rope and fifty metres left. A fictional story.",
+       "hashtags": [
+        "#shorts",
+        "#stickman",
+        "#animation",
+        "#story",
+        "#funny"
+       ],
+       "sources": [],
+       "engine": "hybrid",
+       "words": 93,
+       "seconds": 38
+      },
+      "script_gate": {
+       "pass": false,
+       "score": 74,
+       "scores": [
+        66,
+        74,
+        74
+       ],
+       "hard_fails": [
+        "logic"
+       ],
+       "weaknesses": [],
+       "problems": [
+        "'So he didn't.' — it raises 'why doesn't he just jump off? it's only stew', and a viewer can easily shrug at it. Fix: give a concrete reason he is stuck (ladle stuck, apron tied, a village-feast promise) or make the cost of stopping big.",
+        "'She roped the front wheel instead. It locked. The pot slammed into the fence and stopped.' — a rope through the spokes held by a child on a scooter does not plausibly stop a heavy pot. Fix: show the rope anchored to a post or tree, or show the wheel jamming and the cart swinging into the fence.",
+        "'Below: an orchard fence, then a waterfall.' vs shot 14 'the waterfall edge right behind' — the fence is 'halfway down the slope' with a river at the bottom, so the stop-right-before-the-edge tension is geometrically false. Fix: put the fence directly before the drop.",
+        "'Her rope slid off the greasy handles. So did the next.' — two identical failures feel like repetition, and 'So did the next' is the slowest beat (~22 s). Fix: make the second failure different, or cut it and go straight to the wheel idea.",
+        "'Stop stirring, and stew burns.' — the stakes are comic and weak next to a waterfall, so the viewer is not sure what they should fear. Fix: tie the stew to something that matters (the whole village feast), or lean fully into the absurdity.",
+        "'Splintered planks dropped into the fire beneath.' — it is convenient that the crash feeds the firebox. The smoke payoff is accidental, not earned by the granddaughter. Fix: make the smoke result from her action or a clearly planted setup.",
+        "\"Stop stirring, and stew burns. / So he didn't.\" A viewer asks why he doesn't just jump off or pull a brake. He is choosing stew over a waterfall, and the story never makes that comic enough or gives it a clear reason. Fix: raise the stakes of the stew (the feast, the village waiting) or give him funny, panicked-but-stubborn dialogue or actions.",
+        "\"Two hundred metres left.\" It is unclear whether this is the distance to the fence or to the waterfall. The badge reads 200 m with spray far ahead, so the viewer can't tell. Fix: label it 'fence' or show the marker at the fence."
+       ],
+       "attention_drop": [
+        "About 22 s, at 'So did the next': a second identical rope failure while the viewer is waiting for the real solution.",
+        "About 9-12 s, at \"All morning, he'd grumbled his fire gave no smoke.\" The flashback interrupts the chase before the stakes land, and a viewer may swipe because the reason for the grumbling is unclear.",
+        "About 14-18 s, on \"Her rope slid off the greasy handles.\" / \"So did the next.\" The repeated failed throws feel formulaic, and the payoff is not yet in sight."
+       ],
+       "cut_lines": [
+        "So did the next.",
+        "Two hundred metres left.",
+        "\"Two hundred metres left.\"",
+        "\"So did the next.\"",
+        "So he didn't.",
+        "Grandpa tasted it."
+       ],
+       "predictable": [
+        "The first rope throws will fail.",
+        "The pot will be stopped at the last second before the waterfall.",
+        "The rope will fail at first, then work on the second try.",
+        "The pot will be stopped at the last second before the waterfall."
+       ],
+       "ending_rewards": [
+        {
+         "ok": true,
+         "note": "'Finally. Smoky.' pays off the planted grumble with a funny reversal, but the smoke comes from luck, not a clever move, so it is only half satisfying."
+        },
+        {
+         "ok": true,
+         "note": "The 'no smoke' complaint is planted early, and the destroyed fence is what finally gives Grandpa his smoke. The causal irony is clever and quick."
+        },
+        {
+         "ok": true,
+         "note": "The smoky-stew irony is a clean planted button and gets a smile. It is mild next to the stakes, and the rescue is a bit lucky."
+        }
+       ],
+       "why_produce": [
+        "A calm grandpa on a runaway stew pot with a planted 'no smoke' gag gives a funny, thumbnail-ready image and a clean punchline, if the rescue logic is fixed.",
+        "It has a strong planted-and-paid irony ending and an absurd, filmable premise, though the middle needs sharper logic and stakes.",
+        "A charming, highly visual runaway-pot story with a planted joke ending; it is solid and readable, though it needs its payoff and logic tightened."
+       ]
+      },
+      "tries": [
+       74,
+       62
+      ],
+      "id": "s20",
+      "status": "rejected",
+      "created": 1797804269
+     }
+    },
+    "counter": 20,
+    "auto_approve": false,
+    "batches": [
+     {
+      "id": "b20261220-2204",
+      "at": 1797804269,
+      "developed": [
+       "s16",
+       "s17",
+       "s18",
+       "s19",
+       "s20"
+      ]
+     }
+    ]
+   }
   }
  },
  "migrations": [
