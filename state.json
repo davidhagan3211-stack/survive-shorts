@@ -573,7 +573,7 @@
   "ideas-1797602405-44": {
    "id": "ideas-1797602405-44",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797602405,
    "slot": 1,
@@ -2933,6 +2933,243 @@
      "created": 1797785291,
      "slot": 0,
      "date": "2026-12-18"
+    },
+    "i143": {
+     "title": "Her Lamp Had 10 Minutes Left. Her Brother Was Still Inside.",
+     "hook": "Deep in the cave, Ana's lamp began to dim, and her little brother was stuck behind a rock.",
+     "question": "Can she free her brother and find the exit before the light dies?",
+     "concept": "Ana and her brother Leo go into the cave, and Leo's foot wedges in a crack, 10 minutes of lamp left. She frees him with a stick, and the badge counts 8, 5, 3 minutes. Planted in the first scene: her candle flame leans one way, showing airflow. They crawl through a tight tunnel, cross an underground stream, and the lamp finally dies. In total darkness, she lights the candle, and the flame leans gently toward a hole. Bats stream out of it, and the draft says the exit is there. They follow the flame and the bats into a starry night.",
+     "why": "Engine 9, a rescue against a ticking clock. Air flows to the exit, so the flame leans, so they follow it, so they find the exit as the lamp dies. Logical because the candle was planted in scene one, surprising because the light was not the thing that saved them.",
+     "visuals": "Limestone cave with stalactites, an underground stream, a tight crawlway, a candle, a lamp with a battery bar, bats. Moments: the lamp bar turning red; the candle flame leaning; bats pouring out under the stars. Dim orange lamplight, then blue starlight.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 72,
+     "writer_score": 73,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 72,
+      "weaknesses": [],
+      "problems": [
+       "\"she lights the candle\" only after the lamp dies: a viewer asks why not earlier. Show the matches getting soaked, so the candle is a last resort.",
+       "\"Planted in the first scene: her candle flame leans\": easy to miss; repeat it.",
+       "\"They follow the flame and the bats into a starry night\": the bats are a late addition; plant bats overhead early."
+      ],
+      "salvageable": true,
+      "notes": "1) Explain why the candle was kept in reserve (matches nearly wet in the stream). 2) Make the flame lean visibly twice earlier. 3) Cut the minute badge to one clear direction.",
+      "diagnosis": {
+       "attention_drop": "~9 s, freeing Leo with a stick is quick but flat.",
+       "cut_lines": [
+        "Ana and her brother Leo go into the cave"
+       ],
+       "predictable": [
+        "The lamp dies at the worst moment."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, relief and a clever planted clue."
+       },
+       "why_produce": "Real stakes, a planted clue and a beautiful visual payoff."
+      },
+      "reasons": {
+       "logic": "Why not light the candle as soon as the lamp dims? Why no phone? It is a bit convenient."
+      }
+     },
+     "id": "i143",
+     "status": "offered",
+     "created": 1797785450,
+     "slot": 1,
+     "date": "2026-12-18"
+    },
+    "i144": {
+     "title": "He Followed the Camel to the Water. It Was the Hotel Pool.",
+     "hook": "Lost in the desert with one sip of water left, Sam decided to follow his camel.",
+     "question": "Where will the camel lead him?",
+     "concept": "Sam's jeep has broken down and his bottle holds one sip. The camel keeps lifting its nose and sniffing the air, planted in the first scene. Sam's rule of desert survival: camels can smell water from miles away. He follows it over dunes, past a dried-up well, through a sandstorm, and the camel never turns. At sunset the camel breaks into a gallop over the last dune. Below is a green hotel with a pool, striped umbrellas, and a sign that says NO CAMELS. The camel dives in, splashing the guests, and Sam sits on the edge with his feet in the water.",
+     "why": "Engine 7, animal turning the tables: the camel saves him. Camel smells water, so he follows it, so they cross the desert, so they reach the pool. Logical and surprising because the water is not an oasis but a hotel, and the camel was the guide all along.",
+     "visuals": "Desert dunes, a stuck jeep, sandstorm, dried well, a hotel with a bright blue pool and a NO CAMELS sign. Moments: the camel sniffing; Sam crawling behind it; the camel's cannonball into the pool. Hot white noon, orange sunset.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 70,
+     "writer_score": 70,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 70,
+      "weaknesses": [],
+      "problems": [
+       "\"camels can smell water from miles away\": spoken exposition; show it instead.",
+       "A hotel in the middle of the desert after days of walking: a viewer asks why there were no roads. Show a road with tyre tracks near the end.",
+       "\"sits on the edge with his feet in the water\": a flat last image; end with the NO CAMELS sign landing on him."
+      ],
+      "salvageable": true,
+      "notes": "1) Plant the hotel as a tiny glint he ignores as a mirage. 2) Cut the 'rule of survival' line. 3) Let the guests react.",
+      "diagnosis": {
+       "attention_drop": "~17 s, the walk montage if it is repetitive.",
+       "cut_lines": [
+        "Sam's rule of desert survival: camels can smell water from miles away."
+       ],
+       "predictable": [
+        "The camel finds water."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The hotel gag is a real tonal swerve."
+       },
+       "why_produce": "Best joke-to-setup ratio, simple and visual."
+      },
+      "reasons": {}
+     },
+     "id": "i144",
+     "status": "offered",
+     "created": 1797785450,
+     "slot": 1,
+     "date": "2026-12-18"
+    },
+    "i145": {
+     "title": "A Snowball Rolled Down the Ski Slope With Him Inside",
+     "hook": "The first thing he did on the slope was push a snowball, and it pushed back.",
+     "question": "Will the runaway snowball stop before it hits the ski lodge?",
+     "concept": "Otto starts a small snowball at the top of the mountain, but it is on a steep slope and grows with every turn. Soon he is stuck inside it, spinning past skiers. The rule of snow: it sticks to whatever it touches, so the ball grows bigger the faster it rolls. At noon it flattens a row of snowmen. By two it picks up a ski-lift chair and a sign that says LODGE AHEAD. At four it nears the lodge, and he spots the hot spring pool behind it, planted in the first shot as steaming and blue. The ball plunges in and melts away, and Otto floats out, relaxed, in warm water with a soup bowl beside him.",
+     "why": "Engine 3, a disaster made better by one decision. The ball keeps growing because snow sticks, so it grows too big to stop, so it heads for the lodge, so it splashes into the hot spring, so it melts and rescues him. Logical because the hot spring was planted, unexpected because the danger itself becomes the fix.",
+     "visuals": "Alpine ski slope, wooden lodge, a steaming blue hot spring pool, lift chairs, line of snowmen, a growing white boulder with two boots poking out. Moments: the ball picking up a ski-lift chair; a skier waving as it passes; the splash and the cloud of steam. Bright morning light, then low gold afternoon.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 68,
+     "writer_score": 74,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 68,
+      "weaknesses": [],
+      "problems": [
+       "\"the hot spring pool behind it, planted in the first shot\": a viewer may miss it. Make the steam a repeated background image.",
+       "\"he is stuck inside it\": why can't he just climb out? Show his arms pinned by packed snow.",
+       "Ending with a soup bowl is a throwaway; make the lodge guests applaud him."
+      ],
+      "salvageable": true,
+      "notes": "1) Show hot spring in shot 1 as planned and steam visible earlier. 2) Cut the clock-time lines. 3) Give Otto a try to escape that fails.",
+      "diagnosis": {
+       "attention_drop": "~16 s, when the ball picks up a chair and a sign with no new danger.",
+       "cut_lines": [
+        "The rule of snow: it sticks to whatever it touches."
+       ],
+       "predictable": [
+        "It heads to the lodge and stops at the last second."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, relief plus irony."
+       },
+       "why_produce": "Clean cause-effect chain with a planted rescue and strong visuals."
+      },
+      "reasons": {
+       "logic": "If the ball melts in the pool, Otto inside would be fine, but why can't he steer or jump out earlier? Also snow 'grows faster the faster it rolls' is invented."
+      }
+     },
+     "id": "i145",
+     "status": "offered",
+     "created": 1797785450,
+     "slot": 1,
+     "date": "2026-12-18"
+    },
+    "i146": {
+     "title": "The Ferris Wheel Rolled Off the Fairground",
+     "hook": "The fairground's giant Ferris wheel broke loose, and with six riders aboard it started to roll.",
+     "question": "Will the rolling Ferris wheel stop before it reaches the lake?",
+     "concept": "At a seaside fair, a bolt pops and the wheel tilts off its stand, with six riders in the baskets. It rolls down the hill, because a wheel on a slope keeps rolling. At two it flattens a row of ticket booths. At three it rolls through a river of mud and crashes through a wooden gate. Everyone yells the same thing: the lake is at the bottom. It splashes into the water and floats, riders screaming, and as it turns, its spokes paddle like a boat wheel. The wind catches the baskets, and it paddles them across the lake to the far shore, where a brass band waits.",
+     "why": "Engine 8, a machine doing what it was never meant to. A wheel rolls downhill, so it reaches the lake, so it floats, so it spins, so it paddles. Logical because a wheel is a paddle wheel, surprising because the danger becomes a ride across.",
+     "visuals": "Seaside fairground with a red-and-white Ferris wheel, ticket booths, a muddy hill, a lake with a far-shore jetty. Moments: wheel rolling past a candy-floss stand; six riders waving from baskets; the wheel paddling across the water. Overcast afternoon with a bright break at the end.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 66,
+     "writer_score": 77,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 66,
+      "weaknesses": [],
+      "problems": [
+       "\"The wind catches the baskets\": confused with the paddle idea; pick one mechanism.",
+       "\"Everyone yells the same thing: the lake is at the bottom\": telling, not showing.",
+       "\"a brass band waits\": unplanted; plant it in the opening."
+      ],
+      "salvageable": true,
+      "notes": "1) Clean the paddle logic: the riders shift to one side to turn it. 2) Give riders action. 3) Brass band payoff stronger.",
+      "diagnosis": {
+       "attention_drop": "~20 s, the mud river, if nothing new.",
+       "cut_lines": [
+        "because a wheel on a slope keeps rolling"
+       ],
+       "predictable": [
+        "It ends in the lake."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, danger turns into a ride."
+       },
+       "why_produce": "Spectacle with an earned mechanical twist."
+      },
+      "reasons": {
+       "logic": "A wheel with baskets rolling then floating and paddling is physically a stretch; \"the wind catches the baskets\" is muddled."
+      }
+     },
+     "id": "i146",
+     "status": "offered",
+     "created": 1797785450,
+     "slot": 1,
+     "date": "2026-12-18"
+    },
+    "i147": {
+     "title": "Her Pumpkin Grew Until It Rolled Out of the Barn",
+     "hook": "At 9 a.m. a girl sprayed her pumpkin with her homemade grow-juice, and it began to swell.",
+     "question": "Will the giant pumpkin reach the county fair scale, or crush it?",
+     "concept": "Mina builds a grow-spray in the barn to win the county fair's heaviest-pumpkin prize. The rule of her invention: it makes whatever is wet grow. One spritz, and the pumpkin doubles. A leaky tank keeps dripping on it, so by noon it fills the barn and bursts through the doors. By three it rolls downhill through the village, scattering hens and parked tractors, because it is now taller than the cart path. That night it thuds to a stop on the fair's weighing platform, the only flat place in town. The platform's dial spins past its limit and the sign reads MAX 500 KG. The pumpkin is the winner, and the scale is flattened.",
+     "why": "Engine 1, an invention that works too well. Spray leaks because the tank drips, so the pumpkin grows, so it fills the barn, so it rolls downhill, so it hits the only flat place, the fair scale. Logical because we saw the leaky tank and the MAX 500 KG sign early, and unexpected because the prize is destroyed by her own success.",
+     "visuals": "Red barn interior, a copper spray tank with a dripping valve, a hillside village, fair weighing platform with a dial and a MAX 500 KG sign (planted at second 5). Moments: the pumpkin bursting through the barn doors; the pumpkin rolling over a parked tractor; the dial spinning past its limit and snapping. Golden afternoon light turning to dusk.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 64,
+     "question_note": "",
+     "writer_score": 72,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 64,
+      "weaknesses": [],
+      "problems": [
+       "\"because it is now taller than the cart path\": a pumpkin rolls because of the hill, not height. Show the barn doors bursting onto a slope.",
+       "\"The pumpkin is the winner, and the scale is flattened\": the ending is a mild joke. Give her a loss-win twist, e.g. the judges award it anyway, or it is weighed by the scale breaking at the exact number.",
+       "Why doesn't Mina chase or stop it all afternoon? Put her chasing it on a bicycle."
+      ],
+      "salvageable": true,
+      "notes": "1) Make the drip her own mistake, shown in the first 6 s. 2) Plant the weighing platform and sign earlier and make the dial gag the last 2 s. 3) Cut rule exposition.",
+      "diagnosis": {
+       "attention_drop": "~14 s, the middle montage of village scatter repeats the 'pumpkin rolls over thing' beat.",
+       "cut_lines": [
+        "The rule of her invention: it makes whatever is wet grow."
+       ],
+       "predictable": [
+        "It ends up at the fair scale and breaks it."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Moderately; irony is clear, though telegraphed."
+       },
+       "why_produce": "Visual, escalating absurd-invention story with a clear object and a planted scale."
+      },
+      "reasons": {
+       "logic": "\"it rolls downhill... because it is now taller than the cart path\" is muddled. Why does she never stop the drip or spray it with something else?"
+      }
+     },
+     "id": "i147",
+     "status": "offered",
+     "created": 1797785450,
+     "slot": 1,
+     "date": "2026-12-18"
     }
    },
    "batches": [
@@ -3311,6 +3548,22 @@
      "reason": "daily",
      "sent_at": 1797785291,
      "slot": 0,
+     "date": "2026-12-18",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1797602405-44",
+     "ids": [
+      "i143",
+      "i144",
+      "i145",
+      "i146",
+      "i147"
+     ],
+     "at": 1797785450,
+     "reason": "daily",
+     "sent_at": 1797785451,
+     "slot": 1,
      "date": "2026-12-18"
     }
    ],
@@ -8099,7 +8352,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-20",
-   "counter": 142,
+   "counter": 147,
    "ledger": [
     {
      "ep": "ep12",
