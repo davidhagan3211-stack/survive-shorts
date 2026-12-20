@@ -9956,7 +9956,9 @@
        "s20"
       ]
      }
-    ]
+    ],
+    "room_off": true,
+    "room_off_note": "owner 2026-12-20: first 10 stories come from the owner (written with ChatGPT) via /script; automatic generation + nightly batches suspended"
    }
   }
  },
