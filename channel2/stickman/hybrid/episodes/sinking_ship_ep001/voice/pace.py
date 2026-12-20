@@ -12,7 +12,8 @@ from pathlib import Path
 import numpy as np
 
 BASE, BEAT, SR = 0.27, 0.5, 44100
-BEATS = {"your door", "go red", "someone crying", "for backup", "the ship", "rescue boat", "that kid"}   # sentence ends before a beat change
+BEATS = {"your door", "go red", "someone crying", "for backup", "the ship", "rescue boat", "that kid",   # v1 take
+         "you wait", "it shut", "swings open", "hold on", "the rain", "the map", "every door"}           # v2 take   # sentence ends before a beat change
 mp3, wj, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]); out.mkdir(parents=True, exist_ok=True)
 pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"],
                      capture_output=True, check=True).stdout
