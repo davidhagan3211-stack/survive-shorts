@@ -26,25 +26,13 @@
   {
    "at": "on the coldest",
    "scene": "fair_load",
-   "opts": {
-    "cam": [
-     [
-      3.2,
-      1.7,
-      6.2
-     ],
-     [
-      -0.6,
-      1.5,
-      0.2
-     ],
-     50
-    ]
-   },
    "move": {
     "push": 0.08
    },
-   "desc": "second angle on the snowy night fair: the thief keeps heaving the chocolate knight into the open van, snow falling past the string lights on the coldest night"
+   "desc": "close on the chocolate knight's glossy brown helmeted face as the thief heaves it into the van at the snowy night fair",
+   "opts": {
+    "view": "face"
+   }
   },
   {
    "at": "on purpose at",
