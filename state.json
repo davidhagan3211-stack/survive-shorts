@@ -561,7 +561,7 @@
   "ideas-1797584434-43": {
    "id": "ideas-1797584434-43",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797584434,
    "slot": 0,
@@ -2676,6 +2676,261 @@
      "created": 1797784841,
      "slot": 1,
      "date": "2026-12-17"
+    },
+    "i138": {
+     "title": "She Asked for a Pizza the Size of the Moon. The Genie Said Yes.",
+     "hook": "Narration: \"A girl wished for a pizza as big as the moon.\" Frame 0: a night sky with a giant cheese-coloured disc rising behind a small house and a girl with a lamp.",
+     "question": "What happens when a wish is taken exactly as spoken?",
+     "concept": "Genie's rule, said at the start: 'every wish is granted exactly as said, and only once.' Zoe wishes for a pizza as big as the moon. The genie shrinks the moon down to pizza size, so the sea tides stop and boats sit on dry sand. She eats one slice and the town wakes in the dark. To fix it she has no wishes left. But she remembers the rule: it said 'as big as the moon'. She hands the pizza back, and now the pizza is the moon. The moon returns to the sky, a slice missing.",
+     "why": "Engine 10 (literal wish). Literal wording shrinks the moon; resolution follows from the same wording. The missing slice shows the cost.",
+     "visuals": "A seaside town at night, a lamp, a tiny pizza moon, boats on sand. Moments: tide draining; slice gone from moon; genie sighing.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 72,
+     "writer_score": 40,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic",
+       "clarity"
+      ],
+      "score": 72,
+      "weaknesses": [],
+      "problems": [
+       "\"She hands the pizza back, and now the pizza is the moon\": the mechanism is hand-waved. Show the genie's literal logic at work.",
+       "\"She eats one slice and the town wakes in the dark\": the link between the slice and the town waking is not clear. Show the tide leaving first.",
+       "\"it said 'as big as the moon'\": the wording trick is not clearly set up. Make the rule repeat the phrase.",
+       "\"She has no wishes left\": then how does the fix happen? It needs a rule in the setup."
+      ],
+      "salvageable": true,
+      "notes": "1) Clarify the reversal: the genie's literal rule works again in her favour. 2) Show the tide leaving as the stake. 3) Tighten the rule so it's said and shown.",
+      "diagnosis": {
+       "attention_drop": "~22 s, the 'she remembers the rule' explanation.",
+       "cut_lines": [],
+       "predictable": [
+        "The moon returns"
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The slice-missing moon is a charming visual twist."
+       },
+       "why_produce": "The most original premise in the batch, with a lovely closing image, if the resolution logic is tightened."
+      },
+      "reasons": {
+       "logic": "The resolution is muddy: 'hands the pizza back, now the pizza is the moon' with 'no wishes left' is hand-waved by wording.",
+       "clarity": "Is the pizza the moon or the moon the pizza? The reversal is hard to follow on one watch."
+      }
+     },
+     "id": "i138",
+     "status": "offered",
+     "created": 1797785291,
+     "slot": 0,
+     "date": "2026-12-18"
+    },
+    "i139": {
+     "title": "The Ice Cream Race: First to Reach the Finish With Their Scoop Wins",
+     "hook": "Narration: \"Three kids raced across the beach, each carrying one ice cream.\" Frame 0: three kids with huge cones sprinting across hot sand toward a finish flag.",
+     "question": "Who will reach the finish with a scoop still on the cone?",
+     "concept": "Rule, shown on the board at the start: the winner is the first to cross the line with the scoop still on the cone. The sun is hot, so the ice cream melts. Kid one runs fast but the scoop slides off. Kid two jogs in the shade of a parasol line but runs out of shade. Kid three walks, holding her cone inside her hat, and gets to the line last but with an intact scoop. The first two reach the line with an empty cone, so she wins.",
+     "why": "Engine 4 (race with rule). Melt, scoops fall, the slow one wins. Ending was planted by the rule.",
+     "visuals": "A sunny beach, parasols, a finish flag, melting cones. Moments: scoop sliding; sand-covered scoop; hat as cooler.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 64,
+     "writer_score": 42,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 64,
+      "weaknesses": [
+       "escalation",
+       "would_watch"
+      ],
+      "problems": [
+       "\"Kid three walks, holding her cone inside her hat\": the viewer guesses it from the rule. Add a surprise.",
+       "\"Kid two jogs in the shade of a parasol line but runs out of shade\": the same beat as kid one. It doesn't escalate.",
+       "No stakes beyond winning. Why do we care who wins?",
+       "\"gets to the line last but with an intact scoop\": an ice cream in a hat would melt faster. A plausibility hole."
+      ],
+      "salvageable": true,
+      "notes": "1) Raise the stakes (a prize or rival). 2) Make the hat trick less telegraphed; add a twist (a seagull). 3) Escalate with beach hazards.",
+      "diagnosis": {
+       "attention_drop": "~20 s, the second kid's failure repeats the first.",
+       "cut_lines": [
+        "Kid two jogs in the shade of a parasol line but runs out of shade."
+       ],
+       "predictable": [
+        "The slow kid wins"
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The planted rule pays off, though expectedly."
+       },
+       "why_produce": "Cleanest logic of the batch, but low stakes and predictable."
+      },
+      "reasons": {
+       "escalation": "Three parallel attempts of the same type, with no growth in stakes.",
+       "would_watch": "Predictable fable; low stakes."
+      }
+     },
+     "id": "i139",
+     "status": "offered",
+     "created": 1797785291,
+     "slot": 0,
+     "date": "2026-12-18"
+    },
+    "i140": {
+     "title": "Every Night the Museum Dinosaur Moved Closer to the Door",
+     "hook": "Narration: \"Every morning, the guard found the dinosaur one metre nearer to the exit.\" Frame 0: a night museum hall, chalk marks on the floor, a huge skeleton one step from the door.",
+     "question": "Who is moving the dinosaur, and why?",
+     "concept": "Night guard Rosa chalks the skeleton's feet each evening. Each morning it has moved a metre toward the door. She sets up a camera. Clues: a trail of crumbs, a tiny hole in the floor, and a rolling wheel mark. On the last night the camera shows a family of mice who pull the skeleton on their cart, because it's the only hall with a draught-free path to their nest in the wall by the exit. In the final shot the dinosaur sits at the door, and the mice's nest is inside its ribcage, warm in the heater vent.",
+     "why": "Engine 6 (mystery). Planted crumbs and wheel marks; the dinosaur moves because mice wanted a warm nest. Surprising yet fair.",
+     "visuals": "A dark museum with moonlight, a giant skeleton, chalk marks, a mouse cart with wheels made of bottle caps. Moments: crumb trail; camera screen with tiny hauling mice; the nest in the ribs.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 64,
+     "writer_score": 45,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 64,
+      "weaknesses": [
+       "stakes",
+       "escalation"
+      ],
+      "problems": [
+       "\"Who is moving the dinosaur, and why?\": there is no personal stake for Rosa. Add a deadline or a threat.",
+       "\"a family of mice who pull the skeleton on their cart\": the force is implausible. Show a pulley or ropes made of dental floss.",
+       "\"the only hall with a draught-free path\": muddled. The mice want the warm vent, so show the vent early.",
+       "The clue list (\"crumbs, a tiny hole, a wheel mark\") is flat. Add a wrong theory that the viewer holds before the twist."
+      ],
+      "salvageable": true,
+      "notes": "1) Add stakes, e.g. the guard will be fired or the exhibit opens tomorrow. 2) Make the mice mechanism plausible (a pulley, a heat vent). 3) Add a false suspect mid-story.",
+      "diagnosis": {
+       "attention_drop": "~14 s, the clue list: no tension.",
+       "cut_lines": [
+        "Clues: a trail of crumbs, a tiny hole in the floor, and a rolling wheel mark."
+       ],
+       "predictable": [
+        "Small animals did it, since crumbs are shown early"
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The nest in the ribs is a charming, visual reveal."
+       },
+       "why_produce": "A charming mystery with a good reveal, if stakes are added."
+      },
+      "reasons": {
+       "stakes": "Nothing is at risk for the guard. It is curiosity only.",
+       "logic": "Tiny mice pulling a full skeleton on a cart is implausible. The 'draught-free path' reason is muddled, since the nest ends up in the ribcage.",
+       "escalation": "Clues are listed, with no growing problem."
+      }
+     },
+     "id": "i140",
+     "status": "offered",
+     "created": 1797785291,
+     "slot": 0,
+     "date": "2026-12-18"
+    },
+    "i141": {
+     "title": "He Built a Rocket Out of a Fire Extinguisher and Parked It at the School",
+     "hook": "Narration: \"At lunch, a boy strapped a fire extinguisher to a skateboard and pulled the pin.\" Frame 0: a boy braced on a skateboard in a school car park, white foam bursting from a red cylinder.",
+     "question": "Will he stop before he crashes into the school fair?",
+     "concept": "Theo wants to win the school speed trophy. The rule: whoever crosses the line first wins. The extinguisher blasts foam backward and the board accelerates faster than anyone. He crosses the line first, but now cannot stop, because the foam makes the ground slippery and there are no brakes. He heads for the cake stall. The foam flies up and covers the hill, and he slides up a foam ramp, flips, and lands in the giant bin that had been the finish bucket for the next race.",
+     "why": "Engine 1 (invention works too well). Thrust, speed, no brakes, slippery, ramp. Ending loops back to the trophy.",
+     "visuals": "A school car park with a bright blue sky, foam, a cake stall, a finish line banner. Moments: foam jet; stall of cakes with a wobbling tower; landing in the bin.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 63,
+     "writer_score": 38,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 63,
+      "weaknesses": [
+       "payoff"
+      ],
+      "problems": [
+       "\"he slides up a foam ramp, flips, and lands in the giant bin that had been the finish bucket\": an unplanted stopper. Plant the bin in the first shots.",
+       "\"the foam makes the ground slippery\": why not jump off? Show why he can't.",
+       "\"Ending loops back to the trophy\": the concept never shows this. Add a trophy beat.",
+       "The 'speed trophy' race is never set up with other racers."
+      ],
+      "salvageable": true,
+      "notes": "1) Plant the stopper early (a bin or ramp shown in shot 1). 2) Tie the ending to the trophy, e.g. he wins by crossing backwards. 3) Establish the geography.",
+      "diagnosis": {
+       "attention_drop": "~20 s, where the foam hill and ramp appear from nowhere.",
+       "cut_lines": [
+        "The foam flies up and covers the hill"
+       ],
+       "predictable": [
+        "He can't stop and heads for the stall"
+       ],
+       "ending_rewards": {
+        "ok": false,
+        "note": "Random bin; the trophy is dropped."
+       },
+       "why_produce": "A fun chaos premise whose ending needs a planted, trophy-linked payoff."
+      },
+      "reasons": {
+       "logic": "'The hill' is never established, the bin as 'finish bucket' is unplanted, and he could jump off.",
+       "payoff": "Landing in a bin is an arbitrary stop, and the trophy tie-in is not shown."
+      }
+     },
+     "id": "i141",
+     "status": "offered",
+     "created": 1797785291,
+     "slot": 0,
+     "date": "2026-12-18"
+    },
+    "i142": {
+     "title": "The Kitten Was Stuck on the Lighthouse. The Tide Was Rising.",
+     "hook": "\"At six, the kitten was on the lighthouse rail. At seven, the sea was at the door.\" Frame 0: a kitten on a rail, waves hitting a rocky causeway.",
+     "question": "Will Tom reach the kitten before the causeway floods?",
+     "concept": "The causeway to the lighthouse floods every evening; a kitten is stuck at the top, and Tom has exactly one hour. He runs across with a rope. Rule: the water rises one step of the stairs every minute. Tom climbs while the clock on his watch counts down; a stair breaks; seagulls attack; he improvises a rope from his scarf. At the top the kitten leaps onto his shoulder, and the lamp turns on, drawing a fishing boat which rescues them as the last stair goes under.",
+     "why": "Engine 9. Kitten stuck because tide rises because causeway floods because Tom climbs because the lamp lights a boat. The lamp he lit to see becomes his rescue.",
+     "visuals": "Rocky causeway, spiral lighthouse stairs, sea, fishing boat, gulls. Orange sunset then dark storm sea. Moments: stair water level marks, scarf rope, lamp beam hitting the boat.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 62,
+     "writer_score": 55,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 62,
+      "weaknesses": [],
+      "problems": [
+       "\"the water rises one step of the stairs every minute\" - a lighthouse doesn't flood stair by stair; fix: a flooding base.",
+       "\"seagulls attack\" - arbitrary obstacle.",
+       "\"the lamp turns on, drawing a fishing boat\" - boat not planted; show it early.",
+       "Generic tension; fix: add a twist."
+      ],
+      "salvageable": true,
+      "notes": "1) Make the danger real: water floods the lighthouse stairs from below. 2) Plant the lamp early as broken. 3) Cut the gulls.",
+      "diagnosis": {
+       "attention_drop": "~20 s at the seagull attack.",
+       "cut_lines": [
+        "seagulls attack"
+       ],
+       "predictable": [
+        "He reaches the kitten, then a boat rescues them."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "A mild irony."
+       },
+       "why_produce": "Clear stakes and a tidy shape, but generic."
+      },
+      "reasons": {
+       "logic": "Why does a flooding causeway threaten someone at the top of a lighthouse; \"water rises one step a minute\" doesn't fit lighthouse stairs; why not wait for low tide?"
+      }
+     },
+     "id": "i142",
+     "status": "offered",
+     "created": 1797785291,
+     "slot": 0,
+     "date": "2026-12-18"
     }
    },
    "batches": [
@@ -3038,7 +3293,23 @@
      "reason": "daily",
      "sent_at": 1797784842,
      "slot": 1,
-     "date": "2026-12-17"
+     "date": "2026-12-17",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1797584434-43",
+     "ids": [
+      "i138",
+      "i139",
+      "i140",
+      "i141",
+      "i142"
+     ],
+     "at": 1797785291,
+     "reason": "daily",
+     "sent_at": 1797785291,
+     "slot": 0,
+     "date": "2026-12-18"
     }
    ],
    "episodes": {
@@ -7826,7 +8097,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-20",
-   "counter": 137,
+   "counter": 142,
    "ledger": [
     {
      "ep": "ep12",
