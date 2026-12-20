@@ -88,7 +88,7 @@ jobs:
           s=$(date +%s)
           if [ "${{ matrix.shot }}" = 2 ]; then
             for f in $(seq ${{ matrix.a }} ${{ matrix.b }}); do
-              ~/blender/blender -b -noaudio -P $B/ship.py -- --view hero --anim 1 --frame $f --list 12 --out frames \
+              ~/blender/blender -b -noaudio -P $B/ship.py -- --view broad --anim 1 --frame $f --list 12 --out frames \
                 --res $RES --samples $SPP 2>&1 | grep -E "^(done|Error|Traceback)|rror" | tail -5
             done
           else

@@ -256,6 +256,8 @@ if A["view"] == "hero":       # low near the water, close to the hull ahead of m
     print("hero camera", CAMLOC, "hull side y", round(s0.y, 1), "look", tuple(round(v, 1) for v in look))
 else:                         # broadside from the stern quarter, the whole liner heeling in the storm
     s0 = side_at(0, 10); CAMLOC = (mn.x + 20, s0.y - 130, 7); look = Vector((20, s0.y, 0.34 * H)); LENS = 18
+    if ANIM:   # shot 2: smooth low tracking shot along the heeling liner (~6 m/s), riding the swell
+        CAMLOC = (CAMLOC[0] + 6.0 * _t, CAMLOC[1], CAMLOC[2] + 0.8 * math.sin(_t * 1.4)); look = look + Vector((4.0 * _t, 0, 0))
 
 # ---------------------------------------------------------------- the sea
 # A camera-projected grid (dense at the lens, sparse at the horizon: ~5 cm steps at 3 m, ~1 m at 80 m), displaced by
@@ -297,7 +299,7 @@ print("sea grid", NA * NR, "verts; hull waterline y", round(HY, 1))
 ms = bpy.data.materials.new("sea"); ms.use_nodes = True; N = ms.node_tree.nodes; Lk = ms.node_tree.links; N.clear()
 out = N.new("ShaderNodeOutputMaterial")
 wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.006, 0.03, 0.038, 1)
-wat.inputs["Roughness"].default_value = 0.2; wat.inputs["IOR"].default_value = 1.33
+wat.inputs["Roughness"].default_value = 0.1; wat.inputs["IOR"].default_value = 1.33
 try:   # light glowing through thin crests (cheap stand-in for subsurface scatter)
     wat.inputs["Subsurface Weight"].default_value = 0.0; wat.inputs["Subsurface Radius"].default_value = (0.2, 0.6, 0.5)
 except KeyError:
@@ -333,7 +335,7 @@ mixs = N.new("ShaderNodeMixShader"); Lk.new(ramp.outputs["Color"], mixs.inputs["
 Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
 # rain-pocked micro ripples on the water (fine bump only: the shape comes from the geometry)
 wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 2.6; wn.inputs["Detail"].default_value = 12; wn.inputs["Roughness"].default_value = 0.65
-wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.5; wb.inputs["Distance"].default_value = 0.18
+wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.35; wb.inputs["Distance"].default_value = 0.12
 Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"]); Lk.new(wb.outputs["Normal"], foam.inputs["Normal"])
 sea.data.materials.append(ms)
 # the far sea beyond the grid

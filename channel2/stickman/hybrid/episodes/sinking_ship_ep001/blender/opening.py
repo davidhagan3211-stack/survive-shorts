@@ -90,7 +90,7 @@ def wall_mat():
 def carpet_mat():
     """navy-teal cabin carpet: small woven pattern + fibre bump"""
     m = pbr("carpet", (0.05, 0.12, 0.16), 0.95); N, L, b = nodes(m)
-    tc = N.new("ShaderNodeTexCoord"); ck = N.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 9
+    tc = N.new("ShaderNodeTexCoord"); ck = N.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 60
     ck.inputs["Color1"].default_value = (0.04, 0.1, 0.14, 1); ck.inputs["Color2"].default_value = (0.07, 0.16, 0.2, 1)
     L.new(tc.outputs["Object"], ck.inputs["Vector"]); L.new(ck.outputs["Color"], b.inputs["Base Color"])
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 400; L.new(tc.outputs["Object"], nz.inputs["Vector"])
@@ -179,6 +179,7 @@ M_LINEN = pbr("linen", (0.86, 0.86, 0.84), 0.8)
 M_PILLOW = pbr("pillow", (0.92, 0.92, 0.9), 0.85)
 M_THROW = pbr("throw", (0.55, 0.12, 0.1), 0.85)
 M_SHADE = pbr("lampshade", (0.95, 0.85, 0.65), 0.6, emit=(1.0, 0.62, 0.3), estr=6.0)
+M_SHADE_DIM = pbr("lampshade_dim", (0.95, 0.85, 0.65), 0.6, emit=(1.0, 0.62, 0.3), estr=1.6)
 
 
 def underwater_box(loc, size, density=0.55):
@@ -187,6 +188,7 @@ def underwater_box(loc, size, density=0.55):
     out = N.new("ShaderNodeOutputMaterial"); pv = N.new("ShaderNodeVolumePrincipled")
     pv.inputs["Color"].default_value = (0.18, 0.62, 0.66, 1); pv.inputs["Density"].default_value = density
     pv.inputs["Absorption Color"].default_value = (0.05, 0.4, 0.42, 1)
+    pv.inputs["Emission Color"].default_value = (0.1, 0.55, 0.6, 1); pv.inputs["Emission Strength"].default_value = 0.08
     L.new(pv.outputs["Volume"], out.inputs["Volume"])
     o = box("sea_outside", size, loc, m); o.visible_shadow = False
     return o
@@ -212,24 +214,27 @@ if SHOT == 1:
     world((0.01, 0.012, 0.014), 1.0)
     # cabin wall (normal -y) with a porthole hole
     wall = box("wall", (3.0, 0.08, 2.6), (0, 0.04, 1.3), M_WALL)
-    hole = cyl("hole", 0.235, 0.4, (0, 0.04, 1.5), M_WALL, rot=(math.pi / 2, 0, 0))
+    PX, PZ = 0.2, 1.62                                    # porthole centre (right of frame centre, near eye height)
+    hole = cyl("hole", 0.235, 0.4, (PX, 0.04, PZ), M_WALL, rot=(math.pi / 2, 0, 0))
     bo = wall.modifiers.new("hole", "BOOLEAN"); bo.object = hole; bo.operation = "DIFFERENCE"; hole.hide_render = True; hole.hide_viewport = True
-    bpy.ops.mesh.primitive_torus_add(major_radius=0.25, minor_radius=0.035, location=(0, -0.01, 1.5), rotation=(math.pi / 2, 0, 0))
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.25, minor_radius=0.035, location=(PX, -0.01, PZ), rotation=(math.pi / 2, 0, 0))
     ring = bpy.context.object; ring.data.materials.append(M_BRASS); bpy.ops.object.shade_smooth()
     for k in range(8):                                    # bolts round the ring
         a = k * math.pi / 4
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012, location=(0.25 * math.cos(a), -0.045, 1.5 + 0.25 * math.sin(a)))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.012, location=(PX + 0.25 * math.cos(a), -0.045, PZ + 0.25 * math.sin(a)))
         bpy.context.object.data.materials.append(M_BRASS); bpy.ops.object.shade_smooth()
-    glass = cyl("glass", 0.235, 0.015, (0, 0.02, 1.5), M_GLASS, rot=(math.pi / 2, 0, 0))
+    glass = cyl("glass", 0.235, 0.015, (PX, 0.02, PZ), M_GLASS, rot=(math.pi / 2, 0, 0))
     # condensation / water film running down the outside of the glass: streaky bump on the glass
     N, L, b = nodes(M_GLASS); tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (30, 30, 4)
     L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = "4D"; nz.name = "ripple"
     L.new(mp.outputs["Vector"], nz.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08
     L.new(nz.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
-    underwater_box((0, 2.6, 1.5), (6, 5, 6))
+    underwater_box((PX, 2.6, PZ), (6, 5, 6), density=0.9)
     sun_dn = light("SPOT", (0.3, 2.0, 4.4), 900, (0.6, 0.95, 1.0), size=0.6, rot=(math.radians(-8), 0, 0))
     sun_dn.data.spot_size = math.radians(40)
-    bub = bubbles(70, ((-0.35, 0.35), (0.06, 0.5)), M_BUBBLE)
+    bub = bubbles(70, ((PX - 0.3, PX + 0.3), (0.06, 0.5)), M_BUBBLE)
+    for b_ in bub:
+        b_[0].scale = (2.2, 2.2, 2.2)
     debris = []
     for i in range(6):
         bpy.ops.mesh.primitive_ico_sphere_add(radius=0.02 + R.random() * 0.03, subdivisions=1); d = bpy.context.object
@@ -237,18 +242,16 @@ if SHOT == 1:
     # warm cabin light: bedside lamp off frame left + cool spill through the glass
     light("POINT", (-1.0, -0.9, 1.1), 40, (1.0, 0.62, 0.32), size=0.15)
     light("AREA", (-0.6, -1.6, 2.4), 25, (1.0, 0.75, 0.5), size=1.0, rot=(math.radians(40), 0, math.radians(-20)))
-    light("SPOT", (0, 0.3, 1.5), 60, (0.45, 0.9, 1.0), size=0.25, rot=(math.radians(90), 0, math.radians(180)))
+    light("AREA", (PX, -0.08, PZ), 6, (0.35, 0.85, 0.95), size=0.45, rot=(math.radians(-90), 0, 0))   # cyan spill off the glass into the cabin
     hero = Card("s1_hero", 1.75, lit=0.25)
-    cam = camera((-0.95, -0.95, 1.52), (0.0, 0.0, 1.47), 30)
+    cam = camera((0.06, -1.6, 1.42), (0.06, 0.0, 1.5), 24)
     def update(f):
         u = f / 47.0
         bolt = ease(clamp(f / 11.0))                        # the bolt toward the glass (frames 0-11)
-        hx, hy = lerp(-0.62, -0.34, bolt), lerp(-0.62, -0.3, bolt)
-        hero.frame(f, (hx, hy, -0.02 - 0.06 * bolt), cam)
+        hx, hy = lerp(-0.75, -0.2, bolt), lerp(-0.4, -0.22, bolt)      # bolts in from frame left to the glass
+        hero.frame(f, (hx, hy, 0.0), cam)
         push = ease(clamp(f / 30.0)); back = ease(clamp((f - 30) / 17.0))
-        lens = lerp(26, 33, push) - 2.0 * back
-        cl = (lerp(-1.0, -0.86, push) - 0.05 * back, lerp(-1.02, -0.9, push) - 0.05 * back, 1.52)
-        aim(cam, cl, (lerp(-0.05, 0.02, push), 0.0, 1.47), lens)
+        aim(cam, (0.06, -1.6 + 0.12 * push - 0.04 * back, 1.42), (0.06, 0.0, 1.5), lerp(24, 27.5, push) - 0.8 * back)
         t = f / 24.0
         for b_, x0, z0, ph, sp, wob in bub:                 # bubbles rise and wobble past the glass, outside
             z = 1.05 + ((z0 + t * sp * 1.6) % 1.0) * 0.95
@@ -290,23 +293,24 @@ elif SHOT == 3:
     # suitcase + shoes on the floor (things the water will lift later)
     box("suitcase", (0.7, 0.25, 0.45), (1.3, 0.95, 0.225), pbr("case", (0.45, 0.08, 0.06), 0.4, coat=0.5), ROOM, rot=(0, 0, math.radians(15)))
     # the pendant lamp: hangs from the ceiling, swings in WORLD space (true vertical) while the room heels
-    PIV = bpy.data.objects.new("PIV", None); sc.collection.objects.link(PIV); PIV.parent = ROOM; PIV.location = (1.6, 0.2, H_)
+    PIV = bpy.data.objects.new("PIV", None); sc.collection.objects.link(PIV); PIV.parent = ROOM; PIV.location = (2.5, 0.85, H_)
     PEND = bpy.data.objects.new("PEND", None); sc.collection.objects.link(PEND)
-    cyl("cord", 0.006, 0.7, (0, 0, -0.35), pbr("cord", (0.05, 0.05, 0.05), 0.5), parent=PEND)
-    cyl("shade", 0.17, 0.2, (0, 0, -0.8), M_SHADE, parent=PEND)
-    light("POINT", (0, 0, -0.85), 70, (1.0, 0.6, 0.3), size=0.08, parent=PEND)
+    cyl("cord", 0.006, 0.5, (0, 0, -0.25), pbr("cord", (0.05, 0.05, 0.05), 0.5), parent=PEND)
+    cyl("shade", 0.14, 0.16, (0, 0, -0.56), M_SHADE_DIM, parent=PEND)
+    light("POINT", (0, 0, -0.62), 90, (1.0, 0.6, 0.3), size=0.06, parent=PEND)
+    light("AREA", (1.2, -0.6, H_ - 0.05), 60, (1.0, 0.72, 0.5), size=1.2, rot=(0, 0, 0), parent=ROOM)   # warm ceiling panel (fill)
     ROOM.rotation_euler = (LIST, 0, 0)                     # heel: the outer (right, +y) wall goes down
     bpy.context.view_layer.update()
     # level water: one world-horizontal plane; the heeled floor dips below it on the right
-    wm = water_mat(); bpy.ops.mesh.primitive_plane_add(size=12, location=(1.7, 0, 0.0)); WATER = bpy.context.object
+    wm = water_mat(tint=(0.45, 0.72, 0.74), ripple=8.0, strength=0.6); bpy.ops.mesh.primitive_plane_add(size=12, location=(1.7, 0, 0.0)); WATER = bpy.context.object
     WATER.data.materials.append(wm)
     floor_mid = ROOM.matrix_world @ Vector((1.7, 0.0, 0.0)); WATER.location.z = floor_mid.z + 0.03
     drops = bubbles(70, ((0, 0), (0, 0)), wm)               # splash droplets (water spheres), placed on landing
     hero = Card("s3_hero", 1.75, lit=0.35)
-    cam = camera((-0.05, -0.25, 1.3), (2.2, 0.15, 0.7), 17)
+    cam = camera((0.2, -1.15, 1.1), (2.4, 0.75, 0.55), 17)
     LAND = 26                                              # the landing frame (feet hit the water)
-    seat = ROOM.matrix_world @ Vector((bx - 0.85, by + 0.35, 0.5))
-    spot = ROOM.matrix_world @ Vector((1.45, 0.55, 0.0))
+    seat = ROOM.matrix_world @ Vector((bx - 0.6, by + 0.62, 0.2))     # feet dangle off the high mattress edge
+    spot = ROOM.matrix_world @ Vector((1.55, 0.85, 0.0))
     def update(f):
         t = f / 24.0
         sw = math.radians(16) * math.sin(t * 2.4 + 0.6) * (0.75 + 0.25 * math.cos(t * 0.9))
@@ -329,7 +333,7 @@ elif SHOT == 3:
                           WATER.location.z + v * 1.1 * tt - 4.9 * tt * tt)
             if d.location.z < WATER.location.z:
                 d.hide_render = True
-        aim(cam, (lerp(-0.05, 0.12, ease(t / 2.3)), -0.25, 1.3), (2.2, 0.15, 0.7), 17)   # slow creep in
+        aim(cam, (lerp(0.2, 0.36, ease(t / 2.2)), -1.15, 1.1), (2.4, 0.75, 0.55), 17)   # slow creep in
 
 # ================================================================ SHOT 4: under the door, floor level
 elif SHOT == 4:
@@ -343,6 +347,8 @@ elif SHOT == 4:
     box("corr_floor", (3, 3, 0.04), (2.1, 0, -0.02), pbr("corr", (0.25, 0.06, 0.05), 0.9), ROOM)
     # the corridor beyond: cold light + a red emergency glow leaking under the 2.5 cm gap
     light("AREA", (1.2, 0, 0.3), 120, (0.7, 0.85, 1.0), size=1.2, rot=(0, math.radians(-90), 0), parent=ROOM)
+    gap = box("gap_glow", (0.01, 0.8, 0.022), (0.64, 0, 0.011), pbr("gapglow", (0, 0, 0), 1, emit=(1.0, 0.35, 0.3), estr=40.0), ROOM)
+    light("POINT", (-0.2, -0.5, 1.2), 25, (1.0, 0.65, 0.35), size=0.3, parent=ROOM)          # cabin lamp on the door
     light("POINT", (1.5, 0.3, 0.6), 30, (1.0, 0.15, 0.08), size=0.2, parent=ROOM)
     light("POINT", (-0.9, -0.7, 0.9), 18, (1.0, 0.6, 0.3), size=0.3, parent=ROOM)          # warm cabin lamp behind
     ROOM.rotation_euler = (LIST * 0.6, 0, 0)
@@ -378,7 +384,7 @@ elif SHOT == 4:
         me.update()
         set_time(wm, t * 1.3)
         lift = 0.012 * ease(clamp((f - 44) / 8.0))          # the shoe shifts as the cold water arrives
-        hero.frame(f, tuple(ROOM.matrix_world @ Vector((-0.42, 0.12, lift))), cam, roll=0.0)
+        hero.frame(f, tuple(ROOM.matrix_world @ Vector((-0.4, -0.1, lift))), cam, roll=0.0)
         aim(cam, RW @ Vector((-0.75 + 0.06 * ease(t / 2.3), -0.18, 0.055)), RW @ Vector((0.6, 0.05, 0.12)), 24, roll=LIST * 0.6)
 
 for f in range(FA - 1, FB):
