@@ -21,7 +21,8 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = int(A["samples"])
 sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
-sc.cycles.max_bounces = 10; sc.cycles.transmission_bounces = 10; sc.cycles.transparent_max_bounces = 16
+sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 2; sc.cycles.transmission_bounces = 4; sc.cycles.transparent_max_bounces = 8
+sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = 0.03; sc.render.use_persistent_data = True  # render-time fix 2026-12-20
 sc.cycles.volume_bounces = 1; sc.cycles.volume_step_rate = 2.0
 sc.render.resolution_x = 1080; sc.render.resolution_y = 1920; sc.render.resolution_percentage = int(float(A["res"]) * 100)
 sc.render.fps = 24; sc.render.film_transparent = False
