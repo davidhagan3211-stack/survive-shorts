@@ -1,6 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
-- 2026-12-20 Owner: sinking ship opening on HOLD until the owner has watched it; no further renders or changes. Roblox untouched.
+- 2026-12-20 Owner: PAUSE automatic Stick Happens ideas/production/public uploads until the owner approves the sinking demo + new creative direction; development continues; full 9-s opening render authorised ($0, private Telegram); 21:30 text-only story-room test kept; Roblox keeps running normally.
 - 2026-12-20 Owner: Stick Happens narrator pgrhW9hvofgPx5pRzLWM approved for deploy (main c72a279); ATW narrator unchanged.
 - 2026-12-20 Sinking ship render route: Blender Cycles on free GitHub runners + flat stickfig cards; narration paced with pauses (no speed/pitch change).
 - 2026-12-16 (later) Stick Happens narrator PERMANENT = pgrhW9hvofgPx5pRzLWM (replaces bCTo4vDa5KCnTm120jcQ for Stick Happens; ATW keeps bCTo4vDa5KCnTm120jcQ, untouched). Natural, expressive, controlled urgency, ~145-160 wpm, no pitch change/speed-up; captions + animation timed to the take.
