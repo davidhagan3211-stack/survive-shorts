@@ -1,10 +1,11 @@
 {
- "n": 6,
+ "n": 7,
  "mode": "full",
  "res": "1.0",
  "samples": "80",
  "voice_run": 50652357902,
  "send": true,
  "message": "Stick Happens \u00b7 Sinking Cruise Ship \u00b7 9-SECOND OPENING (private demo, not published)\n\nShots 1-4 of your director pack, 1080x1920, rendered with Blender Cycles on GitHub's free runners ($0). Simple 2D stickman inside lit 3D sets.\n1. Porthole already underwater; the hero bolts to the glass.\n2. The liner heeling in the storm (tracking shot, rain, swell).\n3. The cabin is heeled: the water stays level and pools on the low side, the lamp swings; the hero leaps off the bed into the water.\n4. Floor level: water creeps under the door toward his shoes.\n\nNarrator: your new voice pgrhW9hvofgPx5pRzLWM, one take (390 credits). It read at 170 wpm; I added pauses between sentences (no speed or pitch change) -> about 154 wpm.\nCaptions 1-3 words timed to the voice; licensed CC0 / CC BY sound effects (credits below).\nShip model: \"Cruise Ship\" by farhad.Guli, CC BY 4.0.\n\nAutomatic Stick Happens uploads stay paused until you approve this direction.",
- "caption": "Sinking Cruise Ship: 9-second opening (private review)"
+ "caption": "Sinking Cruise Ship: 9-second opening (private review)",
+ "frames_run": 50659414605
 }

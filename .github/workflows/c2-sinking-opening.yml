@@ -22,6 +22,7 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       mode: ${{ steps.m.outputs.mode }}
+      frames_run: ${{ steps.m.outputs.frames_run }}
     steps:
       - uses: actions/checkout@v5
       - id: m
@@ -38,18 +39,22 @@ jobs:
                       jobs.append([shot, a, min(n, a + step - 1)])
           print("matrix=" + json.dumps({"include": [{"shot": s, "a": a, "b": b} for s, a, b in jobs]}))
           print("mode=" + r["mode"])
+          print("frames_run=" + str(r.get("frames_run", "")))     # edit only: reuse that run's rendered frames
           P
       - name: Stickman cards (stickfig.js -> PNG frames)
+        if: steps.m.outputs.frames_run == ''
         timeout-minutes: 8           # a stuck apt during the browser install once hung here: fail fast, re-run
         run: |
           npm i --no-save playwright@1.49.1 >/dev/null 2>&1
           npx playwright install --with-deps chromium >/dev/null 2>&1
           node $B/cards.mjs $B/cards.json cards
       - uses: actions/upload-artifact@v4
+        if: steps.m.outputs.frames_run == ''
         with: {name: cards, path: cards/, retention-days: 7}
 
   render:
     needs: plan
+    if: needs.plan.outputs.frames_run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     strategy:
@@ -105,16 +110,27 @@ jobs:
 
   edit:
     needs: [plan, render]
-    if: needs.plan.outputs.mode == 'full'
+    if: always() && needs.plan.outputs.mode == 'full' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q pillow numpy
+      - run: |
+          pip install -q pillow numpy
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null   # not in the ubuntu-24.04 image
       - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.frames_run == ''
         with: {pattern: "frames-*", path: frames, merge-multiple: true}
+      - name: Frames from an earlier run (edit only)
+        if: needs.plan.outputs.frames_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ needs.plan.outputs.frames_run }}" -p "frames-*" -D dl
+          mkdir -p frames; find dl -name '*.png' -exec mv {} frames/ \;
+          ls frames | wc -l
       - name: Narration (the one take) + pacing + SFX mix + captions
         env:
           GH_TOKEN: ${{ github.token }}
