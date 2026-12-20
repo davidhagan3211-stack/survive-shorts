@@ -146,7 +146,7 @@ class Card:
             self.img.filepath = p; self.img.reload()
         self.o.location = loc
         d = Vector(cam.location) - Vector(loc)
-        self.o.rotation_euler = (roll, 0, math.atan2(d.y, d.x) - math.pi / 2)
+        self.o.rotation_euler = (roll, 0, math.atan2(d.y, d.x) + math.pi / 2)   # front (-y) toward the camera
 
 
 def camera(loc, look, lens, roll=0.0):
@@ -214,7 +214,7 @@ if SHOT == 1:
     world((0.01, 0.012, 0.014), 1.0)
     # cabin wall (normal -y) with a porthole hole
     wall = box("wall", (3.0, 0.08, 2.6), (0, 0.04, 1.3), M_WALL)
-    PX, PZ = 0.2, 1.62                                    # porthole centre (right of frame centre, near eye height)
+    PX, PZ = 0.3, 1.6                                    # porthole centre (right of frame centre, near eye height)
     hole = cyl("hole", 0.235, 0.4, (PX, 0.04, PZ), M_WALL, rot=(math.pi / 2, 0, 0))
     bo = wall.modifiers.new("hole", "BOOLEAN"); bo.object = hole; bo.operation = "DIFFERENCE"; hole.hide_render = True; hole.hide_viewport = True
     bpy.ops.mesh.primitive_torus_add(major_radius=0.25, minor_radius=0.035, location=(PX, -0.01, PZ), rotation=(math.pi / 2, 0, 0))
@@ -243,15 +243,20 @@ if SHOT == 1:
     light("POINT", (-1.0, -0.9, 1.1), 40, (1.0, 0.62, 0.32), size=0.15)
     light("AREA", (-0.6, -1.6, 2.4), 25, (1.0, 0.75, 0.5), size=1.0, rot=(math.radians(40), 0, math.radians(-20)))
     light("AREA", (PX, -0.08, PZ), 6, (0.35, 0.85, 0.95), size=0.45, rot=(math.radians(-90), 0, 0))   # cyan spill off the glass into the cabin
-    hero = Card("s1_hero", 1.75, lit=0.25)
-    cam = camera((0.02, -1.6, 1.42), (0.02, 0.0, 1.5), 24)
+    box("floor1", (3.0, 4.0, 0.04), (0, -2.0, -0.02), M_CARPET)
+    box("dado", (3.0, 0.03, 0.06), (0, -0.015, 0.95), M_WOOD)                 # wood dado rail
+    box("dado2", (3.0, 0.02, 0.03), (0, -0.01, 2.05), M_WOOD)
+    cyl("sconce", 0.07, 0.16, (-0.85, -0.06, 1.95), M_SHADE)                   # warm wall sconce, frame left
+    light("POINT", (-0.85, -0.14, 1.95), 18, (1.0, 0.6, 0.3), size=0.05)
+    hero = Card("s1_hero", 1.75, lit=0.2)
+    cam = camera((0.0, -3.25, 1.35), (0.0, 0.0, 1.45), 35)
     def update(f):
         u = f / 47.0
         bolt = ease(clamp(f / 11.0))                        # the bolt toward the glass (frames 0-11)
-        hx, hy = lerp(-0.8, -0.24, bolt), lerp(-0.4, -0.24, bolt)      # bolts in from frame left to the glass
+        hx, hy = lerp(-1.0, -0.36, bolt), lerp(-0.45, -0.25, bolt)      # bolts in from frame left to the glass
         hero.frame(f, (hx, hy, 0.0), cam)
         push = ease(clamp(f / 30.0)); back = ease(clamp((f - 30) / 17.0))
-        aim(cam, (0.02, -1.6 + 0.12 * push - 0.04 * back, 1.42), (0.02, 0.0, 1.5), lerp(24, 27.5, push) - 0.8 * back)
+        aim(cam, (0.0, -3.25 + 0.15 * push - 0.05 * back, 1.36), (0.0, 0.0, 1.47), lerp(35, 41, push) - 1.2 * back)
         t = f / 24.0
         for b_, x0, z0, ph, sp, wob in bub:                 # bubbles rise and wobble past the glass, outside
             z = 1.05 + ((z0 + t * sp * 1.6) % 1.0) * 0.95
@@ -306,7 +311,7 @@ elif SHOT == 3:
     WATER.data.materials.append(wm)
     floor_mid = ROOM.matrix_world @ Vector((1.7, 0.0, 0.0)); WATER.location.z = floor_mid.z + 0.03
     drops = bubbles(70, ((0, 0), (0, 0)), wm)               # splash droplets (water spheres), placed on landing
-    hero = Card("s3_hero", 1.75, lit=0.35)
+    hero = Card("s3_hero", 1.75, lit=0.2)
     cam = camera((0.2, -1.15, 1.1), (2.4, 0.75, 0.55), 17)
     LAND = 26                                              # the landing frame (feet hit the water)
     seat = ROOM.matrix_world @ Vector((bx - 0.6, by + 0.62, 0.2))     # feet dangle off the high mattress edge
@@ -319,7 +324,7 @@ elif SHOT == 3:
         if f < 8:
             p = seat
         else:
-            p = seat.lerp(spot, ease(u)); p = Vector((p.x, p.y, p.z + 0.55 * math.sin(math.pi * u)))
+            p = seat.lerp(spot, ease(u)); p = Vector((p.x, p.y, p.z + 0.22 * math.sin(math.pi * u)))
         if f >= LAND:
             p = spot.copy()                                # feet on the (submerged) floor, shin-deep
         hero.frame(f, tuple(p), cam)
@@ -353,7 +358,7 @@ elif SHOT == 4:
     light("POINT", (-0.9, -0.7, 0.9), 18, (1.0, 0.6, 0.3), size=0.3, parent=ROOM)          # warm cabin lamp behind
     ROOM.rotation_euler = (LIST * 0.6, 0, 0)
     # the water sheet: a grid whose heights are rebuilt every frame (front creeping from the door gap)
-    NX, NY = 160, 200; X0, X1, Y0, Y1 = -0.8, 0.66, -0.7, 0.7
+    NX, NY = 240, 200; X0, X1, Y0, Y1 = -1.3, 0.66, -0.7, 0.7
     me = bpy.data.meshes.new("sheet"); bm = bmesh.new(); vs = []
     for j in range(NY):
         row = [bm.verts.new((lerp(X0, X1, i / (NX - 1)), lerp(Y0, Y1, j / (NY - 1)), 0)) for i in range(NX)]; vs.append(row)
@@ -367,10 +372,10 @@ elif SHOT == 4:
     finger = [R.random() for _ in range(9)]
     def front(y, t):                                       # how far the water has come from the door at width y
         wob = sum(0.06 * math.sin(y * (3 + 2 * k) + finger[k] * 6.28) for k in range(4))
-        return max(0.0, 0.5 * t * (1 + wob) + 0.05)
-    hero = Card("s4_hero", 1.75, lit=0.35)
+        return max(0.0, 0.62 * t * (1 + wob) + 0.05)
+    hero = Card("s4_hero", 1.75, lit=0.2)
     RW = ROOM.matrix_world.copy()
-    cam = camera(RW @ Vector((-0.75, -0.18, 0.055)), RW @ Vector((0.6, 0.05, 0.12)), 24, roll=LIST * 0.6)
+    cam = camera(RW @ Vector((-1.35, -0.04, 0.06)), RW @ Vector((0.6, 0.04, 0.16)), 30, roll=LIST * 0.6)
     def update(f):
         t = f / 24.0
         for v in me.vertices:
@@ -383,9 +388,9 @@ elif SHOT == 4:
             v.co.z = h
         me.update()
         set_time(wm, t * 1.3)
-        lift = 0.012 * ease(clamp((f - 44) / 8.0))          # the shoe shifts as the cold water arrives
-        hero.frame(f, tuple(ROOM.matrix_world @ Vector((-0.4, -0.1, lift))), cam, roll=0.0)
-        aim(cam, RW @ Vector((-0.75 + 0.06 * ease(t / 2.3), -0.18, 0.055)), RW @ Vector((0.6, 0.05, 0.12)), 24, roll=LIST * 0.6)
+        lift = 0.012 * ease(clamp((f - 42) / 8.0))          # the shoe shifts as the cold water arrives
+        hero.frame(f, tuple(ROOM.matrix_world @ Vector((-0.5, 0.07, lift))), cam, roll=0.0)
+        aim(cam, RW @ Vector((-1.35 + 0.08 * ease(t / 2.3), -0.04, 0.06)), RW @ Vector((0.6, 0.04, 0.16)), 30, roll=LIST * 0.6)
 
 for f in range(FA - 1, FB):
     update(f)

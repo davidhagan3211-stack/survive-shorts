@@ -40,6 +40,7 @@ jobs:
           print("mode=" + r["mode"])
           P
       - name: Stickman cards (stickfig.js -> PNG frames)
+        timeout-minutes: 8           # a stuck apt during the browser install once hung here: fail fast, re-run
         run: |
           npm i --no-save playwright@1.49.1 >/dev/null 2>&1
           npx playwright install --with-deps chromium >/dev/null 2>&1

@@ -16,7 +16,7 @@
     {"f": 50, "pose": {"lean": 0, "armN": [28, 118], "armF": [-28, -108], "legN": [8, 2], "legF": [-8, -2]}, "expr": "worried"}]},
   "s4_hero": {"ch": "HERO", "view": "side", "face": 1, "px": 2, "frames": 56, "keys": [
     {"f": 0,  "pose": "stand", "expr": "worried"},
-    {"f": 40, "pose": "stand", "expr": "worried"},
-    {"f": 48, "pose": {"lean": -3, "armN": [10, 4], "armF": [-8, -3], "legN": [16, -22], "legF": [-6, -1]}, "expr": "scared"},
+    {"f": 41, "pose": "stand", "expr": "worried"},
+    {"f": 49, "pose": {"lean": -3, "armN": [10, 4], "armF": [-8, -3], "legN": [16, -22], "legF": [-6, -1]}, "expr": "scared"},
     {"f": 55, "pose": {"lean": -3, "armN": [10, 4], "armF": [-8, -3], "legN": [12, -14], "legF": [-6, -1]}, "expr": "scared"}]}
 }
