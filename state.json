@@ -585,12 +585,14 @@
   "ideas-1797784530-45": {
    "id": "ideas-1797784530-45",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1797784530,
    "slot": 1,
    "date": "2026-12-20",
-   "note": ""
+   "note": "",
+   "owner": "50651942622",
+   "started": 1797785453
   }
  },
  "channels": {
