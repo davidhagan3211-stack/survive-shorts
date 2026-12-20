@@ -81,7 +81,7 @@ def window_mat():
     ramp = N.new("ShaderNodeValToRGB"); e = ramp.color_ramp.elements
     e[0].position = 0.0; e[0].color = (1.0, 0.25, 0.03, 1); e[1].position = 1.0; e[1].color = (1.0, 0.48, 0.12, 1)
     Lk.new(g.outputs["Random Per Island"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], b.inputs["Emission Color"])
-    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 3.0; mr.inputs["To Max"].default_value = 9.0
+    mr = N.new("ShaderNodeMapRange"); mr.inputs["To Min"].default_value = 7.0; mr.inputs["To Max"].default_value = 22.0
     Lk.new(g.outputs["Random Per Island"], mr.inputs["Value"]); Lk.new(mr.outputs["Result"], b.inputs["Emission Strength"])
     return m
 
@@ -157,6 +157,8 @@ for o in meshes:
         lum = 0.3 * c[0] + 0.6 * c[1] + 0.1 * c[2]
         if a < 0.95 or lum < 0.15:
             s.material = M_DARK
+        elif c[0] > 0.5 and c[0] > c[2] + 0.25:
+            s.material = M_LIFEBOAT
         elif lum > 0.6 and abs(c[0] - c[2]) < 0.15:
             s.material = M_HULL
         else:
@@ -252,49 +254,82 @@ else:                         # broadside from the stern quarter, the whole line
     s0 = side_at(0, 10); CAMLOC = (mn.x + 20, s0.y - 130, 7); look = Vector((20, s0.y, 0.34 * H)); LENS = 18
 
 # ---------------------------------------------------------------- the sea
-bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0)); sea = bpy.context.object; sea.name = "ocean"
-oc = sea.modifiers.new("Ocean", "OCEAN")
-oc.geometry_mode = "GENERATE"; oc.resolution = 26; oc.spatial_size = 160; oc.repeat_x = 4; oc.repeat_y = 4
-oc.wave_scale = 2.6; oc.choppiness = 1.5; oc.wind_velocity = 34; oc.wave_alignment = 0.1; oc.wave_direction = math.radians(110)
-oc.damping = 0.15; oc.time = 4.0 + int(A["frame"]) / 24.0; oc.random_seed = 3
-oc.use_normals = True; oc.use_foam = True; oc.foam_layer_name = "foam"; oc.foam_coverage = 0.6
-try:
-    oc.spectrum = "JONSWAP"; oc.fetch_jonswap = 60
-except Exception:
-    pass
-bpy.ops.object.shade_smooth()
-bpy.context.view_layer.update()
-_bb = [sea.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world @ Vector(c) for c in sea.evaluated_get(bpy.context.evaluated_depsgraph_get()).bound_box]
-_cx = (min(v.x for v in _bb) + max(v.x for v in _bb)) / 2; _cy = (min(v.y for v in _bb) + max(v.y for v in _bb)) / 2
-sea.location = (-_cx, -_cy, 0)
-print("ocean extent", round(max(v.x for v in _bb) - min(v.x for v in _bb)), "m, recentred by", round(_cx), round(_cy))
+# A camera-projected grid (dense at the lens, sparse at the horizon: ~5 cm steps at 3 m, ~1 m at 80 m), displaced by
+# two FFT oceans: a long storm swell + a finer wind chop. Low choppiness = no fold-over (the 'crumpled foil' of v1).
+cx, cy = CAMLOC[0], CAMLOC[1]; yaw = math.atan2(look.y - cy, look.x - cx)
+NA, NR, R0, R1 = 560, 620, 1.2, 2600.0; half = math.radians(68)
+bms = bmesh.new(); rows = []
+for j in range(NR):
+    r = R0 * (R1 / R0) ** (j / (NR - 1)); row = []
+    for i in range(NA):
+        t = yaw - half + 2 * half * i / (NA - 1)
+        row.append(bms.verts.new((cx + r * math.cos(t), cy + r * math.sin(t), 0.0)))
+    rows.append(row)
+for j in range(NR - 1):
+    for i in range(NA - 1):
+        bms.faces.new((rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]))
+sea_me = bpy.data.meshes.new("ocean"); bms.to_mesh(sea_me); bms.free()
+sea = bpy.data.objects.new("ocean", sea_me); sc.collection.objects.link(sea)
+for poly in sea_me.polygons:
+    poly.use_smooth = True
+def ocean_mod(name, res, size, scale, chop, wind, align, seed, foam):
+    o = sea.modifiers.new(name, "OCEAN"); o.geometry_mode = "DISPLACE"; o.resolution = res; o.spatial_size = size
+    o.wave_scale = scale; o.choppiness = chop; o.wind_velocity = wind; o.wave_alignment = align
+    o.wave_direction = math.radians(110); o.damping = 0.3; o.random_seed = seed
+    o.time = 4.0 + int(A["frame"]) / 24.0; o.use_normals = False
+    if foam:
+        o.use_foam = True; o.foam_layer_name = "foam"; o.foam_coverage = 0.35
+    try:
+        o.spectrum = "JONSWAP"; o.fetch_jonswap = 120 if size > 300 else 40
+    except Exception:
+        pass
+    return o
+ocean_mod("swell", 12, 520, 1.6, 0.55, 30, 0.55, 7, False)
+ocean_mod("chop", 20, 90, 0.9, 0.85, 22, 0.25, 3, True)
+# hull waterline (camera side, after the heel): white water where the sea slams into the ship
+HY = side_at((mn.x + mx.x) / 2, 0.8).y
+print("sea grid", NA * NR, "verts; hull waterline y", round(HY, 1))
 
 ms = bpy.data.materials.new("sea"); ms.use_nodes = True; N = ms.node_tree.nodes; Lk = ms.node_tree.links; N.clear()
 out = N.new("ShaderNodeOutputMaterial")
-wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.004, 0.022, 0.03, 1)
-wat.inputs["Roughness"].default_value = 0.06; wat.inputs["IOR"].default_value = 1.33
-foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_value = (0.62, 0.7, 0.74, 1); foam.inputs["Roughness"].default_value = 0.6
-attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
-fn = N.new("ShaderNodeTexNoise"); fn.inputs["Scale"].default_value = 1.6; fn.inputs["Detail"].default_value = 15; fn.inputs["Roughness"].default_value = 0.7
-mul = N.new("ShaderNodeMath"); mul.operation = "MULTIPLY"
-ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.28; ramp.color_ramp.elements[1].position = 0.95; ramp.color_ramp.interpolation = "EASE"
-mixs = N.new("ShaderNodeMixShader")
-Lk.new(attr.outputs["Fac"], mul.inputs[0]); fm = N.new("ShaderNodeMapRange"); fm.inputs["To Min"].default_value = 0.4; fm.inputs["To Max"].default_value = 1.5
-Lk.new(fn.outputs["Fac"], fm.inputs["Value"]); Lk.new(fm.outputs["Result"], mul.inputs[1])
+wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.006, 0.03, 0.038, 1)
+wat.inputs["Roughness"].default_value = 0.12; wat.inputs["IOR"].default_value = 1.33
+try:   # light glowing through thin crests (cheap stand-in for subsurface scatter)
+    wat.inputs["Subsurface Weight"].default_value = 0.15; wat.inputs["Subsurface Radius"].default_value = (0.2, 0.6, 0.5)
+except KeyError:
+    pass
+foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_value = (0.66, 0.73, 0.77, 1); foam.inputs["Roughness"].default_value = 0.75
 gp = N.new("ShaderNodeNewGeometry"); gs = N.new("ShaderNodeSeparateXYZ"); Lk.new(gp.outputs["Position"], gs.inputs["Vector"])
-crest = N.new("ShaderNodeMapRange"); crest.inputs["From Min"].default_value = 1.2; crest.inputs["From Max"].default_value = 4.0; Lk.new(gs.outputs["Z"], crest.inputs["Value"])
-ns = N.new("ShaderNodeSeparateXYZ"); Lk.new(gp.outputs["Normal"], ns.inputs["Vector"])
-steep = N.new("ShaderNodeMapRange"); steep.inputs["From Min"].default_value = 0.93; steep.inputs["From Max"].default_value = 0.7; Lk.new(ns.outputs["Z"], steep.inputs["Value"])
-cs = N.new("ShaderNodeMath"); cs.operation = "MAXIMUM"; Lk.new(crest.outputs["Result"], cs.inputs[0]); Lk.new(steep.outputs["Result"], cs.inputs[1])
-cn = N.new("ShaderNodeMath"); cn.operation = "MULTIPLY"; Lk.new(cs.outputs["Value"], cn.inputs[0]); Lk.new(fm.outputs["Result"], cn.inputs[1])
-fmax = N.new("ShaderNodeMath"); fmax.operation = "MAXIMUM"; Lk.new(mul.outputs["Value"], fmax.inputs[0]); Lk.new(cn.outputs["Value"], fmax.inputs[1])
-Lk.new(fmax.outputs["Value"], ramp.inputs["Fac"]); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
+# wind-streaked foam texture: noise stretched along the wind direction (long lacy streaks, not blobs)
+mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(110)); mp.inputs["Scale"].default_value = (0.08, 0.9, 0.5)
+Lk.new(gp.outputs["Position"], mp.inputs["Vector"])
+st = N.new("ShaderNodeTexNoise"); st.inputs["Scale"].default_value = 1.0; st.inputs["Detail"].default_value = 15; st.inputs["Roughness"].default_value = 0.72
+Lk.new(mp.outputs["Vector"], st.inputs["Vector"])
+lace = N.new("ShaderNodeTexVoronoi"); lace.feature = "DISTANCE_TO_EDGE"; lace.inputs["Scale"].default_value = 1.4
+Lk.new(gp.outputs["Position"], lace.inputs["Vector"])
+lr = N.new("ShaderNodeMapRange"); lr.inputs["From Min"].default_value = 0.0; lr.inputs["From Max"].default_value = 0.12
+lr.inputs["To Min"].default_value = 1.0; lr.inputs["To Max"].default_value = 0.35; Lk.new(lace.outputs["Distance"], lr.inputs["Value"])
+tex = N.new("ShaderNodeMath"); tex.operation = "MULTIPLY"; Lk.new(st.outputs["Fac"], tex.inputs[0]); Lk.new(lr.outputs["Result"], tex.inputs[1])
+# where: the ocean's own breaking-wave foam + crest height + near the hull
+attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
+crest = N.new("ShaderNodeMapRange"); crest.inputs["From Min"].default_value = 1.3; crest.inputs["From Max"].default_value = 3.2; Lk.new(gs.outputs["Z"], crest.inputs["Value"])
+hull = N.new("ShaderNodeMapRange"); hull.inputs["From Min"].default_value = HY - 16; hull.inputs["From Max"].default_value = HY - 1
+Lk.new(gs.outputs["Y"], hull.inputs["Value"])
+m1 = N.new("ShaderNodeMath"); m1.operation = "MAXIMUM"; Lk.new(attr.outputs["Fac"], m1.inputs[0]); Lk.new(crest.outputs["Result"], m1.inputs[1])
+m2 = N.new("ShaderNodeMath"); m2.operation = "MAXIMUM"; Lk.new(m1.outputs["Value"], m2.inputs[0]); Lk.new(hull.outputs["Result"], m2.inputs[1])
+m3 = N.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; Lk.new(m2.outputs["Value"], m3.inputs[0]); Lk.new(tex.outputs["Value"], m3.inputs[1])
+m3.use_clamp = True
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.22; ramp.color_ramp.elements[1].position = 0.6
+Lk.new(m3.outputs["Value"], ramp.inputs["Fac"])
+mixs = N.new("ShaderNodeMixShader"); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
 Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
-wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 5.0; wn.inputs["Detail"].default_value = 14
-wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.55; Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"])
+# rain-pocked micro ripples on the water (fine bump only: the shape comes from the geometry)
+wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 9.0; wn.inputs["Detail"].default_value = 10
+wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.18; wb.inputs["Distance"].default_value = 0.05
+Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"]); Lk.new(wb.outputs["Normal"], foam.inputs["Normal"])
 sea.data.materials.append(ms)
-# the far sea beyond the simulated tiles
-bpy.ops.mesh.primitive_plane_add(size=20000, location=(0, 0, -0.6)); far = bpy.context.object; far.data.materials.append(ms)
+# the far sea beyond the grid
+bpy.ops.mesh.primitive_plane_add(size=20000, location=(0, 0, -1.2)); far = bpy.context.object; far.data.materials.append(ms)
 
 # spray: white volumes along the waterline on the camera side and at the bow
 def spray(x, length, h, dens):
