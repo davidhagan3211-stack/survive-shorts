@@ -127,6 +127,18 @@ def add(b, item, status):
     return sid
 
 
+ROOM_OFF = ("Story room suspended by the owner (2026-12-20): the first stories come in by hand (/script); "
+            "nothing is generated until the owner turns it back on (/bank room on).")
+
+
+def manual_script(b, title, text, by):
+    """An owner-submitted script (/script, owner 2026-12-20). Status 'manual': never picked by automatic production;
+    Claude turns it into storyboard + animation by hand and explains any change it makes."""
+    words = len(re.sub(r"\[[^\]]*\]", " ", text).split())
+    return add(b, {"title": title, "source": "owner", "by_owner": by, "words": words,
+                   "script": {"title": title, "narration": text}}, "manual"), words
+
+
 def reserve_ideas(c, n=5):
     """Approved reserve scripts, best first, shaped as studio ideas (listen.py offers these before generating)."""
     b = bank_of(c)
@@ -276,6 +288,9 @@ def _studio():
 def cmd_test(n, k):
     st = _studio()
     c = st.ch(st.store.load())
+    if bank_of(c).get("room_off"):
+        print(ROOM_OFF)
+        return 0
     res = session(ClaudeAI(max_turns=20, timeout=900), c, st.cfg, n, k)
     batch = f"b{time.strftime('%Y%m%d-%H%M', time.gmtime())}"
 
@@ -307,6 +322,9 @@ def cmd_replenish():
     c = st.ch(st.store.load())
     b = bank_of(c)
     cnt = counts(b)
+    if b.get("room_off"):
+        print(ROOM_OFF)
+        return 0
     if not b.get("auto_approve"):
         print("waiting for the owner to approve the first batch: no automatic replenishment yet")
         return 0

@@ -7,8 +7,8 @@
 name: c2-storyroom
 run-name: story room (${{ inputs.mode || 'replenish' }})
 on:
-  schedule:
-    - cron: "47 2 * * *"
+  # Nightly schedule DISABLED (owner 2026-12-20): the first 10 scripts come from the owner via /script.
+  # To restore: put back  schedule: - cron: "47 2 * * *"  and send /bank room on.
   workflow_dispatch:
     inputs:
       mode: {description: "test | replenish | status", default: "test"}

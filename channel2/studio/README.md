@@ -188,3 +188,6 @@ Tests:
 - `test_bot.py` (`test_iphone_connect`);
 - `e2e_webauth.py`: the real page in Chromium, with the relay intercepted or, with `--real`, ntfy.sh. Runs in
   `c2-studio-webauth-test.yml`.
+
+## Owner scripts (2026-12-20)
+`/script Title` + new line + the narration saves an owner script in the story bank (status `manual`, never produced automatically). `/script` = how to + list, `/script s21` = show one. `/bank room off|on` suspends/restarts the automatic story room (suspended since 2026-12-20).
