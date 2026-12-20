@@ -586,7 +586,7 @@
   "ideas-1797784530-45": {
    "id": "ideas-1797784530-45",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797784530,
    "slot": 1,
@@ -3173,6 +3173,246 @@
      "created": 1797785450,
      "slot": 1,
      "date": "2026-12-18"
+    },
+    "i148": {
+     "title": "He Tore Down the Beaver Dam. She Rebuilt It With His Shed.",
+     "hook": "\"Every morning, Bob broke the beaver dam. Every night, it was bigger.\" Frame 0: a man with an axe on a muddy pond bank, a fresh dam behind him made of sticks and one garden chair.",
+     "question": "Who will give up first: the man or the beaver?",
+     "concept": "Bob wants his stream back for fishing, so he smashes the dam at dawn. The beaver rebuilds overnight with whatever is nearest: day two, his fence; day three, his canoe; day four, his shed door; each time the dam is stronger and the pond is wider. Bob's axe, left on the bank, is wedged in as the final stone. By the end of the week the pond has risen to his porch, the garden is under water, and the dam is so high it holds up a rainbow of his stuff. In the last shot he is fishing off his kitchen steps, the best pond in the county.",
+     "why": "Engine 7 (nature turns the tables). Bob destroys because he wants fishing; beaver rebuilds with his stuff because it is closest; pond rises because dam is bigger; he fishes from the porch because the pond he wanted is now at his door. Ending: the beaver gave him the pond he wanted, in the worst way.",
+     "visuals": "Woodland pond, dam of fence slats, canoe and shed door, lodge, dawn mist. Moments: the axe gripped like a keystone; shed floating into the dam; man fishing from his own steps. Dawn light, morning mist.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 76,
+     "writer_score": 73,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 76,
+      "weaknesses": [],
+      "problems": [
+       "\"holds up a rainbow of his stuff\": confusing, meaningless imagery. Cut.",
+       "\"Bob wants his stream back for fishing\": the want is stated loosely, so the ending irony is not sharply earned. Make it one clear line.",
+       "\"day three, his canoe\": how a beaver carries a canoe and a shed door overnight is hard to believe. Show a gag of her dragging it.",
+       "\"Bob's axe, left on the bank, is wedged in as the final stone\": a good beat that should be the climax but is buried mid-paragraph."
+      ],
+      "salvageable": true,
+      "notes": "1) Cut the muddled 'rainbow of his stuff' line. 2) Plant that he wanted a pond for fishing so the ending is earned. 3) Add one beat where Bob nearly wins.",
+      "diagnosis": {
+       "attention_drop": "~25 s, once the pond reaches the house and the ending is in sight.",
+       "cut_lines": [
+        "\"so high it holds up a rainbow of his stuff\""
+       ],
+       "predictable": [
+        "The beaver wins.",
+        "Bob ends up with a pond."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The irony of getting the pond he wanted, at his door, rewards the wait."
+       },
+       "why_produce": "The strongest reversal of the batch, with clear escalation and a funny irony."
+      },
+      "reasons": {}
+     },
+     "id": "i148",
+     "status": "offered",
+     "created": 1797785776,
+     "slot": 1,
+     "date": "2026-12-20"
+    },
+    "i149": {
+     "title": "12 Eggs Went Down the Hill. One Reached the Bottom.",
+     "hook": "\"Twelve soapbox racers. Twelve eggs strapped on top. Only one rule: don't crack it.\" Frame 0: a hillside start ramp, a board with twelve egg icons, a red racer launching.",
+     "question": "Whose egg will survive to the finish line?",
+     "concept": "At the Hill Street derby each cart carries one egg in a helmet, and the scoreboard crosses off every cracked egg. The fast carts are first: one flips at the hay bale (egg 1 out), one jumps the ramp and lands hard (2 and 3), one is clipped by a goat (4). By the middle, five eggs are gone and the crowd screams at the leader. Little Jo, who sprayed her cart with foam padding and brakes down the whole hill so her egg rides like a pillow, rolls last and slow. The fast leader hits the final bump and loses the egg, and the scoreboard shows one egg left at the line: Jo's, because she was slowest all along.",
+     "why": "Engine 4 (race with visible score). Eggs crack because speed + bumps; the board shows it; Jo wins because slow + padding keeps the egg whole. Ending expected from the clearly stated rule, unexpected because the last cart looked like a loser.",
+     "visuals": "Steep village hill, soapbox carts (build), scoreboard of twelve eggs, hay bales, a goat. Moments: egg shell splatting in slow motion; goat head-butt; Jo's cart gliding past the wreckage. Bright summer day.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 72,
+     "writer_score": 76,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 72,
+      "weaknesses": [],
+      "problems": [
+       "\"rolls last and slow\": a viewer guesses at once that Jo wins. Disguise it, e.g. she is mocked or nearly disqualified.",
+       "\"one jumps the ramp and lands hard (2 and 3)\": one cart cracking two eggs breaks the one-egg-per-cart rule.",
+       "\"sprayed her cart with foam padding and brakes down the whole hill\": told, not shown. Plant it in a visible prep shot.",
+       "\"The fast leader hits the final bump and loses the egg\": a bump at the finish is arbitrary. Plant it earlier."
+      ],
+      "salvageable": true,
+      "notes": "1) Hide that Jo wins by making her look hopeless early. 2) Show her padding as a gag, not explain it. 3) Keep the fast leader as the foil for the final twist.",
+      "diagnosis": {
+       "attention_drop": "~22 s, when Jo pulls ahead and the result is obvious.",
+       "cut_lines": [
+        "\"By the middle, five eggs are gone and the crowd screams at the leader.\""
+       ],
+       "predictable": [
+        "The slow, careful cart wins."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "A clean, expected-but-earned reversal."
+       },
+       "why_produce": "A clear, funny race with a visual scoreboard; the best structure of the batch if the winner is better hidden."
+      },
+      "reasons": {}
+     },
+     "id": "i149",
+     "status": "offered",
+     "created": 1797785776,
+     "slot": 1,
+     "date": "2026-12-20"
+    },
+    "i150": {
+     "title": "The Lawnmower Wouldn't Stop. It Drove Into the Corn Maze.",
+     "hook": "\"His mower's throttle got stuck. His niece was lost in the maze.\" Frame 0: a man clinging to a roaring ride-on mower at a corn maze gate, a kid's red hat visible far inside.",
+     "question": "Can a mower that won't stop reach the lost girl before dark?",
+     "concept": "On a farm's corn-maze day, the throttle on Dan's ride-on mower jams wide open just as a search team announces the little girl is missing and sunset is in 40 minutes. Because the mower can't stop, he stops steering around and drives through the maze: each wall of corn flies into mulch, cutting one straight line. By five o'clock the mower has smashed through a fake haunted barn and a hay-bale tunnel; by six the line points toward the maze centre where a red hat is waving. He bursts into the middle, the girl catches the mower's steering bar, and he finally kills it by driving into the pond.",
+     "why": "Engine 8 (machine doing what it was never meant to). Mower runs because throttle sticks; corn flies because blades; line points at centre because he aims it; he stops because the pond kills the engine. Ending reuses the unstoppable fault as the solution, logical and surprising.",
+     "visuals": "Golden cornfield, maze with signs, ride-on mower (CC0), haunted barn, pond. Moments: mower bursting through corn in a spray of husks; a chicken riding on the bonnet; hat waving at the centre. Late sunset light.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 70,
+     "writer_score": 75,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 70,
+      "weaknesses": [],
+      "problems": [
+       "\"the throttle on Dan's ride-on mower jams wide open\": why can't he turn it off or jump? Say the key is stuck and the brakes burnt out.",
+       "\"he stops steering around and drives through the maze\": needs a reason he knows where the centre is.",
+       "\"by five o'clock... by six\": the sunset clock is stated, not shown as pressure.",
+       "\"the girl catches the mower's steering bar\": how a child holds a runaway mower is unclear."
+      ],
+      "salvageable": true,
+      "notes": "1) Explain why he cannot bail out. 2) Plant that the red hat marks the girl's position. 3) Plant the pond early.",
+      "diagnosis": {
+       "attention_drop": "~28 s, the 'bursts into the middle' stretch if the pond was not planted.",
+       "cut_lines": [
+        "\"by five o'clock the mower has smashed through\""
+       ],
+       "predictable": [
+        "He reaches the girl.",
+        "The pond stops the mower."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Reusing the fault as the solution is neat if the pond is planted."
+       },
+       "why_produce": "A kinetic, high-stakes comedy with a good reuse of the problem."
+      },
+      "reasons": {
+       "logic": "Why can't he jump off or kill the engine? How he knows the girl is at the centre is unclear."
+      }
+     },
+     "id": "i150",
+     "status": "offered",
+     "created": 1797785776,
+     "slot": 1,
+     "date": "2026-12-20"
+    },
+    "i151": {
+     "title": "Every Morning the Statue Wore a Different Hat",
+     "hook": "\"On Monday the statue wore a fisherman's cap. On Tuesday, a chef's hat.\" Frame 0: a bronze statue in a town square wearing a bright yellow hard hat, a girl pointing at it.",
+     "question": "Who is changing the statue's hat every night?",
+     "concept": "Mina, who feeds peanuts to the park crows every day, notices a new hat on the statue each morning and tries to catch the culprit. Clues: tiny muddy claw prints on the bronze, a black feather in the hat, hats growing larger daily (fisherman's cap, chef's hat, police cap, a bride's veil). Everyone blames pranksters. On Friday, Mina waits up all night: a flock of crows lowers the missing straw hat she lost at the lake last summer and sets it on the statue's head beside her bag of peanuts. The crows were paying her back for every peanut.",
+     "why": "Engine 6 (fair mystery). Hats appear because crows carry them because Mina feeds them peanuts (planted at 6 s) because crows return gifts. The ending is fair (claw prints, feathers, peanuts) and surprising (not a prankster, a thank-you).",
+     "visuals": "Town square at dawn, bronze statue, flock of crows (CC0 animated), assorted hats, peanut bag. Moments: tiny claw prints on the statue; crows flapping with a veil; Mina's old straw hat arriving. Golden dawn light, night stakeout.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 69,
+     "writer_score": 77,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 69,
+      "weaknesses": [
+       "stakes"
+      ],
+      "problems": [
+       "\"Everyone blames pranksters\": generic and adds nothing. Give them a concrete suspect.",
+       "\"the missing straw hat she lost at the lake last summer\": plant its loss early or it feels like a coincidence.",
+       "\"the crows were paying her back for every peanut\": told, not shown. Show the crow lining up with the peanut.",
+       "\"tiny muddy claw prints... black feather\": the clues give the crows away too early."
+      ],
+      "salvageable": true,
+      "notes": "1) Raise stakes: the town plans to remove the statue. 2) Hold back the crow clues so the reveal surprises. 3) Show where the hats come from.",
+      "diagnosis": {
+       "attention_drop": "~20 s, the clue-listing with no pressure.",
+       "cut_lines": [
+        "\"Everyone blames pranksters.\""
+       ],
+       "predictable": [
+        "Crows did it, from claw prints and feathers."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The warm 'gift returned' lands, with her old hat as proof."
+       },
+       "why_produce": "A gentle, charming mystery with a fair solution; it needs a clock."
+      },
+      "reasons": {
+       "stakes": "Nothing is at risk; it is pure curiosity."
+      }
+     },
+     "id": "i151",
+     "status": "offered",
+     "created": 1797785776,
+     "slot": 1,
+     "date": "2026-12-20"
+    },
+    "i152": {
+     "title": "Every Jump Made the Bouncy Castle Taller",
+     "hook": "\"On Saturday, Tess built a bouncy castle that grew every time someone jumped.\" Frame 0: a backyard castle already twice the house height, six kids mid-bounce, a tape measure on a pole.",
+     "question": "Will the castle reach 10 metres for the record before it drifts into the power lines?",
+     "concept": "Tess rigs a foot-pump under the floor of her backyard castle so each bounce pushes air in. The rule she paints on a sign: the castle must stand 10 m tall for the town record, and the judge arrives at 4. Because each jump pumps air, the kids bounce harder: by noon it clears the fence, by two the roof, by three it leans over the neighbour's washing line and a crosswind bends it toward the power cables with kids on top. Stopping jumping would deflate it but lose the record; the smallest girl crawls up the wobbling wall with a party-hat pin and pops the roof valve exactly as the judge's tape touches 10.01 m, and the whole castle sags gently down with everyone safe.",
+     "why": "Engine 1 (invention that works too well). The castle grows because jumps pump air because Tess wired the pump because she wants the record; it leans because it is tall because wind catches it; the pin works because the roof valve was planted at 6 s. Ending is logical (the pin she wore all day) and surprising (the pop is the record moment, not the failure).",
+     "visuals": "Sunny suburban backyard, inflatable castle (build/CC0), tape-measure pole, power-line pylon, washing line. Moments: castle shadow swallowing the shed; kids dwarfed on a wobbling tower; hat-pin popping the valve in slow-mo. Bright afternoon, rising wind.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 67,
+     "writer_score": 78,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 67,
+      "weaknesses": [],
+      "problems": [
+       "\"Tess rigs a foot-pump under the floor\": viewers ask how a foot-pump inflates a tower. Show a simple visible mechanism such as bellows under each bounce.",
+       "\"the smallest girl crawls up the wobbling wall with a party-hat pin\": why does a small child climb a leaning tower instead of kids on top coming down? Put her on the roof from the start.",
+       "\"exactly as the judge's tape touches 10.01 m\": too convenient. Let the cables force the pop, with the record only just made.",
+       "\"by noon... by two... by three\" with the judge at 4: the clock is vague, so use a visible countdown."
+      ],
+      "salvageable": true,
+      "notes": "1) Plant the hat pin early as a danger or joke. 2) Give the power-line threat a hard clock. 3) Show one simple visible pump mechanism.",
+      "diagnosis": {
+       "attention_drop": "~18 s, the 'by two the roof, by three the washing line' stretch: more of the same growth with no new danger.",
+       "cut_lines": [
+        "\"it leans over the neighbour's washing line\""
+       ],
+       "predictable": [
+        "The castle gets too big.",
+        "Something small pops it."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The pop being the record moment is a fair twist, though the soft landing lacks a punch."
+       },
+       "why_produce": "A clean, visual invention-too-well story with a decent twist; it needs a sharper clock."
+      },
+      "reasons": {
+       "logic": "'a foot-pump under the floor' inflating a house-tall castle is hand-wavy; the pop landing exactly at 10.01 m is too convenient."
+      }
+     },
+     "id": "i152",
+     "status": "offered",
+     "created": 1797785776,
+     "slot": 1,
+     "date": "2026-12-20"
     }
    },
    "batches": [
@@ -3569,6 +3809,21 @@
      "slot": 1,
      "date": "2026-12-18",
      "closed": "skip"
+    },
+    {
+     "id": "ideas-1797784530-45",
+     "ids": [
+      "i148",
+      "i149",
+      "i150",
+      "i151",
+      "i152"
+     ],
+     "at": 1797785776,
+     "reason": "daily",
+     "sent_at": 1797785776,
+     "slot": 1,
+     "date": "2026-12-20"
     }
    ],
    "episodes": {
@@ -8356,7 +8611,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-20",
-   "counter": 147,
+   "counter": 152,
    "ledger": [
     {
      "ep": "ep12",
