@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-20 Owner: deploy the ATW slot fix (7b9dc18 -> main 81d14cb); Roblox keeps public uploads at 08:00 + 16:00, narrator/characters/animation/story unchanged.
 - 2026-12-20 Owner: PAUSE automatic Stick Happens ideas/production/public uploads until the owner approves the sinking demo + new creative direction; development continues; full 9-s opening render authorised ($0, private Telegram); 21:30 text-only story-room test kept; Roblox keeps running normally.
 - 2026-12-20 Owner: Stick Happens narrator pgrhW9hvofgPx5pRzLWM approved for deploy (main c72a279); ATW narrator unchanged.
 - 2026-12-20 Sinking ship render route: Blender Cycles on free GitHub runners + flat stickfig cards; narration paced with pauses (no speed/pitch change).
