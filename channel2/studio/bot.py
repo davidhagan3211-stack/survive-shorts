@@ -503,6 +503,10 @@ class Studio:
         def f(st, c, out):
             out.clear()
             b = storyroom.bank_of(c)
+            if act == "room" and ids and ids[0].lower() in ("on", "off"):
+                b["room_off"] = ids[0].lower() == "off"
+                out.append(("send", "⏸ " + storyroom.ROOM_OFF if b["room_off"] else
+                            "▶️ Story room back on: the next test/replenish batch may run.", None))
             if act in ("approve", "reject") and ids:
                 done, bad = [], []
                 for i in ids:
@@ -527,9 +531,45 @@ class Studio:
                                 f"{storyroom.TARGET_SCRIPTS}), {cnt.get('review', 0)} waiting for you, "
                                 f"{cnt.get('concept', 0)} unused concepts (target {storyroom.TARGET_CONCEPTS}), "
                                 f"{cnt.get('used', 0)} used, {cnt.get('rejected', 0)} rejected."
+                                + f" {storyroom.counts(b).get('manual', 0)} submitted by you (/script)."
+                                + (" Story room SUSPENDED (/bank room on to restart)." if b.get("room_off") else "")
                                 + ("" if b.get("auto_approve") else " Automatic use starts once you approve the first batch."),
                         None))
         self.txn(f, f"studio: bank {act} {' '.join(ids)}".strip())
+
+    def cmd_script(self, arg):
+        """Manual script submission (owner 2026-12-20): '/script Title' + new line + the narration. Saved in the story
+        bank as 'manual' (never auto-produced); Claude turns it into storyboard + animation and explains any change.
+        /script = how to + the submitted list; /script s21 = show one."""
+        import storyroom
+        lines = [x for x in arg.splitlines()]
+        first = lines[0].strip() if lines else ""
+
+        def f(st, c, out):
+            out.clear()
+            b = storyroom.bank_of(c)
+            mine = [x for x in b["items"].values() if x.get("source") == "owner"]
+            if first and len(lines) == 1 and first in b["items"] and b["items"][first].get("source") == "owner":
+                x = b["items"][first]
+                out.append(("send", f"📝 {x['id']} \"{x['title']}\" ({x.get('words')} words)\n\n{x['script']['narration']}",
+                            None))
+                return
+            body = "\n".join(lines[1:]).strip()
+            if not first or not body:
+                out.append(("send", "📝 Send a script like this (one message):\n/script The title\nThe narration, "
+                                    "exactly as it should be spoken. Optional [tense] style voice tags.\n\n"
+                                    "It is saved in the story bank as yours (never produced automatically). Claude "
+                                    "turns it into storyboard and animation and explains any change before making it."
+                            + ("\n\nSubmitted: " + ", ".join(f"{x['id']} {x['title'][:30]}" for x in mine)
+                               if mine else ""), None))
+                return
+            sid, words = storyroom.manual_script(b, first[:120], body, int(self.clock()))
+            secs = round(words / 155 * 60)
+            out.append(("send", f"📝 Saved as {sid}: \"{first[:120]}\", {words} words, about {secs} s at the "
+                                f"narrator's natural pace. Production stays paused; nothing is voiced, rendered or "
+                                f"published without you." + ("" if 120 <= words <= 175 else
+                                                              " Note: 55-65 s needs about 140-165 words."), None))
+        self.txn(f, "studio: owner script")
 
     def cmd_costs(self, _):
         c = self.ch(self.store.load())

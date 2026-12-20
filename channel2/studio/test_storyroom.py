@@ -145,3 +145,21 @@ assert "comedy (80%) beats mystery (50%)" in audience.report(many), audience.rep
 assert "No data yet" in audience.report({"episodes": {}})
 print("audience ok")
 print("story room ALL OK")
+
+# ---- owner route (2026-12-20): /script submission + the story room switch
+s, tg, disp, clock = setup()
+msg(s, "/script")
+assert "Send a script like this" in tg.last()[0]
+msg(s, "/script The Last Lift\n[tense] You are stuck in a lift. The cable snaps.\nThen it stops.")
+assert "Saved as s1" in tg.last()[0] and "12 words" in tg.last()[0], tg.last()
+b = R.bank_of(s.ch(s.store.load()))
+x = b["items"]["s1"]
+assert x["status"] == "manual" and x["source"] == "owner" and x["words"] == 12 and "[tense]" in x["script"]["narration"]
+assert R.reserve_ideas(s.ch(s.store.load())) == [], "owner scripts are never auto-produced"
+msg(s, "/script s1")
+assert "The Last Lift" in tg.last()[0] and "cable snaps" in tg.last()[0]
+msg(s, "/bank room off")
+assert R.bank_of(s.ch(s.store.load()))["room_off"] and "SUSPENDED" in tg.last()[0] and "1 submitted" in tg.last()[0]
+msg(s, "/bank room on")
+assert not R.bank_of(s.ch(s.store.load()))["room_off"]
+print("owner script route ok")

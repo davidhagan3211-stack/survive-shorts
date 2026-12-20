@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-20 Owner: SUSPEND automatic story generation + nightly story-room batches (state storybank.room_off=true, set 22:07; /bank room on|off). The first 10 stories/scripts/hooks/endings come from the owner (written with ChatGPT) via Telegram /script; Claude only translates approved scripts into visual storytelling, never lowers standards, never rewrites an approved story without explaining why first. Bank + all 20 rejection reports preserved. Automation returns only after a proven standard + real retention data.
 - 2026-12-20 Owner: opening 64/100 not approved; KEEP hybrid renderer, stickmen, captions, narrator; IMPROVE environments, movement, lighting, water; make a full 55-65 s story (script + storyboard first, honest scoring); SH automation stays paused; private Telegram delivery only.
 - 2026-12-20 Owner: deploy the ATW slot fix (7b9dc18 -> main 81d14cb); Roblox keeps public uploads at 08:00 + 16:00, narrator/characters/animation/story unchanged.
 - 2026-12-20 Owner: PAUSE automatic Stick Happens ideas/production/public uploads until the owner approves the sinking demo + new creative direction; development continues; full 9-s opening render authorised ($0, private Telegram); 21:30 text-only story-room test kept; Roblox keeps running normally.
