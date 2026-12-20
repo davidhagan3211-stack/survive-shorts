@@ -2980,7 +2980,7 @@
       }
      },
      "id": "i143",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797785450,
      "slot": 1,
      "date": "2026-12-18"
@@ -3024,7 +3024,7 @@
       "reasons": {}
      },
      "id": "i144",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797785450,
      "slot": 1,
      "date": "2026-12-18"
@@ -3072,7 +3072,7 @@
       }
      },
      "id": "i145",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797785450,
      "slot": 1,
      "date": "2026-12-18"
@@ -3120,7 +3120,7 @@
       }
      },
      "id": "i146",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797785450,
      "slot": 1,
      "date": "2026-12-18"
@@ -3169,7 +3169,7 @@
       }
      },
      "id": "i147",
-     "status": "offered",
+     "status": "skipped",
      "created": 1797785450,
      "slot": 1,
      "date": "2026-12-18"
@@ -3567,7 +3567,8 @@
      "reason": "daily",
      "sent_at": 1797785451,
      "slot": 1,
-     "date": "2026-12-18"
+     "date": "2026-12-18",
+     "closed": "skip"
     }
    ],
    "episodes": {
