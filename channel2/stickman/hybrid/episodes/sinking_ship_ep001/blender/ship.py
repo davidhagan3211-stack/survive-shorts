@@ -232,7 +232,7 @@ band.scale = ((mx.x - mn.x) * 0.84, B * 1.004, 2.2); band.data.materials.append(
 for i in range(9):
     lx = mn.x + 25 + i * (mx.x - mn.x - 50) / 8
     bpy.ops.object.light_add(type="POINT", location=(lx, mn.y - 2.5, z_wl + 0.32 * H)); l = bpy.context.object
-    l.data.energy = 25000; l.data.color = (1.0, 0.72, 0.42); l.data.shadow_soft_size = 1.5; details.append(l)
+    l.data.energy = 12000; l.data.color = (1.0, 0.72, 0.42); l.data.shadow_soft_size = 1.5; details.append(l)
 bpy.ops.object.light_add(type="AREA", location=(0, mn.y - 6, z_wl + 0.45 * H)); al = bpy.context.object
 al.data.shape = "RECTANGLE"; al.data.size = (mx.x - mn.x) * 0.8; al.data.size_y = 0.3 * H; al.data.energy = 0.0
 al.data.color = (1.0, 0.7, 0.45); al.rotation_euler = (math.radians(-90), 0, 0); details.append(al)   # faces -y (out to sea)
@@ -248,7 +248,7 @@ def side_at(x, z):   # the real hull side (after scale + heel), by ray casting f
     return loc if hit else Vector((x, mn.y, z))
 if A["view"] == "hero":       # low near the water, close to the hull ahead of midships, looking up along it
     s0 = side_at(mx.x - 70, 8); s1 = side_at(mx.x - 150, 0.6 * H)
-    CAMLOC = (s0.x + 25, s0.y - 30, 2.6); look = Vector((s1.x, s1.y, s1.z)); LENS = 18
+    CAMLOC = (s0.x + 25, s0.y - 30, 4.2); look = Vector((s1.x, s1.y, s1.z)); LENS = 18
     print("hero camera", CAMLOC, "hull side y", round(s0.y, 1), "look", tuple(round(v, 1) for v in look))
 else:                         # broadside from the stern quarter, the whole liner heeling in the storm
     s0 = side_at(0, 10); CAMLOC = (mn.x + 20, s0.y - 130, 7); look = Vector((20, s0.y, 0.34 * H)); LENS = 18
@@ -278,14 +278,14 @@ def ocean_mod(name, res, size, scale, chop, wind, align, seed, foam):
     o.wave_direction = math.radians(110); o.damping = 0.3; o.random_seed = seed
     o.time = 4.0 + int(A["frame"]) / 24.0; o.use_normals = False
     if foam:
-        o.use_foam = True; o.foam_layer_name = "foam"; o.foam_coverage = 0.35
+        o.use_foam = True; o.foam_layer_name = "foam"; o.foam_coverage = 0.7
     try:
         o.spectrum = "JONSWAP"; o.fetch_jonswap = 120 if size > 300 else 40
     except Exception:
         pass
     return o
-ocean_mod("swell", 12, 520, 1.6, 0.55, 30, 0.55, 7, False)
-ocean_mod("chop", 20, 90, 0.9, 0.85, 22, 0.25, 3, True)
+ocean_mod("swell", 12, 420, 3.4, 0.7, 34, 0.55, 7, False)
+ocean_mod("chop", 20, 70, 1.5, 0.95, 26, 0.25, 3, True)
 # hull waterline (camera side, after the heel): white water where the sea slams into the ship
 HY = side_at((mn.x + mx.x) / 2, 0.8).y
 print("sea grid", NA * NR, "verts; hull waterline y", round(HY, 1))
@@ -293,7 +293,7 @@ print("sea grid", NA * NR, "verts; hull waterline y", round(HY, 1))
 ms = bpy.data.materials.new("sea"); ms.use_nodes = True; N = ms.node_tree.nodes; Lk = ms.node_tree.links; N.clear()
 out = N.new("ShaderNodeOutputMaterial")
 wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.006, 0.03, 0.038, 1)
-wat.inputs["Roughness"].default_value = 0.12; wat.inputs["IOR"].default_value = 1.33
+wat.inputs["Roughness"].default_value = 0.2; wat.inputs["IOR"].default_value = 1.33
 try:   # light glowing through thin crests (cheap stand-in for subsurface scatter)
     wat.inputs["Subsurface Weight"].default_value = 0.15; wat.inputs["Subsurface Radius"].default_value = (0.2, 0.6, 0.5)
 except KeyError:
@@ -312,14 +312,15 @@ lr.inputs["To Min"].default_value = 1.0; lr.inputs["To Max"].default_value = 0.3
 tex = N.new("ShaderNodeMath"); tex.operation = "MULTIPLY"; Lk.new(st.outputs["Fac"], tex.inputs[0]); Lk.new(lr.outputs["Result"], tex.inputs[1])
 # where: the ocean's own breaking-wave foam + crest height + near the hull
 attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
-crest = N.new("ShaderNodeMapRange"); crest.inputs["From Min"].default_value = 1.3; crest.inputs["From Max"].default_value = 3.2; Lk.new(gs.outputs["Z"], crest.inputs["Value"])
-hull = N.new("ShaderNodeMapRange"); hull.inputs["From Min"].default_value = HY - 16; hull.inputs["From Max"].default_value = HY - 1
+crest = N.new("ShaderNodeMapRange"); crest.inputs["From Min"].default_value = 1.6; crest.inputs["From Max"].default_value = 4.5; Lk.new(gs.outputs["Z"], crest.inputs["Value"])
+hull = N.new("ShaderNodeMapRange"); hull.inputs["From Min"].default_value = HY - 22; hull.inputs["From Max"].default_value = HY - 2
 Lk.new(gs.outputs["Y"], hull.inputs["Value"])
 m1 = N.new("ShaderNodeMath"); m1.operation = "MAXIMUM"; Lk.new(attr.outputs["Fac"], m1.inputs[0]); Lk.new(crest.outputs["Result"], m1.inputs[1])
 m2 = N.new("ShaderNodeMath"); m2.operation = "MAXIMUM"; Lk.new(m1.outputs["Value"], m2.inputs[0]); Lk.new(hull.outputs["Result"], m2.inputs[1])
-m3 = N.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; Lk.new(m2.outputs["Value"], m3.inputs[0]); Lk.new(tex.outputs["Value"], m3.inputs[1])
+tx2 = N.new("ShaderNodeMath"); tx2.operation = "ADD"; tx2.inputs[1].default_value = 0.45; Lk.new(tex.outputs["Value"], tx2.inputs[0])
+m3 = N.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; Lk.new(m2.outputs["Value"], m3.inputs[0]); Lk.new(tx2.outputs["Value"], m3.inputs[1])
 m3.use_clamp = True
-ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.22; ramp.color_ramp.elements[1].position = 0.6
+ramp = N.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.42; ramp.color_ramp.elements[1].position = 0.8
 Lk.new(m3.outputs["Value"], ramp.inputs["Fac"])
 mixs = N.new("ShaderNodeMixShader"); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
 Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
