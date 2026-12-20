@@ -549,7 +549,7 @@
   "ideas-1797516002-42": {
    "id": "ideas-1797516002-42",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797516002,
    "slot": 1,
@@ -2400,6 +2400,280 @@
      "created": 1797784720,
      "slot": 0,
      "date": "2026-12-17"
+    },
+    "i133": {
+     "title": "The Crab Rolled Her Suitcase Back Into the Sea",
+     "hook": "\"A crab stole a suitcase from a hotel beach, and the tide was going out.\" Frame 0: a big crab dragging a red suitcase across the sand while a sleeping tourist reaches in his sleep.",
+     "question": "Will the crab get the suitcase to the sea before the tourist wakes?",
+     "concept": "Rule: the tide returns at six, and the crab's home is a shell at the water's edge. The crab hauls the suitcase to make a new home, because it is the right size. A tourist wakes and chases, but the suitcase is slippery and the crab rolls it down a dune. A gull steals the lid, so the crab uses it as a sled. By five the tourist is chasing a suitcase down the beach with the crab riding on top like a captain. The wave arrives and carries the suitcase out to sea, and the tourist is left holding only a sock. The crab sits inside, with a tiny sock flag.",
+     "why": "Engine 7, nature turning the tables. Crab wants a home because her shell is too small, because the case is the right size, because the tourist chases her, so she uses a dune and a sled, so the tide takes the case. Logical (tides rise) and surprising (the crab wins).",
+     "visuals": "A hotel beach, dunes, a tide line, gulls. Three moments: the suitcase tumbling down a dune, the crab steering with its claw, the wave lifting the suitcase. Bright noon sun, orange sunset.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 64,
+     "question_dummy": "",
+     "writer_score": 62,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 64,
+      "weaknesses": [],
+      "problems": [
+       "\"A tourist wakes and chases, but the suitcase is slippery and the crab rolls it down a dune\": the chase has no tension if the tourist can simply outrun a crab.",
+       "\"A gull steals the lid, so the crab uses it as a sled\": an unplanted gull is a convenient event, and then a suitcase without a lid is no home.",
+       "\"the tourist is left holding only a sock\": it has no planting; where did the sock come from?",
+       "\"Rule: the tide returns at six\": a viewer will ask if the crab knows it; show that it is the plan."
+      ],
+      "salvageable": true,
+      "notes": "1) Give the tourist something to lose (his passport inside). 2) Plant the crab's too-small shell in frame 0. 3) Cut 'the lid becomes a sled' if it slows the pace.",
+      "diagnosis": {
+       "attention_drop": "~18 s at the gull stealing the lid: it adds a random obstacle.",
+       "cut_lines": [
+        "A gull steals the lid, so the crab uses it as a sled."
+       ],
+       "predictable": [
+        "The tide takes the case."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "The crab winning is a delightful reversal."
+       },
+       "why_produce": "The most complete pitch: simple, funny, with a clean visual win."
+      },
+      "reasons": {}
+     },
+     "id": "i133",
+     "status": "offered",
+     "created": 1797784841,
+     "slot": 1,
+     "date": "2026-12-17"
+    },
+    "i134": {
+     "title": "One Boy, One Bridge of Ice Cubes, One Hot Sun",
+     "hook": "\"At nine a.m. a boy started building a bridge out of ice cubes.\" Frame 0: a boy on a frozen riverbank placing an ice cube on a gap of dark water, a wide gap, a bright sun rising.",
+     "question": "Will the ice bridge hold until the race ends?",
+     "concept": "Max must cross a 20-metre stream to reach the finish of a school race before the others run round by the long road. Rule: ice holds until the sun reaches it. He freezes cubes in a cooler truck and lays them down as a floating bridge, because ice floats and locks together when wet. Time jumps: by ten the bridge is halfway, by noon the rivals are sprinting round the long road, and by one the sun makes the ice sag. Max runs across with the middle melting behind him, each step dropping a cube into the water. He crosses first and leaps the finish line as the last cube melts, and the bridge vanishes entirely. The rivals arrive and find a plain stream with no way across, and ask how he did it.",
+     "why": "Engine 4, a race with a visible clock. He wants to win because the shortcut is shorter, because ice floats, because the sun melts it, so he must cross before noon, so the bridge exists only for him. The ending is logical (ice melts) and surprising (no evidence is left).",
+     "visuals": "A cold river valley, a school sports field with a finish tape, an ice-cube cooler truck. Three moments: ice cubes snapping together, the sagging middle with water pouring over, the last cube melting under his heel. Dawn mist, bright midday sun.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 62,
+     "question_dummy": "",
+     "writer_score": 74,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic",
+       "clarity"
+      ],
+      "score": 62,
+      "weaknesses": [],
+      "problems": [
+       "\"by ten the bridge is halfway, by noon the rivals are sprinting round the long road, and by one the sun makes the ice sag\": a bridge started at 9 would have melted at the near end by 1; the clock contradicts itself.",
+       "\"locks together when wet\": why would cubes do that? It sounds like a made-up rule; show a first-act test instead.",
+       "\"a 20-metre stream\": why not wade or jump across? One line of why (cold, deep, rapids) is needed.",
+       "\"The rivals arrive and find a plain stream\": the viewer expects proof of his win; say whether Max actually won."
+      ],
+      "salvageable": true,
+      "notes": "1) Compress the timeline to minutes so the melting is felt. 2) Explain why cubes (no boats or planks) with one line. 3) Plant the vanishing evidence early, e.g. a teacher doubting him.",
+      "diagnosis": {
+       "attention_drop": "~12 s during 'by ten the bridge is halfway': time jumps with no incident.",
+       "cut_lines": [
+        "He freezes cubes in a cooler truck and lays them down as a floating bridge."
+       ],
+       "predictable": [
+        "The ice melts as he runs.",
+        "He barely makes it."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "No evidence left is a witty cap, if the win is clear."
+       },
+       "why_produce": "A great visual clock and a clean ending, only the timeline needs fixing."
+      },
+      "reasons": {
+       "logic": "A bridge laid from 9 to 1 would be melted at its start long before the end; rivals running the 'long road' take 4 hours?",
+       "clarity": "The cooler truck and the 'ice locks together when wet' rules are fiddly; why not just freeze a block?"
+      }
+     },
+     "id": "i134",
+     "status": "offered",
+     "created": 1797784841,
+     "slot": 1,
+     "date": "2026-12-17"
+    },
+    "i135": {
+     "title": "The Last Train Had 90 Seconds to Reach the Station",
+     "hook": "\"The train had ninety seconds to reach the station, and the bridge was on fire.\" Frame 0: a train on a wooden bridge, flames at the far end, a stopwatch on screen.",
+     "question": "Will the train reach the station before the bridge falls?",
+     "concept": "A driver has 90 seconds because the wooden bridge burns through at the end of the minute and a half. The train needs to cross, but the brakes would lock. Her conductor throws coal from the tender to cut weight, because lighter trains cross faster. The carriages are uncoupled one by one, and each rolls to safety on a side track. The engine crosses with one second left and stops at the station. The bridge collapses. The very last carriage, uncoupled earlier, rolls back and stops on the platform right behind her.",
+     "why": "Engine 9, a rescue against a clock. The train must cross because the bridge burns, because weight slows it, so they drop weight, so the carriages roll off, so the last one arrives. The ending is logical (gravity and the slope) and surprising.",
+     "visuals": "A wooden trestle bridge on fire, a steam train, a small station. Three moments: a carriage rolling free alone, coal flying off the tender, the bridge collapsing as the stopwatch hits zero. Orange fire light, dusk.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 55,
+     "question_dummy": "",
+     "writer_score": 65,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic",
+       "clarity"
+      ],
+      "score": 55,
+      "weaknesses": [
+       "payoff"
+      ],
+      "problems": [
+       "\"the brakes would lock\": the line is nonsense, so what does it have to do with the plan?",
+       "\"Her conductor throws coal from the tender to cut weight, because lighter trains cross faster\": a steam train needs coal to move; this reads as wrong.",
+       "\"each rolls to safety on a side track\": a side track on a wooden trestle? Where are the passengers?",
+       "\"rolls back and stops on the platform right behind her\": a carriage cannot roll uphill backwards onto the platform past the collapsing bridge.",
+       "\"crosses with one second left\": the 90-s limit is arbitrary: why does the bridge burn through at exactly 90 s?"
+      ],
+      "salvageable": true,
+      "notes": "1) Fix the physics: carriages dropping weight must be explained by a slope. 2) Replace the roll-back with a cleaner ending. 3) Plant the passengers and why the brakes fail.",
+      "diagnosis": {
+       "attention_drop": "~18 s at the coal and uncoupling lines: the physics no longer holds.",
+       "cut_lines": [
+        "the brakes would lock"
+       ],
+       "predictable": [
+        "She crosses with one second left."
+       ],
+       "ending_rewards": {
+        "ok": false,
+        "note": "The twist is muddled and physically dubious."
+       },
+       "why_produce": "A strong premise with a broken middle, which is fixable."
+      },
+      "reasons": {
+       "logic": "Throwing coal to go faster and uncoupling carriages 'to safety' on a bridge don't add up; the last carriage rolling back to the platform contradicts the collapse.",
+       "payoff": "The carriage rolling back is confusing, and in-bound physics is hand-waved.",
+       "clarity": "Where are the carriages going, and who is in them?"
+      }
+     },
+     "id": "i135",
+     "status": "offered",
+     "created": 1797784841,
+     "slot": 1,
+     "date": "2026-12-17"
+    },
+    "i136": {
+     "title": "The Museum Mummy Was Missing a Sandwich, Not a Curse",
+     "hook": "\"On Monday the mummy moved. By Wednesday, it had moved again.\" Frame 0: a museum hall at night, a mummy case now two metres from its plinth, a guard staring in shock.",
+     "question": "Who is moving the mummy every night?",
+     "concept": "A night guard sees the mummy case move a little each night, always toward the staff room. Clue one: a trail of crumbs. Clue two: a cleaner's trolley has a squeaky wheel that stops at the case. Clue three: the case is on rollers for cleaning. Everyone says it is a curse. The guard sets a trap of flour on the floor and finds tiny footprints. A mouse family lives in the case and is pushing it, since each night it smells the sandwich in the staff room fridge. The ending: the mice push the case into the staff room, open the fridge, and the guard realises the sandwich was his own.",
+     "why": "Engine 6, a fair mystery. The case moves because a mouse pushes it, because rollers make it easy, because the sandwich smells, so the case ends at the fridge. Clues are planted; the answer is small and surprising.",
+     "visuals": "A dim museum hall, a mummy case on rollers, a staff room. Three moments: the case sliding on its own, flour footprints, mice pushing in a line. Blue moonlight through high windows.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 55,
+     "question_dummy": "",
+     "writer_score": 63,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 55,
+      "weaknesses": [
+       "stakes",
+       "escalation"
+      ],
+      "problems": [
+       "\"Clue two: a cleaner's trolley has a squeaky wheel that stops at the case\": this clue goes nowhere, and a red herring needs a pay-off.",
+       "\"mice family ... pushing it\": a tiny mouse cannot push a case, so the 'rollers' clue must show it.",
+       "\"the guard realises the sandwich was his own\": the guard never mentions his lunch before.",
+       "No stakes: nobody loses anything while the mummy moves.",
+       "\"The ending: the mice push the case into the staff room, open the fridge\": mice opening a fridge is a leap; show a gap."
+      ],
+      "salvageable": true,
+      "notes": "1) Plant the guard's sandwich in scene one. 2) Add a stake, e.g. he will be fired. 3) Cut the cleaner's trolley clue.",
+      "diagnosis": {
+       "attention_drop": "~15 s during the clue list: it plays as a catalogue.",
+       "cut_lines": [
+        "Clue two: a cleaner's trolley has a squeaky wheel that stops at the case."
+       ],
+       "predictable": [
+        "It is animals after food."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Funny only if the sandwich is planted."
+       },
+       "why_produce": "A cute mystery with a decent button, if clues and stakes are fixed."
+      },
+      "reasons": {
+       "stakes": "Nobody is in danger; the 'curse' is just talk.",
+       "logic": "Mice pushing a heavy case on rollers is strained, and 'the sandwich was his own' is unplanted.",
+       "escalation": "It moves a bit each night, and little grows."
+      }
+     },
+     "id": "i136",
+     "status": "offered",
+     "created": 1797784841,
+     "slot": 1,
+     "date": "2026-12-17"
+    },
+    "i137": {
+     "title": "He Tied 500 Balloons to His Doghouse to See the Sea",
+     "hook": "\"On Saturday morning, a boy tied 500 balloons to his dog's house.\" Frame 0: a boy in a garden, a doghouse already straining at its ropes under a bright cloud of balloons, dog sitting on the roof.",
+     "question": "Will the doghouse come back down before the dog reaches the sea?",
+     "concept": "Ollie wants to show his dog the sea, 30 km away. Rule of this world: balloons lift whatever they are tied to, and each one leaks a little. He ties on 500 and the doghouse lifts off, because the lift is greater than the weight. A west wind carries it over the town, and by noon it has drifted across a motorway and a wind farm, with balloons popping on turbine blades one by one so it sinks lower. By three o'clock only 40 balloons are left and the house skims the waves. The dog's tail-wag rocks the house, and it lands gently on the sand. Ollie, running down the beach after it, finds the dog has been lying in a tidal pool the whole time. The one balloon still attached lifts the lost bone out of the sea.",
+     "why": "Engine 1, an invention that works too well. Balloons lift because of gas, so the doghouse flies, because the wind blows it, so the balloons hit turbines, so it sinks, so it lands on the beach it wanted. The ending is logical (balloons drop out and gravity brings it down) and unexpected, because the leak is what gets him to the shore.",
+     "visuals": "Suburban garden, a motorway, a wind farm, a beach. Needs a doghouse, balloon cluster with physics, turbines, waves. Three moments: a balloon bursting on a turbine blade, the doghouse skimming over a car roof, the dog riding the roof like a surfer. Bright blue sky, then golden afternoon light.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 52,
+     "question_dummy": "",
+     "writer_score": 78,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic",
+       "clarity"
+      ],
+      "score": 52,
+      "weaknesses": [
+       "stakes",
+       "escalation",
+       "payoff",
+       "would_watch"
+      ],
+      "problems": [
+       "\"finds the dog has been lying in a tidal pool the whole time\": the dog was on the roof, so this contradicts the story; remove it or set it up.",
+       "\"The one balloon still attached lifts the lost bone out of the sea\": a bone was never mentioned, so it is unplanted and random; plant a bone in the opening or cut it.",
+       "\"The dog's tail-wag rocks the house, and it lands gently\": the landing is luck, not caused by the hero's choices; make the leak rate the cause.",
+       "\"30 km away\" with a west wind and a sea: if the wind blows toward the sea, why is a gentle landing surprising? The question 'will it come down before the sea' is not the one asked.",
+       "500 balloons lifting a doghouse with a dog: the viewer has no clue why 40 would still lift it, so the numbers do not add up."
+      ],
+      "salvageable": true,
+      "notes": "1) Make the leak the payoff: balloons count down to exactly the shore. 2) Drop the dog-in-tidal-pool and bone, since the ending is muddled. 3) Add a real cost, such as a storm or a cliff, so sinking matters.",
+      "diagnosis": {
+       "attention_drop": "~25 s at 'The dog's tail-wag rocks the house': the ending turns random and stops making sense.",
+       "cut_lines": [
+        "Ollie, running down the beach after it, finds the dog has been lying in a tidal pool the whole time."
+       ],
+       "predictable": [
+        "The balloons pop one by one and the house sinks.",
+        "It lands near the sea."
+       ],
+       "ending_rewards": {
+        "ok": false,
+        "note": "The twist contradicts the earlier scenes and plants nothing."
+       },
+       "why_produce": "A charming image, but the ending needs rebuilding before it earns production."
+      },
+      "reasons": {
+       "stakes": "Goal is 'show the dog the sea', but nothing is at risk; no clock or loss is set up by 6 s.",
+       "logic": "'finds the dog has been lying in a tidal pool the whole time' contradicts the dog riding the roof; a lone balloon 'lifts the lost bone' was never planted.",
+       "escalation": "Balloons pop but the danger is just 'sinking lower'; no new problem type appears.",
+       "payoff": "Landing gently is the expected result, and the bone and tidal-pool twist is incoherent.",
+       "clarity": "Ending cannot be followed on one watch: where is the dog, what bone, why a tidal pool?",
+       "would_watch": "Fun first half, but the ending fizzles and I wouldn't send it on."
+      }
+     },
+     "id": "i137",
+     "status": "offered",
+     "created": 1797784841,
+     "slot": 1,
+     "date": "2026-12-17"
     }
    },
    "batches": [
@@ -2746,6 +3020,22 @@
      "reason": "daily",
      "sent_at": 1797784721,
      "slot": 0,
+     "date": "2026-12-17",
+     "closed": "replaced"
+    },
+    {
+     "id": "ideas-1797516002-42",
+     "ids": [
+      "i133",
+      "i134",
+      "i135",
+      "i136",
+      "i137"
+     ],
+     "at": 1797784841,
+     "reason": "daily",
+     "sent_at": 1797784842,
+     "slot": 1,
      "date": "2026-12-17"
     }
    ],
@@ -7534,7 +7824,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-20",
-   "counter": 132,
+   "counter": 137,
    "ledger": [
     {
      "ep": "ep12",
