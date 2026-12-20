@@ -1,5 +1,8 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-20 Owner: sinking ship opening on HOLD until the owner has watched it; no further renders or changes. Roblox untouched.
+- 2026-12-20 Owner: Stick Happens narrator pgrhW9hvofgPx5pRzLWM approved for deploy (main c72a279); ATW narrator unchanged.
+- 2026-12-20 Sinking ship render route: Blender Cycles on free GitHub runners + flat stickfig cards; narration paced with pauses (no speed/pitch change).
 - 2026-12-16 (later) Stick Happens narrator PERMANENT = pgrhW9hvofgPx5pRzLWM (replaces bCTo4vDa5KCnTm120jcQ for Stick Happens; ATW keeps bCTo4vDa5KCnTm120jcQ, untouched). Natural, expressive, controlled urgency, ~145-160 wpm, no pitch change/speed-up; captions + animation timed to the take.
 - 2026-12-16 Stick Happens narrator PERMANENT = bCTo4vDa5KCnTm120jcQ (same voice as ATW), natural speed, ~145-160 wpm, no speed-up/pitch; Joey retired; ATW config untouched (channel2/narrator.json).
 - 2026-12-16 Sinking-ship director pack = locked creative direction for Stick Happens ep001: six anchors (shots 1,5,9,14,17,21) + 0-9 s opening proof to Telegram first; private, never auto-published; no concept/character redesign.
