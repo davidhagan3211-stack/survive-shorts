@@ -1,0 +1,149 @@
+# Stick Happens ep001 (owner's director pack): the PRIVATE 9-second opening (shots 1-4). Free (GitHub Actions CPU).
+# Triggered only by a push changing opening_request.json on the working branch.
+#   mode test: a few frames at the request's resolution -> artifact only (for checking).
+#   mode full: every frame (chunked over up to 20 runners) -> edit (paced voice from the voice run, licensed SFX via
+#              audio.py, captions, fiction label) -> artifact + the MP4 sent PRIVATELY to the owner's Telegram.
+# Never uploads to YouTube.
+name: c2-sinking-opening
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/hybrid/episodes/sinking_ship_ep001/blender/opening_request.json"]
+permissions:
+  contents: read
+  actions: read            # the narrator take is an artifact of the c2-sinking-voice run
+env:
+  BLENDER: "4.5.17"
+  B: channel2/stickman/hybrid/episodes/sinking_ship_ep001/blender
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          r = json.load(open("${{ env.B }}/opening_request.json"))
+          if r["mode"] == "test":
+              jobs = r["jobs"]
+          else:
+              jobs = []
+              for shot, n, step in ((2, 63, 3), (1, 48, 6), (3, 51, 6), (4, 56, 6)):
+                  for a in range(1, n + 1, step):
+                      jobs.append([shot, a, min(n, a + step - 1)])
+          print("matrix=" + json.dumps({"include": [{"shot": s, "a": a, "b": b} for s, a, b in jobs]}))
+          print("mode=" + r["mode"])
+          P
+      - name: Stickman cards (stickfig.js -> PNG frames)
+        run: |
+          npm i --no-save playwright@1.49.1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          node $B/cards.mjs $B/cards.json cards
+      - uses: actions/upload-artifact@v4
+        with: {name: cards, path: cards/, retention-days: 7}
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {name: cards, path: cards}
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER }}
+      - name: Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            v=${BLENDER%.*}
+            f="Blender$v/blender-$BLENDER-linux-x64.tar.xz"
+            for m in https://mirrors.ocf.berkeley.edu/blender/release https://ftp.nluug.nl/pub/graphics/blender/release \
+                     https://mirror.clarkson.edu/blender/release https://download.blender.org/release; do
+              for try in 1 2; do
+                curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/b.tar.xz "$m/$f" && xz -t /tmp/b.tar.xz && break 2
+                echo "mirror $m failed"; sleep $((RANDOM % 10 + 3))
+              done
+            done
+            tar -xJf /tmp/b.tar.xz -C ~ && rm /tmp/b.tar.xz
+            mv ~/blender-$BLENDER-linux-x64 ~/blender
+          fi
+      - name: Render shot ${{ matrix.shot }} frames ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          set -euo pipefail
+          RES=$(python3 -c "import json;print(json.load(open('$B/opening_request.json'))['res'])")
+          SPP=$(python3 -c "import json;print(json.load(open('$B/opening_request.json'))['samples'])")
+          s=$(date +%s)
+          if [ "${{ matrix.shot }}" = 2 ]; then
+            for f in $(seq ${{ matrix.a }} ${{ matrix.b }}); do
+              ~/blender/blender -b -noaudio -P $B/ship.py -- --view hero --anim 1 --frame $f --list 12 --out frames \
+                --res $RES --samples $SPP 2>&1 | grep -E "^(done|Error|Traceback)|rror" | tail -5
+            done
+          else
+            ~/blender/blender -b -noaudio -P $B/opening.py -- --shot ${{ matrix.shot }} --a ${{ matrix.a }} --b ${{ matrix.b }} \
+              --cards cards --out frames --res $RES --samples $SPP 2>&1 | grep -E "^(frame|done|Error|Traceback)|rror" | tail -20
+          fi
+          echo "took $(( $(date +%s) - s )) s"; ls frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shot }}-${{ matrix.a }}
+          path: frames/
+          retention-days: 7
+
+  edit:
+    needs: [plan, render]
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true}
+      - name: Narration (the one take) + pacing + SFX mix + captions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          VR=$(python3 -c "import json;print(json.load(open('$B/opening_request.json'))['voice_run'])")
+          gh run download "$VR" -n sinking-voice -D voice
+          python3 $B/../voice/pace.py voice/vo.mp3 voice/words.json paced
+          mkdir -p work/ep out
+          cp paced/vo_paced.wav work/ep/vo.mp3                 # ffmpeg reads it by content
+          python3 $B/opening_audio.py work/ep/shots.json out/timeline.json
+          python3 channel2/stickman/hybrid/audio.py fetch work/ep work
+          python3 channel2/stickman/hybrid/audio.py mix work/ep work out
+          python3 $B/edit.py frames paced/words_paced.json out/audio.wav out/opening.mp4 --end 9.083
+          cp work/sfx.json out/; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: opening, path: out/, retention-days: 30}
+      - name: Send privately to the owner's Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+        run: |
+          python3 - <<'P'
+          import json, subprocess
+          r = json.load(open("${{ env.B }}/opening_request.json"))
+          if not r.get("send"):
+              raise SystemExit("send off")
+          s = json.load(open("out/sfx.json"))
+          credits = "; ".join(f'{k}: {v.get("credit", v.get("title", ""))}' for k, v in s.get("sfx", {}).items())
+          subprocess.run(["python3", "studio/ci/notify.py", "text", r["message"] + "\n\nSound credits: " + (credits or "none")], check=False)
+          subprocess.run(["python3", "studio/ci/notify.py", "file", "video", "out/opening.mp4", r.get("caption", "")], check=False)
+          P

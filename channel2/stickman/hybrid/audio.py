@@ -19,6 +19,14 @@ UA = "minute-mayhem-hybrid/1.0 (GitHub Actions)"
 # id -> (single-word/short queries tried in order, title regex, min s, max s)
 WANT = {
     "wind": (["blizzard", "wind", "storm wind"], r"wind|blizzard|storm|gust", 12, 600),
+    # sinking ship ep001 (director pack, 2026-12-20)
+    "underwater": (["underwater", "underwater ambience", "bubbles underwater"], r"underwater|bubbl|submerg|hydrophone", 3, 600),
+    "storm_sea": (["ocean storm", "stormy sea", "storm waves"], r"storm|wave|ocean|sea|surf", 8, 600),
+    "creak": (["ship creak", "creaking wood", "creak"], r"creak|groan|hull|ship|wood", 1, 60),
+    "boom": (["low boom", "deep impact", "sub boom"], r"boom|impact|hit|thud|rumble", 0.5, 10),
+    "splash": (["splash", "water splash", "jump in water"], r"splash|water|jump|plop", 0.3, 8),
+    "water_pour": (["water flowing", "water pouring", "flood water"], r"water|flow|pour|stream|flood|trickle|gush", 3, 600),
+    "slosh": (["water slosh", "sloshing", "water movement"], r"slosh|water|splash|wade", 2, 300),
     "birds": (["birds", "birdsong", "morning birds"], r"bird|chirp|dawn|morning|song", 10, 600),
     "beep": (["beep", "error", "alarm beep"], r"beep|error|alarm|bleep", 0.2, 5),
     "horn": (["horn", "car horn", "honk"], r"horn|honk", 0.3, 6),

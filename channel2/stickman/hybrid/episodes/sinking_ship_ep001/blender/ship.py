@@ -241,7 +241,9 @@ al.data.color = (1.0, 0.7, 0.45); al.rotation_euler = (math.radians(-90), 0, 0);
 TILT = bpy.data.objects.new("TILT", None); sc.collection.objects.link(TILT)
 for o in [SHIP] + details:
     o.parent = TILT
-TILT.rotation_euler = (math.radians(-float(A["list"])), math.radians(2.2), 0)
+_t = (int(A["frame"]) - 1) / 24.0; ANIM = A.get("anim", "0") == "1"
+_roll = 1.3 * math.sin(2 * math.pi * _t / 6.5) if ANIM else 0.0              # slow roll in the swell (shot 2)
+TILT.rotation_euler = (math.radians(-float(A["list"]) - _roll), math.radians(2.2 + 0.35 * math.sin(2 * math.pi * _t / 5.1) * ANIM), 0)
 bpy.context.view_layer.update(); dg2 = bpy.context.evaluated_depsgraph_get()
 def side_at(x, z):   # the real hull side (after scale + heel), by ray casting from the sea toward the ship
     hit, loc, *_ = sc.ray_cast(dg2, Vector((x, -800, z)), Vector((0, 1, 0)))
@@ -249,6 +251,8 @@ def side_at(x, z):   # the real hull side (after scale + heel), by ray casting f
 if A["view"] == "hero":       # low near the water, close to the hull ahead of midships, looking up along it
     s0 = side_at(mx.x - 70, 8); s1 = side_at(mx.x - 150, 0.6 * H)
     CAMLOC = (s0.x + 25, s0.y - 30, 4.2); look = Vector((s1.x, s1.y, s1.z)); LENS = 18
+    if ANIM:   # smooth low tracking shot along the hull (shot 2): ~5 m/s, gently riding the swell
+        CAMLOC = (CAMLOC[0] - 5.0 * _t, CAMLOC[1], CAMLOC[2] + 0.5 * math.sin(_t * 1.6)); look = look + Vector((-3.0 * _t, 0, 0))
     print("hero camera", CAMLOC, "hull side y", round(s0.y, 1), "look", tuple(round(v, 1) for v in look))
 else:                         # broadside from the stern quarter, the whole liner heeling in the storm
     s0 = side_at(0, 10); CAMLOC = (mn.x + 20, s0.y - 130, 7); look = Vector((20, s0.y, 0.34 * H)); LENS = 18
@@ -295,7 +299,7 @@ out = N.new("ShaderNodeOutputMaterial")
 wat = N.new("ShaderNodeBsdfPrincipled"); wat.inputs["Base Color"].default_value = (0.006, 0.03, 0.038, 1)
 wat.inputs["Roughness"].default_value = 0.2; wat.inputs["IOR"].default_value = 1.33
 try:   # light glowing through thin crests (cheap stand-in for subsurface scatter)
-    wat.inputs["Subsurface Weight"].default_value = 0.15; wat.inputs["Subsurface Radius"].default_value = (0.2, 0.6, 0.5)
+    wat.inputs["Subsurface Weight"].default_value = 0.0; wat.inputs["Subsurface Radius"].default_value = (0.2, 0.6, 0.5)
 except KeyError:
     pass
 foam = N.new("ShaderNodeBsdfPrincipled"); foam.inputs["Base Color"].default_value = (0.66, 0.73, 0.77, 1); foam.inputs["Roughness"].default_value = 0.75
@@ -309,14 +313,17 @@ lace = N.new("ShaderNodeTexVoronoi"); lace.feature = "DISTANCE_TO_EDGE"; lace.in
 Lk.new(gp.outputs["Position"], lace.inputs["Vector"])
 lr = N.new("ShaderNodeMapRange"); lr.inputs["From Min"].default_value = 0.0; lr.inputs["From Max"].default_value = 0.12
 lr.inputs["To Min"].default_value = 1.0; lr.inputs["To Max"].default_value = 0.35; Lk.new(lace.outputs["Distance"], lr.inputs["Value"])
-tex = N.new("ShaderNodeMath"); tex.operation = "MULTIPLY"; Lk.new(st.outputs["Fac"], tex.inputs[0]); Lk.new(lr.outputs["Result"], tex.inputs[1])
+tex = N.new("ShaderNodeMath"); tex.operation = "MULTIPLY"; Lk.new(st.outputs["Fac"], tex.inputs[0]); tex.inputs[1].default_value = 1.0   # (lace dropped: read as a net)
+ns = N.new("ShaderNodeSeparateXYZ"); Lk.new(gp.outputs["Normal"], ns.inputs["Vector"])
+steep = N.new("ShaderNodeMapRange"); steep.inputs["From Min"].default_value = 0.9; steep.inputs["From Max"].default_value = 0.72; Lk.new(ns.outputs["Z"], steep.inputs["Value"])
 # where: the ocean's own breaking-wave foam + crest height + near the hull
 attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
 crest = N.new("ShaderNodeMapRange"); crest.inputs["From Min"].default_value = 1.6; crest.inputs["From Max"].default_value = 4.5; Lk.new(gs.outputs["Z"], crest.inputs["Value"])
 hull = N.new("ShaderNodeMapRange"); hull.inputs["From Min"].default_value = HY - 22; hull.inputs["From Max"].default_value = HY - 2
 Lk.new(gs.outputs["Y"], hull.inputs["Value"])
 m1 = N.new("ShaderNodeMath"); m1.operation = "MAXIMUM"; Lk.new(attr.outputs["Fac"], m1.inputs[0]); Lk.new(crest.outputs["Result"], m1.inputs[1])
-m2 = N.new("ShaderNodeMath"); m2.operation = "MAXIMUM"; Lk.new(m1.outputs["Value"], m2.inputs[0]); Lk.new(hull.outputs["Result"], m2.inputs[1])
+m1b = N.new("ShaderNodeMath"); m1b.operation = "MAXIMUM"; Lk.new(m1.outputs["Value"], m1b.inputs[0]); Lk.new(steep.outputs["Result"], m1b.inputs[1])
+m2 = N.new("ShaderNodeMath"); m2.operation = "MAXIMUM"; Lk.new(m1b.outputs["Value"], m2.inputs[0]); Lk.new(hull.outputs["Result"], m2.inputs[1])
 tx2 = N.new("ShaderNodeMath"); tx2.operation = "ADD"; tx2.inputs[1].default_value = 0.45; Lk.new(tex.outputs["Value"], tx2.inputs[0])
 m3 = N.new("ShaderNodeMath"); m3.operation = "MULTIPLY"; Lk.new(m2.outputs["Value"], m3.inputs[0]); Lk.new(tx2.outputs["Value"], m3.inputs[1])
 m3.use_clamp = True
@@ -325,8 +332,8 @@ Lk.new(m3.outputs["Value"], ramp.inputs["Fac"])
 mixs = N.new("ShaderNodeMixShader"); Lk.new(ramp.outputs["Color"], mixs.inputs["Fac"])
 Lk.new(wat.outputs["BSDF"], mixs.inputs[1]); Lk.new(foam.outputs["BSDF"], mixs.inputs[2]); Lk.new(mixs.outputs["Shader"], out.inputs["Surface"])
 # rain-pocked micro ripples on the water (fine bump only: the shape comes from the geometry)
-wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 9.0; wn.inputs["Detail"].default_value = 10
-wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.18; wb.inputs["Distance"].default_value = 0.05
+wn = N.new("ShaderNodeTexNoise"); wn.inputs["Scale"].default_value = 2.6; wn.inputs["Detail"].default_value = 12; wn.inputs["Roughness"].default_value = 0.65
+wb = N.new("ShaderNodeBump"); wb.inputs["Strength"].default_value = 0.5; wb.inputs["Distance"].default_value = 0.18
 Lk.new(wn.outputs["Fac"], wb.inputs["Height"]); Lk.new(wb.outputs["Normal"], wat.inputs["Normal"]); Lk.new(wb.outputs["Normal"], foam.inputs["Normal"])
 sea.data.materials.append(ms)
 # the far sea beyond the grid
@@ -390,6 +397,7 @@ bmr = bmesh.new(); cpos = Vector(cam.location); fwd = d.normalized(); fall = Vec
 for i in range(26000):
     r = 7 + R.random() ** 1.5 * 110
     p = cpos + fwd * r + Vector(((R.random() - 0.5) * r * 1.3, (R.random() - 0.5) * r * 0.6, (R.random() - 0.5) * r * 1.9))
+    p = p + fall * (((11.0 * _t + R.random() * 4.0) % 4.0) - 2.0)          # falling (per frame), not frozen
     ln = 0.35 + 0.4 * R.random(); side = fall.cross(fwd).normalized() * (0.0025 + 0.00025 * r)
     a = p; b2 = p + fall * ln
     vs = [bmr.verts.new(a - side), bmr.verts.new(a + side), bmr.verts.new(b2 + side), bmr.verts.new(b2 - side)]; bmr.faces.new(vs)
@@ -404,6 +412,9 @@ if A["clean"] == "1":
         o.hide_render = True
 
 # ---------------------------------------------------------------- render + exposure variants
+if ANIM:                                         # shot 2 frame for the opening edit
+    sc.render.filepath = os.path.join(A["out"], f"s2_{int(A['frame']):04d}.png")
+    bpy.ops.render.render(write_still=True); print("done", A); raise SystemExit(0)
 TAG = A["view"] + ("_clean" if A["clean"] == "1" else "")
 sc.render.filepath = os.path.join(A["out"], f"{TAG}_render.png")
 bpy.ops.render.render(write_still=True)

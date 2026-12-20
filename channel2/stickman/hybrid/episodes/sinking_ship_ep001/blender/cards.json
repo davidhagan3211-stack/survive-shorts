@@ -1,0 +1,22 @@
+{
+  "s1_hero": {"ch": "HERO", "view": "side", "face": 1, "px": 2, "frames": 48, "keys": [
+    {"f": 0,  "pose": {"lean": -6, "armN": [8, 4], "armF": [-6, -2], "legN": [6, 1], "legF": [-6, -1]}, "expr": "surprised"},
+    {"f": 6,  "pose": {"lean": 18, "armN": [70, 120], "armF": [-40, -10], "legN": [40, 0], "legF": [-30, -60]}, "expr": "surprised"},
+    {"f": 11, "pose": {"lean": 14, "armN": [105, 95], "armF": [100, 88], "legN": [12, 2], "legF": [-10, -4]}, "expr": "surprised"},
+    {"f": 15, "pose": {"lean": 16, "armN": [108, 98], "armF": [102, 90], "legN": [12, 2], "legF": [-10, -4]}, "expr": "scared"},
+    {"f": 47, "pose": {"lean": 13, "armN": [104, 94], "armF": [99, 88], "legN": [12, 2], "legF": [-10, -4]}, "expr": "scared"}]},
+  "s3_hero": {"ch": "HERO", "view": "side", "face": 1, "frames": 51, "keys": [
+    {"f": 0,  "pose": "sit", "expr": "surprised"},
+    {"f": 7,  "pose": {"lean": 22, "armN": [-40, -20], "armF": [-30, -10], "legN": [80, 20], "legF": [76, 16]}, "expr": "scared"},
+    {"f": 12, "pose": "jump", "expr": "scared"},
+    {"f": 20, "pose": {"lean": 4, "armN": [120, 140], "armF": [-110, -140], "legN": [50, 10], "legF": [-20, -50], "air": 0.1}, "expr": "scared"},
+    {"f": 26, "pose": {"lean": 8, "armN": [100, 130], "armF": [-95, -120], "legN": [34, -30], "legF": [-28, -40]}, "expr": "scared"},
+    {"f": 33, "pose": {"lean": 2, "armN": [60, 110], "armF": [-60, -100], "legN": [40, -70], "legF": [-8, -4]}, "expr": "worried"},
+    {"f": 42, "pose": {"lean": 0, "armN": [30, 120], "armF": [-30, -110], "legN": [8, 2], "legF": [-8, -2]}, "expr": "worried"},
+    {"f": 50, "pose": {"lean": 0, "armN": [28, 118], "armF": [-28, -108], "legN": [8, 2], "legF": [-8, -2]}, "expr": "worried"}]},
+  "s4_hero": {"ch": "HERO", "view": "side", "face": 1, "px": 2, "frames": 56, "keys": [
+    {"f": 0,  "pose": "stand", "expr": "worried"},
+    {"f": 40, "pose": "stand", "expr": "worried"},
+    {"f": 48, "pose": {"lean": -3, "armN": [10, 4], "armF": [-8, -3], "legN": [16, -22], "legF": [-6, -1]}, "expr": "scared"},
+    {"f": 55, "pose": {"lean": -3, "armN": [10, 4], "armF": [-8, -3], "legN": [12, -14], "legF": [-6, -1]}, "expr": "scared"}]}
+}

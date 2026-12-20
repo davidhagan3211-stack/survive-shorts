@@ -3,7 +3,7 @@
 // switches at each key. Canvas 768 x 1152, figure H 860 px, feet on y 1100 (Blender: card height = h * 1152 / 860, ground 52 px up).
 //   node cards.mjs <cards.json> <out dir> [name ...]
 // cards.json: { "<name>": { "ch": "HERO", "view": "side"|"front", "face": 1|-1, "frames": N, "back": false,
-//                           "keys": [{ "f": 0, "pose": "stand"|{...}, "expr": "scared" }, ...] } }
+//                           "px": 1|2 (2 = close-ups), "keys": [{ "f": 0, "pose": "stand"|{...}, "expr": "scared" }, ...] } }
 import { createRequire } from 'node:module';
 import fs from 'node:fs'; import path from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -30,7 +30,9 @@ for (const [name, s] of Object.entries(spec)) {
   const ch = CAST[s.ch] || s.ch;
   for (let f = 0; f < s.frames; f++) {
     const url = await page.evaluate(({ s, ch, f }) => {
-      const F = window.StickFig, c = document.getElementById('c'), g = c.getContext('2d');
+      const F = window.StickFig, c = document.getElementById('c'), px = s.px || 1;
+      if (c.width !== 768 * px) { c.width = 768 * px; c.height = 1152 * px; }
+      const g = c.getContext('2d'); g.setTransform(px, 0, 0, px, 0, 0);
       const P = (p) => typeof p === 'string' ? { ...F.POSES[p] } : { ...p };
       const keys = s.keys; let i = 0; while (i < keys.length - 1 && keys[i + 1].f <= f) i++;
       const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
@@ -40,7 +42,7 @@ for (const [name, s] of Object.entries(spec)) {
         const z = (k === 'air' || k === 'lean') ? 0 : undefined, x = pa[k] ?? z ?? pb[k], y = pb[k] ?? z ?? pa[k];
         pose[k] = Array.isArray(x) ? x.map((v, j) => v + (y[j] - v) * u) : typeof x === 'number' ? x + (y - x) * u : x;
       }
-      g.clearRect(0, 0, 768, 1152);
+      g.clearRect(0, 0, 768, 1152);   // (in the scaled space)
       const J = F.fig(g, { x: 384, y: 1100, H: 860, ch, expr: (u > 0.5 && b.expr) ? b.expr : (a.expr || 'neutral'),
         face: s.face || 1, view: s.view || 'side', shadow: false, pose });
       if (s.back) { g.fillStyle = '#fff'; g.strokeStyle = '#161616'; g.lineWidth = 860 * 0.011 * 1.1; g.beginPath(); g.arc(J.head[0], J.head[1], J.r, 0, 7); g.fill(); g.stroke(); }
