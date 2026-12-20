@@ -537,7 +537,7 @@
   "ideas-1797498040-41": {
    "id": "ideas-1797498040-41",
    "kind": "ideas",
-   "status": "running",
+   "status": "done",
    "reason": "daily",
    "created": 1797498040,
    "slot": 0,
@@ -2167,6 +2167,237 @@
      "created": 1797450982,
      "slot": null,
      "date": null
+    },
+    "i128": {
+     "title": "The Tide Was Coming. The Kitten Was on the Sandbar.",
+     "hook": "\"Nina had twenty minutes before the sea covered the sandbar, and her kitten was on it.\" Frame 0: Nina on the shore, kitten tiny on a sandbar, water creeping, a stranded rowboat on the sand.",
+     "question": "Can Nina get the kitten off the sandbar before the tide covers it?",
+     "concept": "The sandbar floods in twenty minutes; the channel is too deep to wade. Nina tries a rope, a kite, a plank, each too short while the waterline climbs past the marker posts. Her grandad's rowboat sits stuck on dry sand (planted at the start). She runs to the boat to drag it; too heavy. The water reaches the boat and lifts it, and she rows to the sandbar, scooping the kitten as it's the last dry patch.",
+     "why": "Engine 9. Kitten stranded because tide rises because the boat is beached because tide lifts it; ending: the same tide that threatens saves them. Logical and ironic.",
+     "visuals": "Tidal beach, sandbar, marker posts, grey-green sea, stranded boat; moments: kitten on a shrinking dry patch, boat floating upright, rope too short. Overcast, golden low sun at the end.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 82,
+     "question_dummy": "",
+     "writer_score": 77,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 82,
+      "weaknesses": [],
+      "problems": [
+       "\"She runs to the boat to drag it; too heavy\": she should have thought of the boat first. Fix: she dismisses it because it is stuck.",
+       "\"The water reaches the boat and lifts it\": the delay while she waits is slack. Fix: cut to a ticking clock.",
+       "\"a rope, a kite, a plank\": three similar failed tries. Fix: two, faster."
+      ],
+      "salvageable": true,
+      "notes": "1) Make the boat plant more explicit, with grandad's remark. 2) Why did she not wait for the boat to float earlier? Show the timing. 3) Keep three attempts to two for pace.",
+      "diagnosis": {
+       "attention_drop": "None, perhaps 15 s during the third failed try.",
+       "cut_lines": [
+        "a kite"
+       ],
+       "predictable": [
+        "The kitten is saved."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, ironic and emotionally satisfying."
+       },
+       "why_produce": "The strongest stakes, a clear clock and a planted reversal."
+      },
+      "reasons": {}
+     },
+     "id": "i128",
+     "status": "offered",
+     "created": 1797784720,
+     "slot": 0,
+     "date": "2026-12-17"
+    },
+    "i129": {
+     "title": "Every Night, a Snowman Vanished From Elm Street",
+     "hook": "\"On Monday, Elm Street had eight snowmen. On Tuesday it had five.\" Frame 0: empty circles in the snow, a row of orange carrots left in a neat line.",
+     "question": "Who is stealing the snowmen of Elm Street?",
+     "concept": "Ruby counts the snowmen each morning: fewer and fewer, only the carrots left. She suspects a moose, then a rival kid, but notes planted clues: big wet slippers prints, snow on her grandpa's pillow, his wet pyjama cuffs. She stakes out at night. At midnight, grandpa walks out asleep, rolling each snowman uphill. At dawn on the hill stands one giant snowman built from every missing one, wearing all eight carrots as buttons.",
+     "why": "Engine 6. Snowmen gone because sleepwalker took them because he builds because clues point (slippers, pillow); ending: the thief is the one she trusts. Fair and surprising.",
+     "visuals": "Snowy suburban street at night, hill, giant stacked snowman; moments: line of carrots, grandpa's slippers trail, huge snowman at dawn. Blue night, pink dawn.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 78,
+     "question_dummy": "",
+     "writer_score": 80,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 78,
+      "weaknesses": [
+       "stakes"
+      ],
+      "problems": [
+       "\"She suspects a moose, then a rival kid\": two false suspects eat time in 35 s. Fix: keep one.",
+       "\"Ruby counts the snowmen each morning\": no reason it matters. Fix: a contest prize or her own snowman at risk.",
+       "\"wearing all eight carrots as buttons\": the carrots were left behind in the snow, so the count must match. Fix: show him collecting them."
+      ],
+      "salvageable": true,
+      "notes": "1) Raise stakes: a snowman contest or the last one. 2) Cut the moose and rival kid suspects for time. 3) Show clues quickly in early shots.",
+      "diagnosis": {
+       "attention_drop": "About 10 s, as the suspects are listed.",
+       "cut_lines": [
+        "She suspects a moose, then a rival kid"
+       ],
+       "predictable": [
+        "Someone close to her did it."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, warm, planted and surprising."
+       },
+       "why_produce": "Best mystery shape with fair clues and a sweet reveal."
+      },
+      "reasons": {
+       "stakes": "Nobody is hurt; the stakes are curiosity only."
+      }
+     },
+     "id": "i129",
+     "status": "offered",
+     "created": 1797784720,
+     "slot": 0,
+     "date": "2026-12-17"
+    },
+    "i130": {
+     "title": "He Built a Chip Fort Against 40 Seagulls",
+     "hook": "\"Gary bought one bag of chips and 40 seagulls noticed.\" Frame 0: Gary in a sandcastle fort with a roof of beach towels, the gulls circling overhead.",
+     "question": "Will Gary keep a single chip from the gulls?",
+     "concept": "Gulls dive and steal chips; Gary builds a fort of sand walls, a towel roof and a windbreak. Gulls land and peck at the roof, then the walls, as he sits proud inside. Each hour he adds a layer. He eats chip after chip; the gulls are baffled, then wait. He's about to eat the last, but the bag is empty: a crab, planted early burrowing in the sand, has been taking them from the floorless fort from below.",
+     "why": "Engine 7. Fort because gulls dive because roof blocks air but floor is open because a crab lives there; ending: threat came from underneath. Logical (no floor), surprising.",
+     "visuals": "Beach, towel roof, sand walls, gull flock, small crab hole; moments: gull sitting on the towel, crab claw pulling a chip into the sand, Gary's face. Bright sun, long shadows.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 76,
+     "question_dummy": "",
+     "writer_score": 70,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 76,
+      "weaknesses": [],
+      "problems": [
+       "\"He eats chip after chip\": he does not notice the bag emptying, which is a stretch. Fix: he counts and is confused.",
+       "\"a crab, planted early burrowing in the sand\": it is only fair if viewers see it. Fix: show the crab in the first 5 s.",
+       "\"Each hour he adds a layer\": generic. Fix: name specific upgrades (moat, tower)."
+      ],
+      "salvageable": true,
+      "notes": "1) Show a crab or hole in shot 2 so the plant is fair. 2) Show Gary's chip count dropping oddly. 3) Keep the gulls' reaction as the closing beat.",
+      "diagnosis": {
+       "attention_drop": "About 20 s, during the repeated fort-building.",
+       "cut_lines": [],
+       "predictable": [
+        "The gulls cannot get in."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, a good irony."
+       },
+       "why_produce": "Funny, relatable, with a clean twist."
+      },
+      "reasons": {}
+     },
+     "id": "i130",
+     "status": "offered",
+     "created": 1797784720,
+     "slot": 0,
+     "date": "2026-12-17"
+    },
+    "i131": {
+     "title": "\"Take As Much As You Can Carry,\" Grandma Said",
+     "hook": "\"Grandma said Lily could take as much fruit as she could carry.\" Frame 0: Lily with 200 balloons tied to her, hovering beside a whole apple tree in an orchard.",
+     "question": "Will Lily really carry the whole tree home?",
+     "concept": "The rule: whatever she carries is hers. Lily knows she can only hold a few apples, so she ties balloons to a basket, then to a branch, then to the whole tree, and saws it loose. The tree lifts, with Lily as the only thing holding the string, so she is carrying it. She floats over the village, the fence, the cow. At Grandma's window she lands the tree in the garden. Grandma sighs, because Lily followed it to the letter, and hands her a pie.",
+     "why": "Engine 10. Rule 'carry' because balloons lift because she holds the string; ending: carrying it, to the letter. Logical, surprising scale.",
+     "visuals": "Orchard, red apples, 200 balloons, village roofs from above; moments: tree roots leaving soil, cow staring up, Grandma's stunned face at the window. Sunny afternoon sky.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 74,
+     "question_dummy": "",
+     "writer_score": 73,
+     "review": {
+      "pass": true,
+      "hard_fails": [],
+      "score": 74,
+      "weaknesses": [
+       "stakes"
+      ],
+      "problems": [
+       "\"She floats over the village, the fence, the cow\": a scenic tour with no tension. Fix: a hazard such as a gust or a bird.",
+       "\"Grandma sighs, because Lily followed it to the letter\": the reversal is mild. Fix: Grandma's trap is that she wanted a fruit basket.",
+       "\"a basket, then a branch, then the whole tree\": the escalation is simple repetition. Fix: a visible obstacle."
+      ],
+      "salvageable": true,
+      "notes": "1) Add an obstacle: wind or a hungry cow. 2) Open the story with the rule so the ending is planted. 3) Keep the pie but add a final gag.",
+      "diagnosis": {
+       "attention_drop": "About 22 s, during the flight over the village.",
+       "cut_lines": [],
+       "predictable": [
+        "She carries the tree."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, warm and funny."
+       },
+       "why_produce": "A clever literal-rule gag with a great thumbnail."
+      },
+      "reasons": {
+       "stakes": "No risk for Lily; there is only the question of whether it works."
+      }
+     },
+     "id": "i131",
+     "status": "offered",
+     "created": 1797784720,
+     "slot": 0,
+     "date": "2026-12-17"
+    },
+    "i132": {
+     "title": "He Bet He Could Cross the Lake on Ping-Pong Balls",
+     "hook": "\"Ben bet his friends he could cross the lake on a thousand ping-pong balls without getting wet.\" Frame 0: Ben standing on a raft-like carpet of white balls, shore far behind.",
+     "question": "Will Ben reach the far shore with dry feet?",
+     "concept": "The rule: one wet shoe and he loses. Balls bob under his weight and drift apart; every few steps a gap opens and he sprints. A gust scatters a third of them, the shoreline marker shrinks toward 100 m, 50 m. Balls run out ten metres short, and he is sinking to his ankles. Planted early: his heavy backpack, which he complained about. He swings it ahead, it bursts and the spare 200 balls spread out into a final path to the dock.",
+     "why": "Engine 2. Dry feet needed because bet because balls float but gaps open because wind scatters; ending: the ballast he hated is the spare bridge. Logical and unexpected.",
+     "visuals": "Calm morning lake, thousands of white balls, wooden dock with friends and a stopwatch; moments: ball carpet splitting, balls rolling off shoes, backpack bursting mid-air. Cold clear light, breeze ripples.",
+     "cost": "~600 ElevenLabs credits (one 35-s take), $0",
+     "score": 72,
+     "question_dummy": "",
+     "writer_score": 72,
+     "review": {
+      "pass": false,
+      "hard_fails": [
+       "logic"
+      ],
+      "score": 72,
+      "weaknesses": [],
+      "problems": [
+       "\"the spare 200 balls spread out into a final path\": 200 balls cannot span ten metres and the backpack was never shown holding balls. Fix: show him packing balls into it in the opening.",
+       "\"Balls run out ten metres short\": why does he not carry the spare balls in his hands from the start? Fix: the pack is the only place that fits them.",
+       "\"A gust scatters a third of them\": the gust is unplanted. Fix: show the flag blowing in the opening."
+      ],
+      "salvageable": true,
+      "notes": "1) Plant the backpack with a clear complaint and a visible bulge of balls. 2) Count the balls so the numbers add up. 3) Cut the friends or give them a reaction at the end.",
+      "diagnosis": {
+       "attention_drop": "About 18 s, when he sinks ankle-deep and the story is just waiting.",
+       "cut_lines": [],
+       "predictable": [
+        "He nearly falls in at the end."
+       ],
+       "ending_rewards": {
+        "ok": true,
+        "note": "Yes, the burden becomes the bridge."
+       },
+       "why_produce": "Clear goal, a countdown and a planted reversal."
+      },
+      "reasons": {
+       "logic": "A thousand balls cannot bear a person, and 200 balls in a backpack would not make a path ten metres long. Why not use the backpack earlier?"
+      }
+     },
+     "id": "i132",
+     "status": "offered",
+     "created": 1797784720,
+     "slot": 0,
+     "date": "2026-12-17"
     }
    },
    "batches": [
@@ -2499,6 +2730,21 @@
      "slot": null,
      "date": null,
      "closed": "you picked #5"
+    },
+    {
+     "id": "ideas-1797498040-41",
+     "ids": [
+      "i128",
+      "i129",
+      "i130",
+      "i131",
+      "i132"
+     ],
+     "at": 1797784720,
+     "reason": "daily",
+     "sent_at": 1797784721,
+     "slot": 0,
+     "date": "2026-12-17"
     }
    ],
    "episodes": {
@@ -7286,7 +7532,7 @@
    "queue": [],
    "active": null,
    "last_ideas_date": "2026-12-20",
-   "counter": 127,
+   "counter": 132,
    "ledger": [
     {
      "ep": "ep12",
