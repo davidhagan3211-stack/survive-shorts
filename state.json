@@ -549,12 +549,14 @@
   "ideas-1797516002-42": {
    "id": "ideas-1797516002-42",
    "kind": "ideas",
-   "status": "queued",
+   "status": "running",
    "reason": "daily",
    "created": 1797516002,
    "slot": 1,
    "date": "2026-12-17",
-   "note": ""
+   "note": "",
+   "owner": "50651060065",
+   "started": 1797784723
   },
   "ideas-1797584434-43": {
    "id": "ideas-1797584434-43",
