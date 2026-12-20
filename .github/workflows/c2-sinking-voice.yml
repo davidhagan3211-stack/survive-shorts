@@ -1,0 +1,40 @@
+# Sinking Ship ep001 (owner's director pack, private demo): ONE narrator take of the locked narration with the
+# Stick Happens narrator (channel2/narrator.json). Checks the real ElevenLabs balance first; ~800 credits, inside the
+# monthly cap. The take is an artifact only (never committed, never uploaded anywhere public).
+name: c2-sinking-voice
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/hybrid/episodes/sinking_ship_ep001/voice/plan.json"]
+permissions:
+  contents: read
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Credits check + one take
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          set -e
+          D=channel2/stickman/hybrid/episodes/sinking_ship_ep001/voice
+          python3 channel2/studio/credits.py check 900
+          export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
+          export ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('channel2/narrator.json'))['settings']))")
+          echo "voice $ELEVENLABS_VOICE_ID settings $ELEVENLABS_SETTINGS"
+          python3 free/voice.py "$D"
+          python3 - "$D" <<'P'
+          import json, sys
+          w = json.load(open(sys.argv[1] + "/words.json"))
+          dur = w[-1]["e"]; print(f"{len(w)} words, {dur:.1f} s, {len(w) / dur * 60:.0f} wpm")
+          P
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sinking-voice
+          path: |
+            channel2/stickman/hybrid/episodes/sinking_ship_ep001/voice/vo.mp3
+            channel2/stickman/hybrid/episodes/sinking_ship_ep001/voice/words.json
