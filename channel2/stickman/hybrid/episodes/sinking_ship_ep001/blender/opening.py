@@ -120,7 +120,7 @@ class Card:
         self.dir = os.path.join(A["cards"], name); self.h = h
         hh = h * 1152 / 860; ww = hh * 768 / 1152
         bpy.ops.mesh.primitive_plane_add(size=1); o = bpy.context.object; o.name = "card_" + name
-        o.scale = (ww, 1, hh); o.rotation_euler = (math.pi / 2, 0, 0)
+        o.scale = (ww, hh, 1); o.rotation_euler = (math.pi / 2, 0, 0)   # plane is in local xy: height on y
         bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
         for v in o.data.vertices:                       # origin at the feet (52 px above the canvas bottom)
             v.co.z += hh / 2 - hh * 52 / 1152
@@ -227,7 +227,7 @@ if SHOT == 1:
     # condensation / water film running down the outside of the glass: streaky bump on the glass
     N, L, b = nodes(M_GLASS); tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (30, 30, 4)
     L.new(tc.outputs["Object"], mp.inputs["Vector"]); nz = N.new("ShaderNodeTexNoise"); nz.noise_dimensions = "4D"; nz.name = "ripple"
-    L.new(mp.outputs["Vector"], nz.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.08
+    L.new(mp.outputs["Vector"], nz.inputs["Vector"]); bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.04
     L.new(nz.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
     underwater_box((PX, 2.6, PZ), (6, 5, 6), density=0.9)
     sun_dn = light("SPOT", (0.3, 2.0, 4.4), 900, (0.6, 0.95, 1.0), size=0.6, rot=(math.radians(-8), 0, 0))
@@ -244,14 +244,14 @@ if SHOT == 1:
     light("AREA", (-0.6, -1.6, 2.4), 25, (1.0, 0.75, 0.5), size=1.0, rot=(math.radians(40), 0, math.radians(-20)))
     light("AREA", (PX, -0.08, PZ), 6, (0.35, 0.85, 0.95), size=0.45, rot=(math.radians(-90), 0, 0))   # cyan spill off the glass into the cabin
     hero = Card("s1_hero", 1.75, lit=0.25)
-    cam = camera((0.06, -1.6, 1.42), (0.06, 0.0, 1.5), 24)
+    cam = camera((0.02, -1.6, 1.42), (0.02, 0.0, 1.5), 24)
     def update(f):
         u = f / 47.0
         bolt = ease(clamp(f / 11.0))                        # the bolt toward the glass (frames 0-11)
-        hx, hy = lerp(-0.75, -0.2, bolt), lerp(-0.4, -0.22, bolt)      # bolts in from frame left to the glass
+        hx, hy = lerp(-0.8, -0.24, bolt), lerp(-0.4, -0.24, bolt)      # bolts in from frame left to the glass
         hero.frame(f, (hx, hy, 0.0), cam)
         push = ease(clamp(f / 30.0)); back = ease(clamp((f - 30) / 17.0))
-        aim(cam, (0.06, -1.6 + 0.12 * push - 0.04 * back, 1.42), (0.06, 0.0, 1.5), lerp(24, 27.5, push) - 0.8 * back)
+        aim(cam, (0.02, -1.6 + 0.12 * push - 0.04 * back, 1.42), (0.02, 0.0, 1.5), lerp(24, 27.5, push) - 0.8 * back)
         t = f / 24.0
         for b_, x0, z0, ph, sp, wob in bub:                 # bubbles rise and wobble past the glass, outside
             z = 1.05 + ((z0 + t * sp * 1.6) % 1.0) * 0.95
@@ -310,7 +310,7 @@ elif SHOT == 3:
     cam = camera((0.2, -1.15, 1.1), (2.4, 0.75, 0.55), 17)
     LAND = 26                                              # the landing frame (feet hit the water)
     seat = ROOM.matrix_world @ Vector((bx - 0.6, by + 0.62, 0.2))     # feet dangle off the high mattress edge
-    spot = ROOM.matrix_world @ Vector((1.55, 0.85, 0.0))
+    spot = ROOM.matrix_world @ Vector((1.4, 0.55, 0.0))
     def update(f):
         t = f / 24.0
         sw = math.radians(16) * math.sin(t * 2.4 + 0.6) * (0.75 + 0.25 * math.cos(t * 0.9))

@@ -5,7 +5,7 @@
     {"f": 11, "pose": {"lean": 14, "armN": [105, 95], "armF": [100, 88], "legN": [12, 2], "legF": [-10, -4]}, "expr": "surprised"},
     {"f": 15, "pose": {"lean": 16, "armN": [108, 98], "armF": [102, 90], "legN": [12, 2], "legF": [-10, -4]}, "expr": "scared"},
     {"f": 47, "pose": {"lean": 13, "armN": [104, 94], "armF": [99, 88], "legN": [12, 2], "legF": [-10, -4]}, "expr": "scared"}]},
-  "s3_hero": {"ch": "HERO", "view": "side", "face": 1, "frames": 51, "keys": [
+  "s3_hero": {"ch": "HERO", "view": "side", "face": -1, "frames": 51, "keys": [
     {"f": 0,  "pose": "sit", "expr": "surprised"},
     {"f": 7,  "pose": {"lean": 22, "armN": [-40, -20], "armF": [-30, -10], "legN": [80, 20], "legF": [76, 16]}, "expr": "scared"},
     {"f": 12, "pose": "jump", "expr": "scared"},

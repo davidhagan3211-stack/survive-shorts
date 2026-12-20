@@ -317,7 +317,7 @@ lr = N.new("ShaderNodeMapRange"); lr.inputs["From Min"].default_value = 0.0; lr.
 lr.inputs["To Min"].default_value = 1.0; lr.inputs["To Max"].default_value = 0.35; Lk.new(lace.outputs["Distance"], lr.inputs["Value"])
 tex = N.new("ShaderNodeMath"); tex.operation = "MULTIPLY"; Lk.new(st.outputs["Fac"], tex.inputs[0]); tex.inputs[1].default_value = 1.0   # (lace dropped: read as a net)
 ns = N.new("ShaderNodeSeparateXYZ"); Lk.new(gp.outputs["Normal"], ns.inputs["Vector"])
-steep = N.new("ShaderNodeMapRange"); steep.inputs["From Min"].default_value = 0.9; steep.inputs["From Max"].default_value = 0.72; Lk.new(ns.outputs["Z"], steep.inputs["Value"])
+steep = N.new("ShaderNodeMapRange"); steep.inputs["From Min"].default_value = 0.84; steep.inputs["From Max"].default_value = 0.6; Lk.new(ns.outputs["Z"], steep.inputs["Value"])
 # where: the ocean's own breaking-wave foam + crest height + near the hull
 attr = N.new("ShaderNodeAttribute"); attr.attribute_name = "foam"
 crest = N.new("ShaderNodeMapRange"); crest.inputs["From Min"].default_value = 1.6; crest.inputs["From Max"].default_value = 4.5; Lk.new(gs.outputs["Z"], crest.inputs["Value"])
