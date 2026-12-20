@@ -9941,9 +9941,22 @@
       "id": "s20",
       "status": "rejected",
       "created": 1797804269
+     },
+     "s21": {
+      "title": "He Bought an Abandoned Airport for £1",
+      "source": "owner",
+      "by_owner": 1797807241,
+      "words": 154,
+      "script": {
+       "title": "He Bought an Abandoned Airport for £1",
+       "narration": "He bought an abandoned airport for one pound. There was just one problem. He had no money to repair it.\n\nHis friends laughed when they saw the cracked runway, broken windows and weeds growing through the terminal.\n\nBut inside the hangar, he discovered something unexpected. A perfectly preserved passenger plane.\n\nHe called an engineer. The engines were useless, but the interior was immaculate.\n\nInstead of repairing the plane, he turned it into a restaurant.\n\nThe cockpit became a private dining room. The runway became a drive-in cinema. The empty terminal became an indoor market.\n\nWithin six months, thousands of people were visiting every weekend.\n\nThen a property developer offered him two million pounds for the airport.\n\nHe refused.\n\nOne year later, the developer returned, not to buy the airport, but to book his daughter’s wedding.\n\nThe man had bought an airport where nothing could fly.\n\nNow you needed a reservation just to get inside."
+      },
+      "id": "s21",
+      "status": "manual",
+      "created": 1797807241
      }
     },
-    "counter": 20,
+    "counter": 21,
     "auto_approve": false,
     "batches": [
      {
