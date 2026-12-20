@@ -90,8 +90,8 @@ def wall_mat():
 def carpet_mat():
     """navy-teal cabin carpet: small woven pattern + fibre bump"""
     m = pbr("carpet", (0.05, 0.12, 0.16), 0.95); N, L, b = nodes(m)
-    tc = N.new("ShaderNodeTexCoord"); ck = N.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 60
-    ck.inputs["Color1"].default_value = (0.04, 0.1, 0.14, 1); ck.inputs["Color2"].default_value = (0.07, 0.16, 0.2, 1)
+    tc = N.new("ShaderNodeTexCoord"); ck = N.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 150
+    ck.inputs["Color1"].default_value = (0.045, 0.11, 0.15, 1); ck.inputs["Color2"].default_value = (0.06, 0.14, 0.18, 1)
     L.new(tc.outputs["Object"], ck.inputs["Vector"]); L.new(ck.outputs["Color"], b.inputs["Base Color"])
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 400; L.new(tc.outputs["Object"], nz.inputs["Vector"])
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.4; L.new(nz.outputs["Fac"], bp.inputs["Height"])
@@ -307,12 +307,15 @@ elif SHOT == 3:
     ROOM.rotation_euler = (LIST, 0, 0)                     # heel: the outer (right, +y) wall goes down
     bpy.context.view_layer.update()
     # level water: one world-horizontal plane; the heeled floor dips below it on the right
-    wm = water_mat(tint=(0.45, 0.72, 0.74), ripple=8.0, strength=0.6); bpy.ops.mesh.primitive_plane_add(size=12, location=(1.7, 0, 0.0)); WATER = bpy.context.object
-    WATER.data.materials.append(wm)
-    floor_mid = ROOM.matrix_world @ Vector((1.7, 0.0, 0.0)); WATER.location.z = floor_mid.z + 0.03
+    wm = water_mat(tint=(0.6, 0.85, 0.85), ripple=8.0, strength=0.6)
+    N, L, _ = nodes(wm); va = N.new("ShaderNodeVolumeAbsorption"); va.inputs["Color"].default_value = (0.2, 0.62, 0.62, 1)
+    va.inputs["Density"].default_value = 6.0; L.new(va.outputs["Volume"], N["Material Output"].inputs["Volume"])
+    floor_mid = ROOM.matrix_world @ Vector((1.7, 0.0, 0.0)); WZ = floor_mid.z + 0.03
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(1.7, 0, WZ - 0.4)); WATER = bpy.context.object   # a solid body of water
+    WATER.scale = (12, 12, 0.8); WATER.data.materials.append(wm); WATER.location.z = WZ - 0.4
     drops = bubbles(70, ((0, 0), (0, 0)), wm)               # splash droplets (water spheres), placed on landing
     hero = Card("s3_hero", 1.75, lit=0.2)
-    cam = camera((0.2, -1.15, 1.1), (2.4, 0.75, 0.55), 17)
+    cam = camera((0.2, -1.15, 1.1), (2.4, 0.75, 0.78), 17)
     LAND = 26                                              # the landing frame (feet hit the water)
     seat = ROOM.matrix_world @ Vector((bx - 0.6, by + 0.62, 0.2))     # feet dangle off the high mattress edge
     spot = ROOM.matrix_world @ Vector((1.4, 0.55, 0.0))
@@ -335,10 +338,10 @@ elif SHOT == 3:
                 d.hide_render = True; continue
             d.hide_render = False; ang = wob; v = 1.2 + sp * 2.5; tt = k / 24.0
             d.location = (spot.x + math.cos(ang) * v * 0.35 * tt, spot.y + math.sin(ang) * v * 0.35 * tt,
-                          WATER.location.z + v * 1.1 * tt - 4.9 * tt * tt)
-            if d.location.z < WATER.location.z:
+                          WZ + v * 1.1 * tt - 4.9 * tt * tt)
+            if d.location.z < WZ:
                 d.hide_render = True
-        aim(cam, (lerp(0.2, 0.36, ease(t / 2.2)), -1.15, 1.1), (2.4, 0.75, 0.55), 17)   # slow creep in
+        aim(cam, (lerp(0.2, 0.36, ease(t / 2.2)), -1.15, 1.1), (2.4, 0.75, 0.78), 17)   # slow creep in
 
 # ================================================================ SHOT 4: under the door, floor level
 elif SHOT == 4:
@@ -375,7 +378,7 @@ elif SHOT == 4:
         return max(0.0, 0.62 * t * (1 + wob) + 0.05)
     hero = Card("s4_hero", 1.75, lit=0.2)
     RW = ROOM.matrix_world.copy()
-    cam = camera(RW @ Vector((-1.35, -0.04, 0.06)), RW @ Vector((0.6, 0.04, 0.16)), 30, roll=LIST * 0.6)
+    cam = camera(RW @ Vector((-1.3, -0.08, 0.2)), RW @ Vector((0.6, 0.04, 0.05)), 30, roll=LIST * 0.6)
     def update(f):
         t = f / 24.0
         for v in me.vertices:
@@ -390,7 +393,7 @@ elif SHOT == 4:
         set_time(wm, t * 1.3)
         lift = 0.012 * ease(clamp((f - 42) / 8.0))          # the shoe shifts as the cold water arrives
         hero.frame(f, tuple(ROOM.matrix_world @ Vector((-0.5, 0.07, lift))), cam, roll=0.0)
-        aim(cam, RW @ Vector((-1.35 + 0.08 * ease(t / 2.3), -0.04, 0.06)), RW @ Vector((0.6, 0.04, 0.16)), 30, roll=LIST * 0.6)
+        aim(cam, RW @ Vector((-1.3 + 0.08 * ease(t / 2.3), -0.08, 0.2)), RW @ Vector((0.6, 0.04, 0.05)), 30, roll=LIST * 0.6)
 
 for f in range(FA - 1, FB):
     update(f)
