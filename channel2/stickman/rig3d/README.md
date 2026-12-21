@@ -1,4 +1,4 @@
-# rig3d: the Stick Happens character animation system (v1, 2026-12-21)
+# rig3d: the Stick Happens character animation system (v1 + v2, 2026-12-21)
 
 The owner's review of Sinking Ship ep001 v3 (2026-12-21): the environments improve, but the character animation is
 "significantly below the standard". This is the investigation and the fix.
@@ -70,3 +70,41 @@ There are five camera set-ups with cuts and moves. Motion blur is on.
   (GPU-style raster on CPU via Mesa), fewer samples with denoising, or rendering on twos for calm shots.
 - **Big heads:** big heads limit how close two characters can be. A hug must be cheek to cheek and side by side,
   and the cameras must avoid the doorway jambs. These are staging rules, now enforced by the clearance check.
+
+## v2 (owner review of v1: 65/100, "not the final production standard")
+
+What the owner asked for, and what changed in `rig.py` (v1 benchmarks still run; the API only grew):
+
+| owner's point | v2 |
+|---|---|
+| foot placement, floating, bouncing | **Pelvis reach:** every frame the hips sink until each planted or pinned foot is reachable, then the height is smoothed. The v1 floating came from a sprint stride that left the feet 1 m behind the hips, so the leg couldn't reach. **Stance timing:** each foot's ground contact now covers about one leg length, centred under the hips; the rest is swing or flight. The bob is smaller and lowest just after contact. |
+| walk / run / sprint cycles | The stride grows with speed (1.1 to 1.8 leg lengths, a quick cartoon cadence). The swing share follows the stance rule. Running adds heel kick, knee drive, toe-off and heel strike. Arms pump with the elbows bent and driving back. |
+| anticipation, momentum, follow-through, exaggeration | **Momentum lean:** the body leans into acceleration and back on a skid stop. **Head spring:** a damped spring on head pitch and roll. **Squash and stretch:** automatic landing squash from the hips' vertical acceleration, plus authored `squash()`. **Head pop:** `pop()`, also automatic on big expressions. **Strain tremble:** `shake()`. **Anticipation:** hips keys (crouch before the jump, lean before the pull). |
+| hand contact | The mitten's **centre** lands on the target; v1 aimed the wrist, so hands sank into doors. With a `normal`, the palm lies flat on the surface (door, rail, floor). |
+| weighted interactions | Feet can be pinned with `foot()`: a slip, a foot braced on the wall, sitting on the floor, a tucked jump. Roots can leave the floor (`path` z): jumps, standing on a bed, being held up. `calm` windows turn momentum off for carried characters. |
+| expressions | Five new faces in the same drawing style: determined, effort (squeezed eyes, clenched teeth, sweat), terrified, joy, dizzy. |
+| overlap, cropping | The clearance check now covers bed, floor, walls, door, frame and the other character. A new **crop check** projects heads and feet into the camera every third frame and lists anything off-screen. |
+| head size | `Char(..., head_scale=)`. The benchmark renders A = 1.00 and B = 0.87, plus a side-by-side. |
+| motion blur | Shutter 0.45 -> 0.2, and it opens **at** the frame: v1 blended the previous shot into the first frame of every cut (a visible ghost). |
+| turning | Turning on the spot makes the feet step round, so the legs don't twist. `spin()` adds a full turn. |
+| slow motion | `solve(..., times=)` takes story time per frame, so the gait, blur and expressions stay correct in slow motion. |
+
+**bench2.py (15 s, 360 frames):**
+
+1. Cutaway: the cabin is flooding, a terrified child stands on the bed.
+2. Sprint down the ship corridor under red alarm beacons.
+3. Slips on a burst-pipe puddle, in slow motion: legs fly, arms windmill, clear refracting drops and ripple rings.
+4. Grabs the rail, scrambles, wipes his brow, sprints on and skids to a stop.
+5. The jammed door: two yanks, then a foot braced on the wall and a heave. The door gives and slams the wall; he
+   lands on his backside, dizzy, and springs up.
+6. One take in the cabin: she sees him, he opens his arms, she crouches and jumps, he catches her with a weight
+   dip, joy.
+7. Sets her down, takes her hand, out of the door. They leap the next puddle together and stop at the end, relieved
+   and joyful.
+
+**Environment:** gold-diamond carpet runner, striped wallpaper, wainscot, ceiling beams, sconces, pulsing alarms,
+lightning in the porthole, a clear flood with floating things, an end wall (no black void).
+
+**Still not built (honest):** swimming, climbing, ladders, carrying objects, lip sync. Faces switch, they don't morph.
+The big heads still limit staging: hugs are cheek to cheek and bodies sit 0.6 m apart. Render cost is unchanged at
+about 3-4 min per native frame.
