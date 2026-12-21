@@ -1,6 +1,6 @@
 {
  "_doc": "Push a change here -> c2-sinking-episode.yml renders the full v2 episode (on twos) and sends the MP4 privately. shots: [] = all; frames_run: <run id> = edit only, reuse that run's frames.",
- "n": 1,
+ "n": 2,
  "res": "0.5",
  "samples": "32",
  "chunk": 10,

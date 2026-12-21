@@ -160,7 +160,7 @@ def ocean(z, size=60, scale=1.2, chop=0.8, res=10, mat=None, t=0.0, spatial=50.0
 def droplets(n, mat, rmin=0.004, rmax=0.02):
     out = []
     for i in range(n):
-        bpy.ops.mesh.primitive_ico_sphere_add(radius=rmin + R.random() ** 2 * (rmax - rmin), subdivisions=1); d = bpy.context.object
+        bpy.ops.mesh.primitive_ico_sphere_add(radius=rmin + R.random() ** 2 * (rmax - rmin), subdivisions=2); d = bpy.context.object
         d.data.materials.append(mat); bpy.ops.object.shade_smooth(); d.hide_render = True
         out.append([d, R.random(), R.random(), R.random(), R.random()])
     return out
@@ -418,7 +418,7 @@ if SHOT in (1, 3, 4, 5, 6):
                   [M_PILLOW, M_CASE2, M_LINEN, pbr("book", (0.5, 0.1, 0.1), 0.6), M_THROW, M_LEATHER])
     # the sea pours in through the burst porthole (all shots: the jet keeps feeding the room)
     PHW = ROOM.matrix_world @ Vector(PH)
-    jet = droplets(900, M_SPRAY, 0.006, 0.04)
+    jet = droplets(900, M_SPRAY, 0.005, 0.026)
     shards = []
     if SHOT == 1:
         for i in range(26):
@@ -471,12 +471,12 @@ if SHOT in (1, 3, 4, 5, 6):
             jetcore.location = mid; jetcore.scale = (1.0 + 0.15 * math.sin(t * 30), 1.0, d.length)
             jetcore.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
         for d, a, b, c, e in jet:
-            if burst_u <= 0 or SHOT >= 5:
+            if burst_u <= 0 or SHOT in (3, 5, 6):
                 d.hide_render = True; continue
             tt = ((t * (1.4 + e) + a) % 0.55)
             v = vel + Vector(((b - 0.5) * 1.6, (c - 0.5) * 1.2, (e - 0.5) * 1.4))
             p = start + v * tt + Vector((0, 0, -4.9 * tt * tt))
-            d.location = p; d.hide_render = p.z < wl
+            d.location = p; d.hide_render = p.z < wl or (p - cam.location).length < 1.3
         if SHOT == 1:
             for s, a, b, c in shards:                       # glass shards blown in on frames 0-14
                 k = f + 3
