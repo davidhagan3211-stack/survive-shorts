@@ -26,7 +26,8 @@ jobs:
           import json
           r = json.load(open("${{ env.R }}/bench_request.json"))
           n, c = r.get("frames", 312), r.get("chunk", 12)
-          print("matrix=" + json.dumps({"include": [{"a": a, "b": min(n, a + c - 1)} for a in range(1, n + 1, c)]}))
+          vs = r.get("variants", {"A": "1.0"})            # v2: head-size variants (owner: compare -10..15 %)
+          print("matrix=" + json.dumps({"include": [{"v": v, "hs": hs, "a": a, "b": min(n, a + c - 1)} for v, hs in vs.items() for a in range(1, n + 1, c)]}))
           P
       - name: Face textures (the approved stickfig.js face drawing)
         run: |
@@ -42,7 +43,7 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
-      max-parallel: 14           # leaves runners for the ATW productions (20 concurrent jobs per account)
+      max-parallel: 18           # leaves runners for the studio listener (20 concurrent jobs per account); never during ATW slots
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v5
@@ -69,19 +70,20 @@ jobs:
             tar -xJf /tmp/b.tar.xz -C ~ && rm /tmp/b.tar.xz
             mv ~/blender-$BLENDER-linux-x64 ~/blender
           fi
-      - name: Render frames ${{ matrix.a }}-${{ matrix.b }}
+      - name: Render ${{ matrix.v }} frames ${{ matrix.a }}-${{ matrix.b }}
         run: |
           set -euo pipefail
           RES=$(python3 -c "import json;print(json.load(open('$R/bench_request.json'))['res'])")
           SPP=$(python3 -c "import json;print(json.load(open('$R/bench_request.json'))['samples'])")
+          SCRIPT=$(python3 -c "import json;print(json.load(open('$R/bench_request.json')).get('script','bench.py'))")
           s=$(date +%s); mkdir -p frames
           CHK=""; [ "${{ matrix.a }}" = "1" ] && CHK="--check 1"
-          ~/blender/blender -b -noaudio -P $R/bench.py -- --a ${{ matrix.a }} --b ${{ matrix.b }} --out frames --faces faces \
-            --res $RES --samples $SPP $CHK 2>&1 | grep -E "^(frame|clearance|[+-]0|Error|Traceback)|rror" | tail -40
+          ~/blender/blender -b -noaudio -P $R/$SCRIPT -- --a ${{ matrix.a }} --b ${{ matrix.b }} --out frames --faces faces \
+            --res $RES --samples $SPP --hs ${{ matrix.hs }} $CHK 2>&1 | grep -E "^(frame|clearance|crop|[+-]0| [0-9]|Error|Traceback)|rror" | tail -60
           echo "took $(( $(date +%s) - s )) s"; ls frames | wc -l
       - uses: actions/upload-artifact@v4
         with:
-          name: bframes-${{ matrix.a }}
+          name: bframes-${{ matrix.v }}-${{ matrix.a }}
           path: frames/
           retention-days: 14
 
@@ -93,16 +95,26 @@ jobs:
       - uses: actions/checkout@v5
       - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
       - uses: actions/download-artifact@v4
-        with: {pattern: "bframes-*", path: frames, merge-multiple: true}
-      - name: Encode (native 1080 x 1920, 24 fps)
+        with: {pattern: "bframes-*", path: dl}
+      - name: Encode (native 1080 x 1920, 24 fps) per variant + a side-by-side comparison
         run: |
           set -euo pipefail
-          ls frames/b_*.png | wc -l; cat frames/clearance.txt || true
           mkdir -p out
-          ffmpeg -v error -y -framerate 24 -i frames/b_%04d.png -c:v libx264 -preset slow -crf 17 -maxrate 12M -bufsize 24M \
-            -pix_fmt yuv420p -movflags +faststart out/bench.mp4
-          ffprobe -v error -show_entries stream=width,height,r_frame_rate:format=duration,size -of compact out/bench.mp4
-          cp frames/b_0001.png out/first_frame.png; cp frames/clearance.txt out/ 2>/dev/null || true
+          for V in $(ls dl | sed -E 's/^bframes-([A-Za-z0-9]+)-[0-9]+$/\1/' | sort -u); do
+            mkdir -p f_$V; cp dl/bframes-$V-*/b_*.png f_$V/; cat dl/bframes-$V-*/clearance.txt dl/bframes-$V-*/checks.txt 2>/dev/null || true
+            echo "$V: $(ls f_$V/b_*.png | wc -l) frames"
+            ffmpeg -v error -y -framerate 24 -i f_$V/b_%04d.png -c:v libx264 -preset slow -crf 17 -maxrate 12M -bufsize 24M \
+              -pix_fmt yuv420p -movflags +faststart out/bench_$V.mp4
+            ffprobe -v error -show_entries stream=width,height,r_frame_rate:format=duration,size -of compact out/bench_$V.mp4
+            cp dl/bframes-$V-*/checks.txt out/checks_$V.txt 2>/dev/null || true
+          done
+          [ -f out/bench_A.mp4 ] && cp out/bench_A.mp4 out/bench.mp4
+          if [ -f out/bench_A.mp4 ] && [ -f out/bench_B.mp4 ]; then
+            ffmpeg -v error -y -i out/bench_A.mp4 -i out/bench_B.mp4 -filter_complex \
+              "[0]scale=540:960,drawtext=text='A  head size 1.00':x=18:y=18:fontsize=34:fontcolor=white:box=1:boxcolor=black@0.55[a];[1]scale=540:960,drawtext=text='B  head size 0.87':x=18:y=18:fontsize=34:fontcolor=white:box=1:boxcolor=black@0.55[b];[a][b]hstack,pad=1080:1920:0:480:black" \
+              -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart out/compare_AB.mp4
+          fi
+          ls -la out
       - uses: actions/upload-artifact@v4
         with: {name: bench, path: out/, retention-days: 30}
       - name: Send privately to the owner's Telegram
@@ -117,5 +129,10 @@ jobs:
           if not r.get("send"):
               raise SystemExit("send off")
           subprocess.run(["python3", "studio/ci/notify.py", "text", r["message"]], check=False)
-          subprocess.run(["python3", "studio/ci/notify.py", "file", "video", "out/bench.mp4", r.get("caption", "")], check=False)
+          import os
+          vids = [("out/bench_A.mp4", r.get("caption_A", r.get("caption", ""))), ("out/bench_B.mp4", r.get("caption_B", "")),
+                  ("out/compare_AB.mp4", r.get("caption_cmp", ""))] if os.path.exists("out/bench_A.mp4") else [("out/bench.mp4", r.get("caption", ""))]
+          for path, cap in vids:
+              if os.path.exists(path):
+                  subprocess.run(["python3", "studio/ci/notify.py", "file", "video", path, cap], check=False)
           P

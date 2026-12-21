@@ -1,10 +1,15 @@
 {
- "_doc": "Push a change here -> c2-anim-bench.yml renders the 13 s animation benchmark (bench.py, thin-3D rig) at native 1080x1920, 24 fps, and sends the MP4 privately to the owner's Telegram. Free runners; never uploads publicly.",
- "frames": 312,
+ "_doc": "Push a change here -> c2-anim-bench.yml renders the animation benchmark (script, thin-3D rig) at native 1080x1920, 24 fps, every variant, and sends the MP4s privately to the owner's Telegram. Free runners; never uploads publicly. v1 = bench.py (13 s, 312 frames); v2 = bench2.py (15 s, 360 frames, head-size variants A/B).",
+ "script": "bench2.py",
+ "frames": 360,
  "chunk": 12,
  "res": "1.0",
  "samples": "24",
+ "variants": {"A": "1.0", "B": "0.87"},
  "send": true,
- "message": "🎬 STICK HAPPENS · ANIMATION BENCHMARK v1 (private, 13 s, native 1080x1920, 24 fps). New thin-3D character rig, same character design: a real skeleton with knees, elbows, shoulders and neck solved by IK every frame; feet planted by a gait planner (no sliding); hands lock onto real objects (door handle, door, the other character); true 3D shadows, perspective and light; the approved face drawing on a 3D head. Shows: running, pushing a jammed door + a shoulder barge, expressions (worry, effort, fear, surprise, relief, joy), a hug and running hand in hand. Silent on purpose: animation only. Not published; Stick Happens automation stays paused.",
- "caption": "Animation benchmark v1 · thin-3D rig · private"
+ "message": "🎬 STICK HAPPENS · ANIMATION BENCHMARK v2 (private, 15 s, native 1080x1920, 24 fps, silent: animation only). Rig v2: feet stay planted (hips lower to reach them: no floating), real walk/run/sprint cycles (heel kick, knee drive, pumping arms), momentum lean, head follow-through, squash and stretch, anticipation; hands land flat on what they touch; turning on the spot steps the feet; slow motion; 5 new expressions (determined, effort, terrified, joy, dizzy). Scene: sprint, slip on a burst-pipe puddle (slow motion), rail save, jammed door pulled with a foot on the wall, the door gives and slams, the kid jumps from the bed into his arms, hand-in-hand escape over a puddle. Three videos follow: A = approved head size, B = head 13% smaller, then A and B side by side. Not published; Stick Happens automation stays paused.",
+ "caption_A": "Benchmark v2 · A · approved head size · private",
+ "caption_B": "Benchmark v2 · B · head 13% smaller · private",
+ "caption_cmp": "Benchmark v2 · A vs B side by side",
+ "caption": "Animation benchmark · private"
 }
