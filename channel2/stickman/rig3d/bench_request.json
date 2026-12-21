@@ -1,0 +1,10 @@
+{
+ "_doc": "Push a change here -> c2-anim-bench.yml renders the 13 s animation benchmark (bench.py, thin-3D rig) at native 1080x1920, 24 fps, and sends the MP4 privately to the owner's Telegram. Free runners; never uploads publicly.",
+ "frames": 312,
+ "chunk": 12,
+ "res": "1.0",
+ "samples": "24",
+ "send": true,
+ "message": "🎬 STICK HAPPENS · ANIMATION BENCHMARK v1 (private, 13 s, native 1080x1920, 24 fps). New thin-3D character rig, same character design: a real skeleton with knees, elbows, shoulders and neck solved by IK every frame; feet planted by a gait planner (no sliding); hands lock onto real objects (door handle, door, the other character); true 3D shadows, perspective and light; the approved face drawing on a 3D head. Shows: running, pushing a jammed door + a shoulder barge, expressions (worry, effort, fear, surprise, relief, joy), a hug and running hand in hand. Silent on purpose: animation only. Not published; Stick Happens automation stays paused.",
+ "caption": "Animation benchmark v1 · thin-3D rig · private"
+}

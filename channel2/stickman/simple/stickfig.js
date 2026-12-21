@@ -143,5 +143,5 @@
     if (e === 'surprised') for (const a of [-60, -90, -120]) { const q = a * Math.PI / 180; line(c, [Math.cos(q) * 1.18 * u, Math.sin(q) * 1.18 * u], [Math.cos(q) * 1.38 * u, Math.sin(q) * 1.38 * u]); }
   }
   function drop(c, x, y, s) { c.beginPath(); c.moveTo(x, y - s * 1.6); c.quadraticCurveTo(x + s, y - s * 0.2, x, y + s * 0.7); c.quadraticCurveTo(x - s, y - s * 0.2, x, y - s * 1.6); c.fill(); }
-  window.StickFig = { CHARS, POSES, fig, head, line, INK, PAPER };
+  window.StickFig = { CHARS, POSES, fig, head, face, line, INK, PAPER };
 })();
