@@ -63,12 +63,18 @@ OK = re.compile(r"^(cc0|by)$")
 
 
 def curl(url, dst=None, tries=3):
+    # Openverse throttles anonymous searches per minute (run 50769589733 lost music + 12 SFX to it):
+    # API calls get more tries and minute-scale waits, downloads keep the short ones.
+    api = "api.openverse.org" in url
+    if api:
+        tries = 5
     for k in range(tries):
         r = subprocess.run(["curl", "-sL", "--fail", "--max-time", "90", "-A", UA] + (["-o", str(dst)] if dst else []) + [url],
                            capture_output=True)
         if r.returncode == 0:
             return r.stdout
-        time.sleep(4 * (k + 1))
+        if k < tries - 1:
+            time.sleep((20, 40, 65, 90)[min(k, 3)] if api else 4 * (k + 1))
     raise RuntimeError(f"download failed ({r.returncode}): {url[:90]}")
 
 
@@ -91,6 +97,7 @@ def fetch(ep, work):
         for q in qs:
             url = ("https://api.openverse.org/v1/audio/?page_size=20&license=cc0,by&mature=false&"
                    + ("category=music&" if sid in MUSIC else "source=freesound&") + "q=" + urllib.parse.quote(q))
+            time.sleep(3)  # stay under the anonymous burst limit
             try:
                 rows = json.loads(curl(url)).get("results", [])
             except Exception as e:
