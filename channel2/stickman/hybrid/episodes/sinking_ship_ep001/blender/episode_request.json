@@ -1,13 +1,22 @@
 {
- "_doc": "Push a change here -> c2-sinking-episode.yml renders the full v2 episode (on twos) and sends the MP4 privately. shots: [] = all; frames_run: <run id> = edit only, reuse that run's frames.",
+ "_doc": "Push a change here -> c2-sinking-episode.yml renders the episode (on twos) and sends the MP4 privately. shots: [] = all; base_run: <run id> + shots = re-render only those shots over that run's frames; frames_run: <run id> = edit only.",
  "n": 2,
  "res": "0.5",
  "samples": "32",
  "chunk": 10,
- "shots": [],
+ "shots": [
+  10,
+  15,
+  17,
+  18,
+  19,
+  21,
+  22,
+  23
+ ],
  "voice_run": 50683295252,
  "send": true,
- "message": "🚢 STICK HAPPENS · Sinking Ship ep001 v2 (audio fix, take 2): same pictures, now WITH the licensed music and the missing sound effects (the first copy lost them to a search rate limit). PRIVATE review copy, not published; automatic production + publishing stay paused. Narrator pgrhW9, natural speed. $0.",
- "caption": "Sinking Ship ep001 v2 · full episode with music · private review",
- "frames_run": 50769589733
+ "message": "🚢 STICK HAPPENS · Sinking Ship ep001 v3: the complete 61-second episode, PRIVATE review copy (not published; story generation, scheduled production and uploads stay paused). Fixed: spray (no more white balls), searchlight beside the heads, no overlapping characters, readable escape map, a detailed lit rescue boat with lifeboats + the listing liner behind, better sound picks. Narrator pgrhW9, natural speed. Free runners, $0.",
+ "caption": "Sinking Ship ep001 v3 · complete episode · private review",
+ "base_run": 50769589733
 }
