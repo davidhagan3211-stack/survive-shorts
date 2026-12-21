@@ -22,6 +22,7 @@ jobs:
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
       frames_run: ${{ steps.m.outputs.frames_run }}
+      base_run: ${{ steps.m.outputs.base_run }}
     steps:
       - uses: actions/checkout@v5
       - id: m
@@ -40,6 +41,7 @@ jobs:
                   jobs.append({"shot": s["n"], "a": a, "b": min(n, a + span - 1), "ext": s.get("ext", "")})
           print("matrix=" + json.dumps({"include": jobs}))
           print("frames_run=" + str(r.get("frames_run", "")))
+          print("base_run=" + str(r.get("base_run", "")))   # re-render only "shots", keep every other frame from this run
           P
       - name: Stickman cards (stickfig.js -> PNG frames)
         if: steps.m.outputs.frames_run == ''
@@ -121,9 +123,22 @@ jobs:
       - run: |
           pip install -q pillow numpy
           (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Unchanged shots from the base run (partial re-render)
+        if: needs.plan.outputs.frames_run == '' && needs.plan.outputs.base_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ needs.plan.outputs.base_run }}" -p "eframes-*" -D base
+          mkdir -p frames; find base -name '*.png' -exec mv {} frames/ \;
+          echo "base frames: $(ls frames | wc -l)"
       - uses: actions/download-artifact@v4
         if: needs.plan.outputs.frames_run == ''
-        with: {pattern: "eframes-*", path: frames, merge-multiple: true}
+        with: {pattern: "eframes-*", path: nf, merge-multiple: true}
+      - name: Re-rendered shots replace the base ones
+        if: needs.plan.outputs.frames_run == ''
+        run: |
+          mkdir -p frames && cp -f nf/*.png frames/
+          echo "new frames: $(ls nf | wc -l), total: $(ls frames | wc -l)"
       - name: Frames from an earlier run (edit only)
         if: needs.plan.outputs.frames_run != ''
         env:

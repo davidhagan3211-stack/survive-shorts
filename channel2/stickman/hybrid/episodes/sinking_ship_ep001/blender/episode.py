@@ -227,20 +227,21 @@ def esc_map(parent, loc, rot, w=0.32, wet=0.0):
     W2 = w * 0.42
     for z in (0.06, -0.02):                               # the corridor (two walls)
         ln(-W2, z * s, W2, z * s)
-    for i in range(6):                                    # cabins on both sides
-        x = -W2 + 0.04 * s + i * 0.09 * s
-        ln(x, 0.06 * s, x, 0.12 * s); ln(x, -0.02 * s, x, -0.08 * s)
-    box("main_st", (0.07 * s, 0.002, 0.1 * s), (-W2 + 0.02 * s, -0.004, -0.15 * s), pbr("grey", (0.5, 0.5, 0.5), 0.5), M)
-    text("MAIN\nSTAIRS", (-W2 + 0.02 * s, -0.006, -0.235 * s), 0.016 * s, M_INK, M)
-    box("crew_st", (0.07 * s, 0.002, 0.1 * s), (W2 - 0.03 * s, -0.004, -0.15 * s), M_GREENINK, M)
-    text("CREW\nSTAIRS", (W2 - 0.03 * s, -0.006, -0.235 * s), 0.016 * s, M_GREENINK, M)
+    for i in range(4):                                    # cabins on both sides (all inside the paper)
+        x = -W2 + 0.045 * s + i * 0.07 * s
+        ln(x, 0.06 * s, x, 0.10 * s); ln(x, -0.02 * s, x, -0.06 * s)
+    box("main_st", (0.075 * s, 0.002, 0.07 * s), (-W2 + 0.03 * s, -0.004, -0.105 * s), pbr("grey", (0.5, 0.5, 0.5), 0.5), M)
+    text("MAIN\nSTAIRS", (-W2 + 0.03 * s, -0.006, -0.172 * s), 0.021 * s, M_INK, M)
+    box("crew_st", (0.075 * s, 0.002, 0.07 * s), (W2 - 0.03 * s, -0.004, -0.105 * s), M_GREENINK, M)
+    text("CREW\nSTAIRS", (W2 - 0.03 * s, -0.006, -0.172 * s), 0.021 * s, M_GREENINK, M)
     for i in range(9):                                    # the dashed route to the crew stairs
-        x = -0.06 * s + i * 0.022 * s
-        box("dash", (0.012 * s, 0.002, 0.005 * s), (x, -0.005, 0.02 * s), M_GREENINK, M)
-    box("dash_dn", (0.005 * s, 0.002, 0.06 * s), (W2 - 0.03 * s, -0.005, -0.06 * s), M_GREENINK, M)
+        x = -0.06 * s + i * 0.021 * s
+        box("dash", (0.013 * s, 0.002, 0.008 * s), (x, -0.005, 0.02 * s), M_GREENINK, M)
+    box("dash_dn", (0.008 * s, 0.002, 0.045 * s), (W2 - 0.03 * s, -0.005, -0.035 * s), M_GREENINK, M)
     bpy.ops.mesh.primitive_cylinder_add(radius=0.012 * s, depth=0.002, location=(-0.08 * s, -0.005, 0.02 * s), rotation=(math.pi / 2, 0, 0))
     dot = bpy.context.object; dot.data.materials.append(M_REDINK); dot.parent = M
-    text("YOU ARE HERE", (-0.08 * s, -0.006, 0.17 * s), 0.016 * s, M_REDINK, M)
+    text("YOU ARE HERE", (-0.075 * s, -0.006, 0.125 * s), 0.019 * s, M_REDINK, M)
+    ln(-0.08 * s, 0.112 * s, -0.08 * s, 0.04 * s, M_REDINK, 0.003)             # pointer to the red dot
     if wet:
         N_, L_, b_ = nodes(M_PAPER); b_.inputs["Coat Roughness"].default_value = 0.02
     return M
@@ -609,7 +610,7 @@ elif SHOT == 10:
             o.hide_render = i > u * len(route)
         x = lerp(-0.08, 0.1, u); z = 1.2 + 0.02 * 1.0 + lerp(0.0, -0.045, clamp((u - 0.8) / 0.2))
         finger.location = (x + 0.02, -0.03, z - 0.06); finger.rotation_euler = (math.radians(-20), math.radians(25), 0)
-        aim(cam, (0.04 * u, -1.85 + 0.45 * u, 1.2), (0.05 * u, 0.0, 1.2 - 0.02 * u), 50)
+        aim(cam, (0.01 * u, -1.85 + 0.15 * u, 1.2), (0.01 * u, 0.0, 1.2 - 0.01 * u), 50)   # whole map stays in frame
     run_frames(update)
 
 # ================================================================ GALLEY CORRIDOR: shot 11
@@ -716,8 +717,8 @@ elif SHOT in (12, 13, 14, 15):
                 hp = Vector((-0.2, 3.0, 0.0))
             else:
                 H_.rotation_euler = (0, 0, math.pi / 2 + math.radians(95) * ease(clamp(f / 14)))
-                hp = Vector((-0.35, 2.85, 0.0))
-                ku = ease(clamp((f - 8) / 20)); kp = Vector((-0.9, 3.0, 0.8)).lerp(Vector((-0.42, 2.82, 0.55)), ku)
+                hp = Vector((-0.15, 3.0, 0.0))
+                ku = ease(clamp((f - 8) / 20)); kp = Vector((-0.9, 3.0, 0.8)).lerp(Vector((-0.62, 2.55, 0.2)), ku)
                 kid.frame(two(f), tuple(ROOM.matrix_world @ kp), cam)
             hero.frame(two(f), tuple(ROOM.matrix_world @ hp), cam, roll=0.0)
             c = cams[SHOT]
@@ -780,9 +781,9 @@ elif SHOT in (17, 18, 19):
     moon = light("SUN", (0, 0, 10), 2.5, (0.6, 0.7, 0.9), size=2, rot=(math.radians(60), 0, math.radians(200)))
     bolt = light("SUN", (0, 0, 10), 0.0, (0.8, 0.85, 1.0), size=1, rot=(math.radians(20), 0, math.radians(170)))
     rn = rain(500, (0, 3.5, 3), (16, 9, 8), M_RAIN, 0.6)
-    spray = droplets(260, M_SPRAY, 0.01, 0.05)
+    spray = droplets(320, M_SPRAY, 0.004, 0.016)
     hero = Card(f"e{SHOT}_hero", 1.75, lit=0.42); kid = Card(f"e{SHOT}_kid", 1.75, lit=0.42)
-    HP, KP = (Vector((-0.7, 1.4, 0.0)), Vector((-0.25, 1.35, 0.0))) if SHOT == 19 else (Vector((0.2, 1.45, 0.0)), Vector((0.7, 1.4, 0.0)))
+    HP, KP = (Vector((-1.3, 1.45, 0.0)), Vector((-0.55, 1.2, 0.0))) if SHOT == 19 else (Vector((0.15, 1.45, 0.0)), Vector((0.85, 1.3, 0.0)))
     wave = None
     if SHOT == 17:
         wmat = pbr("wavewater", (0.03, 0.09, 0.1), 0.08, trans=0.4, ior=1.33); N, L, b = nodes(wmat)
@@ -819,15 +820,15 @@ elif SHOT in (17, 18, 19):
         tr = N.new("ShaderNodeBsdfTransparent"); mx = N.new("ShaderNodeMixShader")
         L.new(lw.outputs["Facing"], mx.inputs["Fac"]); L.new(b.outputs["BSDF"], mx.inputs[1]); L.new(tr.outputs["BSDF"], mx.inputs[2])
         L.new(mx.outputs["Shader"], N["Material Output"].inputs["Surface"]); beam_m.blend_method = "HASHED"
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.6, location=(6, 29.3, 4.0)); beam = bpy.context.object
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.6, location=(13, 29.3, 4.5)); beam = bpy.context.object
         beam.data.materials.append(pbr("lamp_glow", (1, 1, 1), 0.3, emit=(0.95, 0.97, 1.0), estr=60.0))
-        rescue = box("rescue_ship", (24, 5, 7), (10, 32, -1.5), pbr("rescue_hull", (0.8, 0.25, 0.05), 0.5))
-        light("POINT", (14, 40, 2), 3000, (1.0, 0.8, 0.6), size=1)
+        rescue = box("rescue_ship", (24, 5, 7), (17, 32, -1.5), pbr("rescue_hull", (0.8, 0.25, 0.05), 0.5))
+        light("POINT", (21, 40, 2), 3000, (1.0, 0.8, 0.6), size=1)
         for k in range(10):
-            box("rwin", (0.8, 0.05, 0.4), (2 + k * 1.6, 29.4, 1.2), pbr("rw", (0.1, 0.1, 0.1), 0.3, emit=(1, 0.8, 0.5), estr=8))
-        searchl = light("SPOT", (6, 29, 4.0), 30000, (0.9, 0.95, 1.0), size=0.2)
+            box("rwin", (0.8, 0.05, 0.4), (8 + k * 1.6, 29.4, 1.2), pbr("rw", (0.1, 0.1, 0.1), 0.3, emit=(1, 0.8, 0.5), estr=8))
+        searchl = light("SPOT", (13, 29, 4.5), 30000, (0.9, 0.95, 1.0), size=0.2)
         searchl.data.spot_size = math.radians(9)
-        cam = camera((-1.6, -1.9, 1.4), (3.0, 30.0, 2.0), 20)
+        cam = camera((-1.6, -1.9, 1.4), (5.0, 30.0, 2.5), 20)
         cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
@@ -854,32 +855,83 @@ elif SHOT in (17, 18, 19):
         else:
             ang = math.radians(-16 + 22 * ease(u))
             searchl.rotation_euler = (math.radians(92), 0, ang + math.pi)
-            aim(cam, (-1.6, -1.9 + 0.2 * u, 1.4), (3.0, 30.0, 2.0), 20, roll=tilt * 0.4)
+            aim(cam, (-1.6, -1.9 + 0.2 * u, 1.4), (5.0, 30.0, 2.5), 20, roll=tilt * 0.4)
+        cpos = Vector(cam.location)
+        for o, _p, _h in rn:                                # a drop at the lens reads as a pole (shot 19 v2)
+            o.hide_render = (Vector(o.location) - cpos).length < 2.2 or o.location.y < cpos.y + 1.0
         for d, a, b, c, e in spray:                         # green water + spray over the rail
             if crash <= 0:
                 d.hide_render = True; continue
             tt = (t * (1.2 + e) + a) % 0.7
-            d.hide_render = False
-            d.location = (lerp(-3, 4, b), 2.2 - (3.5 + 3 * c) * tt, 1.2 + (3 + 3 * e) * tt * crash - 4.9 * tt * tt)
-            d.hide_render = d.location.z < 0
+            d.location = (lerp(-3, 4, b), max(0.3, 2.2 - (2.0 + 1.5 * c) * tt), 1.2 + (3 + 3 * e) * tt * crash - 4.9 * tt * tt)
+            d.scale = (0.6, 0.6, 2.4)                       # streaks, not balls
+            d.hide_render = d.location.z < 0 or (d.location - cpos).length < 1.6
     run_frames(update)
 
 # ================================================================ DAWN RESCUE BOAT: shots 21, 22, 23
 elif SHOT in (21, 22, 23):
     sky_dawn(0.5, 3.0)
     BOAT = empty("BOAT")
-    box("bdeck", (3.2, 7, 0.08), (0, 0, -0.04), M_STEELP, BOAT)
+    M_NONSLIP = mat_noise_col("nonslip", (0.2, 0.25, 0.3), (0.13, 0.16, 0.2), 90, 0.75, bump=0.4)
+    M_FIBRE = pbr("fibreglass", (0.78, 0.8, 0.78), 0.3, coat=0.5)
+    M_SEAT = pbr("seat", (0.12, 0.33, 0.42), 0.45, coat=0.3)
+    M_RUBBER = pbr("fender", (0.06, 0.06, 0.07), 0.7)
+    M_ROPE = mat_noise_col("rope", (0.75, 0.66, 0.48), (0.55, 0.47, 0.32), 120, 0.9, bump=0.5)
+    M_WARMWIN = pbr("warmwin", (0.1, 0.08, 0.05), 0.1, emit=(1.0, 0.72, 0.4), estr=5.0)
+    box("bdeck", (3.2, 7, 0.08), (0, 0, -0.04), M_NONSLIP, BOAT)
     for sx in (-1, 1):
         box("gunwale", (0.15, 7, 0.9), (sx * 1.6, 0, 0.45), M_ORANGE, BOAT)
-        box("bench", (0.5, 6, 0.45), (sx * 1.2, 0, 0.22), pbr("bench", (0.9, 0.88, 0.84), 0.5), BOAT)
+        box("fender", (0.24, 7, 0.14), (sx * 1.62, 0, 0.92), M_RUBBER, BOAT)
+        box("bench", (0.5, 6, 0.45), (sx * 1.2, 0, 0.22), M_SEAT, BOAT)
+        for k in range(7):                                 # grab-rope loops along the side
+            cyl("grab", 0.012, 0.9, (sx * 1.69, -3 + k, 0.7), M_ROPE, rot=(math.pi / 2, 0, 0), parent=BOAT, verts=8)
     box("bow", (3.2, 0.15, 1.2), (0, 3.5, 0.6), M_ORANGE, BOAT)
+    # wheelhouse at the bow: lit from inside, a mast with a working light, a radar dome
+    box("wh", (2.3, 1.3, 1.6), (0, 2.75, 0.8), M_FIBRE, BOAT)
+    box("wh_roof", (2.5, 1.5, 0.1), (0, 2.75, 1.65), M_ORANGE, BOAT)
+    for x in (-0.65, 0.0, 0.65):
+        box("wh_win", (0.5, 0.03, 0.42), (x, 2.09, 1.15), M_WARMWIN, BOAT)
+    box("wh_door", (0.55, 0.03, 1.2), (0.0, 2.09, 0.6), pbr("whdoor", (0.6, 0.62, 0.6), 0.4), BOAT)
+    light("POINT", (0, 2.75, 1.2), 40, (1.0, 0.7, 0.4), size=0.3, parent=BOAT)
+    cyl("mast", 0.04, 1.6, (0.7, 2.75, 2.45), M_STEELP, parent=BOAT)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.2, location=(-0.6, 2.75, 1.85)); rd = bpy.context.object
+    rd.data.materials.append(M_FIBRE); rd.parent = BOAT
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=(0.7, 2.75, 3.3)); bcn = bpy.context.object
+    bcn.data.materials.append(pbr("beacon", (1, 0.6, 0.2), 0.3, emit=(1.0, 0.55, 0.15), estr=40)); bcn.parent = BOAT
+    for x in (-0.85, 0.85):                                # life rings on the wheelhouse back
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.22, minor_radius=0.055, location=(x, 2.07, 1.0), rotation=(math.pi / 2, 0, 0))
+        rg = bpy.context.object; rg.data.materials.append(M_ORANGE); rg.parent = BOAT
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.2, minor_radius=0.05, location=(-0.3, 1.6, 0.05)); coil = bpy.context.object
+    coil.data.materials.append(M_ROPE); coil.parent = BOAT
+    box("firstaid", (0.35, 0.25, 0.25), (0.35, 1.7, 0.12), pbr("aidbox", (0.92, 0.92, 0.9), 0.4), BOAT)
+    box("aidcross_h", (0.2, 0.005, 0.06), (0.35, 1.574, 0.14), M_REDINK, BOAT); box("aidcross_v", (0.06, 0.005, 0.2), (0.35, 1.574, 0.14), M_REDINK, BOAT)
+    LAMP = empty("LAMP", (0.0, 1.2, 1.9), parent=BOAT)     # a storm lantern swinging over the survivors
+    cyl("lamp_cord", 0.006, 0.4, (0, 0, -0.2), M_INK, parent=LAMP)
+    cyl("lamp", 0.07, 0.16, (0, 0, -0.48), M_SHADE, parent=LAMP, verts=12)
+    light("POINT", (0, 0, -0.5), 35, (1.0, 0.65, 0.35), size=0.08, parent=LAMP)
     for k in range(5):                                     # other survivors' blankets + foil heaped on the benches
         box("heap", (0.5, 0.7, 0.35), (1.2 * (-1 if k % 2 else 1), -2.5 + k * 1.2, 0.55), [M_BLANKET, M_FOIL][k % 2], BOAT)
     box("ring", (0.6, 0.6, 0.1), (-1.5, 1.8, 0.95), M_ORANGE, BOAT, rot=(math.pi / 2, 0, math.pi / 2))
+    # depth: other lifeboats on the water, a rescue ship, the listing liner with its lights still on
+    for x, y in ((-9, 26), (11, 38), (-20, 60), (24, 75)):
+        box("lb_far", (3.2, 1.3, 0.9), (x, y, -0.3), M_ORANGE, rot=(0, 0, math.radians(20 * (1 if x > 0 else -1))))
+        box("lb_far_top", (2.6, 1.1, 0.3), (x, y, 0.3), M_FIBRE)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.12, location=(x, y, 0.8)); lt = bpy.context.object
+        lt.data.materials.append(pbr("lbl", (1, 1, 1), 0.3, emit=(1, 0.85, 0.6), estr=30))
+    box("rescue_far", (30, 6, 6), (40, 110, 0.5), pbr("rhull", (0.75, 0.22, 0.06), 0.5))
+    box("rescue_far_top", (14, 5, 5), (36, 110, 5.5), M_PAINT)
+    for k in range(8):
+        box("rfw", (1.0, 0.05, 0.6), (31 + k * 1.6, 107.4, 5.5), M_WARMWIN)
     sea, oc = ocean(-0.6, size=200, scale=0.6, chop=0.5, res=9, spatial=40, mat=pbr("dawnsea", (0.05, 0.1, 0.14), 0.08))
     sun = light("SUN", (0, 0, 10), 2.5, (1.0, 0.6, 0.4), size=3, rot=(math.radians(85), 0, math.radians(70)))
     light("AREA", (0, -3, 3), 150, (0.6, 0.75, 1.0), size=4, rot=(math.radians(40), 0, 0))
-    far = box("ship_far", (40, 6, 4), (-30, 140, 0.0), pbr("far", (0.12, 0.12, 0.14), 0.6), rot=(math.radians(14), 0, 0))   # the liner, listing, far away
+    LINER = empty("LINER", (-34, 120, 0.0), (0, math.radians(-12), math.radians(8)))   # the liner, listing, far away
+    box("ship_far", (52, 7, 7), (0, 0, 0.5), pbr("far", (0.14, 0.14, 0.16), 0.6), LINER)
+    box("ship_far_top", (34, 6, 5), (2, 0, 6.5), pbr("far2", (0.2, 0.2, 0.22), 0.6), LINER)
+    for k in range(22):
+        if k % 5 != 2:                                    # most of the lights still burning
+            box("far_win", (1.1, 0.05, 0.5), (-22 + k * 2, -3.55, 2.2 + 3.0 * (k % 2)), M_WARMWIN, LINER)
+    light("AREA", (0, 4.5, 2.6), 160, (1.0, 0.7, 0.45), size=3, rot=(math.radians(-70), 0, 0))   # warm rim from the bow
     mum = Card(f"e{SHOT}_mum", 1.75, lit=0.42)
     kid = Card(f"e{SHOT}_kid" if SHOT != 22 else "e21_kid", 1.75, lit=0.42)
     hero = Card(f"e{SHOT}_hero", 1.75, lit=0.42)
@@ -896,8 +948,10 @@ elif SHOT in (21, 22, 23):
         bpy.context.view_layer.update()
         oc.time = 10 + t
         W_ = BOAT.matrix_world
-        mum.frame(two(f), tuple(W_ @ Vector((0.85, 0.6, 0.0))), cam)
-        kid.frame(two(f) if SHOT != 22 else min(two(f), 99), tuple(W_ @ Vector((0.62, 0.45, 0.0))), cam)
+        mum.frame(two(f), tuple(W_ @ Vector((1.05, 0.85, 0.0))), cam)
+        kid.frame(two(f) if SHOT != 22 else min(two(f), 99), tuple(W_ @ Vector((0.4, 0.35, 0.0))), cam)
+        LAMP.rotation_euler = (0.18 * math.sin(t * 1.6), 0.12 * math.sin(t * 1.1 + 0.5), 0)
+        bcn.hide_render = (f // 12) % 2 == 1
         hero.frame(two(f), tuple(W_ @ Vector((-1.1, 0.5, 0.45))), cam)
         foil_h.location = W_ @ Vector((-1.15, 0.62, 0.95)); foil_h.rotation_euler = BOAT.rotation_euler
         if SHOT == 22:
