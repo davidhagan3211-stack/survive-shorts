@@ -21,6 +21,8 @@ YELLOW, WHITE = (255, 214, 31), (255, 255, 255)
 
 frames_dir, wj, audio, out = map(Path, sys.argv[1:5])
 end = float(sys.argv[sys.argv.index("--end") + 1]) if "--end" in sys.argv else None
+if "--keys" in sys.argv:                                   # (bench3, additive) the yellow key words for another script
+    KEY = set(sys.argv[sys.argv.index("--keys") + 1].split(","))
 frames = []
 if "--episode" in sys.argv:                                # full episode v2: eNN_FFFF.png per shot, rendered on twos
     spec = json.loads(Path(sys.argv[sys.argv.index("--episode") + 1]).read_text())

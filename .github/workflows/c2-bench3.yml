@@ -1,0 +1,163 @@
+# Stick Happens CINEMATIC BENCHMARK v3 (owner, 2026-12-21): one 15 s cinematic sequence, PRIVATE. Frames 1-49 =
+# the sinking liner (hybrid/.../ship.py --sink --flicker), 50-360 = the interior (rig3d/bench3.py), native 1080 x 1920,
+# 24 fps, every frame rendered. Then the narrator take (run in request.json) + licensed SFX/music (audio.py) +
+# captions (edit.py) -> MP4 -> the owner's Telegram. Free GitHub runners; never uploads anywhere public.
+name: c2-bench3
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/rig3d/bench3/request.json"]
+permissions:
+  contents: read
+  actions: read
+env:
+  BLENDER: "4.5.17"
+  R: channel2/stickman/rig3d
+  Q: channel2/stickman/rig3d/bench3/request.json
+  SHIP: channel2/stickman/hybrid/episodes/sinking_ship_ep001/blender
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json
+          r = json.load(open("${{ env.Q }}"))
+          c, ce = r.get("chunk", 12), r.get("ext_chunk", 5)
+          jobs = [{"k": "ext", "a": a, "b": min(49, a + ce - 1)} for a in range(1, 50, ce)]
+          jobs += [{"k": "int", "a": a, "b": min(360, a + c - 1)} for a in range(50, 361, c)]
+          print("matrix=" + json.dumps({"include": jobs}))
+          P
+      - name: Face textures (the approved stickfig.js face drawing)
+        run: |
+          npm i --no-save playwright@1.49.1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          node $R/faces.mjs faces
+      - uses: actions/upload-artifact@v4
+        with: {name: faces3, path: faces/, retention-days: 7}
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 18           # leaves runners for the studio listener (20 concurrent jobs per account)
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {name: faces3, path: faces}
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER }}
+      - name: Blender
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            v=${BLENDER%.*}
+            f="Blender$v/blender-$BLENDER-linux-x64.tar.xz"
+            for m in https://mirrors.ocf.berkeley.edu/blender/release https://ftp.nluug.nl/pub/graphics/blender/release \
+                     https://mirror.clarkson.edu/blender/release https://download.blender.org/release; do
+              for try in 1 2; do
+                curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/b.tar.xz "$m/$f" && xz -t /tmp/b.tar.xz && break 2
+                echo "mirror $m failed"; sleep $((RANDOM % 10 + 3))
+              done
+            done
+            tar -xJf /tmp/b.tar.xz -C ~ && rm /tmp/b.tar.xz
+            mv ~/blender-$BLENDER-linux-x64 ~/blender
+          fi
+      - name: Render ${{ matrix.k }} frames ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          set -euo pipefail
+          RES=$(python3 -c "import json;print(json.load(open('$Q'))['res'])")
+          SPP=$(python3 -c "import json;print(json.load(open('$Q'))['samples'])")
+          ESPP=$(python3 -c "import json;print(json.load(open('$Q'))['ext_samples'])")
+          s=$(date +%s); mkdir -p frames
+          if [ "${{ matrix.k }}" = "ext" ]; then
+            for f in $(seq ${{ matrix.a }} ${{ matrix.b }}); do
+              ~/blender/blender -b -noaudio -P $SHIP/ship.py -- --view broad --anim 1 --frame $f --list 11 --trim 5 --sink 2.0 \
+                --flicker 1 --out tmp --res $RES --samples $ESPP 2>&1 | grep -E "^(done|Error|Traceback)|rror" | tail -3
+              mv tmp/s2_$(printf %04d $f).png frames/s1_$(printf %04d $f).png
+            done
+          else
+            CHK=""; [ "${{ matrix.a }}" = "50" ] && CHK="--check 1"
+            ~/blender/blender -b -noaudio -P $R/bench3.py -- --a ${{ matrix.a }} --b ${{ matrix.b }} --out tmp --faces faces \
+              --res $RES --samples $SPP $CHK 2>&1 | grep -E "^(frame|clearance|crop|camera|[+-]0| [0-9]|Error|Traceback)|rror" | tail -60
+            for p in tmp/b_*.png; do n=$(basename $p .png); mv $p frames/s2_${n#b_}.png; done
+            [ -f tmp/checks.txt ] && cp tmp/checks.txt frames/checks.txt || true
+          fi
+          echo "took $(( $(date +%s) - s )) s"; ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: b3frames-${{ matrix.k }}-${{ matrix.a }}
+          path: frames/
+          retention-days: 14
+
+  edit:
+    needs: [plan, render]
+    if: always() && needs.render.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          pip install -q pillow numpy
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "b3frames-*", path: dl}
+      - name: Narration (from 0.30 s) + licensed SFX and music + captions -> MP4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p frames out work/ep
+          find dl -name 's[12]_*.png' -exec mv {} frames/ \;
+          cat dl/*/checks.txt 2>/dev/null | tee out/checks.txt || true
+          echo "frames: $(ls frames | wc -l) (ext $(ls frames/s1_* | wc -l), int $(ls frames/s2_* | wc -l))"
+          VR=$(python3 -c "import json;print(json.load(open('$Q'))['voice_run'])")
+          gh run download "$VR" -n bench3-voice -D voice
+          ffmpeg -v error -y -i voice/vo.mp3 -af "adelay=300|300" -c:a libmp3lame -q:a 2 work/ep/vo.mp3
+          python3 -c "
+          import json; w = json.load(open('voice/words.json'))
+          for x in w: x['s'] += 0.30; x['e'] += 0.30
+          json.dump(w, open('work/words.json', 'w'))"
+          python3 $R/bench3/audio_tl.py work/ep/shots.json out/timeline.json
+          python3 channel2/stickman/hybrid/audio.py fetch work/ep work
+          python3 channel2/stickman/hybrid/audio.py mix work/ep work out
+          python3 $SHIP/edit.py frames work/words.json out/audio.wav out/bench3.mp4 --end 15.0 \
+            --keys sinking,dying,slipped,handle,screaming,uphill,step
+          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration,size -of compact out/bench3.mp4
+          cp work/sfx.json out/; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: bench3, path: out/, retention-days: 30}
+      - name: Send privately to the owner's Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+        run: |
+          python3 - <<'P'
+          import json, subprocess
+          r = json.load(open("${{ env.Q }}"))
+          if not r.get("send"):
+              raise SystemExit("send off")
+          s = json.load(open("out/sfx.json"))
+          credits = "\n".join(f'- {v.get("credit", v.get("title", ""))}' for k, v in s.get("sfx", {}).items())
+          miss = ", ".join(s.get("missing", [])) or "none"
+          subprocess.run(["python3", "studio/ci/notify.py", "text", r["message"]], check=False)
+          cr = ("Licensed sound + music (CC0/CC BY):\n" + (credits or "none") + f"\nNot found (left out): {miss}"
+                "\nShip model: \"Cruise Ship\" by farhad.Guli, CC BY 4.0")
+          for i in range(0, len(cr), 3500):
+              subprocess.run(["python3", "studio/ci/notify.py", "text", cr[i:i + 3500]], check=False)
+          subprocess.run(["python3", "studio/ci/notify.py", "file", "video", "out/bench3.mp4", r.get("caption", "")], check=False)
+          P

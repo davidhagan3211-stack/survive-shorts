@@ -50,6 +50,10 @@ WANT = {
     "shiphorn": (["ship horn", "foghorn", "boat horn"], r"horn|foghorn|ship|boat", 1, 30),
     "calm_sea": (["calm sea", "gentle waves", "sea waves"], r"sea|wave|ocean|shore|calm", 10, 600),
     "gulls": (["seagulls", "gulls", "seagull"], r"gull|seagull|bird", 3, 300),
+    # cinematic benchmark v3 (2026-12-21)
+    "spark": (["electric spark", "sparks", "electrical short", "zap"], r"spark|electric|short|zap|arc", 0.2, 6),
+    "thunder": (["thunder", "thunderclap", "thunder storm"], r"thunder", 1, 30),
+    "squeak": (["rubber duck", "squeaky toy", "squeak"], r"duck|squeak|toy", 0.1, 4),
 }
 # licensed MUSIC (owner 2026-12-21: the finished film has music): Openverse category=music, any source, CC0/CC BY only
 MUSIC = {

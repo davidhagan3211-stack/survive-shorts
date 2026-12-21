@@ -243,7 +243,10 @@ for o in [SHIP] + details:
     o.parent = TILT
 _t = (int(A["frame"]) - 1) / 24.0; ANIM = A.get("anim", "0") == "1"
 _roll = 1.3 * math.sin(2 * math.pi * _t / 6.5) if ANIM else 0.0              # slow roll in the swell (shot 2)
-TILT.rotation_euler = (math.radians(-float(A["list"]) - _roll), math.radians(2.2 + 0.35 * math.sin(2 * math.pi * _t / 5.1) * ANIM), 0)
+# (bench3, additive) --sink D: the liner visibly going down over the shot: list + bow trim grow by D deg/s, hull settles
+_sk = float(A.get("sink", "0")) * _t
+TILT.rotation_euler = (math.radians(-float(A["list"]) - _roll - 0.6 * _sk), math.radians(float(A.get("trim", "2.2")) + _sk + 0.35 * math.sin(2 * math.pi * _t / 5.1) * ANIM), 0)
+TILT.location.z = -0.9 * _sk
 bpy.context.view_layer.update(); dg2 = bpy.context.evaluated_depsgraph_get()
 def side_at(x, z):   # the real hull side (after scale + heel), by ray casting from the sea toward the ship
     hit, loc, *_ = sc.ray_cast(dg2, Vector((x, -800, z)), Vector((0, 1, 0)))
@@ -414,6 +417,18 @@ if A["clean"] == "1":
         o.hide_render = True
 
 # ---------------------------------------------------------------- render + exposure variants
+if A.get("flicker", "0") == "1":                 # (bench3, additive) the power failing: windows flicker, then die in blocks
+    _ff = random.Random(int(A["frame"]) * 7919).random()
+    _dead = min(0.92, 0.25 + 0.38 * _t)            # share of dark windows grows over the shot
+    _g = 0.15 if _ff < 0.18 else (0.55 if _ff < 0.35 else 1.0)
+    nt = M_WIN.node_tree; N = nt.nodes; Lk = nt.links; b = N["Principled BSDF"]
+    g = [n for n in N if n.type == "NEW_GEOMETRY"][0]; mr = [n for n in N if n.type == "MAP_RANGE"][0]
+    gt = N.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = _dead
+    Lk.new(g.outputs["Random Per Island"], gt.inputs[0])
+    mu = N.new("ShaderNodeMath"); mu.operation = "MULTIPLY"; Lk.new(mr.outputs["Result"], mu.inputs[0]); Lk.new(gt.outputs["Value"], mu.inputs[1])
+    mu2 = N.new("ShaderNodeMath"); mu2.operation = "MULTIPLY"; mu2.inputs[1].default_value = _g; Lk.new(mu.outputs["Value"], mu2.inputs[0])
+    Lk.new(mu2.outputs["Value"], b.inputs["Emission Strength"])
+    al.data.energy = al.data.energy * _g
 if ANIM:                                         # shot 2 frame for the opening edit
     sc.render.filepath = os.path.join(A["out"], f"s2_{int(A['frame']):04d}.png")
     bpy.ops.render.render(write_still=True); print("done", A); raise SystemExit(0)
