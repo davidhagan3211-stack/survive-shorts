@@ -36,7 +36,29 @@ WANT = {
     "scrape": (["plow", "snow shovel", "scrape"], r"plow|plough|shovel|scrap|snow", 2, 300),
     "cash": (["cash register", "coins", "money"], r"cash|register|coin|money|till", 0.3, 6),
     "clunk": (["thud", "clunk", "metal hit"], r"thud|clunk|knock|bang|metal|hit", 0.15, 4),
+    # sinking ship ep001 v2 full episode (2026-12-21)
+    "glass": (["glass shatter", "glass break", "window smash"], r"glass|shatter|smash|break", 0.3, 8),
+    "rattle": (["door handle", "door rattle", "locked door"], r"door|handle|rattle|lock", 0.3, 8),
+    "knock": (["door knock", "banging door", "knocking"], r"knock|bang|pound|door", 0.3, 8),
+    "slam": (["door slam", "heavy door", "slam"], r"slam|door|bang", 0.2, 5),
+    "door_open": (["door creak", "creaking door", "door opening"], r"door|creak|open", 0.5, 8),
+    "alarm": (["ship alarm", "emergency alarm", "alarm bell"], r"alarm|siren|emergency|bell|klaxon", 3, 600),
+    "slide": (["sliding", "dragging", "suitcase"], r"slid|drag|scrap|suitcase|luggage|roll", 0.5, 10),
+    "crowd": (["crowd panic", "crowd screaming", "crowd"], r"crowd|panic|scream|people|chaos", 3, 600),
+    "cry": (["child crying", "kid crying", "baby crying"], r"cry|crying|sob|child|kid|baby", 1.5, 120),
+    "crash": (["wave crash", "big wave", "waves crashing"], r"wave|crash|surf|ocean|sea", 1, 30),
+    "shiphorn": (["ship horn", "foghorn", "boat horn"], r"horn|foghorn|ship|boat", 1, 30),
+    "calm_sea": (["calm sea", "gentle waves", "sea waves"], r"sea|wave|ocean|shore|calm", 10, 600),
+    "gulls": (["seagulls", "gulls", "seagull"], r"gull|seagull|bird", 3, 300),
 }
+# licensed MUSIC (owner 2026-12-21: the finished film has music): Openverse category=music, any source, CC0/CC BY only
+MUSIC = {
+    "music_tense": (["cinematic tension", "suspense", "dark cinematic", "dramatic tension"],
+                    r"tens|suspens|dark|dramatic|cinematic|thriller|danger|storm|epic", 45, 900),
+    "music_warm": (["hopeful piano", "emotional piano", "uplifting piano", "hope"],
+                   r"hope|piano|emotion|uplift|warm|gentle|calm|tender|light", 20, 900),
+}
+WANT.update(MUSIC)
 OK = re.compile(r"^(cc0|by)$")
 
 
@@ -67,7 +89,8 @@ def fetch(ep, work):
         qs, rx, lo, hi = WANT[sid]
         pick = None
         for q in qs:
-            url = ("https://api.openverse.org/v1/audio/?page_size=20&source=freesound&license=cc0,by&mature=false&q=" + urllib.parse.quote(q))
+            url = ("https://api.openverse.org/v1/audio/?page_size=20&license=cc0,by&mature=false&"
+                   + ("category=music&" if sid in MUSIC else "source=freesound&") + "q=" + urllib.parse.quote(q))
             try:
                 rows = json.loads(curl(url)).get("results", [])
             except Exception as e:
@@ -106,7 +129,7 @@ def mix(ep, work, out):
     S = json.loads((Path(work) / "sfx.json").read_text())["sfx"]
     end = tl["end"]
     ins, chains, labels = ["-i", str(Path(ep) / "vo.mp3")], [f"[0:a]aresample=48000,aformat=channel_layouts=stereo,apad=whole_dur={end}[v]"], ["[v]"]
-    n = 1
+    n, music = 1, []
     for i, c in enumerate(tl["sfx"]):
         if c["id"] not in S:
             continue
@@ -119,7 +142,12 @@ def mix(ep, work, out):
             ins += ["-i", str(f)]; mx = min(L, c.get("max", 4))
             chain = f"[{n}:a]atrim=0:{mx:.3f},asetpts=N/SR/TB,afade=t=out:st={max(0, mx - 0.15):.3f}:d=0.15"
         ms = int(c["t"] * 1000)
-        chains.append(chain + f",volume={c.get('gain', -12)}dB,adelay={ms}|{ms}[s{i}]"); labels.append(f"[s{i}]"); n += 1
+        chains.append(chain + f",volume={c.get('gain', -12)}dB,adelay={ms}|{ms}[s{i}]")
+        (music if c["id"] in MUSIC else labels).append(f"[s{i}]"); n += 1
+    if music:                                     # music bed ducked under the narrator (sidechain on the voice)
+        chains[0] = chains[0].replace("[v]", "[v0]") + ";[v0]asplit=2[v][vk]"
+        chains.append("".join(music) + f"amix=inputs={len(music)}:normalize=0,apad=whole_dur={end}[mus]")
+        chains.append("[mus][vk]sidechaincompress=threshold=0.04:ratio=5:attack=30:release=400:makeup=1[md]"); labels.append("[md]")
     fc = ";".join(chains) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,atrim=0:{end},loudnorm=I=-14:TP=-1.5:LRA=11[a]"
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", fc, "-map", "[a]", "-ar", "48000", str(Path(out) / "audio.wav")], check=True)
     print("audio.wav:", round(length(Path(out) / "audio.wav"), 2), "s;", len(labels) - 1, "sound cues")

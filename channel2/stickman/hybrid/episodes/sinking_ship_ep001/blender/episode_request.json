@@ -1,0 +1,12 @@
+{
+ "_doc": "Push a change here -> c2-sinking-episode.yml renders the full v2 episode (on twos) and sends the MP4 privately. shots: [] = all; frames_run: <run id> = edit only, reuse that run's frames.",
+ "n": 1,
+ "res": "0.5",
+ "samples": "32",
+ "chunk": 10,
+ "shots": [],
+ "voice_run": 50683295252,
+ "send": true,
+ "message": "🚢 STICK HAPPENS · Sinking Ship ep001 v2: the full 61-second episode, PRIVATE review copy (not published; automatic production + publishing stay paused). Narrator pgrhW9 at natural speed, captions, licensed sound effects + music (credits below). Render: free GitHub runners, $0.",
+ "caption": "Sinking Ship ep001 v2 · full episode · private review"
+}

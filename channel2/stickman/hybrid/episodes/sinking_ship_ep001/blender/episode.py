@@ -50,10 +50,10 @@ def tiles(name, c1, c2, scale, rough=0.3):
     return m
 
 
-def murky_water(name="sea_in", tint=(0.3, 0.45, 0.42), dens=0.9, ripple=10.0, strength=0.35):
-    """sea water inside the ship: dark green-grey, transmissive, rippled, absorbing (no glow): a solid body"""
+def murky_water(name="sea_in", tint=(0.22, 0.36, 0.33), dens=0.9, ripple=10.0, strength=0.35):
+    """sea water inside the ship: green-grey, part transmissive (a visible body, not a mirror), rippled, absorbing"""
     m = water_mat(name, tint, ripple, strength); N, L, b = nodes(m)
-    b.inputs["Roughness"].default_value = 0.05
+    b.inputs["Roughness"].default_value = 0.12; b.inputs["Transmission Weight"].default_value = 0.55
     va = N.new("ShaderNodeVolumeAbsorption"); va.inputs["Color"].default_value = (0.32, 0.55, 0.5, 1)
     va.inputs["Density"].default_value = dens; L.new(va.outputs["Volume"], N["Material Output"].inputs["Volume"])
     return m
@@ -209,7 +209,7 @@ M_YELLOW = pbr("hazard", (0.9, 0.7, 0.05), 0.4)
 M_ORANGE = pbr("rescue_orange", (0.95, 0.3, 0.03), 0.4, coat=0.4)
 M_FOIL = mat_noise_col("foil", (0.85, 0.65, 0.25), (0.6, 0.45, 0.15), 25, 0.3, bump=0.8, metal=1.0)
 M_BLANKET = mat_noise_col("blanket", (0.35, 0.37, 0.4), (0.25, 0.27, 0.3), 50, 0.95, bump=0.3)
-M_SPRAY = pbr("spray", (0.95, 0.98, 0.98), 0.08, trans=0.92, ior=1.33)
+M_SPRAY = pbr("spray", (0.95, 0.98, 0.98), 0.15, trans=0.45, ior=1.33, emit=(0.8, 0.9, 0.95), estr=0.25)
 M_RAIN = pbr("rainstreak", (0.8, 0.85, 0.9), 0.2, emit=(0.6, 0.7, 0.8), estr=0.4)
 M_SHARD = pbr("shard", (0.9, 0.97, 1.0), 0.02, trans=1.0, ior=1.5)
 
@@ -379,8 +379,11 @@ def corridor(ROOM, L, Wd=2.2, Hh=2.35, red=True, doors=True, galley=False):
     return lights
 
 
+STEP = int(A.get("step", "1"))                   # 2 = render every other frame (held for two: the film runs on twos)
+
+
 def run_frames(update):
-    for f in range(FA - 1, FB):
+    for f in range(FA - 1, FB, STEP):
         update(f)
         sc.frame_set(f + 1)
         sc.render.filepath = os.path.join(A["out"], f"e{SHOT:02d}_{f + 1:04d}.png")
@@ -390,6 +393,14 @@ def run_frames(update):
 
 two = lambda f: f - f % 2                          # cards animate on twos
 world((0.006, 0.008, 0.01), 1.0)
+sc.view_settings.exposure = 0.55 if SHOT <= 16 else (0.35 if SHOT <= 19 else 0.0)   # dark interiors must still read
+
+
+def cam_fill(cam, energy=25.0, col=(0.78, 0.84, 0.95)):
+    """a soft key from just above the lens: faces and the near set read in the dark without flattening the mood"""
+    l = light("AREA", (0, 0, 0), energy, col, size=1.6); l.parent = cam; l.location = (0, 0.35, 0.1); l.rotation_euler = (0, 0, 0)
+    return l
+
 
 # ================================================================ CABIN v2: shots 1, 3, 4, 5, 6
 if SHOT in (1, 3, 4, 5, 6):
@@ -407,7 +418,7 @@ if SHOT in (1, 3, 4, 5, 6):
                   [M_PILLOW, M_CASE2, M_LINEN, pbr("book", (0.5, 0.1, 0.1), 0.6), M_THROW, M_LEATHER])
     # the sea pours in through the burst porthole (all shots: the jet keeps feeding the room)
     PHW = ROOM.matrix_world @ Vector(PH)
-    jet = droplets(520, M_SPRAY, 0.005, 0.028)
+    jet = droplets(900, M_SPRAY, 0.006, 0.04)
     shards = []
     if SHOT == 1:
         for i in range(26):
@@ -425,17 +436,22 @@ if SHOT in (1, 3, 4, 5, 6):
         # flipped so the inside face (map) faces into the room (-x)
         gap = box("gapsheet", (0.15, 0.82, 0.02), (W / 2 - 0.06, 1.41, 0.02), mat_noise_col("gapwater", (0.6, 0.75, 0.74), (0.95, 0.97, 0.96), 20, 0.2, bump=0.5), ROOM)
         light("POINT", (W / 2 + 0.6, 1.4, 0.2), 40, (1.0, 0.1, 0.05), size=0.2, parent=ROOM)      # red from the corridor
-    hero = Card(f"e{SHOT}_hero", 1.75, px=1, lit=0.25)
+    hero = Card(f"e{SHOT}_hero", 1.75, px=1, lit=0.42)
     if SHOT == 1:
         cam = camera((0.9, 0.35, 1.0), (bx, by + 0.3, 1.05), 16, roll=math.radians(3))
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
     elif SHOT == 3:
         cam = camera((-1.2, 3.4, 1.6), (W / 2, 1.3, 1.0), 18)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
     elif SHOT == 4:
         cam = camera((0.8, 0.3, 1.45), (-0.1, 3.0, 1.05), 18)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
     elif SHOT == 5:
         cam = camera((0.35, 0.3, WL1 + 0.04), (-0.1, 3.0, WL1 + 0.1), 20)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
     else:
-        cam = camera((0.5, 3.9, 1.9), (W / 2, 1.35, 1.2), 18)
+        cam = camera((-1.0, 3.9, 1.95), (W / 2, 1.5, 1.25), 22)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
         t = f / 24.0; u = f / max(1, NF - 1)
@@ -446,9 +462,9 @@ if SHOT in (1, 3, 4, 5, 6):
         for o, ph, sp in fl:
             o.hide_render = wl < 0.0
         # the jet: from the porthole down onto the bed / into the water, droplets on parabolas
-        burst_u = clamp(f / 3.0) if SHOT == 1 else 1.0
+        burst_u = 1.0
         start = PHW + Vector((0, -0.05, 0)); vel = Vector((0.15, -2.6, 0.6)) * (1.0 if SHOT < 5 else 0.6)
-        jetcore.hide_render = burst_u < 1.0 or SHOT >= 5
+        jetcore.hide_render = True
         if not jetcore.hide_render:
             end = start + vel * 0.42 + Vector((0, 0, -4.9 * 0.42 * 0.42))
             mid = (start + end) / 2; d = end - start
@@ -463,12 +479,12 @@ if SHOT in (1, 3, 4, 5, 6):
             d.location = p; d.hide_render = p.z < wl
         if SHOT == 1:
             for s, a, b, c in shards:                       # glass shards blown in on frames 0-14
-                k = f - 1
-                s.hide_render = k < 0 or k > 16
+                k = f + 3
+                s.hide_render = k > 20
                 if not s.hide_render:
                     tt = k / 24.0; v = Vector(((a - 0.5) * 2.4, -2.0 - b * 2.0, (c - 0.3) * 1.6))
                     s.location = start + v * tt + Vector((0, 0, -4.9 * tt * tt)); s.rotation_euler = (a * 9 + tt * 20, b * 7 + tt * 14, c * 5)
-            flash.data.energy = 4000 * clamp(1 - f / 4.0) + (2500 if 9 <= f <= 10 else 0)   # the burst + a lightning flick
+            flash.data.energy = 4000 * clamp(1 - f / 6.0) + (2500 if f in (9, 10, 52, 53) else 0)   # the burst + a lightning flick
             hp = Vector((bx + 0.15, by - 0.2, 0.52)); hp = ROOM.matrix_world @ hp
             hero.frame(two(f), tuple(hp), cam)
             shake = 0.05 * clamp(1 - f / 14.0) * math.sin(f * 2.7)
@@ -489,10 +505,10 @@ if SHOT in (1, 3, 4, 5, 6):
         else:
             open_u = ease(clamp(f / 30.0))
             hinge.rotation_euler = (0, 0, math.pi / 2 + math.radians(-70) * open_u)
-            hp = ROOM.matrix_world @ Vector((1.45, 2.3, 0.0))
+            hp = ROOM.matrix_world @ Vector((1.0, 1.75, 0.3))          # treading water: shoulders out
             hero.frame(two(f), tuple(hp), cam)
             lamp_l.data.energy = 0; K["lamp"].hide_render = True
-            cu = ease(clamp((f - 30) / 40)); aim(cam, (0.5 + 0.4 * cu, 3.9 - 0.8 * cu, 1.9 - 0.1 * cu), (W / 2, 1.35, 1.2 + 0.1 * cu), 18 + 8 * cu)
+            cu = ease(clamp((f - 30) / 40)); aim(cam, (-1.0 + 0.5 * cu, 3.9 - 0.4 * cu, 1.95), (W / 2, 1.5, 1.25 + 0.1 * cu), 22 + 8 * cu)
     run_frames(update)
 
 # ================================================================ RED CORRIDOR: shots 7, 8
@@ -507,8 +523,9 @@ elif SHOT in (7, 8):
                  rot=(0, 0, R.random())) for i in range(5)]
     fl = floaters(8, (-0.9, 0.9, 1.0, 12.0), WL, [M_LINEN, M_PILLOW, pbr("bag", (0.2, 0.2, 0.25), 0.6), M_THROW])
     light("AREA", (0, -0.5, 1.6), 8, (0.7, 0.75, 0.9), size=1.0, rot=(math.radians(90), 0, 0))
-    hero = Card(f"e{SHOT}_hero", 1.75, lit=0.3)
+    hero = Card(f"e{SHOT}_hero", 1.75, lit=0.42)
     cam = camera((0.35, -0.6, 1.45), (0.0, 10.0, 1.1), 18)
+    cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
     TILT = math.radians(15)
 
     def update(f):
@@ -555,10 +572,11 @@ elif SHOT == 9:
     people = []
     for i in range(7):
         step = 1 + (i * 5) % 6
-        people.append((Card(f"e9_p{i}", 1.75, lit=0.3), Vector((-1.4 + i * 0.45 + 0.1 * (i % 2), 2.0 + step * 0.32, step * 0.18 + 0.18))))
-    off = Card("e9_off", 1.75, lit=0.3); hero = Card("e9_hero", 1.75, lit=0.3)
+        people.append((Card(f"e9_p{i}", 1.75, lit=0.42), Vector((-1.4 + i * 0.45 + 0.1 * (i % 2), 2.0 + step * 0.32, step * 0.18 + 0.18))))
+    off = Card("e9_off", 1.75, lit=0.42); hero = Card("e9_hero", 1.75, lit=0.42)
     ROOM.rotation_euler = (0, math.radians(8), 0)
     cam = camera((0.8, -2.2, 3.6), (0.0, 3.0, 1.0), 20, roll=math.radians(-6))
+    cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
         t = f / 24.0; u = f / max(1, NF - 1)
@@ -583,6 +601,7 @@ elif SHOT == 10:
     finger = cyl("finger", 0.009, 0.09, (0, 0, 0), M_INK, verts=16)
     route = [o for o in MAP.children if o.name.startswith("dash")]
     cam = camera((0.0, -1.85, 1.2), (0.0, 0.0, 1.2), 50)
+    cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
         t = f / 24.0; u = ease(clamp(f / (NF * 0.7)))
@@ -608,8 +627,9 @@ elif SHOT == 11:
     fm = foam_mat("g_foam"); wm = murky_water(ripple=8.0)
     WATER, FOAM = water_level(0.2, 0, 5, 20, 2, wm, fm)
     ROOM.rotation_euler = (0, math.radians(10), 0)
-    hero = Card("e11_hero", 1.75, lit=0.3)
+    hero = Card("e11_hero", 1.75, lit=0.42)
     cam = camera((0.6, -0.3, 1.35), (0.0, 4.0, 1.1), 22)
+    cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
         t = f / 24.0
@@ -640,9 +660,10 @@ elif SHOT in (12, 13, 14, 15):
         WATER, FOAM = water_level(0.5, 0, 1.5, 10, 2, wm, fm)
         light("POINT", (0, 1.5, 2.2), 70, (1.0, 0.08, 0.05), size=0.3, parent=ROOM)
         light("AREA", (0, -1, 1.5), 15, (0.6, 0.8, 1.0), size=1, rot=(math.radians(90), 0, 0))
-        kid = Card("e12_kid", 1.75, lit=0.3)
+        kid = Card("e12_kid", 1.75, lit=0.42)
         ROOM.rotation_euler = (0, TIL * 0.5, 0)
         cam = camera((0.3, -0.6, 1.25), (0.8, 2.6, 0.85), 24)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
         def update(f):
             t = f / 24.0; set_time(wm, t); flow(fm, 0.1 * t, 0)
@@ -665,10 +686,11 @@ elif SHOT in (12, 13, 14, 15):
         box("strip", (0.03, 6.0, 0.05), (0.98, 4.0, 2.1), M_RED, ROOM)
         wm = murky_water(ripple=8.0); fm = foam_mat("l_foam")
         WATER, FOAM = water_level(0.35, 0, 4, 20, 2, wm, fm)
-        hero = Card(f"e{SHOT}_hero", 1.75, lit=0.3)
-        kid = Card("e15_kid", 1.75, lit=0.3) if SHOT == 15 else None
+        hero = Card(f"e{SHOT}_hero", 1.75, lit=0.42)
+        kid = Card("e15_kid", 1.75, lit=0.42) if SHOT == 15 else None
         cams = {13: ((0.7, 0.9, 0.5), (-0.9, 2.9, 1.2), 18), 14: ((0.75, 0.6, 1.0), (-0.2, 3.2, 1.6), 20), 15: ((0.7, 0.8, 0.9), (-0.7, 2.9, 1.2), 20)}
         cam = camera(*cams[SHOT])
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
         def update(f):
             t = f / 24.0; u = f / max(1, NF - 1)
@@ -718,8 +740,9 @@ elif SHOT == 16:
     wm = murky_water(ripple=12, strength=0.8); fm = foam_mat("s_foam", 0.58)
     WATER, FOAM = water_level(-0.3, 0, 2, 10, 2, wm, fm)
     spray = droplets(80, M_SPRAY, 0.006, 0.02)
-    hero = Card("e16_hero", 1.75, lit=0.3); kid = Card("e16_kid", 1.75, lit=0.3)
+    hero = Card("e16_hero", 1.75, lit=0.42); kid = Card("e16_kid", 1.75, lit=0.42)
     cam = camera((0.25, -4.3, 4.6), (0.0, -1.6, 2.2), 20)
+    cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
         t = f / 24.0; u = f / max(1, NF - 1)
@@ -758,13 +781,13 @@ elif SHOT in (17, 18, 19):
     bolt = light("SUN", (0, 0, 10), 0.0, (0.8, 0.85, 1.0), size=1, rot=(math.radians(20), 0, math.radians(170)))
     rn = rain(500, (0, 3.5, 3), (16, 9, 8), M_RAIN, 0.6)
     spray = droplets(260, M_SPRAY, 0.01, 0.05)
-    hero = Card(f"e{SHOT}_hero", 1.75, lit=0.35); kid = Card(f"e{SHOT}_kid", 1.75, lit=0.35)
+    hero = Card(f"e{SHOT}_hero", 1.75, lit=0.42); kid = Card(f"e{SHOT}_kid", 1.75, lit=0.42)
     HP, KP = (Vector((-0.7, 1.4, 0.0)), Vector((-0.25, 1.35, 0.0))) if SHOT == 19 else (Vector((0.2, 1.45, 0.0)), Vector((0.7, 1.4, 0.0)))
     wave = None
     if SHOT == 17:
         wmat = pbr("wavewater", (0.03, 0.09, 0.1), 0.08, trans=0.4, ior=1.33); N, L, b = nodes(wmat)
         gm = N.new("ShaderNodeNewGeometry"); sep = N.new("ShaderNodeSeparateXYZ"); L.new(gm.outputs["Position"], sep.inputs["Vector"])
-        cr = N.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 3.0; cr.inputs["From Max"].default_value = 7.5
+        cr = N.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 6.5; cr.inputs["From Max"].default_value = 11.0
         L.new(sep.outputs["Z"], cr.inputs["Value"])
         nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 3; nz.inputs["Detail"].default_value = 8
         L.new(gm.outputs["Position"], nz.inputs["Vector"])
@@ -781,13 +804,15 @@ elif SHOT in (17, 18, 19):
             a = v * math.pi * WV["ext"]; Rr = 8.0 * (1 - 0.25 * v)
             return (-14 + 28 * u, WV["yc"] + Rr * math.sin(a) * 0.9 - 2.0 * (1 - v) * 0, -4.0 + Rr * (1 - math.cos(a)) + 0.4 * math.sin(u * 17 + v * 5))
         wave = grid("wave", 120, 60, wfn, wmat)
-        light("AREA", (0, -1, 9), 1500, (0.75, 0.85, 1.0), size=12, rot=(math.radians(-35), 0, 0))
+        light("AREA", (0, -1, 9), 900, (0.75, 0.85, 1.0), size=12, rot=(math.radians(-35), 0, 0))
         em = N.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = 0.15; L.new(mx.outputs[2], em.inputs["Color"])
         ad = N.new("ShaderNodeAddShader"); L.new(b.outputs["BSDF"], ad.inputs[0]); L.new(em.outputs["Emission"], ad.inputs[1])
         L.new(ad.outputs["Shader"], N["Material Output"].inputs["Surface"])
         cam = camera((-2.6, -3.4, 0.9), (1.0, 6.0, 4.0), 14)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
     elif SHOT == 18:
         cam = camera((-0.4, -1.6, 1.25), (0.45, 1.5, 1.0), 20)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
     else:
         beam_m = pbr("beam", (1, 1, 1), 0.5, emit=(0.9, 0.95, 1.0), estr=3.0); N, L, b = nodes(beam_m)
         lw = N.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.6
@@ -803,6 +828,7 @@ elif SHOT in (17, 18, 19):
         searchl = light("SPOT", (6, 29, 4.0), 30000, (0.9, 0.95, 1.0), size=0.2)
         searchl.data.spot_size = math.radians(9)
         cam = camera((-1.6, -1.9, 1.4), (3.0, 30.0, 2.0), 20)
+        cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
         t = f / 24.0; u = f / max(1, NF - 1)
@@ -854,14 +880,15 @@ elif SHOT in (21, 22, 23):
     sun = light("SUN", (0, 0, 10), 2.5, (1.0, 0.6, 0.4), size=3, rot=(math.radians(85), 0, math.radians(70)))
     light("AREA", (0, -3, 3), 150, (0.6, 0.75, 1.0), size=4, rot=(math.radians(40), 0, 0))
     far = box("ship_far", (40, 6, 4), (-30, 140, 0.0), pbr("far", (0.12, 0.12, 0.14), 0.6), rot=(math.radians(14), 0, 0))   # the liner, listing, far away
-    mum = Card(f"e{SHOT}_mum", 1.75, lit=0.35)
-    kid = Card(f"e{SHOT}_kid" if SHOT != 22 else "e21_kid", 1.75, lit=0.35)
-    hero = Card(f"e{SHOT}_hero", 1.75, lit=0.35)
+    mum = Card(f"e{SHOT}_mum", 1.75, lit=0.42)
+    kid = Card(f"e{SHOT}_kid" if SHOT != 22 else "e21_kid", 1.75, lit=0.42)
+    hero = Card(f"e{SHOT}_hero", 1.75, lit=0.42)
     foil_h = box("hero_foil", (0.6, 0.35, 0.55), (0, 0, 0), M_FOIL)
     if SHOT == 22:
         MAP = esc_map(None, (0, 0, 0), (0, 0, 0), 0.26, wet=1.0)
-    cams = {21: ((-0.1, -3.6, 1.45), (-0.1, 0.6, 0.9), 22), 22: ((-0.45, -3.0, 1.4), (-0.3, 0.5, 1.0), 19), 23: ((0.3, -2.2, 1.3), (0.4, 0.6, 1.0), 28)}
+    cams = {21: ((-0.1, -3.9, 1.45), (-0.1, 0.6, 0.95), 18), 22: ((-0.5, -3.5, 1.4), (-0.3, 0.5, 1.0), 18), 23: ((0.2, -3.0, 1.3), (0.2, 0.6, 1.0), 22)}
     cam = camera(*cams[SHOT])
+    cam_fill(cam, 14.0 if SHOT in (7, 8, 9, 11, 12, 13, 14, 15) else 22.0)
 
     def update(f):
         t = f / 24.0; u = f / max(1, NF - 1)

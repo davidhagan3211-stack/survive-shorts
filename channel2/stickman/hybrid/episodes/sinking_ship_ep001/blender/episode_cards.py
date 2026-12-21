@@ -35,7 +35,7 @@ def card(name, shot, ch, keys, face=1, view="side", px=1):
 
 
 n = N[1]   # thrown awake: asleep sitting -> flung up (arms over head) -> lands crouched, staring at the jet
-card("e1_hero", 1, "HERO", [(0, P(-30, (40, 80), (30, 70), (88, 4), (84, 0)), "tired"),
+card("e1_hero", 1, "HERO", [(0, P(-22, (120, 150), (-110, -140), (80, 20), (60, -10), 0.05), "scared"),
                             (6, P(-18, (140, 160), (-130, -150), (70, 30), (40, -20), 0.12), "surprised"),
                             (14, P(-10, (150, 170), (-140, -160), (40, -10), (-20, -40), 0.2), "scared"),
                             (26, P(-14, (80, 120), (60, 100), (30, -40), (-10, -50)), "scared"),

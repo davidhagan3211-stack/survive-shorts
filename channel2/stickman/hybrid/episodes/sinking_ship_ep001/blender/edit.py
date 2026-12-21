@@ -22,8 +22,20 @@ YELLOW, WHITE = (255, 214, 31), (255, 255, 255)
 frames_dir, wj, audio, out = map(Path, sys.argv[1:5])
 end = float(sys.argv[sys.argv.index("--end") + 1]) if "--end" in sys.argv else None
 frames = []
-for s in (1, 2, 3, 4):
-    frames += sorted(frames_dir.glob(f"s{s}_*.png"))
+if "--episode" in sys.argv:                                # full episode v2: eNN_FFFF.png per shot, rendered on twos
+    spec = json.loads(Path(sys.argv[sys.argv.index("--episode") + 1]).read_text())
+    last = None
+    for sh in spec["shots"]:
+        n = round((sh["b"] - sh["a"]) * spec["fps"])
+        for f in range(n):
+            p = frames_dir / f"e{sh['n']:02d}_{f - f % 2 + 1:04d}.png"
+            last = p if p.exists() else (last if last and last.name.startswith(f"e{sh['n']:02d}_") else
+                                         next(iter(sorted(frames_dir.glob(f"e{sh['n']:02d}_*.png"))), last))
+            frames.append(last)
+    KEY |= {"ocean", "sinking", "shut", "crazy", "wait", "neck", "map", "crew", "uphill", "roll", "huge", "rescue", "every", "only"}
+else:
+    for s in (1, 2, 3, 4):
+        frames += sorted(frames_dir.glob(f"s{s}_*.png"))
 words = json.loads(wj.read_text())
 
 # caption chunks: each sentence split evenly into groups of <= 3 words
@@ -69,7 +81,7 @@ n = len(frames)
 dur = end or n / FR
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FR),
                         "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a", "-t", f"{dur:.3f}",
-                        "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                        "-c:v", "libx264", "-preset", "slow"] + (["-crf", "20", "-maxrate", "5M", "-bufsize", "10M"] if "--episode" in sys.argv else ["-crf", "17"]) + [ "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                         "-c:a", "aac", "-b:a", "192k", str(out)], stdin=subprocess.PIPE)
 for i, f in enumerate(frames):
     t = i / FR
