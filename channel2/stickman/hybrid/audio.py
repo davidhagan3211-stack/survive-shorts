@@ -15,7 +15,7 @@ import time
 import urllib.parse
 from pathlib import Path
 
-UA = "minute-mayhem-hybrid/1.0 (GitHub Actions)"
+UA = "stick-happens-audio/1.0 (GitHub Actions)"
 # id -> (single-word/short queries tried in order, title regex, min s, max s)
 WANT = {
     "wind": (["blizzard", "wind", "storm wind"], r"wind|blizzard|storm|gust", 12, 600),
@@ -67,14 +67,14 @@ def curl(url, dst=None, tries=3):
     # API calls get more tries and minute-scale waits, downloads keep the short ones.
     api = "api.openverse.org" in url
     if api:
-        tries = 5
+        tries = 3
     for k in range(tries):
         r = subprocess.run(["curl", "-sL", "--fail", "--max-time", "90", "-A", UA] + (["-o", str(dst)] if dst else []) + [url],
                            capture_output=True)
         if r.returncode == 0:
             return r.stdout
         if k < tries - 1:
-            time.sleep((20, 40, 65, 90)[min(k, 3)] if api else 4 * (k + 1))
+            time.sleep((20, 40)[min(k, 1)] if api else 4 * (k + 1))
     raise RuntimeError(f"download failed ({r.returncode}): {url[:90]}")
 
 
@@ -86,22 +86,64 @@ def length(f):
         return 0.0
 
 
+COMMONS_Q = {"music_tense": ["Kevin MacLeod suspense", "Kevin MacLeod tension", "Kevin MacLeod dark", "suspense music"],
+             "music_warm": ["Kevin MacLeod piano", "Kevin MacLeod hope", "Kevin MacLeod gentle", "piano music calm"]}
+LIC_OK = re.compile(r"^(cc0|cc-zero|public domain|pd\b|pd-|cc by \d|cc-by-\d)", re.I)
+
+
+def commons(sid, d):
+    """Second source (no key, not throttled like anonymous Openverse): Wikimedia Commons audio,
+    CC0 / public domain / CC BY only (BY-SA, NC and ND refused). Returns a pick or None."""
+    qs, rx, lo, hi = WANT[sid]
+    for q in COMMONS_Q.get(sid, qs):
+        url = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=15"
+               "&prop=imageinfo&iiprop=url|extmetadata|mediatype&gsrsearch=" + urllib.parse.quote(q + " filetype:audio"))
+        try:
+            pages = (json.loads(curl(url)).get("query") or {}).get("pages") or {}
+        except Exception as e:
+            print("commons:", q, e); continue
+        for pg in sorted(pages.values(), key=lambda x: x.get("index", 99)):
+            ii = (pg.get("imageinfo") or [{}])[0]; md = ii.get("extmetadata") or {}
+            val = lambda k: re.sub(r"<[^>]+>", "", str((md.get(k) or {}).get("value", ""))).strip()
+            lic, title = val("LicenseShortName"), pg.get("title", "").replace("File:", "")
+            if not LIC_OK.match(lic) or re.search(r"\bsa\b|-sa|nc|nd\b", lic, re.I) or ii.get("mediatype") != "AUDIO":
+                continue
+            if not re.search(rx, title + " " + val("ImageDescription") + " " + val("Categories"), re.I):
+                continue
+            raw, wav = d / f"{sid}.src", d / f"{sid}.wav"
+            try:
+                curl(ii["url"], raw)
+            except Exception as e:
+                print("download:", title, e); continue
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ac", "2", "-ar", "48000", str(wav)], check=False)
+            sec = length(wav)
+            if not (lo <= sec <= hi):
+                continue
+            who = val("Artist") or "unknown"
+            return {"id": sid, "title": title, "creator": who, "licence": lic, "licence_url": val("LicenseUrl"),
+                    "page": ii.get("descriptionurl"), "seconds": round(sec, 2), "query": q, "source": "Wikimedia Commons",
+                    "credit": f'"{title}" by {who} ({ii.get("descriptionurl")}), {lic}'}
+        time.sleep(1)
+    return None
+
+
 def fetch(ep, work):
     plan = json.loads((Path(ep) / "shots.json").read_text())
     need = sorted({x["id"] for x in plan.get("sfx", [])})
     d = Path(work) / "sfx"; d.mkdir(parents=True, exist_ok=True)
     got, missing = {}, []
+    ov_dead = False
     for sid in need:
         qs, rx, lo, hi = WANT[sid]
         pick = None
-        for q in qs:
+        for q in ([] if ov_dead else qs):
             url = ("https://api.openverse.org/v1/audio/?page_size=20&license=cc0,by&mature=false&"
                    + ("category=music&" if sid in MUSIC else "source=freesound&") + "q=" + urllib.parse.quote(q))
             time.sleep(3)  # stay under the anonymous burst limit
             try:
                 rows = json.loads(curl(url)).get("results", [])
             except Exception as e:
-                print("openverse:", q, e); continue
+                print("openverse:", q, e); ov_dead = True; break  # throttled: switch to Commons for the rest
             for r in rows:
                 lic, dur, title = str(r.get("license", "")).lower(), (r.get("duration") or 0) / 1000, str(r.get("title", ""))
                 text = title + " " + " ".join(t.get("name", "") for t in r.get("tags") or [])
@@ -124,6 +166,8 @@ def fetch(ep, work):
             if pick:
                 break
             time.sleep(1.5)
+        if not pick:
+            pick = commons(sid, d)
         if pick:
             got[sid] = pick; print(f"sfx {sid}: {pick['title']} ({pick['licence']}, {pick['seconds']} s)")
         else:
