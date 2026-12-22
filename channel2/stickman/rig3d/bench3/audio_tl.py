@@ -35,6 +35,6 @@ SFX = [
     {"id": "squeak", "t": 14.05, "gain": -7, "max": 0.6},                     # the duck
     {"id": "music_tense", "t": 0.0, "t_end": 13.2, "gain": -17},
 ]
-json.dump({"sfx": [{"id": i} for i in ["storm_sea", "thunder", "wind"] + sorted({s["id"] for s in SFX} - {"storm_sea", "thunder", "wind"})]}, open(sys.argv[1], "w"))
+json.dump({"sfx": [{"id": i} for i in ["thunder", "wind", "storm_sea"] + sorted({s["id"] for s in SFX} - {"storm_sea", "thunder", "wind"})]}, open(sys.argv[1], "w"))
 json.dump({"end": END, "static": True, "sfx": SFX}, open(sys.argv[2], "w"), indent=1)
 print(len(SFX), "cues")

@@ -8,6 +8,7 @@ re-checked here: CC0 or CC BY only (share-alike, non-commercial, no-derivatives 
 must match the sound asked for, and the length must fit, so a wrong recording is not used just because it is free.
 """
 import json
+import os
 import re
 import subprocess
 import sys
@@ -131,13 +132,34 @@ def commons(sid, d):
     return None
 
 
+def pinned(p, wav, raw):
+    """a known sound: its own page names the audio file (Freesound og:audio / Commons original); no search, no throttle"""
+    try:
+        page = p["page"]
+        if "wikimedia.org" in page:
+            name = urllib.parse.unquote(page.split("File:")[-1].split("?")[0]) if "File:" in page else p["title"]
+            src = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name)
+        else:
+            html = curl(page).decode("utf-8", "ignore")
+            m = re.search(r'og:audio"\s+content="([^"]+)"', html) or re.search(r'(https://cdn\.freesound\.org/previews/[^"\s]+?\.mp3)', html)
+            src = m.group(1)
+        curl(src, raw)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ac", "2", "-ar", "48000", str(wav)], check=False)
+        return length(wav) > 0.1
+    except Exception as e:
+        print("pinned:", p.get("title"), e); return False
+
+
 def fetch(ep, work):
     plan = json.loads((Path(ep) / "shots.json").read_text())
     need = list(dict.fromkeys(x["id"] for x in plan.get("sfx", [])))      # the plan's order: the search throttles, so essentials first
     d = Path(work) / "sfx"; d.mkdir(parents=True, exist_ok=True)
     got, missing = {}, []
     ov_dead = False
+    pf = os.environ.get("SFX_PINS"); pins = json.loads(Path(pf).read_text())["sfx"] if pf else {}
     for sid in need:
+        if sid in pins and pinned(pins[sid], d / f"{sid}.wav", d / f"{sid}.src"):
+            got[sid] = pins[sid]; print(f"sfx {sid}: pinned {pins[sid]['title']}"); continue
         qs, rx, lo, hi = WANT[sid]
         pick = None
         for q in ([] if ov_dead else qs):
