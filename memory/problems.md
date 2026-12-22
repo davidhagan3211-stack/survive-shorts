@@ -1,5 +1,7 @@
 # Known problems and fixes (symptom -> cause -> fix -> where)
 
+- 2026-12-22 [SH] thin-3D characters looked flat, grey and pasted on, wide eyes rendered as black holes (benchmarks v1-v3) -> the outline shell (rig.py _outline) blocked every light ray, so NO scene light ever reached a head, torso or face -> the shell is now invisible to shadow + diffuse rays, fake glow 0.9 -> 0.12 -> channel2/stickman/rig3d/rig.py.
+- 2026-12-22 [SH] long renders judged only when finished (2.5 h), from stills -> animatic first: bench3/request.json res 0.35 / samples 8 / send false gives the whole cut with voice + sound in ~10 min; overlap check alone: bench3.py --check 2 (8 s).
 - 2026-12-21 [SH audio] Openverse anonymous search throttles after ~10-20 searches/day (curl exit 22 on every query, backoff does not help) -> music + 12 SFX silently missing -> channel2/stickman/hybrid/audio.py falls back to Wikimedia Commons audio (no key; CC0/PD/CC BY filter) after the first Openverse failure.
 - [all] Bot production fails with usage_limit_reached -> the shared Claude 5-hour limit (user sessions, tests, three
   channels) -> run heavy tests away from 08:00/09:00/14:00/16:00; MM pauses and resumes (`claude_run.py`); ATW fails the slot.

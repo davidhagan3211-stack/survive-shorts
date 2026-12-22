@@ -304,7 +304,7 @@ ALARMS = []
 for k, y_ in enumerate((-7.3, -2.1, 3.1, 8.3)):
     S(cyl("alarm", 0.07, 0.08, (0.0, y_, Hh - 0.05), M_ALARM, verts=20))
     ALARMS.append(S(light("POINT", (0.0, y_, Hh - 0.2), 0.0, (1.0, 0.08, 0.04), size=0.08)))
-    S(light("AREA", (0.0, y_ + 1.3, Hh - 0.08), 6.0, (1.0, 0.1, 0.05), size=0.9))   # emergency red wash, steady
+    S(light("AREA", (0.0, y_ + 1.3, Hh - 0.08), 15.0, (1.0, 0.16, 0.08), size=0.9))   # emergency red wash, steady
 
 
 def lit(k, t):
@@ -373,7 +373,7 @@ def hero_story():
          (5.32, -0.32, 1.9), (5.55, -0.44, 1.35), (5.8, -0.55, 0.7), (5.97, -0.62, 0.36), (6.08, -0.65, 0.22),
          (6.2, -0.66, 0.2), (7.55, -0.66, 0.2), (7.95, -0.62, 0.55), (8.25, -0.58, 1.2), (8.62, -0.58, 1.26),
          (8.78, -0.5, 1.36), (8.95, -0.62, 1.05), (9.1, -0.85, 0.55), (9.25, -1.15, 0.42), (9.45, -1.55, 0.3), (9.6, H_C.x, H_C.y),
-         (T_J1, H_C.x, H_C.y), (10.42, -1.85, 0.22), (10.6, -1.45, 0.4), (10.8, -0.85, 0.42), (10.98, -0.3, 0.62),
+         (T_J1, H_C.x, H_C.y), (10.42, -1.85, 0.26), (10.6, -1.45, 0.38), (10.8, -0.85, 0.39), (10.98, -0.3, 0.5),
          (11.2, 0.0, 1.35), (11.6, 0.1, 3.1), (12.3, 0.12, 7.9)]
     k.append((T_TO, 0.12, 8.5))
     for i in range(1, 11):                                                    # the leap onto the stairs
@@ -399,7 +399,7 @@ hero.squash([(0, 0), (3.36, 0.08), (3.5, -0.06), (3.62, 0), (5.16, 0), (5.2, 0.2
              (6.14, 0), (10.31, 0), (10.36, 0.12), (10.5, 0), (12.84, 0), (12.9, 0.18), (13.05, 0)])
 hero.shake(8.4, 8.7, 0.014)
 hero.pop(5.19, 0.12); hero.pop(6.0, 0.08); hero.pop(7.0, 0.07); hero.pop(12.9, 0.08)
-hero.expr([(0, "worried"), (2.9, "scared"), (3.3, "terrified"), (3.55, "determined"), (4.93, "surprised"), (5.06, "terrified"),
+hero.expr([(0, "worried"), (2.9, "scared"), (3.3, "terrified"), (3.98, "surprised"), (4.2, "effort"), (4.55, "determined"), (4.93, "surprised"), (5.06, "terrified"),
            (6.02, "effort"), (6.35, "relief"), (7.0, "surprised"), (7.4, "worried"), (8.25, "determined"), (8.5, "effort"),
            (8.8, "surprised"), (9.1, "determined"), (10.33, "effort"), (10.55, "determined"), (11.45, "surprised"),
            (11.75, "determined"), (12.36, "effort"), (12.95, "scared"), (13.2, "terrified"), (13.55, "relief"),
@@ -416,13 +416,13 @@ def H(t, key):
     return a.lerp(b, u) if isinstance(a, Vector) else a + (b - a) * u
 
 
-LIFT, CARRY_D, CARRY_LEAN = 0.1, 0.25, -36           # hips against his side, leaning out so the heads clear each other
+LIFT, CARRY_D, CARRY_LEAN = [float(x) for x in ARGS.get("carry", "0.14,0.32,-46").split(",")]           # hips against his side, leaning out so the heads clear each other
 T_DOWN0, T_DOWN1 = 13.1, 13.42                       # he puts the child down on the step beside him
-STAND = Vector((LAND.x + 0.52, LAND.y + 0.02, LAND.z))
+STAND = Vector((LAND.x - 0.52, LAND.y + 0.02, LAND.z))
 
 
 def hold_hip(t):
-    return H(t, "hip") + Vector((CARRY_D, 0, LIFT))
+    return H(t, "hip") + Vector((-CARRY_D, 0, LIFT))
 
 
 def hold_root(t):
@@ -452,29 +452,31 @@ hero.hand("R", 8.3, 8.78, lambda t: tuple(handle(t, 0.03)), blend=0.08, normal=l
 hero.hand("L", 8.3, 8.78, lambda t: tuple(handle(t, -0.08)), blend=0.08, normal=lambda t: tuple(n_dir(door_a(t))), pole=(0.3, -0.6, -1.0))
 for s, nm in ((1, "L"), (-1, "R")):  # "jump, I've got you"
     hero.hand(nm, 9.4, 9.98, (lambda s: lambda t: tuple(H(t, "neck") + fw(t) * 0.3 + sd(t) * (s * 0.3) + Vector((0, 0, 0.05))))(s), blend=0.12)
-hero.hand("R", 10.22, 13.4, lambda t: tuple(kid.root(t) + Vector((0.1, 0, kid.hip0 + 0.05))), blend=0.08, pole=(0, 0, -1))
-hero.hand("L", 13.62, T_END, lambda t: tuple(Vector((STAND.x - 0.1, STAND.y - 0.03, STAND.z + kid.hip0 + kid.T * 0.9))), blend=0.12)
-hero.hand("R", 14.35, T_END, lambda t: tuple(H(t, "neck") + Vector((-0.42, -0.1, 0.42 + 0.04 * math.sin(t * 16)))), blend=0.12)
+hero.hand("L", 10.22, 13.4, lambda t: tuple(kid.root(t) + Vector((-0.1, 0, kid.hip0 + 0.05))), blend=0.08, pole=(0, 0, -1))
+hero.hand("R", 13.62, T_END, lambda t: tuple(Vector((STAND.x + 0.1, STAND.y - 0.03, STAND.z + kid.hip0 + kid.T * 0.9))), blend=0.12)
+hero.hand("L", 14.35, T_END, lambda t: tuple(H(t, "neck") + Vector((0.42, -0.1, 0.42 + 0.04 * math.sin(t * 16)))), blend=0.12)
 for s, nm in ((1, "L"), (-1, "R")):   # the leap: tuck
     hero.foot(nm, T_TO - 0.02, T_LD - 0.02, (lambda s: lambda t: tuple(hero.root(t) + sd(t) * (s * hero.hx) + fw(t) * (s * 0.1 * math.sin(math.pi * (t - T_TO) / 0.4))
                                                                      + Vector((0, 0, hero.ank + 0.24 * math.sin(math.pi * max(0.0, t - T_TO) / 0.4)))))(s), blend=0.05)
+hero.look(3.98, 4.2, lambda t: tuple(hero.root(t) + Vector((1.6, 0.9, 0.9))))              # over his shoulder
 hero.look(4.93, 5.2, lambda t: tuple(H(t, "head") + fw(t) * 0.5 + Vector((0, 0, 0.8))))
-hero.look(5.2, 5.75, lambda t: (-0.6, -1.5, 0.0))                                        # sliding toward the water
-hero.look(5.75, 6.3, lambda t: tuple(H_HAND))
+hero.look(5.2, 5.42, lambda t: (-1.6, 0.4, 0.4))                                         # a glance at the water
+hero.look(5.48, 5.8, lambda t: (0.72, 3.75, 1.3))                                        # sliding away, looking up the slope at us
+hero.look(5.84, 6.3, lambda t: (0.1, 1.9, 1.15))
 CAM4 = Vector((0.95, 0.75, 1.2))
 hero.look(6.3, 6.95, lambda t: tuple(CAM4.lerp(H(t, "head"), 0.0) + Vector((0, 0, -0.2))))
-hero.look(6.95, 7.6, lambda t: (-1.08, 0.45, 1.3))                                       # he hears it: the door
+hero.look(7.0, 7.6, lambda t: (-0.95, 1.7, 1.35))                                       # he hears it: the door
 hero.look(8.2, 8.8, lambda t: tuple(handle(t)))
 hero.look(8.9, 10.3, lambda t: tuple(kid.root(t) + Vector((0, 0, 1.0))))
 hero.look(11.35, 11.75, lambda t: tuple(SUIT(t)))
 CAM7 = lambda t: Vector((0.3, 7.7, 1.0))
 hero.look(13.25, 14.2, lambda t: tuple(duck_pos(t)))                                     # the water at the step ... the duck
-hero.look(14.2, 14.6, lambda t: tuple(kid.root(t) + Vector((0, 0, kid.hip0 + kid.T + 0.02 * kid.H + kid.r))))    # at the kid: we made it
-hero.look(14.6, T_END, lambda t: (0.35, 7.2, 1.3))                                        # and at us
+hero.look(14.15, 14.42, lambda t: tuple(kid.root(t) + Vector((0, 0, kid.hip0 + kid.T + 0.02 * kid.H + kid.r))))    # at the kid: we made it
+hero.look(14.5, T_END, lambda t: (-0.2, 7.2, 1.3))                                        # and at us
 
 
 # the suitcase rocketing down the slope (it passes them on the far side from the child)
-def SUIT(t, x=-0.6):
+def SUIT(t, x=0.66):
     u = max(0.0, t - 10.6); y = 8.8 - 4.4 * u - 0.6 * u * u
     return Vector((x, y, 0.13))
 
@@ -500,14 +502,14 @@ kid.face_lock = [(T_J0, T_END)]
 kid.calm = [(T_J0 - 0.05, T_END)]
 YAW_SCREAM = yaw_to(Vector((-2.25, 0.05)) - KB.xy)
 kid.face_dir([(0, YAW_SCREAM), (8.74, YAW_SCREAM), (8.9, yaw_to(H_C.xy - KB.xy)), (T_J0, yaw_to(H_C.xy - KB.xy)),
-              (10.12, yaw_to(H_C.xy - KB.xy)), (T_J1, 160), (10.5, 200), (10.78, 270), (13.1, 270), (13.45, 360), (T_END, 360)])
+              (10.12, yaw_to(H_C.xy - KB.xy)), (10.5, 90), (13.1, 90), (13.45, 0), (T_END, 0)])
 kid.hips([(0, 0.06, 6), (8.74, 0.06, 6), (8.85, 0.0, -10), (9.2, 0.0, 0), (9.65, 0.14, 18), (9.92, 0.17, 20),
-          (T_J0, -0.04, -4), (10.1, 0.0, -4), (T_J1, 0.0, -20), (10.5, 0.0, CARRY_LEAN), (13.1, 0.0, CARRY_LEAN), (13.38, 0.0, 0), (13.46, 0.06, 4), (13.6, 0.0, 0),
+          (T_J0, -0.04, -4), (10.1, 0.0, -4), (10.12, 0.0, -24), (T_J1, 0.0, CARRY_LEAN), (10.5, 0.0, CARRY_LEAN), (13.1, 0.0, CARRY_LEAN), (13.38, 0.0, 0), (13.46, 0.06, 4), (13.6, 0.0, 0),
           (14.4, 0.0, 0), (14.5, 0.08, 6), (T_END, 0.0, -6)])
 kid.squash([(0, 0), (9.85, 0.08), (9.97, -0.14), (10.1, 0), (10.3, 0), (10.34, 0.12), (10.5, 0), (12.84, 0), (12.9, 0.12), (13.05, 0)])
 kid.shake(0.0, 8.7, 0.006)
 kid.pop(7.32, 0.1)
-kid.expr([(0, "terrified"), (8.76, "surprised"), (9.0, "joy"), (9.55, "determined"), (T_J0, "joy"), (10.72, "scared"),
+kid.expr([(0, "terrified"), (7.74, "scared"), (7.88, "terrified"), (8.3, "scared"), (8.4, "terrified"), (8.76, "surprised"), (9.0, "joy"), (9.55, "determined"), (T_J0, "joy"), (10.72, "scared"),
           (10.85, "terrified"), (12.85, "surprised"), (13.2, "terrified"), (13.6, "relief"), (14.2, "happy"), (14.45, "joy")])
 scr = lambda t: 0.015 * math.sin(t * 11.0)
 for nm, s in (("L", 1), ("R", -1)):                       # screaming: hands on his cheeks
@@ -518,8 +520,8 @@ for nm, dy in (("L", 0.2), ("R", -0.2)):                 # "HERE!": arms up, wav
 for nm, dy in (("L", 0.18), ("R", -0.18)):               # anticipation swing, then reaching in the leap
     kid.hand(nm, 9.62, 9.9, (lambda dy: lambda t: tuple(kid.root(t) - kid_fwd(t) * 0.25 + Vector((0, dy, kid.hip0 + 0.05))))(dy), blend=0.1)
     kid.hand(nm, 9.98, 10.28, (lambda dy: lambda t: tuple(kid.root(t) + (H(t, "head") - kid.root(t)).normalized() * 0.5 + Vector((0, dy * 0.6, 0.85))))(dy), blend=0.06)
-kid.hand("L", 10.3, 13.35, lambda t: tuple(H(t, "neck") + Vector((0.02, 0.09, 0.0))), blend=0.08)   # holding on
-kid.hand("R", 10.3, 13.35, lambda t: tuple(H(t, "neck") + Vector((0.02, -0.09, 0.0))), blend=0.08)
+kid.hand("L", 10.3, 13.35, lambda t: tuple(H(t, "neck") + Vector((-0.02, -0.09, 0.0))), blend=0.08)   # holding on
+kid.hand("R", 10.3, 13.35, lambda t: tuple(H(t, "neck") + Vector((-0.02, 0.09, 0.0))), blend=0.08)
 for nm, dx in (("L", 0.36), ("R", -0.33)):                # made it: arms in the air
     kid.hand(nm, 14.4, T_END, (lambda dx: lambda t: tuple(STAND + Vector((dx, -0.05, kid.hip0 + kid.T + 0.2 + 0.05 * math.sin(t * 20 + dx * 9)))))(dx), blend=0.12)           # arm round his neck
 
@@ -539,17 +541,18 @@ for s, nm in ((1, "L"), (-1, "R")):                       # legs dangling while 
         v = (kid.root(t) - kid.root(t - 0.05)) / 0.05; v.z = 0
         lag = -v * 0.03; lag = lag if lag.length < 0.12 else lag.normalized() * 0.12
         free = kid.root(t) + kid_side(t) * (s * kid.hx) + lag + Vector((0, 0, kid.ank + tuck + 0.02 * math.sin(t * 7 + s)))
-        wrap = H(t, "hip") + Vector((-0.05, s * 0.17, -0.06 + 0.02 * math.sin(t * 13 + s)))      # legs round his waist
+        wrap = H(t, "hip") + Vector((0.05, s * -0.17, -0.06 + 0.02 * math.sin(t * 13 + s)))      # legs round his waist
         return tuple(free.lerp(wrap, ease((t - T_J1) / 0.18)) if t > T_J1 else free)
     kid.foot(nm, T_J0 + 0.02, 13.2, dang, blend=0.08)
 kid.look(0, 7.3, lambda t: (-1.1, 0.4, 1.2))                                     # the door: is anyone there?
-kid.look(7.3, 8.74, lambda t: (-2.25, 0.05, 1.3 + 0.05 * math.sin(t * 6)))       # screaming at us
+kid.look(7.3, 8.74, lambda t: (-2.25 + 0.22 * math.sin(t * 15), 0.05, 1.3 + 0.1 * math.sin(t * 9)))       # screaming at us
 kid.look(8.74, 10.3, lambda t: tuple(H(t, "head")))
 kid.look(10.4, 10.72, lambda t: (-1.9, 1.9, 1.4))
 kid.look(12.28, 13.0, lambda t: (0.3, 12.0, 2.4))                               # the way out
 kid.look(10.8, 12.2, lambda t: (0.1, YE(t) - 0.4, 0.2))                           # back at the water chasing them
 kid.look(13.0, 14.2, lambda t: tuple(duck_pos(t)))
-kid.look(14.2, T_END, lambda t: tuple(H(t, "head")))
+kid.look(14.2, 14.45, lambda t: tuple(H(t, "head")))
+kid.look(14.55, T_END, lambda t: (-0.2, 7.2, 1.3))
 
 hero.solve(FPS, NFR - 1, TT)
 kid.solve(FPS, NFR - 1, TT)
@@ -639,6 +642,8 @@ def clearance():
 
 
 # ------------------------------------------------------------------ build + key (the set and the actors ride the ROOT tilt)
+if ARGS.get("check") == "2":                               # quick: overlaps only, no scene keys, no render
+    print("\n".join(clearance())); sys.exit(0)
 hero.build(); kid.build()
 hero.key(1); kid.key(1)
 for o in list(sc.objects):
@@ -655,9 +660,33 @@ for o, *_ in DEB:
 # the water: ONE level surface in the world (it cuts the sloping floor at the water line) + a foam line along it
 bpy.ops.mesh.primitive_plane_add(size=1); FLOOD = bpy.context.object; FLOOD.name = "flood"
 FLOOD.scale = (5.15, (YT - Y0) * CT + 1.0, 1); FLOOD.data.materials.append(M_FLOOD)
-FOAM = box("foamline", (2.16, 0.06, 0.012), (0, 0, 0), M_FOAM)
-FOAMC = box("foamline_c", (2.86, 0.06, 0.012), (0, 0, 0), M_FOAM)
-LIP = cyl("surge_lip", 0.1, 2.12, (0, 0, 0), M_FOAM, rot=(0, math.pi / 2, 0), verts=20)
+
+
+def foam_row(name, width, n, rad, flat, depth, seed):
+    """a broken, tumbling line of foam: many overlapping blobs (one mesh each, sizes boil over time)"""
+    e = empty(name, (0, 0, 0)); rr = random.Random(seed); e["blobs"] = 1; out = []
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=7, radius=1); b0 = bpy.context.object; me = b0.data
+    me.materials.append(M_FOAM); bpy.ops.object.shade_smooth()
+    for i in range(n):
+        o = b0 if i == 0 else bpy.data.objects.new(name + "_b", me)
+        if i: sc.collection.objects.link(o)
+        q = rad * (0.35 + 0.65 * rr.random() ** 1.5); o.parent = e
+        o.location = ((i + rr.random()) / n * width - width / 2, rr.uniform(-1, 0.6) * depth, 0)
+        out.append((o, q, rr.uniform(0, 6.28), rr.uniform(5, 11), flat, o.location.copy()))
+    return e, out
+
+
+FOAM, FOAM_B = foam_row("foamline", 2.12, 60, 0.045, 0.22, 0.06, 1)
+FOAMC, FOAMC_B = foam_row("foamline_c", 2.8, 70, 0.045, 0.22, 0.06, 2)
+LIP, LIP_B = foam_row("surge_lip", 2.1, 85, 0.13, 0.8, 0.22, 3)
+
+
+def boil(blobs, t, fr, vis):
+    for (o, q, ph, w_, fl, l0) in blobs:
+        k = q * (1 + 0.45 * math.sin(t * w_ + ph)); o.scale = (k * 1.25, k, k * fl); o.location = l0 + Vector((0, 0.5 * q * math.sin(t * w_ * 0.7 + ph), 0.35 * k * fl))
+        o.hide_render = not vis; o.keyframe_insert("scale", frame=fr); o.keyframe_insert("location", frame=fr); o.keyframe_insert("hide_render", frame=fr)
+
+
 for o in (FOAM, FOAMC, LIP):
     o.parent = ROOT
 
@@ -686,7 +715,7 @@ for f in KF:
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=fr)
         L.data.energy = 10.0 * v; L.data.keyframe_insert("energy", frame=fr)
     for k, L in enumerate(ALARMS):
-        L.data.energy = 75.0 * max(0.0, math.sin(t * 2 * math.pi * 1.2 + k * 0.9)) ** 2; L.data.keyframe_insert("energy", frame=fr)
+        L.data.energy = 60.0 * max(0.0, math.sin(t * 2 * math.pi * 1.2 + k * 0.9)) ** 2; L.data.keyframe_insert("energy", frame=fr)
     M_ALARM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0 + 12.0 * max(0.0, math.sin(t * 2 * math.pi * 1.2)) ** 2
     M_ALARM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=fr)
     LIGHTNING.data.energy = 1100.0 if any(0 <= t - lt < 0.07 or 0.12 <= t - lt < 0.17 for lt in (7.42, 8.73, 10.05)) else 0.0
@@ -698,12 +727,11 @@ for f in KF:
         set_time(m, t * 0.7); m.node_tree.nodes["ripple"].inputs["W"].keyframe_insert("default_value", frame=fr)
     wl = W(t); FLOOD.location = (-1.45, (Y0 + YT) / 2 * CT, wl); key_all(FLOOD, fr, "location")
     ye = YE(t)
-    FOAM.location = on_water(0, min(ye, YC - 0.03), t) + Vector((0, -0.02, 0.0)); FOAM.scale = (2.16, 0.06 * (1 + 0.4 * math.sin(t * 9)), 0.012)
-    FOAM.hide_render = ye > YC - 0.03 or (10.4 < t < 13.0)
-    FOAMC.location = on_water(-2.62, ye, t) + Vector((0, -0.02, 0)); FOAMC.hide_render = not (-1.25 < ye < 2.05)
-    LIP.location = on_water(0, min(ye, YC + 0.2) + 0.05, t) + Vector((0, 0, 0.03)); LIP.hide_render = not (10.4 < t < 13.25)
-    LIP.scale = (1.0 + 0.25 * math.sin(t * 17), 1.0 + 0.2 * math.sin(t * 13 + 1), 1)
-    key_all(FOAM, fr, "location", "scale", "hide_render"); key_all(FOAMC, fr, "location", "hide_render"); key_all(LIP, fr, "location", "scale", "hide_render")
+    FOAM.location = on_water(0, min(ye, YC - 0.03), t) + Vector((0, -0.02, 0.0))
+    boil(FOAM_B, t, fr, not (ye > YC - 0.03 or (10.4 < t < 13.0)))
+    FOAMC.location = on_water(-2.62, ye, t) + Vector((0, -0.02, 0)); boil(FOAMC_B, t, fr, -1.25 < ye < 2.05)
+    LIP.location = on_water(0, min(ye, YC + 0.2) + 0.05, t) + Vector((0, 0, 0.03)); boil(LIP_B, t, fr, 10.4 < t < 13.25)
+    key_all(FOAM, fr, "location"); key_all(FOAMC, fr, "location"); key_all(LIP, fr, "location")
     for (o, x, d, ph, spn) in DEB:
         p = duck_pos(t) if o is DUCK else deb_pos(t, x, d, ph)
         o.location = p + Vector((0, 0, 0.02 if t < 13.02 or o is DUCK else -30))
@@ -772,7 +800,8 @@ def cam_at(t):
         return (0.5, 5.2 - 0.5 * u, 1.95 - 0.05 * u), (0.0, -5.0, 0.9 + 0.1 * u), 24 - 2 * u, 0.0
     if s == 2:      # S2: low lead dolly up the slope, he gains on us out of the water
         hp = hero.root(t); u = (t - 3.7) / 1.05
-        return (0.35, hp.y + 3.2 - 0.6 * u, 0.42), (hp.x - 0.05, hp.y, 0.95), 17, math.radians(-3)
+        hh = 0.03 * math.sin(t * 23) + 0.02 * math.sin(t * 37)
+        return (0.4 - 0.2 * u + hh, hp.y + 4.3 - 2.35 * ease(u), 0.36 + 0.7 * hh), (hp.x - 0.05, hp.y, 0.98 + 0.5 * hh), 17, math.radians(-7 + 9 * u)
     if s == 3:      # S3: high 3/4 from up the slope: the feet fly at us, he slides away toward the water
         hp = hero.root(t); u = ease((t - 4.75) / 1.2)
         return (0.72, 3.75 + 0.1 * u, 1.55 - 0.2 * u), (hp.x * 0.6, hp.y - 0.25, 0.55), 15 - 1.0 * u, math.radians(4)
@@ -781,7 +810,8 @@ def cam_at(t):
         return (0.75, 1.95 - 0.2 * u + sh, 1.05 - 0.12 * u + sh), (-0.72, 0.38, 0.72), 14 + 3 * u, math.radians(-4)
     if s == 5:      # S5a: inside 114: the kid on the bed, screaming; a slow push-in
         u = ease((t - 7.3) / 1.38)
-        return (-2.2 - 0.12 * u, 0.0 + 0.1 * u, 1.22), (-3.05, 1.0, 1.42 - 0.03 * u), 20 + 6 * u, 0.0
+        hh = 0.012 * math.sin(t * 31) + 0.01 * math.sin(t * 47)
+        return (-2.2 - 0.12 * u + hh, 0.0 + 0.1 * u, 1.22 - hh), (-3.05, 1.0, 1.42 - 0.03 * u), 17.5 + 5 * u, math.radians(-5 + 8 * u)
     if s == 6:      # S5b: HIS point of view: the door bursts open, red light, the hero is there
         kh = KB + Vector((0, 0, 0.95)); d = (Vector((-1.1, 0.42, 1.2)) - kh).normalized()
         u = ease((t - 8.68) / 0.87); p = kh + d * (0.45 + 0.25 * u)
@@ -789,19 +819,19 @@ def cam_at(t):
     if s == 7:      # S5c: across the cabin: the leap, the catch, he turns to go
         w = ease((t - 9.9) / 0.6)
         if t < 10.27:                                       # his face, flying at us over the hero's shoulder
-            v = ease((t - 9.55) / 0.72); return (-2.45 + 0.12 * v, -1.14, 1.3), (-2.5 + 0.18 * v, 0.55, 1.12), 13, math.radians(-3)
-        return (-1.9, 1.9, 1.3), (-1.8 + 0.3 * w, 0.2, 1.05), 15, math.radians(3)        # impact: the hero's face
+            v = ease((t - 9.55) / 0.72); return (-2.45 + 0.12 * v, -1.14, 1.3), (-2.32 + 0.14 * v, 0.55, 1.12), 11.8, math.radians(-3)
+        return (-1.9, 1.9, 1.3), (-2.08 + 0.35 * w, 0.2, 1.05), 15, math.radians(3)        # impact: the hero's face
     if s == 8:      # S6: just above the water behind them (we are the water): the kid's face over his shoulder, the suitcase
         m = (hero.root(t) + kid.root(t)) / 2; y = m.y - 2.9
         z = max(0.62, (W(t) + 0.2 - y * ST) / CT)
         return (0.3, y, z), (0.25 * m.x, m.y + 1.0, 1.05), 15, math.radians(2)
     if s == 9:      # S7a: top of the stairs looking down: they run at us and leap onto the steps
         u = ease((t - 12.3) / 0.72)
-        return (0.5, YT - 0.55, NST * RISE + 0.85), (0.05, 8.2 + 1.2 * u, 0.7 + 0.4 * u), 14, 0.0
+        return (0.5, YT - 0.55, NST * RISE + 0.85), (-0.14, 8.2 + 1.2 * u, 0.7 + 0.4 * u), 14, 0.0
     # S7b: from the water, riding it: the wave stops one step below them; the duck
     u = ease((t - 13.02) / (T_END - 13.02)); y = 7.0 + 0.35 * u
     z = (W(t) + 0.2 - y * ST) / CT + 0.025 * math.sin(t * 2.2)
-    return (0.42, y, z), (0.3, LAND.y - 0.2, LAND.z + 0.45 + 0.15 * u), 15 + 3 * u, math.radians(2 * math.sin(t * 1.4))
+    return (-0.2, y, z), (-0.12, LAND.y - 0.2, LAND.z + 0.45 + 0.15 * u), 15 + 3 * u, math.radians(2 * math.sin(t * 1.4))
 
 
 cam = camera((0, -3, 1), (0, 0, 1), 18)

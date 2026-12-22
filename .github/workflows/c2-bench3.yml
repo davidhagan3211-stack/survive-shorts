@@ -141,8 +141,13 @@ jobs:
           for x in w: x['s'] += 0.30; x['e'] += 0.30
           json.dump(w, open('work/words.json', 'w'))"
           python3 $R/bench3/audio_tl.py work/ep/shots.json out/timeline.json
-          python3 channel2/stickman/hybrid/audio.py fetch work/ep work
-          python3 channel2/stickman/hybrid/audio.py mix work/ep work out
+          AR=$(python3 -c "import json;print(json.load(open('$Q')).get('audio_run') or '')")   # reuse a checked mix (search throttles)
+          if [ -n "$AR" ]; then
+            gh run download "$AR" -n bench3 -D prev && cp prev/audio.wav out/ && cp prev/sfx.json work/
+          else
+            python3 channel2/stickman/hybrid/audio.py fetch work/ep work
+            python3 channel2/stickman/hybrid/audio.py mix work/ep work out
+          fi
           python3 $SHIP/edit.py frames work/words.json out/audio.wav out/bench3.mp4 --end 15.0 \
             --keys sinking,dying,slipped,handle,screaming,uphill,step
           ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration,size -of compact out/bench3.mp4
