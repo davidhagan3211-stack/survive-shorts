@@ -1,6 +1,6 @@
 # SCENE 5: out into the storm, the ship goes under, one lifeboat, his mum, the duck.
 import textwrap, shutil, glob
-T0, SCENE_END = S0[29] - 0.1, S1[36] + 2.35
+T0, SCENE_END = S0[29] - 0.1, S1[36] + 1.9
 C_SHIP, C_BOAT, C_HAND, C_MUM, C_ASK, C_DIDNT = S0[30] - 0.08, S0[31] - 0.15, S0[32] - 0.1, S0[33] - 0.12, S0[34] - 0.1, S0[35] - 0.1
 for f_ in glob.glob(os.path.join(FACES, "HERO_*.png")):
     g_ = f_.replace("HERO_", "MUM_")
@@ -45,6 +45,7 @@ def show_sea(t):
     i0, i1 = np.searchsorted(GX, (sea.x[0], sea.x[-1])); j0, j1 = np.searchsorted(GY, (sea.y[0], sea.y[-1])); I = np.clip(((GX[i0:i1] - sea.x[0]) / sea.dx).round().astype(int), 0, len(sea.x) - 1); K = np.clip(((GY[j0:j1] - sea.y[0]) / sea.dx).round().astype(int), 0, len(sea.y) - 1)
     wx = np.clip(np.minimum(GX[i0:i1] - sea.x[0], sea.x[-1] - GX[i0:i1]) / 0.6, 0, 1)[:, None] * np.clip(np.minimum(GY[j0:j1] - sea.y[0], sea.y[-1] - GY[j0:j1]) / 0.6, 0, 1)[None]
     h[i0:i1, j0:j1] += sea.h[np.ix_(I, K)] * wx; f[i0:i1, j0:j1] = np.maximum(f[i0:i1, j0:j1], sea.f[np.ix_(I, K)] * wx)
+    if C_SHIP - 0.01 <= t < C_BOAT - 0.01: h = np.where(Y_ > 45, -60.0, h)          # the plate's own sea carries on to the horizon
     if t >= C_BOAT - 0.01:                                                       # no sea inside the boat
         b = BOAT.location; k = (np.abs(X_ - b.x) < 1.56) & (np.abs(Y_ - b.y) < 3.46); h = np.where(k, np.minimum(h, b.z - 0.5), h)
     _me.vertices.foreach_set("co", np.stack([X_, Y_, h], -1).astype(np.float32).ravel()); _me.attributes["foam"].data.foreach_set("value", f.astype(np.float32).ravel()); _me.update()
@@ -93,7 +94,7 @@ hero.path([(t, wxy(t).x, wxy(t).y, wz(t)) for t in kk])
 KOF = lambda t: Vector((0.5, 0.06, 0.08)) if t < C_HAND - 0.02 else Vector((0.33, -0.06, 0.22 + 0.24 * ease((t - C_HAND - 0.35) / 0.6)))
 kid.path([(t, *(Vector((wxy(t).x, wxy(t).y, wz(t) + hero.hip0 - kid.hip0 + 0.12)) + KOF(t))) for t in kk])
 for c in (hero, kid): c.face_lock = [(T0 - 1, SCENE_END)]; c.calm = [(T0 - 1, SCENE_END)]
-hero.face_dir([(T0, 350), (C_SHIP - 0.02, 345), (C_SHIP, 130), (C_BOAT, 130), (C_HAND - 0.02, 48), (C_MUM, 48)]); kid.face_dir([(T0, 5), (C_SHIP - 0.02, 5), (C_SHIP, 215), (C_BOAT, 215), (C_HAND - 0.02, 55), (C_MUM, 55)])
+hero.face_dir([(T0, 350), (C_SHIP - 0.02, 345), (C_SHIP, 130), (C_SHIP + 0.75, 130), (C_SHIP + 1.15, 25), (C_BOAT, 20), (C_HAND - 0.02, 48), (C_MUM, 48)]); kid.face_dir([(T0, 5), (C_SHIP - 0.02, 5), (C_SHIP, 215), (C_SHIP + 0.95, 215), (C_SHIP + 1.4, 345), (C_BOAT, 345), (C_HAND - 0.02, 55), (C_MUM, 55)])
 hero.hips([(T0, 0, -20), (UPT + 0.3, 0, -14), (C_SHIP, 0, 0), (C_HAND, 0, 4), (C_MUM, 0, -4)]); kid.hips([(T0, 0, -10), (C_SHIP, 0, 0), (C_HAND, 0, 0), (C_MUM, 0, 8)])
 hero.expr([(T0 - 1, "effort"), (UPT + 0.1, "surprised"), (UPT + 0.75, "scared"), (C_SHIP + 0.5, "terrified"), (C_SHIP + 1.7, "sad"), (C_HAND - 0.02, "effort"), (C_HAND + 1.2, "surprised")]); kid.expr([(T0 - 1, "effort"), (UPT + 0.15, "surprised"), (UPT + 0.9, "scared"), (C_SHIP + 0.4, "surprised"), (C_HAND - 0.02, "scared"), (C_HAND + 0.75, "surprised"), (C_HAND + 1.35, "joy")])
 nk = lambda c, t: c.root(t) + Vector((0, 0, c.hip0 + c.T))
@@ -106,7 +107,7 @@ kid.hand("R", C_HAND + 0.1, C_MUM + 0.1, lambda t: tuple((nk(kid, t) + Vector((0
 kid.hand("L", C_HAND - 0.02, C_MUM + 0.1, lambda t: tuple(kid.root(t) + Vector((-0.08, -0.16, kid.hip0 + 0.12))), blend=0.05)
 kid.hand("R", T0 - 1, C_BOAT, lambda t: tuple(nk(kid, t) + Vector((0.14, -0.18, 0.02))), blend=0.05); kid.hand("L", T0 - 1, C_BOAT, lambda t: tuple(nk(hero, t) + Vector((0.12, 0.0, 0.0))), blend=0.05)
 hero.look(T0 - 1, UPT + 0.6, lambda t: (0.0, -1.6, 1.6)); hero.look(UPT + 0.8, C_SHIP - 0.1, lambda t: (0.3, -2.0, 0.5)); kid.look(T0 - 1, C_SHIP - 0.1, lambda t: (0.2, -2.0, 1.0))
-hero.look(C_SHIP, C_BOAT, lambda t: (-9, 30, 5)); kid.look(C_SHIP, C_BOAT, lambda t: (-9, 30, 5)); hero.look(C_HAND, C_MUM, lambda t: (-1.45, -0.75, 1.05)); kid.look(C_HAND, C_MUM, lambda t: (-1.35, -0.6, 1.4))
+hero.look(C_SHIP, C_SHIP + 0.8, lambda t: (-9, 30, 5)); kid.look(C_SHIP, C_SHIP + 1.0, lambda t: (-9, 30, 5)); hero.look(C_SHIP + 1.2, C_BOAT, lambda t: (0.7, -2.0, 1.1)); kid.look(C_SHIP + 1.45, C_BOAT, lambda t: (0.8, -2.0, 1.0)); hero.look(C_HAND, C_MUM, lambda t: (-1.45, -0.75, 1.05)); kid.look(C_HAND, C_MUM, lambda t: (-1.35, -0.6, 1.4))
 for c in (hero, kid):                                                             # treading water: no floor, the legs only kick
     for s, nm in ((1, "L"), (-1, "R")): c.foot(nm, T0 - 1, C_MUM + 1, (lambda c, s: lambda t: tuple(c.root(t) + Vector((s * 0.09, 0.05 + 0.11 * math.sin(t * 8 + s * 1.5 + c.H), c.hip0 * 0.16 + 0.05 * math.cos(t * 8 + s * 1.5)))))(c, s), blend=0.01)
 SWIM = empty("SWIM", (0, 0, 0)); solve([hero, kid], T0, nW, parent=SWIM)
@@ -115,12 +116,12 @@ SWIM = empty("SWIM", (0, 0, 0)); solve([hero, kid], T0, nW, parent=SWIM)
 nB, (mum, hero2, kid2) = actors(C_BOAT - 0.05, SCENE_END, "MUM", "HERO", "KID"); B0 = C_BOAT - 0.05
 mum.path([(B0, 1.42, 3.02, 0.1), (C_HAND - 0.03, 1.42, 3.02, 0.1), (C_HAND - 0.01, -1.2, 0.36, 0.42), (C_MUM - 0.02, -1.2, 0.36, 0.42), (C_MUM, 0.5, 0.95, 0), (C_ASK + 0.2, 0.5, 0.95, 0), (C_ASK + 0.8, 0.44, 0.9, 0), (SCENE_END, 0.44, 0.9, 0)]); mum.face_lock = hero2.face_lock = kid2.face_lock = [(B0, SCENE_END)]
 mum.face_dir([(B0, 180), (C_HAND - 0.03, 180), (C_HAND - 0.01, 305), (C_MUM - 0.02, 305), (C_MUM, 300), (C_ASK, 300), (C_ASK + 0.35, 300), (C_DIDNT + 1.0, 300), (C_DIDNT + 1.5, 340), (SCENE_END, 345)])
-mum.hips([(B0, 0.0, 6), (C_HAND - 0.03, 0, 10), (C_HAND - 0.01, 0.1, 22), (C_HAND + 0.9, 0.16, 42), (C_MUM - 0.02, 0.14, 36), (C_MUM, 0.34, 30), (C_ASK + 0.1, 0.3, 16), (C_ASK + 0.6, 0.02, 4), (C_DIDNT + 1.1, 0, 0), (C_DIDNT + 1.6, 0.12, 12), (SCENE_END, 0.1, 9)])
+mum.hips([(B0, 0.0, 6), (C_HAND - 0.03, 0, 10), (C_HAND - 0.01, 0.1, 22), (C_HAND + 0.9, 0.16, 42), (C_MUM - 0.02, 0.14, 36), (C_MUM, 0.08, 22), (C_ASK + 0.1, 0.08, 12), (C_ASK + 0.6, 0.02, 4), (C_DIDNT + 1.1, 0, 0), (C_DIDNT + 1.6, 0.12, 12), (SCENE_END, 0.1, 9)])
 mum.expr([(B0 - 1, "worried"), (C_HAND + 0.3, "effort"), (C_HAND + 1.2, "surprised"), (C_MUM, "relief"), (C_ASK + 0.3, "confused"), (C_DIDNT + 0.75, "surprised"), (C_DIDNT + 1.45, "joy")])
 KB_ = Vector((0.06, 0.62, 0)); kid2.path([(B0, *KB_[:2]), (C_MUM, *KB_[:2]), (C_MUM + 0.02, 0.06, 0.62), (C_ASK + 0.3, 0.06, 0.6), (C_ASK + 0.8, 0.0, 0.4), (SCENE_END, 0.0, 0.36)])
 kid2.face_dir([(B0, 72), (C_ASK + 0.25, 72), (C_ASK + 0.8, 20), (SCENE_END, 0)]); kid2.hips([(B0, 0, 10), (C_ASK, 0, 8), (C_ASK + 0.6, 0, 0), (C_DIDNT + 0.55, 0.05, 6), (C_DIDNT + 0.85, -0.02, -8), (SCENE_END, 0, -4)])
 kid2.expr([(B0 - 1, "relief"), (C_ASK + 0.6, "happy"), (C_DIDNT + 0.5, "happy"), (C_DIDNT + 0.85, "joy")]); kid2.pop(C_DIDNT + 0.85, 0.14)
-hero2.path([(B0, -0.95, 0.95), (C_ASK - 0.03, -0.95, 0.95), (C_ASK - 0.01, -0.52, 0.62), (SCENE_END, -0.5, 0.62)]); hero2.face_dir([(B0, 40), (C_ASK, 60), (C_DIDNT, 60), (C_DIDNT + 0.6, 40), (SCENE_END, 20)])
+hero2.path([(B0, -1.15, 0.1), (C_ASK - 0.03, -1.15, 0.1), (C_ASK - 0.01, -0.52, 0.62), (SCENE_END, -0.5, 0.62)]); hero2.face_dir([(B0, 40), (C_ASK, 60), (C_DIDNT, 60), (C_DIDNT + 0.6, 40), (SCENE_END, 20)])
 hero2.hips([(B0, 0.04, 10), (C_ASK + 0.8, 0.02, 4), (C_DIDNT - 0.1, 0.0, -2), (C_DIDNT + 0.25, 0.05, 8), (C_DIDNT + 0.6, 0, 0), (SCENE_END, 0.0, 2)]); hero2.expr([(B0 - 1, "tired"), (C_ASK + 0.5, "tired"), (C_ASK + 1.1, "surprised"), (C_DIDNT + 0.05, "neutral"), (C_DIDNT + 0.5, "relief"), (C_DIDNT + 1.3, "happy")])
 nb = lambda c, t: c.root(t) + Vector((0, 0, c.hip0 + c.T))
 mum.hand("R", B0, C_HAND - 0.02, lambda t: (1.6, 3.4, 1.0), blend=0.02); mum.hand("R", C_HAND, C_MUM - 0.03, lambda t: (-1.6, 0.62, 0.98), blend=0.2)
@@ -135,7 +136,7 @@ UPD = lambda t: ease((t - C_DIDNT - 0.55) / 0.32)
 kf = lambda t: Vector((math.sin(kid2._face(t)), -math.cos(kid2._face(t)), 0))
 DH = lambda t: kid2.root(t) + kf(t) * 0.19 + Vector((0, 0, 0.5)).lerp(Vector((0.03, -0.02, 0.7 + 0.02 * math.sin(t * 9))), UPD(t))                                                # the duck in his hands: at his belly, then up at us
 for s, nm in ((1, "L"), (-1, "R")): kid2.hand(nm, C_ASK, SCENE_END, (lambda s: lambda t: tuple(DH(t) + Vector((s * 0.1, 0.02, 0.02))))(s), blend=0.02)
-mum.look(C_HAND, C_MUM - 0.03, lambda t: (-2.3, -0.75, 0.75)); mum.look(C_MUM, C_ASK + 0.2, lambda t: (0.0, 0.2, 0.9)); mum.look(C_ASK + 0.4, C_DIDNT + 0.5, lambda t: tuple(nb(hero2, t) + Vector((0.1, -0.35, 0.2)))); mum.look(C_DIDNT + 0.75, C_DIDNT + 1.7, lambda t: tuple(DH(t) + Vector((0, -0.3, 0)))); mum.look(C_DIDNT + 2.2, SCENE_END, lambda t: (0, -2.4, 1.2))
+mum.look(C_HAND, C_MUM - 0.03, lambda t: (-2.3, -0.75, 0.75)); mum.look(C_MUM, C_ASK + 0.2, lambda t: (0.5, -0.5, 0.95)); mum.look(C_ASK + 0.4, C_DIDNT + 0.5, lambda t: tuple(nb(hero2, t) + Vector((0.1, -0.35, 0.2)))); mum.look(C_DIDNT + 0.75, C_DIDNT + 1.7, lambda t: tuple(DH(t) + Vector((0, -0.3, 0)))); mum.look(C_DIDNT + 2.2, SCENE_END, lambda t: (0, -2.4, 1.2))
 hero2.look(C_ASK + 0.2, C_DIDNT + 0.25, lambda t: tuple(nb(mum, t) + Vector((-0.1, -0.45, 0.2)))); hero2.look(C_DIDNT + 0.45, C_DIDNT + 1.9, lambda t: tuple(DH(t) + Vector((0, -0.3, 0)))); hero2.look(C_DIDNT + 2.3, SCENE_END, lambda t: (0, -2.4, 1.2)); kid2.look(C_ASK + 0.8, SCENE_END, lambda t: (0.0, -2.4, 1.15))
 solve([mum, hero2, kid2], B0, nB, parent=BOAT)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.085, segments=24, ring_count=14); BUN = bpy.context.object; BUN.data.materials.append(pbr("hair", (0.16, 0.06, 0.03), 0.6)); bpy.ops.object.shade_smooth(); BUN.parent = BOAT
@@ -152,7 +153,11 @@ def _rain(t):
 RN.P = [(np.zeros(_nr),)]; RN.fat = 18.0; RN._sim = _rain
 
 
+NOW = [T0]
+
+
 def step(t):
+    NOW[0] = t
     if t < C_MUM: wade(sea, hero, t, 0.4); wade(sea, kid, t, 0.4)
     if T0 + 0.02 < t < T0 + 0.35: sea.push(0.2, 1.1, 0.5, 0.03)
     if T0 + 0.4 < t < T0 + 0.6: sea.push(0.2, 1.1, 0.5, -0.03)
@@ -193,7 +198,7 @@ def upd(t):
     RS.location.z = 0 if inboat else -100
     M_LAMPF.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 60 if t < C_HAND else 8
     HAZE.inputs[2].default_value = (0.03 + 0.05 * d, 0.055 + 0.02 * d, 0.08, 1); sc.world.mist_settings.start = 6; sc.world.mist_settings.depth = 160
-    PLATE = C_SHIP - 0.01 <= t < C_BOAT - 0.01; sc.render.film_transparent = PLATE; SKY.hide_render = PLATE; HAZE.mute = PLATE                 # this shot goes over the ship plate
+    PLATE = C_SHIP - 0.01 <= t < C_BOAT - 0.01; sc.render.film_transparent = PLATE; SKY.hide_render = DAWN.hide_render = PLATE; HAZE.mute = PLATE                 # this shot goes over the ship plate
 
 
 ABO = empty("ABOARD", (0, 0, 0)); ABO.parent = BOAT
@@ -202,7 +207,8 @@ for o in list(sc.objects):
 UPDATERS.append(upd)
 hw = lambda t: float(wave(*wxy(t)[:2], t))
 zc = lambda x, y, t, up, lo: max(lo, float(wave(x, y, t)) + up)                          # the lens rides the swell, never under it
-B2 = lambda *p: BOAT.matrix_world @ Vector(p)
+from mathutils import Euler
+def B2(*p): l, r = boat_pose(NOW[0]); return l + Euler(r, "XYZ").to_matrix() @ Vector(p)          # the boat as it is in THIS frame
 shot(T0, lambda t, u: (Vector((-0.6 + 0.12 * u, -1.35 + 0.25 * u, zc(-0.6, -1.3, t, 0.3, 0.3))) + hh(t, 0.02), (0.22, 1.1, hw(t) + 0.55 - 0.15 * u), 16 + 4 * u, -6 + 4 * u))                              # at the surface: it erupts, they gasp
 shot(C_SHIP, lambda t, u: (Vector((0.95, -1.3, 1.15)) + hh(t, 0.01), (0.25, 4.0, 1.3), 22 - 1.5 * u, 2))                                                                                                     # behind them, small: the whole ship going (over the ship plate)
 shot(C_BOAT, lambda t, u: (Vector((-0.55, -1.0, zc(-0.55, -1.0, t, 0.35, 0.4))) + hh(t, 0.03), (0.2, 5.0, 1.45), 19 - 2 * u, -7 + 3 * u))                                                                    # their eyes: a wall of orange over the crest, the light finds us

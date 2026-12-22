@@ -246,7 +246,7 @@ _roll = 1.3 * math.sin(2 * math.pi * _t / 6.5) if ANIM else 0.0              # s
 # (bench3, additive) --sink D: the liner visibly going down over the shot: list + bow trim grow by D deg/s, hull settles
 _sk = float(A.get("sink", "0")) * _t
 TILT.rotation_euler = (math.radians(-float(A["list"]) - _roll - 0.6 * _sk), math.radians(float(A.get("trim", "2.2")) + _sk + 0.35 * math.sin(2 * math.pi * _t / 5.1) * ANIM), 0)
-TILT.location.z = -0.9 * _sk
+TILT.location.z = -0.9 * _sk - (4.8 * _t * _t if A["view"] == "stern" else 0)
 bpy.context.view_layer.update(); dg2 = bpy.context.evaluated_depsgraph_get()
 def side_at(x, z):   # the real hull side (after scale + heel), by ray casting from the sea toward the ship
     hit, loc, *_ = sc.ray_cast(dg2, Vector((x, -800, z)), Vector((0, 1, 0)))
@@ -258,7 +258,7 @@ if A["view"] == "hero":       # low near the water, close to the hull ahead of m
         CAMLOC = (CAMLOC[0] - 5.0 * _t, CAMLOC[1], CAMLOC[2] + 0.5 * math.sin(_t * 1.6)); look = look + Vector((-3.0 * _t, 0, 0))
     print("hero camera", CAMLOC, "hull side y", round(s0.y, 1), "look", tuple(round(v, 1) for v in look))
 elif A["view"] == "stern":    # (episode, additive) from the water, far off: the stern rears up and the liner slides under
-    s0 = side_at(0, 10); CAMLOC = (mn.x + 95, -260 - 2.0 * _t, 5 + 0.7 * math.sin(_t * 1.4)); look = Vector((mn.x + 105, 0, 40)); LENS = 21
+    s0 = side_at(0, 10); CAMLOC = (mn.x + 95, -260 - 2.0 * _t, 5 + 0.7 * math.sin(_t * 1.4)); look = Vector((mn.x + 100, 0, 34)); LENS = 25
 else:                         # broadside from the stern quarter, the whole liner heeling in the storm
     s0 = side_at(0, 10); CAMLOC = (mn.x + 20, s0.y - 130, 7); look = Vector((20, s0.y, 0.34 * H)); LENS = 18
     if ANIM:   # shot 2: smooth low tracking shot along the heeling liner (~6 m/s), riding the swell

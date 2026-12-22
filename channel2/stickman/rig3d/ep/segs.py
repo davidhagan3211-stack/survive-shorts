@@ -6,11 +6,12 @@ D = os.path.dirname(os.path.abspath(__file__)); Q = json.load(open(os.path.join(
 F = lambda t: math.ceil(t * 24 - 1e-6)
 EXT = (F(S0[1] - 0.12), F(S0[2] - 0.2) - 1)                  # the finished v4 exterior (ship.py), reused
 MID, TRAP, DIVE, STORM = F(S0[8] - 0.12), F(S0[15] - 0.22), F(S0[22] + 0.32), F(S0[29] - 0.1)
-SHIP = (F(S0[30] - 0.08), F(S0[31] - 0.15) - 1); END = round((Q[36][1] + 2.35) * 24)            # frames 0..END-1
+SHIP = (F(S0[30] - 0.08), F(S0[31] - 0.15) - 1); END = round((Q[36][1] + 1.9) * 24)            # frames 0..END-1
 SEG = [("cabin", 0, EXT[0] - 1), ("cabin", EXT[1] + 1, MID - 1), ("mid", MID, TRAP - 1), ("trap", TRAP, DIVE - 1), ("dive", DIVE, STORM - 1), ("storm", STORM, END - 1), ("ship", *SHIP)]
 if __name__ == "__main__" and sys.argv[1] == "matrix":
-    r = json.load(open(sys.argv[2])); c = r["chunk"]; want = r.get("redo") or [[0, END]]; plates = r.get("plates", not r.get("redo")); jobs = []
+    r = json.load(open(sys.argv[2])); want = r.get("redo") or [[0, END]]; plates = r.get("plates", not r.get("redo")); jobs = []
     for k, a, b in SEG:
+        c = r.get("ship_chunk", r["chunk"]) if k == "ship" else r["chunk"]
         for x, y in want if k != "ship" else ([[0, END]] if plates else []):
             p, q = max(a, x), min(b, y)
             while p <= q: e = min(q, p + c - 1); jobs.append({"k": k, "a": p, "b": e}); p = e + 1

@@ -74,7 +74,7 @@ jobs:
           if [ $K = ship ]; then
             F0=$(python3 -c "import sys;sys.path.insert(0,'$R/ep');import segs;print(segs.SHIP[0])")
             for f in $(seq $A $B); do
-              ~/blender/blender -b -noaudio -P $SHIP/ship.py -- --view stern --anim 1 --frame $((f - F0 + 1)) --list 12 --trim 26 --sink 5 \
+              ~/blender/blender -b -noaudio -P $SHIP/ship.py -- --view stern --anim 1 --frame $((f - F0 + 1)) --list 12 --trim 26 --sink 8 \
                 --flicker 1 --out tmp --res $(g res) --samples $(g ship_samples) 2>&1 | grep -E "$F" | tail -2
               mv tmp/s2_$(printf %04d $((f - F0 + 1))).png frames/p_$(printf %04d $f).png
             done
@@ -117,7 +117,7 @@ jobs:
           ffmpeg -v error -y -i voice/vo.mp3 -af "adelay=120|120" -c:a libmp3lame -q:a 2 work/ep/vo.mp3
           python3 -c "
           import json; w = json.load(open('voice/words.json'))
-          for x in w: x['s'] += 0.12; x['e'] += 0.12
+          for x in w: x['s'] += 0.12; x['e'] += 0.12; x['end'] = x.get('end') or x['w'][-1] in '.,'
           json.dump(w, open('work/words.json', 'w'))"
           python3 $R/ep/audio_tl.py work/ep/shots.json out/timeline.json
           AR=$(g audio_run)

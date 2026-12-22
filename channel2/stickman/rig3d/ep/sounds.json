@@ -65,6 +65,7 @@
    "page": "https://www.jamendo.com/track/1172856",
    "seconds": 65.0,
    "query": "suspense",
+   "tags": "Suspense and Tension-stem-8-1 min emotional film improvisation instrumental neutral speed_low",
    "credit": "\"Suspense and Tension-stem-8-1 min\" by 3minutetunes (https://www.jamendo.com/track/1172856), CC BY 3.0"
   },
   "shiphorn": {
@@ -169,6 +170,114 @@
    "seconds": 233.09,
    "query": "ocean storm",
    "credit": "\"Big waves breaking and splashing against groyne\" by chris_dagorne (https://freesound.org/people/chris_dagorne/sounds/426075), CC0 1.0"
+  },
+  "glass": {
+   "id": "glass",
+   "title": "Glass Shattering and Falling",
+   "creator": "221Beimesche",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/221Beimesche/sounds/336425",
+   "seconds": 3.69,
+   "query": "glass shatter",
+   "tags": "Glass Shattering and Falling break breaking broken crash fall falling glass shards shatter smash tinkle",
+   "credit": "\"Glass Shattering and Falling\" by 221Beimesche (https://freesound.org/people/221Beimesche/sounds/336425), CC0 1.0"
+  },
+  "music_warm": {
+   "id": "music_warm",
+   "title": "Hope",
+   "creator": "Yakov Golman",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "page": "https://www.jamendo.com/track/1559870",
+   "seconds": 120.03,
+   "query": "hopeful piano",
+   "tags": "Hope happy instrumental peaceful piano speed_medium",
+   "credit": "\"Hope\" by Yakov Golman (https://www.jamendo.com/track/1559870), CC BY 3.0"
+  },
+  "underwater": {
+   "id": "underwater",
+   "title": "underwater",
+   "creator": "yosarrian",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/yosarrian/sounds/179927",
+   "seconds": 28.25,
+   "query": "underwater",
+   "tags": "underwater under underwater water",
+   "credit": "\"underwater\" by yosarrian (https://freesound.org/people/yosarrian/sounds/179927), CC0 1.0"
+  },
+  "boom": {
+   "id": "boom",
+   "title": "Movie Trailer Boom",
+   "creator": "hykenfreak",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://freesound.org/people/hykenfreak/sounds/207755",
+   "seconds": 6.99,
+   "query": "low boom",
+   "tags": "Movie Trailer Boom bass big boom cinematic deep drum epic film hit huge low movie reverb soundtrack taiko teaser theater theatrical trailer wav",
+   "credit": "\"Movie Trailer Boom\" by hykenfreak (https://freesound.org/people/hykenfreak/sounds/207755), CC BY 4.0"
+  },
+  "rattle": {
+   "id": "rattle",
+   "title": "Door-Handle-Open-01.wav",
+   "creator": "DWOBoyle",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://freesound.org/people/DWOBoyle/sounds/151577",
+   "seconds": 0.46,
+   "query": "door handle",
+   "tags": "Door-Handle-Open-01.wav Door Handle Knob grab open pull-down turn turned",
+   "credit": "\"Door-Handle-Open-01.wav\" by DWOBoyle (https://freesound.org/people/DWOBoyle/sounds/151577), CC BY 4.0"
+  },
+  "door_open": {
+   "id": "door_open",
+   "title": "Door - Creak 02.wav",
+   "creator": "JarredGibb",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/JarredGibb/sounds/219492",
+   "seconds": 1.4,
+   "query": "door creak",
+   "tags": "Door - Creak 02.wav Close Creak Creaking Door Groan Open Squeak Wooden creak",
+   "credit": "\"Door - Creak 02.wav\" by JarredGibb (https://freesound.org/people/JarredGibb/sounds/219492), CC0 1.0"
+  },
+  "engine": {
+   "id": "engine",
+   "title": "Diesel Truck Idling Front.wav",
+   "creator": "ibirdfilm",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/ibirdfilm/sounds/128160",
+   "seconds": 34.38,
+   "query": "diesel",
+   "tags": "Diesel Truck Idling Front.wav car diesel engine idle motor truck vehicle",
+   "credit": "\"Diesel Truck Idling Front.wav\" by ibirdfilm (https://freesound.org/people/ibirdfilm/sounds/128160), CC0 1.0"
+  },
+  "thunder": {
+   "id": "thunder",
+   "title": "Thunder Tube, Large, Hit, A (H1).wav",
+   "creator": "InspectorJ",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://freesound.org/people/InspectorJ/sounds/411231",
+   "seconds": 20.13,
+   "query": "thunder",
+   "tags": "Thunder Tube, Large, Hit, A (H1).wav Cable Coil H1 Hit Large Metal Thunder Tube cable coil hit large metal thunder tube",
+   "credit": "\"Thunder Tube, Large, Hit, A (H1).wav\" by InspectorJ (https://freesound.org/people/InspectorJ/sounds/411231), CC BY 4.0"
+  },
+  "wind": {
+   "id": "wind",
+   "title": "Strong Blizzard",
+   "creator": "ZwelinSounds",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "page": "https://freesound.org/people/ZwelinSounds/sounds/608281",
+   "seconds": 46.1,
+   "query": "blizzard",
+   "tags": "Strong Blizzard bleak blizzard cold gusts isolated nature storm weather wind winter",
+   "credit": "\"Strong Blizzard\" by ZwelinSounds (https://freesound.org/people/ZwelinSounds/sounds/608281), CC BY 3.0"
   }
  }
 }

@@ -88,6 +88,7 @@ def step(t):
     sea.chop(0.012 + 0.014 * p); sea.solid[shutm & (sea.Y > 0) & (sea.Y < 0.86)] = t < C_OPEN
     wade(sea, hero, t, L_)
     if C_OPEN < t < C_OPEN + 0.9: sea.push(-1.3, 0.45, 0.35, -0.05); sea.push(-0.7, 0.45, 0.35, 0.05)      # the room breathes out through the door
+    if t > C_OPEN + 0.2: sea.f *= 0.9                         # thin foam in the corridor, not a net
     sea.step(1 / FPS, drift=(0.12, 0.0) if t < C_OPEN else (0.9, 0.0))
 
 
@@ -107,10 +108,10 @@ def upd(t):
 UPDATERS.append(upd)
 # --- direction: seven set-ups, none repeated
 shot(0.0, lambda t, u: (Vector((-1.62 + 0.05 * u, -0.62, 1.04)) + hh(t, 0.03 * math.exp(-1.5 * t) + 0.008), (-3.2, 0.66, 1.12 - 0.12 * u), 14.5 + 1.0 * u, -7 + 5 * u))
-shot(C_DOOR, lambda t, u: (Vector((-2.05 + 0.12 * u, 1.72, 1.22 - 0.08 * u)) + hh(t, 0.012), (-1.45, 0.35, 0.92), 13.8 + 1.5 * u, 6))                      # the whole body against the door, the jet behind him
+shot(C_DOOR, lambda t, u: (Vector((-2.05 + 0.12 * u, 1.72, 1.22 - 0.08 * u)) + hh(t, 0.012), (-1.76, 0.35, 0.95), 13.0 + 1.0 * u, 6))                      # the whole body against the door, the jet behind him
 shot(C_CRAZY, lambda t, u: (Vector((-2.75 + 0.35 * u, 0.12, 1.2)) + hh(t, 0.005), J(hero, t, "head") + Vector((0, 0, -0.1)), 19 + 6 * u, -2))           # he turns his back on the door: into his face
 shot(C_WAIT, lambda t, u: ((-3.75, -1.1, 2.1), (-1.7 , 0.45, 0.8 + 0.1 * u), 15 + 2.5 * u, 5))                                                             # alone in the room, from the ceiling corner
 shot(C_CHIN, lambda t, u: (Vector((-2.28 + 0.1 * u, -0.52 + 0.12 * u, lvl(t) + 0.13)), (-1.18, 0.42, lerp(1.27, 1.36, u)), 16 + 3.5 * u, -3), "W")           # the lens floats at the water line
 shot(C_EVEN, lambda t, u: ((-1.98 + 0.05 * u, 0.02, 2.24), (-1.62, 0.36, 1.1), 13 + 1.5 * u, 14 + 10 * u))                                                  # straight down: the jet is dead, the room goes still
-shot(C_OPEN, lambda t, u: (Vector((0.82, 1.75 - 0.15 * u, 1.72)) + hh(t, 0.01), (-1.1, 0.35, 1.22), 16 + 2 * u, -5))                                       # from the corridor: the door swings at us, the room empties out
+shot(C_OPEN, lambda t, u: (Vector((0.82, 1.75 - 0.15 * u, 1.72)) + hh(t, 0.01), (-1.1, 0.35 - 0.3 * u, 1.22), 15.5 + 1.5 * u, -5))                                       # from the corridor: the door swings at us, the room empties out
 run(step, T0)

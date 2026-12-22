@@ -2,7 +2,7 @@
 Every cue has a job; no footsteps. Shape: explosion -> pressure -> silence as it evens out -> chase -> trapped quiet ->
 under water (muffled, almost no music) -> storm -> warm."""
 import json, os, sys
-Q = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cues.json")))["phrases"]; A = [a for a, b in Q]; END = Q[36][1] + 2.35
+Q = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "cues.json")))["phrases"]; A = [a for a, b in Q]; END = Q[36][1] + 1.9
 K = [(A[8] - .12, 2.04), (A[9] - .1, 3.7), (A[10] - .08, 4.75), (A[11] - .1, 5.95), (A[12] - .12, 7.3), (A[12] + 1.38, 8.68), (A[13] + .28, 10.32), (A[13] + .83, 10.86), (A[14] + .48, 12.3), (A[14] + 1.13, 13.02), (A[15] - .22, 14.2)]
 def M(o):                                                    # a moment of the v4 action -> episode time
     for (a, p), (b, q) in zip(K, K[1:]):
@@ -21,7 +21,7 @@ for k in range(4): c("rattle", A[15] + .05 + .5 * k, -9, mx=.42)                
 c("creak", A[16] + .1, -13, mx=1.6); c("slosh", A[16], -17, A[21]); c("squeak", A[17] + 1.35, -9, mx=.6); c("creak", A[19], -17, mx=2.0); c("squeak", A[20] + .7, -13, mx=.5)
 c("splash", dive, -6, mx=1.2); c("underwater", dive + .2, -11, up); c("creak", A[24] - .1, -16, mx=1.8); c("clunk", kick1, -5, mx=.6); c("boom", kick1, -12, mx=1.0); c("clunk", kick2, -3, mx=.6); c("boom", kick2, -8, mx=1.6); c("crash", kick2 + .1, -10, mx=1.4)
 c("splash", up, -4, mx=1.3); c("storm_sea", up, -13, A[33] + 1.0); c("wind", up, -16, A[33] + .5); c("thunder", up + .1, -14, mx=2.4); c("boom", A[30] + .2, -11, mx=2.5); c("creak", A[30] + .3, -11, mx=2.4); c("thunder", A[30] + 1.4, -17, mx=2.2)
-c("engine", A[31] - .1, -20, A[33]); c("crash", A[31] + .5, -14, mx=1.6); c("splash", A[32] + .3, -12, mx=1.0); c("calm_sea", A[33] - .2, -21, END); c("squeak", A[36] + .15, -6, mx=.6)
+c("engine", A[31] - .1, -20, A[33]); c("crash", A[31] + .5, -14, mx=1.6); c("splash", A[32] + .3, -12, mx=1.0); c("storm_sea", A[33] - .2, -25, END); c("squeak", A[36] + .15, -6, mx=.6)
 c("music_tense", 0, -18, A[22] + .4); c("music_warm", A[32] + .2, -16, END)
 S.sort(key=lambda q: q["t"]); ess = ["glass", "crash", "water_pour", "storm_sea", "music_tense", "music_warm", "underwater", "splash", "clunk", "boom", "rattle", "door_open"]
 json.dump({"sfx": [{"id": i} for i in ess + sorted({s["id"] for s in S} - set(ess))]}, open(sys.argv[1], "w")); json.dump({"end": END, "static": True, "sfx": S}, open(sys.argv[2], "w"), indent=1); print(len(S), "cues", END)

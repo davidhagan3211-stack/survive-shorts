@@ -68,7 +68,7 @@ for s, nm in ((1, "L"), (-1, "R")):
         return tuple(sw.lerp(Vector((x, s * 0.13, -0.02)), LIE(t)))
     hero.foot(nm, T0 - 1, SCENE_END + 1, fk, blend=0.01, pitch=lambda t: 1.35)
     def pull(t, s=s, ph=ph):                                             # front crawl under water: reach, sweep, recover
-        a = (t - T0) * 5.2 + ph; nk = J_neck(t); sw = nk + Vector((0.3 * math.cos(a) + 0.12, s * (0.2 + 0.08 * math.sin(a)), -0.12 + 0.17 * math.sin(a)))
+        a = (t - T0) * 5.2 + ph; nk = J_neck(t); sw = nk + Vector((0.3 * math.cos(a) + 0.12, s * (0.2 + 0.08 * math.sin(a)), -0.2 + 0.16 * math.sin(a)))
         return tuple(sw.lerp(hipw(t) + Vector((-0.52, s * 0.52, -0.4)), LIE(t)))                 # braced against the walls behind him
     hero.hand(nm, T0 - 1, SCENE_END + 1, pull, blend=0.01)
     kid.hand(nm, T0 - 1, SCENE_END + 1, (lambda s: lambda t: tuple(J_neck(t) + Vector((-0.02, s * 0.1, 0.03))))(s), blend=0.01)
@@ -108,7 +108,7 @@ def upd(t):
     j = sum(0.02 * math.exp(-9 * (t - K)) * math.sin((t - K) * 70) for K in (K1, K2) if t >= K); HAT.location = (U1 + j, 0.62, 0); HAT.rotation_euler = (0, 0, -math.radians(open_a(t)))
     o = clamp01((t - K2) / 0.25); OUT.data.energy = 10 + 75 * o; CRACK.data.energy = 8 * (0.8 + 0.2 * math.sin(t * 5)) * (1 + 1.5 * o); M_GLOW.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
     dark = clamp01((t - C_BLACK + 0.3) / 0.6) * (1 - 0.6 * clamp01((t - C_LIGHT) / 1.0)); r = random.Random(int(t * 24)).random()
-    KEYL.location = (hx(t) + 0.4, -0.6, 0.62); KEYL.data.energy = 14 - 5 * dark; BACK.data.energy = 34 * (1 - dark) + 2; EMG.data.energy = 16 * max(0, math.sin(t * 4.2)) ** 3 * (0 if r > 0.8 else 1)
+    KEYL.location = (hx(t) + 0.4, -0.6, 0.62); KEYL.data.energy = 14 - 5 * dark + 16 * LIE(t); BACK.data.energy = 34 * (1 - dark) + 2; EMG.data.energy = 16 * max(0, math.sin(t * 4.2)) ** 3 * (0 if r > 0.8 else 1)
     HAZE.inputs[2].default_value = (0.006 + 0.03 * o, 0.045 - 0.02 * dark + 0.1 * o, 0.055 - 0.022 * dark + 0.13 * o, 1)
 
 
@@ -117,7 +117,7 @@ dr = lambda t, a=0.02: Vector((0.7 * math.sin(t * 0.9), math.sin(t * 1.3 + 1), 0
 shot(T0, lambda t, u: (Vector((2.75 + 0.5 * u, -0.2, -0.3)) + dr(t), (hx(t) + 0.3, 0.05, 0.02), 19, 10 - 6 * u))                                    # they crash in out of the red, in a cloud of bubbles
 shot(C_BLACK, lambda t, u: (Vector((hx(t) + 0.75 - 0.25 * u, -2.0, -0.02)) + dr(t), (hx(t) + 0.4, 0.06, 0.06), 19, -4 + 5 * u), clip=1.45)           # alongside, the wall cut away: two swimmers and a duck in the black
 shot(C_LIGHT, lambda t, u: (Vector((hx(t) - 1.75 + 0.35 * u, -0.45 + 0.1 * u, 0.5)) + dr(t), (U1, 0.12, 0.06), 17 + 4 * u, 4))                      # past them: the ring of light, the duck a shape against it
-shot(C_KICK, lambda t, u: (Vector((U1 - 0.78, -2.15, 0.0)) + dr(t, 0.01) + hh(t, 0.05 * math.exp(-6 * max(0, t - K1)) if t > K1 else 0), (U1 - 0.75, 0.1, -0.02), 21, 5), clip=1.58)   # side on: load, slam, nothing
+shot(C_KICK, lambda t, u: (Vector((U1 - 0.78, -2.15, 0.0)) + dr(t, 0.01) + hh(t, 0.05 * math.exp(-6 * max(0, t - K1)) if t > K1 else 0), (U1 - 0.56, 0.1, -0.02), 18.5, 5), clip=1.66)   # side on: load, slam, nothing
 shot(C_NOTH, lambda t, u: (Vector((U1 - 0.42, -0.36, 0.34)) + dr(t, 0.008), tuple(J(hero, t, "head") + Vector((0, 0.08, 0.02))), 17 + 5 * u, -8))       # his face: the air is going
 shot(C_AGAIN, lambda t, u: (Vector((U1 + 1.35 + 0.35 * u, -0.3, 0.12)) + (hh(t, 0.05 * math.exp(-5 * (t - K2))) if t > K2 else Vector((0, 0, 0))), (U1, 0.02, 0), 17, 3))         # from outside: the hatch blows open at us
 run(step, T0)
