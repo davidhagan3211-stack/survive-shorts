@@ -9,10 +9,11 @@ import sys
 END = 15.0
 SFX = [
     {"id": "storm_sea", "t": 0.0, "t_end": 2.3, "gain": -6},                  # EXT the liner in the storm
+    {"id": "crash", "t": 0.0, "gain": -9, "max": 2.2},                        # a sea breaking over the bow
     {"id": "wind", "t": 0.0, "t_end": 2.3, "gain": -12},
     {"id": "shiphorn", "t": 0.1, "gain": -8, "max": 2.2},                     # a distress blast
     {"id": "creak", "t": 1.0, "gain": -5, "max": 2.0},                        # the hull groans
-    {"id": "alarm", "t": 2.04, "t_end": END, "gain": -21},                    # inside: the alarm never stops
+    {"id": "alarm", "t": 2.04, "t_end": 13.3, "gain": -21},                    # inside: the alarm, cut off by the wave
     {"id": "water_pour", "t": 2.04, "t_end": 10.6, "gain": -15},              # the flood below
     {"id": "spark", "t": 3.03, "gain": -9, "max": 0.7},                       # panels blowing
     {"id": "spark", "t": 3.53, "gain": -7, "max": 0.9},
@@ -28,12 +29,12 @@ SFX = [
     {"id": "water_pour", "t": 10.6, "t_end": 13.2, "gain": -8},
     {"id": "slide", "t": 11.3, "gain": -8, "max": 0.9},                       # the suitcase rockets past
     {"id": "clunk", "t": 12.84, "gain": -9, "max": 0.5},                      # landing on the steel stairs
-    {"id": "crash", "t": 13.08, "gain": -3, "max": 2.2},                      # the wave slams one step below
-    {"id": "slosh", "t": 13.3, "t_end": END, "gain": -14},                    # the water settles
-    {"id": "creak", "t": 13.7, "gain": -10, "max": 2.0},
+    {"id": "crash", "t": 13.08, "gain": -4, "max": 0.9},                      # the wave slams one step below
+    {"id": "slosh", "t": 13.5, "t_end": END, "gain": -20},                    # the water settles
+    {"id": "creak", "t": 13.7, "gain": -16, "max": 1.3},
     {"id": "squeak", "t": 14.05, "gain": -7, "max": 0.6},                     # the duck
     {"id": "music_tense", "t": 0.0, "t_end": 13.2, "gain": -17},
 ]
-json.dump({"sfx": [{"id": i} for i in sorted({s["id"] for s in SFX})]}, open(sys.argv[1], "w"))
-json.dump({"end": END, "sfx": SFX}, open(sys.argv[2], "w"), indent=1)
+json.dump({"sfx": [{"id": i} for i in ["storm_sea", "thunder", "wind"] + sorted({s["id"] for s in SFX} - {"storm_sea", "thunder", "wind"})]}, open(sys.argv[1], "w"))
+json.dump({"end": END, "static": True, "sfx": SFX}, open(sys.argv[2], "w"), indent=1)
 print(len(SFX), "cues")

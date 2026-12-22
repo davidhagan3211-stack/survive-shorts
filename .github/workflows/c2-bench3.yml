@@ -143,7 +143,7 @@ jobs:
           python3 $R/bench3/audio_tl.py work/ep/shots.json out/timeline.json
           AR=$(python3 -c "import json;print(json.load(open('$Q')).get('audio_run') or '')")   # reuse a checked mix (search throttles)
           if [ -n "$AR" ]; then
-            gh run download "$AR" -n bench3 -D prev && cp prev/audio.wav out/ && cp prev/sfx.json work/
+            gh run download "$AR" -n bench3-audio -D prev && cp prev/audio.wav out/ && cp prev/sfx.json work/
           else
             python3 channel2/stickman/hybrid/audio.py fetch work/ep work
             python3 channel2/stickman/hybrid/audio.py mix work/ep work out
@@ -164,7 +164,7 @@ jobs:
           import json, subprocess
           r = json.load(open("${{ env.Q }}"))
           if not r.get("send"):
-              raise SystemExit("send off")
+              print("send off"); raise SystemExit(0)
           s = json.load(open("out/sfx.json"))
           credits = "\n".join(f'- {v.get("credit", v.get("title", ""))}' for k, v in s.get("sfx", {}).items())
           miss = ", ".join(s.get("missing", [])) or "none"

@@ -1,0 +1,31 @@
+# Stick Happens cinematic sequence: the sound mix ALONE (narrator take + licensed CC0/CC BY effects + music), ~5 min, no render.
+# Artifact "bench3-audio" (audio.wav, sfx.json, sfx/*.wav) is reused by c2-bench3.yml (request.json audio_run). $0, sends nothing.
+name: c2-bench3-audio
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/rig3d/bench3/audio_tl.py"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      Q: channel2/stickman/rig3d/bench3/request.json
+    steps:
+      - uses: actions/checkout@v5
+      - run: (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: |
+          set -euo pipefail
+          mkdir -p work/ep out
+          gh run download "$(python3 -c "import json;print(json.load(open('$Q'))['voice_run'])")" -n bench3-voice -D voice
+          ffmpeg -v error -y -i voice/vo.mp3 -af "adelay=300|300" -c:a libmp3lame -q:a 2 work/ep/vo.mp3
+          python3 channel2/stickman/rig3d/bench3/audio_tl.py work/ep/shots.json out/timeline.json
+          python3 channel2/stickman/hybrid/audio.py fetch work/ep work
+          python3 channel2/stickman/hybrid/audio.py mix work/ep work out
+          cp work/sfx.json out/; mkdir out/sfx; cp work/sfx/*.wav out/sfx/; cp work/ep/vo.mp3 out/
+      - uses: actions/upload-artifact@v4
+        with: {name: bench3-audio, path: out/, retention-days: 30}

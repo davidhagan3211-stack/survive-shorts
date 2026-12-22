@@ -133,7 +133,7 @@ def commons(sid, d):
 
 def fetch(ep, work):
     plan = json.loads((Path(ep) / "shots.json").read_text())
-    need = sorted({x["id"] for x in plan.get("sfx", [])})
+    need = list(dict.fromkeys(x["id"] for x in plan.get("sfx", [])))      # the plan's order: the search throttles, so essentials first
     d = Path(work) / "sfx"; d.mkdir(parents=True, exist_ok=True)
     got, missing = {}, []
     ov_dead = False
@@ -204,6 +204,14 @@ def mix(ep, work, out):
         chains.append("".join(music) + f"amix=inputs={len(music)}:normalize=0,apad=whole_dur={end}[mus]")
         chains.append("[mus][vk]sidechaincompress=threshold=0.04:ratio=5:attack=30:release=400:makeup=1[md]"); labels.append("[md]")
     fc = ";".join(chains) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,atrim=0:{end},loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+    if tl.get("static"):                          # one fixed gain + limiter: quiet beats stay quiet (dynamic loudnorm lifts them)
+        raw = Path(out) / "_raw.wav"; pre = fc.replace(",loudnorm=I=-14:TP=-1.5:LRA=11[a]", "[a]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", pre, "-map", "[a]", "-ar", "48000", "-c:a", "pcm_f32le", str(raw)], check=True)
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+        g = -14 - float(json.loads(r[r.rindex("{"):r.rindex("}") + 1])["input_i"])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"volume={g:.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=80",
+                        "-ar", "48000", str(Path(out) / "audio.wav")], check=True)
+        raw.unlink(); print(f"audio.wav: fixed gain {g:+.1f} dB"); return
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", fc, "-map", "[a]", "-ar", "48000", str(Path(out) / "audio.wav")], check=True)
     print("audio.wav:", round(length(Path(out) / "audio.wav"), 2), "s;", len(labels) - 1, "sound cues")
 
