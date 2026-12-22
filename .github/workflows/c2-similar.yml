@@ -36,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          pip -q install faster-whisper
+          pip -q install faster-whisper "av<14"
           for p in $(jq -r '.asr // [] | .[]' channel2/similar/REQUEST.json); do gh run download "${p%%:*}" -n "${p##*:}" -D "asr/${p##*:}"; done
           python3 - <<'PY'
           import glob
