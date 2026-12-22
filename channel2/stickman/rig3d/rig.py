@@ -535,7 +535,7 @@ class Char:
     def key(self, frame0=1):
         P = self.parts; lw = self.lw
         for f, J in enumerate(self.frames):
-            fr = frame0 + f
+            fr = self._key_map[f] if getattr(self, "_key_map", None) else frame0 + f
             for s in ("L", "R"):
                 self._seg(P["thigh" + s], J["hip" + s], J["knee" + s], lw)
                 self._seg(P["shin" + s], J["knee" + s], J["ank" + s], lw)
@@ -595,3 +595,15 @@ def seg_dist(a, b, c, d):
         tt = 0.0 if u.length_squared < 1e-12 else max(0.0, min(1.0, -(w.dot(u)) / u.length_squared))
         best = min(best, (p - (d + u * tt)).length)
     return best
+
+
+def _key_only(self, idx, f0):
+    """key just these solved frames (index into self.frames) at timeline frame f0 + index: scenes with many frames build fast"""
+    fr, self.frames = self.frames, [self.frames[i] for i in idx]; real = [f0 + i for i in idx]
+    try:
+        self._key_map = real; self.key(1)
+    finally:
+        self.frames = fr; self._key_map = None
+
+
+Char.key_only = _key_only

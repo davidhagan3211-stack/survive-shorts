@@ -1,4 +1,26 @@
 {
- "HERO": {"name": "HERO", "h": 1.0, "hr": 1.05, "shirt": "#17a398", "body": "bean", "hair": "none"},
- "KID": {"name": "CHILD", "h": 0.66, "hr": 1.22, "shirt": "#f5c518", "body": "bean", "hair": "none"}
+ "HERO": {
+  "name": "HERO",
+  "h": 1.0,
+  "hr": 1.05,
+  "shirt": "#17a398",
+  "body": "bean",
+  "hair": "none"
+ },
+ "KID": {
+  "name": "CHILD",
+  "h": 0.66,
+  "hr": 1.22,
+  "shirt": "#f5c518",
+  "body": "bean",
+  "hair": "none"
+ },
+ "MUM": {
+  "name": "MUM",
+  "h": 0.96,
+  "hr": 1.06,
+  "shirt": "#e8638f",
+  "body": "bean",
+  "hair": "none"
+ }
 }
