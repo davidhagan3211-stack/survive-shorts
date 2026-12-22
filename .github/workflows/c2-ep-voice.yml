@@ -1,4 +1,4 @@
-# Sinking ship, complete episode (private): ONE narrator take with the Stick Happens narrator (channel2/narrator.json).
+# Sinking ship, complete episode (private): ONE narrator take (three parts) with the Stick Happens narrator (channel2/narrator.json).
 # Checks the real ElevenLabs balance first; ~1,000 credits, inside the monthly cap. The take is an artifact only.
 name: c2-ep-voice
 on:
@@ -21,11 +21,12 @@ jobs:
         run: |
           set -e
           D=channel2/stickman/rig3d/ep/voice
-          python3 channel2/studio/credits.py check 1500
+          python3 channel2/studio/credits.py check 1000
           export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
           export ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('channel2/narrator.json'))['settings']))")
           echo "voice $ELEVENLABS_VOICE_ID settings $ELEVENLABS_SETTINGS"
-          python3 free/voice.py "$D"
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 channel2/stickman/rig3d/ep/voice_parts.py "$D"
           python3 - "$D" <<'P'
           import json, sys
           w = json.load(open(sys.argv[1] + "/words.json"))
@@ -33,8 +34,10 @@ jobs:
           for x in w: print(f'{x["s"]:6.2f} {x["e"]:6.2f} {x["w"]}{" |" if x.get("end") else ""}')
           P
       - uses: actions/upload-artifact@v4
+        if: always()                    # a paid take is never lost
         with:
           name: ep-voice
           path: |
             channel2/stickman/rig3d/ep/voice/vo.mp3
             channel2/stickman/rig3d/ep/voice/words.json
+            channel2/stickman/rig3d/ep/voice/part*

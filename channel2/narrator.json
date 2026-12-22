@@ -1,8 +1,8 @@
 {
- "_doc": "Channel 2 (Stick Happens) narrator: ElevenLabs voice pgrhW9hvofgPx5pRzLWM (owner, PERMANENT, 2026-12-16, later the same day; replaces bCTo4vDa5KCnTm120jcQ, which stays the And Then What narrator only, and Joey mUfWEBhcigm8YlCDbmGP, retired). Each channel keeps its own config: this file never changes town-story-engine. Read by c2-studio-produce.yml, c2-hybrid-demo.yml, c2-audition.yml and studio-voice.yml. Never substitute another voice without the owner's approval.",
+ "_doc": "Channel 2 (Stick Happens) narrator: ElevenLabs voice TX3LPaxmHKxFdv7VOQHJ, Liam (owner, PERMANENT, 2026-12-22, picked in a four-voice blind test; replaces pgrhW9hvofgPx5pRzLWM). Each channel keeps its own config: this file never changes town-story-engine. Read by c2-studio-produce.yml, c2-hybrid-demo.yml, c2-audition.yml and studio-voice.yml. Never substitute another voice without the owner's approval.",
  "provider": "ElevenLabs",
- "name": "Stick Happens narrator (pgrhW9hvofgPx5pRzLWM)",
- "voice_id": "pgrhW9hvofgPx5pRzLWM",
+ "name": "Stick Happens narrator (Liam, TX3LPaxmHKxFdv7VOQHJ)",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
  "model": "eleven_v3",
  "settings": {
   "stability": 0.5,
