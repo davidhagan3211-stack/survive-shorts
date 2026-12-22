@@ -470,7 +470,12 @@ class Char:
             out = N.new("ShaderNodeOutputMaterial"); geo = N.new("ShaderNodeNewGeometry"); mix = N.new("ShaderNodeMixShader")
             ink = N.new("ShaderNodeBsdfDiffuse"); ink.inputs["Color"].default_value = (*INK, 1)
             tr = N.new("ShaderNodeBsdfTransparent")
-            L.new(geo.outputs["Backfacing"], mix.inputs["Fac"]); L.new(ink.outputs["BSDF"], mix.inputs[1]); L.new(tr.outputs["BSDF"], mix.inputs[2])
+            # the shell surrounds the body: it must be invisible to light, or no lamp ever reaches the character (v1-v3 bug:
+            # flat grey heads, black eye whites). Seen by the camera and in reflections only.
+            lp = N.new("ShaderNodeLightPath"); m1 = N.new("ShaderNodeMath"); m2 = N.new("ShaderNodeMath"); m1.operation = m2.operation = "MAXIMUM"
+            L.new(lp.outputs["Is Shadow Ray"], m1.inputs[0]); L.new(lp.outputs["Is Diffuse Ray"], m1.inputs[1])
+            L.new(m1.outputs[0], m2.inputs[0]); L.new(geo.outputs["Backfacing"], m2.inputs[1]); L.new(m2.outputs[0], mix.inputs["Fac"])
+            L.new(ink.outputs["BSDF"], mix.inputs[1]); L.new(tr.outputs["BSDF"], mix.inputs[2])
             L.new(mix.outputs["Shader"], out.inputs["Surface"])
         ob.data.materials.append(m)
         md = ob.modifiers.new("outline", "SOLIDIFY"); md.thickness = thick; md.offset = 1.0
@@ -486,8 +491,8 @@ class Char:
 
     def build(self):
         ink = self._mat("ink", INK, 0.9)
-        skin = self._mat("skin", (1.0, 1.0, 0.98), 0.8, emit=0.9)
-        tee = self._mat("tee", hexcol(self.c.get("shirt") or "#ffffff"), 0.8, emit=0.4)
+        skin = self._mat("skin", (1.0, 1.0, 0.98), 0.8, emit=0.12)
+        tee = self._mat("tee", hexcol(self.c.get("shirt") or "#ffffff"), 0.8, emit=0.1)
         self.parts = {}
         for nm in ("thighL", "shinL", "thighR", "shinR", "uarmL", "farmL", "uarmR", "farmR", "neck"):
             self.parts[nm] = self._new("cyl", nm, ink)
@@ -514,7 +519,8 @@ class Char:
             m = bpy.data.materials.new(f"{self.name}_face_{e}"); m.use_nodes = True; N = m.node_tree.nodes; L = m.node_tree.links
             img = N.new("ShaderNodeTexImage"); img.image = bpy.data.images.load(f"{self.faces}/{self.name}_{e}.png"); img.extension = "CLIP"
             b = N["Principled BSDF"]; L.new(img.outputs["Color"], b.inputs["Base Color"]); L.new(img.outputs["Alpha"], b.inputs["Alpha"])
-            b.inputs["Roughness"].default_value = 0.5
+            b.inputs["Roughness"].default_value = 0.8
+            L.new(img.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.12   # = the skin's fill
             me.materials.append(m); bpy.ops.object.shade_smooth(); cap.rotation_mode = "QUATERNION"
             cap.visible_shadow = False; self.caps[e] = cap
 

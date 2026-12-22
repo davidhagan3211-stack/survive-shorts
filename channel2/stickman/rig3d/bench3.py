@@ -34,6 +34,7 @@ import json
 from mathutils import Vector, Matrix
 from bpy_extras.object_utils import world_to_camera_view
 from rig import Char, ease, seg_dist, pchip
+from dress import model, pbr_tex, bevel, suitcase, foam, lens as lens_fx
 
 FPS, NFR, F0 = 24, 360, 50                 # frames 1-49 = the exterior (ship.py)
 HS = float(ARGS.get("hs", "0.87"))         # owner 2026-12-21: character B, head 0.87 = the standard
@@ -84,11 +85,11 @@ def wpos(N, L):
 
 
 def carpet_runner():
-    m = pbr("runner", (0.3, 0.035, 0.04), 0.92); N, L, b = nodes(m)
+    m = pbr("runner", (0.2, 0.27, 0.34), 0.92); N, L, b = nodes(m)
     tc = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (0, 0, math.radians(45))
     L.new(tc.outputs["Object"], mp.inputs["Vector"])
     ck = N.new("ShaderNodeTexChecker"); ck.inputs["Scale"].default_value = 10.0
-    ck.inputs["Color1"].default_value = (0.3, 0.035, 0.04, 1); ck.inputs["Color2"].default_value = (0.22, 0.025, 0.03, 1)
+    ck.inputs["Color1"].default_value = (0.2, 0.28, 0.35, 1); ck.inputs["Color2"].default_value = (0.17, 0.24, 0.31, 1)
     L.new(mp.outputs["Vector"], ck.inputs["Vector"])
     br = N.new("ShaderNodeTexWave"); br.inputs["Scale"].default_value = 5.0; br.bands_direction = "X"; br.wave_profile = "SAW"
     L.new(mp.outputs["Vector"], br.inputs["Vector"])
@@ -98,7 +99,7 @@ def carpet_runner():
     cr = N.new("ShaderNodeMapRange"); cr.inputs["From Min"].default_value = 0.0; cr.inputs["From Max"].default_value = 0.05
     L.new(mn.outputs["Value"], cr.inputs["Value"])
     mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; L.new(cr.outputs["Result"], mx.inputs[0])
-    mx.inputs[6].default_value = (0.42, 0.28, 0.08, 1); L.new(ck.outputs["Color"], mx.inputs[7])
+    mx.inputs[6].default_value = (0.5, 0.36, 0.14, 1); L.new(ck.outputs["Color"], mx.inputs[7])
     L.new(mx.outputs[2], b.inputs["Base Color"])
     nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = 160; L.new(tc.outputs["Object"], nz.inputs["Vector"])
     bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.35; L.new(nz.outputs["Fac"], bp.inputs["Height"])
@@ -121,7 +122,10 @@ def wallpaper():
 
 
 M_RUN = carpet_runner(); M_PAPERW = wallpaper()
-M_FLOORWOOD = stripes("floorwood", (0.2, 0.11, 0.06), (0.13, 0.07, 0.04), 7.0, 0.35, "Y", 0.2, coat=0.5)
+M_PAPERW = pbr_tex("plaster", "plaster_wall", 0.9, (0.62, 0.56, 0.46))                       # real textures (CC0)
+M_PANEL = pbr_tex("panelwood", "wood_floor", 0.55, (0.5, 0.33, 0.22), rough=0.6, coat=0.35)
+M_FLOORWOOD = pbr_tex("floorwood", "wood_floor", 0.8, (0.55, 0.4, 0.3), rough=0.6, coat=0.4)
+M_CEIL = pbr_tex("ceilpaint", "metal_painted", 0.6, (0.42, 0.42, 0.42))
 M_GOLD = pbr("gold", (0.75, 0.55, 0.22), 0.3, metal=1.0)
 M_WATER = water_mat("puddle", (0.6, 0.66, 0.66), ripple=35.0, strength=0.1)
 M_WATER.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.38     # a wet sheen on the carpet, not chrome
@@ -142,9 +146,10 @@ M_STRIP = pbr("floorstrip", (0.1, 0.4, 0.15), 0.4, emit=(0.2, 1.0, 0.35), estr=6
 M_EXIT = pbr("exit", (0.1, 0.9, 0.3), 0.3, emit=(0.15, 1.0, 0.35), estr=12)
 M_STAIR = pbr("stair", (0.42, 0.44, 0.46), 0.5, metal=0.4)
 M_NOSE = pbr("nosing", (0.85, 0.7, 0.1), 0.4, emit=(1.0, 0.75, 0.1), estr=0.6)
+M_CABW = pbr_tex("cabwall", "plaster_wall", 0.9, (0.42, 0.5, 0.56))
 M_ORANGE = pbr("lifering", (0.95, 0.3, 0.05), 0.45, coat=0.3)
 M_WHITE = pbr("white", (0.9, 0.9, 0.88), 0.5)
-WATER_MATS = (M_WATER, M_FLOOD)
+WATER_MATS = (M_WATER, M_FLOOD); foam(M_FLOOD)
 
 # ------------------------------------------------------------------ the corridor (ship frame, parented to ROOT)
 Wd, Hh, Y0, YC, YT = 2.2, 2.35, -9.8, 9.0, 12.0          # YC: the corridor ends at the stairs; YT: the stairwell's back wall
@@ -160,7 +165,7 @@ S(box("floor", (Wd, L_, 0.04), (0, YM, -0.02), M_FLOORWOOD))
 S(box("runner", (1.5, L_, 0.006), (0, YM, 0.003), M_RUN))
 for sx in (-1, 1):
     S(box("runner_edge", (0.03, L_, 0.007), (sx * 0.74, YM, 0.0035), M_GOLD))
-S(box("ceil", (Wd, L_, 0.04), (0, YM, Hh + 0.02), pbr("ceil", (0.7, 0.68, 0.64), 0.7)))
+S(box("ceil", (Wd, L_, 0.04), (0, YM, Hh + 0.02), M_CEIL))
 for k in range(int(L_ / 1.3)):
     S(box("beam", (Wd, 0.09, 0.12), (0, Y0 + 0.6 + k * 1.3, Hh - 0.05), pbr("beam", (0.6, 0.56, 0.5), 0.6)))
 
@@ -210,7 +215,7 @@ for sx in (-1, 1):
     S(cyl("st_rail", 0.025, math.hypot(YT - YC, NST * RISE), (sx * 1.04, (YC + YT) / 2, 0.95 + NST * RISE / 2), M_BRASS,
           rot=(math.pi / 2 - math.atan2(NST * RISE, YT - YC), 0, 0)))
 S(box("st_back", (Wd, 0.08, HS_TOP), (0, YT, HS_TOP / 2), M_PAPERW))
-S(box("st_ceil", (Wd, YT - YC, 0.04), (0, (YC + YT) / 2, HS_TOP), pbr("ceil2", (0.7, 0.68, 0.64), 0.7)))
+S(box("st_ceil", (Wd, YT - YC, 0.04), (0, (YC + YT) / 2, HS_TOP), M_CEIL))
 S(box("header", (Wd, 0.1, HS_TOP - Hh), (0, YC, Hh + (HS_TOP - Hh) / 2), M_PAPERW))
 S(box("landing", (Wd, YT - YC - NST * RUN, NST * RISE), (0, (YC + NST * RUN + YT) / 2, NST * RISE / 2), M_STAIR))
 S(box("deckdoor", (0.9, 0.05, 2.0), (0, YT - 0.05, NST * RISE + 1.0), pbr("ddoor", (0.6, 0.62, 0.64), 0.4, metal=0.5)))
@@ -231,14 +236,14 @@ def puddle(name, cx, cy, rx, ry, seed, mat=M_WATER, z=0.008):
 
 
 P_SLIP = Vector((-0.1, 1.75, 0))
-puddle("slick", P_SLIP.x, P_SLIP.y, 0.6, 0.9, 3, mat=pbr("wetcarpet", (0.1, 0.012, 0.014), 0.14, coat=0.6), z=0.007)   # soaked carpet
+puddle("slick", P_SLIP.x, P_SLIP.y, 0.6, 0.9, 3, mat=pbr("wetcarpet", (0.035, 0.055, 0.075), 0.16, coat=0.6), z=0.007)   # soaked carpet
 
 # ------------------------------------------------------------------ the cabin (114)
-S(box("c_floor", (2.9, 3.4, 0.04), (-2.62, 0.4, -0.02), stripes("cabinfloor", (0.62, 0.48, 0.32), (0.5, 0.37, 0.24), 8.0, 0.4, "X", 0.2, coat=0.3)))
-S(box("c_ceil", (2.9, 3.4, 0.04), (-2.62, 0.4, 2.3), pbr("cceil", (0.8, 0.78, 0.74), 0.7)))
-S(box("c_back", (0.08, 3.4, 2.35), (-4.1, 0.4, 1.17), M_WALL))
+S(box("c_floor", (2.9, 3.4, 0.04), (-2.62, 0.4, -0.02), M_FLOORWOOD))
+S(box("c_ceil", (2.9, 3.4, 0.04), (-2.62, 0.4, 2.3), M_CEIL))
+S(box("c_back", (0.08, 3.4, 2.35), (-4.1, 0.4, 1.17), M_CABW))
 for y_ in (-1.3, 2.1):
-    S(box("c_side", (2.9, 0.08, 2.35), (-2.62, y_, 1.17), M_WALL))
+    S(box("c_side", (2.9, 0.08, 2.35), (-2.62, y_, 1.17), M_CABW))
 BED = (-3.0, 1.35, 1.9, 0.95)
 S(box("bed", (1.9, 0.95, 0.45), (BED[0], BED[1], 0.22), M_WOOD)); S(box("mattress", (1.85, 0.9, 0.16), (BED[0], BED[1], 0.53), M_LINEN))
 S(box("pillow", (0.35, 0.6, 0.12), (-3.75, 1.35, 0.66), M_PILLOW)); S(box("throw", (0.7, 0.92, 0.04), (-3.3, 1.35, 0.62), M_THROW))
@@ -249,9 +254,37 @@ LIGHTNING = S(light("POINT", (-4.4, 0.0, 1.5), 0.0, (0.75, 0.85, 1.0), size=0.3)
 S(box("nightstand", (0.4, 0.4, 0.55), (-3.75, 1.75, 0.27), M_WOOD))
 S(cyl("lamp", 0.12, 0.22, (-3.75, 1.75, 0.68), M_SHADE))
 LAMP = S(light("POINT", (-3.75, 1.75, 0.8), 35, (1.0, 0.62, 0.32), size=0.1))
-CAB = S(light("AREA", (-2.6, 0.4, 2.2), 14, (0.9, 0.85, 0.8), size=1.2))
+CAB = S(light("AREA", (-2.6, 0.2, 2.2), 13, (0.45, 0.62, 1.0), size=1.2))
 S(light("POINT", (-3.85, 0.0, 1.45), 18, (0.45, 0.6, 1.0), size=0.25))             # cold storm light through the porthole
-S(box("case", (0.5, 0.25, 0.7), (-3.55, -1.0, 0.35), M_CASE, rot=(0, 0, 0.3)))
+
+
+# ------------------------------------------------------------------ dressing: things that tell the story
+def put(rel, h, loc, yaw=0.0, tilt=(0, 0)):
+    e = S(model(rel, h)); e.location = loc; e.rotation_euler = (tilt[0], tilt[1], math.radians(yaw)); return e
+
+
+SIGN = put("WetFloorSign_01", 0.63, (0.76, 1.7, 0), 160)                       # nobody reads it: he slips right beside it
+
+put("ArmChair_01", 1.0, (-3.6, -0.75, 0), 60, (0.0, 0.12))
+put("alarm_clock_01", 0.17, (-3.62, 1.92, 0.55), 40)
+put("Lantern_01", 0.3, (-3.88, 1.92, 0.55), 0)
+M_FRAME = pbr("frame", (0.5, 0.34, 0.12), 0.3, metal=0.8)
+M_ART = [pbr(f"art{i}", c, 0.6) for i, c in enumerate(((0.1, 0.22, 0.34), (0.42, 0.24, 0.1), (0.12, 0.28, 0.2)))]
+for k, (sd_, y_) in enumerate(((1, -1.2), (1, 1.4), (-1, 2.3), (1, 4.5), (-1, 5.0), (1, 7.4), (-1, 7.7))):   # pictures hang plumb: the walls tilt, they don't
+    f_ = S(empty("frame", (sd_ * 1.085, y_, 1.55), (-THETA * 1.6 + 0.05 * (k % 3 - 1), 0, 0)))
+    bevel(box("fr", (0.03, 0.62, 0.46), (0, 0, 0), M_FRAME, parent=f_), 0.01, 2); box("art", (0.034, 0.52, 0.36), (0, 0, 0), M_WHITE, parent=f_)
+    box("art_sea", (0.036, 0.46, 0.13), (0, 0, -0.08), M_ART[k % 3], parent=f_); box("art_sky", (0.036, 0.46, 0.17), (0, 0, 0.07), M_ART[(k + 1) % 3], parent=f_)
+
+for y_ in (0.62,):                                                                   # fire point opposite the door
+    S(box("fp_back", (0.02, 0.42, 0.62), (1.09, y_, 1.42), M_WHITE)); S(cyl("ext", 0.075, 0.4, (1.0, y_, 1.36), pbr("extred", (0.55, 0.02, 0.02), 0.25, coat=0.5), verts=24))
+    S(cyl("ext_neck", 0.025, 0.08, (1.0, y_, 1.6), M_STEEL, verts=12)); S(box("ext_lever", (0.02, 0.12, 0.02), (1.0, y_, 1.65), M_INK))
+# a second porthole behind the kid: the sea is already over it, green light, water streaming in
+S(cyl("port2", 0.27, 0.05, (-3.05, 2.05, 1.62), pbr("deep", (0.01, 0.08, 0.08), 0.1, emit=(0.03, 0.42, 0.36), estr=1.6), rot=(math.pi / 2, 0, 0)))
+S(cyl("port2_ring", 0.34, 0.045, (-3.05, 2.06, 1.62), M_BRASS, rot=(math.pi / 2, 0, 0)))
+S(light("POINT", (-3.05, 1.85, 1.62), 9, (0.1, 0.9, 0.75), size=0.2))
+M_CURT = stripes("curtain", (0.36, 0.03, 0.05), (0.2, 0.015, 0.03), 26.0, 0.85, "X", 0.6)
+for sx in (-1, 1): S(box("curt", (0.3, 0.05, 1.15), (-3.05 + sx * 0.56, 2.02, 1.55), M_CURT))
+S(cyl("curt_rod", 0.018, 1.7, (-3.05, 1.98, 2.14), M_BRASS, rot=(0, math.pi / 2, 0)))
 
 # ------------------------------------------------------------------ light: dying ceiling panels, sconces, emergency red
 PANEL_Y = [-8.6, -6.0, -3.4, -0.8, 1.8, 4.4, 7.0]
@@ -261,7 +294,7 @@ PANELS = []
 for k, y_ in enumerate(PANEL_Y):
     m = pbr(f"panel{k}", (1, 1, 1), 0.4, emit=(1.0, 0.86, 0.68), estr=4.0)
     S(box("panel", (0.5, 0.8, 0.02), (0, y_, Hh - 0.005), m))
-    PANELS.append((m, S(light("AREA", (0, y_, Hh - 0.06), 45, (1.0, 0.84, 0.66), size=0.7)), k))
+    PANELS.append((m, S(light("AREA", (0, y_, Hh - 0.06), 26, (1.0, 0.84, 0.66), size=0.7)), k))
 SCONCES = []
 for k, y_ in enumerate((-7.5, -4.9, -2.3, 2.9, 5.5, 8.1)):
     m = pbr(f"sconce{k}", (0.95, 0.85, 0.65), 0.6, emit=(1.0, 0.7, 0.4), estr=7.0)
@@ -271,7 +304,7 @@ ALARMS = []
 for k, y_ in enumerate((-7.3, -2.1, 3.1, 8.3)):
     S(cyl("alarm", 0.07, 0.08, (0.0, y_, Hh - 0.05), M_ALARM, verts=20))
     ALARMS.append(S(light("POINT", (0.0, y_, Hh - 0.2), 0.0, (1.0, 0.08, 0.04), size=0.08)))
-    S(light("AREA", (0.0, y_ + 1.3, Hh - 0.08), 9.0, (1.0, 0.12, 0.06), size=0.9))   # emergency red wash, steady
+    S(light("AREA", (0.0, y_ + 1.3, Hh - 0.08), 6.0, (1.0, 0.1, 0.05), size=0.9))   # emergency red wash, steady
 
 
 def lit(k, t):
@@ -354,14 +387,14 @@ hero_story()
 YAW_KID = yaw_to(KB - H_C)
 hero.face_lock = [(4.95, 7.6), (10.34, 10.95)]
 hero.face_dir([(0, 180), (4.9, 180), (7.6, 180), (8.2, 250), (8.95, 255), (9.55, YAW_KID), (T_J1, YAW_KID), (10.48, 180),
-               (12.9, 180), (13.05, 180), (13.5, 360), (T_END, 360)])
+               (12.9, 180), (13.2, 180), (13.62, 360), (T_END, 360)])
 hero.hips([(0, 0.02, 0), (2.4, 0.02, 0), (3.25, 0.03, 2), (3.38, 0.13, 14), (3.5, 0.02, 10), (3.75, 0.0, 0),     # anticipation
            (4.9, 0.0, 0), (4.97, 0.06, -20), (5.08, 0.3, -42), (5.18, 0.64, -30), (5.3, 0.62, -18),            # feet out, slam
            (5.6, 0.62, -26), (5.95, 0.6, -20), (6.05, 0.56, 8), (6.2, 0.6, -6), (7.55, 0.6, -6),               # caught: jolt
            (7.8, 0.3, 18), (8.05, 0.0, 6), (8.35, 0.02, 0), (8.6, 0.08, -18), (8.72, 0.1, -26), (8.85, 0.04, -6),  # yank
            (9.0, 0.0, 0), (9.6, 0.04, 0), (9.85, 0.1, 6), (10.3, 0.1, 6), (10.36, 0.2, 4), (10.5, 0.02, 4),       # catch dip
            (11.2, 0.0, 6), (12.25, 0.0, 6), (12.38, 0.18, 16), (12.48, 0.0, 8), (12.82, 0.0, 4), (12.88, 0.2, 12),
-           (13.05, 0.04, 2), (13.6, 0.04, 0), (13.9, 0.08, -4), (T_END, 0.06, -3)])
+           (13.05, 0.08, 4), (13.3, 0.2, 14), (13.45, 0.04, 2), (13.65, 0.04, 0), (13.9, 0.08, -4), (T_END, 0.06, -3)])
 hero.squash([(0, 0), (3.36, 0.08), (3.5, -0.06), (3.62, 0), (5.16, 0), (5.2, 0.22), (5.36, 0), (5.96, 0), (6.02, -0.12),
              (6.14, 0), (10.31, 0), (10.36, 0.12), (10.5, 0), (12.84, 0), (12.9, 0.18), (13.05, 0)])
 hero.shake(8.4, 8.7, 0.014)
@@ -383,18 +416,18 @@ def H(t, key):
     return a.lerp(b, u) if isinstance(a, Vector) else a + (b - a) * u
 
 
-LIFT = 0.26                           # the child sits on his arm: hips higher than his, head beside his
+LIFT, CARRY_D, CARRY_LEAN = 0.1, 0.25, -36           # hips against his side, leaning out so the heads clear each other
+T_DOWN0, T_DOWN1 = 13.1, 13.42                       # he puts the child down on the step beside him
+STAND = Vector((LAND.x + 0.52, LAND.y + 0.02, LAND.z))
 
 
-def hold_hip(t):                      # the child at his right side, cheek to cheek
-    rh, rk = hero.r, kid.r
-    dz = (kid.T + 0.02 * kid.H + rk) + LIFT - (hero.T + 0.02 * hero.H + rh)
-    d = math.sqrt(max(0.0, (rh + rk + 0.012) ** 2 - dz * dz))
-    return H(t, "hip") - H(t, "side") * (d + 0.06) + Vector((0, 0, LIFT))
+def hold_hip(t):
+    return H(t, "hip") + Vector((CARRY_D, 0, LIFT))
 
 
 def hold_root(t):
-    p = hold_hip(t); return Vector((p.x, p.y, max(0.0, p.z - kid.hip0)))
+    p = hold_hip(min(t, T_DOWN1)); p = Vector((p.x, p.y, max(0.0, p.z - kid.hip0)))
+    return p.lerp(STAND, ease((t - T_DOWN0) / (T_DOWN1 - T_DOWN0))) if t > T_DOWN0 else p
 
 
 fw = lambda t: H(t, "fwd"); sd = lambda t: H(t, "side")
@@ -419,9 +452,9 @@ hero.hand("R", 8.3, 8.78, lambda t: tuple(handle(t, 0.03)), blend=0.08, normal=l
 hero.hand("L", 8.3, 8.78, lambda t: tuple(handle(t, -0.08)), blend=0.08, normal=lambda t: tuple(n_dir(door_a(t))), pole=(0.3, -0.6, -1.0))
 for s, nm in ((1, "L"), (-1, "R")):  # "jump, I've got you"
     hero.hand(nm, 9.4, 9.98, (lambda s: lambda t: tuple(H(t, "neck") + fw(t) * 0.3 + sd(t) * (s * 0.3) + Vector((0, 0, 0.05))))(s), blend=0.12)
-hero.hand("R", 10.22, 13.75, lambda t: tuple(hold_hip(t) + Vector((0, 0, 0.12)) + fw(t) * 0.11), blend=0.08, pole=(0, 0, -1))
-hero.hand("L", 13.8, 14.3, lambda t: tuple(H(t, "head") + fw(t) * (hero.r * 0.7) + Vector((0, 0, hero.r * 0.55)) + sd(t) * (hero.r * 0.75)), blend=0.12)
-hero.hand("R", 13.75, T_END, lambda t: tuple(hold_hip(t) + Vector((0, 0, 0.12)) + fw(t) * 0.11), blend=0.08, pole=(0, 0, -1))
+hero.hand("R", 10.22, 13.4, lambda t: tuple(kid.root(t) + Vector((0.1, 0, kid.hip0 + 0.05))), blend=0.08, pole=(0, 0, -1))
+hero.hand("L", 13.62, T_END, lambda t: tuple(Vector((STAND.x - 0.1, STAND.y - 0.03, STAND.z + kid.hip0 + kid.T * 0.9))), blend=0.12)
+hero.hand("R", 14.35, T_END, lambda t: tuple(H(t, "neck") + Vector((-0.42, -0.1, 0.42 + 0.04 * math.sin(t * 16)))), blend=0.12)
 for s, nm in ((1, "L"), (-1, "R")):   # the leap: tuck
     hero.foot(nm, T_TO - 0.02, T_LD - 0.02, (lambda s: lambda t: tuple(hero.root(t) + sd(t) * (s * hero.hx) + fw(t) * (s * 0.1 * math.sin(math.pi * (t - T_TO) / 0.4))
                                                                      + Vector((0, 0, hero.ank + 0.24 * math.sin(math.pi * max(0.0, t - T_TO) / 0.4)))))(s), blend=0.05)
@@ -467,14 +500,15 @@ kid.face_lock = [(T_J0, T_END)]
 kid.calm = [(T_J0 - 0.05, T_END)]
 YAW_SCREAM = yaw_to(Vector((-2.25, 0.05)) - KB.xy)
 kid.face_dir([(0, YAW_SCREAM), (8.74, YAW_SCREAM), (8.9, yaw_to(H_C.xy - KB.xy)), (T_J0, yaw_to(H_C.xy - KB.xy)),
-              (T_J1, yaw_to(H_C.xy - KB.xy) + 30), (10.5, 0), (13.05, 0), (13.5, 0), (T_END, 0)])
+              (10.12, yaw_to(H_C.xy - KB.xy)), (T_J1, 160), (10.5, 200), (10.78, 270), (13.1, 270), (13.45, 360), (T_END, 360)])
 kid.hips([(0, 0.06, 6), (8.74, 0.06, 6), (8.85, 0.0, -10), (9.2, 0.0, 0), (9.65, 0.14, 18), (9.92, 0.17, 20),
-          (T_J0, -0.04, -4), (10.1, 0.0, -4), (T_J1, 0.0, -5), (T_END, 0.0, -5)])
+          (T_J0, -0.04, -4), (10.1, 0.0, -4), (T_J1, 0.0, -20), (10.5, 0.0, CARRY_LEAN), (13.1, 0.0, CARRY_LEAN), (13.38, 0.0, 0), (13.46, 0.06, 4), (13.6, 0.0, 0),
+          (14.4, 0.0, 0), (14.5, 0.08, 6), (T_END, 0.0, -6)])
 kid.squash([(0, 0), (9.85, 0.08), (9.97, -0.14), (10.1, 0), (10.3, 0), (10.34, 0.12), (10.5, 0), (12.84, 0), (12.9, 0.12), (13.05, 0)])
 kid.shake(0.0, 8.7, 0.006)
 kid.pop(7.32, 0.1)
-kid.expr([(0, "terrified"), (8.76, "surprised"), (9.0, "joy"), (9.55, "determined"), (T_J0, "joy"), (10.5, "scared"),
-          (10.75, "terrified"), (12.85, "surprised"), (13.2, "terrified"), (13.6, "relief"), (14.2, "happy"), (14.45, "joy")])
+kid.expr([(0, "terrified"), (8.76, "surprised"), (9.0, "joy"), (9.55, "determined"), (T_J0, "joy"), (10.72, "scared"),
+          (10.85, "terrified"), (12.85, "surprised"), (13.2, "terrified"), (13.6, "relief"), (14.2, "happy"), (14.45, "joy")])
 scr = lambda t: 0.015 * math.sin(t * 11.0)
 for nm, s in (("L", 1), ("R", -1)):                       # screaming: hands on his cheeks
     kid.hand(nm, 0.0, 8.76, (lambda s: lambda t: tuple(kid.root(t) + Vector((0, 0, kid.hip0 + kid.T + 0.02 * kid.H + kid.r * 0.6 + scr(t)))
@@ -484,8 +518,10 @@ for nm, dy in (("L", 0.2), ("R", -0.2)):                 # "HERE!": arms up, wav
 for nm, dy in (("L", 0.18), ("R", -0.18)):               # anticipation swing, then reaching in the leap
     kid.hand(nm, 9.62, 9.9, (lambda dy: lambda t: tuple(kid.root(t) - kid_fwd(t) * 0.25 + Vector((0, dy, kid.hip0 + 0.05))))(dy), blend=0.1)
     kid.hand(nm, 9.98, 10.28, (lambda dy: lambda t: tuple(kid.root(t) + (H(t, "head") - kid.root(t)).normalized() * 0.5 + Vector((0, dy * 0.6, 0.85))))(dy), blend=0.06)
-kid.hand("L", 10.3, T_END, lambda t: tuple(H(t, "hip") - H(t, "side") * 0.18 + Vector((0, 0, 0.46))), blend=0.08)   # holding on
-kid.hand("R", 10.6, 13.5, lambda t: tuple(H(t, "neck") + Vector((0, 0, 0.02)) + fw(t) * 0.05), blend=0.1)           # arm round his neck
+kid.hand("L", 10.3, 13.35, lambda t: tuple(H(t, "neck") + Vector((0.02, 0.09, 0.0))), blend=0.08)   # holding on
+kid.hand("R", 10.3, 13.35, lambda t: tuple(H(t, "neck") + Vector((0.02, -0.09, 0.0))), blend=0.08)
+for nm, dx in (("L", 0.36), ("R", -0.33)):                # made it: arms in the air
+    kid.hand(nm, 14.4, T_END, (lambda dx: lambda t: tuple(STAND + Vector((dx, -0.05, kid.hip0 + kid.T + 0.2 + 0.05 * math.sin(t * 20 + dx * 9)))))(dx), blend=0.12)           # arm round his neck
 
 
 def kid_fwd(t):
@@ -502,13 +538,16 @@ for s, nm in ((1, "L"), (-1, "R")):                       # legs dangling while 
         tuck = 0.22 * math.sin(math.pi * min(1.0, max(0.0, u))) if t < T_J1 + 0.05 else 0.0
         v = (kid.root(t) - kid.root(t - 0.05)) / 0.05; v.z = 0
         lag = -v * 0.03; lag = lag if lag.length < 0.12 else lag.normalized() * 0.12
-        hold = 0.12 * ease((t - T_J1) / 0.2) if t > T_J1 else 0.0           # knees up while carried
-        return tuple(kid.root(t) + kid_side(t) * (s * kid.hx) + kid_fwd(t) * (hold * 1.2) + lag + Vector((0, 0, kid.ank + tuck + hold + 0.02 * math.sin(t * 7 + s))))
-    kid.foot(nm, T_J0 + 0.02, T_END, dang, blend=0.06)
+        free = kid.root(t) + kid_side(t) * (s * kid.hx) + lag + Vector((0, 0, kid.ank + tuck + 0.02 * math.sin(t * 7 + s)))
+        wrap = H(t, "hip") + Vector((-0.05, s * 0.17, -0.06 + 0.02 * math.sin(t * 13 + s)))      # legs round his waist
+        return tuple(free.lerp(wrap, ease((t - T_J1) / 0.18)) if t > T_J1 else free)
+    kid.foot(nm, T_J0 + 0.02, 13.2, dang, blend=0.08)
 kid.look(0, 7.3, lambda t: (-1.1, 0.4, 1.2))                                     # the door: is anyone there?
 kid.look(7.3, 8.74, lambda t: (-2.25, 0.05, 1.3 + 0.05 * math.sin(t * 6)))       # screaming at us
-kid.look(8.74, 10.4, lambda t: tuple(H(t, "head")))
-kid.look(10.6, 13.0, lambda t: (0.1, YE(t) - 0.4, 0.2))                           # back at the water chasing them
+kid.look(8.74, 10.3, lambda t: tuple(H(t, "head")))
+kid.look(10.4, 10.72, lambda t: (-1.9, 1.9, 1.4))
+kid.look(12.28, 13.0, lambda t: (0.3, 12.0, 2.4))                               # the way out
+kid.look(10.8, 12.2, lambda t: (0.1, YE(t) - 0.4, 0.2))                           # back at the water chasing them
 kid.look(13.0, 14.2, lambda t: tuple(duck_pos(t)))
 kid.look(14.2, T_END, lambda t: tuple(H(t, "head")))
 
@@ -523,12 +562,20 @@ def deb(o, x, d, ph, sp=0.3):
     o.rotation_mode = "XYZ"; DEB.append((o, x, d, ph, sp)); return o
 
 
-deb(box("d_case", (0.45, 0.22, 0.6), (0, 0, 0), M_CASE, rot=(math.pi / 2, 0, 0)), 0.62, 1.4, 0.0, 0.2)
+deb(suitcase("d_case", M_CASE, M_STEEL, M_INK, box, cyl), 0.62, 1.4, 0.0, 0.2)
 _rg = bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.07, major_segments=32, minor_segments=10)
 _rg = bpy.context.object; _rg.data.materials.append(M_ORANGE); deb(_rg, -0.55, 2.3, 1.0, 0.5)
 deb(box("d_jacket", (0.42, 0.3, 0.1), (0, 0, 0), M_ORANGE), 0.4, 3.4, 2.0, 0.4)
-deb(box("d_chair_seat", (0.45, 0.45, 0.05), (0, 0, 0), M_WHITE), -0.35, 4.6, 3.0, 0.15)
-deb(box("d_pillow", (0.5, 0.32, 0.1), (0, 0, 0), M_PILLOW), 0.7, 5.6, 4.0, 0.3)
+
+
+def afloat(rel, h, tilt, sink):                    # a model floating on its side, partly under
+    e = empty("d_" + rel, (0, 0, 0)); m_ = model(rel, h); m_.parent = e; m_.rotation_euler = tilt; m_.location = (0, 0, sink); return e
+
+
+deb(afloat("GreenChair_01", 1.0, (math.radians(105), 0.2, 0), 0.05), -0.45, 3.4, 3.0, 0.1)
+deb(afloat("Ottoman_01", 0.5, (0.25, 0.3, 0), -0.3), 0.45, 5.0, 2.2, 0.1)
+deb(afloat("WoodenTable_01", 0.5, (math.radians(172), 0.1, 0), 0.2), 0.1, 6.8, 0.5, 0.05)
+deb(box("d_pillow", (0.5, 0.32, 0.1), (0, 0, 0), M_PILLOW), 0.7, 2.6, 4.0, 0.3)
 deb(box("d_book", (0.22, 0.16, 0.03), (0, 0, 0), pbr("book", (0.15, 0.25, 0.55), 0.5)), -0.75, 0.9, 5.0, 0.6)
 DUCK = cyl("duck", 0.07, 0.08, (0, 0, 0), M_YELLOW, verts=20)
 cyl("duckhead", 0.045, 0.06, (0.04, 0, 0.08), M_YELLOW, parent=DUCK, verts=16)
@@ -540,6 +587,7 @@ CABF = [(box("c_shoe", (0.12, 0.26, 0.08), (0, 0, 0), pbr("shoe", (0.6, 0.15, 0.
 
 
 # ------------------------------------------------------------------ checks
+CUTS_NOTE = "10.27 = the cut inside S5c"
 CUTS = [2.04, 3.7, 4.75, 5.95, 7.3, 8.68, 9.55, 10.7, 12.3, 13.02]
 SUBJ = {0: [], 1: ["hero"], 2: ["hero"], 3: ["hero"], 4: ["hero"], 5: ["kid:head"], 6: ["hero:head"], 7: ["hero", "kid"],
         8: ["hero", "kid"], 9: ["hero", "kid"], 10: ["hero", "kid"]}
@@ -614,18 +662,23 @@ for o in (FOAM, FOAMC, LIP):
     o.parent = ROOT
 
 
+# only the frames this job renders (+ neighbours for motion blur) need keys: a preview builds in seconds, not a minute
+_want = [int(x) for x in ARGS["list"].split(",")] if ARGS.get("list") else range(int(ARGS.get("a", F0)), int(ARGS.get("b", NFR)) + 1)
+KF = range(F0 - 1, NFR) if ARGS.get("check") else sorted({g for f in _want for g in (f - 2, f - 1, f) if F0 - 1 <= g < NFR})
+
+
 def key_all(o, f, *paths):
     for p in paths: o.keyframe_insert(p, frame=f)
 
 
-for f in range(F0 - 1, NFR):
+for f in KF:
     t = TT[f]; fr = f + 1
     DOOR.rotation_euler = (0, 0, -math.radians(door_a(t))); key_all(DOOR, fr, "rotation_euler")
     for m, L, k in PANELS:
         v = lit(k, t)
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 4.0 * v
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=fr)
-        L.data.energy = 45.0 * v; L.data.keyframe_insert("energy", frame=fr)
+        L.data.energy = 26.0 * v; L.data.keyframe_insert("energy", frame=fr)
     for i, (m, L, y_) in enumerate(SCONCES):
         v = 0.0 if t > 2.3 + 0.25 * i else (1.0 if random.Random(i * 17 + fr).random() > 0.2 else 0.1)
         if i == 4 and 10.6 <= t <= 12.3: v = 1.0 if random.Random(fr * 3).random() > 0.5 else 0.0
@@ -633,12 +686,14 @@ for f in range(F0 - 1, NFR):
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=fr)
         L.data.energy = 10.0 * v; L.data.keyframe_insert("energy", frame=fr)
     for k, L in enumerate(ALARMS):
-        L.data.energy = 45.0 * max(0.0, math.sin(t * 2 * math.pi * 1.2 + k * 0.9)) ** 2; L.data.keyframe_insert("energy", frame=fr)
+        L.data.energy = 75.0 * max(0.0, math.sin(t * 2 * math.pi * 1.2 + k * 0.9)) ** 2; L.data.keyframe_insert("energy", frame=fr)
     M_ALARM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0 + 12.0 * max(0.0, math.sin(t * 2 * math.pi * 1.2)) ** 2
     M_ALARM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=fr)
     LIGHTNING.data.energy = 1100.0 if any(0 <= t - lt < 0.07 or 0.12 <= t - lt < 0.17 for lt in (7.42, 8.73, 10.05)) else 0.0
     LIGHTNING.data.keyframe_insert("energy", frame=fr)
     LAMP.data.energy = 0.0 if (7.9 < t < 8.05 or 9.4 < t < 9.5 or t > 10.3) else 35.0; LAMP.data.keyframe_insert("energy", frame=fr)
+    for m in (M_FLOOD,):
+        m.node_tree.nodes["foam"].inputs["W"].default_value = t * 0.35; m.node_tree.nodes["foam"].inputs["W"].keyframe_insert("default_value", frame=fr)
     for m in WATER_MATS:
         set_time(m, t * 0.7); m.node_tree.nodes["ripple"].inputs["W"].keyframe_insert("default_value", frame=fr)
     wl = W(t); FLOOD.location = (-1.45, (Y0 + YT) / 2 * CT, wl); key_all(FLOOD, fr, "location")
@@ -651,7 +706,7 @@ for f in range(F0 - 1, NFR):
     key_all(FOAM, fr, "location", "scale", "hide_render"); key_all(FOAMC, fr, "location", "hide_render"); key_all(LIP, fr, "location", "scale", "hide_render")
     for (o, x, d, ph, spn) in DEB:
         p = duck_pos(t) if o is DUCK else deb_pos(t, x, d, ph)
-        o.location = p + Vector((0, 0, 0.02))
+        o.location = p + Vector((0, 0, 0.02 if t < 13.02 or o is DUCK else -30))
         o.rotation_euler = ((math.pi / 2 if o.name == "d_case" else 0) - THETA + 0.08 * math.sin(t * 2.1 + ph),
                             0.08 * math.sin(t * 1.7 + ph), spn * t + ph)
         key_all(o, fr, "location", "rotation_euler")
@@ -660,13 +715,13 @@ for f in range(F0 - 1, NFR):
         o.rotation_euler = (-THETA, 0, 0.4 * x + 0.1 * math.sin(t * 0.9 + x)); key_all(o, fr, "location", "rotation_euler")
 
 # the suitcase on the floor (dry part of the slope): it slides, tumbling, toward them, then into the water
-SC_ = box("slider", (0.42, 0.24, 0.6), (0, 0, 0), M_CASE); SC_.parent = ROOT; SC_.rotation_mode = "XYZ"
-box("slider_handle", (0.2, 0.03, 0.04), (0, 0, 0.33), M_STEEL, parent=SC_)
-for f in range(F0 - 1, NFR):
+SC_ = suitcase("slider", M_CASE, M_STEEL, M_INK, box, cyl); SC_.parent = ROOT; SC_.rotation_mode = "XYZ"
+for f in KF:
     t = TT[f]; p = SUIT(t)
     vis = 10.55 <= t <= 12.4 and p.y > YE(t) - 0.6
     SC_.location = p + Vector((0, 0, 0.17)); SC_.rotation_euler = (math.pi / 2 - 0.25 * math.sin(t * 9), 0, 0.3 * math.sin(t * 5))
-    SC_.hide_render = not vis; key_all(SC_, f + 1, "location", "rotation_euler", "hide_render")
+    key_all(SC_, f + 1, "location", "rotation_euler")
+    for c_ in SC_.children: c_.hide_render = not vis; c_.keyframe_insert("hide_render", frame=f + 1)
 
 # ------------------------------------------------------------------ splashes (world space: they fall with real gravity)
 SPLASH = []
@@ -733,7 +788,9 @@ def cam_at(t):
         return tuple(p), tuple(Vector((-1.15, 0.42, 1.15 - 0.1 * u))), 16 + 4 * u, math.radians(-2)
     if s == 7:      # S5c: across the cabin: the leap, the catch, he turns to go
         w = ease((t - 9.9) / 0.6)
-        return (-2.3 + 0.15 * w, -1.18, 1.22), (-2.35 + 0.45 * w, 0.55, 1.05), 12.5, 0.0
+        if t < 10.27:                                       # his face, flying at us over the hero's shoulder
+            v = ease((t - 9.55) / 0.72); return (-2.45 + 0.12 * v, -1.14, 1.3), (-2.5 + 0.18 * v, 0.55, 1.12), 13, math.radians(-3)
+        return (-1.9, 1.9, 1.3), (-1.8 + 0.3 * w, 0.2, 1.05), 15, math.radians(3)        # impact: the hero's face
     if s == 8:      # S6: just above the water behind them (we are the water): the kid's face over his shoulder, the suitcase
         m = (hero.root(t) + kid.root(t)) / 2; y = m.y - 2.9
         z = max(0.62, (W(t) + 0.2 - y * ST) / CT)
@@ -744,11 +801,11 @@ def cam_at(t):
     # S7b: from the water, riding it: the wave stops one step below them; the duck
     u = ease((t - 13.02) / (T_END - 13.02)); y = 7.0 + 0.35 * u
     z = (W(t) + 0.2 - y * ST) / CT + 0.025 * math.sin(t * 2.2)
-    return (0.35, y, z), (0.08, LAND.y - 0.2, LAND.z + 0.45 + 0.15 * u), 15 + 4 * u, math.radians(2 * math.sin(t * 1.4))
+    return (0.42, y, z), (0.3, LAND.y - 0.2, LAND.z + 0.45 + 0.15 * u), 15 + 3 * u, math.radians(2 * math.sin(t * 1.4))
 
 
 cam = camera((0, -3, 1), (0, 0, 1), 18)
-for f in range(F0 - 1, NFR):
+for f in KF:
     pos, look, lens, roll = cam_at(TT[f])
     aim(cam, tuple(S2W(pos)), tuple(S2W(look)), lens, roll=roll)
     cam.keyframe_insert("location", frame=f + 1); cam.keyframe_insert("rotation_euler", frame=f + 1)
@@ -757,7 +814,7 @@ for fc in (cam.animation_data.action.fcurves if cam.animation_data else []):
     for kp in fc.keyframe_points:
         kp.interpolation = "CONSTANT"
 
-for f in range(F0 - 1, NFR):
+for f in KF:
     t = TT[f]; cpos = S2W(cam_at(t)[0])
     for item in SPLASH:
         o, t0, at, v0, life = item
@@ -775,6 +832,9 @@ for f in range(F0 - 1, NFR):
         o.hide_render = not vis
         o.keyframe_insert("location", frame=f + 1); o.keyframe_insert("scale", frame=f + 1); o.keyframe_insert("hide_render", frame=f + 1)
         if not isinstance(v0, tuple): o.keyframe_insert("rotation_quaternion", frame=f + 1)
+
+
+HAZE = lens_fx(sc)
 
 
 def crop_report():
@@ -813,6 +873,7 @@ if ARGS.get("dbg"):
 FA, FB = int(ARGS.get("a", F0)), int(ARGS.get("b", NFR))
 for f in ([int(x) for x in ARGS["list"].split(",")] if ARGS.get("list") else range(FA, FB + 1)):
     sc.frame_set(f)
+    HAZE.inputs[2].default_value = (0.02, 0.045, 0.06, 1) if 7.3 <= TT[f - 1] < 8.68 or 9.55 <= TT[f - 1] < 10.7 else (0.075, 0.022, 0.02, 1)
     sc.render.filepath = os.path.join(A["out"], f"b_{f:04d}.png")
     bpy.ops.render.render(write_still=True)
     print("frame", f, flush=True)
