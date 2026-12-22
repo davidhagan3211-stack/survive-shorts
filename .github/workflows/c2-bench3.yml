@@ -32,6 +32,7 @@ jobs:
           c, ce = r.get("chunk", 12), r.get("ext_chunk", 5)
           jobs = [] if r.get("ext_run") or r.get("frames_run") else [{"k": "ext", "a": a, "b": min(49, a + ce - 1)} for a in range(1, 50, ce)]
           jobs += [{"k": "int", "a": a, "b": min(360, a + c - 1)} for a in range(50, 361, c)] if not r.get("frames_run") else []
+          jobs += [{"k": "int", "a": x, "b": min(b, x + c - 1)} for a, b in r.get("redo", []) for x in range(a, b + 1, c)]   # frames_run + redo: only these are rendered
           print("matrix=" + json.dumps({"include": jobs})); print("n=%d" % len(jobs))      # frames_run: edit/send only
           P
       - name: Face textures (the approved stickfig.js face drawing)
@@ -126,9 +127,10 @@ jobs:
           mkdir -p frames out work/ep
           EXT=$(python3 -c "import json;print(json.load(open('$Q')).get('ext_run') or '')")   # finished exterior frames, reused
           FR=$(python3 -c "import json;print(json.load(open('$Q')).get('frames_run') or '')")
-          mkdir -p dl; if [ -n "$FR" ]; then gh run download "$FR" -p "b3frames-int-*" -D dl; fi
+          mkdir -p dl; if [ -n "$FR" ]; then gh run download "$FR" -p "b3frames-int-*" -D old; fi
           if [ -n "$EXT" ]; then gh run download "$EXT" -p "b3frames-ext-*" -D dl; fi
-          find dl -name 's[12]_*.png' -exec mv {} frames/ \;
+          mkdir -p old; find old -name 's[12]_*.png' -exec mv {} frames/ \;
+          find dl -name 's[12]_*.png' -exec mv {} frames/ \;            # redone frames replace the old ones
           python3 - <<'P'
           import glob                                     # an animatic (res < 1) is scaled up for the edit
           from PIL import Image

@@ -52,7 +52,7 @@ for x in words:
 spans = []
 for i, c in enumerate(chunks):
     t0 = c[0]["s"] - 0.04
-    t1 = min(c[-1]["e"] + 0.22, chunks[i + 1][0]["s"] - 0.02) if i + 1 < len(chunks) else c[-1]["e"] + 0.4
+    t1 = min(c[-1]["e"] + 0.22, chunks[i + 1][0]["s"] - 0.04) if i + 1 < len(chunks) else c[-1]["e"] + 0.4
     spans.append((t0, t1, [w["w"].strip(".,!?") for w in c]))
 
 
