@@ -1,0 +1,174 @@
+{
+ "_doc": "Pinned, licence-checked sounds (picked by runs 50940840923 + 50943133288). audio.py downloads these pages directly; anything not pinned is searched.",
+ "sfx": {
+  "alarm": {
+   "id": "alarm",
+   "title": "Space Ship Alarm or Alarm Clock",
+   "creator": "Beetlemuse",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Beetlemuse/sounds/502488",
+   "seconds": 39.43,
+   "query": "ship alarm",
+   "credit": "\"Space Ship Alarm or Alarm Clock\" by Beetlemuse (https://freesound.org/people/Beetlemuse/sounds/502488), CC0 1.0"
+  },
+  "clunk": {
+   "id": "clunk",
+   "title": "thud bassy slam.aiff",
+   "creator": "kyles",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/kyles/sounds/51817",
+   "seconds": 2.04,
+   "query": "thud",
+   "credit": "\"thud bassy slam.aiff\" by kyles (https://freesound.org/people/kyles/sounds/51817), CC0 1.0"
+  },
+  "crash": {
+   "id": "crash",
+   "title": "Deep Atmospheric Wave Crash",
+   "creator": "Beast_Toil",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Beast_Toil/sounds/249414",
+   "seconds": 9.29,
+   "query": "wave crash",
+   "credit": "\"Deep Atmospheric Wave Crash\" by Beast_Toil (https://freesound.org/people/Beast_Toil/sounds/249414), CC0 1.0"
+  },
+  "creak": {
+   "id": "creak",
+   "title": "Ship Creaking-24b.wav",
+   "creator": "glitterglass",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/glitterglass/sounds/420467",
+   "seconds": 20.03,
+   "query": "ship creak",
+   "credit": "\"Ship Creaking-24b.wav\" by glitterglass (https://freesound.org/people/glitterglass/sounds/420467), CC0 1.0"
+  },
+  "cry": {
+   "id": "cry",
+   "title": "child crying in airport lobby.wav",
+   "creator": "chimerical",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/chimerical/sounds/110210",
+   "seconds": 40.94,
+   "query": "child crying",
+   "credit": "\"child crying in airport lobby.wav\" by chimerical (https://freesound.org/people/chimerical/sounds/110210), CC0 1.0"
+  },
+  "music_tense": {
+   "id": "music_tense",
+   "title": "Suspense and Tension-stem-8-1 min",
+   "creator": "3minutetunes",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "page": "https://www.jamendo.com/track/1172856",
+   "seconds": 65.0,
+   "query": "suspense",
+   "credit": "\"Suspense and Tension-stem-8-1 min\" by 3minutetunes (https://www.jamendo.com/track/1172856), CC BY 3.0"
+  },
+  "shiphorn": {
+   "id": "shiphorn",
+   "title": "Cruise Ship Horn, 3x",
+   "creator": "Kinoton",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Kinoton/sounds/352374",
+   "seconds": 28.0,
+   "query": "ship horn",
+   "credit": "\"Cruise Ship Horn, 3x\" by Kinoton (https://freesound.org/people/Kinoton/sounds/352374), CC0 1.0"
+  },
+  "slam": {
+   "id": "slam",
+   "title": "Door slam 1.wav",
+   "creator": "bennstir",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://freesound.org/people/bennstir/sounds/80928",
+   "seconds": 1.3,
+   "query": "door slam",
+   "credit": "\"Door slam 1.wav\" by bennstir (https://freesound.org/people/bennstir/sounds/80928), CC BY 4.0"
+  },
+  "slide": {
+   "id": "slide",
+   "title": "Rolling suitcase 2",
+   "creator": "Aurelon",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/Aurelon/sounds/423705",
+   "seconds": 4.83,
+   "query": "suitcase",
+   "credit": "\"Rolling suitcase 2\" by Aurelon (https://freesound.org/people/Aurelon/sounds/423705), CC0 1.0"
+  },
+  "slosh": {
+   "id": "slosh",
+   "title": "Water slosh spashing-9.wav",
+   "creator": "AGFX",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "page": "https://freesound.org/people/AGFX/sounds/20439",
+   "seconds": 3.38,
+   "query": "water slosh",
+   "credit": "\"Water slosh spashing-9.wav\" by AGFX (https://freesound.org/people/AGFX/sounds/20439), CC BY 4.0"
+  },
+  "spark": {
+   "id": "spark",
+   "title": "Nl-zap weg.ogg",
+   "creator": "Marcel coenders",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Nl-zap_weg.ogg",
+   "seconds": 1.35,
+   "query": "zap",
+   "source": "Wikimedia Commons",
+   "credit": "\"Nl-zap weg.ogg\" by Marcel coenders (https://commons.wikimedia.org/wiki/File:Nl-zap_weg.ogg), CC0"
+  },
+  "splash": {
+   "id": "splash",
+   "title": "Emptying syringe in water slow.ogg",
+   "creator": "ezwa",
+   "licence": "Public domain",
+   "licence_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg",
+   "seconds": 1.38,
+   "query": "water splash",
+   "source": "Wikimedia Commons",
+   "credit": "\"Emptying syringe in water slow.ogg\" by ezwa (https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg), Public domain"
+  },
+  "squeak": {
+   "id": "squeak",
+   "title": "Stair squeak (Gravity Sound).wav",
+   "creator": "Gravity Sound",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Stair_squeak_(Gravity_Sound).wav",
+   "seconds": 4.0,
+   "query": "squeak",
+   "source": "Wikimedia Commons",
+   "credit": "\"Stair squeak (Gravity Sound).wav\" by Gravity Sound (https://commons.wikimedia.org/wiki/File:Stair_squeak_(Gravity_Sound).wav), CC BY 4.0"
+  },
+  "water_pour": {
+   "id": "water_pour",
+   "title": "Pouring water bottles.ogg",
+   "creator": "stephan",
+   "licence": "Public domain",
+   "licence_url": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Pouring_water_bottles.ogg",
+   "seconds": 19.33,
+   "query": "water pouring",
+   "source": "Wikimedia Commons",
+   "credit": "\"Pouring water bottles.ogg\" by stephan (https://commons.wikimedia.org/wiki/File:Pouring_water_bottles.ogg), Public domain"
+  },
+  "storm_sea": {
+   "id": "storm_sea",
+   "title": "Big waves breaking and splashing against groyne",
+   "creator": "chris_dagorne",
+   "licence": "CC0 1.0",
+   "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://freesound.org/people/chris_dagorne/sounds/426075",
+   "seconds": 233.09,
+   "query": "ocean storm",
+   "credit": "\"Big waves breaking and splashing against groyne\" by chris_dagorne (https://freesound.org/people/chris_dagorne/sounds/426075), CC0 1.0"
+  }
+ }
+}

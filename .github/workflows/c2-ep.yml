@@ -1,0 +1,153 @@
+# Stick Happens, the COMPLETE sinking ship episode (owner, 2026-12-22): shot chunks on free runners, reused between runs, then
+# narrator + licensed sound + captions -> MP4. Nothing public; Telegram only when request.json says send. $0.
+name: c2-ep
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/rig3d/ep/request.json"]
+permissions:
+  contents: read
+  actions: read
+env:
+  BLENDER: "4.5.17"
+  R: channel2/stickman/rig3d
+  Q: channel2/stickman/rig3d/ep/request.json
+  SHIP: channel2/stickman/hybrid/episodes/sinking_ship_ep001/blender
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      n: ${{ steps.m.outputs.n }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        run: python3 $R/ep/segs.py matrix $Q >> "$GITHUB_OUTPUT"
+      - name: Face textures (the approved stickfig.js face drawing)
+        run: |
+          npm i --no-save playwright@1.49.1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          node $R/faces.mjs faces
+      - uses: actions/upload-artifact@v4
+        with: {name: faces, path: faces/, retention-days: 7}
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.n != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 14           # 20 concurrent jobs per account: the other channels' production always has free runners
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with: {name: faces, path: faces}
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-${{ env.BLENDER }}
+      - name: Blender
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq libgl1 libegl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+          if [ ! -x ~/blender/blender ]; then
+            v=${BLENDER%.*}
+            f="Blender$v/blender-$BLENDER-linux-x64.tar.xz"
+            for m in https://mirrors.ocf.berkeley.edu/blender/release https://ftp.nluug.nl/pub/graphics/blender/release \
+                     https://mirror.clarkson.edu/blender/release https://download.blender.org/release; do
+              for try in 1 2; do
+                curl -fsSL --retry 3 -A "Mozilla/5.0" -o /tmp/b.tar.xz "$m/$f" && xz -t /tmp/b.tar.xz && break 2
+                echo "mirror $m failed"; sleep $((RANDOM % 10 + 3))
+              done
+            done
+            tar -xJf /tmp/b.tar.xz -C ~ && rm /tmp/b.tar.xz
+            mv ~/blender-$BLENDER-linux-x64 ~/blender
+          fi
+      - name: Render ${{ matrix.k }} ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          set -euo pipefail
+          g() { python3 -c "import json;print(json.load(open('$Q'))['$1'])"; }
+          s=$(date +%s); mkdir -p frames tmp; K=${{ matrix.k }}; A=${{ matrix.a }}; B=${{ matrix.b }}; F='^(frame|done|Error|Traceback)|rror'
+          if [ $K = ship ]; then
+            F0=$(python3 -c "import sys;sys.path.insert(0,'$R/ep');import segs;print(segs.SHIP[0])")
+            for f in $(seq $A $B); do
+              ~/blender/blender -b -noaudio -P $SHIP/ship.py -- --view stern --anim 1 --frame $((f - F0 + 1)) --list 12 --trim 26 --sink 5 \
+                --flicker 1 --out tmp --res $(g res) --samples $(g ship_samples) 2>&1 | grep -E "$F" | tail -2
+              mv tmp/s2_$(printf %04d $((f - F0 + 1))).png frames/p_$(printf %04d $f).png
+            done
+          else
+            P="ep.py -- --scene $K"; [ $K = mid ] && P="bench3.py -- --warp 1"
+            ~/blender/blender -b -noaudio -P $R/$P --a $A --b $B --out tmp --faces faces --res $(g res) --samples $(g samples) 2>&1 | grep -E "$F" | tail -12
+            mv tmp/e_*.png frames/
+          fi
+          echo "took $(( $(date +%s) - s )) s"; N=$(ls frames | wc -l); echo "$N frames"; [ $N = $((B - A + 1)) ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: epf-${{ matrix.k }}-${{ matrix.a }}
+          path: frames/
+          retention-days: 21
+
+  edit:
+    needs: [plan, render]
+    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SFX_PINS: channel2/stickman/rig3d/ep/sounds.json
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          pip install -q --break-system-packages pillow numpy
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - name: Frames + narration + licensed sound + captions
+        run: |
+          set -euo pipefail
+          g() { python3 -c "import json;v=json.load(open('$Q')).get('$1');print(*(v if isinstance(v,list) else [v or '']))"; }
+          mkdir -p out work/ep dl/ext dl/new; D="dl/ext"
+          gh run download $(g ext_run) -p "b3frames-ext-*" -D dl/ext
+          for r in $(g runs); do gh run download $r -p "epf-*" -D dl/$r; D="$D dl/$r"; done
+          [ "${{ needs.render.result }}" = success ] && gh run download ${{ github.run_id }} -p "epf-*" -D dl/new
+          python3 $R/ep/segs.py assemble $D dl/new frames
+          gh run download $(g voice_run) -n ep-voice -D voice
+          ffmpeg -v error -y -i voice/vo.mp3 -af "adelay=120|120" -c:a libmp3lame -q:a 2 work/ep/vo.mp3
+          python3 -c "
+          import json; w = json.load(open('voice/words.json'))
+          for x in w: x['s'] += 0.12; x['e'] += 0.12
+          json.dump(w, open('work/words.json', 'w'))"
+          python3 $R/ep/audio_tl.py work/ep/shots.json out/timeline.json
+          AR=$(g audio_run)
+          if [ -n "$AR" ]; then gh run download $AR -n episode -D prev; cp prev/audio.wav out/; cp prev/sfx.json work/
+          else python3 channel2/stickman/hybrid/audio.py fetch work/ep work; python3 channel2/stickman/hybrid/audio.py mix work/ep work out; fi
+          END=$(python3 -c "import json;print(json.load(open('out/timeline.json'))['end'])")
+          python3 $SHIP/edit.py frames work/words.json out/audio.wav out/episode.mp4 --end $END --maxrate 5M \
+            --keys exploded,sinking,crazy,wait,chin,dying,slip,screaming,uphill,chained,rising,duck,out,dive,black,freezing,light,nothing,again,storm,lifeboat,hand,mum
+          ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration,size -of compact out/episode.mp4
+          cp work/sfx.json out/; [ -d work/sfx ] && mkdir -p out/sfx && cp work/sfx/*.wav out/sfx/ || true; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: episode, path: out/, retention-days: 30}
+      - name: Send privately to the owner's Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ CHANNEL 2"
+        run: |
+          python3 - <<'P'
+          import json, subprocess
+          r = json.load(open("${{ env.Q }}"))
+          if not r.get("send"):
+              print("send off"); raise SystemExit(0)
+          s = json.load(open("out/sfx.json"))
+          credits = "\n".join(f'- {v.get("credit", v.get("title", ""))}' for k, v in s.get("sfx", {}).items())
+          miss = ", ".join(s.get("missing", [])) or "none"
+          subprocess.run(["python3", "studio/ci/notify.py", "text", r["message"]], check=False)
+          cr = ("Licensed sound + music (CC0/CC BY):\n" + (credits or "none") + f"\nNot found (left out): {miss}"
+                "\nShip model: \"Cruise Ship\" by farhad.Guli, CC BY 4.0")
+          for i in range(0, len(cr), 3500):
+              subprocess.run(["python3", "studio/ci/notify.py", "text", cr[i:i + 3500]], check=False)
+          subprocess.run(["python3", "studio/ci/notify.py", "file", "video", "out/episode.mp4", r.get("caption", "")], check=False)
+          P

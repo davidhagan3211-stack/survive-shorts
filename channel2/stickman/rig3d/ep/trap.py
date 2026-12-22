@@ -14,7 +14,7 @@ box("ld_floor", (Wd, YT - YB, TOP), (0, (YB + YT) / 2, TOP / 2), M_STAIR, ROOT);
 box("ld_sign", (0.9, 0.04, 0.28), (0, YT - 0.1, TOP + 2.25), pbr("dsign2", (0.05, 0.1, 0.35), 0.4), ROOT); text("DECK 6", (0, YT - 0.13, TOP + 2.25), 0.15, pbr("dtext2", (0.95, 0.95, 0.9), 0.4, emit=(1, 1, 0.95), estr=2), ROOT, rot=(math.pi / 2, 0, 0))
 # the chained door: two leaves, a chain in loops, a padlock; behind the wired glass a far, cold light (air is right there)
 hide("deckdoor"); DY = YT - 0.08; M_DD = pbr("ddoor2", (0.34, 0.38, 0.42), 0.4, metal=0.6)
-RATTLE = S(empty("rattle", (0, DY, TOP)))
+RATTLE = empty("rattle", (0, DY, TOP), parent=ROOT)
 for sx in (-1, 1):
     bevel(box("dleaf", (0.47, 0.05, 1.98), (sx * 0.24, 0, 1.0), M_DD, RATTLE), 0.01, 2); box("dglass", (0.2, 0.056, 0.42), (sx * 0.24, 0, 1.45), pbr("dglass", (0.1, 0.2, 0.28), 0.1, emit=(0.35, 0.6, 0.9), estr=1.4), RATTLE)
     cyl("dbar", 0.02, 0.5, (sx * 0.09, -0.07, 1.02), M_STEEL, parent=RATTLE, verts=16)
@@ -45,7 +45,7 @@ def make_duck(name="RD", k=1.0, parent=None):
     e = empty(name, (0, 0, 0), parent=parent)
     def ball(r, loc, sc_, m):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=28, ring_count=16, radius=r * k, location=[c * k for c in loc]); o = bpy.context.object; o.scale = sc_; o.data.materials.append(m); bpy.ops.object.shade_smooth(); o.parent = e; return o
-    beak = pbr("beak2", (0.95, 0.36, 0.03), 0.35, coat=0.5); dy = pbr("duckY", (0.98, 0.72, 0.02), 0.3, coat=0.7)
+    beak = pbr("beak2", (0.95, 0.36, 0.03), 0.35, coat=0.5); dy = pbr("duckY", (1.0, 0.66, 0.01), 0.3, coat=0.7, emit=(1.0, 0.5, 0.0), estr=0.14)
     ball(0.085, (0, 0, 0.035), (1.25, 0.95, 0.8), dy); ball(0.055, (0.07, 0, 0.125), (1, 1, 1), dy); ball(0.03, (0.125, 0, 0.118), (1.1, 0.95, 0.4), beak); ball(0.04, (-0.1, 0, 0.075), (1.1, 0.7, 0.6), dy)
     for s in (-1, 1): ball(0.011, (0.108, s * 0.03, 0.142), (1, 1, 1), M_INK); ball(0.05, (-0.02, s * 0.072, 0.05), (1.1, 0.35, 0.6), dy)
     return e
@@ -62,7 +62,7 @@ def duck_ship(t):
 n, (hero, kid) = actors(T0, SCENE_END, "HERO", "KID")
 LZ = TOP; HP = (-0.2, YT - 0.55); KP = (-0.72, YT - 1.0)
 hero.path([(T0, *HP, LZ), (C_RISE + 0.1, *HP, LZ), (C_RISE + 0.7, 0.36, YT - 0.4, LZ), (C_PULL + 1.2, 0.36, YT - 0.4, LZ), (C_FOLLOW, 0.1, YT - 0.42, LZ), (C_FOLLOW + 0.9, -0.3, HY + 0.08, LZ), (C_BREATH, -0.5, HY + 0.06, LZ), (C_SINK, -0.52, HY + 0.06, LZ + 0.05), (SCENE_END, -0.72, HY + 0.04, LZ - 0.95)])
-kid.path([(T0, *KP, LZ), (C_RISE + 0.2, *KP, LZ), (C_RISE + 0.7, -0.34, YT - 0.42, LZ), (C_DRIFT + 0.2, -0.34, YT - 0.42, LZ + 0.04), (C_DRIFT + 0.9, -0.2, YT - 0.6, LZ + 0.1), (C_PULL, -0.06, YT - 0.42, LZ + 0.2), (C_FOLLOW - 0.15, -0.1, YT - 0.45, LZ + 0.32), (C_FOLLOW + 0.3, 0.5, YT - 0.45, LZ + 0.5), (C_FOLLOW + 0.9, 0.08, HY + 0.12, LZ + 0.52), (C_BREATH, -0.12, HY + 0.1, LZ + 0.52), (C_SINK, -0.14, HY + 0.1, LZ + 0.57), (SCENE_END, -0.34, HY + 0.08, LZ - 0.45)])
+kid.path([(T0, *KP, LZ), (C_RISE + 0.2, *KP, LZ), (C_RISE + 0.7, -0.34, YT - 0.42, LZ), (C_DRIFT + 0.2, -0.34, YT - 0.42, LZ + 0.04), (C_DRIFT + 0.9, -0.2, YT - 0.6, LZ + 0.1), (C_PULL, -0.06, YT - 0.42, LZ + 0.2), (C_FOLLOW - 0.15, -0.1, YT - 0.45, LZ + 0.32), (C_FOLLOW + 0.3, 0.5, YT - 0.45, LZ + 0.5), (C_FOLLOW + 0.9, 0.24, HY + 0.12, LZ + 0.5), (C_BREATH, 0.05, HY + 0.1, LZ + 0.48), (C_SINK, 0.03, HY + 0.1, LZ + 0.53), (SCENE_END, -0.17, HY + 0.08, LZ - 0.45)])
 hero.face_dir([(T0, 180), (C_RISE - 0.15, 180), (C_RISE + 0.45, 355), (C_PULL + 0.9, 355), (C_PULL + 1.4, 320), (C_FOLLOW + 0.2, 290), (C_BREATH - 0.1, 275), (C_BREATH + 0.2, 330), (C_SINK, 330), (SCENE_END, 280)]); hero.face_lock = [(T0, SCENE_END)]
 kid.face_dir([(T0, 60), (C_RISE, 40), (C_RISE + 0.5, 10), (C_DRIFT, 10), (C_DRIFT + 0.5, 340), (C_FOLLOW, 320), (C_BREATH - 0.1, 285), (C_BREATH + 0.2, 335), (C_SINK, 335), (SCENE_END, 280)]); kid.face_lock = [(T0, SCENE_END)]
 hero.hips([(T0, 0.04, 8), (T0 + 0.25, 0.1, -20), (T0 + 0.5, 0.03, 12), (T0 + 0.75, 0.12, -24), (T0 + 1.0, 0.03, 12), (T0 + 1.3, 0.12, -22), (C_RISE - 0.1, 0.02, 4), (C_RISE + 0.4, 0.0, -6), (C_DUCK, 0.0, -4), (C_DRIFT + 0.6, 0.0, 6), (C_PULL + 0.5, 0.04, 10), (C_PULL + 1.1, 0.0, 0), (C_FOLLOW + 0.4, 0.04, 16), (C_BREATH, 0.0, 8), (C_SINK - 0.1, -0.03, -10), (C_SINK + 0.12, 0, 30), (SCENE_END, 0, 60)])
@@ -82,7 +82,7 @@ kid.hand("R", C_DRIFT + 0.2, C_PULL - 0.1, lambda t: tuple(nk(kid, t) + (duck_sh
 kid.hand("L", C_RISE + 0.6, C_FOLLOW, lambda t: tuple(hero.root(t) + Vector((-0.12, -0.08, hero.hip0 + 0.1))), blend=0.2)                                             # holding on to his shirt
 for s, nm in ((1, "L"), (-1, "R")): kid.hand(nm, C_FOLLOW + 0.25, SCENE_END, (lambda s: lambda t: tuple(nk(hero, t) + Vector((0.02, 0.08 * s, 0.02))))(s), blend=0.15)
 kid.look(T0, C_RISE - 0.3, lambda t: (0, DY, TOP + 0.95)); kid.look(C_RISE - 0.1, C_DUCK + 0.2, lambda t: (0.1, LY - 0.9, TOP - 0.4)); hero.look(C_RISE + 0.35, C_DUCK + 0.2, lambda t: (0.1, LY - 0.9, TOP - 0.5))
-for c in (hero, kid): c.look(C_DUCK + 0.45, C_FOLLOW + 0.3, lambda t: tuple(duck_ship(t))); c.look(C_FOLLOW + 0.6, C_BREATH - 0.1, lambda t: (HX, HY, HZ)); c.look(C_BREATH + 0.1, C_SINK, lambda t: (-0.2, LY - 0.4, TOP + 1.35))
+for c in (hero, kid): c.look(C_DUCK + 0.45, C_FOLLOW + 0.3, lambda t: tuple(duck_ship(t))); c.look(C_FOLLOW + 0.4, C_BREATH - 0.1, lambda t: (HX + 0.1, HY - 0.75, HZ + 0.35)); c.look(C_BREATH + 0.1, C_SINK, lambda t: (-0.2, LY - 0.4, TOP + 1.35))
 solve([hero, kid], T0, n)
 
 # --- water
@@ -96,7 +96,7 @@ SP.burst(C_SINK + 0.1, 900, (-0.5, S2W((0, HY, 0)).y, lvl(C_SINK) + 0.02), (0, 0
 LEAK = [Spray(f"leak{k}", M_LIQ, seed=20 + k, floor=lambda x, y, t: np.full_like(x, lvl(t)), fat=0.8) for k in range(1)]
 LEAK[0].jet(T0 - 0.5, SCENE_END, 2600, tuple(S2W((0.98, LY - 1.9, 2.9))), (-1.6, 0.2, 0.2), (0.22, 0.15, 0.15), 0.0035, (0.01, 0.12, 0.02), life=1.0)      # a seam in the wall has opened
 FLO = [Float(bevel(box("t_jacket", (0.42, 0.34, 0.13), (0, 0, 0), M_ORANGE), 0.05), 0.6, ys1 - 2.6, spin=0.2, drift=(0, 0.16), ph=1), Float(box("t_book", (0.22, 0.16, 0.03), (0, 0, 0), pbr("bk", (0.15, 0.25, 0.55), 0.5)), -0.5, ys1 - 2.2, spin=0.5, drift=(0.02, 0.12), ph=2),
-       Float(suitcase("t_case", M_CASE, M_STEEL, M_INK, box, cyl), 0.35, ys1 - 3.4, -0.02, (math.pi / 2, 0, 0.6), 0.1, (0, 0.14), 3.0), Float(cyl("t_bottle", 0.035, 0.24, (0, 0, 0), pbr("botl", (0.1, 0.4, 0.2), 0.1, trans=0.6), verts=16), -0.8, ys1 - 1.9, rot=(math.pi / 2, 0, 0), spin=0.7, drift=(0.03, 0.08), ph=4)]
+       Float(suitcase("t_case", M_CASE, M_STEEL, M_INK, box, cyl), 0.35, ys1 - 4.3, -0.02, (math.pi / 2, 0, 0.6), 0.1, (0, 0.14), 3.0), Float(cyl("t_bottle", 0.035, 0.24, (0, 0, 0), pbr("botl", (0.1, 0.4, 0.2), 0.1, trans=0.6), verts=16), -0.8, ys1 - 1.9, rot=(math.pi / 2, 0, 0), spin=0.7, drift=(0.03, 0.08), ph=4)]
 
 
 def step(t):
@@ -127,8 +127,8 @@ WZ = lambda t, y: (lvl(t) - y * ST) / CT                             # ship z of
 shot(T0, lambda t, u: (Vector((0.93, YT - 1.3, TOP + 1.3 - 0.08 * u)) + hh(t, 0.014), (-0.08, YT - 0.3, TOP + 1.05), 16 + 6 * u, 7 - 3 * u))                                       # his whole weight on the chain, the kid watching
 shot(C_RISE, lambda t, u: ((0.5, LY - 1.75 + 0.25 * u, 3.75), (0.0, YT - 1.25, TOP + 0.1), 14.5 + 1.5 * u, 6 - 3 * u))                                               # from above the stairs: the steps vanish under them
 shot(C_DUCK, lambda t, u: ((0.5 - 0.1 * u, LY - 1.3 + 0.12 * u, WZ(t, LY - 1.3) + 0.15), (-0.02, YT - 0.5, TOP + 0.72), 18 + 1.5 * u, 3 + 2 * u))                      # the duck's eye level: the toy big, them small behind it
-shot(C_DRIFT, lambda t, u: ((1.0, HY - 0.1, TOP + 1.3), (-0.75, HY + 0.02, TOP + 0.36), 13.5 + 1.5 * u, -5))                                                          # side on: it slides away from the small hand toward the black hole
+shot(C_DRIFT, lambda t, u: ((1.02, HY - 0.45, TOP + 1.35), (-0.5, HY + 0.22, TOP + 0.5), 12.5 + 1.2 * u, -5))                                                          # side on: it slides away from the small hand toward the black hole
 shot(C_PULL, lambda t, u: ((HX + 0.1, HY - 0.16, TOP + 0.8), (0.3, YT - 0.42, TOP + 0.86), 13.5 + 3.5 * u, 6 - 4 * u))                                                 # from the mouth of the hatch: the duck comes at us, he understands
-shot(C_FOLLOW, lambda t, u: ((0.0 - 0.15 * u, LY - 0.75, WZ(t, LY - 0.75) + 0.3), (-0.22 - 0.15 * u, HY + 0.1, TOP + 1.12), 17, 4))                                       # low in profile: chest deep, the kid on his back
-shot(C_BREATH, lambda t, u: ((-0.12, LY - 0.35, WZ(t, LY - 0.35) + 0.2), (-0.38, HY + 0.08, TOP + 1.3 - 0.25 * ease((t - C_SINK) / 0.3)), 21 + 4 * u, -4))                  # two faces, one breath, gone
+shot(C_FOLLOW, lambda t, u: ((0.0 - 0.15 * u, LY - 0.75, WZ(t, LY - 0.75) + 0.3), (-0.1 - 0.15 * u, HY + 0.1, TOP + 1.08), 15, 4))                                       # low in profile: chest deep, the kid on his back
+shot(C_BREATH, lambda t, u: ((-0.12, LY - 0.35, WZ(t, LY - 0.35) + 0.2), (-0.14, HY + 0.08, TOP + 1.2 - 0.25 * ease((t - C_SINK) / 0.3)), 13.2 + 2 * u, -4))                  # two faces, one breath, gone
 run(step, T0)

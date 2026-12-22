@@ -104,20 +104,20 @@ def upd(t):
     for seg, ph in CAB_: seg.rotation_euler = (0.13 * math.sin(t * 1.7 + ph), 0.16 + 0.13 * math.sin(t * 1.3 + ph), 0)
     for o, p, w in DEBR: o.location = (p[0] + 0.12 * (t - T0), p[1] + 0.05 * math.sin(t + p[0]), p[2] + 0.05 * math.sin(t * 0.8 + p[0])); o.rotation_euler = (w * t, 0.6 * w * t, p[0])
     x = DX(t); DK.location = (x, -0.12 + 0.1 * math.sin(t * 1.9), HHt - 0.27 + 0.03 * math.sin(t * 6) - (0.35 * LIE(t) if t < K2 else 0.3)); DK.rotation_euler = (0.25 * math.sin(t * 2.3), -0.2 + 0.2 * math.sin(t * 3.1), 0.35 * math.sin(t * 1.4))
-    if t > K2 + 0.1: DK.location.x = U1 - 0.28 + 2.6 * (t - K2 - 0.1)
+    if t > K2 + 0.1: DK.location.x = U1 - 0.28 + 1.0 * (t - K2 - 0.1)
     j = sum(0.02 * math.exp(-9 * (t - K)) * math.sin((t - K) * 70) for K in (K1, K2) if t >= K); HAT.location = (U1 + j, 0.62, 0); HAT.rotation_euler = (0, 0, -math.radians(open_a(t)))
-    o = clamp01((t - K2) / 0.25); OUT.data.energy = 10 + 130 * o; CRACK.data.energy = 8 * (0.8 + 0.2 * math.sin(t * 5)) * (1 + 1.5 * o); M_GLOW.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
+    o = clamp01((t - K2) / 0.25); OUT.data.energy = 10 + 75 * o; CRACK.data.energy = 8 * (0.8 + 0.2 * math.sin(t * 5)) * (1 + 1.5 * o); M_GLOW.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
     dark = clamp01((t - C_BLACK + 0.3) / 0.6) * (1 - 0.6 * clamp01((t - C_LIGHT) / 1.0)); r = random.Random(int(t * 24)).random()
-    KEYL.location = (hx(t) + 0.4, -0.6, 0.62); KEYL.data.energy = 9 - 5.5 * dark; BACK.data.energy = 34 * (1 - dark) + 2; EMG.data.energy = 16 * max(0, math.sin(t * 4.2)) ** 3 * (0 if r > 0.8 else 1)
+    KEYL.location = (hx(t) + 0.4, -0.6, 0.62); KEYL.data.energy = 14 - 5 * dark; BACK.data.energy = 34 * (1 - dark) + 2; EMG.data.energy = 16 * max(0, math.sin(t * 4.2)) ** 3 * (0 if r > 0.8 else 1)
     HAZE.inputs[2].default_value = (0.006 + 0.03 * o, 0.045 - 0.02 * dark + 0.1 * o, 0.055 - 0.022 * dark + 0.13 * o, 1)
 
 
 UPDATERS.append(upd)
 dr = lambda t, a=0.02: Vector((0.7 * math.sin(t * 0.9), math.sin(t * 1.3 + 1), 0.8 * math.sin(t * 1.1 + 2))) * a          # weightless lens
 shot(T0, lambda t, u: (Vector((2.75 + 0.5 * u, -0.2, -0.3)) + dr(t), (hx(t) + 0.3, 0.05, 0.02), 19, 10 - 6 * u))                                    # they crash in out of the red, in a cloud of bubbles
-shot(C_BLACK, lambda t, u: (Vector((hx(t) + 0.75 - 0.25 * u, -2.0, -0.02)) + dr(t), (hx(t) + 0.4, 0.06, 0.06), 19, -4 + 5 * u), clip=1.33)           # alongside, the wall cut away: two swimmers and a duck in the black
+shot(C_BLACK, lambda t, u: (Vector((hx(t) + 0.75 - 0.25 * u, -2.0, -0.02)) + dr(t), (hx(t) + 0.4, 0.06, 0.06), 19, -4 + 5 * u), clip=1.45)           # alongside, the wall cut away: two swimmers and a duck in the black
 shot(C_LIGHT, lambda t, u: (Vector((hx(t) - 1.75 + 0.35 * u, -0.45 + 0.1 * u, 0.5)) + dr(t), (U1, 0.12, 0.06), 17 + 4 * u, 4))                      # past them: the ring of light, the duck a shape against it
-shot(C_KICK, lambda t, u: (Vector((U1 - 0.85, -2.15, 0.12)) + dr(t, 0.01) + hh(t, 0.05 * math.exp(-6 * max(0, t - K1)) if t > K1 else 0), (U1 - 0.75, 0.1, -0.02), 21, 5), clip=1.47)   # side on: load, slam, nothing
+shot(C_KICK, lambda t, u: (Vector((U1 - 0.78, -2.15, 0.0)) + dr(t, 0.01) + hh(t, 0.05 * math.exp(-6 * max(0, t - K1)) if t > K1 else 0), (U1 - 0.75, 0.1, -0.02), 21, 5), clip=1.58)   # side on: load, slam, nothing
 shot(C_NOTH, lambda t, u: (Vector((U1 - 0.42, -0.36, 0.34)) + dr(t, 0.008), tuple(J(hero, t, "head") + Vector((0, 0.08, 0.02))), 17 + 5 * u, -8))       # his face: the air is going
 shot(C_AGAIN, lambda t, u: (Vector((U1 + 1.35 + 0.35 * u, -0.3, 0.12)) + (hh(t, 0.05 * math.exp(-5 * (t - K2))) if t > K2 else Vector((0, 0, 0))), (U1, 0.02, 0), 17, 3))         # from outside: the hatch blows open at us
 run(step, T0)

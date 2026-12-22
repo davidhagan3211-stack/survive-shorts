@@ -114,7 +114,7 @@ class Spray:
         i, o = N.new("NodeGroupInput"), N.new("NodeGroupOutput")
         def attr(n, typ):
             q = N.new("GeometryNodeInputNamedAttribute"); q.data_type = typ; q.inputs["Name"].default_value = n; return q.outputs[0]
-        ic = N.new("GeometryNodeMeshIcoSphere"); ic.inputs["Subdivisions"].default_value = 1; ic.inputs["Radius"].default_value = 1.0
+        ic = N.new("GeometryNodeMeshIcoSphere"); ic.inputs["Subdivisions"].default_value = 2 if name.startswith("bub") else 1; ic.inputs["Radius"].default_value = 1.0
         ss = N.new("GeometryNodeSetShadeSmooth"); mt = N.new("GeometryNodeSetMaterial"); mt.inputs["Material"].default_value = mat
         L.new(ic.outputs[0], ss.inputs[0]); L.new(ss.outputs[0], mt.inputs[0])
         al = N.new("FunctionNodeAlignRotationToVector"); al.axis = "Z"; L.new(attr("vel", "FLOAT_VECTOR"), al.inputs["Vector"])

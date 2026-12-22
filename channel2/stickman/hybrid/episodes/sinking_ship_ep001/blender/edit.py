@@ -83,7 +83,7 @@ n = len(frames)
 dur = end or n / FR
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FR),
                         "-i", "-", "-i", str(audio), "-map", "0:v", "-map", "1:a", "-t", f"{dur:.3f}",
-                        "-c:v", "libx264", "-preset", "slow"] + (["-crf", "20", "-maxrate", "5M", "-bufsize", "10M"] if "--episode" in sys.argv else ["-crf", "17"]) + [ "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                        "-c:v", "libx264", "-preset", "slow"] + (["-crf", "20", "-maxrate", "5M", "-bufsize", "10M"] if "--episode" in sys.argv else ["-crf", "17"] + (["-maxrate", sys.argv[sys.argv.index("--maxrate") + 1], "-bufsize", "10M"] if "--maxrate" in sys.argv else [])) + [ "-pix_fmt", "yuv420p", "-movflags", "+faststart",
                         "-c:a", "aac", "-b:a", "192k", str(out)], stdin=subprocess.PIPE)
 for i, f in enumerate(frames):
     t = i / FR

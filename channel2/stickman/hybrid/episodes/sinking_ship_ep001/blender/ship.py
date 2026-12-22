@@ -257,6 +257,8 @@ if A["view"] == "hero":       # low near the water, close to the hull ahead of m
     if ANIM:   # smooth low tracking shot along the hull (shot 2): ~5 m/s, gently riding the swell
         CAMLOC = (CAMLOC[0] - 5.0 * _t, CAMLOC[1], CAMLOC[2] + 0.5 * math.sin(_t * 1.6)); look = look + Vector((-3.0 * _t, 0, 0))
     print("hero camera", CAMLOC, "hull side y", round(s0.y, 1), "look", tuple(round(v, 1) for v in look))
+elif A["view"] == "stern":    # (episode, additive) from the water, far off: the stern rears up and the liner slides under
+    s0 = side_at(0, 10); CAMLOC = (mn.x + 95, -260 - 2.0 * _t, 5 + 0.7 * math.sin(_t * 1.4)); look = Vector((mn.x + 105, 0, 40)); LENS = 21
 else:                         # broadside from the stern quarter, the whole liner heeling in the storm
     s0 = side_at(0, 10); CAMLOC = (mn.x + 20, s0.y - 130, 7); look = Vector((20, s0.y, 0.34 * H)); LENS = 18
     if ANIM:   # shot 2: smooth low tracking shot along the heeling liner (~6 m/s), riding the swell

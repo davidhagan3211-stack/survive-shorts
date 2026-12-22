@@ -49,6 +49,17 @@ world((0.006, 0.008, 0.012), 1.0)
 RND = random.Random(11)
 TT = [f / FPS for f in range(NFR)]
 T_END = TT[-1]
+if ARGS.get("warp"):                        # the middle act of the full episode: the same action re-timed to the full take (frames = episode frames)
+    _Q = [a for a, b in json.load(open(os.path.join(HERE, "ep", "cues.json")))["phrases"]]
+    _K = [(_Q[8] - 0.12, 2.04), (_Q[9] - 0.1, 3.7), (_Q[10] - 0.08, 4.75), (_Q[11] - 0.1, 5.95), (_Q[12] - 0.12, 7.3), (_Q[12] + 1.38, 8.68), (_Q[13] + 0.28, 10.32),
+          (_Q[13] + 0.83, 10.86), (_Q[14] + 0.48, 12.3), (_Q[14] + 1.13, 13.02), (_Q[15] - 0.22, 14.2)]
+    E0, E1 = math.ceil(_K[0][0] * FPS - 1e-6), math.ceil(_K[-1][0] * FPS - 1e-6) - 1
+
+    def warp(t):
+        k = max(0, min(len(_K) - 2, bisect.bisect_right([a for a, b in _K], t) - 1)); (a, p), (b, q) = _K[k], _K[k + 1]; return p + (q - p) * (t - a) / (b - a)
+    F0, NFR = 1, E1 - E0 + 1; TT = [warp((E0 + i) / FPS) for i in range(NFR)]
+    if ARGS.get("list"): ARGS["list"] = ",".join(str(int(x) - E0 + 1) for x in ARGS["list"].split(","))
+    else: ARGS["a"], ARGS["b"] = str(int(ARGS["a"]) - E0 + 1), str(int(ARGS["b"]) - E0 + 1)
 
 # ------------------------------------------------------------------ the tilt: ship coordinates -> world
 THETA = math.radians(8.0); ST, CT = math.sin(THETA), math.cos(THETA)
@@ -898,10 +909,12 @@ if ARGS.get("dbg"):
         print("DBG", t, "hero root", tuple(round(x, 2) for x in hero.root(t)), "head", tuple(round(x, 2) for x in a["head"]),
               "hcL", tuple(round(x, 2) for x in a["hcL"]), "kid root", tuple(round(x, 2) for x in kid.root(t)), "W", round(W(t), 2), "YE", round(YE(t), 2),
               "yaw h/k", round(math.degrees(a["yaw"]) % 360), round(math.degrees(a["hyaw"])), round(math.degrees(b["yaw"]) % 360), round(math.degrees(b["hyaw"])))
+if ARGS.get("warp"): exec(open(os.path.join(HERE, "ep", "mid.py")).read())
 FA, FB = int(ARGS.get("a", F0)), int(ARGS.get("b", NFR))
 for f in ([int(x) for x in ARGS["list"].split(",")] if ARGS.get("list") else range(FA, FB + 1)):
     sc.frame_set(f)
     HAZE.inputs[2].default_value = (0.02, 0.045, 0.06, 1) if 7.3 <= TT[f - 1] < 8.68 or 9.42 <= TT[f - 1] < 10.86 else (0.075, 0.022, 0.02, 1)
     sc.render.filepath = os.path.join(A["out"], f"b_{f:04d}.png")
+    if ARGS.get("warp"): mid(f); sc.render.filepath = os.path.join(A["out"], f"e_{E0 + f - 1:04d}.png")
     bpy.ops.render.render(write_still=True)
     print("frame", f, flush=True)
