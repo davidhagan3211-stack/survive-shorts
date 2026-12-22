@@ -126,10 +126,9 @@ jobs:
           set -euo pipefail
           mkdir -p frames out work/ep
           EXT=$(python3 -c "import json;print(json.load(open('$Q')).get('ext_run') or '')")   # finished exterior frames, reused
-          FR=$(python3 -c "import json;print(json.load(open('$Q')).get('frames_run') or '')")
-          mkdir -p dl; if [ -n "$FR" ]; then gh run download "$FR" -p "b3frames-int-*" -D old; fi
+          FR=$(python3 -c "import json;v=json.load(open('$Q')).get('frames_run') or []; print(*(v if isinstance(v,list) else [v]))")   # one run, or a list (later ones win)
+          mkdir -p dl; for r in $FR; do rm -rf old; gh run download "$r" -p "b3frames-int-*" -D old; find old -name 's2_*.png' -exec mv {} frames/ \;; done
           if [ -n "$EXT" ]; then gh run download "$EXT" -p "b3frames-ext-*" -D dl; fi
-          mkdir -p old; find old -name 's[12]_*.png' -exec mv {} frames/ \;
           find dl -name 's[12]_*.png' -exec mv {} frames/ \;            # redone frames replace the old ones
           python3 - <<'P'
           import glob                                     # an animatic (res < 1) is scaled up for the edit

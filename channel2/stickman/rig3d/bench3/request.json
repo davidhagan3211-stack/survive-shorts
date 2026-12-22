@@ -1,10 +1,10 @@
 {
  "_doc": "Push a change here -> c2-bench3.yml renders the 15 s cinematic benchmark v3 (exterior 1-49 ship.py, interior 50-360 bench3.py, native 1080x1920, 24 fps, every frame), mixes the narrator take + licensed SFX/music, captions, and sends the MP4 PRIVATELY to Telegram. Free runners, never uploads.",
- "n": 5,
+ "n": 6,
  "res": "1.0",
  "samples": "24",
  "ext_samples": "32",
- "chunk": 5,
+ "chunk": 3,
  "ext_chunk": 5,
  "voice_run": 50924606937,
  "send": false,
@@ -12,15 +12,14 @@
  "caption": "Stick Happens · 15 s cinematic sequence v4 · private review",
  "ext_run": 50929462044,
  "audio_run": 50946156017,
- "frames_run": 50944375779,
+ "frames_run": [
+  50944375779,
+  50957775864
+ ],
  "redo": [
   [
-   131,
-   176
-  ],
-  [
-   228,
-   261
+   149,
+   170
   ]
  ]
 }

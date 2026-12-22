@@ -448,7 +448,6 @@ hero.hand("L", 5.22, 5.62, lambda t: tuple(hero.root(t) - fw(t) * 0.2 + sd(t) * 
 H_HAND = handle(0.0, 0.0)
 hero.hand("L", 5.7, 5.9, lambda t: tuple(H(t, "neck") + sd(t) * 0.3 + Vector((0, 0, 0.25))), blend=0.06)      # the reach
 hero.hand("L", 5.93, 8.3, lambda t: tuple(H_HAND), blend=0.03, normal=(1, 0, 0), pole=(0.3, -0.5, -1.0))       # CAUGHT
-hero.hand("R", 6.35, 6.8, lambda t: tuple(H(t, "head") + fw(t) * (hero.r * 0.95) + Vector((0, 0, hero.r * 0.45)) - sd(t) * 0.05), blend=0.1)   # wipes his brow
 # the door: both hands on the handle, a heave, it bursts open
 hero.hand("R", 8.3, 8.78, lambda t: tuple(handle(t, 0.03)), blend=0.08, normal=lambda t: tuple(n_dir(door_a(t))), pole=(0.3, 0.6, -1.0))
 hero.hand("L", 8.3, 8.78, lambda t: tuple(handle(t, -0.08)), blend=0.08, normal=lambda t: tuple(n_dir(door_a(t))), pole=(0.3, -0.6, -1.0))
