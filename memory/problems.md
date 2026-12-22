@@ -1,5 +1,6 @@
 # Known problems and fixes (symptom -> cause -> fix -> where)
 
+- 2026-12-22 [SH rig3d] hand misses its target or floats on the head/chest -> target beyond arm reach (0.51 m) or the arm passes through the body; the overlap check does not test this -> print |hand - target| over the pin and look at a native still before the final render -> rig3d/bench3.py.
 - 2026-12-22 [SH audio] hits were silent (clunk, suitcase, splash) -> recordings start with up to 1.2 s of silence and vary by 30 dB; one-shots were cut from the file start -> timeline "static": true aligns each hit to its onset, evens peaks, and uses one fixed gain (dynamic loudnorm lifted the quiet ending) -> hybrid/audio.py. Repeat searches throttle -> pin sounds: rig3d/bench3/sounds.json + env SFX_PINS.
 - 2026-12-22 [SH] thin-3D characters looked flat, grey and pasted on, wide eyes rendered as black holes (benchmarks v1-v3) -> the outline shell (rig.py _outline) blocked every light ray, so NO scene light ever reached a head, torso or face -> the shell is now invisible to shadow + diffuse rays, fake glow 0.9 -> 0.12 -> channel2/stickman/rig3d/rig.py.
 - 2026-12-22 [SH] long renders judged only when finished (2.5 h), from stills -> animatic first: bench3/request.json res 0.35 / samples 8 / send false gives the whole cut with voice + sound in ~10 min; overlap check alone: bench3.py --check 2 (8 s).
