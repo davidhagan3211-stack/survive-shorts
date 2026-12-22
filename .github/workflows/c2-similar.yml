@@ -32,6 +32,20 @@ jobs:
           set -o pipefail
           python3 studio/ci/similar_voices.py "sample/$FILE" similar.json 15 | tee -a "$GITHUB_STEP_SUMMARY"
           mkdir -p lookup; python3 studio/ci/voice_lookup.py channel2/similar/REQUEST.json lookup | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Blind transcript (pronunciation check, free)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip -q install faster-whisper
+          for p in $(jq -r '.asr // [] | .[]' channel2/similar/REQUEST.json); do gh run download "${p%%:*}" -n "${p##*:}" -D "asr/${p##*:}"; done
+          python3 - <<'PY'
+          import glob
+          from faster_whisper import WhisperModel
+          fs = glob.glob("asr/*/*.mp3"); m = WhisperModel("small.en", compute_type="int8") if fs else None
+          for f in fs:
+              w = [x for s in m.transcribe(f, word_timestamps=True)[0] for x in s.words]
+              print("ASR", f, "|", "".join(x.word for x in w)); print("ASR unsure:", [(x.word, round(x.start, 2), round(x.probability, 2)) for x in w if x.probability < 0.6])
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: similar
