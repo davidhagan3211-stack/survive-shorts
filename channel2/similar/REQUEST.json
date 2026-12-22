@@ -1,15 +1,21 @@
 {
- "run": 51024687591,
- "artifact": "ep-voice",
- "file": "vo.mp3",
- "why": "narrator reassessment (owner 2026-12-22): free lookup, no characters",
+ "run": 51122948582,
+ "artifact": "audition",
+ "file": "03_voice.mp3",
+ "why": "check the owner's proposed narrator Michael C. Vincent + eleven_v4 (free lookup)",
  "ids": [
-  "pgrhW9hvofgPx5pRzLWM"
+  "uju3wxzG5OhpWcoi3SMy",
+  "n1PvBOwxb8X6m7tahp2h"
  ],
- "search": [],
- "asr": [
-  "51024687591:ep-voice",
-  "50924606937:bench3-voice"
+ "search": [
+  {
+   "page_size": 10,
+   "search": "Michael C. Vincent"
+  },
+  {
+   "page_size": 10,
+   "search": "uju3wxzG5OhpWcoi3SMy"
+  }
  ],
- "attempt": 2
+ "models": true
 }

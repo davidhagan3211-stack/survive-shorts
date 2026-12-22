@@ -16,4 +16,7 @@ for i, r in rows.items():
     try: open(f"{out}/{i}.mp3", "wb").write(urllib.request.urlopen(r["preview_url"], timeout=60).read())
     except Exception as e: print("no preview", i, type(e).__name__)
     print(i, "|", r["name"], "|", r["gender"], r["age"], r["accent"], r["descriptive"], r["use_case"], "| users", r["cloned_by_count"], "| rate", r["rate"], "|", (r["description"] or "")[:160].replace("\n", " "))
+if q.get("models"):                                  # which models this account can use (free)
+    for m in get("/v1/models") or []: print("MODEL", json.dumps({k: m.get(k) for k in m if k not in ("languages", "description")}))
+    for i in q.get("ids", []): v = get("/v1/voices/" + i); print("VOICE", i, json.dumps({k: v.get(k) for k in ("name", "category", "settings", "sharing", "high_quality_base_model_ids", "verified_languages", "permission_on_resource", "fine_tuning")})[:2500])
 json.dump(list(rows.values()), open(out + "/voices.json", "w"), indent=1)
