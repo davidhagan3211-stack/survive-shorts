@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
+      n: ${{ steps.m.outputs.n }}
     steps:
       - uses: actions/checkout@v5
       - id: m
@@ -29,9 +30,9 @@ jobs:
           import json
           r = json.load(open("${{ env.Q }}"))
           c, ce = r.get("chunk", 12), r.get("ext_chunk", 5)
-          jobs = [] if r.get("ext_run") else [{"k": "ext", "a": a, "b": min(49, a + ce - 1)} for a in range(1, 50, ce)]
-          jobs += [{"k": "int", "a": a, "b": min(360, a + c - 1)} for a in range(50, 361, c)]
-          print("matrix=" + json.dumps({"include": jobs}))
+          jobs = [] if r.get("ext_run") or r.get("frames_run") else [{"k": "ext", "a": a, "b": min(49, a + ce - 1)} for a in range(1, 50, ce)]
+          jobs += [{"k": "int", "a": a, "b": min(360, a + c - 1)} for a in range(50, 361, c)] if not r.get("frames_run") else []
+          print("matrix=" + json.dumps({"include": jobs})); print("n=%d" % len(jobs))      # frames_run: edit/send only
           P
       - name: Face textures (the approved stickfig.js face drawing)
         run: |
@@ -43,6 +44,7 @@ jobs:
 
   render:
     needs: plan
+    if: needs.plan.outputs.n != '0'
     runs-on: ubuntu-24.04
     timeout-minutes: 200
     strategy:
@@ -103,7 +105,7 @@ jobs:
 
   edit:
     needs: [plan, render]
-    if: always() && needs.render.result == 'success'
+    if: always() && needs.plan.result == 'success' && (needs.render.result == 'success' || needs.render.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -113,7 +115,8 @@ jobs:
       - run: |
           pip install -q pillow numpy
           (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - uses: actions/download-artifact@v4
+      - if: needs.render.result == 'success'
+        uses: actions/download-artifact@v4
         with: {pattern: "b3frames-*", path: dl}
       - name: Narration (from 0.30 s) + licensed SFX and music + captions -> MP4
         env:
@@ -122,6 +125,8 @@ jobs:
           set -euo pipefail
           mkdir -p frames out work/ep
           EXT=$(python3 -c "import json;print(json.load(open('$Q')).get('ext_run') or '')")   # finished exterior frames, reused
+          FR=$(python3 -c "import json;print(json.load(open('$Q')).get('frames_run') or '')")
+          mkdir -p dl; if [ -n "$FR" ]; then gh run download "$FR" -p "b3frames-int-*" -D dl; fi
           if [ -n "$EXT" ]; then gh run download "$EXT" -p "b3frames-ext-*" -D dl; fi
           find dl -name 's[12]_*.png' -exec mv {} frames/ \;
           python3 - <<'P'

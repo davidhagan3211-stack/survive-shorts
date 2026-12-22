@@ -1,15 +1,16 @@
 {
  "_doc": "Push a change here -> c2-bench3.yml renders the 15 s cinematic benchmark v3 (exterior 1-49 ship.py, interior 50-360 bench3.py, native 1080x1920, 24 fps, every frame), mixes the narrator take + licensed SFX/music, captions, and sends the MP4 PRIVATELY to Telegram. Free runners, never uploads.",
- "n": 3,
- "res": "0.35",
- "samples": "8",
+ "n": 4,
+ "res": "1.0",
+ "samples": "24",
  "ext_samples": "32",
  "chunk": 18,
  "ext_chunk": 5,
  "voice_run": 50924606937,
  "send": false,
- "message": "🎬 STICK HAPPENS · Cinematic benchmark v3 (PRIVATE review, nothing published; automation stays paused). 15 s, native 1080x1920, every frame rendered, character B (head 0.87) as approved, rig unchanged. A sinking liner, lights dying, the water climbing a tilted corridor, a slip, a door handle, a screaming kid, a run uphill with the surge chasing, and the water stopping one step below them. Narrator pgrhW9 at natural speed, licensed sound + music. Free GitHub runners, $0.",
- "caption": "Stick Happens · cinematic benchmark v3 · 15 s · private review",
+ "message": "🎬 STICK HAPPENS · 15 s cinematic sequence, version 4 (PRIVATE review, nothing published; automation stays paused). Full screen 1080x1920, character B (0.87) unchanged. New: the characters are now really lit by the scene (earlier versions had a fault: flat grey heads and black eyes), a textured, furnished ship instead of plain boxes, faces visible in every key moment, a real carry, and a quiet ending after the wave. Narrator pgrhW9 at natural speed, licensed sound. $0.",
+ "caption": "Stick Happens · 15 s cinematic sequence v4 · private review",
  "ext_run": 50929462044,
- "audio_run": 50940840923
+ "audio_run": 50943133288,
+ "frames_run": null
 }

@@ -144,8 +144,9 @@ M_ALARM = pbr("alarm", (0.4, 0.02, 0.02), 0.3, emit=(1.0, 0.05, 0.03), estr=0.0)
 M_PIPE = pbr("pipe", (0.45, 0.46, 0.45), 0.35, metal=0.9)
 M_STRIP = pbr("floorstrip", (0.1, 0.4, 0.15), 0.4, emit=(0.2, 1.0, 0.35), estr=6.0)
 M_EXIT = pbr("exit", (0.1, 0.9, 0.3), 0.3, emit=(0.15, 1.0, 0.35), estr=12)
-M_STAIR = pbr("stair", (0.42, 0.44, 0.46), 0.5, metal=0.4)
-M_NOSE = pbr("nosing", (0.85, 0.7, 0.1), 0.4, emit=(1.0, 0.75, 0.1), estr=0.6)
+M_STAIR = pbr_tex("stair", "metal_painted", 1.3, (1.15, 1.35, 1.5), rough=0.8, bump=1.0)
+M_RISER = pbr_tex("riser", "plaster_wall", 1.2, (0.66, 0.64, 0.58))
+M_NOSE = pbr("nosing", (0.75, 0.5, 0.05), 0.45, emit=(1.0, 0.65, 0.08), estr=0.12)
 M_CABW = pbr_tex("cabwall", "plaster_wall", 0.9, (0.42, 0.5, 0.56))
 M_ORANGE = pbr("lifering", (0.95, 0.3, 0.05), 0.45, coat=0.3)
 M_WHITE = pbr("white", (0.9, 0.9, 0.88), 0.5)
@@ -207,6 +208,7 @@ S(cyl("pipe", 0.05, L_, (0.86, YM, Hh - 0.16), M_PIPE, rot=(math.pi / 2, 0, 0), 
 NST, RISE, RUN = 9, 0.18, 0.3
 for k in range(NST):
     S(box("step", (Wd, RUN, RISE * (k + 1)), (0, YC + RUN * (k + 0.5), RISE * (k + 1) / 2), M_STAIR))
+    S(box("riser", (Wd - 0.02, 0.008, RISE - 0.012), (0, YC + RUN * k - 0.003, RISE * (k + 0.5)), M_RISER))   # light risers: black legs read
     S(box("nose", (Wd - 0.1, 0.04, 0.012), (0, YC + RUN * k + 0.02, RISE * (k + 1) + 0.006), M_NOSE))
 STEP_TOP = lambda y: RISE * (int((y - YC) / RUN) + 1) if y >= YC else 0.0
 HS_TOP = 4.4
@@ -224,7 +226,7 @@ S(text("EXIT", (0, YC - 0.11, 2.62), 0.17, M_EXIT, rot=(math.pi / 2, 0, 0)))
 S(box("deck_sign", (0.9, 0.04, 0.28), (0, YT - 0.1, NST * RISE + 2.25), pbr("dsign", (0.05, 0.1, 0.35), 0.4)))
 S(text("DECK 6", (0, YT - 0.13, NST * RISE + 2.25), 0.15, pbr("dtext", (0.95, 0.95, 0.9), 0.4, emit=(1, 1, 0.95), estr=2), rot=(math.pi / 2, 0, 0)))
 S(light("POINT", (0, YC - 0.4, 2.45), 25, (0.25, 1.0, 0.4), size=0.15))
-S(light("AREA", (0, YC + 1.6, HS_TOP - 0.1), 60, (1.0, 0.85, 0.7), size=1.0))     # the stairwell is still lit: hope
+S(light("AREA", (0, YC + 1.6, HS_TOP - 0.1), 85, (1.0, 0.85, 0.7), size=1.0))     # the stairwell is still lit: hope
 
 
 def puddle(name, cx, cy, rx, ry, seed, mat=M_WATER, z=0.008):
@@ -246,7 +248,7 @@ for y_ in (-1.3, 2.1):
     S(box("c_side", (2.9, 0.08, 2.35), (-2.62, y_, 1.17), M_CABW))
 BED = (-3.0, 1.35, 1.9, 0.95)
 S(box("bed", (1.9, 0.95, 0.45), (BED[0], BED[1], 0.22), M_WOOD)); S(box("mattress", (1.85, 0.9, 0.16), (BED[0], BED[1], 0.53), M_LINEN))
-S(box("pillow", (0.35, 0.6, 0.12), (-3.75, 1.35, 0.66), M_PILLOW)); S(box("throw", (0.7, 0.92, 0.04), (-3.3, 1.35, 0.62), M_THROW))
+S(bevel(box("pillow", (0.38, 0.62, 0.17), (-3.75, 1.35, 0.67), M_PILLOW), 0.075, 5)); S(box("throw", (0.7, 0.92, 0.04), (-3.3, 1.35, 0.62), M_THROW))
 S(box("headboard", (0.08, 1.0, 0.9), (-3.98, 1.35, 0.75), M_WOOD))
 S(cyl("porthole", 0.24, 0.05, (-4.05, 0.0, 1.45), pbr("storm", (0.02, 0.03, 0.06), 0.2, emit=(0.15, 0.25, 0.45), estr=1.5), rot=(0, math.pi / 2, 0)))
 S(cyl("port_ring", 0.28, 0.04, (-4.03, 0.0, 1.45), M_BRASS, rot=(0, math.pi / 2, 0)))
@@ -460,8 +462,7 @@ for s, nm in ((1, "L"), (-1, "R")):   # the leap: tuck
                                                                      + Vector((0, 0, hero.ank + 0.24 * math.sin(math.pi * max(0.0, t - T_TO) / 0.4)))))(s), blend=0.05)
 hero.look(3.98, 4.2, lambda t: tuple(hero.root(t) + Vector((1.6, 0.9, 0.9))))              # over his shoulder
 hero.look(4.93, 5.2, lambda t: tuple(H(t, "head") + fw(t) * 0.5 + Vector((0, 0, 0.8))))
-hero.look(5.2, 5.42, lambda t: (-1.6, 0.4, 0.4))                                         # a glance at the water
-hero.look(5.48, 5.8, lambda t: (0.72, 3.75, 1.3))                                        # sliding away, looking up the slope at us
+hero.look(5.2, 5.8, lambda t: (0.72, 3.75, 1.3))                                        # sliding away, looking up the slope at us
 hero.look(5.84, 6.3, lambda t: (0.1, 1.9, 1.15))
 CAM4 = Vector((0.95, 0.75, 1.2))
 hero.look(6.3, 6.95, lambda t: tuple(CAM4.lerp(H(t, "head"), 0.0) + Vector((0, 0, -0.2))))
@@ -470,8 +471,7 @@ hero.look(8.2, 8.8, lambda t: tuple(handle(t)))
 hero.look(8.9, 10.3, lambda t: tuple(kid.root(t) + Vector((0, 0, 1.0))))
 hero.look(11.35, 11.75, lambda t: tuple(SUIT(t)))
 CAM7 = lambda t: Vector((0.3, 7.7, 1.0))
-hero.look(13.25, 14.2, lambda t: tuple(duck_pos(t)))                                     # the water at the step ... the duck
-hero.look(14.15, 14.42, lambda t: tuple(kid.root(t) + Vector((0, 0, kid.hip0 + kid.T + 0.02 * kid.H + kid.r))))    # at the kid: we made it
+hero.look(13.25, 14.4, lambda t: tuple(duck_pos(t)))                                     # the water at the step ... the duck
 hero.look(14.5, T_END, lambda t: (-0.2, 7.2, 1.3))                                        # and at us
 
 
@@ -550,9 +550,8 @@ kid.look(8.74, 10.3, lambda t: tuple(H(t, "head")))
 kid.look(10.4, 10.72, lambda t: (-1.9, 1.9, 1.4))
 kid.look(12.28, 13.0, lambda t: (0.3, 12.0, 2.4))                               # the way out
 kid.look(10.8, 12.2, lambda t: (0.1, YE(t) - 0.4, 0.2))                           # back at the water chasing them
-kid.look(13.0, 14.2, lambda t: tuple(duck_pos(t)))
-kid.look(14.2, 14.45, lambda t: tuple(H(t, "head")))
-kid.look(14.55, T_END, lambda t: (-0.2, 7.2, 1.3))
+kid.look(13.06, 14.4, lambda t: tuple(duck_pos(t)))
+kid.look(14.5, T_END, lambda t: (-0.2, 7.2, 1.3))
 
 hero.solve(FPS, NFR - 1, TT)
 kid.solve(FPS, NFR - 1, TT)
@@ -568,7 +567,7 @@ def deb(o, x, d, ph, sp=0.3):
 deb(suitcase("d_case", M_CASE, M_STEEL, M_INK, box, cyl), 0.62, 1.4, 0.0, 0.2)
 _rg = bpy.ops.mesh.primitive_torus_add(major_radius=0.3, minor_radius=0.07, major_segments=32, minor_segments=10)
 _rg = bpy.context.object; _rg.data.materials.append(M_ORANGE); deb(_rg, -0.55, 2.3, 1.0, 0.5)
-deb(box("d_jacket", (0.42, 0.3, 0.1), (0, 0, 0), M_ORANGE), 0.4, 3.4, 2.0, 0.4)
+deb(bevel(box("d_jacket", (0.42, 0.34, 0.13), (0, 0, 0), M_ORANGE), 0.05), 0.4, 3.4, 2.0, 0.4)
 
 
 def afloat(rel, h, tilt, sink):                    # a model floating on its side, partly under
@@ -578,7 +577,7 @@ def afloat(rel, h, tilt, sink):                    # a model floating on its sid
 deb(afloat("GreenChair_01", 1.0, (math.radians(105), 0.2, 0), 0.05), -0.45, 3.4, 3.0, 0.1)
 deb(afloat("Ottoman_01", 0.5, (0.25, 0.3, 0), -0.3), 0.45, 5.0, 2.2, 0.1)
 deb(afloat("WoodenTable_01", 0.5, (math.radians(172), 0.1, 0), 0.2), 0.1, 6.8, 0.5, 0.05)
-deb(box("d_pillow", (0.5, 0.32, 0.1), (0, 0, 0), M_PILLOW), 0.7, 2.6, 4.0, 0.3)
+deb(bevel(box("d_pillow", (0.52, 0.34, 0.15), (0, 0, 0), M_PILLOW), 0.07, 5), 0.7, 2.6, 4.0, 0.3)
 deb(box("d_book", (0.22, 0.16, 0.03), (0, 0, 0), pbr("book", (0.15, 0.25, 0.55), 0.5)), -0.75, 0.9, 5.0, 0.6)
 DUCK = cyl("duck", 0.07, 0.08, (0, 0, 0), M_YELLOW, verts=20)
 cyl("duckhead", 0.045, 0.06, (0.04, 0, 0.08), M_YELLOW, parent=DUCK, verts=16)
@@ -591,7 +590,7 @@ CABF = [(box("c_shoe", (0.12, 0.26, 0.08), (0, 0, 0), pbr("shoe", (0.6, 0.15, 0.
 
 # ------------------------------------------------------------------ checks
 CUTS_NOTE = "10.27 = the cut inside S5c"
-CUTS = [2.04, 3.7, 4.75, 5.95, 7.3, 8.68, 9.55, 10.7, 12.3, 13.02]
+CUTS = [2.04, 3.7, 4.75, 5.95, 7.3, 8.68, 9.42, 10.86, 12.3, 13.02]
 SUBJ = {0: [], 1: ["hero"], 2: ["hero"], 3: ["hero"], 4: ["hero"], 5: ["kid:head"], 6: ["hero:head"], 7: ["hero", "kid"],
         8: ["hero", "kid"], 9: ["hero", "kid"], 10: ["hero", "kid"]}
 
@@ -681,9 +680,9 @@ FOAMC, FOAMC_B = foam_row("foamline_c", 2.8, 70, 0.045, 0.22, 0.06, 2)
 LIP, LIP_B = foam_row("surge_lip", 2.1, 85, 0.13, 0.8, 0.22, 3)
 
 
-def boil(blobs, t, fr, vis):
+def boil(blobs, t, fr, vis, f_=1.0):
     for (o, q, ph, w_, fl, l0) in blobs:
-        k = q * (1 + 0.45 * math.sin(t * w_ + ph)); o.scale = (k * 1.25, k, k * fl); o.location = l0 + Vector((0, 0.5 * q * math.sin(t * w_ * 0.7 + ph), 0.35 * k * fl))
+        k = f_ * q * (1 + 0.45 * math.sin(t * w_ + ph)); o.scale = (k * 1.25, k, k * fl); o.location = l0 + Vector((0, 0.5 * q * math.sin(t * w_ * 0.7 + ph), 0.35 * k * fl))
         o.hide_render = not vis; o.keyframe_insert("scale", frame=fr); o.keyframe_insert("location", frame=fr); o.keyframe_insert("hide_render", frame=fr)
 
 
@@ -730,7 +729,7 @@ for f in KF:
     FOAM.location = on_water(0, min(ye, YC - 0.03), t) + Vector((0, -0.02, 0.0))
     boil(FOAM_B, t, fr, not (ye > YC - 0.03 or (10.4 < t < 13.0)))
     FOAMC.location = on_water(-2.62, ye, t) + Vector((0, -0.02, 0)); boil(FOAMC_B, t, fr, -1.25 < ye < 2.05)
-    LIP.location = on_water(0, min(ye, YC + 0.2) + 0.05, t) + Vector((0, 0, 0.03)); boil(LIP_B, t, fr, 10.4 < t < 13.25)
+    LIP.location = on_water(0, min(ye, YC + 0.2) + 0.05, t) + Vector((0, 0, 0.03)); boil(LIP_B, t, fr, 10.4 < t < 14.0, 1.0 if t < 13.12 else max(0.02, 1 - (t - 13.12) / 0.85) ** 1.5)
     key_all(FOAM, fr, "location"); key_all(FOAMC, fr, "location"); key_all(LIP, fr, "location")
     for (o, x, d, ph, spn) in DEB:
         p = duck_pos(t) if o is DUCK else deb_pos(t, x, d, ph)
@@ -820,7 +819,7 @@ def cam_at(t):
         w = ease((t - 9.9) / 0.6)
         if t < 10.27:                                       # his face, flying at us over the hero's shoulder
             v = ease((t - 9.55) / 0.72); return (-2.45 + 0.12 * v, -1.14, 1.3), (-2.32 + 0.14 * v, 0.55, 1.12), 11.8, math.radians(-3)
-        return (-1.9, 1.9, 1.3), (-2.08 + 0.35 * w, 0.2, 1.05), 15, math.radians(3)        # impact: the hero's face
+        return (-1.9, 1.9, 1.3), (hero.root(t).x - 0.2 + 0.1 * w, 0.25, 1.05), 15, math.radians(3)        # impact: the hero's face
     if s == 8:      # S6: just above the water behind them (we are the water): the kid's face over his shoulder, the suitcase
         m = (hero.root(t) + kid.root(t)) / 2; y = m.y - 2.9
         z = max(0.62, (W(t) + 0.2 - y * ST) / CT)
@@ -903,7 +902,7 @@ if ARGS.get("dbg"):
 FA, FB = int(ARGS.get("a", F0)), int(ARGS.get("b", NFR))
 for f in ([int(x) for x in ARGS["list"].split(",")] if ARGS.get("list") else range(FA, FB + 1)):
     sc.frame_set(f)
-    HAZE.inputs[2].default_value = (0.02, 0.045, 0.06, 1) if 7.3 <= TT[f - 1] < 8.68 or 9.55 <= TT[f - 1] < 10.7 else (0.075, 0.022, 0.02, 1)
+    HAZE.inputs[2].default_value = (0.02, 0.045, 0.06, 1) if 7.3 <= TT[f - 1] < 8.68 or 9.42 <= TT[f - 1] < 10.86 else (0.075, 0.022, 0.02, 1)
     sc.render.filepath = os.path.join(A["out"], f"b_{f:04d}.png")
     bpy.ops.render.render(write_still=True)
     print("frame", f, flush=True)
