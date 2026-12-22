@@ -23,15 +23,19 @@ jobs:
           echo "RUN=$RUN" >> "$GITHUB_ENV"; echo "FILE=$FILE" >> "$GITHUB_ENV"
           [[ "$RUN" =~ ^[0-9]+$ ]] || { echo "::error::bad run"; exit 1; }
           [[ "$FILE" =~ ^[a-z0-9_]+\.mp3$ ]] || { echo "::error::bad file"; exit 1; }
-          gh run download "$RUN" -n audition -D sample
+          ART=$(jq -r '.artifact // "audition"' channel2/similar/REQUEST.json); [[ "$ART" =~ ^[a-z0-9-]+$ ]] || exit 1
+          gh run download "$RUN" -n "$ART" -D sample
       - name: Similar voices (key from the secrets; never printed)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           set -o pipefail
           python3 studio/ci/similar_voices.py "sample/$FILE" similar.json 15 | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p lookup; python3 studio/ci/voice_lookup.py channel2/similar/REQUEST.json lookup | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: similar
-          path: similar.json
+          path: |
+            similar.json
+            lookup/
           retention-days: 7

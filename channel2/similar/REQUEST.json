@@ -1,1 +1,54 @@
-{"run": 47819922865, "file": "03_voice_c.mp3", "why": "voices like the chosen narrator yl2ZDV1MzN4HbQJbMihG (user, 2026-12-07)", "attempt": 3}
+{
+ "run": 51024687591,
+ "artifact": "ep-voice",
+ "file": "vo.mp3",
+ "why": "narrator reassessment (owner 2026-12-22): free lookup, no characters",
+ "ids": [
+  "pgrhW9hvofgPx5pRzLWM",
+  "bCTo4vDa5KCnTm120jcQ",
+  "mUfWEBhcigm8YlCDbmGP",
+  "TX3LPaxmHKxFdv7VOQHJ",
+  "N2lVS1w4EtoT3dr4eOWO",
+  "JBFqnCBsd6RMkjVDRZzb",
+  "nPczCjzI2devNBz1zQrb",
+  "cVQu9bCKpvg5qUDOzQ2M"
+ ],
+ "search": [
+  {
+   "gender": "male",
+   "language": "en",
+   "page_size": 12,
+   "sort": "usage_character_count_1y",
+   "use_cases": "narrative_story",
+   "descriptives": "intense"
+  },
+  {
+   "gender": "male",
+   "language": "en",
+   "page_size": 12,
+   "sort": "usage_character_count_1y",
+   "use_cases": "characters_animation"
+  },
+  {
+   "gender": "male",
+   "language": "en",
+   "page_size": 12,
+   "sort": "usage_character_count_1y",
+   "use_cases": "entertainment_tv"
+  },
+  {
+   "gender": "male",
+   "language": "en",
+   "page_size": 12,
+   "sort": "usage_character_count_1y",
+   "search": "suspense storyteller"
+  },
+  {
+   "gender": "male",
+   "language": "en",
+   "page_size": 12,
+   "sort": "usage_character_count_1y",
+   "search": "dramatic storytelling"
+  }
+ ]
+}
