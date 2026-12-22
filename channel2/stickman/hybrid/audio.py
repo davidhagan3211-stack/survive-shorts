@@ -8,6 +8,7 @@ re-checked here: CC0 or CC BY only (share-alike, non-commercial, no-derivatives 
 must match the sound asked for, and the length must fit, so a wrong recording is not used just because it is free.
 """
 import json
+import math
 import os
 import re
 import subprocess
@@ -142,7 +143,7 @@ def pinned(p, wav, raw):
         else:
             html = curl(page).decode("utf-8", "ignore")
             m = re.search(r'og:audio"\s+content="([^"]+)"', html) or re.search(r'(https://cdn\.freesound\.org/previews/[^"\s]+?\.mp3)', html)
-            src = m.group(1)
+            src = "https://" + m.group(1).split("https://")[-1]
         curl(src, raw)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-ac", "2", "-ar", "48000", str(wav)], check=False)
         return length(wav) > 0.1
@@ -201,6 +202,16 @@ def fetch(ep, work):
     (Path(work) / "sfx.json").write_text(json.dumps({"sfx": got, "missing": missing}, indent=1))
 
 
+def onset_gain(f):
+    """(start of the sound in s, gain in dB to a -4 dBFS peak): recordings start with silence and vary by 30 dB"""
+    import array
+    x = array.array("h"); x.frombytes(subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-t", "20", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True).stdout)
+    pk = max((abs(v) for v in x), default=0)
+    if pk < 30: return 0.0, 0.0
+    i = next(k for k, v in enumerate(x) if abs(v) > 0.2 * pk)
+    return max(0.0, i / 8000 - 0.015), min(30.0, 20 * math.log10(0.63 * 32768 / pk))
+
+
 def mix(ep, work, out):
     tl = json.loads((Path(out) / "timeline.json").read_text())
     S = json.loads((Path(work) / "sfx.json").read_text())["sfx"]
@@ -216,8 +227,9 @@ def mix(ep, work, out):
             ins += ["-stream_loop", "-1", "-i", str(f)]
             chain = f"[{n}:a]atrim=0:{span:.3f},asetpts=N/SR/TB,afade=t=in:d={fade:.2f},afade=t=out:st={span - fade:.3f}:d={fade:.2f}"
         else:                                     # a one-shot at its word
-            ins += ["-i", str(f)]; mx = min(L, c.get("max", 4))
-            chain = f"[{n}:a]atrim=0:{mx:.3f},asetpts=N/SR/TB,afade=t=out:st={max(0, mx - 0.15):.3f}:d=0.15"
+            on, lift = onset_gain(f) if tl.get("static") else (0.0, 0.0)
+            ins += ["-i", str(f)]; mx = min(L - on, c.get("max", 4)); c = dict(c, gain=c.get("gain", -12) + lift)
+            chain = f"[{n}:a]atrim={on:.3f}:{on + mx:.3f},asetpts=N/SR/TB,afade=t=out:st={max(0, mx - 0.15):.3f}:d=0.15"
         ms = int(c["t"] * 1000)
         chains.append(chain + f",volume={c.get('gain', -12)}dB,adelay={ms}|{ms}[s{i}]")
         (music if c["id"] in MUSIC else labels).append(f"[s{i}]"); n += 1
