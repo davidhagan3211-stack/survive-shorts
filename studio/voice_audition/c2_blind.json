@@ -1,0 +1,35 @@
+{
+ "_doc": "Stick Happens narrator blind test (owner approved about 1,000 credits, 2026-12-22): the episode's climax + ending, same text and direction for all four. The narrator is NOT changed until the owner picks. File numbers = the blind numbers.",
+ "model": "eleven_v3",
+ "settings": {
+  "stability": 0.5,
+  "speed": 1.0
+ },
+ "text": "[urgent] You kick again... and burst out into the storm! The whole ship goes down behind you. [hopeful] One last lifeboat. One hand reaching out. It's his mum. [warm] She asks how you found the way out... [long pause] You didn't. [long pause] The duck did.",
+ "candidates": [
+  {
+   "n": 1,
+   "label": "voice",
+   "name": "b3tuFWghbXYRa9Cs9MJf",
+   "voice_id": "b3tuFWghbXYRa9Cs9MJf"
+  },
+  {
+   "n": 2,
+   "label": "voice",
+   "name": "zfc8CJQpe8Kqyl0vvCzo",
+   "voice_id": "zfc8CJQpe8Kqyl0vvCzo"
+  },
+  {
+   "n": 3,
+   "label": "voice",
+   "name": "TX3LPaxmHKxFdv7VOQHJ",
+   "voice_id": "TX3LPaxmHKxFdv7VOQHJ"
+  },
+  {
+   "n": 4,
+   "label": "voice",
+   "name": "pgrhW9hvofgPx5pRzLWM",
+   "voice_id": "pgrhW9hvofgPx5pRzLWM"
+  }
+ ]
+}
