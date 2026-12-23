@@ -259,3 +259,34 @@ def test_combine_verdicts():
 
 test_combine_verdicts()
 print("combine OK")
+
+
+def test_voice_direction():
+    """The permanent voice-direction stage (owner 2026-12-22): exact words, selective tags, tags never in captions."""
+    import direct as D
+    nar = ("The door was locked. He tried the handle, very slowly. Then something breathed behind him. He had to get out, now! "
+           "Unfortunately, he had forgotten the key.")
+    B = lambda beat, tag, text, pause="": {"beat": beat, "tag": tag, "text": text, "pause_after": pause, "why": "x"}
+    good = {"beats": [B("opening", "curious", "The door was locked."), B("suspense", "", "He tried the handle, very slowly."),
+                      B("twist", "whispers", "Then something breathed behind him.", "short pause"),
+                      B("danger", "urgent", "He had to get out, NOW!"), B("comedy", "deadpan", "Unfortunately, he had forgotten the key.")]}
+    assert D.check(good, nar) == []
+    vt = D.voice_text(good)
+    assert vt.startswith("[curious] The door") and "[short pause] [urgent]" in vt and AI.same_words(nar, vt) == ""
+    sys.path.insert(0, str(Path(__file__).parents[2] / "free")); import voice
+    al = {"characters": list(vt), "character_start_times_seconds": [i * .05 for i in range(len(vt))], "character_end_times_seconds": [i * .05 + .05 for i in range(len(vt))]}
+    w = [x["w"] for x in voice.words_from_alignment(al)]
+    assert len(w) == len(nar.split()) and not {"curious", "urgent", "deadpan", "pause"} & {x.lower() for x in w}      # captions stay clean
+    def bad(i, **k): return D.check({"beats": [dict(b, **k) if j == i else b for j, b in enumerate(good["beats"])]}, nar)
+    assert any("words changed" in e for e in bad(1, text="He tried the handle quickly."))
+    assert any("repeat" in e for e in bad(4, tag="urgent")) and any("cue" in e for e in bad(0, tag="explosion sound"))
+    assert D.check({"beats": [{"text": "x"}]}, nar) and D.check({}, nar)          # a broken answer is refused, not a crash
+    assert any("half" in e for e in bad(0, tag="shouting"))
+    class Down:
+        def run(self, *a, **k): raise AIError("no answer")
+    try: D.direct(nar, Down()); assert False
+    except AIError: pass
+
+
+test_voice_direction()
+print("voice direction OK")

@@ -52,7 +52,11 @@ def storygate(ep, out):
 
 def voiceplan(ep):
     p = plan(ep)
-    (Path(ep) / "plan.json").write_text(json.dumps({"title": p["title"], "voice_text": p["voice_text"]}, indent=1))
+    d, vt = Path(ep) / "direction.json", p["voice_text"]        # the voice director's tags (studio/direct.py), same words only
+    if d.exists():
+        t = json.loads(d.read_text())["voice_text"]; w = lambda x: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\[[^\]]*\]", " ", x.lower())).split()
+        vt = t if w(t) == w(vt) else vt
+    (Path(ep) / "plan.json").write_text(json.dumps({"title": p["title"], "voice_text": vt}, indent=1))
 
 
 def credit_block(out):

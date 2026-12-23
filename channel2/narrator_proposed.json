@@ -1,0 +1,92 @@
+{
+ "_doc": "Audition of the PROPOSED narrator (owner 2026-12-22): sinking ship, opening + climax + ending. NOT generated: waits for the owner's OK on this script and the credits. channel2/narrator.json is unchanged until the owner approves the voice.",
+ "voice_id": "uju3wxzG5OhpWcoi3SMy",
+ "name": "Michael C. Vincent - Confident, Expressive",
+ "model": "eleven_v4",
+ "settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.75,
+  "clone_strength": 0.0
+ },
+ "narration": "Your cabin window just exploded. The cruise ship is sinking... and the sea is holding your door shut. So you do something crazy. You wait. You kick the hatch. Nothing. You kick again. You burst out into the storm, and the whole ship goes down behind you. One last lifeboat. One hand reaching out. It's his mum. She asks how you found the way out. You didn't. The duck did.",
+ "beats": [
+  {
+   "beat": "opening",
+   "tag": "confident, intriguing",
+   "text": "Your cabin window just EXPLODED.",
+   "pause_after": "",
+   "why": "Hooks instantly with certainty, leaving room to grow louder later."
+  },
+  {
+   "beat": "setup",
+   "tag": "low and tense",
+   "text": "The cruise ship is sinking... and the sea is holding your door shut.",
+   "pause_after": "",
+   "why": "The trap closes; lower voice makes the listener lean in."
+  },
+  {
+   "beat": "suspense",
+   "tag": "",
+   "text": "So you do something crazy.",
+   "pause_after": "",
+   "why": "Carries the tension and sets up the surprise."
+  },
+  {
+   "beat": "suspense",
+   "tag": "whispers",
+   "text": "You wait.",
+   "pause_after": "pause",
+   "why": "Quietest moment; the silence is the waiting itself."
+  },
+  {
+   "beat": "suspense",
+   "tag": "building tension",
+   "text": "You kick the hatch. Nothing.",
+   "pause_after": "",
+   "why": "Effort, then failure; danger starts to climb."
+  },
+  {
+   "beat": "danger",
+   "tag": "urgent",
+   "text": "You kick AGAIN! You burst out into the storm, and the whole ship goes down behind you!",
+   "pause_after": "",
+   "why": "The one loud peak, earned by the quiet before it."
+  },
+  {
+   "beat": "suspense",
+   "tag": "hushed, hopeful",
+   "text": "One last lifeboat. One hand reaching out.",
+   "pause_after": "",
+   "why": "The story breathes; hope arrives in small steps."
+  },
+  {
+   "beat": "twist",
+   "tag": "soft surprise",
+   "text": "It's his mum.",
+   "pause_after": "short pause",
+   "why": "The emotional reveal lands gently, not loudly."
+  },
+  {
+   "beat": "emotion",
+   "tag": "",
+   "text": "She asks how you found the way out.",
+   "pause_after": "",
+   "why": "Stays sincere so the punchline is not expected."
+  },
+  {
+   "beat": "comedy",
+   "tag": "deadpan",
+   "text": "You didn't.",
+   "pause_after": "pause",
+   "why": "Flat admission, then silence to load the punchline."
+  },
+  {
+   "beat": "comedy",
+   "tag": "",
+   "text": "The duck did.",
+   "pause_after": "",
+   "why": "Same dry voice; the last line needs no push."
+  }
+ ],
+ "voice_text": "[confident, intriguing] Your cabin window just EXPLODED. [low and tense] The cruise ship is sinking... and the sea is holding your door shut. So you do something crazy. [whispers] You wait. [pause] [building tension] You kick the hatch. Nothing. [urgent] You kick AGAIN! You burst out into the storm, and the whole ship goes down behind you! [hushed, hopeful] One last lifeboat. One hand reaching out. [soft surprise] It's his mum. [short pause] She asks how you found the way out. [deadpan] You didn't. [pause] The duck did."
+}

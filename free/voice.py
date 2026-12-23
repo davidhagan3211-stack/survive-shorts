@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MODEL = "eleven_v3"
+MODEL = os.environ.get("ELEVENLABS_MODEL") or "eleven_v3"      # env = a channel's own model (additive; default unchanged)
 SETTINGS = {"stability": 0.5}          # "Natural": the setting of the sample the user picked (4_my_voice)
 if os.environ.get("ELEVENLABS_SETTINGS"):     # (2026-12-04, additive) studio narrator settings from studio/narrator.json
     SETTINGS = json.loads(os.environ["ELEVENLABS_SETTINGS"])

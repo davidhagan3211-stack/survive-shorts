@@ -418,6 +418,7 @@ jobs:
             || { [ $? = 3 ] && { echo "stop=1" >> "$GITHUB_ENV"; echo "too few credits: slot skipped, the owner is told"; exit 0; }; exit 1; }
           export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
           export ELEVENLABS_SETTINGS='{"stability": 0.5, "speed": 1.0}'     # owner 2026-12-14: Joey at 1.0x for MM stickman
+          python3 channel2/studio/direct.py "$D"         # voice direction: audio tags for the take, never new words (owner 2026-12-22)
           python3 $H/pipeline.py voiceplan "$D"
           python3 free/voice.py "$D" | tee "$LOG/voice.txt"
           mkdir -p voice && cp "$D/vo.mp3" "$D/words.json" voice/
