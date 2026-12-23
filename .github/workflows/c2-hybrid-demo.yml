@@ -57,7 +57,8 @@ jobs:
           NEED=$(python3 -c "import json;print(len(json.load(open('$EP/plan.json'))['voice_text']))")
           python3 channel2/studio/credits.py check "$NEED"
           export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
-          export ELEVENLABS_SETTINGS='{"stability": 0.5, "speed": 1.0}'
+          export ELEVENLABS_MODEL=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['model'])")
+          export ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('channel2/narrator.json'))['settings']))")
           python3 free/voice.py $EP | tee "$RUNNER_TEMP/log/voice.txt"
       - name: Render (frames in 3 parallel pages; cover + review sheet)
         if: steps.sg.outputs.go == '1'

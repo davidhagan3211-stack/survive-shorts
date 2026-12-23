@@ -24,6 +24,9 @@ Rules (a program checks them):
   and a vague tag can become a noise.
 - `pause_after`: "" | "short pause" | "pause" | "long pause". Only where silence does a job: after a twist, before the
   punchline. At most one for every 25 words. Two pauses must never sit on neighbouring beats.
+- Pace: the narrator is naturally quick and there is no speed control. Aim for 145-160 words a minute overall: use
+  full stops and "..." to let suspense, emotion and reveals breathe, and slow cues ("slow and quiet", "unhurried").
+  Never let every line race. The pause before a final punchline is the longest one in the script.
 - Contrast is the point: the loud moments work only because the ones before are quiet. Loud delivery (urgent, shouting,
   panicked, intense) covers at most half of the words, "shouting" at most one beat. Never whisper more than two beats.
 - No sound effects, music, accents, laughing or singing tags.

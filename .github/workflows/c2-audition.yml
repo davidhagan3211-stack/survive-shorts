@@ -39,7 +39,8 @@ jobs:
         run: |
           set -euo pipefail
           export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
-          export ELEVENLABS_SETTINGS='{"stability": 0.5, "speed": 1.0}'
+          export ELEVENLABS_MODEL=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['model'])")
+          export ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('channel2/narrator.json'))['settings']))")
           python3 free/voice.py channel2/stickman/audition/sample
           cp channel2/stickman/audition/sample/vo.mp3 aud/voice.mp3
           python3 -c "

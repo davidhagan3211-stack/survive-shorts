@@ -24,6 +24,7 @@ jobs:
           D=channel2/stickman/hybrid/episodes/sinking_ship_ep001/voice
           python3 channel2/studio/credits.py check 900
           export ELEVENLABS_VOICE_ID=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['voice_id'])")
+          export ELEVENLABS_MODEL=$(python3 -c "import json;print(json.load(open('channel2/narrator.json'))['model'])")
           export ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('channel2/narrator.json'))['settings']))")
           echo "voice $ELEVENLABS_VOICE_ID settings $ELEVENLABS_SETTINGS"
           python3 free/voice.py "$D"

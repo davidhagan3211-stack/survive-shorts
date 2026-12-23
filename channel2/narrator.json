@@ -1,13 +1,14 @@
 {
- "_doc": "Channel 2 (Stick Happens) narrator: ElevenLabs voice TX3LPaxmHKxFdv7VOQHJ, Liam (owner, PERMANENT, 2026-12-22, picked in a four-voice blind test; replaces pgrhW9hvofgPx5pRzLWM). Each channel keeps its own config: this file never changes town-story-engine. Read by c2-studio-produce.yml, c2-hybrid-demo.yml, c2-audition.yml and studio-voice.yml. Never substitute another voice without the owner's approval.",
+ "_doc": "Channel 2 (Stick Happens) narrator: Michael C. Vincent - Confident, Expressive, ElevenLabs uju3wxzG5OhpWcoi3SMy on eleven_v4 (owner, 2026-12-23, picked from a three-voice audition; replaces Liam TX3LPaxmHKxFdv7VOQHJ and pgrhW9hvofgPx5pRzLWM). Every take is directed first (studio/direct.py). Each channel keeps its own config: this file never changes town-story-engine. Read by the c2-* workflows (voice, model and settings all come from here). Never substitute another voice without the owner's approval.",
  "provider": "ElevenLabs",
- "name": "Stick Happens narrator (Liam, TX3LPaxmHKxFdv7VOQHJ)",
- "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
- "model": "eleven_v3",
+ "name": "Stick Happens narrator (Michael C. Vincent - Confident, Expressive)",
+ "voice_id": "uju3wxzG5OhpWcoi3SMy",
+ "model": "eleven_v4",
  "settings": {
-  "stability": 0.5,
-  "speed": 1.0
+  "stability": 0.35,
+  "similarity_boost": 0.75,
+  "clone_strength": 0.0
  },
- "delivery": "Natural, expressive storytelling with controlled urgency and suspense in danger and warmth at the ending; eleven_v3 audio tags allowed. Not synthetic hype, not chipmunk.",
- "pace": "PERMANENT (owner, 2026-12-16): about 145-160 words per minute from the natural delivery. No artificial speeding up, no atempo, no pitch changes, no pause cutting: speed 1.0 in the ElevenLabs request. Pictures and captions are timed to the actual take (word timings). Measure the take's wpm and report it; fit length by editing words, never by speeding the voice."
+ "delivery": "Voice-directed (studio/direct.py): confident, intriguing opening; lively setup; quiet, building suspense; urgent, emphatic danger; surprise + short pause at twists; dry comedy; sincere, restrained emotion. Never shouting throughout, never one tone. Tags in the TTS input only.",
+ "pace": "PERMANENT (owner, 2026-12-16): about 145-160 words per minute from the natural delivery. No artificial speeding up, no atempo, no pitch changes, no pause cutting: eleven_v4 has no speed setting; pace comes from tags, punctuation and pauses. Pictures and captions are timed to the actual take (word timings). Measure the take's wpm and report it; fit length by editing words, never by speeding the voice."
 }
