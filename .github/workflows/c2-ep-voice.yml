@@ -7,6 +7,7 @@ on:
     paths: ["channel2/stickman/rig3d/ep/voice/plan.json"]
 permissions:
   contents: read
+  actions: read
 jobs:
   voice:
     runs-on: ubuntu-24.04
@@ -18,6 +19,7 @@ jobs:
       - name: Credits check + one take
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           D=channel2/stickman/rig3d/ep/voice
@@ -27,6 +29,8 @@ jobs:
           export ELEVENLABS_SETTINGS=$(python3 -c "import json;print(json.dumps(json.load(open('channel2/narrator.json'))['settings']))")
           echo "voice $ELEVENLABS_VOICE_ID settings $ELEVENLABS_SETTINGS"
           (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
+          R=$(python3 -c "import json;print(json.load(open('$D/plan.json')).get('reuse_run') or '')")
+          if [ -n "$R" ]; then gh run download "$R" -n ep-voice -D "$D"; ls "$D"/part1.mp3; fi       # already paid for
           python3 channel2/stickman/rig3d/ep/voice_parts.py "$D"
           python3 - "$D" <<'P'
           import json, sys
