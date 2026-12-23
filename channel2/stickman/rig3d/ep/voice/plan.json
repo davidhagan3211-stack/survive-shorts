@@ -1,8 +1,127 @@
 {
- "_doc": "Sinking ship, complete episode (owner 2026-12-22). Stick Happens narrator Liam, speed 1.0, three parts (danger, discovery, ending); pictures are timed to it. Owner approved up to 1,100 credits. Private review only.",
+ "_doc": "Sinking ship, complete episode. Stick Happens narrator Michael C. Vincent (eleven_v4), voice-directed, one take. Recorded on push of this file (owner 2026-12-23: use the ElevenLabs credits needed, no asking).",
  "parts": [
-  "[urgent] Your cabin window just EXPLODED! The cruise ship is sinking... and the sea is holding your door shut. So you do something crazy. You wait. [short pause] [tense] The water climbs to your chin. The pressure evens out... and the door swings open! [urgent] The lights keep dying. You run... and slip! A door handle saves you. Behind it, a kid is screaming. [shouting] You grab him and run uphill! The water misses you by one step.",
-  "[tense] But the exit is chained shut. And the water keeps rising. [curious] Then you notice his rubber duck. It's drifting away, all by itself. Water only pulls like that toward a way out. [determined] So you follow the duck. One breath... and you dive. [whispers] It's black. It's freezing. [hopeful] Then, a light.",
-  "[urgent] You kick the hatch. Nothing. You kick again! You burst out into the storm, and the whole ship goes down behind you! [hopeful] One last lifeboat. One hand reaching out. It's his mum. [warm] She asks how you found the way out. You didn't. [short pause] The duck did."
+  "[confident, intriguing] Your cabin window just EXPLODED. [low and tense] The cruise ship is sinking... and the sea is holding your door shut. [deadpan] So you do something crazy. [whispers] You wait. [pause] [building tension] The water climbs to your chin. The pressure evens out... and the door swings open. [urgent] The lights keep dying. You run... and slip! A door handle saves you. Behind it, a kid is screaming. You grab him and run uphill! The water misses you by one step. [quiet dread] But the exit is chained shut. And the water keeps rising. [pause] [curious] Then you notice his rubber duck. It's drifting away, all by itself. Water only pulls like that toward a way out. [determined] So you follow the duck. [slow and quiet] One breath... and you dive. It's black. It's freezing. Then, a light. [intense] You kick the hatch. Nothing. [urgent] You kick AGAIN! You burst out into the storm, and the whole ship goes down behind you! [short pause] [hushed, hopeful] One last lifeboat. One hand reaching out. [soft surprise] It's his mum. [short pause] [unhurried] She asks how you found the way out. [deadpan] You didn't. [long pause] The duck did."
+ ],
+ "beats": [
+  {
+   "beat": "opening",
+   "tag": "confident, intriguing",
+   "text": "Your cabin window just EXPLODED.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "setup",
+   "tag": "low and tense",
+   "text": "The cruise ship is sinking... and the sea is holding your door shut.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "comedy",
+   "tag": "deadpan",
+   "text": "So you do something crazy.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "suspense",
+   "tag": "whispers",
+   "text": "You wait.",
+   "pause_after": "pause",
+   "why": ""
+  },
+  {
+   "beat": "suspense",
+   "tag": "building tension",
+   "text": "The water climbs to your chin. The pressure evens out... and the door swings open.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "danger",
+   "tag": "urgent",
+   "text": "The lights keep dying. You run... and slip! A door handle saves you. Behind it, a kid is screaming. You grab him and run uphill! The water misses you by one step.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "suspense",
+   "tag": "quiet dread",
+   "text": "But the exit is chained shut. And the water keeps rising.",
+   "pause_after": "pause",
+   "why": ""
+  },
+  {
+   "beat": "twist",
+   "tag": "curious",
+   "text": "Then you notice his rubber duck. It's drifting away, all by itself. Water only pulls like that toward a way out.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "setup",
+   "tag": "determined",
+   "text": "So you follow the duck.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "suspense",
+   "tag": "slow and quiet",
+   "text": "One breath... and you dive. It's black. It's freezing. Then, a light.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "danger",
+   "tag": "intense",
+   "text": "You kick the hatch. Nothing.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "danger",
+   "tag": "urgent",
+   "text": "You kick AGAIN! You burst out into the storm, and the whole ship goes down behind you!",
+   "pause_after": "short pause",
+   "why": ""
+  },
+  {
+   "beat": "emotion",
+   "tag": "hushed, hopeful",
+   "text": "One last lifeboat. One hand reaching out.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "twist",
+   "tag": "soft surprise",
+   "text": "It's his mum.",
+   "pause_after": "short pause",
+   "why": ""
+  },
+  {
+   "beat": "emotion",
+   "tag": "unhurried",
+   "text": "She asks how you found the way out.",
+   "pause_after": "",
+   "why": ""
+  },
+  {
+   "beat": "comedy",
+   "tag": "deadpan",
+   "text": "You didn't.",
+   "pause_after": "long pause",
+   "why": ""
+  },
+  {
+   "beat": "comedy",
+   "tag": "",
+   "text": "The duck did.",
+   "pause_after": "",
+   "why": ""
+  }
  ]
 }
