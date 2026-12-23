@@ -17,6 +17,7 @@ _cam = camera((0, -3, 1), (0, 0, 1), 18)
 lerp = lambda a, b, u: a + (b - a) * u
 clamp01 = lambda u: max(0.0, min(1.0, u))
 UPDATERS = []            # fn(t): everything that is not a keyed character
+snap = lambda *ts: [math.ceil(t * 24 - 1e-6) / 24 - 0.01 for t in ts]     # cuts live on the frame grid: camera, actors and sets all change on the SAME frame (0.01: past the C - 0.03 keys, before the first frame)
 CUTS = []                # (t0, fn(t, u) -> (pos, look, lens, roll deg, frame)); frame: "S" ship (tilted), "W" world
 
 
@@ -103,6 +104,7 @@ def run(sea_step, t0):
             p, l, ln, roll = CUTS[i][1](t, (t - a) / (b - a)); p, l = Vector(p), Vector(l); W_ = S2W if CUTS[i][2] == "S" else Vector
             aim(_cam, tuple(W_(p)), tuple(W_(l)), ln, roll=math.radians(roll)); sc.camera = _cam; _cam.data.clip_start = CUTS[i][3]; _cam.data.clip_end = 2000
             for up in UPDATERS: up(t)
+            sc.render.use_motion_blur = not any(f / FPS < q[0] <= (f + 1) / FPS for q in CUTS)          # the shutter looks ahead: never across a cut
             sc.frame_set(f); sc.render.filepath = os.path.join(A["out"], f"e_{f:04d}.png"); bpy.ops.render.render(write_still=True); print("frame", f, flush=True)
         f += 1
 

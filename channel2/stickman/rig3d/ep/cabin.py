@@ -1,6 +1,6 @@
 # SCENE 1: his cabin floods (hook -> the door swings open). The set is the v4 cabin, dressed as another room.
-T0, SCENE_END = 0.0, S0[8] - 0.12                                   # the corridor act starts just before "The lights keep dying"
-C_EXT, C_DOOR, C_CRAZY, C_WAIT, C_CHIN, C_EVEN, C_OPEN = S0[1] - 0.12, min(S0[2] - 0.2, (math.ceil((S0[1] - 0.12) * 24 - 1e-6) + 50) / 24 - 0.001), S0[3] - 0.1, S0[4] - 0.12, S0[5] - 0.15, S0[6] - 0.1, S0[7] - 0.1
+T0, SCENE_END = [math.ceil(q_ * 24 - 1e-6) / 24 for q_ in (0.0, S0[8] - 0.12)]   # the corridor act starts just before "The lights keep dying"
+C_EXT, C_DOOR, C_CRAZY, C_WAIT, C_CHIN, C_EVEN, C_OPEN = snap(S0[1] - 0.12, min(S0[2] - 0.2, (math.ceil((S0[1] - 0.12) * 24 - 1e-6) + 50) / 24 - 0.001), S0[3] - 0.1, S0[4] - 0.12, S0[5] - 0.15, S0[6] - 0.1, S0[7] - 0.1)
 from rig import pchip as _pc
 _L = [(0, -0.12), (C_EXT, 0.1), (C_DOOR, 0.42), (C_CRAZY, 0.72), (C_WAIT, 0.86), (C_CHIN, 1.04), (C_EVEN, 1.21), (C_OPEN, 1.23), (C_OPEN + 0.9, 1.12), (SCENE_END + 1, 1.05)]
 lvl = _pc([a for a, b in _L], [b for a, b in _L])

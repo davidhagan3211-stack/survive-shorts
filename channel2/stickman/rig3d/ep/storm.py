@@ -1,7 +1,7 @@
 # SCENE 5: out into the storm, the ship goes under, one lifeboat, his mum, the duck.
 import textwrap, shutil, glob
-T0, SCENE_END = S0[29] - 0.1, S1[36] + 1.9
-C_SHIP, C_BOAT, C_HAND, C_MUM, C_ASK, C_DIDNT = S0[30] - 0.08, S0[31] - 0.15, S0[32] - 0.1, S0[33] - 0.12, S0[34] - 0.1, S0[35] - 0.1
+T0, SCENE_END = [math.ceil(q_ * 24 - 1e-6) / 24 for q_ in (S0[29] - 0.1, S1[36] + 1.9)]
+C_SHIP, C_BOAT, C_HAND, C_MUM, C_ASK, C_DIDNT = snap(S0[30] - 0.08, S0[31] - 0.15, S0[32] - 0.1, S0[33] - 0.12, S0[34] - 0.1, S0[35] - 0.1)
 for f_ in glob.glob(os.path.join(FACES, "HERO_*.png")):
     g_ = f_.replace("HERO_", "MUM_")
     if not os.path.exists(g_): shutil.copy(f_, g_)
@@ -91,7 +91,7 @@ def wz(t):
     return float(wave(p.x, p.y, t)) - hero.hip0 - hero.T * (0.5 if t < C_HAND else 0.4) + up
 kk = [T0 + i / 24 for i in range(nW + 1)]
 hero.path([(t, wxy(t).x, wxy(t).y, wz(t)) for t in kk])
-KOF = lambda t: Vector((0.5, 0.06, 0.08)) if t < C_HAND - 0.02 else Vector((0.33, -0.06, 0.22 + 0.24 * ease((t - C_HAND - 0.35) / 0.6)))
+KOF = lambda t: Vector((0.5, 0.06, 0.08)) if t < C_HAND - 0.02 else Vector((0.33, -0.06, 0.18 + 0.1 * ease((t - C_HAND - 0.35) / 0.6)))
 kid.path([(t, *(Vector((wxy(t).x, wxy(t).y, wz(t) + hero.hip0 - kid.hip0 + 0.12)) + KOF(t))) for t in kk])
 for c in (hero, kid): c.face_lock = [(T0 - 1, SCENE_END)]; c.calm = [(T0 - 1, SCENE_END)]
 hero.face_dir([(T0, 350), (C_SHIP - 0.02, 345), (C_SHIP, 130), (C_SHIP + 0.75, 130), (C_SHIP + 1.15, 25), (C_BOAT, 20), (C_HAND - 0.02, 48), (C_MUM, 48)]); kid.face_dir([(T0, 5), (C_SHIP - 0.02, 5), (C_SHIP, 215), (C_SHIP + 0.95, 215), (C_SHIP + 1.4, 345), (C_BOAT, 345), (C_HAND - 0.02, 55), (C_MUM, 55)])
@@ -113,7 +113,7 @@ for c in (hero, kid):                                                           
 SWIM = empty("SWIM", (0, 0, 0)); solve([hero, kid], T0, nW, parent=SWIM)
 
 # --- actors, part 2: in the boat (boat coordinates: they ride it)
-nB, (mum, hero2, kid2) = actors(C_BOAT - 0.05, SCENE_END, "MUM", "HERO", "KID"); B0 = C_BOAT - 0.05
+B0 = (math.ceil(C_BOAT * 24 - 1e-6) - 1) / 24; nB, (mum, hero2, kid2) = actors(B0, SCENE_END, "MUM", "HERO", "KID")
 mum.path([(B0, 1.42, 3.02, 0.1), (C_HAND - 0.03, 1.42, 3.02, 0.1), (C_HAND - 0.01, -1.2, 0.36, 0.42), (C_MUM - 0.02, -1.2, 0.36, 0.42), (C_MUM, 0.5, 0.95, 0), (C_ASK + 0.2, 0.5, 0.95, 0), (C_ASK + 0.8, 0.44, 0.9, 0), (SCENE_END, 0.44, 0.9, 0)]); mum.face_lock = hero2.face_lock = kid2.face_lock = [(B0, SCENE_END)]
 mum.face_dir([(B0, 180), (C_HAND - 0.03, 180), (C_HAND - 0.01, 305), (C_MUM - 0.02, 305), (C_MUM, 300), (C_ASK, 300), (C_ASK + 0.35, 300), (C_DIDNT + 1.0, 300), (C_DIDNT + 1.5, 340), (SCENE_END, 345)])
 mum.hips([(B0, 0.0, 6), (C_HAND - 0.03, 0, 10), (C_HAND - 0.01, 0.1, 22), (C_HAND + 0.9, 0.16, 42), (C_MUM - 0.02, 0.14, 36), (C_MUM, 0.08, 22), (C_ASK + 0.1, 0.08, 12), (C_ASK + 0.6, 0.02, 4), (C_DIDNT + 1.1, 0, 0), (C_DIDNT + 1.6, 0.12, 12), (SCENE_END, 0.1, 9)])
@@ -121,7 +121,7 @@ mum.expr([(B0 - 1, "worried"), (C_HAND + 0.3, "effort"), (C_HAND + 1.2, "surpris
 KB_ = Vector((0.06, 0.62, 0)); kid2.path([(B0, *KB_[:2]), (C_MUM, *KB_[:2]), (C_MUM + 0.02, 0.06, 0.62), (C_ASK + 0.3, 0.06, 0.6), (C_ASK + 0.8, 0.0, 0.4), (SCENE_END, 0.0, 0.36)])
 kid2.face_dir([(B0, 72), (C_ASK + 0.25, 72), (C_ASK + 0.8, 20), (SCENE_END, 0)]); kid2.hips([(B0, 0, 10), (C_ASK, 0, 8), (C_ASK + 0.6, 0, 0), (C_DIDNT + 0.55, 0.05, 6), (C_DIDNT + 0.85, -0.02, -8), (SCENE_END, 0, -4)])
 kid2.expr([(B0 - 1, "relief"), (C_ASK + 0.6, "happy"), (C_DIDNT + 0.5, "happy"), (C_DIDNT + 0.85, "joy")]); kid2.pop(C_DIDNT + 0.85, 0.14)
-hero2.path([(B0, -1.15, 0.1), (C_ASK - 0.03, -1.15, 0.1), (C_ASK - 0.01, -0.52, 0.62), (SCENE_END, -0.5, 0.62)]); hero2.face_dir([(B0, 40), (C_ASK, 60), (C_DIDNT, 60), (C_DIDNT + 0.6, 40), (SCENE_END, 20)])
+hero2.path([(B0, -0.92, 0.5), (C_ASK - 0.1, -0.92, 0.5), (C_ASK + 0.65, -0.52, 0.62), (SCENE_END, -0.5, 0.62)]); hero2.face_dir([(B0, 40), (C_ASK, 60), (C_DIDNT, 60), (C_DIDNT + 0.6, 40), (SCENE_END, 20)])
 hero2.hips([(B0, 0.04, 10), (C_ASK + 0.8, 0.02, 4), (C_DIDNT - 0.1, 0.0, -2), (C_DIDNT + 0.25, 0.05, 8), (C_DIDNT + 0.6, 0, 0), (SCENE_END, 0.0, 2)]); hero2.expr([(B0 - 1, "tired"), (C_ASK + 0.5, "tired"), (C_ASK + 1.1, "surprised"), (C_DIDNT + 0.05, "neutral"), (C_DIDNT + 0.5, "relief"), (C_DIDNT + 1.3, "happy")])
 nb = lambda c, t: c.root(t) + Vector((0, 0, c.hip0 + c.T))
 mum.hand("R", B0, C_HAND - 0.02, lambda t: (1.6, 3.4, 1.0), blend=0.02); mum.hand("R", C_HAND, C_MUM - 0.03, lambda t: (-1.6, 0.62, 0.98), blend=0.2)

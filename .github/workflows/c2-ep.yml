@@ -124,7 +124,8 @@ jobs:
           if [ -n "$AR" ]; then gh run download $AR -n episode -D prev; cp prev/audio.wav out/; cp prev/sfx.json work/
           else python3 channel2/stickman/hybrid/audio.py fetch work/ep work; python3 channel2/stickman/hybrid/audio.py mix work/ep work out; fi
           END=$(python3 -c "import json;print(json.load(open('out/timeline.json'))['end'])")
-          python3 $SHIP/edit.py frames work/words.json out/audio.wav out/episode.mp4 --end $END --maxrate 5M \
+          CAPY=$(python3 -c "import json;c=json.load(open('$R/ep/cues.json'))['phrases']+[[999,999]];print(','.join(f'{c[int(k)][0]}:{c[int(k)+1][0]}:{y}' for k,y in json.load(open('$Q')).get('capy',{}).items()))")
+          python3 $SHIP/edit.py frames work/words.json out/audio.wav out/episode.mp4 --end $END --maxrate 5M ${CAPY:+--capy $CAPY} \
             --keys exploded,sinking,crazy,wait,chin,dying,slip,screaming,uphill,chained,rising,duck,out,dive,black,freezing,light,nothing,again,storm,lifeboat,hand,mum
           ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration,size -of compact out/episode.mp4
           cp work/sfx.json out/; [ -d work/sfx ] && mkdir -p out/sfx && cp work/sfx/*.wav out/sfx/ || true; ls -la out

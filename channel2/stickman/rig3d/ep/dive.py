@@ -1,6 +1,6 @@
 # SCENE 4: the flooded crew duct. Black, freezing, the duck ahead, a light, a hatch that will not move, then does.
-T0, SCENE_END = S0[22] + 0.32, S0[29] - 0.1
-C_BLACK, C_LIGHT, C_KICK, C_NOTH, C_AGAIN = S0[23] - 0.1, S0[25] - 0.12, S0[26] - 0.1, S0[27] - 0.12, S0[28] - 0.1
+T0, SCENE_END = [math.ceil(q_ * 24 - 1e-6) / 24 for q_ in (S0[22] + 0.32, S0[29] - 0.1)]
+C_BLACK, C_LIGHT, C_KICK, C_NOTH, C_AGAIN = snap(S0[23] - 0.1, S0[25] - 0.12, S0[26] - 0.1, S0[27] - 0.12, S0[28] - 0.1)
 from rig import pchip as _pc
 for o in list(sc.objects):
     if o.type != "CAMERA": o.hide_render = True
@@ -26,6 +26,9 @@ rr = random.Random(4); CAB_ = []
 for k in range(6):                                                      # torn cables and weed swaying in the current
     pts = empty(f"cable{k}", (rr.uniform(0.3, 7), rr.uniform(-0.5, 0.5), HHt - 0.03)); seg = pts
     for q in range(6): seg = empty("cseg", (0, 0, -0.085 if q else 0), parent=seg); cyl("cbit", 0.011, 0.09, (0, 0, -0.045), M_INK, parent=seg, verts=8); CAB_.append((seg, k * 1.3 + q * 0.35))
+VOID = box("void", (30, 0.02, 12), ((U0 + U1) / 2, HWd + 0.1, 0), pbr("void", (0, 0, 0), 1.0))                    # outside the duct: black steel, no haze bands
+for y_ in (-1, 1): box("plate", (0.05, 4, 8), (U1 + 0.05, y_ * (HWd + 2.0), 0), M_WET)                    # the ship's side round the hatch
+for z_ in (-1, 1): box("plate", (0.05, 2 * HWd, 4), (U1 + 0.05, 0, z_ * (HHt + 2.0)), M_WET)
 # the hatch: a round steel door, a wheel, bright cracks of light round it
 HAT = empty("HAT", (U1, 0.62, 0)); M_HAT = pbr_tex("hatch", "metal_painted", 0.8, (0.8, 0.66, 0.3), rough=0.6, bump=1.0)
 cyl("hat", 0.56, 0.07, (0, -0.62, 0), M_HAT, rot=(0, math.pi / 2, 0), parent=HAT); cyl("hat_in", 0.4, 0.09, (0, -0.62, 0), M_WET, rot=(0, math.pi / 2, 0), parent=HAT)
@@ -100,6 +103,7 @@ def step(t): pass
 
 
 def upd(t):
+    VOID.hide_render = t >= C_AGAIN - 0.01
     BUB.show(t, _cam.location, 0.45); SN.show(t, _cam.location, 0.5)
     for seg, ph in CAB_: seg.rotation_euler = (0.13 * math.sin(t * 1.7 + ph), 0.16 + 0.13 * math.sin(t * 1.3 + ph), 0)
     for o, p, w in DEBR: o.location = (p[0] + 0.12 * (t - T0), p[1] + 0.05 * math.sin(t + p[0]), p[2] + 0.05 * math.sin(t * 0.8 + p[0])); o.rotation_euler = (w * t, 0.6 * w * t, p[0])
@@ -115,9 +119,9 @@ def upd(t):
 UPDATERS.append(upd)
 dr = lambda t, a=0.02: Vector((0.7 * math.sin(t * 0.9), math.sin(t * 1.3 + 1), 0.8 * math.sin(t * 1.1 + 2))) * a          # weightless lens
 shot(T0, lambda t, u: (Vector((2.75 + 0.5 * u, -0.2, -0.3)) + dr(t), (hx(t) + 0.3, 0.05, 0.02), 19, 10 - 6 * u))                                    # they crash in out of the red, in a cloud of bubbles
-shot(C_BLACK, lambda t, u: (Vector((hx(t) + 0.75 - 0.25 * u, -2.0, -0.02)) + dr(t), (hx(t) + 0.4, 0.06, 0.06), 19, -4 + 5 * u), clip=1.45)           # alongside, the wall cut away: two swimmers and a duck in the black
+shot(C_BLACK, lambda t, u: (Vector((hx(t) + 2.0 - 0.3 * u, -0.5, -0.08)) + dr(t), (hx(t) + 0.45, 0.08, 0.1), 15, -4 + 5 * u))           # alongside, the wall cut away: two swimmers and a duck in the black
 shot(C_LIGHT, lambda t, u: (Vector((hx(t) - 1.75 + 0.35 * u, -0.45 + 0.1 * u, 0.5)) + dr(t), (U1, 0.12, 0.06), 17 + 4 * u, 4))                      # past them: the ring of light, the duck a shape against it
-shot(C_KICK, lambda t, u: (Vector((U1 - 0.78, -2.15, 0.0)) + dr(t, 0.01) + hh(t, 0.05 * math.exp(-6 * max(0, t - K1)) if t > K1 else 0), (U1 - 0.56, 0.1, -0.02), 18.5, 5), clip=1.66)   # side on: load, slam, nothing
-shot(C_NOTH, lambda t, u: (Vector((U1 - 0.42, -0.36, 0.34)) + dr(t, 0.008), tuple(J(hero, t, "head") + Vector((0, 0.08, 0.02))), 17 + 5 * u, -8))       # his face: the air is going
+shot(C_KICK, lambda t, u: (Vector((U1 - 0.78, -2.15, 0.0)) + dr(t, 0.01) + hh(t, 0.05 * math.exp(-6 * max(0, t - K1)) if t > K1 else 0), (U1 - 0.68, 0.1, -0.02), 16.5, 5), clip=1.66)   # side on: load, slam, nothing
+shot(C_NOTH, lambda t, u: (Vector((U1 - 0.42, -0.36, 0.34)) + dr(t, 0.008), tuple(J(hero, t, "head") + Vector((-0.03, 0.12, 0.05))), 14 + 3.5 * u, -8))       # his face: the air is going
 shot(C_AGAIN, lambda t, u: (Vector((U1 + 1.35 + 0.35 * u, -0.3, 0.12)) + (hh(t, 0.05 * math.exp(-5 * (t - K2))) if t > K2 else Vector((0, 0, 0))), (U1, 0.02, 0), 17, 3))         # from outside: the hatch blows open at us
 run(step, T0)
