@@ -2,20 +2,11 @@
  "run": 51122948582,
  "artifact": "audition",
  "file": "03_voice.mp3",
- "why": "check the owner's proposed narrator Michael C. Vincent + eleven_v4 (free lookup)",
- "ids": [
-  "uju3wxzG5OhpWcoi3SMy",
-  "n1PvBOwxb8X6m7tahp2h"
- ],
- "search": [
-  {
-   "page_size": 10,
-   "search": "Michael C. Vincent"
-  },
-  {
-   "page_size": 10,
-   "search": "uju3wxzG5OhpWcoi3SMy"
-  }
- ],
- "models": true
+ "why": "blind transcript of the narrator audition (free)",
+ "ids": [],
+ "search": [],
+ "models": false,
+ "asr": [
+  "51463495543:narrator-audition"
+ ]
 }
