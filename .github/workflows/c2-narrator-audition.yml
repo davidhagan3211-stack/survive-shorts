@@ -1,0 +1,43 @@
+# Proposed Stick Happens narrator: ONE take (owner approved up to 525 credits, 2026-12-23), then the same lines from the
+# earlier narrators as controls -> the owner's Telegram. Runs only when channel2/narrator_audition.json is pushed.
+# take_run = reuse the take of that run (nothing is paid again); send = Telegram.
+name: c2-narrator-audition
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/narrator_audition.json"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      Q: channel2/narrator_audition.json
+    steps:
+      - uses: actions/checkout@v5
+      - name: Take (paid only when take_run is empty, first attempt only)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          T=$(jq -r '.take_run // empty' $Q)
+          if [ -n "$T" ]; then gh run download "$T" -n narrator-audition -D aud
+          elif [ "$GITHUB_RUN_ATTEMPT" = 1 ]; then python3 studio/ci/narrator_audition.py take aud
+          else echo "::error::a re-run never pays again: set take_run"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: narrator-audition, path: aud/, retention-days: 60}
+      - name: Controls + Telegram
+        if: always() && hashFiles('aud/take.mp3') != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CHANNEL_PREFIX: "🗝️ STICK HAPPENS"
+        run: |
+          [ "$(jq -r .send $Q)" = true ] || { echo "send off"; exit 0; }
+          (sudo apt-get update -qq || true) && sudo apt-get install -y -qq ffmpeg >/dev/null
+          i=2; D=""; for r in $(jq -r '.control_runs[]' $Q); do gh run download "$r" -n ep-voice -D "c$i"; D="$D c$i"; i=$((i+1)); done
+          python3 studio/ci/narrator_audition.py mix aud $D
+          python3 studio/ci/notify.py text "$(jq -r .message $Q)"
+          for k in 0 1 2; do python3 studio/ci/notify.py file audio "$(ls aud/$((k+1))_*.mp3)" "$(jq -r ".captions[$k]" $Q)"; done
