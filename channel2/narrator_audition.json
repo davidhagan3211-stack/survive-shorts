@@ -1,10 +1,14 @@
 {
-    "take_run": null,
-    "send": false,
-    "control_runs": [
-        51024687591,
-        51154444570
-    ],
-    "message": "",
-    "captions": []
+ "take_run": 51463495543,
+ "send": true,
+ "control_runs": [
+  51024687591,
+  51154444570
+ ],
+ "message": "PRIVATE narrator audition (nothing published).\nThe same 70 words from the sinking-ship episode, three narrators, matched loudness.\n\nListen for: the storm line, \"It's his mum\", and the last line.",
+ "captions": [
+  "1. NEW: Michael C. Vincent, eleven_v4, with voice direction",
+  "2. CONTROL: the old narrator, same lines from the first full recording",
+  "3. Liam: same lines from the latest recording, untouched pauses"
+ ]
 }
