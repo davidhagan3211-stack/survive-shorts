@@ -1,7 +1,17 @@
 {
- "_doc": "Sinking ship, complete episode. Stick Happens narrator Michael C. Vincent (eleven_v4). Takes 2 and 3 (slower; take 1 in run 51464623276 was 168 wpm). Pick one with use/holds + reuse_run.",
+ "_doc": "Sinking ship, complete episode. Stick Happens narrator Michael C. Vincent (eleven_v4): part 1 = the final take (67.7 s, 147 wpm); part 2 = an alternative.",
  "parts": [
   "[confident, intriguing] Your cabin window... just EXPLODED. [low and tense, slowly] The cruise ship is sinking. And the sea... is holding your door shut. [deadpan] So you do something crazy. [whispers] You wait. [long pause] [slow, building tension] The water climbs... to your chin. The pressure evens out... and the door swings open. [urgent] The lights keep dying. You run... and slip! A door handle saves you. Behind it, a kid is screaming. You grab him, and run uphill! The water misses you... by one step. [slow, quiet dread] But the exit... is chained shut. And the water... keeps rising. [long pause] [curious, unhurried] Then you notice... his rubber duck. It's drifting away... all by itself. Water only pulls like that... toward a way out. [determined] So you follow the duck. [slow and quiet] One breath... and you dive. It's black. It's freezing. Then... a light. [intense] You kick the hatch. Nothing. [urgent] You kick AGAIN! You burst out into the storm... and the whole ship goes down behind you! [long pause] [hushed, hopeful, slowly] One last lifeboat. One hand... reaching out. [soft surprise] It's his mum. [pause] [sincere, unhurried] She asks how you found the way out. [deadpan] You didn't. [long pause] [dry] The duck did.",
   "[calm confidence, intriguing] Your cabin window... just EXPLODED. [low and tense, slowly] The cruise ship is sinking. And the sea... is holding your door shut. [deadpan] So you do something crazy. [very quietly] You wait. [long pause]\n\n[slow, building tension] The water climbs... to your chin. The pressure evens out... and the door swings open. [tense, urgent] The lights keep dying. You run... and slip! A door handle saves you. Behind it, a kid is screaming. You grab him, and run uphill! The water misses you... by one step.\n\n[slow, quiet dread] But the exit... is chained shut. And the water... keeps rising. [long pause]\n\n[curious, unhurried] Then you notice... his rubber duck. It's drifting away... all by itself. Water only pulls like that... toward a way out. [determined] So you follow the duck.\n\n[slow and quiet] One breath... and you dive. It's black.\n\nIt's freezing. Then... a light. [intense] You kick the hatch. Nothing. [urgent] You kick AGAIN! You burst out into the storm... and the whole ship goes down behind you! [long pause]\n\n[hushed, hopeful, slowly] One last lifeboat. One hand... reaching out. [soft surprise] It's his mum. [pause] [sincere, unhurried] She asks how you found the way out. [deadpan] You didn't.\n\n[long pause] [dry] The duck did."
+ ],
+ "reuse_run": 51465340078,
+ "use": [
+  1
+ ],
+ "holds": [
+  [
+   142,
+   0
+  ]
  ]
 }

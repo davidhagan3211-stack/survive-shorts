@@ -4,7 +4,7 @@
 import glob, json, math, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); Q = json.load(open(os.path.join(D, "cues.json")))["phrases"]; S0 = [a for a, b in Q]
 F = lambda t: math.ceil(t * 24 - 1e-6)
-EXT = (F(S0[1] - 0.12), F(S0[2] - 0.2) - 1)                  # the finished v4 exterior (ship.py), reused
+EXT = (F(S0[1] - 0.12), min(F(S0[2] - 0.2), F(S0[1] - 0.12) + 50) - 1)                  # the finished v4 exterior (ship.py), reused
 MID, TRAP, DIVE, STORM = F(S0[8] - 0.12), F(S0[15] - 0.22), F(S0[22] + 0.32), F(S0[29] - 0.1)
 SHIP = (F(S0[30] - 0.08), F(S0[31] - 0.15) - 1); END = round((Q[36][1] + 1.9) * 24)            # frames 0..END-1
 SEG = [("cabin", 0, EXT[0] - 1), ("cabin", EXT[1] + 1, MID - 1), ("mid", MID, TRAP - 1), ("trap", TRAP, DIVE - 1), ("dive", DIVE, STORM - 1), ("storm", STORM, END - 1), ("ship", *SHIP)]

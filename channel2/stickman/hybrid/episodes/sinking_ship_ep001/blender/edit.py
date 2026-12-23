@@ -49,6 +49,7 @@ for x in words:
         for j in range(k):
             size = len(sent) // k + (1 if j < len(sent) % k else 0); chunks.append(sent[i:i + size]); i += size
         sent = []
+CAPY = [tuple(map(float, q.split(":"))) for q in sys.argv[sys.argv.index("--capy") + 1].split(",")] if "--capy" in sys.argv else []   # (additive) t0:t1:y = another caption height
 spans = []
 for i, c in enumerate(chunks):
     t0 = c[0]["s"] - 0.04
@@ -56,7 +57,7 @@ for i, c in enumerate(chunks):
     spans.append((t0, t1, [w["w"].strip(".,!?") for w in c]))
 
 
-def caption(img, ws):
+def caption(img, ws, yy=0.70):
     d = ImageDraw.Draw(img)
     parts = [(w, YELLOW if w.lower().strip("'") in KEY else WHITE) for w in ws]
     F = FONT
@@ -66,7 +67,7 @@ def caption(img, ws):
         if tw <= 900:
             break
         F = FONT.font_variant(size=int(FONT.size * 900 / tw))
-    x, y = (W - tw) / 2, int(H * 0.70)
+    x, y = (W - tw) / 2, int(H * yy)
     for w, col in parts:
         d.text((x, y), w, font=F, fill=col, stroke_width=9, stroke_fill=(10, 10, 10), anchor="lm")
         x += d.textlength(w, font=F) + space
@@ -95,7 +96,7 @@ for i, f in enumerate(frames):
         ov = Image.new("RGBA", im.size, (0, 0, 0, 0)); label(ov); im = Image.alpha_composite(im, ov)
     for t0, t1, ws in spans:
         if t0 <= t < t1:
-            caption(im, ws)
+            caption(im, ws, next((y for a, b, y in CAPY if a <= t0 + 0.05 < b), 0.70))
     enc.stdin.write(im.convert("RGB").tobytes())
     if i == 0:
         im.convert("RGB").save(out.with_name("cover.jpg"), quality=92)

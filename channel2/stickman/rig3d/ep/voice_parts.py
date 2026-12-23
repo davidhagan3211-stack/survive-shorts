@@ -27,9 +27,12 @@ def level(t0, n=0.03):                                                  # mean a
 
 for i, need in sorted(plan.get("holds", []), reverse=True):              # last first: the earlier times stay valid
     a, b = words[i], words[i + 1]; ts = [a["e"] - 0.15 + 0.01 * q for q in range(int((b["s"] - a["e"] + 0.65) / 0.01))]; lv = [level(x) for x in ts]
-    m = min(range(len(ts)), key=lv.__getitem__); lim = max(60, 2.5 * lv[m]); lo = hi = m
-    while lo > 0 and lv[lo - 1] < lim: lo -= 1
-    while hi < len(ts) - 1 and lv[hi + 1] < lim: hi += 1
+    runs, st = [], None                                                 # the LONGEST quiet stretch (a "k" or "d" closure inside a word is short)
+    for q, v in enumerate(lv + [1e9]):
+        if v < 200 and st is None: st = q
+        elif v >= 200 and st is not None: runs.append((q - st, st, q - 1)); st = None
+    if not runs or max(runs)[0] < 6: sys.exit(f'no clear gap after "{a["w"]}": pick another hold')
+    _, lo, hi = max(runs)
     have = ts[hi] + 0.03 - ts[lo]; add = max(0, need - have); cut = (ts[lo] + ts[hi] + 0.03) / 2; print(f'hold after "{a["w"]}": {have:.2f} + {add:.2f} s')
     pcm = pcm[:int(cut * R) * 2] + bytes(int(add * R) * 2) + pcm[int(cut * R) * 2:]
     a["e"] = min(a["e"], round(ts[lo] + 0.03, 3)); b["s"] = max(b["s"], round(ts[hi], 3))
