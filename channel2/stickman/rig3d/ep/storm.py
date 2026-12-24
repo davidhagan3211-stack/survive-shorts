@@ -91,7 +91,7 @@ def wz(t):
     return float(wave(p.x, p.y, t)) - hero.hip0 - hero.T * (0.5 if t < C_HAND else 0.4) + up
 kk = [T0 + i / FPS for i in range(nW + 1)]
 hero.path([(t, wxy(t).x, wxy(t).y, wz(t)) for t in kk])
-KOF = lambda t: Vector((0.5, 0.06, 0.08)) if t < C_HAND - 0.02 else Vector((0.33, -0.06, 0.18 + 0.1 * ease((t - C_HAND - 0.35) / 0.6)))
+KOF = lambda t: Vector((0.6, 0.06, 0.06)) if t < C_HAND - 0.02 else Vector((0.33, -0.06, 0.18 + 0.1 * ease((t - C_HAND - 0.35) / 0.6)))
 kid.path([(t, *(Vector((wxy(t).x, wxy(t).y, wz(t) + hero.hip0 - kid.hip0 + 0.12)) + KOF(t))) for t in kk])
 for c in (hero, kid): c.face_lock = [(T0 - 1, SCENE_END)]; c.calm = [(T0 - 1, SCENE_END)]
 hero.face_dir([(T0, 350), (C_SHIP - 0.02, 345), (C_SHIP, 130), (C_SHIP + 0.75, 130), (C_SHIP + 1.15, 25), (C_BOAT, 20), (C_HAND - 0.02, 48), (C_MUM, 48)]); kid.face_dir([(T0, 5), (C_SHIP - 0.02, 5), (C_SHIP, 215), (C_SHIP + 0.95, 215), (C_SHIP + 1.4, 345), (C_BOAT, 345), (C_HAND - 0.02, 55), (C_MUM, 55)])

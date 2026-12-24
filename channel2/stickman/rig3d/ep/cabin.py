@@ -28,7 +28,7 @@ n, (hero,) = actors(T0, SCENE_END, "HERO")
 BY = 0.98
 hero.path([(0, -2.95, BY), (0.24, -2.95, BY), (0.55, -3.08, BY + 0.2, 0.14), (C_EXT, -3.05, BY + 0.18, 0.12), (C_EXT + 0.6, -2.2, 0.5), (C_DOOR - 0.3, -1.66, 0.42), (C_CRAZY, -1.66, 0.42), (C_CRAZY + 0.7, -1.4, 0.42), (C_EVEN, -1.4, 0.42, 0.02),
            (C_EVEN + 0.9, -1.55, 0.4, 0.06), (C_OPEN + 0.1, -1.5, 0.42, 0.14), (C_OPEN + 0.8, -1.0, 0.44, 0.1), (SCENE_END, -0.35, 0.5)])
-hero.face_dir([(0, 30), (0.3, 20), (0.9, 40), (1.5, 90), (C_CRAZY + 0.05, 90), (C_CRAZY + 0.6, 285), (C_WAIT, 285), (C_CHIN, 310), (C_OPEN - 0.05, 320), (C_OPEN + 0.5, 440), (SCENE_END, 450)]); hero.face_lock = [(0, SCENE_END)]
+hero.face_dir([(0, 30), (0.3, 20), (0.9, 40), (1.5, 90), (C_CRAZY - 0.32, 90), (C_CRAZY + 0.26, 285), (C_WAIT, 285), (C_CHIN, 310), (C_OPEN - 0.05, 320), (C_OPEN + 0.5, 440), (SCENE_END, 450)]); hero.face_lock = [(0, SCENE_END)]
 hero.hips([(0, 0.05, 0), (0.12, 0.05, 6), (0.24, 0.05, 4), (0.5, 0.02, -52), (0.85, 0.02, -40), (1.25, 0.05, -14), (C_EXT, 0.05, -20), (C_DOOR - 0.2, 0.06, -8), (C_DOOR + 0.5, 0.16, -30), (C_DOOR + 0.8, 0.08, -14), (C_DOOR + 1.25, 0.2, -34),
            (C_CRAZY - 0.1, 0.1, -20), (C_CRAZY + 0.45, 0.0, 4), (C_WAIT, 0, 0), (C_CHIN, 0, 0), (C_EVEN, -0.02, -3), (C_OPEN, 0, 2), (C_OPEN + 0.4, 0.05, 18), (SCENE_END, 0.02, 14)])
 hero.shake(C_DOOR + 0.1, C_CRAZY - 0.05, 0.012); hero.pop(0.1, 0.2); hero.pop(C_DOOR + 0.5, 0.08); hero.pop(C_OPEN + 0.1, 0.12)

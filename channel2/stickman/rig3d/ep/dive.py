@@ -52,7 +52,7 @@ hz = lambda t: -0.08 + 0.05 * math.sin((t - T0) * 5.2) * (1 - LIE(t)) - 0.12 * L
 hero.path([(T0 + i / 12, hx(T0 + i / 12), 0.0, hz(T0 + i / 12) - hero.hip0) for i in range(int((SCENE_END - T0) * 12) + 2)])
 hero.face_dir([(T0, 90), (SCENE_END, 90)]); hero.face_lock = [(T0 - 1, SCENE_END + 1)]; hero.calm = [(T0 - 1, SCENE_END + 1)]
 hero.hips([(T0, 0, 82), (C_KICK - 0.45, 0, 82), (C_KICK - 0.05, 0, -62), (K1 - 0.16, 0, -50), (K1, 0, -72), (K1 + 0.3, 0, -60), (K2 - 0.3, 0, -44), (K2 - 0.02, 0, -78), (K2 + 0.4, 0, -50), (SCENE_END, 0, 20)])
-KO = lambda t: Vector((lerp(-0.3, -0.5, LIE(t)), lerp(0.2, 0.32, LIE(t)), lerp(0.3, 0.08, LIE(t))))
+KO = lambda t: Vector((lerp(-0.22, -0.5, LIE(t)), lerp(0.36, 0.34, LIE(t)), lerp(0.17, 0.08, LIE(t))))
 hipw = lambda t: hero.root(t) + Vector((0, 0, hero.hip0))
 kid.path([(T0 + i / 12, *(hipw(T0 + i / 12) + KO(T0 + i / 12) + Vector((lerp(0.24, 0, LIE(T0 + i / 12)), 0, -kid.hip0)))) for i in range(int((SCENE_END - T0) * 12) + 2)])
 kid.face_dir([(T0, 90), (SCENE_END, 90)]); kid.face_lock = [(T0 - 1, SCENE_END + 1)]; kid.calm = [(T0 - 1, SCENE_END + 1)]
@@ -95,7 +95,7 @@ for K, m in ((K1, 500), (K2, 1400)): BUB.burst(K, m, (U1 - 0.08, 0, 0), (-1.0 if
 BUB.jet(T0 - 1, SCENE_END, 60, (2.9, 0.55, -0.6), (0, -0.1, 0.4), (0.06, 0.06, 0.1), 0.012, life=2.0); BUB.jet(T0 - 1, SCENE_END, 60, (6.2, -0.5, -0.65), (0, 0.1, 0.4), (0.06, 0.06, 0.1), 0.012, life=2.0)
 snow = np.random.default_rng(3).uniform((-1, -0.68, -0.7), (8.1, 0.68, 0.7), (900, 3)); M_SN = pbr("snow", (0.6, 0.8, 0.8), 0.8, emit=(0.4, 0.75, 0.75), estr=0.25)
 SN = Spray("snowp", M_SN, seed=1, g=0, fat=0.0); SN.P.append((np.full(900, -99.0), snow, np.zeros((900, 3)), np.full(900, 0.0032), np.full(900, 1e4))); SN._sim = lambda t: (snow + np.stack([0.05 * np.sin(t * 0.7 + snow[:, 1] * 9) + (t - T0) * 0.12, 0.03 * np.sin(t + snow[:, 0] * 7), 0.03 * np.cos(t * 0.8 + snow[:, 0] * 5)], 1), np.tile((0.0, 0, 1), (900, 1)), np.full(900, 0.0032))
-DEBR = [(suitcase("u_case", M_CASE, M_STEEL, M_INK, box, cyl), (1.2, 0.35, -0.5), 0.2), (box("u_book", (0.2, 0.15, 0.03), (0, 0, 0), pbr("ub", (0.5, 0.12, 0.08), 0.6)), (2.6, -0.4, 0.25), 0.7), (cyl("u_cup", 0.045, 0.1, (0, 0, 0), M_WHITE, verts=20), (4.1, -0.35, -0.3), 0.9), (box("u_shoe", (0.24, 0.1, 0.08), (0, 0, 0), M_ORANGE), (5.6, 0.3, 0.35), 0.5)]
+DEBR = [(suitcase("u_case", M_CASE, M_STEEL, M_INK, box, cyl), (1.2, 0.35, -0.5), 0.2), (box("u_book", (0.2, 0.15, 0.03), (0, 0, 0), pbr("ub", (0.5, 0.12, 0.08), 0.6)), (2.6, -0.45, -0.5), 0.7), (cyl("u_cup", 0.045, 0.1, (0, 0, 0), M_WHITE, verts=20), (4.1, -0.35, -0.3), 0.9), (box("u_shoe", (0.24, 0.1, 0.08), (0, 0, 0), M_ORANGE), (5.6, 0.3, 0.35), 0.5)]
 open_a = lambda t: 0 if t < K2 else 118 * (1 - math.exp(-5 * (t - K2)))
 
 
@@ -119,8 +119,8 @@ def upd(t):
 UPDATERS.append(upd)
 dr = lambda t, a=0.02: Vector((0.7 * math.sin(t * 0.9), math.sin(t * 1.3 + 1), 0.8 * math.sin(t * 1.1 + 2))) * a          # weightless lens
 shot(T0, lambda t, u: (Vector((2.75 + 0.5 * u, -0.2, -0.3)) + dr(t), (hx(t) + 0.3, 0.05, 0.02), 19, 10 - 6 * u))                                    # they crash in out of the red, in a cloud of bubbles
-shot(C_BLACK, lambda t, u: (Vector((hx(t) + 2.0 - 0.3 * u, -0.5, -0.08)) + dr(t), (hx(t) + 0.45, 0.08, 0.1), 15, -4 + 5 * u))           # alongside, the wall cut away: two swimmers and a duck in the black
-shot(C_LIGHT, lambda t, u: (Vector((hx(t) - 1.75 + 0.35 * u, -0.45 + 0.1 * u, 0.5)) + dr(t), (U1, 0.12, 0.06), 17 + 4 * u, 4))                      # past them: the ring of light, the duck a shape against it
+shot(C_BLACK, lambda t, u: (Vector((hx(t) + 2.0 - 0.3 * u, -0.5, -0.08)) + dr(t), (hx(t) + 0.45, 0.17, 0.12), 14, -4 + 5 * u))           # alongside, the wall cut away: two swimmers and a duck in the black
+shot(C_LIGHT, lambda t, u: (Vector((hx(t) - 1.75 + 0.35 * u, -0.45 + 0.1 * u, 0.5)) + dr(t), (U1, 0.5, 0.1), 15.5 + 3 * u, 4))                      # past them: the ring of light, the duck a shape against it
 shot(C_KICK, lambda t, u: (Vector((U1 - 0.78, -2.15, 0.0)) + dr(t, 0.01) + hh(t, 0.05 * math.exp(-6 * max(0, t - K1)) if t > K1 else 0), (U1 - 0.68, 0.1, -0.02), 16.5, 5), clip=1.66)   # side on: load, slam, nothing
 shot(C_NOTH, lambda t, u: (Vector((U1 - 0.42, -0.36, 0.34)) + dr(t, 0.008), tuple(J(hero, t, "head") + Vector((-0.03, 0.12, 0.05))), 14 + 3.5 * u, -8))       # his face: the air is going
 shot(C_AGAIN, lambda t, u: (Vector((U1 + 1.35 + 0.35 * u, -0.3, 0.12)) + (hh(t, 0.05 * math.exp(-5 * (t - K2))) if t > K2 else Vector((0, 0, 0))), (U1, 0.02, 0), 17, 3))         # from outside: the hatch blows open at us
