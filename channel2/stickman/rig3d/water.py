@@ -15,6 +15,8 @@ import bpy
 
 
 class Sea:
+    rate = 1.0            # 24 / fps
+
     def __init__(self, x0, x1, y0, y1, dx=0.05, c=1.6, damp=0.55, seed=1):
         self.x = np.arange(x0, x1 + dx / 2, dx); self.y = np.arange(y0, y1 + dx / 2, dx); self.dx = dx
         self.X, self.Y = np.meshgrid(self.x, self.y, indexing="ij")
@@ -25,7 +27,7 @@ class Sea:
 
     def push(self, x, y, r, dh):
         """raise (dh > 0) or press the surface near (x, y); volume is kept by the opposite ring"""
-        d2 = ((self.X - x) ** 2 + (self.Y - y) ** 2) / (r * r)
+        dh *= self.rate; d2 = ((self.X - x) ** 2 + (self.Y - y) ** 2) / (r * r)
         self.h += dh * (1 - d2) * np.exp(-d2) * ~self.solid
         self.f = np.clip(self.f + min(1.0, abs(dh) * 5) * np.exp(-d2 * 0.6) * (0.35 + 0.65 * self.rng.random(self.f.shape)), 0, 0.92)
 
@@ -90,18 +92,23 @@ def water_material(name, deep=(0.02, 0.09, 0.1), rough=0.06, trans=0.45, scale=7
     L.new(nz.outputs["Color"], wr.inputs[0]); L.new(tc.outputs["Object"], wr.inputs[2]); L.new(tc.outputs["Object"], nz.inputs["Vector"]); L.new(wr.outputs[0], vo.inputs["Vector"])
     lace = N.new("ShaderNodeMapRange"); lace.inputs["From Min"].default_value = 0.0; lace.inputs["From Max"].default_value = 0.14; lace.inputs["To Min"].default_value = 1.0; lace.inputs["To Max"].default_value = 0.0
     L.new(vo.outputs["Distance"], lace.inputs["Value"])
-    th = N.new("ShaderNodeMath"); th.operation = "MULTIPLY_ADD"; th.inputs[1].default_value = 0.8; L.new(lace.outputs[0], th.inputs[0])
+    # broken foam: the lace is torn up by noise and mixed with fine bubbles, so it reads as froth and never as cracks
+    br = N.new("ShaderNodeTexNoise"); br.noise_dimensions = "4D"; br.inputs["Scale"].default_value = scale * 2.6; br.inputs["Detail"].default_value = 6; br.inputs["Roughness"].default_value = 0.72; L.new(tc.outputs["Object"], br.inputs["Vector"])
+    bk = N.new("ShaderNodeMapRange"); bk.inputs["From Min"].default_value = 0.4; bk.inputs["From Max"].default_value = 0.62; L.new(br.outputs["Fac"], bk.inputs["Value"])
+    fr = N.new("ShaderNodeMath"); fr.operation = "MULTIPLY_ADD"; L.new(lace.outputs[0], fr.inputs[0]); L.new(bk.outputs[0], fr.inputs[1]); hf = N.new("ShaderNodeMath"); hf.operation = "MULTIPLY"; hf.inputs[1].default_value = 0.42; L.new(bk.outputs[0], hf.inputs[0]); L.new(hf.outputs[0], fr.inputs[2])
+    th = N.new("ShaderNodeMath"); th.operation = "MULTIPLY_ADD"; th.inputs[1].default_value = 0.8; L.new(fr.outputs[0], th.inputs[0])
     ad = N.new("ShaderNodeMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = 1.15; ad.inputs[2].default_value = -0.8; L.new(at.outputs["Fac"], ad.inputs[0]); L.new(ad.outputs[0], th.inputs[2])
-    cl = N.new("ShaderNodeMapRange"); cl.inputs["From Min"].default_value = 0.05; cl.inputs["From Max"].default_value = 0.4; L.new(th.outputs[0], cl.inputs["Value"])
+    cl = N.new("ShaderNodeMapRange"); cl.inputs["From Min"].default_value = 0.05; cl.inputs["From Max"].default_value = 0.55; L.new(th.outputs[0], cl.inputs["Value"])
     mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[6].default_value = (*deep, 1); mx.inputs[7].default_value = (*foam_col, 1); L.new(cl.outputs[0], mx.inputs[0]); L.new(mx.outputs[2], b.inputs["Base Color"])
     ro = N.new("ShaderNodeMapRange"); ro.inputs["To Min"].default_value = rough; ro.inputs["To Max"].default_value = 0.75; L.new(cl.outputs[0], ro.inputs["Value"]); L.new(ro.outputs[0], b.inputs["Roughness"])
     tr = N.new("ShaderNodeMapRange"); tr.inputs["To Min"].default_value = trans; tr.inputs["To Max"].default_value = 0.0; L.new(cl.outputs[0], tr.inputs["Value"]); L.new(tr.outputs[0], b.inputs["Transmission Weight"])
     rp = N.new("ShaderNodeTexNoise"); rp.noise_dimensions = "4D"; rp.inputs["Scale"].default_value = 9; rp.inputs["Detail"].default_value = 4; L.new(tc.outputs["Object"], rp.inputs["Vector"])
-    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.28; bp.inputs["Distance"].default_value = 0.05; L.new(rp.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.28; bp.inputs["Distance"].default_value = 0.05; L.new(rp.outputs["Fac"], bp.inputs["Height"]); f2 = N.new("ShaderNodeTexNoise"); f2.noise_dimensions = "4D"; f2.inputs["Scale"].default_value = 34; f2.inputs["Detail"].default_value = 3; L.new(tc.outputs["Object"], f2.inputs["Vector"])
+    b2 = N.new("ShaderNodeBump"); b2.inputs["Strength"].default_value = 0.16; b2.inputs["Distance"].default_value = 0.012; L.new(f2.outputs["Fac"], b2.inputs["Height"]); L.new(bp.outputs["Normal"], b2.inputs["Normal"]); L.new(b2.outputs["Normal"], b.inputs["Normal"])      # capillary ripples: a light breaks into glitter, not one white blob
     if glow: b.inputs["Emission Color"].default_value = (*deep, 1); b.inputs["Emission Strength"].default_value = glow
     m["clock"] = 1
     def tick(t):
-        vo.inputs["W"].default_value = t * 0.25; nz.inputs["W"].default_value = t * 0.3; rp.inputs["W"].default_value = t * 0.9
+        vo.inputs["W"].default_value = t * 0.25; nz.inputs["W"].default_value = t * 0.3; rp.inputs["W"].default_value = t * 0.9; f2.inputs["W"].default_value = t * 2.2; br.inputs["W"].default_value = t * 0.5
     return m, tick
 
 

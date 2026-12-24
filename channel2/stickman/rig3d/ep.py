@@ -1,6 +1,6 @@
 """Sinking ship, the COMPLETE episode (owner 2026-12-22; look = v4, provisionally approved). One file, one scene per run:
   blender -b -P ep.py -- --scene cabin|trap|dive|storm --list f,f | --a F --b F --out DIR --faces DIR [--res 1 --samples 24]
-Frames are EPISODE frames (0-based, t = f / 24). The middle act (lights dying ... one step) is bench3.py, re-timed.
+Frames are EPISODE frames (0-based, t = f / FPS, 30). The middle act (lights dying ... one step) is bench3.py, re-timed.
 Every cut hangs on ep/cues.json (the start / end of each spoken phrase), so a new take moves the pictures with it.
 The set, materials and lights come from bench3.py; the water is water.py (simulated from the scene's first frame)."""
 import os, sys, math, random, json
@@ -17,7 +17,7 @@ _cam = camera((0, -3, 1), (0, 0, 1), 18)
 lerp = lambda a, b, u: a + (b - a) * u
 clamp01 = lambda u: max(0.0, min(1.0, u))
 UPDATERS = []            # fn(t): everything that is not a keyed character
-snap = lambda *ts: [math.ceil(t * 24 - 1e-6) / 24 - 0.01 for t in ts]     # cuts live on the frame grid: camera, actors and sets all change on the SAME frame (0.01: past the C - 0.03 keys, before the first frame)
+snap = lambda *ts: [math.ceil(t * FPS - 1e-6) / FPS - 0.01 for t in ts]     # cuts live on the frame grid: camera, actors and sets all change on the SAME frame (0.01: past the C - 0.03 keys, before the first frame)
 def flick(t, p=0.4, depth=0.8, seed=0):
     """a failing lamp, 0..1: at most one soft dip every 10 frames (never faster than 2.4 flashes a second: safe for photosensitive viewers)"""
     f = int(t * 24 + 0.01); q = f % 10; return 1 - depth * (0, 0, 0.5, 1, 1, 1, 0.5, 0, 0, 0)[q] * (random.Random(f // 10 * 31 + seed).random() < p)

@@ -12,7 +12,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-FR, W, H = 24, 1080, 1920
+FR, W, H = int(sys.argv[sys.argv.index("--fps") + 1]) if "--fps" in sys.argv else 24, 1080, 1920
 ROOT = Path(__file__).resolve().parents[6]
 FONT = ImageFont.truetype(str(ROOT / "assets/fonts/Montserrat-900.ttf"), 84)
 SMALL = ImageFont.truetype(str(ROOT / "assets/fonts/Montserrat-900.ttf"), 34)

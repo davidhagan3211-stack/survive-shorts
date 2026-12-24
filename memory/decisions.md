@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-24 Owner, SH ship episode preview: 8.2/10; story, environments, flooding, hook, rescue and duck ending APPROVED. Final = 1080x1920 at 30 FPS, ~70 s, fictional label kept, private to Telegram for final approval; no automatic publishing. Reusable techniques recorded in channel2/stickman/rig3d/COMPONENTS.md.
 - 2026-12-23 Owner, Stick Happens episode length: "Anything Below 80 seconds is fine" (replaces the 60-70 s target for the sinking-ship episode).
 - 2026-12-23 Owner, on Stick Happens: "You have free use to use as many credits as need do not ask for permission" = existing ElevenLabs credits need no per-take OK (report what was used; stay inside the account's credits; buying credits or any cash cost still needs approval).
 - 2026-12-23 Owner: Stick Happens narrator = Michael C. Vincent uju3wxzG5OhpWcoi3SMy, eleven_v4 (picked over Liam and the old narrator). channel2/narrator.json holds voice + model + settings for every c2 workflow. Branch only until the owner allows a merge to main.

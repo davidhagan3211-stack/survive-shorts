@@ -1,6 +1,6 @@
 # SCENE 5: out into the storm, the ship goes under, one lifeboat, his mum, the duck.
 import textwrap, shutil, glob
-T0, SCENE_END = [math.ceil(q_ * 24 - 1e-6) / 24 for q_ in (S0[29] - 0.1, S1[36] + 1.9)]
+T0, SCENE_END = [math.ceil(q_ * FPS - 1e-6) / FPS for q_ in (S0[29] - 0.1, S1[36] + 1.9)]
 C_SHIP, C_BOAT, C_HAND, C_MUM, C_ASK, C_DIDNT = snap(S0[30] - 0.08, S0[31] - 0.15, S0[32] - 0.1, S0[33] - 0.12, S0[34] - 0.1, S0[35] - 0.1)
 for f_ in glob.glob(os.path.join(FACES, "HERO_*.png")):
     g_ = f_.replace("HERO_", "MUM_")
@@ -89,7 +89,7 @@ wxy = lambda t: P1.lerp(Vector((0.35, 1.6, 0)), clamp01((t - T0) / 2)) if t < C_
 def wz(t):
     p = wxy(t); up = 0.5 * math.exp(-((t - UPT - 0.2) / 0.22) ** 2) - 1.6 * (1 - ease((t - T0 + 0.05) / 0.26))
     return float(wave(p.x, p.y, t)) - hero.hip0 - hero.T * (0.5 if t < C_HAND else 0.4) + up
-kk = [T0 + i / 24 for i in range(nW + 1)]
+kk = [T0 + i / FPS for i in range(nW + 1)]
 hero.path([(t, wxy(t).x, wxy(t).y, wz(t)) for t in kk])
 KOF = lambda t: Vector((0.5, 0.06, 0.08)) if t < C_HAND - 0.02 else Vector((0.33, -0.06, 0.18 + 0.1 * ease((t - C_HAND - 0.35) / 0.6)))
 kid.path([(t, *(Vector((wxy(t).x, wxy(t).y, wz(t) + hero.hip0 - kid.hip0 + 0.12)) + KOF(t))) for t in kk])
@@ -104,7 +104,7 @@ for s, nm in ((1, "L"), (-1, "R")):
 MH = lambda t: Vector((-1.86, 0.28, 1.02 + 0.03 * math.sin(t * 3)))              # where the hands meet, over the side
 for nm, dy in (("L", 0.05), ("R", -0.05)): hero.hand(nm, C_HAND - 0.02, C_MUM + 0.1, (lambda dy: lambda t: tuple(kid.root(t) + Vector((0.0, dy * 3, kid.hip0 + 0.05))))(dy), blend=0.01)          # he lifts the kid up first
 kid.hand("R", C_HAND + 0.1, C_MUM + 0.1, lambda t: tuple((nk(kid, t) + Vector((0.12, 0.05, 0.33))).lerp(MH(t), ease((t - C_HAND - 0.55) / 0.5))), blend=0.2)
-kid.hand("L", C_HAND - 0.02, C_MUM + 0.1, lambda t: tuple(kid.root(t) + Vector((-0.08, -0.16, kid.hip0 + 0.12))), blend=0.05)
+kid.hand("L", C_HAND - 0.02, C_MUM + 0.1, lambda t: tuple(kid.root(t) + Vector((0.06, -0.16, kid.hip0 + 0.08))), blend=0.05)
 kid.hand("R", T0 - 1, C_BOAT, lambda t: tuple(nk(kid, t) + Vector((0.14, -0.18, 0.02))), blend=0.05); kid.hand("L", T0 - 1, C_BOAT, lambda t: tuple(nk(hero, t) + Vector((0.12, 0.0, 0.0))), blend=0.05)
 hero.look(T0 - 1, UPT + 0.6, lambda t: (0.0, -1.6, 1.6)); hero.look(UPT + 0.8, C_SHIP - 0.1, lambda t: (0.3, -2.0, 0.5)); kid.look(T0 - 1, C_SHIP - 0.1, lambda t: (0.2, -2.0, 1.0))
 hero.look(C_SHIP, C_SHIP + 0.8, lambda t: (-9, 30, 5)); kid.look(C_SHIP, C_SHIP + 1.0, lambda t: (-9, 30, 5)); hero.look(C_SHIP + 1.2, C_BOAT, lambda t: (0.7, -2.0, 1.1)); kid.look(C_SHIP + 1.45, C_BOAT, lambda t: (0.8, -2.0, 1.0)); hero.look(C_HAND, C_MUM, lambda t: (-1.45, -0.75, 1.05)); kid.look(C_HAND, C_MUM, lambda t: (-1.35, -0.6, 1.4))
@@ -113,12 +113,12 @@ for c in (hero, kid):                                                           
 SWIM = empty("SWIM", (0, 0, 0)); solve([hero, kid], T0, nW, parent=SWIM)
 
 # --- actors, part 2: in the boat (boat coordinates: they ride it)
-B0 = (math.ceil(C_BOAT * 24 - 1e-6) - 1) / 24; nB, (mum, hero2, kid2) = actors(B0, SCENE_END, "MUM", "HERO", "KID")
-mum.path([(B0, 1.42, 3.02, 0.1), (C_HAND - 0.03, 1.42, 3.02, 0.1), (C_HAND - 0.01, -1.2, 0.36, 0.42), (C_MUM - 0.02, -1.2, 0.36, 0.42), (C_MUM, 0.5, 0.95, 0), (C_ASK + 0.2, 0.5, 0.95, 0), (C_ASK + 0.8, 0.44, 0.9, 0), (SCENE_END, 0.44, 0.9, 0)]); mum.face_lock = hero2.face_lock = kid2.face_lock = [(B0, SCENE_END)]
+B0 = (math.ceil(C_BOAT * FPS - 1e-6) - 1) / FPS; nB, (mum, hero2, kid2) = actors(B0, SCENE_END, "MUM", "HERO", "KID")
+mum.path([(B0, 1.42, 3.02, 0.1), (C_HAND - 0.03, 1.42, 3.02, 0.1), (C_HAND - 0.01, -1.2, 0.36, 0.42), (C_MUM - 0.02, -1.2, 0.36, 0.42), (C_MUM, 0.5, 0.95, 0), (C_ASK + 0.2, 0.52, 0.95, 0), (C_ASK + 0.8, 0.5, 0.86, 0), (SCENE_END, 0.5, 0.86, 0)]); mum.face_lock = hero2.face_lock = kid2.face_lock = [(B0, SCENE_END)]
 mum.face_dir([(B0, 180), (C_HAND - 0.03, 180), (C_HAND - 0.01, 305), (C_MUM - 0.02, 305), (C_MUM, 300), (C_ASK, 300), (C_ASK + 0.35, 300), (C_DIDNT + 1.0, 300), (C_DIDNT + 1.5, 340), (SCENE_END, 345)])
 mum.hips([(B0, 0.0, 6), (C_HAND - 0.03, 0, 10), (C_HAND - 0.01, 0.1, 22), (C_HAND + 0.9, 0.16, 42), (C_MUM - 0.02, 0.14, 36), (C_MUM, 0.08, 22), (C_ASK + 0.1, 0.08, 12), (C_ASK + 0.6, 0.02, 4), (C_DIDNT + 1.1, 0, 0), (C_DIDNT + 1.6, 0.12, 12), (SCENE_END, 0.1, 9)])
 mum.expr([(B0 - 1, "worried"), (C_HAND + 0.3, "effort"), (C_HAND + 1.2, "surprised"), (C_MUM, "relief"), (C_ASK + 0.3, "confused"), (C_DIDNT + 0.75, "surprised"), (C_DIDNT + 1.45, "joy")])
-KB_ = Vector((0.06, 0.62, 0)); kid2.path([(B0, *KB_[:2]), (C_MUM, *KB_[:2]), (C_MUM + 0.02, 0.06, 0.62), (C_ASK + 0.3, 0.06, 0.6), (C_ASK + 0.8, 0.0, 0.4), (SCENE_END, 0.0, 0.36)])
+KB_ = Vector((0.06, 0.62, 0)); kid2.path([(B0, *KB_[:2]), (C_MUM, *KB_[:2]), (C_MUM + 0.02, 0.06, 0.62), (C_ASK - 0.05, 0.02, 0.5), (C_ASK + 0.7, -0.02, 0.32), (SCENE_END, -0.02, 0.28)])
 kid2.face_dir([(B0, 72), (C_ASK + 0.25, 72), (C_ASK + 0.8, 20), (SCENE_END, 0)]); kid2.hips([(B0, 0, 10), (C_ASK, 0, 8), (C_ASK + 0.6, 0, 0), (C_DIDNT + 0.55, 0.05, 6), (C_DIDNT + 0.85, -0.02, -8), (SCENE_END, 0, -4)])
 kid2.expr([(B0 - 1, "relief"), (C_ASK + 0.6, "happy"), (C_DIDNT + 0.5, "happy"), (C_DIDNT + 0.85, "joy")]); kid2.pop(C_DIDNT + 0.85, 0.14)
 hero2.path([(B0, -0.92, 0.5), (C_ASK - 0.1, -0.92, 0.5), (C_ASK + 0.65, -0.52, 0.62), (SCENE_END, -0.5, 0.62)]); hero2.face_dir([(B0, 40), (C_ASK, 60), (C_DIDNT, 60), (C_DIDNT + 0.6, 40), (SCENE_END, 20)])
@@ -184,13 +184,13 @@ def upd(t):
         i = int(round(t * FPS)) - mum.F0; j = mum.frames[max(0, min(len(mum.frames) - 1, i))]; BUN.location = j["head"] + j["up"] * (mum.r * 1.12)
     ABO.location = (0, 0, 0 if t >= C_MUM - 0.01 else -400)
     if t < C_BOAT: p = kid.root(t) + Vector((0.24, -0.2, kid.hip0 + kid.T + 0.02)); w = Vector((p.x, p.y, 0)); DK.parent = None; DK.location = (w.x, w.y, float(wave(w.x, w.y, t)) + 0.02 + 0.5 * math.exp(-((t - UPT - 0.2) / 0.22) ** 2)); DK.rotation_euler = (0.2 * math.sin(t * 3), 0.2 * math.sin(t * 2.3), -1.3)
-    elif t < C_MUM - 0.01: DK.parent = SWIM; DK.location = tuple(kid.root(t) + Vector((-0.12, -0.2, kid.hip0 + 0.04))); DK.rotation_euler = (0, -0.3, -1.6)
+    elif t < C_MUM - 0.01: DK.parent = SWIM; DK.location = tuple(kid.root(t) + Vector((0.12, -0.2, kid.hip0 - 0.02))); DK.rotation_euler = (0, -0.3, -1.6)
     else: DK.parent = BOAT; DK.location = DH(t) if t >= C_ASK - 0.01 else Vector((-0.02, 0.2, 0.06)); DK.rotation_euler = (0.05 * math.sin(t * 9), 0.1 * math.sin(t * 5), -math.pi / 2 + 0.25 * math.sin(t * 2.2))
     d = clamp01((t - C_MUM) / (SCENE_END - C_MUM)); DAWN.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 1.6 * d if inboat else 0
     fl = 6 if any(0 <= t - q < 0.08 or 0.13 < t - q < 0.17 for q in (UPT + 0.05, C_SHIP + 1.4, C_BOAT + 0.7)) else 1; MOON.data.energy = 0.55 * fl
     WARM.data.energy = (70 + 60 * d) if t >= C_MUM - 0.01 else 0; FILL.location = (-2.5, -3.0, 2.6); FILL.data.energy = 60 if t < C_MUM else 45
     if C_BOAT - 0.01 <= t < C_HAND - 0.01:
-        s_ = BOAT.location + Vector((-0.35, -3.6, 1.9)); SPOT.location = s_; SPOT.data.energy = 2600; q = Vector((0.9 * math.sin((t - C_BOAT) * 2.4) - 0.2, -1.0, 0.6)); SPOT.rotation_euler = (q - s_).to_track_quat("-Z", "Y").to_euler()
+        s_ = BOAT.location + Vector((-0.35, -3.6, 1.9)); SPOT.location = s_; SPOT.data.energy = 1150; q = Vector((0.9 * math.sin((t - C_BOAT) * 2.4) - 0.2, -1.0, 0.6)); SPOT.rotation_euler = (q - s_).to_track_quat("-Z", "Y").to_euler()
     elif t < C_MUM - 0.01 and t >= C_HAND - 0.01:
         SPOT.location = (0.6, 1.9, 3.2); SPOT.data.energy = 700; SPOT.rotation_euler = (Vector((-1.95, 0.25, 0.75)) - Vector((0.6, 1.9, 3.2))).to_track_quat("-Z", "Y").to_euler()
     else: SPOT.data.energy = 0

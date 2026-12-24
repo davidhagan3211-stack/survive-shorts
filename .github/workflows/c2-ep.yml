@@ -71,11 +71,12 @@ jobs:
           set -euo pipefail
           g() { python3 -c "import json;print(json.load(open('$Q'))['$1'])"; }
           s=$(date +%s); mkdir -p frames tmp; K=${{ matrix.k }}; A=${{ matrix.a }}; B=${{ matrix.b }}; F='^(frame|done|Error|Traceback)|rror'
-          if [ $K = ship ]; then
-            F0=$(python3 -c "import sys;sys.path.insert(0,'$R/ep');import segs;print(segs.SHIP[0])")
+          if [ $K = ship ] || [ $K = ext ]; then       # the liner: sinking behind them / the wide shot
+            F0=$(python3 -c "import sys;sys.path.insert(0,'$R/ep');import segs;print(segs.SHIP[0] if '$K' == 'ship' else segs.EXT[0])")
+            [ $K = ship ] && V="--view stern --list 12 --trim 26 --sink 8" || V="--view broad --list 11 --trim 5 --sink 2.0"
             for f in $(seq $A $B); do
-              ~/blender/blender -b -noaudio -P $SHIP/ship.py -- --view stern --anim 1 --frame $((f - F0 + 1)) --list 12 --trim 26 --sink 8 \
-                --flicker 1 --out tmp --res $(g res) --samples $(g ship_samples) 2>&1 | grep -E "$F" | tail -2
+              ~/blender/blender -b -noaudio -P $SHIP/ship.py -- $V --anim 1 --fps 30 --frame $((f - F0 + 1)) --flicker 1 --out tmp \
+                --res $(g res) --samples $(g ship_samples) 2>&1 | grep -E "$F" | tail -2
               mv tmp/s2_$(printf %04d $((f - F0 + 1))).png frames/p_$(printf %04d $f).png
             done
           else
@@ -108,8 +109,7 @@ jobs:
         run: |
           set -euo pipefail
           g() { python3 -c "import json;v=json.load(open('$Q')).get('$1');print(*(v if isinstance(v,list) else [v or '']))"; }
-          mkdir -p out work/ep dl/ext dl/new; D="dl/ext"
-          gh run download $(g ext_run) -p "b3frames-ext-*" -D dl/ext
+          mkdir -p out work/ep dl/new; D=""
           for r in $(g runs); do gh run download $r -p "epf-*" -D dl/$r; D="$D dl/$r"; done
           [ "${{ needs.render.result }}" = success ] && gh run download ${{ github.run_id }} -p "epf-*" -D dl/new
           python3 $R/ep/segs.py assemble $D dl/new frames
@@ -125,7 +125,7 @@ jobs:
           else python3 channel2/stickman/hybrid/audio.py fetch work/ep work; python3 channel2/stickman/hybrid/audio.py mix work/ep work out; fi
           END=$(python3 -c "import json;print(json.load(open('out/timeline.json'))['end'])")
           CAPY=$(python3 -c "import json;c=json.load(open('$R/ep/cues.json'))['phrases']+[[999,999]];print(','.join(f'{c[int(k)][0]}:{c[int(k)+1][0]}:{y}' for k,y in json.load(open('$Q')).get('capy',{}).items()))")
-          python3 $SHIP/edit.py frames work/words.json out/audio.wav out/episode.mp4 --end $END --maxrate 5M ${CAPY:+--capy $CAPY} \
+          python3 $SHIP/edit.py frames work/words.json out/audio.wav out/episode.mp4 --end $END --maxrate 4.8M --fps 30 ${CAPY:+--capy $CAPY} \
             --keys exploded,sinking,crazy,wait,chin,dying,slip,screaming,uphill,chained,rising,duck,out,dive,black,freezing,light,nothing,again,storm,lifeboat,hand,mum
           ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration,size -of compact out/episode.mp4
           cp work/sfx.json out/; [ -d work/sfx ] && mkdir -p out/sfx && cp work/sfx/*.wav out/sfx/ || true; ls -la out

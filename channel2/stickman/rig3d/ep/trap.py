@@ -1,6 +1,6 @@
 # SCENE 3: the false victory. The stairs of v4, the exit chained, the water climbing the steps; the duck shows the way.
 C_RISE, C_DUCK, C_DRIFT, C_PULL, C_FOLLOW = snap(S0[16] - 0.12, S0[17] - 0.1, S0[18] - 0.1, S0[19] - 0.1, S0[20] - 0.12)
-T0, SCENE_END = [math.ceil(q_ * 24 - 1e-6) / 24 for q_ in (S0[15] - 0.22, S0[22] + 0.32)]
+T0, SCENE_END = [math.ceil(q_ * FPS - 1e-6) / FPS for q_ in (S0[15] - 0.22, S0[22] + 0.32)]
 C_BREATH, C_SINK = snap(S0[21] - 0.12, S0[22] - 0.02)
 from rig import pchip as _pc
 TOP = NST * RISE; LY = YC + NST * RUN                                 # the landing: height, front edge
@@ -103,7 +103,7 @@ FLO = [Float(bevel(box("t_jacket", (0.42, 0.34, 0.13), (0, 0, 0), M_ORANGE), 0.0
 
 def step(t):
     L_ = lvl(t); sea.chop(0.02 if t < C_DUCK else 0.02)
-    if int(t * FPS) % 13 == 0 and t < C_DRIFT:
+    if int(t * FPS) % 16 == 0 and t < C_DRIFT:
         for x in np.linspace(-0.9, 0.9, 7): sea.push(x, S2W((0, LY - 1.2, 0)).y, 0.25, 0.05)          # the surge up the stairwell
     for c in (hero, kid): wade(sea, c, t, L_)
     sea.push(1.0 - 0.45, S2W((0, LY - 1.85, 0)).y, 0.12, -0.02)

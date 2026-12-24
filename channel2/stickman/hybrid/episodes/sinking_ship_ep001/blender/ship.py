@@ -241,7 +241,7 @@ al.data.color = (1.0, 0.7, 0.45); al.rotation_euler = (math.radians(-90), 0, 0);
 TILT = bpy.data.objects.new("TILT", None); sc.collection.objects.link(TILT)
 for o in [SHIP] + details:
     o.parent = TILT
-_t = (int(A["frame"]) - 1) / 24.0; ANIM = A.get("anim", "0") == "1"
+_FPS = float(A.get("fps", "24")); _t = (int(A["frame"]) - 1) / _FPS; ANIM = A.get("anim", "0") == "1"
 _roll = 1.3 * math.sin(2 * math.pi * _t / 6.5) if ANIM else 0.0              # slow roll in the swell (shot 2)
 # (bench3, additive) --sink D: the liner visibly going down over the shot: list + bow trim grow by D deg/s, hull settles
 _sk = float(A.get("sink", "0")) * _t
@@ -287,7 +287,7 @@ def ocean_mod(name, res, size, scale, chop, wind, align, seed, foam):
     o = sea.modifiers.new(name, "OCEAN"); o.geometry_mode = "DISPLACE"; o.resolution = res; o.spatial_size = size
     o.wave_scale = scale; o.choppiness = chop; o.wind_velocity = wind; o.wave_alignment = align
     o.wave_direction = math.radians(110); o.damping = 0.3; o.random_seed = seed
-    o.time = 4.0 + int(A["frame"]) / 24.0; o.use_normals = False
+    o.time = 4.0 + int(A["frame"]) / float(A.get("fps", "24")); o.use_normals = False
     if foam:
         o.use_foam = True; o.foam_layer_name = "foam"; o.foam_coverage = 0.7
     try:
@@ -420,7 +420,7 @@ if A["clean"] == "1":
 
 # ---------------------------------------------------------------- render + exposure variants
 if A.get("flicker", "0") == "1":                 # (bench3, additive) the power failing: windows flicker, then die in blocks
-    _ff = random.Random(int(A["frame"]) * 7919).random()
+    _ff = random.Random((int(A["frame"]) if _FPS == 24 else int(_t * 4)) * 7919).random()      # 30 fps episodes: slow flicker, under 3 flashes a second
     _dead = min(0.92, 0.25 + 0.38 * _t)            # share of dark windows grows over the shot
     _g = 0.15 if _ff < 0.18 else (0.55 if _ff < 0.35 else 1.0)
     nt = M_WIN.node_tree; N = nt.nodes; Lk = nt.links; b = N["Principled BSDF"]

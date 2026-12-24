@@ -36,19 +36,20 @@ from bpy_extras.object_utils import world_to_camera_view
 from rig import Char, ease, seg_dist, pchip
 from dress import model, pbr_tex, bevel, suitcase, foam, lens as lens_fx
 
-FPS, NFR, F0 = 24, 360, 50                 # frames 1-49 = the exterior (ship.py)
+FPS, NFR, F0 = (30 if ARGS.get("warp") or ARGS.get("scene") else 24), 360, 50                 # frames 1-49 = the exterior (ship.py)
 HS = float(ARGS.get("hs", "0.87"))         # owner 2026-12-21: character B, head 0.87 = the standard
 FACES = ARGS.get("faces", "faces")
 CAST = json.load(open(os.path.join(HERE, "cast.json")))
 sc.render.fps = FPS; sc.frame_start, sc.frame_end = 1, NFR
-sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.2
+sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 0.2 * FPS / 24
 sc.render.motion_blur_position = "START"
 sc.view_settings.exposure = float(ARGS.get("ev", "0.35"))
 sc.render.use_persistent_data = True
 world((0.006, 0.008, 0.012), 1.0)
 RND = random.Random(11)
+import water as _w; _w.Sea.rate = 24 / FPS          # pushes are per frame: the same water at any frame rate
 TT = [f / FPS for f in range(NFR)]
-T_END = TT[-1]
+T_END = 359 / 24                         # end of the action in story time (not of the frame count)
 if ARGS.get("warp"):                        # the middle act of the full episode: the same action re-timed to the full take (frames = episode frames)
     _Q = [a for a, b in json.load(open(os.path.join(HERE, "ep", "cues.json")))["phrases"]]
     _K = [(_Q[8] - 0.12, 2.04), (_Q[9] - 0.1, 3.7), (_Q[10] - 0.08, 4.75), (_Q[11] - 0.1, 5.95), (_Q[12] - 0.12, 7.3), (_Q[12] + 1.38, 8.68), (_Q[13] + 0.28, 10.32),

@@ -1,5 +1,5 @@
 # SCENE 4: the flooded crew duct. Black, freezing, the duck ahead, a light, a hatch that will not move, then does.
-T0, SCENE_END = [math.ceil(q_ * 24 - 1e-6) / 24 for q_ in (S0[22] + 0.32, S0[29] - 0.1)]
+T0, SCENE_END = [math.ceil(q_ * FPS - 1e-6) / FPS for q_ in (S0[22] + 0.32, S0[29] - 0.1)]
 C_BLACK, C_LIGHT, C_KICK, C_NOTH, C_AGAIN = snap(S0[23] - 0.1, S0[25] - 0.12, S0[26] - 0.1, S0[27] - 0.12, S0[28] - 0.1)
 from rig import pchip as _pc
 for o in list(sc.objects):
@@ -52,7 +52,7 @@ hz = lambda t: -0.08 + 0.05 * math.sin((t - T0) * 5.2) * (1 - LIE(t)) - 0.12 * L
 hero.path([(T0 + i / 12, hx(T0 + i / 12), 0.0, hz(T0 + i / 12) - hero.hip0) for i in range(int((SCENE_END - T0) * 12) + 2)])
 hero.face_dir([(T0, 90), (SCENE_END, 90)]); hero.face_lock = [(T0 - 1, SCENE_END + 1)]; hero.calm = [(T0 - 1, SCENE_END + 1)]
 hero.hips([(T0, 0, 82), (C_KICK - 0.45, 0, 82), (C_KICK - 0.05, 0, -62), (K1 - 0.16, 0, -50), (K1, 0, -72), (K1 + 0.3, 0, -60), (K2 - 0.3, 0, -44), (K2 - 0.02, 0, -78), (K2 + 0.4, 0, -50), (SCENE_END, 0, 20)])
-KO = lambda t: Vector((lerp(-0.26, -0.5, LIE(t)), lerp(0.0, 0.3, LIE(t)), lerp(0.24, 0.1, LIE(t))))
+KO = lambda t: Vector((lerp(-0.3, -0.5, LIE(t)), lerp(0.2, 0.32, LIE(t)), lerp(0.3, 0.08, LIE(t))))
 hipw = lambda t: hero.root(t) + Vector((0, 0, hero.hip0))
 kid.path([(T0 + i / 12, *(hipw(T0 + i / 12) + KO(T0 + i / 12) + Vector((lerp(0.24, 0, LIE(T0 + i / 12)), 0, -kid.hip0)))) for i in range(int((SCENE_END - T0) * 12) + 2)])
 kid.face_dir([(T0, 90), (SCENE_END, 90)]); kid.face_lock = [(T0 - 1, SCENE_END + 1)]; kid.calm = [(T0 - 1, SCENE_END + 1)]
