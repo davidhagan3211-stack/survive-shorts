@@ -1,25 +1,21 @@
 {
  "_doc": "Push a change here -> c2-ep.yml renders the frames (ep/segs.py), mixes sound, captions, MP4; send=true sends it PRIVATELY to Telegram. res 0.25 = animatic. runs = earlier runs whose frames are reused (later win); redo = [[a,b]] frame ranges to render again. capy = caption height per phrase index (default 0.70).",
- "n": 9,
+ "n": 10,
  "res": "1.0",
  "samples": "24",
  "ship_samples": "32",
- "chunk": 8,
+ "chunk": 24,
  "voice_run": 51465906735,
  "audio_run": null,
  "runs": [
-  51532406685
+  51532406685,
+  51641422520
  ],
- "redo": [
-  [
-   1469,
-   1514
-  ]
- ],
- "edit_only": false,
- "send": false,
- "message": "",
- "caption": "",
+ "redo": [],
+ "edit_only": true,
+ "send": true,
+ "message": "STICK HAPPENS: sinking ship, FINAL for your approval. 1080 x 1920, 30 FPS, 69.8 s. Narrator: Michael C. Vincent. Fictional story. Private: nothing is published and nothing will be until you say so.",
+ "caption": "Stick Happens: sinking ship, final for approval (private, not published)",
  "ship_chunk": 8,
  "capy": {
   "17": 0.58,
