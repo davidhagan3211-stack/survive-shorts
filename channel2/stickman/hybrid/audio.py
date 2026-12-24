@@ -237,13 +237,22 @@ def mix(ep, work, out):
         chains[0] = chains[0].replace("[v]", "[v0]") + ";[v0]asplit=2[v][vk]"
         chains.append("".join(music) + f"amix=inputs={len(music)}:normalize=0,apad=whole_dur={end}[mus]")
         chains.append("[mus][vk]sidechaincompress=threshold=0.04:ratio=5:attack=30:release=400:makeup=1[md]"); labels.append("[md]")
+    if tl.get("voice_first"):                     # an expressive narrator: his whispers levelled up, every effect dips while he speaks
+        r_, d_ = tl["voice_first"]; fx = labels[1:]; k = len(fx)      # [voice ratio, effects ratio]; level only: never his speed or pitch
+        comp = f"acompressor=threshold=0.012:ratio={r_}:attack=6:release=160:knee=6"
+        q = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(Path(ep) / "vo.mp3"), "-af", comp + ",loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+        up = -16.5 - float(json.loads(q[q.rindex("{"):q.rindex("}") + 1])["input_i"])      # takes differ by 7 dB between voices: always the same level into the mix
+        chains[0] = chains[0].replace("[0:a]", f"[0:a]{comp},volume={up:.1f}dB,alimiter=limit=0.9:level=false:attack=2:release=60,", 1); chains[0] = chains[0].replace("asplit=2[v][vk]", "asplit=3[v][vk][vf]") if music else chains[0].replace("[v]", "[v0]") + ";[v0]asplit=2[v][vf]"
+        chains.append("".join(fx) + f"amix=inputs={k}:normalize=0,apad=whole_dur={end}[fx]")
+        chains.append(f"[fx][vf]sidechaincompress=threshold=0.02:ratio={d_}:attack=12:release=260:makeup=1[fxd]"); labels = ["[v]", "[fxd]"]
+        if tl.get("stem"): labels = [f"[{tl['stem']}]"]; chains.append("[fxd]anullsink" if tl["stem"] == "v" else "[v]anullsink")     # measuring only
     fc = ";".join(chains) + ";" + "".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=first,atrim=0:{end},loudnorm=I=-14:TP=-1.5:LRA=11[a]"
     if tl.get("static"):                          # one fixed gain + limiter: quiet beats stay quiet (dynamic loudnorm lifts them)
         raw = Path(out) / "_raw.wav"; pre = fc.replace(",loudnorm=I=-14:TP=-1.5:LRA=11[a]", "[a]")
         subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", pre, "-map", "[a]", "-ar", "48000", "-c:a", "pcm_f32le", str(raw)], check=True)
         r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(raw), "-af", "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
         g = -14 - float(json.loads(r[r.rindex("{"):r.rindex("}") + 1])["input_i"])
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"volume={g:.2f}dB,alimiter=limit=0.84:level=false:attack=3:release=80",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", f"volume={g:.2f}dB,alimiter=limit=0.72:level=false:attack=3:release=80",
                         "-ar", "48000", str(Path(out) / "audio.wav")], check=True)
         raw.unlink(); print(f"audio.wav: fixed gain {g:+.1f} dB"); return
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", fc, "-map", "[a]", "-ar", "48000", str(Path(out) / "audio.wav")], check=True)

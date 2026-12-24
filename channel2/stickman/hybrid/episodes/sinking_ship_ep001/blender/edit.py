@@ -54,6 +54,7 @@ spans = []
 for i, c in enumerate(chunks):
     t0 = c[0]["s"] - 0.04
     t1 = min(c[-1]["e"] + 0.22, chunks[i + 1][0]["s"] - 0.04) if i + 1 < len(chunks) else c[-1]["e"] + 0.4
+    if CAPY and i + 1 < len(chunks) and any(abs(chunks[i + 1][0]["s"] - q) < 0.06 for x in CAPY for q in x[:2]): t1 = min(t1, chunks[i + 1][0]["s"] - 0.13)     # gone before the cut to a moved caption
     spans.append((t0, t1, [w["w"].strip(".,!?") for w in c]))
 
 
