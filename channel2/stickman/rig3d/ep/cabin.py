@@ -73,11 +73,11 @@ JET.burst(0.5, 400, tuple(S2W((-2.95, 1.0, 0.9))), (0.6, 0, 2.0), (1.3, 1.3, 0.9
 for k in range(5): JET.burst(C_DOOR + 0.45 + 0.42 * k, 60, tuple(S2W((-1.6, 0.3, 0.5))), (0, 0, 1.0), (0.6, 0.6, 0.4), 0.006, (0.2, 0.2, 0.02))
 glass = Bits(0.0, 60, pw, (6.5, 0.7, 1.0), 1.3, 0.06, pbr("glass", (0.8, 0.95, 1.0), 0.03, trans=0.7, emit=(0.5, 0.8, 1.0), estr=0.25), level=lvl)
 
-FLO = [Float(bevel(box("f_pil", (0.52, 0.34, 0.14), (0, 0, 0), M_PILLOW), 0.06, 5), -3.5, 0.45, spin=0.35, drift=(0.03, -0.02), ph=1), Float(suitcase("f_case", pbr("caseb", (0.5, 0.12, 0.05), 0.4, coat=0.3), M_STEEL, M_INK, box, cyl), -3.3, -0.75, -0.02, (math.pi / 2, 0, 0.5), 0.12, (0.05, 0.01), 2.0),
+FLO = [Float(bevel(box("f_pil", (0.52, 0.34, 0.14), (0, 0, 0), M_PILLOW), 0.06, 5), -3.5, 0.45, spin=0.35, drift=(0.03, -0.02), ph=1), Float(suitcase("f_case", pbr("caseb", (0.5, 0.12, 0.05), 0.4, coat=0.3), M_STEEL, M_INK, box, cyl), -2.95, -0.85, -0.02, (math.pi / 2, 0, 0.5), 0.12, (-0.005, 0.0), 2.0),
        Float(box("f_book", (0.24, 0.17, 0.035), (0, 0, 0), pbr("bookr", (0.5, 0.1, 0.08), 0.5)), -1.9, -0.45, spin=-0.5, ph=3), Float(cyl("f_cup", 0.045, 0.1, (0, 0, 0), M_WHITE, verts=20), -2.5, -0.2, rot=(1.4, 0, 0), spin=0.8, ph=4),
        Float(box("f_photo", (0.18, 0.13, 0.008), (0, 0, 0), M_WHITE), -1.6, -0.7, spin=0.3, ph=5)]
 _ch = afl = empty("d_chair", (0, 0, 0)); _m = model("WoodenChair_01" if os.path.exists(os.path.join(HERE, "..", "assets", "lib", "models", "WoodenChair_01")) else "GreenChair_01", 0.95); _m.parent = _ch; _m.rotation_euler = (math.radians(100), 0.2, 0); _m.location = (0, 0, 0.05)
-FLO.append(Float(_ch, -2.9, -0.95, spin=0.08, drift=(0.03, 0.01), ph=2.4))
+FLO.append(Float(_ch, -1.25, -0.95, spin=0.08, drift=(0.0, 0.0), ph=2.4))
 
 
 def step(t):
@@ -96,8 +96,7 @@ def upd(t):
     L_ = lvl(t); tick(t); sea.show(L_); JET.show(t, _cam.location, 0.9); glass.put(t)
     for f in FLO: f.put(t, T0, sea, L_)
     DOOR.rotation_euler = (0, 0, -math.radians(78 * ease((t - C_OPEN) / 0.8) + (1.2 * math.sin(t * 40) if C_DOOR + 0.3 < t < C_CRAZY else 0)))
-    r = random.Random(int(t * 24)).random(); dying = t > C_WAIT
-    DL.data.energy = 27 * (0.15 if (0.08 < t < 0.2 or (dying and r > 0.86)) else 1.0) * (1 - 0.55 * clamp01((t - C_CHIN) / 2.0)); DLAMP.rotation_euler = (0.25 * math.sin(t * 2.6) - THETA, 0.3 * math.sin(t * 2.1 + 0.6), 0)
+    DL.data.energy = 27 * (0.15 if 0.08 < t < 0.2 else flick(t, 0.35, 0.7) if t > C_WAIT else 1.0) * (1 - 0.55 * clamp01((t - C_CHIN) / 2.0)); DLAMP.rotation_euler = (0.25 * math.sin(t * 2.6) - THETA, 0.3 * math.sin(t * 2.1 + 0.6), 0)
     STORM.data.energy = 70 * (3.5 if any(0 <= t - q < 0.09 for q in (0.0, C_DOOR + 0.9, C_WAIT + 0.3)) else 1.0) * (0.35 if L_ > 1.2 else 1)
     LAMP.data.energy = 30 if L_ < 0.7 else 0
     for k, a in enumerate(ALARMS): a.data.energy = 70 * max(0.0, math.sin(t * 7.5 + k)) ** 2

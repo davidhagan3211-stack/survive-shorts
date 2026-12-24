@@ -18,6 +18,11 @@ lerp = lambda a, b, u: a + (b - a) * u
 clamp01 = lambda u: max(0.0, min(1.0, u))
 UPDATERS = []            # fn(t): everything that is not a keyed character
 snap = lambda *ts: [math.ceil(t * 24 - 1e-6) / 24 - 0.01 for t in ts]     # cuts live on the frame grid: camera, actors and sets all change on the SAME frame (0.01: past the C - 0.03 keys, before the first frame)
+def flick(t, p=0.4, depth=0.8, seed=0):
+    """a failing lamp, 0..1: at most one soft dip every 10 frames (never faster than 2.4 flashes a second: safe for photosensitive viewers)"""
+    f = int(t * 24 + 0.01); q = f % 10; return 1 - depth * (0, 0, 0.5, 1, 1, 1, 0.5, 0, 0, 0)[q] * (random.Random(f // 10 * 31 + seed).random() < p)
+
+
 CUTS = []                # (t0, fn(t, u) -> (pos, look, lens, roll deg, frame)); frame: "S" ship (tilted), "W" world
 
 

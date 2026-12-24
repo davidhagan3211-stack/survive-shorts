@@ -1,6 +1,6 @@
 {
  "_doc": "Push a change here -> c2-ep.yml renders the frames (ep/segs.py), mixes sound, captions, MP4; send=true sends it PRIVATELY to Telegram. res 0.25 = animatic. runs = earlier runs whose frames are reused (later win); redo = [[a,b]] frame ranges to render again. capy = caption height per phrase index (default 0.70).",
- "n": 4,
+ "n": 5,
  "res": "0.25",
  "samples": "6",
  "ship_samples": "8",
@@ -13,8 +13,8 @@
  ],
  "redo": [
   [
-   122,
-   122
+   0,
+   1281
   ]
  ],
  "edit_only": false,

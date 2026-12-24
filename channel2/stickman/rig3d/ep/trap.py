@@ -119,7 +119,7 @@ def upd(t):
     if t < C_RISE - 0.3: RATTLE.location = (0.006 * math.sin(t * 37), DY + 0.35 * rat(t), TOP)
     LOCK.rotation_euler = (0.25 * math.sin(t * 9), 0.5 * math.sin(t * 7.5) * (1 if t < C_RISE else 0.2), 0)
     for o, l, k in CH: o.location = l + Vector((0, 0.5 * rat(t), 0.006 * math.sin(t * 30 + k) * (1 if t < C_RISE else 0.1)))
-    r = random.Random(int(t * 24)).random(); k = 1.0 if t < C_RISE + 0.6 else (0.75 if r > 0.25 else 0.15); fade = 1 - 0.45 * clamp01((t - C_DRIFT) / 2)
+    k = 1.0 if t < C_RISE + 0.6 else 0.75 * flick(t, 0.4, 0.65); fade = 1 - 0.45 * clamp01((t - C_DRIFT) / 2)
     WELL.data.energy = 62 * k * fade; REDL.data.energy = 25 + 70 * max(0, math.sin(t * 7.0)) ** 2; M_ALARM.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 2 + 14 * max(0, math.sin(t * 7.0)) ** 2
     HAZE.inputs[2].default_value = (0.05, 0.03, 0.03, 1)
 

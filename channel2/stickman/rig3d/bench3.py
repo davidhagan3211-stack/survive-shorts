@@ -320,9 +320,12 @@ for k, y_ in enumerate((-7.3, -2.1, 3.1, 8.3)):
     S(light("AREA", (0.0, y_ + 1.3, Hh - 0.08), 15.0, (1.0, 0.16, 0.08), size=0.9))   # emergency red wash, steady
 
 
+HOLD = 6 if ARGS.get("warp") else 1
+
+
 def lit(k, t):
     """panel k brightness 0..1: alive, a dying stutter, dead (a few buzz back on in bursts)"""
-    r = random.Random(k * 131 + int(t * 24) * 7).random()
+    r = random.Random(k * 131 + int(t * 24) // (6 if ARGS.get("warp") else 1) * 7).random()         # full episode: slow flicker, under 3 flashes a second
     td = T_DIE[k]
     if t < td - 0.45: return 0.85 + 0.15 * r
     if t < td: return 1.0 if r > 0.5 else 0.05
@@ -718,8 +721,8 @@ for f in KF:
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=fr)
         L.data.energy = 26.0 * v; L.data.keyframe_insert("energy", frame=fr)
     for i, (m, L, y_) in enumerate(SCONCES):
-        v = 0.0 if t > 2.3 + 0.25 * i else (1.0 if random.Random(i * 17 + fr).random() > 0.2 else 0.1)
-        if i == 4 and 10.6 <= t <= 12.3: v = 1.0 if random.Random(fr * 3).random() > 0.5 else 0.0
+        v = 0.0 if t > 2.3 + 0.25 * i else (1.0 if random.Random(i * 17 + fr // HOLD).random() > 0.2 else 0.1)
+        if i == 4 and 10.6 <= t <= 12.3: v = 1.0 if random.Random(fr // HOLD * 3).random() > 0.5 else 0.0
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 7.0 * v
         m.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].keyframe_insert("default_value", frame=fr)
         L.data.energy = 10.0 * v; L.data.keyframe_insert("energy", frame=fr)

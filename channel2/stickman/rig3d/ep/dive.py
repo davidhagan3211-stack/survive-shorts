@@ -111,8 +111,8 @@ def upd(t):
     if t > K2 + 0.1: DK.location.x = U1 - 0.28 + 1.0 * (t - K2 - 0.1)
     j = sum(0.02 * math.exp(-9 * (t - K)) * math.sin((t - K) * 70) for K in (K1, K2) if t >= K); HAT.location = (U1 + j, 0.62, 0); HAT.rotation_euler = (0, 0, -math.radians(open_a(t)))
     o = clamp01((t - K2) / 0.25); OUT.data.energy = 10 + 75 * o; CRACK.data.energy = 8 * (0.8 + 0.2 * math.sin(t * 5)) * (1 + 1.5 * o); M_GLOW.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 3.0
-    dark = clamp01((t - C_BLACK + 0.3) / 0.6) * (1 - 0.6 * clamp01((t - C_LIGHT) / 1.0)); r = random.Random(int(t * 24)).random()
-    KEYL.location = (hx(t) + 0.4, -0.6, 0.62); KEYL.data.energy = 14 - 5 * dark + 16 * LIE(t); BACK.data.energy = 34 * (1 - dark) + 2; EMG.data.energy = 16 * max(0, math.sin(t * 4.2)) ** 3 * (0 if r > 0.8 else 1)
+    dark = clamp01((t - C_BLACK + 0.3) / 0.6) * (1 - 0.6 * clamp01((t - C_LIGHT) / 1.0))
+    KEYL.location = (hx(t) + 0.4, -0.6, 0.62); KEYL.data.energy = 14 - 5 * dark + 16 * LIE(t); BACK.data.energy = 34 * (1 - dark) + 2; EMG.data.energy = 16 * max(0, math.sin(t * 4.2)) ** 3
     HAZE.inputs[2].default_value = (0.006 + 0.03 * o, 0.045 - 0.02 * dark + 0.1 * o, 0.055 - 0.022 * dark + 0.13 * o, 1)
 
 
