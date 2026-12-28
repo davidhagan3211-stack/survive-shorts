@@ -1,5 +1,6 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2026-12-28 Owner published the SH sinking-ship episode PERSONALLY. Never upload or re-upload it. Automation stays paused.
 - 2026-12-26 Owner APPROVED the SH sinking-ship episode as final (1080x1920, 30 FPS, 69.8 s; c2-ep run 51648633292, artifact `episode`, kept 30 days). Approval is NOT permission to publish: wait for a separate instruction.
 - 2026-12-24 Owner, SH ship episode preview: 8.2/10; story, environments, flooding, hook, rescue and duck ending APPROVED. Final = 1080x1920 at 30 FPS, ~70 s, fictional label kept, private to Telegram for final approval; no automatic publishing. Reusable techniques recorded in channel2/stickman/rig3d/COMPONENTS.md.
 - 2026-12-23 Owner, Stick Happens episode length: "Anything Below 80 seconds is fine" (replaces the 60-70 s target for the sinking-ship episode).
