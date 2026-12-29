@@ -1,12 +1,1 @@
-{
- "run": 51122948582,
- "artifact": "audition",
- "file": "03_voice.mp3",
- "why": "blind transcript of the narrator audition (free)",
- "ids": [],
- "search": [],
- "models": false,
- "asr": [
-  "51465340078:ep-voice"
- ]
-}
+{"run": 47819922865, "file": "03_voice_c.mp3", "why": "voices like the chosen narrator yl2ZDV1MzN4HbQJbMihG (user, 2026-12-07)", "attempt": 3}
