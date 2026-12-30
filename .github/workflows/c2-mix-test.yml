@@ -1,0 +1,25 @@
+# Free check of the automatic Stick Happens mix on a finished episode's real sounds (no voice credits, no render, no upload):
+# a = that episode's own take, b = the current narrator's take; old mix against voice_first.
+name: c2-mix-test
+on:
+  push:
+    branches: [claude/keen-knuth-amfuv4]
+    paths: ["channel2/stickman/hybrid/mix_test.py", "channel2/stickman/hybrid/audio.py"]
+permissions: {contents: read, actions: read}
+jobs:
+  mix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: {GH_TOKEN: "${{ github.token }}", H: channel2/stickman/hybrid}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy >/dev/null
+          gh run download 49915374808 -n studio-video-ep127-v2 -D t/film; gh run download 49915374808 -n studio-voice -D t/a
+          gh run download 51465906735 -n ep-voice -D t/b
+          mkdir -p t/work; /usr/bin/python3 $H/audio.py fetch $H/episodes/great_chocolate_statue_ep127 t/work
+          for v in a b; do for m in old vf; do /usr/bin/python3 $H/mix_test.py t $v $m; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: mix-test, path: t/out_*/audio.wav, retention-days: 7}

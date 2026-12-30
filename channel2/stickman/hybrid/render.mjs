@@ -33,6 +33,7 @@ const time = a => a === 'END' ? END : words[anchor(a, false)].s;
 const sfx = (ep.sfx || []).map(x => x.at ? { ...x, t: +(time(x.at) + (x.offset || 0)).toFixed(3) } : { ...x, t: +time(x.from).toFixed(3), t_end: +time(x.to).toFixed(3) });
 const bad = shots.filter(s => s.dur < 0.6 || s.dur > 6); if (bad.length) console.log('warning: shot lengths', bad.map(s => `${s.at}: ${s.dur}s`).join(', '));
 fs.writeFileSync(path.join(out, 'timeline.json'), JSON.stringify({ end: END, voice_end: vEnd, fps: FPS,
+  voice_first: [2.0, 1.3],                       // audio.py: the narrator levelled, effects dip while he speaks (owner 2026-12-30)
   shots: shots.map(s => ({ at: s.at, scene: s.scene, t0: s.t0, t1: s.t1, desc: s.desc })), caps: caps.map(c => ({ cap: c.cap, t0: c.t0, t1: c.t1 })), sfx }, null, 1));
 console.log(`timeline: ${shots.length} shots, ${caps.length} captions, ${END.toFixed(1)} s (voice ${vEnd.toFixed(1)} s); longest shot ${Math.max(...shots.map(s => s.dur)).toFixed(2)} s`);
 
