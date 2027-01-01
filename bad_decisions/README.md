@@ -1,0 +1,36 @@
+# The Bad Decisions Club (private development)
+
+An original adult 3D sitcom, proposed to replace Stick Happens. Isolated: nothing here is used by, or changes, any live channel.
+Files: `CHARACTER_BIBLE.md`, `manifest.json`, `PROVENANCE.md`, `engine/`. Preview pictures and the two briefs are not committed:
+this repository is public. Gates: owner approval of the designs -> voices -> demo -> pilots -> only then automation.
+
+## Audit (2027-01-01)
+**Verified**
+- Stick Happens is paused; no job or queue is active. The pause is the only brake: the saved setting that allows public posts is still on.
+- The new branch has no workflow, so it cannot publish or spend.
+- The free GitHub runners and this container have no graphics card. The ship episode took 131 runner-hours (226 s per frame at 1080x1920), 9.8 h on 14 machines, $0.
+
+**Unknown**
+- The ElevenLabs balance: our key may not read it.
+- Whether a voice-driven mouth looks natural on these faces. Nothing here has moved yet.
+
+**Kept from Stick Happens:** segment rendering on free runners, checkpoints, licensed sound sourcing, the voice-first mix, captions, Telegram
+studio, quality gate, publisher, cost records. **Replaced:** characters, sets, narrator, story format. **Missing and new:** lip movement,
+fingers, conversation staging, two-way reactions.
+
+## Engine: what exists and what is planned
+| Part | State |
+|---|---|
+| `geo.py` sculpting and materials, `face.py` face, `body.py` body, clothes, hair, `cast.py` all numbers | works for stills |
+| `acting.py` 12 shared expressions; `sets.py` flat, pub, cafe, reception; `sheets.py`, `still.py` | works |
+| Skeleton: spine, two-bone arms and legs, wrists, five three-joint fingers, planted feet | poses work; **not tested in motion** |
+| Lip movement: mouth shapes from word and letter timings of the voice file | planned for the demo |
+| Performance layer: blinks, eye darts, listening, overlap, each character's timing | planned for the demo |
+| Cloth and hair that swing | not planned for the demo; clothes follow the body |
+
+Commands (Blender as a Python module): `python still.py -- flat out.png 48 1080`, `python sheets.py -- expr gaz OUTDIR 14 420`.
+
+## Demo benchmark plan (phase 4, after approval)
+8-12 s, Finn and Gaz in the flat: a two-shot, two close-ups, one prop passed by hand, someone sitting or standing up, an interruption, and a
+late Gaz reaction. Pass = lips match the words, feet and hands do not slide or pass through things, each character is recognisable
+with the sound off, and the owner laughs. Low-resolution motion test first; the full render only if that passes.

@@ -1,5 +1,7 @@
 # Decisions (newest first; one line each; the user's words in quotes where it matters)
 
+- 2027-01-01 (later) Owner, Bad Decisions Club: Gaz = the PERMANENTLY STONED recurring character (bloodshot eyes, heavy half-closed lids, slight dark circles, messy hair, oversized green sweatshirt, slouch; slow blinks, delayed reactions, lazy gestures, laughing fits, unbothered; voice later: deep, relaxed, slightly sluggish but clear). Whole cast more stylised, colourful, exaggerated; no realistic heads. Original designs only. Details: bad_decisions/CHARACTER_BIBLE.md.
+- 2027-01-01 Owner PROPOSES replacing Stick Happens with an original adult 3D comedy, provisional name The Bad Decisions Club (ChatGPT = creative director, Claude = technical). Isolated branch feature/bad-decisions-club-pilot; order: designs -> sets/engine -> voices -> 8-12 s demo -> 3 private pilots -> only then rebrand/automation, each with owner approval. Publishing stays paused; NO paid credits without approval (overrides the 2026-12-23 free-use line for this show).
 - 2026-12-29 Owner approved merging claude/keen-knuth-amfuv4 into main (Michael C. Vincent narrator, voice direction, 30 FPS ship episode, 3D components). Stick Happens stays paused.
 - 2026-12-28 Owner published the SH sinking-ship episode PERSONALLY. Never upload or re-upload it. Automation stays paused.
 - 2026-12-26 Owner APPROVED the SH sinking-ship episode as final (1080x1920, 30 FPS, 69.8 s; c2-ep run 51648633292, artifact `episode`, kept 30 days). Approval is NOT permission to publish: wait for a separate instruction.
