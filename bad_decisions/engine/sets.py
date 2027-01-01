@@ -36,7 +36,7 @@ def turned(x, y, prof, m, seg=40):
 
 
 def text(s, loc, size, m, rx=90, rz=0, ry=0):
-    c = bpy.data.curves.new("t", "FONT"); c.body = s; c.size = size; c.align_x = "CENTER"; c.align_y = "CENTER"; c.extrude = .001; c.font = bpy.data.fonts.load(__file__.rsplit("/bad_decisions", 1)[0] + "/assets/fonts/Montserrat-900.ttf", check_existing=True); c.materials.append(m)
+    c = bpy.data.curves.new("t", "FONT"); c.body = s; c.size = size; c.align_x = "CENTER"; c.align_y = "CENTER"; c.extrude = .001; c.offset = size * .022; c.materials.append(m)
     o = bpy.data.objects.new("text", c); o.location = loc; o.rotation_euler = [math.radians(a) for a in (rx, ry, rz)]; bpy.context.scene.collection.objects.link(o); return o
 
 
@@ -111,7 +111,7 @@ def flat():
     tx, ty, tz = .06, -.50, .36; B((tx, ty, tz + .10), (.30, .19, .20), mt("#E9E4DA", .25, metal=.6), .35); [B((tx, ty + s * .035, tz + .20), (.20, .022, .012), mt("#15151A"), .2) for s in (-1, 1)]; B((tx + .158, ty, tz + .12), (.02, .03, .03), mt("#E8603C"), .3); turned(1.52, 1.1, [(0, .905), (.085, .905), (.09, .93), (.065, 1.09), (.03, 1.11), (0, 1.11)], mt("#E8603C", .3, coat=.4))
     rs = np.random.default_rng(5)
     for k, (w, c, e) in enumerate(((1., "#FF5A14", 1.1), (.66, "#FF9A1E", 1.5), (.36, "#FFE07A", 1.9))):                     # three nested cartoon flames
-        for dx, hh, r_, bend_ in ((-.055, .24, .042, -.03), (.0, .36, .052, .02), (.06, .22, .040, .035)): T([(tx + dx, ty - .012 * k, tz + .18), (tx + dx * 1.15, ty - .012 * k, tz + .19 + hh * .30 * w), (tx + dx * .9 + bend_ * .6, ty - .012 * k, tz + .19 + hh * .68 * w), (tx + dx + bend_ * 1.4, ty - .012 * k, tz + .19 + hh * w)], [r_ * .8 * w, r_ * 1.1 * w, r_ * .55 * w, .003], glow(c, e), 16, 24)
+        for dx, hh, r_, bend_ in ((-.055, .24, .042, -.03), (.0, .36, .052, .02), (.06, .22, .040, .035)): T([(tx + dx, ty - .034 * k, tz + .18), (tx + dx * 1.15, ty - .034 * k, tz + .19 + hh * .30 * w), (tx + dx * .9 + bend_ * .6, ty - .034 * k, tz + .19 + hh * .68 * w), (tx + dx + bend_ * 1.4, ty - .034 * k, tz + .19 + hh * w)], [r_ * .8 * w, r_ * 1.1 * w, r_ * .55 * w, .003], glow(c, e), 16, 24)
     sm = []
     for i in range(46): t = i / 45; a = i * 2.4; R_ = .035 + .17 * t; sm.append(ball((tx + .03 + .16 * t + R_ * .75 * math.cos(a), ty + .12 + .28 * t + R_ * .6 * math.sin(a), tz + .58 + 1.32 * t ** .8), .036 + .085 * t * (.7 + .5 * rs.random()), 14, 9))
     blob("smoke", sm, .016, mt("#6E6A82", 1.), 4)
