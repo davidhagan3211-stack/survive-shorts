@@ -10,6 +10,12 @@ this repository is public. Gates: owner approval of the designs -> voices -> dem
 - The new branch has no workflow, so it cannot publish or spend.
 - The free GitHub runners and this container have no graphics card. The ship episode took 131 runner-hours (226 s per frame at 1080x1920), 9.8 h on 14 machines, $0.
 
+- New style, measured: one finished 1080x1920 still at 48 samples takes 293-352 s alone on 4 CPU cores; building a scene 16-28 s. **Estimate** at 24
+  samples: about 200 s per frame, so a 10 s demo at 30 fps = about 17 runner-hours (1-2 h on 14 free runners) and a 65 s episode = about 108 runner-hours (about 8 h). $0.
+
+**Known picture faults (r2):** faint scratch pattern in the dark flat window (noise), Ruth's crossed hands lie flat instead of tucking in, beard and
+hairline edges slightly jagged close up.
+
 **Unknown**
 - The ElevenLabs balance: our key may not read it.
 - Whether a voice-driven mouth looks natural on these faces. Nothing here has moved yet.
