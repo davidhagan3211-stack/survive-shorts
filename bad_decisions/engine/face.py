@@ -69,7 +69,7 @@ class Face:
     def skin(s, p):
         c, s_ = np.cos(s.ph), np.sin(s.ph); up = s_ >= 0; U, W, g = s.U, s.W, s.g; hw = s.mw / 2; ax = np.abs(c)
         wid = p["width"] * (1 - .48 * p["pucker"]); sm = p["smile"] + lerp(p["smile_r"], p["smile_l"], ss(-.75, .75, c))
-        corner = .150 * sm * (ax ** 2.2 - .28); arch = np.sqrt(np.maximum(1 - ax ** 2.4, 0))
+        corner = .150 * sm * (ax ** 2.2 - np.where(up, .05, .28)); arch = np.sqrt(np.maximum(1 - ax ** 2.4, 0))
         du0 = hw * c * (wid * (1 + .16 * np.maximum(sm, 0)) - 1) + p["side"] * .07
         dv0 = corner + np.where(up, (.10 * p["up"] + .055 * p["open"]) * arch, -(.10 * p["down"] + .035 * p["open"]) * arch) - .012 * p["press"] * np.where(up, 1, -1) * arch
         F = np.exp(-(g / np.where(up, .27, .34)) ** 1.7); U2, W2 = U + du0 * F, W + dv0 * F
@@ -135,10 +135,10 @@ class Face:
         for sd in (1, -1):
             E = s.eye * V(sd, 1, 1); b = obj(f"{n}_eye{sd}", *ball((0, 0, 0), s.re, 48, 30), s.meye.m, s.root); b.location = E; s.balls.append(b)
             g_ = obj(f"{n}_glint{sd}", *ball((0, 0, 0), .0075, 12, 8), glint(), s.root); g_.location = E + unit(V(-.30, -1, .36)) * s.re * 1.005; g_.scale = (1, .35, 1.1); g_.rotation_euler = (.3, 0, .2); s.glints = getattr(s, 'glints', []) + [(g_, E)]
-            s.lids.append([obj(f"{n}_lid{sd}{u}", *join([s.lidmesh(sd, u, 0., 0.)]), s.msk.m, s.root) for u in (1, 0)]); s.lash.append(obj(f"{n}_lash{sd}", *s.lashmesh(sd, 0.), s.mlash.m, s.root))
+            obj(f"{n}_canthus{sd}", *ball(E + V(sd * s.re * .99, .004, .0), (.010, .020, .016)), s.msk.m, s.root); s.lids.append([obj(f"{n}_lid{sd}{u}", *join([s.lidmesh(sd, u, 0., 0.)]), s.msk.m, s.root) for u in (1, 0)]); s.lash.append(obj(f"{n}_lash{sd}", *s.lashmesh(sd, 0.), s.mlash.m, s.root))
         s.brows = [obj(f"{n}_brow{sd}", *s.browmesh(sd, P0), s.mbrow.m, s.root) for sd in (1, -1)]
         # teeth + tongue
-        a = np.linspace(-1.05, 1.05, 30); arcx, arcy = .034 * np.sin(a), -.026 * np.cos(a); y0 = s.on(0, s.mz)[1] + .046; s.tcy = y0
+        a = np.linspace(-1.05, 1.05, 30); arcx, arcy = .034 * np.sin(a), -.026 * np.cos(a); y0 = s.on(0, s.mz)[1] + .056; s.tcy = y0
         def teeth(z, h): pts = np.stack([arcx, arcy + y0, np.full(30, z)], 1); return tube(pts, h, 12, 60, flat=1)
         v, f = teeth(0, .0115); s.tu0 = v + V(0, 0, s.mz + .010); s.tu = obj(n + "_tu", s.tu0, f, s.mteeth.m, s.root); s.tl0 = teeth(0, .0095)[0] + V(0, .005, s.mz - .012); s.tl = obj(n + "_tl", s.tl0, f, s.mteeth.m, s.root)
         v, f = ball((0, 0, 0), (.030, .042, .011)); s.tg0 = v + V(0, y0 + .030, s.mz - .018); s.tg = obj(n + "_tongue", s.tg0, f, s.mtongue.m, s.root)
@@ -160,8 +160,8 @@ class Face:
         """a curved skin lid sliding over the ball; close 0 rest .. 1 shut, negative = wide"""
         c = s.c; psi = s.psi; sl = c.get("slant", .06); r = s.re * 1.045; k = np.maximum(np.cos(np.clip(psi * 1.28, -1.57, 1.57)), 0) ** .6
         hi, lo = c.get("lid_up", .62), c.get("lid_lo", -.60); meet = -.22
-        e = (lerp(hi, meet, close) if upper else lerp(lo, meet - .02, sq)) * k + sl * np.sin(psi) + (.02 if upper else -.02)
-        far = 1.75 if upper else -1.75; n = 12; rows = [np.full(len(psi), 0) + e]; R = [r * .985]
+        e = (lerp(hi, meet, close) if upper else lerp(lo, meet - .02, sq)) * k + sl * np.sin(psi) + (.02 * k - .05 * (1 - k)) * (1 if upper else -1)
+        far = 3.12 if upper else -3.12; n = 12; rows = [np.full(len(psi), 0) + e]; R = [r * .985]
         prof = [(0, .985), (0, 1.03), (.05, 1.055), (.14, 1.05)] + [(t, 1.03) for t in np.linspace(.26, 1, n)]
         v = []
         for t, q in prof: b = lerp(e, far, t); v.append(np.stack([np.sin(psi), -np.cos(psi) * np.cos(b), np.cos(psi) * np.sin(b)], 1) * r * q)
@@ -186,7 +186,7 @@ class Face:
             cl = p["lid"] + (p["lid_l"] if sd > 0 else p["lid_r"]) + s.c.get("lid0", 0); sq = np.clip(p["low"] + .28 * max(0, p["smile"]), -.2, 1); cl = max(-.45, min(1, cl + .25 * max(0, -p["gy"])))
             for o, u in zip(s.lids[i], (1, 0)): setv(o, s.lidmesh(sd, u, cl, max(sq, .0 if cl < .9 else 1.))[0])
             setv(s.lash[i], s.lashmesh(sd, cl)[0]); s.balls[i].rotation_euler = (-p["gy"] * .42, 0, p["gx"] * .50); setv(s.brows[i], s.browmesh(sd, p)[0])
-        k_ = np.clip(p["width"] * (1 - .5 * p["pucker"]) * (.55 + .5 * p["open"] + .25 * max(0, p["smile"])) * s.mw / .34, .5, 1.45); wd = lambda t: t * V(k_, 1, 1); w = np.ones(len(s.tl0)); setv(s.tu, wd(s.tu0)); setv(s.tl, s.jaw(wd(s.tl0), w, p)); t = s.tg0 + V(0, -.016, .012) * p["tongue"]; setv(s.tg, s.jaw(t, np.full(len(t), .8), p))
+        k_ = np.clip(p["width"] * (1 - .5 * p["pucker"]) * (.55 + .5 * p["open"] + .25 * max(0, p["smile"])) * s.mw / .34, .5, 1.45); wd = lambda t: t * V(k_, 1, 1); w = np.ones(len(s.tl0)); setv(s.tu, wd(s.tu0) + V(0, 0, .011 * max(0, p["smile"]) * p["open"])); setv(s.tl, s.jaw(wd(s.tl0), w, p)); t = s.tg0 + V(0, -.016, .012) * p["tongue"]; setv(s.tg, s.jaw(t, np.full(len(t), .8), p))
 
 
 _G = []

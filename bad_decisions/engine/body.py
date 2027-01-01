@@ -82,7 +82,7 @@ class Actor:
                        [r + g for r in (.050, c["arm_r"] * 1.10, c["arm_r"] * 1.08, c["arm_r"], c["arm_r"] * .90, c["arm_r"] * .84 + flare * .5)] + ([c["arm_r"] * .70 + flare + g] if cut else []), 26, 46, up=(0, 1, 0)) for k, x in (("L", 1), ("R", -1))]
         ab = ["pelvis", "spine", "chest", "clavL", "clavR", "upL", "upR", "foL", "foR"]; el = [(s.R["up" + k][1], .07, 1.5) for k in "LR"] + [(s.R["fo" + k][1], .05, 1.3) for k in "LR"] + [(V(0, 0, L + .05), .14, .9)]
         im = s.m("inner", In["col"], rough=.82, spec=.2, sheen=.15, bump=.35, bscale=620)
-        o = blob(s.who + "_inner", [body(L + (c['waist'] - .05 if c.get('waist') else -.05), -.004 if J else .004, .010, im, "", 0)] + ([] if J.get("open") is not None else []), .0075, im, 3); setv(o, s.cloth(verts(o), normals(o), .0035, 3.)); s.inner = s.skin(o, ab[:5], .05)
+        o = blob(s.who + "_inner", [body(L + (c['waist'] - .018 if c.get('waist') else -.05), -.004 if J else .004, .010, im, "", 0)] + ([] if J.get("open") is not None else []), .0075, im, 3); setv(o, s.cloth(verts(o), normals(o), .0035, 3.)); s.inner = s.skin(o, ab[:5], .05)
         if In.get("stripe"): st = s.mats["inner"]; g_ = st.N.new("ShaderNodeTexWave"); g_.bands_direction = "Z" if In.get("hor") else "X"; g_.inputs["Scale"].default_value = In.get("sc", 14); st.L.new(st.tc.outputs["Object"], g_.inputs["Vector"]); r = st.N.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value = .80; r.inputs["From Max"].default_value = .86; st.L.new(g_.outputs["Fac"], r.inputs["Value"]); st.layer(In["stripe"], r.outputs[0], .9)
         cr = tube([V((neck + .013) * math.cos(t), (neck + .013) * math.sin(t) + .004, zT + .012 + .012 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 40)], .0075, 10, caps=False)
         if In.get("crew", 1): s.near(obj(s.who + "_crew", *cr, s.m("crew", In.get("crew_col", In["col"]), rough=.85, bump=.4, bscale=500)), s.inner)
@@ -144,7 +144,7 @@ class Actor:
         decal("_grin", lambda x, z: abs(math.hypot(x, z + .16) - .2) < .035 and z < -.22, .128, .0058, "#6B3F1E")
 
     def _legs(s):
-        c = s.c; L = s.leg; T = c["legs"]; a = np.linspace(0, 2 * math.pi, 49)[:-1]; zs = np.linspace(L - .09, L + c.get("waist", .09), 9); R = np.concatenate([s.ring(z, a, .002 if c.get('waist') else -.010 * ss(L - .09, L - .02, z)) for z in zs]); P = [(R, grid(9, 48, True) + [tuple(range(48))[::-1], tuple(8 * 48 + j for j in range(48))])]
+        c = s.c; L = s.leg; T = c["legs"]; a = np.linspace(0, 2 * math.pi, 49)[:-1]; zs = np.linspace(L - .09, L + c.get("waist", .09), 9); R = np.concatenate([s.ring(z, a, .002 if c.get('waist') else -.018 * ss(L - .09, L - .02, z)) for z in zs]); P = [(R, grid(9, 48, True) + [tuple(range(48))[::-1], tuple(8 * 48 + j for j in range(48))])]
         for k in "LR": h, kn = s.R["th" + k]; an = s.R["sh" + k][1]; r = T["r"]; P.append(tube([h + V(0, 0, .02), lerp(h, kn, .5), kn, lerp(kn, an, .5), an + V(0, 0, T.get("cuff", -.005))], r, 28, 40, up=(0, 1, 0)))
         m = s.m("legs", T["col"], rough=.8, spec=.2, sheen=.2, bump=.45, bscale=T.get("bs", 520)); o = blob(s.who + "_legs", P, .0072, m, 3); bn = [(s.R["sh" + k][0], .09, 1.0) for k in "LR"] + [(s.R["sh" + k][1], .08, 1.7) for k in "LR"]; setv(o, s.cloth(verts(o), normals(o), T.get("fold", .008), 5.5, bn)); s.skin(o, ["pelvis", "thL", "thR", "shL", "shR"], .03)
         if T.get("belt"): s.skin(obj(s.who + "_belt", *tube(np.vstack([s.ring(L + c.get("waist", .09) - .012, a, .004)]), .013, 10, flat=.9, caps=False), s.m("belt", T["belt"], rough=.45)), ["pelvis", "spine"], .05)
@@ -169,7 +169,7 @@ class Actor:
             A, B_ = s.R["foL"]; p = lerp(A, B_, 1.0); d = unit(B_ - A); q = lerp(A, B_, 1.0); b = tube([q - d * .009, q + d * .009], [.0285, .0285], 24, 3); s.skin(obj(s.who + "_strap", *b, s.m("strap", c["watch"][0], rough=.5)), ["foL"]); s.skin(obj(s.who + "_dial", *box(q + V(.028, 0, .006), (.010, .030, .030), .4), s.m("dial", c["watch"][1], rough=.15, coat=.5)), ["foL"])
         if c.get("bag"):
             z = s.leg + .02; a = np.linspace(0, 1, 30); top = V(-.055, .0, s.sz + .035); L = []                            # cross-body strap
-            hip = s.ring(s.leg + .05, np.array([-.25]), .05)[0]; fr = [top, V(-.01, -s.prof(s.sz - .12)[1] - .035, s.sz - .11), V(.09, -s.prof(s.leg + .22)[1] - .032, s.leg + .22), hip]; bk = [hip, V(.09, s.prof(s.leg + .2)[2] + .03, s.leg + .22), V(-.01, s.prof(s.sz - .1)[2] + .032, s.sz - .10), top]
+            hip = s.ring(s.leg + .05, np.array([-.25]), .05)[0]; fr = [top, V(-.01, -s.prof(s.sz - .12)[1] - .035, s.sz - .11), V(.09, -s.prof(s.leg + .22)[1] - .032, s.leg + .22), hip]; bk = [hip, V(.09, s.prof(s.leg + .2)[2] + .055, s.leg + .22), V(-.01, s.prof(s.sz - .1)[2] + .056, s.sz - .10), top]
             bm = s.m("bag", c["bag"], rough=.85, sheen=.2, bump=.6, bscale=260); s.skin(obj(s.who + "_strapb", *tube(np.vstack([spline(fr, 26), spline(bk, 26)[1:]]), .016, 10, up=(0, 1, 0), flat=.25), bm), ["spine", "chest"], .06); s.skin(blob(s.who + "_bag", [box(hip + V(.022, 0, -.06), (.07, .20, .15), .35), box(hip + V(.055, 0, -.035), (.02, .205, .09), .35)], .005, bm, 2), ["pelvis"])
 
     # ---------------- hair: each style is built on the head skin
@@ -200,19 +200,19 @@ class Actor:
             blob("gaz_curls", L, .0042, hm, 2, h)
             bm = Mat("gaz_beard", c["hair"], .7, .25, bump=.9, bscale=210).m; F.shell("gaz_beard", lambda x: np.maximum(F.beard_mask(x, .014) * ss(.085, .100, F.g.ravel()) , ss(.012, .004, np.abs(x[:, 2] - (F.mz + .029 - .10 * np.abs(x[:, 0]) ** 1.5 * 3))) * ss(.060, .050, np.abs(x[:, 0])) * (x[:, 1] < -.1) * ss(.068, .082, F.g.ravel())), .0085, bm, .003, 150., 5.)
         if st == "nia":        # pulled back tight, one high loose puff
-            F.shell("nia_cap", cap_(.112, .038, -.060), .0095, hm, .0022, 75., 2.); L = []; C = V(0, .062, .262)
+            F.shell("nia_cap", cap_(.152, .038, -.060), .0095, hm, .0022, 75., 2.); L = []; C = V(0, .062, .262)
             for i in range(420):
                 e = math.asin(1 - 2 * (i + .5) / 420); a = i * 2.39996; d = V(math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)); k = 1 + .16 * math.sin(3.1 * a + 2 * e) * math.cos(2.3 * e) + .08 * rs.normal(); L.append(ball(C + d * V(.128, .112, .100) * k, .017 + .008 * rs.random(), 10, 7))
             L.append(ball(C, (.115, .10, .09))); blob("nia_puff", L, .0048, hm, 1, h); a = np.linspace(0, 2 * math.pi, 40); obj("nia_band", *tube(np.stack([.062 * np.cos(a), .050 + .056 * np.sin(a), .180 + .022 * np.sin(a)], 1), .011, 10, caps=False), Mat("nia_band", "#DFA64A", .7).m, h)
             for sd in (1, -1): obj("nia_stud", *ball((sd * (F.r(V(1, .1, -.3)) + .018), -.004, -.064), .0105, 14, 9), Mat("brass", "#C9963C", .25, metal=1.).m, h)
         if st == "mo":         # straight, side-swept short crop, fine moustache
-            F.shell("mo_cap", cap_(.145, .045, -.070), .013, hm, .002, 60., 2.); L = []
+            F.shell("mo_cap", cap_(.158, .045, -.070), .013, hm, .002, 60., 2.); L = []
             for i in range(17): t = i / 16; L.append(lock(over(-.75 + 1.0 * t, .50 + 1.0 * t, 1.0, .66 - .12 * t, .030 + .010 * t), .027, .32))
-            for i in range(10): t = i / 9; L.append(lock([V(-.075 + .13 * t, -.100, .160), V(-.045 + .14 * t, -.146 + .01 * t, .196 - .01 * t), V(-.005 + .125 * t, -.158 + .03 * t, .182 - .012 * t), V(.030 + .105 * t, -.146 + .05 * t, .160 - .012 * t)], .019, .35))
+            for i in range(10): t = i / 9; L.append(lock([V(-.075 + .13 * t, -.080, .176), V(-.045 + .14 * t, -.126 + .01 * t, .208 - .01 * t), V(-.005 + .125 * t, -.138 + .03 * t, .202 - .012 * t), V(.030 + .100 * t, -.130 + .05 * t, .186 - .016 * t)], .019, .35))
             for i in range(15): a = .9 + i * .33; L.append(lock(over(a, a + .1, 1.15, .36, .018), .030, .32))
             blob("mo_hair", L, .0040, hm, 2, h); F.shell("mo_tache", lambda x: ss(.0085, .003, np.abs(x[:, 2] - (F.mz + .0285 - .28 * np.abs(x[:, 0]) ** 1.2 * .9))) * ss(.056, .046, np.abs(x[:, 0])) * ss(.0015, .0045, np.abs(x[:, 0])) * (x[:, 1] < -.1), .0075, Mat("mo_t", c["hair"], .6, bump=.7, bscale=260).m, .0015, 200., 4.)
         if st == "ruth":       # asymmetric chin-length bob, tucked behind her right ear
-            F.shell("ruth_cap", cap_(.150, .060, -.055), .016, hm, .002, 50., 2.); L = []; pa = .32
+            F.shell("ruth_cap", cap_(.160, .060, -.055), .016, hm, .002, 50., 2.); L = []; pa = .32
             for i in range(30):
                 a = pa + .10 + i * (2 * math.pi - .55) / 29; aw = (a + math.pi) % (2 * math.pi) - math.pi; tuck = aw < -.55 and aw > -1.75; end = -.150 if aw > 0 and aw < 2.2 else (-.062 if tuck else -.128); w = .172 + .012 * math.sin(i * 1.9); dx, dy = math.sin(aw), -math.cos(aw)
                 fr = .92 if abs(aw) < .9 else 1.; top = V(.035 * .8, -.03, .200); mid = V(dx * w * .86, dy * w * .98 + .012, .135); lo = V(dx * w * 1.03, dy * w * 1.06 + .016, .01); e = V(dx * w * .96, dy * w * 1.0 + .012, end)

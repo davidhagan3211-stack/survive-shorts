@@ -65,3 +65,5 @@ CAST["mo"]["legs"].pop("belt", 0); CAST["nia"]["waist"] = .155
 CAST["gaz"]["damp"] = .55        # nothing really reaches him
 CAST["gaz"]["stance"].update(bend=23, lean=5, hips=(-.012, -.055, -.026), head=(-15, 5, -8))
 CAST["gaz"]["beard"] = [-.090, -.094, -.114, -.118, -.092, -.01]
+CAST["nia"]["brow"].update(arch=.014, dz=.010); CAST["nia"]["mood"]["brow_l"] = .6; CAST["mo"]["brow"].update(arch=.018)
+CAST["gaz"]["shoe"]["high"] = .100
