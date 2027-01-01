@@ -195,7 +195,7 @@ class Actor:
             for i in range(260):
                 e = math.asin(1 - .80 * (i + .5) / 260); a = i * 2.39996; d = V(math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e)); p = d * F.r(d); lim = .146 if p[1] < -.06 else .070
                 if p[2] > lim: k = ss(lim, lim + .05, p[2]); lump = .5 + .5 * math.sin(a * 2.0 + 1.1) * math.cos(e * 3); L.append(ball(p + d * (.010 + (.018 + .030 * lump) * k) + V(.008, 0, 0), .019 + .008 * rs.random() + .007 * k, 12, 8))
-            for a, e, l in ((.35, 1.02, .105), (-1.15, .78, .085), (2.4, .75, .105), (1.45, .38, .088), (-2.0, .85, .095), (3.3, .5, .085), (-.25, 1.30, .115), (1.0, .80, .080)):        # bed-head tufts
+            for a, e, l in ((.35, 1.02, .105), (-1.0, 1.12, .070), (2.4, .75, .105), (1.45, .38, .088), (-2.0, .85, .095), (3.3, .5, .085), (-.25, 1.30, .115), (1.0, .80, .080)):        # bed-head tufts
                 d = V(math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)); p = d * F.r(d); L.append(tube([p, p + d * l * .32, p + d * l * .58 + V(.026 * math.cos(a * 3), 0, .006)], [.044, .046, .038], 14, 12))
             blob("gaz_curls", L, .0042, hm, 2, h)
             bm = Mat("gaz_beard", c["hair"], .7, .25, bump=.9, bscale=210).m; F.shell("gaz_beard", lambda x: np.maximum(F.beard_mask(x, .014) * ss(.085, .100, F.g.ravel()) , ss(.012, .004, np.abs(x[:, 2] - (F.mz + .029 - .10 * np.abs(x[:, 0]) ** 1.5 * 3))) * ss(.060, .050, np.abs(x[:, 0])) * (x[:, 1] < -.1) * ss(.068, .082, F.g.ravel())), .0085, bm, .003, 150., 5.)
