@@ -13,7 +13,7 @@ class Face:
     def __init__(s, c, parent, name):
         s.c, s.name, s.root = c, name, parent; s.p = dict(P0); s.extra = []
         s.eye = V(*c.get("eye", (.062, -.112, .012))); s.re = c.get("re", .046); s.mz = c.get("mouth_z", -.108); s.mw = c.get("mouth_w", .30)
-        s._field(); s._topology(); s._materials(); s._build(); s.set()
+        s.ckx, s.ckz = c.get('ck', (.083, -.040)); s._field(); s._topology(); s._materials(); s._build(); s.set()
 
     # ---------------- the sculpt
     def sdf(s, p):
@@ -79,7 +79,7 @@ class Face:
         r = r + .020 * p["pucker"] * np.exp(-(dist / .16) ** 2)
         x = d * r[..., None]
         sx = np.sign(x[..., 0]); smk = np.maximum(np.where(x[..., 0] > 0, p["smile"] + p["smile_l"], p["smile"] + p["smile_r"]), 0)      # cheeks bunch up
-        ck = np.exp(-(((np.abs(x[..., 0]) - .083) / .034) ** 2 + ((x[..., 2] + .040) / .030) ** 2)) * (x[..., 1] < -.04)
+        ck = np.exp(-(((np.abs(x[..., 0]) - s.ckx) / .034) ** 2 + ((x[..., 2] - s.ckz) / .030) ** 2)) * (x[..., 1] < -.04)
         x = x + d * (ck * (.011 * smk + .010 * p["puff"]))[..., None]; x[..., 2] += ck * .006 * smk
         # the jaw: turns about the ears
         near = np.where(up, .5 - .5 * np.abs(s_) ** .45, .5 + .5 * np.abs(s_) ** .45); far = ss(.03, -.16, W)
@@ -150,8 +150,10 @@ class Face:
     def shell(s, name, mask, thick, mat, rough=.0, rs=70., seed=0., follow=True, oct=2):
         """hair/beard grown on the head skin itself: follows every mouth shape. mask: fn(points) 0..1"""
         x = s.X.reshape(-1, 3); m = mask(x); keep = m > .02; F = [q for q in s.faces[:(NR - 1) * NF] if all(keep[list(q)])]; idx = np.array(sorted({i for q in F for i in q})); mp = {i: k for k, i in enumerate(idx)}
-        h = thick * np.sqrt(np.clip(m[idx], 0, 1)) - .0025; n = nz(x[idx], (rs, rs, rs), seed, oct) if rough else 0; h = h + rough * n * m[idx]
+        h = thick * np.sqrt(np.clip(m[idx], 0, 1)) - s.sink(thick); n = nz(x[idx], (rs, rs, rs), seed, oct) if rough else 0; h = h + rough * n * m[idx]
         o = obj(name, x[idx], [[mp[i] for i in q] for q in F], mat, s.root); e = (o, idx, h); s.extra.append(e); s._grow(e); return o
+
+    def sink(s, thick): return .0025
 
     def _grow(s, e):
         o, idx, h = e; x = s.X.reshape(-1, 3)[idx]; setv(o, x); setv(o, x + normals(o) * np.asarray(h)[:, None])
@@ -186,7 +188,7 @@ class Face:
             cl = p["lid"] + (p["lid_l"] if sd > 0 else p["lid_r"]) + s.c.get("lid0", 0); sq = np.clip(p["low"] + .28 * max(0, p["smile"]), -.2, 1); cl = max(-.45, min(1, cl + .25 * max(0, -p["gy"])))
             for o, u in zip(s.lids[i], (1, 0)): setv(o, s.lidmesh(sd, u, cl, max(sq, .0 if cl < .9 else 1.))[0])
             setv(s.lash[i], s.lashmesh(sd, cl)[0]); s.balls[i].rotation_euler = (-p["gy"] * .42, 0, p["gx"] * .50); setv(s.brows[i], s.browmesh(sd, p)[0])
-        k_ = np.clip(p["width"] * (1 - .5 * p["pucker"]) * (.55 + .5 * p["open"] + .25 * max(0, p["smile"])) * s.mw / .34, .5, 1.45); wd = lambda t: t * V(k_, 1, 1); w = np.ones(len(s.tl0)); setv(s.tu, wd(s.tu0) + V(0, 0, .011 * max(0, p["smile"]) * p["open"])); setv(s.tl, s.jaw(wd(s.tl0), w, p)); t = s.tg0 + V(0, -.016, .012) * p["tongue"]; setv(s.tg, s.jaw(t, np.full(len(t), .8), p))
+        k_ = np.clip(p["width"] * (1 - .5 * p["pucker"]) * (.55 + .5 * p["open"] + .25 * max(0, p["smile"])) * s.mw / .34, .5, s.c.get('teeth_max', 1.45)); wd = lambda t: t * V(k_, 1, 1); w = np.ones(len(s.tl0)); setv(s.tu, wd(s.tu0) + V(0, 0, .011 * max(0, p["smile"]) * p["open"])); setv(s.tl, s.jaw(wd(s.tl0), w, p)); t = s.tg0 + V(0, -.016, .012) * p["tongue"]; setv(s.tg, s.jaw(t, np.full(len(t), .8), p))
 
 
 _G = []

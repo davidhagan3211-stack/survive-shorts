@@ -24,6 +24,11 @@ hairline edges slightly jagged close up.
 studio, quality gate, publisher, cost records. **Replaced:** characters, sets, narrator, story format. **Missing and new:** lip movement,
 fingers, conversation staging, two-way reactions.
 
+## Revision 3 (2027-01-02)
+Revision 2 was rejected. `engine/toy.py` builds the new actors on the **same** skeleton, poses and face controls (`body.py`, `face.py`), so nothing of the rig was
+thrown away. `engine/gaz3.py` holds the three versions of Gaz and the living room. Beards and moustaches are solid pieces that follow the mouth.
+`python still.py -- gaz_a out.png 48 1080` (also `gaz_b`, `gaz_c`, and `_close`). Still unproven: any of it in motion.
+
 ## Engine: what exists and what is planned
 | Part | State |
 |---|---|

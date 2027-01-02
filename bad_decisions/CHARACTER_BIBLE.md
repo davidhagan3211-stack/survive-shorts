@@ -1,24 +1,41 @@
-# The Bad Decisions Club: character bible (revision 2, 2027-01-01)
+# The Bad Decisions Club: character bible (revision 3, 2027-01-02)
 
 Replaces the character pages of the first Visual Prompt Bible where they differ. Numbers live in `engine/cast.py`; if
-this page and that file disagree, fix one of them. Status: **proposed, waiting for the owner's design approval.**
+this page and that file disagree, fix one of them. Status: **revision 2 designs REJECTED 2027-01-02 (4/10: too
+much like children's TV: realistic proportions, thin legs, protruding noses, basic materials). Three new directions for Gaz wait for
+the owner's choice. Nobody else is redesigned, and no demo, episode or automation starts, before that.**
 
-## Look (owner, 2027-01-01)
-Expressive adult cartoon characters, never realistic human heads. Big heads (about 1:3.3 of the height, was 1:4), big eyes
-that nearly touch, sculptural noses, large hands and shoes, one clear body shape each, strong flat colours. No skin
-pores, no stubble dots, no realistic lips on the men. Shapes are soft vinyl; light is warm key + cool fill.
+## Visual direction (owner + creative director, 2027-01-02: replaces every earlier look)
+| Rule | How we measure it |
+|---|---|
+| Oversized head | 33-40 % of the height without hair; the engine prints the number for every render |
+| Short, chunky body, arms and legs | legs under 25 % of the height; no thin limbs anywhere |
+| Big shoes, big expressive hands | each shoe about as long as the head is deep; five working fingers |
+| Rounded, sculpted face | no brow ridge, cheekbones, wrinkles or realistic skull |
+| Small simple nose | one button or one bean, never long or protruding |
+| Eyelids do the acting | thick separate upper and lower lids, each eye on its own |
+| Hair is sculpture | one big volume with its own silhouette; solid, never painted on |
+| Real clothes | modelled folds, ribbed cuffs and hems, sewn seams with stitches, woven or knitted surface |
+| Rich colour, premium materials | soft vinyl skin, textile, polished metal and glass next to each other |
+| Cinematic light | one warm key, blue fill, pink and amber edges, dark corners, strong contact shadows |
+| Adults | moustaches, tired eyes, attitude: toy proportions, never children |
 
-| | Shape | Colours nobody else wears | Reads at thumbnail size by |
+The reference pictures give the general appeal only. Not used: a hoodie with a smiley badge, a cap, the three-hair head, any named shoe or
+character. Our own marks: the bitten smiling toast, purple trousers, the gold tooth or beads, the slept-on hair.
+
+### Gaz: three directions (`engine/gaz3.py`)
+| | A "Lump" | B "Slab" | C "Melt" |
 |---|---|---|---|
-| **Finn**, 26 | tall rounded brick head, lean | blue bomber, orange-red tee | side-swept chestnut hair, chin, panic |
-| **Gaz**, 29 | wide pear, heavy and low | oversized green sweatshirt, purple trousers | bed hair, beard, half-closed red eyes, the toast |
-| **Nia**, 27 | narrow chin, strong hips | marigold jacket, plum top | huge puff, one raised brow |
-| **Mo**, 30 | the tallest, a long diamond | red cardigan, striped shirt, yellow bag | long nose, moustache, wide eyes |
-| **Ruth**, 43 | short, square, folded arms | navy cardigan, teal blouse | red bob, square glasses |
+| Idea | a soft pear you want to hug | a hard collectible toy with attitude | a film-style slob, everything droops |
+| Head | wide, round cheeks | squared block, wide jaw | narrow top, heavy jowls |
+| Hair | a cloud of curls, full beard | flopped locs with gold beads, curled moustache, chin beard | huge slept-on afro with a crisp stuck in it, walrus moustache |
+| Clothes | duvet-sized sweatshirt, joggers, orange-toed trainers | two-green zip top, big teal and yellow trainers | knitted jumper, check pyjama trousers, sleepy slippers |
+| Acting strength | warm, easiest to love | biggest mouth, best for dialogue and laughing | strongest deadpan |
+| Risk | the least unusual shape | can look smug instead of stoned | the moustache hides part of the lip movement |
 
 ## Gaz: permanently stoned (the show's anchor)
-**Design.** Bloodshot pink-red whites with veins; lids that always cover about half the eye; slightly dark circles; messy
-bed hair; beard; an oversized green sweatshirt whose cuffs swallow part of the hands; slouched spine, sunken shoulders,
+**Design (in every direction).** Permanently bloodshot pink-red whites with veins; lids that always cover about half the eye; slightly dark circles; messy
+hair; facial hair; an oversized green sweatshirt whose cuffs swallow part of the hands; slouched spine, sunken shoulders,
 hanging arms. Signature: a smiling slice of toast with a bite out of it (he is always hungry). Our own design; no chain,
 hood, pendant, tank top or anything else from the reference pictures.
 
@@ -45,7 +62,7 @@ pauses *before* lines, not from slurring.
 **Limits.** We show the state, never how: no buying, preparing, using or recommending drugs, no brands, no minors. Adult
 comedy about recreational drugs can lower advertising income on YouTube; check their current rules before launch.
 
-## The other four, in one line each
+## The other four, in one line each (identities kept; designs wait for Gaz)
 - **Finn** lies to avoid embarrassment, then has to live inside the lie. Fast, big, always sweating.
 - **Nia** sees it coming and lets it happen. Economy of movement; the eyebrow does the work.
 - **Mo** is sincere and literal; his help is the second disaster. Long limbs, tidy hands, huge eyes.

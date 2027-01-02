@@ -1,6 +1,18 @@
 {
- "project": "bad_decisions_club", "status": "phase 1: waiting for design approval", "revision": "designs r2, 2027-01-01",
- "branch": "feature/bad-decisions-club-pilot", "publishing": "off: no workflow, schedule, bot or upload code exists for this project",
- "paid_credits_used": 0, "voices": "none chosen, none generated",
- "phases": {"1 designs + style": "proposed", "2 sets + animation engine": "4 style sets proposed, engine planned", "3 voice auditions": "needs approval of credits", "4 demo 8-12 s": "not started", "5 three private pilots": "not started", "6 review": "not started", "7 rebrand + automation": "not started, needs explicit approval"}
+ "project": "bad_decisions_club",
+ "status": "phase 1, revision 3: three Gaz directions, waiting for the owner's choice",
+ "revision": "r3, 2027-01-02 (r2 rejected)",
+ "branch": "feature/bad-decisions-club-pilot",
+ "publishing": "off: no workflow, schedule, bot or upload code exists for this project",
+ "paid_credits_used": 0,
+ "voices": "none chosen, none generated",
+ "phases": {
+  "1 designs + style": "r2 rejected; r3 Gaz A/B/C proposed",
+  "2 sets + animation engine": "4 style sets proposed, engine planned",
+  "3 voice auditions": "needs approval of credits",
+  "4 demo 8-12 s": "not started",
+  "5 three private pilots": "not started",
+  "6 review": "not started",
+  "7 rebrand + automation": "not started, needs explicit approval"
+ }
 }

@@ -15,11 +15,13 @@ def frame(d, ref):
 
 
 class Actor:
+    FACE = Face
+
     def __init__(s, who, c):
         s.who, s.c = who, c; s.root = bpy.data.objects.new(who, None); bpy.context.scene.collection.objects.link(s.root); s.parts = []; s.mats = {}
         s._skeleton(); s._torso(); s._legs(); s._hands(); s._extras()
         s.headpiv = bpy.data.objects.new(who + "_hp", None); bpy.context.scene.collection.objects.link(s.headpiv); s.headpiv.parent = s.root
-        s.face = Face(c, s.headpiv, who); s._hair(); s.pose()
+        s.face = s.FACE(c, s.headpiv, who); s._hair(); s.pose()
 
     def m(s, name, col, **k):
         if name not in s.mats: s.mats[name] = Mat(f"{s.who}_{name}", col, **k)
@@ -29,7 +31,7 @@ class Actor:
     def _skeleton(s):
         c = s.c; H = c["h"]; hz = H - .385 + .175; s.hz = hz; leg = c.get("leg", .47) * H; sw, hw = c["sh"], c["hip"]; sz = H - .385 - c.get("neck", .075); s.sz = sz; s.leg = leg
         R = s.R = {"pelvis": (V(0, 0, leg), V(0, 0, leg + .12)), "spine": (V(0, 0, leg + .12), V(0, 0, (leg + sz) / 2 + .06)), "chest": (V(0, 0, (leg + sz) / 2 + .06), V(0, 0, sz)), "neck": (V(0, .012, sz), V(0, .0, hz - .10))}
-        al = c.get("arm", 1.) * H / 1.78; a = math.radians(34); dr = V(math.sin(a), 0, -math.cos(a))
+        al = c.get("arm", 1.) * H / 1.78; a = math.radians(c.get('rest', 34)); dr = V(math.sin(a), 0, -math.cos(a))
         for k, x in (("L", 1), ("R", -1)):
             X = V(x, 1, 1); S = V(sw, .005, sz - .035); E = S + dr * .285 * al; W = E + dr * .25 * al; R["clav" + k] = (V(.03, 0, sz - .02) * X, S * X); R["up" + k] = (S * X, E * X); R["fo" + k] = (E * X, W * X); R["ha" + k] = (W * X, (W + dr * .085) * X)
             side = V(math.cos(a), 0, math.sin(a)); fw = V(0, -1, 0)                                         # palm faces the thigh; fingers spread along Y
