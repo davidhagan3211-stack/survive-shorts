@@ -1,0 +1,22 @@
+# The Bad Decisions Club: FREE voice search (GET requests only, no characters used). Runs only on this branch.
+name: bdc-voice-search
+on:
+  push:
+    branches: [feature/bad-decisions-club-pilot]
+    paths: ["bad_decisions/voice_search.json"]
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python3 studio/ci/voice_lookup.py bad_decisions/voice_search.json out | tee out.txt
+          python3 -c "import sys; sys.path.insert(0,'channel2/studio'); import credits; print(credits.fetch())" | tee -a out.txt
+          mv out.txt out/
+      - uses: actions/upload-artifact@v4
+        with: {name: bdc-voices, path: out/, retention-days: 14}

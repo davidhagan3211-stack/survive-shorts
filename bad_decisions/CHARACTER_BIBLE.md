@@ -2,7 +2,7 @@
 
 Replaces the character pages of the first Visual Prompt Bible where they differ. Numbers live in `engine/cast.py`; if
 this page and that file disagree, fix one of them. Status: **visual direction APPROVED and LOCKED by the owner 2027-01-02: no more cosmetic changes or redesigns.** Gaz = the one with messy
-curls, full beard and bloodshot eyes (version A below; the owner called it "the second", so this was confirmed back to them with pictures). Finn is built
+curls, full beard and bloodshot eyes (version A below; approved again in demo revision 2). Finn is built and LOCKED as in demo revision 2
 in the same style (`engine/finn.py`). Nia, Mo and Ruth follow with the same construction, colours, proportions and light.
 
 ## Visual direction (owner + creative director, 2027-01-02: replaces every earlier look)
