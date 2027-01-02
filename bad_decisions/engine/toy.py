@@ -69,7 +69,7 @@ class ToyFace(Face):
         v, f = join(P); s.tu.data = obj("tu", v, f, s.mteeth.m).data; s.tu0 = v; s.tu.data.materials.append(Mat("gold", "#FFB92E", .2, .5, metal=1.).m); k = len(P[0][1]); g_ = c.get("gold", -1)
         for i, p in enumerate(s.tu.data.polygons): p.material_index = int(i // k == g_)
         rs = np.random.default_rng(c.get("seed", 4)); red = Mat(n + "_vein", "#D2202A", .3, .4, coat=.5).m                     # real branching veins on the eyeball
-        for b, sd in zip(s.balls, (1, -1)):
+        for b, sd in zip(s.balls, (1, -1)) if c.get("bloodshot") else ():
             P = []
             for a0 in (.10, -.22, .34, math.pi - .05, math.pi + .28, math.pi - .36, -.62, math.pi + .62):
                 t = np.linspace(1.30, .62 + .14 * rs.random(), 9); a = a0 + np.cumsum(rs.normal(0, .05, 9)); pol = lambda t, a: np.stack([np.sin(t) * np.cos(a), -np.cos(t), np.sin(t) * np.sin(a)], 1) * s.re * 1.001; P.append(tube(pol(t, a), np.linspace(.0024, .0007, 9) * s.re / .06, 6))
@@ -152,8 +152,11 @@ class Toy(Actor):
             S, W = s.R["up" + K][0], s.R["fo" + K][1]; ax = W - S; t = ((v - S) @ ax) / (ax @ ax); dist = np.linalg.norm(v - S - np.clip(t, 0, 1)[:, None] * ax, axis=1); on = ss(r * sv[4] * 1.7, r * sv[4] * 1.35, dist) * ss(.06, .22, t); ang = (v - S - t[:, None] * ax) @ V(0, 1, 0) / r
             d += on * F * (1.15 * crease(t * 6.2 + .55 * ns + .18 * ang) * (.35 + np.exp(-((t - .50) / .15) ** 2) + 1.1 * np.exp(-((t - .84) / .15) ** 2)))
         u = (v[:, 2] - z0) / (zT - z0); core = ss(hw + bag + .05, hw + bag - .01, np.abs(v[:, 0])); d += core * F * (1.25 * crease(u * 5.6 + .9 * ns + 1.3 * np.abs(v[:, 0])) * np.exp(-((u - .10) / .17) ** 2) + .55 * crease(v[:, 0] * 7 + u * 3.4 + ns) * np.exp(-((u - .42) / .25) ** 2))
+        if J.get("open"):                                             # an open jacket: the T-shirt sits a step lower
+            gp = np.interp(u, [0, .45, 1], J["open"]); tee = ss(.006, -.006, np.abs(v[:, 0]) - gp) * (v[:, 1] < 0); d = d * (1 - .8 * tee) - .012 * tee
         setv(o, v + n * d[:, None]); sm = o.modifiers.new("s", "SMOOTH"); sm.iterations = 2; dg = bpy.context.evaluated_depsgraph_get(); q = verts(o); ev = o.evaluated_get(dg).data; ev.vertices.foreach_get("co", (b := np.empty(len(q) * 3))); o.modifiers.clear(); setv(o, b.reshape(-1, 3)); s.rest(o)
         ab = ["pelvis", "spine", "chest", "clavL", "clavR", "upL", "upR", "foL", "foR"]; s.top = s.skin(o, ab, .022); v = verts(o)
+        if J.get("open"): attr(o, "tee", ss(.002, -.002, np.abs(v[:, 0]) - np.interp((v[:, 2] - z0) / (zT - z0), [0, .45, 1], J["open"])) * (v[:, 1] < 0)); m.layer(J["tee"], m.fac("tee", .4, .6))
         for lay in J.get("blocks", ()):                               # colour blocking painted on the cloth
             attr(o, lay[0], lay[2](v, s)); m.layer(lay[1], m.fac(lay[0], .45, .55))
         rb = s.fabric("rib", J["rib"], "jersey", sheen=.4).m; M = 260; aa = np.arange(M) / M * 2 * math.pi; hh = J.get("hem_h", .050)

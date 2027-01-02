@@ -41,8 +41,8 @@ def hairline(front, temple, side, back):
     return m
 
 
-def toast3(p, size, tilt=0., turn=0.):
-    bite = lambda x, z: np.minimum(np.minimum(np.hypot(x - .86, z - .66), np.hypot(x - .50, z - .98)), np.hypot(x - 1.02, z - .28)) - .30
+def toast3(p, size, tilt=0., turn=0., eaten=False):
+    bite = lambda x, z: np.minimum(np.minimum(np.hypot(x - .86, z - .66), np.hypot(x - .50, z - .98)), np.minimum(np.hypot(x - 1.02, z - .28), np.hypot(x - .42, z - .50) if eaten else 9.)) - .30
     for g_, t, y, col in ((0, .24, 0, "#C97F2E"), (.10, .28, 0, "#FFE3A0")):
         n = 120; u = np.linspace(-1.15, 1.15, n); X, Z = np.meshgrid(u, u); D = np.maximum(np.minimum(np.maximum(np.abs(X) - .66, np.abs(Z + .18) - .60) - .10, np.minimum(np.hypot(X - .36, (Z - .42) * 1.15), np.hypot(X + .36, (Z - .42) * 1.15)) - .46) + g_, -(bite(X, Z) - g_ * .1)); idx, P = {}, []
         for i, j in zip(*np.where(D < 0)): idx[i, j] = len(P); P.append((X[i, j] * size, 0, Z[i, j] * size))
@@ -98,7 +98,7 @@ def disc_(n=9, m=24): v = [(0, 0)] + [(r / n * math.cos(a), r / n * math.sin(a))
 
 
 # =============================================================== the living room (scaled to a 1.25 m toy)
-def room():
+def room(px=.56):
     sets.planks(-2.3, 2.3, -3.2, 1.35, "#B8703C", "#96562A"); wall = mt("#1F6F78", .85); quad([(-2.3, 1.35, 0), (2.3, 1.35, 0), (2.3, 1.35, 2.5), (-2.3, 1.35, 2.5)], wall); quad([(-1.75, -3.2, 0), (-1.75, 1.35, 0), (-1.75, 1.35, 2.5), (-1.75, -3.2, 2.5)], mt("#C2476B", .85)); quad([(1.75, 1.35, 0), (1.75, -3.2, 0), (1.75, -3.2, 2.5), (1.75, 1.35, 2.5)], wall); quad([(-2.3, -3.2, 2.5), (-2.3, 1.35, 2.5), (2.3, 1.35, 2.5), (2.3, -3.2, 2.5)], mt("#2C3158", .9))
     for i in range(29): B((-1.68 + i * .12, 1.343, 1.50), (.034, .012, 2.0), mt("#2A8790", .8), .3)
     [B((-1.65 + i * .30, 1.335, .30), (.27, .025, .50), mt("#F0B45A", .6, coat=.2), .1) for i in range(12)]; B((0, 1.325, .575), (3.6, .05, .045), mt("#FFE2A8", .5), .3); B((0, 1.325, .04), (3.6, .05, .09), mt("#FFE2A8", .5), .3)
@@ -121,13 +121,13 @@ def room():
     t = np.linspace(-1.70, 1.72, 90); zz = 2.02 - .11 * np.abs(np.sin((t + 1.7) * 2.75)); T(np.stack([t, np.full(90, 1.30), zz], 1), .005, mt("#20243A"), 6)
     for i in range(3, 90, 5): S((t[i], 1.285, zz[i] - .032), (.017, .017, .024), glow(["#FF5A4A", "#FFC22E", "#4AE0B0", "#FF8AD0", "#6AA8FF"][(i // 5) % 5], 5))
     # the mess
-    bx = mt("#F3DFB8", .9); B((.56, -.50, .046), (.40, .40, .045), bx, .1); b = B((.56, -.28, .20), (.40, .03, .36), bx, .1); setv(b, rot(verts(b), (1, 0, 0), -18, (.56, -.28, .05))); w_, f_ = disc_(4, 24); v = np.array([(x * .165, y * .165, 0) for x, y in w_]); k = [q for q in f_ if all(not (v[i][0] > .005 and v[i][1] < -.005) for i in q)]; obj("pizza", v + V(.56, -.50, .078), k, mt("#FFC94A", .5, bump=.5, bscale=60)).modifiers.new("t", "SOLIDIFY").thickness = .016; [S((.56 + x, -.50 + y, .092), (.026, .026, .006), mt("#C8352A", .5)) for x, y in ((-.07, -.07), (-.09, .04), (.05, .08), (-.02, .11), (-.12, -.01))]
+    bx = mt("#F3DFB8", .9); B((px, -.50, .046), (.40, .40, .045), bx, .1); b = B((px, -.28, .20), (.40, .03, .36), bx, .1); setv(b, rot(verts(b), (1, 0, 0), -18, (px, -.28, .05))); w_, f_ = disc_(4, 24); v = np.array([(x * .165, y * .165, 0) for x, y in w_]); k = [q for q in f_ if all(not (v[i][0] > .005 and v[i][1] < -.005) for i in q)]; obj("pizza", v + V(px, -.50, .078), k, mt("#FFC94A", .5, bump=.5, bscale=60)).modifiers.new("t", "SOLIDIFY").thickness = .016; [S((px + x, -.50 + y, .092), (.026, .026, .006), mt("#C8352A", .5)) for x, y in ((-.07, -.07), (-.09, .04), (.05, .08), (-.02, .11), (-.12, -.01))]
     S((-.52, -.56, .060), (.095, .066, .030), mt("#F4F1EA", .35, coat=.3)); [S((-.52 + s * .062, -.59, .050), (.036, .044, .026), mt("#F4F1EA", .35, coat=.3)) for s in (-1, 1)]; [S((-.52 + s * .035, -.60, .088), .012, mt(c, .3)) for s, c in ((-1, "#E8502E"), (1, "#2FB8A6"))]
     def can(x, y, c, lie=None):                                       # a dented drinks can with a stripe
         o = [turned(0, 0, [(0, 0), (.026, 0), (.033, .010), (.033, .112), (.027, .122), (.027, .126), (.024, .126), (.024, .121), (0, .121)], mt("#D9DEE8", .22, metal=1.)), turned(0, 0, [(.0336, .014), (.0336, .108)], mt(c, .3, coat=.5)), turned(0, 0, [(.0341, .046), (.0341, .070)], mt("#FFF6DC", .3, coat=.5)), S((0, -.008, .123), (.008, .011, .0015), mt("#AEB6C6", .25, metal=1.))]
         for q in o: setv(q, (rot(rot(verts(q), (0, 1, 0), 90), (0, 0, 1), lie) + V(x, y, .060) if lie is not None else verts(q) + V(x, y, .030)))
     can(-.60, -.20, "#FFC22E", 24); can(-.40, -.90, "#1FA39A"); can(-.27, -.98, "#D8365A", -35)
-    for r, c, d in ((.120, "#E8502E", .0165), (.088, "#F3DFB8", .019), (.050, "#FFC22E", .0215)): q = S((.56, -.28 - d, .20), (r, .003, r), mt(c, .85)); setv(q, rot(verts(q), (1, 0, 0), -18, (.56, -.28, .05)))
+    for r, c, d in ((.120, "#E8502E", .0165), (.088, "#F3DFB8", .019), (.050, "#FFC22E", .0215)): q = S((px, -.28 - d, .20), (r, .003, r), mt(c, .85)); setv(q, rot(verts(q), (1, 0, 0), -18, (px, -.28, .05)))
     rs = np.random.default_rng(1); [S((.25 + .9 * rs.random(), -.80 + .5 * rs.random(), .040), (.011, .008, .005), mt("#F5B83C", .7)) for _ in range(16)]
 
 

@@ -29,14 +29,20 @@ Revision 2 was rejected. `engine/toy.py` builds the new actors on the **same** s
 thrown away. `engine/gaz3.py` holds the three versions of Gaz and the living room. Beards and moustaches are solid pieces that follow the mouth.
 `python still.py -- gaz_a out.png 48 1080` (also `gaz_b`, `gaz_c`, and `_close`). Still unproven: any of it in motion.
 
+## Animation (2027-01-02)
+`perform.py` is the acting system for any voice and actor: keyed moves with easing and overlap, lip shapes from exact sound times (closed lips on m/b/p, lower lip
+on f/v, tongue on th/l), blinks per character, eye darts, breathing, nods on stressed words, props glued to hands. `demo1.py` is the scene, `script_demo1.py` the
+words and cuts, `shoot.py` the resumable frame renderer, `mix_demo1.py` the sound, `voice_temp.py` the free temporary voices. A paid voice later only has to
+deliver the same `lines.json` (sounds + times). Steps: voice_patch.py -> voice_temp.py -> mix_demo1.py -> shoot.py (4 parts in parallel) -> ffmpeg.
+
 ## Engine: what exists and what is planned
 | Part | State |
 |---|---|
 | `geo.py` sculpting and materials, `face.py` face, `body.py` body, clothes, hair, `cast.py` all numbers | works for stills |
 | `acting.py` 12 shared expressions; `sets.py` flat, pub, cafe, reception; `sheets.py`, `still.py` | works |
-| Skeleton: spine, two-bone arms and legs, wrists, five three-joint fingers, planted feet | poses work; **not tested in motion** |
-| Lip movement: mouth shapes from word and letter timings of the voice file | planned for the demo |
-| Performance layer: blinks, eye darts, listening, overlap, each character's timing | planned for the demo |
+| Skeleton: spine, two-bone arms and legs, wrists, five three-joint fingers, planted feet | works in motion in demo 1; walking is not built yet |
+| Lip movement: mouth shapes from exact sound times (`perform.py`) | works |
+| Performance layer: blinks, eye darts, listening, overlap, each character's timing | works |
 | Cloth and hair that swing | not planned for the demo; clothes follow the body |
 
 Commands (Blender as a Python module): `python still.py -- flat out.png 48 1080`, `python sheets.py -- expr gaz OUTDIR 14 420`.

@@ -1,16 +1,16 @@
 {
  "project": "bad_decisions_club",
- "status": "phase 1, revision 3: three Gaz directions, waiting for the owner's choice",
- "revision": "r3, 2027-01-02 (r2 rejected)",
+ "status": "phase 4: demo 'Act Natural' (Finn + Gaz) in motion test",
+ "revision": "r3 look locked by the owner 2027-01-02",
  "branch": "feature/bad-decisions-club-pilot",
  "publishing": "off: no workflow, schedule, bot or upload code exists for this project",
  "paid_credits_used": 0,
- "voices": "none chosen, none generated",
+ "voices": "temporary only: Kokoro, free, local; final voices not chosen",
  "phases": {
-  "1 designs + style": "r2 rejected; r3 Gaz A/B/C proposed",
-  "2 sets + animation engine": "4 style sets proposed, engine planned",
-  "3 voice auditions": "needs approval of credits",
-  "4 demo 8-12 s": "not started",
+  "1 designs + style": "look locked; Gaz A and Finn built; Nia, Mo, Ruth to build in the same style",
+  "2 sets + animation engine": "living room done; lips, blinks, acting, props, cameras work (perform.py, demo1.py); pub, cafe, reception need the new scale",
+  "3 voice auditions": "needs approval of credits; temporary voices in use",
+  "4 demo 8-12 s": "17 s scene written, acted and rendered as a motion test",
   "5 three private pilots": "not started",
   "6 review": "not started",
   "7 rebrand + automation": "not started, needs explicit approval"

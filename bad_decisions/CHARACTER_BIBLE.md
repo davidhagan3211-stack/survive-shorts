@@ -1,9 +1,9 @@
 # The Bad Decisions Club: character bible (revision 3, 2027-01-02)
 
 Replaces the character pages of the first Visual Prompt Bible where they differ. Numbers live in `engine/cast.py`; if
-this page and that file disagree, fix one of them. Status: **revision 2 designs REJECTED 2027-01-02 (4/10: too
-much like children's TV: realistic proportions, thin legs, protruding noses, basic materials). Three new directions for Gaz wait for
-the owner's choice. Nobody else is redesigned, and no demo, episode or automation starts, before that.**
+this page and that file disagree, fix one of them. Status: **visual direction APPROVED and LOCKED by the owner 2027-01-02: no more cosmetic changes or redesigns.** Gaz = the one with messy
+curls, full beard and bloodshot eyes (version A below; the owner called it "the second", so this was confirmed back to them with pictures). Finn is built
+in the same style (`engine/finn.py`). Nia, Mo and Ruth follow with the same construction, colours, proportions and light.
 
 ## Visual direction (owner + creative director, 2027-01-02: replaces every earlier look)
 | Rule | How we measure it |
@@ -23,7 +23,7 @@ the owner's choice. Nobody else is redesigned, and no demo, episode or automatio
 The reference pictures give the general appeal only. Not used: a hoodie with a smiley badge, a cap, the three-hair head, any named shoe or
 character. Our own marks: the bitten smiling toast, purple trousers, the gold tooth or beads, the slept-on hair.
 
-### Gaz: three directions (`engine/gaz3.py`)
+### Gaz: version A is the locked design; B and C are archived (`engine/gaz3.py`)
 | | A "Lump" | B "Slab" | C "Melt" |
 |---|---|---|---|
 | Idea | a soft pear you want to hug | a hard collectible toy with attitude | a film-style slob, everything droops |
