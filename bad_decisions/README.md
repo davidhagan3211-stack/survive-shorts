@@ -35,6 +35,10 @@ on f/v, tongue on th/l), blinks per character, eye darts, breathing, nods on str
 words and cuts, `shoot.py` the resumable frame renderer, `mix_demo1.py` the sound, `voice_temp.py` the free temporary voices. A paid voice later only has to
 deliver the same `lines.json` (sounds + times). Steps: voice_patch.py -> voice_temp.py -> mix_demo1.py -> shoot.py (4 parts in parallel) -> ffmpeg.
 
+## Pilot 1 and the automatic sound chain (2027-01-02)
+`pilot1.py` holds only words, pauses, effects and picture notes. `sound.py` measures the real takes, places every line and effect, makes the sounds itself (no samples),
+mixes, and writes word-timed captions in the speaker's colour. `lines.json` feeds the lip-sync. Changing a voice or a line re-times everything.
+
 ## Engine: what exists and what is planned
 | Part | State |
 |---|---|
