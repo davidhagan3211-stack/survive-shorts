@@ -3,7 +3,7 @@
 import math
 import numpy as np
 
-EASE = dict(soft=lambda u: u * u * (3 - 2 * u), out=lambda u: 1 - (1 - u) ** 3, fall=lambda u: u ** 2.4, snap=lambda u: 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2, lin=lambda u: u)
+EASE = dict(soft=lambda u: u * u * (3 - 2 * u), out=lambda u: 1 - (1 - u) ** 3, fall=lambda u: u ** 2.4, snap=lambda u: (lambda q: 1 + 2.4 * (q - 1) ** 3 + 1.4 * (q - 1) ** 2)(u ** 1.8), lin=lambda u: u)
 
 
 class Track:
@@ -12,6 +12,7 @@ class Track:
 
     def to(s, t, d, ease="soft", **kw):
         for k in kw: assert k in s.base, k
+        d = d * 1.45 if ease == "snap" else d                          # fast, but the eye must see 2-3 frames of travel
         s.ev.append((t, d, EASE[ease], {k: np.asarray(v, float) for k, v in kw.items()})); return s
 
     def at(s, t):
